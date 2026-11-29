@@ -25,6 +25,7 @@ lesson = Lesson(
     prep=[
         "确认教学副本处于同一功能分支，TASK-01 模型与 TASK-02 合并图映射 / DiffGraph 已完成且共享包已最新 build",
         "准备启动 pnpm dev:www 本地服务，编辑器定位 docs/specs/TASKS.md（TASK-03）、PLAN.md §3 与 fixtures/c03、c14~c18",
+        "确认终端网络/代理可访问 Google Fonts，避免运行 pnpm --filter www build 时 next/font 拉取字体报错",
     ],
 )
 scene = lesson.scene
@@ -165,23 +166,48 @@ scene(
     lead="在 apps/www 新增独立 /diff 路由与内存态 useDiff，严禁碰 editor 链路与 NotSupported。",
     html=(
         diff_arch(active="input", done=("model", "graph"), reveal=0)
-        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">www 构建 + /diff 实操走查</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
-        '<p style="font-size:18.5px">跑通 <code>www lint / build</code>，起 <code>dev:www</code> 走查 <code>AC-14~18</code>、<code>AC-20</code> 与恢复刷新，查禁区零改动</p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">独立路由、禁区与未决边界</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
-        '<p style="font-size:18.5px">仅内存保存 <code>useDiff</code>（<code>REQ-033</code> 不持久化），不绑节点详情；旧结果提示文案属第 6 章 <code>CR-01</code></p>'
-        '<div style="margin-top:8px">'
+        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch">'
+        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">www 构建 + /diff 实操走查</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
+        '<p style="font-size:18px;line-height:1.4">跑通 <code>www lint / build</code>，起 <code>dev:www</code> 走查 <code>AC-14~18</code>、<code>AC-20</code> 与恢复刷新，查禁区零改动</p></div>'
+        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">独立路由、禁区与未决边界</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
+        '<p style="font-size:18px;line-height:1.4">仅内存保存 <code>useDiff</code>（<code>REQ-033</code> 不持久化），不绑节点详情；旧结果提示文案属第 6 章 <code>CR-01</code></p></div></div>'
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="font-size:18px;padding:7px 14px">本节只落独立 /diff 路由、双输入报错与无外链超限，摘要筛选与符号定稿留给 5.4</div>'
         + pop(
-            "TASK-03 委托请求要素参考（按自己的规格调整）",
+            "TASK-03 Prompt 书写要素（完整短 Prompt 示例见 p26）",
             "查看请求要素参考",
-            '<p style="margin:0 0 8px">请阅读 <code>TASK-03</code> 及关联 Spec、Acceptance、Plan §3 与素材（<code>c03</code>、<code>c14</code>–<code>c18</code>），为网页版接入独立 <code>/diff</code> 路由、双输入与错误状态</p>'
-            '<p style="margin:0 0 8px">允许范围：新增 <code>apps/www/src/pages/diff.tsx</code>、<code>features/diff/**</code>、内存态 <code>store/useDiff.ts</code>，并在 <code>Navbar.tsx</code> 加入口链接；向共享包映射与 <code>DiffGraph</code> 传入 <code>constants/graph.ts</code> 的 <code>SUPPORTED_LIMIT</code>，自建无外链超限提示</p>'
-            '<p style="margin:0 0 8px">禁止改动：<code>pages/editor.tsx</code>、<code>features/editor/**</code>、<code>useFile.ts</code>、<code>useJson.ts</code>、<code>parser.ts</code>、<code>JSONCrackComponent.tsx</code> 及 <code>NotSupported.tsx</code>；不做 <code>useDiff</code> 本地持久化与节点点击详情（REQ-033 / 034），不提前做第 6 章 <code>CR-01</code></p>'
-            '<p style="margin:0">在 <code>dev:www</code> 走完 <code>AC-14</code>–<code>18</code>、<code>AC-20</code> 与 <code>git diff --stat</code> 核查，跑通 <code>pnpm --filter www lint</code> 与 <code>build</code></p>',
+            '<div class="ch5-el-grid">'
+            '<div class="ch5-el-card" data-role="ctx">'
+            '<div class="ch5-el-top"><h4>① 规格入口与前置依赖</h4><span class="p-chip" data-role="ctx">指准入口</span></div>'
+            '<p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code> 的 <code>TASK-03</code>、全程禁区与 <code>PLAN.md §3</code>，要求复用共享包模型与 <code>DiffGraph</code>，并自查 <code>c03</code>、<code>c14</code>–<code>c18</code></p>'
+            '<p><b>为什么：</b>在 5.1–5.2 共享包成果上接入网页端，指准入口比贴长篇规则省上下文，也避免口径漂移</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="us">'
+            '<div class="ch5-el-top"><h4>② 独立路由与单输入禁区</h4><span class="p-chip" data-role="us">锁死范围</span></div>'
+            '<p><b>写什么：</b>只增 <code>pages/diff.tsx</code>、<code>features/diff/**</code>、内存态 <code>useDiff.ts</code> 与 <code>Navbar.tsx</code> 入口；禁改 <code>pages/editor</code>、<code>features/editor</code>、<code>useFile/useJson</code>、<code>parser.ts</code>、<code>JSONCrackComponent</code> 与 <code>NotSupported.tsx</code></p>'
+            '<p><b>为什么：</b>原有单输入编辑链路强耦合，锁死独立路由与文件禁区才能保证 <code>/editor</code> 零回归风险</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="agent">'
+            '<div class="ch5-el-top"><h4>③ 报错保留与未决留白</h4><span class="p-chip" data-role="agent">划清边界</span></div>'
+            '<p><b>写什么：</b>写清报错与上次结果分状态保存（<code>c14/c15</code> 保留旧图、<code>c16</code> 首次即错显空态）；不做 <code>REQ-033</code> 持久化、<code>REQ-034</code> 节点详情与第 6 章 <code>CR-01</code></p>'
+            '<p><b>为什么：</b>防止单侧出错冲掉旧图或首次误摆假图，也防止 Agent 提前把未决项和下章需求写进来</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="gate">'
+            '<div class="ch5-el-top"><h4>④ 超限传参与无外链约束</h4><span class="p-chip" data-role="gate">防复用坑</span></div>'
+            '<p><b>写什么：</b>从 <code>constants/graph.ts</code> 取 <code>SUPPORTED_LIMIT</code> 传入映射与 <code>DiffGraph</code>，自建无外链超限提示（不复用 <code>NotSupported.tsx</code>），比对全程本地零外发</p>'
+            '<p><b>为什么：</b>旧 <code>NotSupported.tsx</code> 带外部升级链接违反规格，且参数由网页端传入才能保持共享包解耦</p>'
+            '</div>'
+            '<div class="ch5-el-card is-wide" data-role="ok">'
+            '<div class="ch5-el-top"><h4>⑤ 本地走查构建与回报证据</h4><span class="p-chip" data-role="ok">定死收口</span></div>'
+            '<p><b>写什么：</b>跑通 <code>pnpm --filter www lint</code> 与 <code>build</code>，在 <code>dev:www</code> 逐条走查 <code>AC-14</code>–<code>18</code>、<code>AC-20</code> 与恢复刷新，回报 <code>git diff --stat</code> 与实测结果</p>'
+            '<p><b>为什么：</b>把「双输入完成」落到报错归属、旧图保留、网络零外发与禁区零改动证据上，直接衔接 <code>p27</code> 核对</p>'
+            '</div>'
+            '</div>'
+            '<p class="ch5-el-foot">以上五项是组织 TASK-03 请求的书写要素，按自己仓库的文档章节号调整即可；具体发出的完整短 Prompt 原文见下一页 <code>p26</code></p>',
         )
-        + "</div></div></div>"
+        + "</div>"
     ),
     steps=["独立路由与内存态隔离", "www 构建与 AC-14~18/20 走查", "禁区清单与第 6 章边界"],
 )
