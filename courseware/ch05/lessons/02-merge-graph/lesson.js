@@ -161,17 +161,41 @@ window.lesson = {
       "segment": "完成边界",
       "label": "怎样判断映射做到了完成边界",
       "title": "怎样判断映射做到了完成边界？",
-      "lead": "本页在正式录制演练后按真实运行结果补充",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">实操页占位：正式录制时展示映射改动范围、c17–c19 上限断言与共享包构建输出</div>",
+      "lead": "不拿 Agent 的完成说明当验收：先查改动边界与无 React 入口，再看三段实测闭环，重点核对 c18 含 removed 判超限。",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:16px;align-items:stretch\"><div style=\"display:flex;flex-direction:column;gap:10px;min-width:0\"><div class=\"p-code ch5-code\" data-reveal=\"0\" style=\"font-size:15.5px;line-height:1.42\"><div class=\"p-code-head\"><span>① 改动边界（本次演练实测）</span><span>7 改 · 3 新 · 0 禁区</span></div><pre><span style=\"display:block\">M  src/types.ts (+18) · CustomNode / ObjectNode / TextNode</span><span style=\"display:block\">M  src/diff/index.ts · src/index.ts · check-diff.ts (+444)</span><span style=\"display:block\">?? src/diff/merged.ts · visible.ts（纯逻辑，./diff 导出）</span><span style=\"display:block\">?? src/diff/DiffGraph.tsx（带 React，仅主入口导出）</span><span class=\"add\">禁区核对：parser.ts / JSONCrackComponent / apps/** 零改动</span></pre></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"2\" style=\"padding:10px 14px\"><div class=\"p-head\" style=\"margin-bottom:4px\"><h3 style=\"font-size:20px\">③ 关键判据与下游回归</h3><span class=\"p-tag\" data-role=\"tool\">硬判据</span></div><p style=\"font-size:17.5px;line-height:1.42\"><code>c18</code> 含 150 个 <code>removed</code> 共 <b>2051 节点</b>判超限且不产图；<code>dist/diff.js</code> 零 React 依赖，<code>vscode</code> 构建与 <code>www lint</code> 全过</p></div></div><div class=\"p-term ch5-term\" data-reveal=\"1\"><span class=\"dim\"># ② 三段命令实测闭环（本次演练）</span><span class=\"cmd\">$ pnpm --filter jsoncrack-react lint</span><span class=\"warn\">首跑捕获 16 处 Prettier 格式错 → 格式化重跑 exit=0</span><span class=\"cmd\">$ pnpm --filter jsoncrack-react build</span><span class=\"ok\">24 modules · dist/diff.js + 纯逻辑 chunk（零 React）</span><span class=\"cmd\">$ node packages/jsoncrack-react/scripts/check-diff.ts</span><span class=\"ok\">✓ 13 模型 + 5 合并图 + 2 可见集 + 3 上限全过 (exit=0)</span></div></div><div class=\"ch5-foot-dock\" data-reveal=\"3\"><div class=\"p-bar is-light\">只看「已完成」不算数：<b>禁区零改动</b>、<b>子入口零 React</b>、<b>c18 判超限</b>与<b>三命令全绿</b>齐备才收口</div><details class=\"p-pop\"><summary>查看演练实测输出</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>本次演练实测输出记录（已脱敏）</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><p style=\"margin:0 0 8px\">文件拆分与实现细节可以不同，核对的是禁区零改动、./diff 零 React、被删子树保留及 c18 含 removed 判超限</p><div class=\"p-code\"><div class=\"p-code-head\"><span>git diff --stat · git status · 三命令与下游回归（本次演练）</span><span>已去除本机路径前缀</span></div><pre style=\"white-space:pre-wrap;font-size:14.5px;line-height:1.5\">===== git diff --stat =====\n packages/jsoncrack-react/scripts/check-diff.ts     | 444 ++++++++++++++++++++-\n .../jsoncrack-react/src/components/CustomNode.tsx  |  11 +-\n .../jsoncrack-react/src/components/ObjectNode.tsx  |   6 +\n .../jsoncrack-react/src/components/TextNode.tsx    |   9 +-\n packages/jsoncrack-react/src/diff/index.ts         |   6 +\n packages/jsoncrack-react/src/index.ts              |   6 +\n packages/jsoncrack-react/src/types.ts              |  18 +-\n 7 files changed, 490 insertions(+), 10 deletions(-)\n\n===== git status --short --untracked-files=all =====\n M packages/jsoncrack-react/scripts/check-diff.ts\n M packages/jsoncrack-react/src/components/CustomNode.tsx\n M packages/jsoncrack-react/src/components/ObjectNode.tsx\n M packages/jsoncrack-react/src/components/TextNode.tsx\n M packages/jsoncrack-react/src/diff/index.ts\n M packages/jsoncrack-react/src/index.ts\n M packages/jsoncrack-react/src/types.ts\n?? packages/jsoncrack-react/src/diff/DiffGraph.tsx\n?? packages/jsoncrack-react/src/diff/merged.ts\n?? packages/jsoncrack-react/src/diff/visible.ts\n\n===== 1) pnpm --filter jsoncrack-react lint =====\n# 首跑捕获 DiffGraph.tsx、merged.ts 共 16 处 Prettier 格式错 → 格式化修复后重跑：\n&gt; tsc -p tsconfig.build.json --noEmit &amp;&amp; eslint src &amp;&amp; prettier --check src\nAll matched files use Prettier code style!\n\n===== 2) pnpm --filter jsoncrack-react build =====\nvite v6.4.1 building for production...\n✓ 24 modules transformed.\ndist/index.css           3.35 kB │ gzip: 1.20 kB\ndist/diff.js             0.44 kB │ gzip: 0.28 kB\ndist/index-Cy5bBnA8.js  12.63 kB │ gzip: 3.56 kB\ndist/index.js           26.70 kB │ gzip: 7.57 kB\n✓ built in 136ms\n# dist/diff.js 与共享纯逻辑 chunk 经扫描确认零 React / reaflow 依赖\n\n===== 3) node packages/jsoncrack-react/scripts/check-diff.ts =====\n# 注：补强「超限不产出节点与边」断言后，未重编产物前曾立即拦下 4 条失败，重编后全绿：\n差异模型校验通过：13 个素材（AC-01~AC-13 的模型侧预期）\n合并图映射校验通过：5 个素材的节点/边（AC-03、AC-05~AC-08）\n  ✓ c03-nested（AC-03）合并图节点数 = 2\n  ✓ c05-object-added（AC-05）合并图节点数 = 3\n  ✓ c06-object-removed（AC-06）合并图节点数 = 3\n  ✓ c07-array-added（AC-07）合并图节点数 = 4\n  ✓ c08-array-removed（AC-08）合并图节点数 = 4\n只看变化可见集校验通过：2 个素材（AC-03、AC-06）\n  ✓ c03-nested（AC-03）可见路径 = 5 条\n  ✓ c06-object-removed（AC-06）可见路径 = 6 条\n节点上限校验通过：3 个素材（上限 2000 显式传入）\n  ✓ c19-limit-under（AC-19）合并图节点数 = 101，超限 = false\n  ✓ c17-limit-over（AC-17）合并图节点数 = 2102，超限 = true\n  ✓ c18-limit-removed（AC-18）合并图节点数 = 2051，超限 = true\n\n===== 4) 下游回归与禁区核验 =====\npnpm --filter vscode lint  → All matched files use Prettier code style!\npnpm --filter vscode build → Compiled successfully\npnpm --filter www lint     → All matched files use Prettier code style!\n禁区核对：src/parser.ts、src/JSONCrackComponent.tsx、apps/** 零改动</pre></div></div></details></div>",
       "steps": [
-        "待录制演练后补充"
+        "先查改动边界与禁区",
+        "再看三段命令实测闭环",
+        "核对 c18 判据与下游回归",
+        "按四项硬证据收口"
       ],
       "script": [
-        "【操作提示｜停留课件 p17 第 1 步】\n\n本页待正式录制演练后补充。"
+        "【操作提示｜停留课件 p17 第 1 步，指向左上角改动边界卡；切到终端对照 git diff --stat 与 git status 后切回课件】\n\nCodex 汇报做完后，照样先核对改动边界，不直接信口头总结。看左上角本次实测结果：改动集中在共享包的映射层、节点状态透传、独立画布组件和校验脚本上，原有解析器、旧画布外壳和网页端一行没碰；纯逻辑映射继续留在无 React 子入口，带 React 的画布组件只走主入口，没有把两边混在一起。",
+        "【操作提示｜推进第 2 步，指向右侧深色终端卡；按 lint、build、check-diff.ts 顺序对照实测输出】\n\n边界没越界，再看右侧三段命令闭环。第一条 lint 首跑抓出 16 处格式问题，格式化后重跑通过；第二条 build 正常产出无 React 的 diff 入口和共享纯逻辑分块，原主入口样式也没变；第三条跑扩展后的校验脚本，不仅 5.1 原来的 13 组模型全绿，新增的 5 组映射结构、2 组可见集和 3 组上限素材也全部通过。",
+        "【操作提示｜推进第 3 步，指向左下角硬判据卡片；不切窗口】\n\n重点盯一下左下角这几个硬判据：最关键的 c18 算上 150 个删除节点一共 2051 个，脚本确认它判了超限而且不再产出图数据；同时验证了无 React 子入口干净无污染，另外顺手跑了插件端构建和网页端静态检查，确认共享包新增可选字段没有破坏现有用户。",
+        "【操作提示｜推进第 4 步，指向底部结论条与演练输出弹窗；讲完进入 p18】\n\n四项硬证据齐备——禁区零改动、子入口零 React、c18 判超限、三段命令全绿，才算把映射任务收口。完整终端日志放在右下角弹窗里供对照。收口前再回头确认一个容易踩的核对误区：为什么只在 After 里找节点，永远验不出删除规则？我们看下一页。"
       ],
+      "repro": {
+        "label": "跟做：查边界并跑完映射验收",
+        "steps": [
+          {
+            "text": "核对改动边界与未跟踪文件清单，确认 parser.ts、JSONCrackComponent.tsx 与 apps/** 零改动，且 DiffGraph 未进入无 React 子入口。",
+            "code": "git diff --stat && git status --short --untracked-files=all"
+          },
+          {
+            "text": "按顺序运行 lint、build 与扩展后的 check-diff.ts，确认 13 组模型、5 组映射、2 组可见集与 c17–c19 上限断言全过。",
+            "code": "pnpm --filter jsoncrack-react lint && pnpm --filter jsoncrack-react build && node packages/jsoncrack-react/scripts/check-diff.ts"
+          },
+          {
+            "text": "确认 c18-limit-removed（2051 节点）判超限且不产图，并做一轮下游回归检查确认未波及现有端。",
+            "code": "pnpm --filter vscode lint && pnpm --filter www lint"
+          }
+        ],
+        "note": "文件拆分不必和演练完全一致，重点是禁区零改动、./diff 零 React、removed 子树保留且 c18 判超限。"
+      },
       "teaching": [],
       "source": "index.html#p17",
-      "seconds": 30
+      "seconds": 120
     },
     {
       "id": "p18",
@@ -252,7 +276,7 @@ window.lesson = {
     },
     {
       "label": "完成边界",
-      "seconds": 120
+      "seconds": 210
     },
     {
       "label": "自检与交接",
