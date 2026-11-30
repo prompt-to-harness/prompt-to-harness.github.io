@@ -1,13 +1,13 @@
 # 第 5 章：SDD - 按规格分片实现 JSON Diff
 
-> 状态（2026-11-30）：全章按 `course-prep` 轻量化模式维护，已对齐第 4 章实录提交的规格基线 `course/ch04-baseline`（`bae7d023`）。5.1 与 5.2 全部页面（含 `p06`、`p07`、`p16`、`p17`）已对齐实测结果；5.3–5.4 非实操页与 5.5 全部页面的视觉构图、排版及可照读口播已完成同步；其余 4 张实操页（`p26`、`p27`、`p36`、`p37`）保留轻量占位，待正式录制时按真实运行结果补充；5.5 演示片段待按录制版本核验后嵌入。现有各节 `STORYBOARD.md` 作为历史底稿只读备查，不再双写同步。
+> 状态（2026-11-30）：全章按 `course-prep` 轻量化模式维护，已对齐第 4 章实录提交的规格基线 `course/ch04-baseline`（`bae7d023`）。5.1（`p01`–`p10`）与 5.2 已录页（`p11`–`p18`）保持原样不动；5.2 末尾 `p19`–`p20` 已改写为承接与换挡页（剪去 `p18` 尾句后切入），完成从纯数据基本功到界面/大改动深水区的转折。5.3–5.5 已重构为三个独立工程主题：5.3（`p21`–`p30`）围绕 `/diff` 双输入做临时分支“放手抽卡 vs 守边界”对照、Anti-gacha 三件套与跑偏/XY 绕弯救场；5.4（`p31`–`p40`）围绕功能收尾与整体验收展开大改动四层漏斗 Review、抓 `/review` 幻觉三要素与防过度验证；5.5（`p41`–`p47`）拿掉 Remotion 插件与 `/compact`、`/init` 重复清单，聚焦 4 个高频卡点招数（含另开只读参谋 Agent 理思路起草 Prompt）与大项目中场能力复盘。实操占位页（`p26`、`p27`、`p36`、`p37`）与 5.3 `p24` 临时分支实跑对照数据待正式录制实跑后填入。现有各节 `STORYBOARD.md` 作为历史底稿只读备查，不再双写同步。
 
 ## 本章教学核心与全章约定
 
-- **一句话主线**：拿着第 4 章提交的五层规格基线，在 JSON Crack 中按 `TASK-01`～`TASK-04` 一层层实现 JSON Diff；每走一层多看清一个工程边界问题，最后交出可解释、通过本章验收的功能，并在 5.5 带走一组随手可用的 Vibe Coding 招数。
+- **一句话主线**：拿着第 4 章提交的五层规格基线，在 JSON Crack 中按 `TASK-01`～`TASK-04` 一层层实现 JSON Diff：5.1–5.2 立住单任务委托与增量守界基本功，5.3–5.4 正面突破反抽卡对照、跑偏救场、大改动分层 Review、防 AI 幻觉与验证尺度，最后交出通过本章验收的功能，并在 5.5 带走高频卡点招数与大项目中场复盘。
 - **两个讲透问题**：
-  1. **怎样让单个任务有可检查的完成边界？**（5.1 立住委托与核对方式：限定修改范围、用不引入 React 的独立入口与零依赖脚本跑齐 `c01`–`c13` 固定素材预期、核查 `git diff` 不越界；5.2–5.4 沿用并在新问题中检验。）
-  2. **局部通过为什么不等于整功能完成？结果与规格对不上时回到哪一层？**（5.4 区分模型、映射、双输入与整体验收各自的证据边界；规则清楚修实现或脚本，漏案例补 `ACCEPTANCE.md` 与 `TASKS.md`，改产品行为必须由人批准并同步 `SPEC.md`。）
+  1. **怎样让单个任务有可检查的完成边界、并在界面复杂度上升时不抽卡不失控？**（5.1–5.2 立住限定范围、零依赖校验与增量守界；5.3 用临时分支“放手抽卡 vs 守边界”对照提炼锁契约、Non-goals、边界反例，并建立原地修与回检查点止损线。）
+  2. **多文件大改动怎么 Review 才敢合入？局部通过或规则冲突时怎么处理？**（5.4 用四层漏斗审法筛掉 80% 噪音、拿三要素抓 `/review` 幻觉、按不可逆风险拿捏验证尺度，并用规格回环三分支分流规则偏离、漏案例与人批改 Spec。）
 - **全章共用架构锚点图（`diff_arch`）**：上方展示四步切片接线（`5.1 差异模型 src/diff/ + 无 React 入口` → `5.2 合并图映射 DiffGraph.tsx + NodeData 可选字段` → `5.3 双输入与错误 pages/diff.tsx + useDiff` → `5.4 摘要、只看变化与全量验收`），下方虚线框标明全程一行不改的六文件隔离保护区（`parser.ts`、`JSONCrackComponent.tsx`、`pages/editor.tsx`、`features/editor/**`、`useFile.ts`、`useJson.ts`，外加禁止复用的原 `NotSupported.tsx` 与零源码改动的 `apps/vscode`）。
 - **规格基线口径**：对齐 `course/ch04-baseline`（`bae7d023`）：32 条 Approved（`REQ-001`～`REQ-031`、`REQ-038`，其中 `REQ-003` 为 `null` 视同路径不存在、`REQ-038` 为不破坏现有单份 JSON 查看链路）、6 条 Draft（`REQ-032`～`REQ-037`，仅 `REQ-032` 在 `TASK-01` 留单一可替换数值比较点，其余本轮不落地）、5 条 Deferred（`REQ-039`～`REQ-043`）；`TASK-01` 离线核对覆盖 `c01`–`c13` 共 13 组素材，`TASK-04` 整体验收覆盖全套 20 组素材、`AC-01`～`AC-23` 及 `www` / `jsoncrack-react` / `vscode` 三端 `lint` 与 `build`；`CR-01` 旧结果可见提示文案与完整测试闭环留给第 6 章。
 
@@ -16,10 +16,10 @@
 | 小节 | 展示与阅读 | 逐字稿 | 当前状态 |
 | --- | --- | --- | --- |
 | 5.1 规格写好了，怎么知道第一个任务做对了 | [PPT](lessons/01-diff-model/index.html?mode=slides#p01) | [讲解全文](lessons/01-diff-model/speaker.html) | 全部页面（`p01`–`p10`）视觉与口播已对齐干净基线实测结果（无 React 入口 + `check-diff.ts` + `c01`–`c13` + 反向验证） |
-| 5.2 字段删掉了，结果图上怎样看见它 | [PPT](lessons/02-merge-graph/index.html?mode=slides#p11) | [讲解全文](lessons/02-merge-graph/speaker.html) | 全部页面（`p11`–`p20`）视觉与口播已对齐实测结果（`DiffGraph.tsx`、合并图映射、可见集与 `c17`–`c19` 上限判定） |
-| 5.3 一边输入错了，已经得到的结果怎么办 | [PPT](lessons/03-dual-input/index.html?mode=slides#p21) | [讲解全文](lessons/03-dual-input/speaker.html) | `p21`–`p25`、`p28`–`p30` 视觉与口播已对齐（独立路由 `/diff`、内存态 `useDiff`、无外链超限与 `c14`–`c16` 报错路径）；`p26`、`p27` 实操占位 |
-| 5.4 各部分都做了，能说整个功能完成了吗 | [PPT](lessons/04-acceptance/index.html?mode=slides#p31) | [讲解全文](lessons/04-acceptance/speaker.html) | `p31`–`p35`、`p38`–`p40` 视觉与口播已对齐（状态符号定稿、`AC-01`～`AC-23`、三端 `lint/build` 与 `AC-23` 回归）；`p36`、`p37` 实操占位 |
-| 5.5 做着做着，还有哪些招数可以带走 | [PPT](lessons/05-takeaways/index.html?mode=slides#p41) | [讲解全文](lessons/05-takeaways/speaker.html) | `p41`–`p48` 机制示意图与口播已重设计；演示片段待录制版本核验后嵌入 |
+| 5.2 字段删掉了，结果图上怎样看见它 | [PPT](lessons/02-merge-graph/index.html?mode=slides#p11) | [讲解全文](lessons/02-merge-graph/speaker.html) | `p11`–`p18` 已录页保持不动；`p19`–`p20` 已改写为纯数据基本功收束与后半章深水区换挡预告（剪去 `p18` 尾句后切入） |
+| 5.3 不设边界会怎么翻车？双输入与跑偏救场 | [PPT](lessons/03-dual-input/index.html?mode=slides#p21) | [讲解全文](lessons/03-dual-input/speaker.html) | `p21`–`p25`、`p28`–`p30` 已重构为反抽卡临时分支对照、Non-goals、识破 XY 绕弯与果断回检查点救场；`p24` 实跑数据及 `p26`–`p27` 实操页待录制补齐 |
+| 5.4 改了一大堆怎么敢用？分层 Review 与整体验收 | [PPT](lessons/04-acceptance/index.html?mode=slides#p31) | [讲解全文](lessons/04-acceptance/speaker.html) | `p31`–`p35`、`p38`–`p40` 已重构为大改动四层漏斗 Review、抓 `/review` 幻觉三要素、防过度验证与规格回环分流；`p36`–`p37` 实操页待录制补齐 |
+| 5.5 做着做着卡住了，还有哪些招数可以带走 | [PPT](lessons/05-takeaways/index.html?mode=slides#p41) | [讲解全文](lessons/05-takeaways/speaker.html) | 已重设计为 7 页（`p41`–`p47`），拿掉 Remotion 插件与命令清单，聚焦 `/side`、`/fork`、半成品截图、只读参谋 Agent 理思路起草 Prompt 与大项目中场能力复盘 |
 
 ## 维护与生成说明
 

@@ -13,7 +13,6 @@ from lessonkit import (  # noqa: E402
     diff_arch,
     json_card,
     pop,
-    quiz_cards,
     repro,
     sketch_recap,
     sym_badge,
@@ -470,20 +469,28 @@ scene(
 scene(
     id="p18",
     segment="完成边界",
-    label="只在 After 里找节点，为何验不出删除",
-    title="只在 After 里找节点，为何验不出删除？",
-    lead="对照错误的单侧核对与正确的合并图数据核对，守住本节的验收边界。",
+    label="增量交给 Agent，最容易踩什么雷",
+    title="增量交给 Agent，最容易踩什么雷？",
+    lead="多轮 Vibe Coding 最怕新功能刚跑通，上一轮立好的边界却被顺手改坏。",
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">'
-        '<div class="p-box" data-role="gate" data-reveal="0" style="padding:16px 20px">'
-        '<div class="p-head"><h3>只查 After 输入或单侧树</h3><span class="p-tag" data-role="gate">✗ 查不到删除</span></div>'
-        '<p style="font-size:19.5px">被删字段的原始键值只来自 <b>Before</b>；在 After 里找不到节点，绝不能反推「删除项不必保留」</p></div>'
-        '<div class="p-box" data-role="ok" data-reveal="1" style="padding:16px 20px">'
-        '<div class="p-head"><h3>查映射产出的 NodeData / EdgeData</h3><span class="p-tag" data-role="ok">✓ 证据成立</span></div>'
-        '<p style="font-size:19.5px">直接核实 <code>/active</code> 与被删子树节点存在、标为 <code>removed</code>，连边正确，且 <code>c18</code>（2051 节点）判为超限</p></div></div>'
-        '<div class="p-bar is-light" data-reveal="2">另一条边界：图数据能算出可见集合与超限结果 <b>不等于</b>「只看变化」界面和超限提示框已验收</div>'
+        '<div class="p-box" data-role="gate" data-reveal="0" style="padding:14px 18px">'
+        '<div class="p-head"><h3>只盯「新功能跑通」</h3><span class="p-tag" data-role="gate">✗ 增量越界雷区</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42">'
+        '<p style="margin:0"><b>顺手破隔离：</b>图省事把带 React 的新组件混进旧纯逻辑入口，上一轮规矩悄悄失效</p>'
+        '<p style="margin:0"><b>顺手改旧盘：</b>觉得「一起改更完整」，顺手碰原画布、网页端或把阈值写死</p>'
+        '<p style="margin:0"><b>改弱旧防线：</b>扩写脚本时改掉旧断言，或只验新逻辑不查下游，表面通过却已埋雷</p>'
+        "</div></div>"
+        '<div class="p-box" data-role="ok" data-reveal="1" style="padding:14px 18px">'
+        '<div class="p-head"><h3>新功能与旧防线一起验</h3><span class="p-tag" data-role="ok">✓ 增量守界做法</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42">'
+        '<p style="margin:0"><b>先查边界再信汇报：</b>核对改动清单，确认禁区文件零改动、原有端未受波及</p>'
+        '<p style="margin:0"><b>复验上一轮红线：</b>确认无 React 子入口干净，且上一轮 13 组模型断言一条不少</p>'
+        '<p style="margin:0"><b>让未做项继续留白：</b>本轮不做的页面与交互留给后续切片，不让 Agent 提前拍板</p>'
+        "</div></div></div>"
+        '<div class="p-bar is-light" data-reveal="2">Vibe Coding 增量开发不是「一轮轮往上堆代码」，而是<b>每次只扩一层、同时守住前面每一层的边界</b></div>'
     ),
-    steps=["只查 After 为何失效", "核对映射节点、连边与上限", "数据就绪不等于界面已验收"],
+    steps=["只盯新功能容易踩哪些雷", "增量收口怎样守住旧防线", "扩一层也要守住前几层边界"],
 )
 
 
@@ -491,39 +498,50 @@ scene(
 scene(
     id="p19",
     segment="自检与交接",
-    label="图数据算出了可见集合，哪种判断对",
-    title="图数据算出了可见集合，哪种判断对？",
-    lead="脚本已经确认映射数据能算出「只看变化」的可见节点集合，先判断该怎样记录验收状态。",
-    html=quiz_cards(
-        "直接把「只看变化」标记为验收通过，后面不用再查",
-        "不对。本节只验证了底层图数据结构，不能替代后续任务的开关交互与界面渲染走查",
-        "只确认图数据已具备筛选所需的祖先与状态信息，开关与网页走查留到 5.4",
-        "对。数据层核对只证明映射达标，端到端筛选体验要等 5.4 接上界面后再验收",
-        right=2,
+    label="纯逻辑很顺，到了真实界面还稳得住吗",
+    title="纯逻辑很顺，到了真实界面还稳得住吗？",
+    lead="5.1 和 5.2 用同一套节奏把单任务委托和增量守界练成基本功；进入界面与多文件改动后，真正的难题才刚开始",
+    html=(
+        '<div class="ch5-2col" style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:18px;align-items:stretch">'
+        '<div class="p-box" data-role="ok" data-reveal="0" style="padding:14px 18px">'
+        '<div class="p-head"><h3 style="font-size:22px">5.1–5.2 已练稳的基本功</h3><span class="p-tag" data-role="ok">纯数据层</span></div>'
+        '<ul class="ch5-mini-list" style="margin-top:8px;gap:8px">'
+        '<li>指准规格入口发短指令，不靠对话长篇复述</li>'
+        '<li>用零依赖脚本与 <code>git diff --stat</code> 盯紧边界</li>'
+        '<li>增量扩层时顺手复验上一轮的旧防线</li>'
+        "</ul></div>"
+        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:14px 18px">'
+        '<div class="p-head"><h3 style="font-size:22px">进界面与大改动后的三个深水区</h3><span class="p-tag" data-role="gate">后面真会卡</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4">'
+        '<p style="margin:0"><b>① 防抽卡与救场：</b>放手做容易跑偏加戏，写歪了怎么及时止损</p>'
+        '<p style="margin:0"><b>② 大改动不敢审：</b>改十几份文件跟读不动，AI Review 还会幻觉</p>'
+        '<p style="margin:0"><b>③ 验证尺度难拿捏：</b>高风险要死守，但过度保护会让开发寸步难行</p>'
+        "</div></div></div>"
+        '<div class="p-bar" data-reveal="2">从 5.3 起不再重复演示「怎么写五要素 Prompt」，直接切入这三块真实工程难题</div>'
     ),
-    steps=["暂停比较两种判断", "判断一为什么错", "判断二为什么对"],
+    steps=["5.1–5.2 已练稳的基本功", "界面与大改动的三个深水区", "5.3 起切入真实工程难题"],
 )
 
 scene(
     id="p20",
     segment="自检与交接",
-    label="带着什么进入 5.3",
-    title="带着什么进入 5.3？",
-    lead="共享包已经能产出带四种状态的合并图与 DiffGraph 组件，且原画布组件零改动。",
+    label="带着什么进入后半章",
+    title="带着什么进入后半章？",
+    lead="共享包合并图与 DiffGraph 已落地且原画布零改动；后半章按三个独立工程主题推进",
     html=sketch_recap(
-        "本节核心判断",
-        ["删除节点来自 Before", "两侧投影进同一份合并图", "removed 节点必须计入上限"],
+        "5.2 核心留存",
+        ["删除节点来自 Before", "合并图纳入 removed 上限", "增量扩层守住旧防线"],
         "本节留下",
         [
-            "合并图映射、可见集计算与 <code>c17</code>–<code>c19</code> 上限断言",
-            "独立的 <code>DiffGraph.tsx</code> 与 <code>NodeData</code> 可选状态",
-            "原 <code>JSONCrackComponent</code> 零改动的构建结果",
+            "合并图映射、可见集与 <code>c17</code>–<code>c19</code> 断言",
+            "独立的 <code>DiffGraph.tsx</code> 与原画布零改动",
+            "单任务委托与增量守界的基本功",
         ],
-        "下一节 5.3",
-        "独立路由双输入与报错",
-        "在 apps/www 新增 /diff 页面接入双输入，看一边出错时已有结果该怎么办",
+        "后半章换挡路线",
+        "5.3 救场 → 5.4 Review → 5.5 复盘",
+        "5.3 借 /diff 做放手抽卡 vs 守边界实跑对照与救场；5.4 讲大改动分层 Review 与防幻觉；5.5 沉淀高频卡点招数与中场复盘",
     ),
-    steps=["核心判断", "本节留下的成果", "进入 5.3 双输入"],
+    steps=["5.2 核心留存", "本节留下的成果", "后半章换挡路线"],
 )
 
 lesson.write()

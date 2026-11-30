@@ -1,10 +1,11 @@
 window.lesson = {
-  "title": "一边输入错了，已经得到的结果怎么办",
+  "title": "不设边界会怎么翻车？双输入与跑偏救场",
   "chapter": "第 5 章 · SDD",
   "section": "05.03",
-  "summary": "先用同一组嵌套素材在独立 /diff 路由做一次正常比较，立住两侧输入和一张结果图，再看一侧输入出错时，错误状态和上次成功结果是两件事。",
+  "summary": "用 /diff 双输入任务做「放手抽卡 vs 守边界」实跑对照，提炼反抽卡三件套，掌握识破 Plan 外蔓延与 XY 绕弯、果断回检查点救场的方法，同时落地独立 /diff 路由与报错保留",
   "prep": [
-    "确认教学副本处于同一功能分支，TASK-01 模型与 TASK-02 合并图映射 / DiffGraph 已完成且共享包已最新 build",
+    "确认教学分支停在 5.2 检查点，TASK-01 模型与 TASK-02 合并图映射 / DiffGraph 已完成且共享包已最新 build",
+    "准备在 JSON Crack 仓库开独立临时分支 exp/vibe-diff-control 运行松散 Prompt 对照实验，录完丢弃临时分支、保持主功能分支干净",
     "准备启动 pnpm dev:www 本地服务，编辑器定位 docs/specs/TASKS.md（TASK-03）、PLAN.md §3 与 fixtures/c03、c14~c18",
     "确认终端网络/代理可访问 Google Fonts，避免运行 pnpm --filter www build 时 next/font 拉取字体报错"
   ],
@@ -13,19 +14,19 @@ window.lesson = {
       "id": "p21",
       "segment": "开篇",
       "layout": "lesson-cover",
-      "label": "一边输入错了，已经得到的结果怎么办",
-      "title": "已经得到的结果怎么办？",
-      "lead": "模型与 DiffGraph 已就绪；本节新建独立 /diff 路由接入双输入与报错保留",
-      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-now\"><b>5.3</b>双输入</li><li><b>5.4</b>整体验收</li><li><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-cover-grid\"><div class=\"p-box is-soft\" data-role=\"ctx\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.2 已就位</span><h3>共享包已有差异模型、映射与 DiffGraph</h3><p>底层比较与合并图组件已打通，但网页版尚无 <code>/diff</code> 独立路由</p></div><div class=\"ch5-cover-arrow\" data-reveal=\"2\" aria-hidden=\"true\">→</div><div class=\"p-box\" data-role=\"us\" data-reveal=\"2\"><span class=\"p-tag\" data-role=\"us\">5.3 完成后留下</span><ul class=\"ch5-mini-list\"><li>独立路由 <code>pages/diff.tsx</code>、导航入口与 <code>features/diff</code></li><li>仅存内存的 <code>useDiff.ts</code> 与报错保留结果路径</li><li>Diff 专用无外链超限提示（不复用 <code>NotSupported</code>）</li></ul></div></div>",
+      "label": "不设边界会怎么翻车？双输入与跑偏救场",
+      "title": "不设边界会怎么翻车？",
+      "lead": "5.3 不再重复讲 Prompt 套路，而是用 /diff 双输入任务做实跑对照，解决抽卡与翻车救场",
+      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-now\"><b>5.3</b>双输入</li><li><b>5.4</b>整体验收</li><li><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-cover-grid\"><div class=\"p-box is-soft\" data-role=\"ctx\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.2 已就位</span><h3>共享包已有差异模型、映射与 DiffGraph</h3><p>纯数据层已经用脚本锁死；一进入网页双输入和交互，AI 就容易自由发挥、写歪甚至改坏旧页面</p></div><div class=\"ch5-cover-arrow\" data-reveal=\"2\" aria-hidden=\"true\">→</div><div class=\"p-box\" data-role=\"us\" data-reveal=\"2\"><span class=\"p-tag\" data-role=\"us\">5.3 要搞定两件事</span><ul class=\"ch5-mini-list\"><li>实跑对照：<b>放手抽卡 vs 守边界</b>，提炼反抽卡三件套</li><li>救场决策：识破 <b>Plan 外加戏</b>与 <b>XY 绕弯</b>，判断原地修还是回退重来</li><li>产品落地：独立路由 <code>/diff</code>、内存态 <code>useDiff</code>、报错保留与无外链超限</li></ul></div></div>",
       "steps": [
         "本章位置",
         "5.1–5.2 已就位",
-        "本节要留下什么"
+        "5.3 要搞定两件事"
       ],
       "script": [
-        "【操作提示｜停留课件 p21 第 1 步，指向五节路线图的 5.3；不切窗口】\n\n前两节我们在共享包里做好了差异模型、合并图映射和 DiffGraph 组件，但打开网页版，用户依然只能用原有单输入编辑器，还没有对比功能的页面入口。",
-        "【操作提示｜推进第 2 步，指向左侧“5.1–5.2 已就位”卡片；不切窗口】\n\n确认当前仍在同一条功能分支上、共享包已经构建通过后，打开双输入与错误状态任务以及 Plan 第 3 节的入口落点说明。讲师演示对应基线上的 TASK-03。",
-        "【操作提示｜推进第 3 步，指向右侧“本节交付”卡片；讲完进入 p22】\n\n这一节要在 apps/www 新建独立的 /diff 路由接入 Before 和 After 两个输入区，做出自己的无外链超限提示，并重点解决一个交互问题：一边输入改错了，已经算出来的结果该怎么办？我们先从一次正常比较立住参照基准。"
+        "【操作提示｜停留课件 p21 第 1 步，指向五节路线图的 5.3；不切窗口】\n\n前两节我们在共享包里做好了差异模型、合并图映射和 DiffGraph 组件。进入 5.3，正式切换到网页端界面开发。",
+        "【操作提示｜推进第 2 步，指向左侧“5.1–5.2 已就位”卡片；不切窗口】\n\n纯数据层有零依赖脚本兜底，写起来相对稳当；一旦进了界面和交互状态，AI 很容易自由发挥、写歪或者连带着把原有编辑器改坏。",
+        "【操作提示｜推进第 3 步，指向右侧“5.3 要搞定两件事”卡片；讲完进入 p22】\n\n所以这一节我们不再重复讲五要素 Prompt 怎么写，而是拿 /diff 双输入任务做两件更硬的事：先拿「放手抽卡」和「守边界」做一次实跑对照，再讲写歪了、绕弯了怎么止损救场，同时把独立 /diff 路由和报错保留落下来。"
       ],
       "teaching": [],
       "source": "index.html#p21",
@@ -33,20 +34,20 @@ window.lesson = {
     },
     {
       "id": "p22",
-      "segment": "已经得到的结果",
-      "label": "一次正常比较，界面上要看见什么",
-      "title": "一次正常比较，界面上要看见什么？",
-      "lead": "先用 fixtures/c03-nested 在 /diff 完成一次成功比较，立住后续要保护的「上次有效结果」。",
-      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch\"><div data-reveal=\"0\"><h3 style=\"font-size:20px;margin:0 0 6px\">两个可编辑输入区（REQ-020）</h3><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\"><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>Before</span><span>互不串写</span></div><pre><span style=\"display:block\">{</span><span style=\"display:block\">  &quot;user&quot;: { &quot;name&quot;: &quot;Lin&quot;, &quot;age&quot;: 20 },</span><span style=\"display:block\">  &quot;active&quot;: true</span><span style=\"display:block\">}</span></pre></div><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>After</span><span>互不串写</span></div><pre><span style=\"display:block\">{</span><span style=\"display:block\">  &quot;user&quot;: { &quot;name&quot;: &quot;Lin&quot;, &quot;age&quot;: 21 },</span><span style=\"display:block\">  &quot;role&quot;: &quot;student&quot;</span><span style=\"display:block\">}</span></pre></div></div></div><div data-reveal=\"1\" style=\"display:flex;flex-direction:column;justify-content:space-between\"><div><h3 style=\"font-size:20px;margin:0 0 6px\">唯一一张结果合并图（REQ-007）</h3><ul class=\"p-tree ch5-tree\"><li class=\"is-open\"><span class=\"p-path\">user</span><span class=\"ch5-sym is-anc\">= unchanged · 下层有变化</span><ul><li><span class=\"p-path\">name: Lin</span></li><li class=\"is-target\"><span class=\"p-path\">age: 20 → 21</span><span class=\"ch5-sym is-chg\">~ changed</span></li></ul></li><li class=\"is-block\"><span class=\"p-path\">active: true</span><span class=\"ch5-sym is-rem\">− removed</span></li><li class=\"is-allow\"><span class=\"p-path\">role: student</span><span class=\"ch5-sym is-add\">+ added</span></li></ul></div><div class=\"p-bar is-light\" style=\"margin-top:8px;padding:7px 14px;font-size:19px\">当前有效结果：差异数 <b>3</b> · <code>/active</code>、<code>/role</code>、<code>/user/age</code></div></div></div><div class=\"p-bar\" data-reveal=\"2\">独立路由 <code>/diff</code> 在浏览器本地调用 <code>jsonc-parser</code> 与共享包 <code>DiffGraph</code>（<code>REQ-028/029</code>），零修改 <code>/editor</code></div><p class=\"source-note\">状态仅存在内存（REQ-033 未决不写入本地存储）；不复用旧 NotSupported 超限组件</p>",
+      "segment": "任务边界",
+      "label": "30 秒定死双输入切片：改什么、绝不碰什么",
+      "title": "30 秒定死双输入切片：改什么、绝不碰什么？",
+      "lead": "跳过五要素模板复述，直接用架构图和 Non-goals 把 TASK-03 的改动边界与留白线画死",
+      "html": "<div class=\"ch5-arch\" data-reveal=\"0\"><div class=\"ch5-arch-chain\"><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>src/diff/ · 无 React</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.1 差异模型</h3></div><p>路径比较、null 视同缺失与 check-diff</p></div><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>DiffGraph + NodeData</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.2 合并图映射</h3></div><p>保留 removed、可见集与上限</p></div><div class=\"ch5-arch-node is-active\" data-role=\"us\"><div><div class=\"ch5-arch-top\"><span><code>pages/diff + useDiff</code></span><span class=\"ch5-arch-badge\">本节实现</span></div><h3>5.3 双输入与错误</h3></div><p>独立路由、内存态与报错保留</p></div><div class=\"ch5-arch-node is-todo\" data-role=\"ctx\"><div><div class=\"ch5-arch-top\"><span><code>符号定稿 · AC-01~23</code></span><span class=\"ch5-arch-badge\">后续任务</span></div><h3>5.4 摘要 · 筛选 · 验收</h3></div><p>补齐摘要与筛选，走完三端 lint/build</p></div></div><div class=\"ch5-arch-guard\"><b>隔离保护（全程不动）：</b><span><code>parser.ts</code></span> · <span><code>JSONCrackComponent</code></span> · <span><code>pages/editor</code></span> · <span><code>features/editor</code></span> · <span><code>useFile / useJson</code></span></div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch\"><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:10px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">本节只做这三件事</h3><span class=\"p-tag\" data-role=\"ok\">TASK-03 目标</span></div><p style=\"font-size:17.5px;line-height:1.4\">1. 新增独立 <code>pages/diff.tsx</code>、<code>features/diff</code> 与内存态 <code>useDiff.ts</code><br>2. 报错指向出错侧并保留上次有效图（<code>c14/15</code>），首次即错显示空态（<code>c16</code>）<br>3. 传入 <code>SUPPORTED_LIMIT</code>，自建无外链超限提示，全程零外发（<code>AC-20</code>）</p></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"2\" style=\"padding:10px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">明确 Non-goals（绝不做什么）</h3><span class=\"p-tag\" data-role=\"gate\">反加戏防线</span></div><p style=\"font-size:17.5px;line-height:1.4\">• <b>绝不碰单输入与旧弹窗：</b><code>editor.tsx</code>、<code>useFile/useJson</code>、<code>NotSupported.tsx</code> 零改动<br>• <b>绝不抢跑未决项：</b>不做本地持久化（<code>REQ-033</code>）、不做节点详情弹窗（<code>REQ-034</code>）<br>• <b>绝不越章：</b>不做摘要筛选（留 5.4），不写第 6 章 <code>CR-01</code> 提示文案</p></div></div>",
       "steps": [
-        "Before 与 After 双输入",
-        "唯一一张合并结果图",
-        "本地计算且隔离 /editor"
+        "双输入切片在架构中的位置",
+        "本节只做三件事",
+        "明确 Non-goals 绝不做什么"
       ],
       "script": [
-        "【操作提示｜停留课件 p22 第 1 步，指向左侧 Before 与 After 两个输入块；不切窗口】\n\n用熟悉的 c03-nested 在 /diff 页面做一次正常比较：界面上同时有两个可编辑输入区，分别标明 Before 和 After，两边输入互不串写。",
-        "【操作提示｜推进第 2 步，指向右侧唯一合并图与差异数；不切窗口】\n\n比较完成后，屏幕上渲染出唯一的合并图 DiffGraph，差异数为 3，/active、/role 和 /user/age 都在这张图上。这就是我们要守住的“上次有效比较结果”。",
-        "【操作提示｜推进第 3 步，指向底部数据流长条；讲完进入 p23】\n\n顺着调用链看一眼：/diff 路由在浏览器本地调用 jsonc-parser 解析两侧输入，再交给共享包模型和 DiffGraph 更新画布，不把 JSON 发往网络，也不去碰原有 /editor 的代码；状态只留在内存，不私自写进浏览器本地存储。有了这张有效结果图，现在把其中一侧故意改坏。"
+        "【操作提示｜停留课件 p22 第 1 步，指向全章架构图点亮的 5.3 节点；不切窗口】\n\n30 秒把 TASK-03 的边界划清楚，直接看架构图：这次改动落在 apps/www 的独立路由 pages/diff.tsx、features/diff 和内存态 useDiff.ts。",
+        "【操作提示｜推进第 2 步，指向左下角“本节只做这三件事”卡片；不切窗口】\n\n本节只完成三件事：第一，建起双输入独立页面；第二，报错精准指向出错侧并保留上一次有效结果图，刚打开首次即错时显示空状态；第三，从 constants/graph.ts 传入 SUPPORTED_LIMIT，做出无外链的超限提示，全程本地计算不发往网络。",
+        "【操作提示｜推进第 3 步，指向右下角“明确 Non-goals”卡片；讲完进入 p23】\n\n比做什么更重要的是写死绝不做什么：editor.tsx、单输入状态和带外链的 NotSupported.tsx 一行不碰；REQ-033 本地持久化、REQ-034 节点详情弹窗不抢跑；摘要筛选留到 5.4，CR-01 提示文案留到第 6 章。边界定了，我们先看如果不写这些约束会怎样。"
       ],
       "teaching": [],
       "source": "index.html#p22",
@@ -54,41 +55,59 @@ window.lesson = {
     },
     {
       "id": "p23",
-      "segment": "已经得到的结果",
-      "label": "一边输入错了，已有结果该怎么办",
-      "title": "一边输入错了，已有结果该怎么办？",
-      "lead": "成功比较一次后，把 Before 换成非法 JSON（c14-invalid-before），对照两种处理方式。",
-      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:center\" data-reveal=\"0\"><div class=\"p-code ch5-code is-err\"><div class=\"p-code-head\"><span>Before · c14-invalid-before.before.json</span><span>对象未闭合</span></div><pre><span class=\"del\">{&quot;user&quot;: {&quot;name&quot;: &quot;Lin&quot;</span></pre></div><div class=\"p-bar is-light\" style=\"padding:10px 16px;font-size:19px\">After 仍为合法 <code>c03-nested.after.json</code>；此时上一轮已有 3 处差异结果</div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch\"><div class=\"p-box is-dashed\" data-role=\"gate\" data-reveal=\"1\" style=\"padding:14px 18px;display:flex;flex-direction:column;justify-content:center\"><div class=\"p-head\"><h3>冲掉已有结果</h3><span class=\"p-tag\" data-role=\"gate\">✗ 违反规格</span></div><p style=\"font-size:19.5px;color:#A8350F\">画布被清空成空白状态，上一轮算出的合并图与差异数全部丢失</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"2\" style=\"padding:12px 16px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">错误提示与上次结果分开</h3><span class=\"p-tag\" data-role=\"ok\">✓ REQ-021 / 022</span></div><p style=\"font-size:18.5px;margin-bottom:6px\">1. 错误提示明确指向 <b>Before</b>（不连坐 After）</p><p style=\"font-size:18.5px\">2. 上次成功的<b>合并图与差异数 3</b> 原样保留（<code>AC-14</code>）</p></div></div><p class=\"source-note\">非法输入素材：docs/specs/fixtures/c14-invalid-before.before.json</p>",
+      "segment": "对照实验",
+      "label": "放手让 AI「加个 Diff 页面」，会抽到什么卡",
+      "title": "放手让 AI「加个 Diff 页面」，会抽到什么卡？",
+      "lead": "在独立临时分支 exp/vibe-diff-control 用新手常见的松散 Prompt 实跑一次，和守边界做法正面对照",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1.05fr;gap:16px;align-items:stretch\"><div style=\"display:flex;flex-direction:column;gap:8px;min-width:0\" data-reveal=\"0\"><div class=\"p-code ch5-code is-err\"><div class=\"p-code-head\"><span>对照组 A · 临时分支 exp/vibe-diff-control</span><span>放手 Vibe 抽卡</span></div><pre><span style=\"display:block\">帮我在 JSON Crack 网页版加一个</span><span style=\"display:block\">JSON Diff 对比功能，支持同时</span><span style=\"display:block\">输入两份 JSON 看增删改，输入</span><span style=\"display:block\">报错时不要崩，做完顺便检查下</span></pre></div><div class=\"p-box is-soft\" data-role=\"gate\" style=\"padding:10px 14px\"><p style=\"font-size:17px;line-height:1.38\"><b>典型特征：</b>只说愿望，不给文件落点、不写禁区、不给错误状态反例，把规则决定权全交给模型猜</p></div></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between\"><div><div class=\"p-head\"><h3 style=\"font-size:21px\">实验组 B · 主功能分支守边界做法</h3><span class=\"p-tag\" data-role=\"ok\">SDD 委托</span></div><ul class=\"ch5-mini-list\" style=\"margin-top:8px;gap:8px\"><li><b>指准入口：</b>先读 <code>TASKS.md §3</code>、<code>PLAN.md §3</code> 与既有共享包</li><li><b>锁死禁区：</b>六文件 + <code>NotSupported.tsx</code> 禁改，仅内存态 <code>useDiff</code></li><li><b>写死 Non-goals：</b>不做持久化、节点详情、摘要筛选与 <code>CR-01</code></li><li><b>给边界反例：</b><code>c14/15</code> 报错留旧图，<code>c16</code> 首次即错显示空态</li></ul></div><p style=\"font-size:16.5px;color:#11652F;margin:8px 0 0\">重点比较的不是「能不能跑起来」，而是<b>改动边界与极端状态是否可控</b></p></div></div><div class=\"p-bar\" data-reveal=\"2\">盯紧四条对照指标：<b>单输入禁区有没有被碰 · 超限有没有带外链 · 出错是否清空旧图 · 有没有加 Plan 外功能</b></div>",
       "steps": [
-        "把 Before 改成非法 JSON",
-        "错误做法：清空已有结果",
-        "规格要求：报错与保留结果分开"
+        "对照组 A：临时分支松散 Prompt",
+        "实验组 B：守边界委托做法",
+        "盯紧四条对照指标"
       ],
       "script": [
-        "【操作提示｜停留课件 p23 第 1 步，指向顶部出错的 Before 输入框；停顿两秒】\n\n现在把 Before 换成素材 c14-invalid-before 里的未闭合 JSON，After 保持合法。想一想，刚才已经画出来的那张合并图该怎么处理？",
-        "【操作提示｜推进第 2 步，指向左下角错误做法卡片；不切窗口】\n\n如果一遇到解析报错就把画布清空成空白态，用户刚看了一半的对比结果瞬间就没了，想对照着修输入都没法看。",
-        "【操作提示｜推进第 3 步，指向右下角规格要求卡片；讲完进入 p24】\n\n按已批准的 REQ-021 和 REQ-022，错误提示要明确指向出错的 Before，同时上一次成功比较的合并图与差异数 3 必须继续保留在界面上。错误状态和上次有效结果是两份独立状态，报错不能冲掉已有结果。"
+        "【操作提示｜停留课件 p23 第 1 步，指向左侧对照组 A 卡片，点开“复现：临时分支抽卡对照实验”弹窗展示命令后收起；不切窗口】\n\n很多人觉得“我跟 AI 说清楚我想干嘛就行了，写那么多规格和禁区是不是太繁琐”。我们直接在仓库开一个临时分支 exp/vibe-diff-control，拿一条新手最常发的松散指令实跑对比：帮我在 JSON Crack 网页版加个 JSON Diff 对比功能，支持输入两份 JSON 看增删改，报错时别崩。",
+        "【操作提示｜推进第 2 步，指向右侧实验组 B 卡片；不切窗口】\n\n右边则是我们主功能分支的做法：不靠对话里长篇大论，而是指准 TASKS.md 与 PLAN.md 入口，锁死六文件和 NotSupported.tsx 禁区，写清 Non-goals，并且只补上 c14 留旧图、c16 首次空态两个关键反例。",
+        "【操作提示｜推进第 3 步，指向底部深色观察指标条；讲完进入 p24】\n\n注意看，评价两组差距看的不是界面能不能点开，而是这四条硬指标：单输入禁区有没有被碰、超限提示有没有带外部链接、出错时是不是清空了旧图、有没有趁机塞进 Plan 外的功能。"
       ],
+      "repro": {
+        "label": "复现：临时分支抽卡对照实验",
+        "steps": [
+          {
+            "text": "在 JSON Crack 仓库从 5.2 检查点开出临时隔离分支，专门跑松散 Prompt 对照实验",
+            "code": "git checkout -b exp/vibe-diff-control"
+          },
+          {
+            "text": "在新会话发送对照 Prompt 后，用改动统计和关键字检索核对是否触碰禁区或引入外链",
+            "code": "git diff --stat && git status --short --untracked-files=all"
+          },
+          {
+            "text": "记录对照结果后切回主功能分支并清理临时分支，保证主线干净",
+            "code": "git checkout - && git branch -D exp/vibe-diff-control"
+          }
+        ],
+        "note": "对照实验只在临时分支跑，绝不污染第 5 章主功能分支"
+      },
       "teaching": [],
       "source": "index.html#p23",
       "seconds": 90
     },
     {
       "id": "p24",
-      "segment": "已经得到的结果",
-      "label": "双输入与错误恢复，还要核对哪些场景",
-      "title": "双输入与错误恢复，还要核对哪些场景？",
-      "lead": "除 AC-14（Before 出错）外，TASK-03 还要走通其余报错、超限提示、网络本地性与恢复路径。",
-      "html": "<div class=\"p-grid\" style=\"--n:2;gap:12px 18px\"><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"0\" style=\"padding:12px 16px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">首次打开即输入非法 JSON</h3><span class=\"p-tag\" data-role=\"ctx\">AC-16</span></div><p style=\"font-size:18.5px\">尚无历史结果可留，必须显示<b>空状态</b>与指向出错侧的提示，不显示合并图（<code>c16</code>）</p></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"0\" style=\"padding:12px 16px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">After 侧单独出错</h3><span class=\"p-tag\" data-role=\"ctx\">AC-15</span></div><p style=\"font-size:18.5px\">错误提示精准指向 <b>After</b>，绝不能同时把合法的 Before 也标成出错方（<code>c15</code>）</p></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\" style=\"padding:12px 16px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">无外链超限提示与恢复刷新</h3><span class=\"p-tag\" data-role=\"tool\">AC-17/18</span></div><p style=\"font-size:18.5px\">传入 <code>SUPPORTED_LIMIT</code>，超限只提示图太大、<b>禁现外部链接</b>；改回合法后刷新</p></div><div class=\"p-box\" data-role=\"us\" data-reveal=\"2\" style=\"padding:12px 16px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">网络零外发与 5.4 分工</h3><span class=\"p-tag\" data-role=\"us\">AC-20</span></div><p style=\"font-size:18.5px\">Network 面板核对 JSON 内容零外发；摘要、筛选、360px 与 <code>AC-23</code> 留给 <b>5.4</b></p></div></div>",
+      "segment": "对照实验",
+      "label": "实跑对照：放手做 vs 守边界，差别出在哪",
+      "title": "实跑对照：放手做 vs 守边界，差别出在哪？",
+      "lead": "对照实验关注四个结构性分叉点，从文件改动面到极端交互逐项看清放手抽卡为什么不敢合入",
+      "html": "<div class=\"p-grid\" style=\"--n:2;gap:12px 16px\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">① 改动范围与单输入禁区</h3><span class=\"p-tag\" data-role=\"gate\">易连带伤旧链</span></div><p style=\"font-size:17.5px;line-height:1.38\"><b>放手做常见风险：</b>顺手改 <code>editor.tsx</code> 或 <code>useJson.ts</code>，或装新 diff 依赖<br><b>守边界硬要求：</b>只增 <code>/diff</code> 路由与 <code>useDiff</code>，六文件零改动</p></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">② 超限提示与外部链接</h3><span class=\"p-tag\" data-role=\"gate\">易踩复用坑</span></div><p style=\"font-size:17.5px;line-height:1.38\"><b>放手做常见风险：</b>图省事直接复用原 <code>NotSupported.tsx</code>，把外链带进新页面<br><b>守边界硬要求：</b>自建无外链提示框，显式传入 <code>SUPPORTED_LIMIT</code></p></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">③ 报错保留与首次即错空态</h3><span class=\"p-tag\" data-role=\"tool\">易混淆两态</span></div><p style=\"font-size:17.5px;line-height:1.38\"><b>放手做常见风险：</b>要么解析一报错就清空旧图，要么首开报错也塞假示例<br><b>守边界硬要求：</b>错误态与上次有效结果分离（<code>c14/15</code> 留旧图、<code>c16</code> 空态）</p></div><div class=\"p-box\" data-role=\"agent\" data-reveal=\"1\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">④ Plan 外加戏与未决项</h3><span class=\"p-tag\" data-role=\"agent\">易顺手做满</span></div><p style=\"font-size:17.5px;line-height:1.38\"><b>放手做常见风险：</b>热心加上 localStorage 缓存、分享按钮或自造状态样式<br><b>守边界硬要求：</b>守住 <code>Non-goals</code>，未决项留白，不把无关改动混进切片</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">本页四项对照的实跑 <code>git diff --stat</code> 与画面截取，待临时分支录制实跑后现场对照填入</div>",
       "steps": [
-        "首次即错与 After 出错",
-        "无外链超限与恢复刷新",
-        "网络本地性与 5.4 分工"
+        "改动面与禁区、超限外链对比",
+        "报错保留与 Plan 外加戏对比",
+        "结合临时分支实跑结果对照"
       ],
       "script": [
-        "【操作提示｜停留课件 p24 第 1 步，指向左上和右上两张错误场景卡；不切窗口】\n\n除了 AC-14 这条 Before 出错，还要核对另外两条错误路径：用 c16 验证刚打开页面、从未成功比较过就输入非法 JSON 时，没有历史结果可留，必须显示空状态并标明出错侧；反过来用 c15 只把 After 改坏时，错误提示只能指向 After，不能连带把 Before 也标错。",
-        "【操作提示｜推进第 2 步，指向左下角超限提示与恢复卡片；不切窗口】\n\n同时按 TASK-03 把常量 SUPPORTED_LIMIT 传给共享包，并用 c17 和 c18 核对超限提示框本身：超限时必须使用自建的无外链提示组件，绝不能出现外部产品升级链接；非法输入改回合法后，结果还要能立即刷新恢复。",
-        "【操作提示｜推进第 3 步，指向右下角网络与阶段边界卡；讲完进入 p25】\n\n最后打开 Network 面板确认比对全程没有发出 JSON 内容。至于差异摘要面板、「只看变化」开关、状态符号最终样式、360px 窄窗和单输入链路回归，统一留给 5.4 收尾。"
+        "【操作提示｜停留课件 p24 第 1 步，指向第一排“改动范围与单输入禁区”和“超限提示与外部链接”两张卡片；不切窗口】\n\n结合临时分支实跑，看前两个结构性分叉。第一是改动面：不写禁区时，Agent 很容易直接去改 editor.tsx 或 useJson.ts，把单输入和双输入揉在一起；第二是超限提示：它检索仓库发现现成的 NotSupported.tsx 就会顺手复用，连带着把原产品的外部升级链接带进新页面。",
+        "【操作提示｜推进第 2 步，指向第二排“报错保留与首次即错空态”和“Plan 外加戏与未决项”两张卡片；不切窗口】\n\n再看后两个分叉。第三是状态分离：松散指令下，模型常把报错和结果写进同一个状态，要么一报错就清空旧图，要么刚打开报错却留着一份假示例；第四是热心加戏：模型常顺手给你加上 localStorage 持久化甚至分享按钮，这些全是不在当前计划里的未决项。",
+        "【操作提示｜推进第 3 步，指向底部浅色说明条；讲完进入 p25】\n\n正式录制实跑完临时分支后，我们会把两组真实的 git diff --stat 和页面画面直接摆在屏幕上对照，看完就能明白“能跑起来”和“敢合入主干”之间差了多少。"
       ],
       "teaching": [],
       "source": "index.html#p24",
@@ -96,20 +115,20 @@ window.lesson = {
     },
     {
       "id": "p25",
-      "segment": "怎样发出请求",
-      "label": "怎样接入双输入，又不污染单输入链路",
-      "title": "怎样接入双输入，又不污染单输入链路？",
-      "lead": "在 apps/www 新增独立 /diff 路由与内存态 useDiff，严禁碰 editor 链路与 NotSupported。",
-      "html": "<div class=\"ch5-arch\" data-reveal=\"0\"><div class=\"ch5-arch-chain\"><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>src/diff/ · 无 React</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.1 差异模型</h3></div><p>路径比较、null 视同缺失与 check-diff</p></div><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>DiffGraph + NodeData</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.2 合并图映射</h3></div><p>保留 removed、可见集与上限</p></div><div class=\"ch5-arch-node is-active\" data-role=\"us\"><div><div class=\"ch5-arch-top\"><span><code>pages/diff + useDiff</code></span><span class=\"ch5-arch-badge\">本节实现</span></div><h3>5.3 双输入与错误</h3></div><p>独立路由、内存态与报错保留</p></div><div class=\"ch5-arch-node is-todo\" data-role=\"ctx\"><div><div class=\"ch5-arch-top\"><span><code>符号定稿 · AC-01~23</code></span><span class=\"ch5-arch-badge\">后续任务</span></div><h3>5.4 摘要 · 筛选 · 验收</h3></div><p>补齐摘要与筛选，走完三端 lint/build</p></div></div><div class=\"ch5-arch-guard\"><b>隔离保护（全程不动）：</b><span><code>parser.ts</code></span> · <span><code>JSONCrackComponent</code></span> · <span><code>pages/editor</code></span> · <span><code>features/editor</code></span> · <span><code>useFile / useJson</code></span></div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch\"><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\" style=\"padding:10px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">www 构建 + /diff 实操走查</h3><span class=\"p-tag\" data-role=\"ctx\">怎么验</span></div><p style=\"font-size:18px;line-height:1.4\">跑通 <code>www lint / build</code>，起 <code>dev:www</code> 走查 <code>AC-14~18</code>、<code>AC-20</code> 与恢复刷新，查禁区零改动</p></div><div class=\"p-box\" data-role=\"agent\" data-reveal=\"2\" style=\"padding:10px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">独立路由、禁区与未决边界</h3><span class=\"p-tag\" data-role=\"agent\">怎么派</span></div><p style=\"font-size:18px;line-height:1.4\">仅内存保存 <code>useDiff</code>（<code>REQ-033</code> 不持久化），不绑节点详情；旧结果提示文案属第 6 章 <code>CR-01</code></p></div></div><div class=\"ch5-foot-dock\" data-reveal=\"2\"><div class=\"p-bar is-light\" style=\"font-size:18px;padding:7px 14px\">本节只落独立 /diff 路由、双输入报错与无外链超限，摘要筛选与符号定稿留给 5.4</div><details class=\"p-pop\"><summary>查看请求要素参考</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>TASK-03 Prompt 书写要素（完整短 Prompt 示例见 p26）</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div class=\"ch5-el-grid\"><div class=\"ch5-el-card\" data-role=\"ctx\"><div class=\"ch5-el-top\"><h4>① 规格入口与前置依赖</h4><span class=\"p-chip\" data-role=\"ctx\">指准入口</span></div><p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code> 的 <code>TASK-03</code>、全程禁区与 <code>PLAN.md §3</code>，要求复用共享包模型与 <code>DiffGraph</code>，并自查 <code>c03</code>、<code>c14</code>–<code>c18</code></p><p><b>为什么：</b>在 5.1–5.2 共享包成果上接入网页端，指准入口比贴长篇规则省上下文，也避免口径漂移</p></div><div class=\"ch5-el-card\" data-role=\"us\"><div class=\"ch5-el-top\"><h4>② 独立路由与单输入禁区</h4><span class=\"p-chip\" data-role=\"us\">锁死范围</span></div><p><b>写什么：</b>只增 <code>pages/diff.tsx</code>、<code>features/diff/**</code>、内存态 <code>useDiff.ts</code> 与 <code>Navbar.tsx</code> 入口；禁改 <code>pages/editor</code>、<code>features/editor</code>、<code>useFile/useJson</code>、<code>parser.ts</code>、<code>JSONCrackComponent</code> 与 <code>NotSupported.tsx</code></p><p><b>为什么：</b>原有单输入编辑链路强耦合，锁死独立路由与文件禁区才能保证 <code>/editor</code> 零回归风险</p></div><div class=\"ch5-el-card\" data-role=\"agent\"><div class=\"ch5-el-top\"><h4>③ 报错保留与未决留白</h4><span class=\"p-chip\" data-role=\"agent\">划清边界</span></div><p><b>写什么：</b>写清报错与上次结果分状态保存（<code>c14/c15</code> 保留旧图、<code>c16</code> 首次即错显空态）；不做 <code>REQ-033</code> 持久化、<code>REQ-034</code> 节点详情与第 6 章 <code>CR-01</code></p><p><b>为什么：</b>防止单侧出错冲掉旧图或首次误摆假图，也防止 Agent 提前把未决项和下章需求写进来</p></div><div class=\"ch5-el-card\" data-role=\"gate\"><div class=\"ch5-el-top\"><h4>④ 超限传参与无外链约束</h4><span class=\"p-chip\" data-role=\"gate\">防复用坑</span></div><p><b>写什么：</b>从 <code>constants/graph.ts</code> 取 <code>SUPPORTED_LIMIT</code> 传入映射与 <code>DiffGraph</code>，自建无外链超限提示（不复用 <code>NotSupported.tsx</code>），比对全程本地零外发</p><p><b>为什么：</b>旧 <code>NotSupported.tsx</code> 带外部升级链接违反规格，且参数由网页端传入才能保持共享包解耦</p></div><div class=\"ch5-el-card is-wide\" data-role=\"ok\"><div class=\"ch5-el-top\"><h4>⑤ 本地走查构建与回报证据</h4><span class=\"p-chip\" data-role=\"ok\">定死收口</span></div><p><b>写什么：</b>跑通 <code>pnpm --filter www lint</code> 与 <code>build</code>，在 <code>dev:www</code> 逐条走查 <code>AC-14</code>–<code>18</code>、<code>AC-20</code> 与恢复刷新，回报 <code>git diff --stat</code> 与实测结果</p><p><b>为什么：</b>把「双输入完成」落到报错归属、旧图保留、网络零外发与禁区零改动证据上，直接衔接 <code>p27</code> 核对</p></div></div><p class=\"ch5-el-foot\">以上五项是组织 TASK-03 请求的书写要素，按自己仓库的文档章节号调整即可；具体发出的完整短 Prompt 原文见下一页 <code>p26</code></p></div></details></div>",
+      "segment": "对照实验",
+      "label": "不想靠运气抽卡，真正管用的约束是什么",
+      "title": "不想靠运气抽卡，真正管用的约束是什么？",
+      "lead": "反抽卡不是把 Prompt 写到两千字、事无巨细指挥每一行代码，而是抓准三个决定输出可控性的杠杆",
+      "html": "<div class=\"p-flow\" style=\"--n:3\"><div class=\"p-node\" data-role=\"us\" data-reveal=\"0\"><span class=\"p-num\">01</span><h3>锁契约，不锁写法</h3><p>定死状态分离、只读边界与禁改文件；组件怎么拆留给 Agent 发挥</p></div><div class=\"p-node\" data-role=\"gate\" data-reveal=\"1\"><span class=\"p-num\">02</span><h3>显式写 Non-goals</h3><p>告诉它「绝不做什么」比只说「要做什么」更能拦住热心加戏</p></div><div class=\"p-node\" data-role=\"ok\" data-reveal=\"2\"><span class=\"p-num\">03</span><h3>给最小边界反例</h3><p>贴 <code>c14</code> 留旧图与 <code>c16</code> 空态，比写「做好错误处理」稳十倍</p></div></div><div class=\"p-bar\" data-reveal=\"2\">反抽卡三件套：<b>可验证契约 + 显式 Non-goals + 边界反例</b>，用仓库文档兜底而非对话堆字数</div>",
       "steps": [
-        "独立路由与内存态隔离",
-        "www 构建与 AC-14~18/20 走查",
-        "禁区清单与第 6 章边界"
+        "01 锁契约不锁写法",
+        "02 显式写 Non-goals",
+        "03 给最小边界反例与总结"
       ],
       "script": [
-        "【操作提示｜停留课件 p25 第 1 步，指向架构图点亮的 5.3 节点与底部隔离带；不切窗口】\n\n看架构图里的隔离关键点：网页版原有的 useJson、useFile、TextEditor、GraphView 和 widget 强耦合在一起。所以我们在 apps/www 新增独立路由 pages/diff.tsx、features/diff 目录、导航链接和内存态 useDiff.ts，六文件禁止改动清单连同 NotSupported.tsx 一行不碰。",
-        "【操作提示｜推进第 2 步，指向左下角验证卡片；不切窗口】\n\n验证时先在 dev:www 本地服务下按 AC-14 到 AC-18 以及 AC-20 逐条走查正常比较、两类出错保留、首次空状态、恢复刷新与无外链超限提示，核对禁区文件零改动，再跑通 www 包的 lint 和 build。",
-        "【操作提示｜推进第 3 步，指向右下角卡片并点开「查看请求要素参考」弹窗，扫过重点要素后收起；讲完进入 p26】\n\n组织 TASK-03 的请求同样沿用五要素结构，本节要额外写死两条边界和一条防坑约束：一是报错状态和上次有效结果分开保存，首次即错显示空状态；二是守住未决与下章边界，不做 REQ-033 本地持久化、REQ-034 节点详情弹窗，也不提前做第 6 章的 CR-01 提示文案；三是上限从 constants/graph.ts 传入 SUPPORTED_LIMIT，自建无外链超限提示，绝不复用带外部链接的 NotSupported.tsx，且比对全程本地零外发。具体的完整短 Prompt，我们下一页看。"
+        "【操作提示｜停留课件 p25 第 1 步，指向流程第 1 节点“锁契约，不锁写法”；不切窗口】\n\n从对照实验里抽离出真正管用的反抽卡做法，一共三条。第一，锁契约，不锁写法：告诉 Agent 错误状态和有效结果必须分离、禁区文件不能碰，但组件拆几个文件、函数叫什么名字交给它自己决定，别把 Prompt 写成逐行伪代码。",
+        "【操作提示｜推进第 2 步，指向流程第 2 节点“显式写 Non-goals”；不切窗口】\n\n第二，显式写 Non-goals：AI 有极强的“顺手做好”倾向，只说要做什么远远不够，把“不做持久化、不做节点详情、不改单输入”明文写进禁止清单，才能真正按住它不加戏。",
+        "【操作提示｜推进第 3 步，指向流程第 3 节点“给最小边界反例”与底部结论条；讲完进入 p26】\n\n第三，给最小边界反例：与其写十句“请妥善处理各种异常输入”，不如直接给 c14 出错留旧图和 c16 首次空态这两个反例，模型立刻知道边界在哪里。把这三招用进真实请求，我们进入实操。"
       ],
       "teaching": [],
       "source": "index.html#p25",
@@ -117,11 +136,11 @@ window.lesson = {
     },
     {
       "id": "p26",
-      "segment": "怎样发出请求",
-      "label": "当前副本对得上起点吗？请求该怎么发出",
-      "title": "当前副本对得上起点吗？请求该怎么发出？",
+      "segment": "救场与落地",
+      "label": "发出 TASK-03：怎样盯着它不跑偏",
+      "title": "发出 TASK-03：怎样盯着它不跑偏？",
       "lead": "本页在正式录制演练后按真实运行结果补充",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">实操页占位：正式录制时在 5.2 分支基础上发出 TASK-03 独立 /diff 路由请求</div>",
+      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">实操页占位：正式录制时在 5.2 检查点上发出带 Non-goals 的 TASK-03 请求，重点观察是否先读规格与禁区清单</div>",
       "steps": [
         "待录制演练后补充"
       ],
@@ -134,11 +153,11 @@ window.lesson = {
     },
     {
       "id": "p27",
-      "segment": "完成边界",
-      "label": "怎样判断双输入和错误路径做到了完成边界",
-      "title": "怎样判断双输入和错误路径做到了完成边界？",
+      "segment": "救场与落地",
+      "label": "核对 /diff 落地：报错保留、首次空态与禁区零改动",
+      "title": "核对 /diff 落地：报错保留、首次空态与禁区零改动？",
       "lead": "本页在正式录制演练后按真实运行结果补充",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">实操页占位：正式录制时在 /diff 走查 AC-14~18、AC-20 与禁区零改动核对</div>",
+      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">实操页占位：正式录制时在 dev:www 走查 AC-14~18、AC-20、www lint/build 与 git diff --stat</div>",
       "steps": [
         "待录制演练后补充"
       ],
@@ -151,20 +170,20 @@ window.lesson = {
     },
     {
       "id": "p28",
-      "segment": "完成边界",
-      "label": "出错保留结果，要看哪两项页面证据",
-      "title": "出错保留结果，要看哪两项页面证据？",
-      "lead": "单侧输入非法时，必须同时在页面上亲眼核实错误归属与历史结果保留（AC-14 / AC-15）。",
-      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:20px 22px\"><div class=\"p-head\"><h3>证据一：错误归属准确</h3><span class=\"p-tag\" data-role=\"gate\">看报错框</span></div><p style=\"font-size:19.5px\">分别改坏 Before 与 After（<code>c14 / c15</code>），确认提示只指向出错那一侧，不误报对侧</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:20px 22px\"><div class=\"p-head\"><h3>证据二：上次结果仍在</h3><span class=\"p-tag\" data-role=\"ok\">看结果图</span></div><p style=\"font-size:19.5px\">用 <code>c03</code> 比出 3 处差异后再改坏一侧，确认合并图与差异数 <b>3</b> 依然显示在画面上</p></div></div><div class=\"p-bar\" data-reveal=\"2\">只看 Agent 回复或只跑一次合法输入，不足以证明错误恢复符合验收</div>",
+      "segment": "救场与落地",
+      "label": "写到一半跑偏或绕弯，怎么第一时间识破",
+      "title": "写到一半跑偏或绕弯，怎么第一时间识破？",
+      "lead": "工程失控很少在最后一步才发生，多数早在中途就露出了两个明显信号，看到就该立刻叫停",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">信号一 · Plan 外蔓延</h3><span class=\"p-tag\" data-role=\"gate\">热心加戏</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4\"><p style=\"margin:0\"><b>典型表现：</b>顺手美化无关页面、塞进 localStorage 历史、改写 <code>editor.tsx</code></p><p style=\"margin:0\"><b>核对抓手：</b>扫一眼 <code>git diff --stat</code> 与 <code>git status</code>，只要出现白名单外的文件或新增依赖，立刻打断</p></div></div><div class=\"p-box\" data-role=\"agent\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">信号二 · XY 绕弯</h3><span class=\"p-tag\" data-role=\"agent\">治标埋雷</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4\"><p style=\"margin:0\"><b>典型表现：</b><code>useDiff</code> 状态没分离，却去改共享包 <code>DiffGraph</code> 或加硬编码延迟兜底</p><p style=\"margin:0\"><b>核对抓手：</b>一旦听到 Agent 解释「为了绕过某问题额外加了一层兼容」，说明它在修手段而非修根因</p></div></div></div><div class=\"p-bar\" data-reveal=\"2\">看到跑偏或绕弯信号<b>当场打断</b>，绝不等它改完十几份文件再回头收拾</div>",
       "steps": [
-        "核对错误提示归属",
-        "核对上次合并图未丢失",
-        "拒绝只看口头完成汇报"
+        "识破信号一：Plan 外蔓延",
+        "识破信号二：XY 绕弯",
+        "看到苗头当场打断"
       ],
       "script": [
-        "【操作提示｜停留课件 p28 第 1 步，指向左侧错误归属证据卡；停顿两秒】\n\n双输入接好后，判断一下：单侧输入非法时，究竟要看哪两项页面证据才能确认错误恢复达标？第一项是错误归属——用 c14 和 c15 分别改坏 Before 和 After，亲眼看到报错精准指向出错的那一侧。",
-        "【操作提示｜推进第 2 步，指向右侧历史结果保留证据卡；不切窗口】\n\n第二项是历史结果保留——必须先用 c03 完成一次成功比较，再改坏一侧输入，确认刚才那张合并图和差异数 3 依然稳稳停在画面上，没有退回空状态。",
-        "【操作提示｜推进第 3 步，指向底部结论条；讲完进入 p29】\n\n如果只听 Agent 口头汇报“已处理错误”，或者只在网页上测了一次合法输入，都不足以签收这个任务。"
+        "【操作提示｜停留课件 p28 第 1 步，指向左侧“信号一 · Plan 外蔓延”卡片；不切窗口】\n\n就算事前写了约束，编码中途依然可能跑偏。不要等 Agent 全部干完再看，运行过程中盯紧两个信号。第一个信号叫 Plan 外蔓延，也就是热心加戏：比如它开始顺手美化无关界面、加本地存储、或者碰了 editor.tsx。扫一眼 git diff --stat 和 git status，只要出现白名单以外的文件或新依赖，立刻打断。",
+        "【操作提示｜推进第 2 步，指向右侧“信号二 · XY 绕弯”卡片；不切窗口】\n\n第二个信号更隐蔽，叫 XY 绕弯：比如网页端报错保留没接好，它不去修 useDiff 的状态分离，反过来跑去改共享包 DiffGraph 或者加一段延迟定时器硬凑。只要你在思考输出里看到它说“为了绕过某某问题，我额外加了一层兼容”，就说明它在用歪招掩盖根因。",
+        "【操作提示｜推进第 3 步，指向底部结论条；讲完进入 p29】\n\n发现这两个信号，当场按停，绝对不要指望它“再多跑两步自己就会改回来”。"
       ],
       "teaching": [],
       "source": "index.html#p28",
@@ -172,20 +191,20 @@ window.lesson = {
     },
     {
       "id": "p29",
-      "segment": "自检与交接",
-      "label": "首次打开就输入非法 JSON，哪种做法对",
-      "title": "首次打开就输入非法 JSON，哪种做法对？",
-      "lead": "刚打开页面、从未成功比较过，一侧输入就是非法 JSON（c16），先判断界面该如何表现。",
-      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先自己判断，再看参考结论</span><div class=\"ch5-quiz-grid\"><div class=\"ch5-qcard\"><div class=\"ch5-qcard-head\"><span class=\"ch5-qcard-num\">1</span><p class=\"ch5-qcard-say\">界面上展示一份默认示例图或之前残留的旧比较结果</p></div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 做法不对</span><div class=\"ch5-qcard-ans\" data-role=\"gate\" data-reveal=\"1\">不对。从未成功比较过就没有历史结果，摆出任何比较图都会误导用户</div></div><div class=\"ch5-qcard\"><div class=\"ch5-qcard-head\"><span class=\"ch5-qcard-num\">2</span><p class=\"ch5-qcard-say\">界面显示空状态，并给出明确指向出错侧的错误提示</p></div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 做法正确</span><div class=\"ch5-qcard-ans\" data-role=\"ok\" data-reveal=\"2\">对。「首次即错」与「成功后再出错」前提不同，无历史结果时必须显示空状态（AC-16）</div></div></div>",
+      "segment": "救场与落地",
+      "label": "真的翻车了怎么救？原地修，还是直接回退重来",
+      "title": "真的翻车了怎么救？原地修，还是直接回退重来？",
+      "lead": "新手最大的沉没成本陷阱是「舍不得删 AI 刚写完的代码」，结果在错架构上连补五轮越修越烂",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">满足三条件 · 原地纠偏</h3><span class=\"p-tag\" data-role=\"tool\">限 1–2 轮</span></div><ul class=\"ch5-mini-list\" style=\"margin-top:8px;gap:8px\"><li>文件落点与状态架构都对，禁区一行未碰</li><li>只是漏了 1–2 个边界条件（例如首次即错没清图）</li><li>给出精准输入与期望现象，限 1–2 轮修完并复验</li></ul></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">踩中任一条 · 果断回退重来</h3><span class=\"p-tag\" data-role=\"gate\">git restore</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4\"><p style=\"margin:0\"><b>何时直接放弃：</b>碰了禁区、状态搅成一团，或连补两轮出现「修 A 坏 B」</p><p style=\"margin:0\"><b>正确救场动作：</b>用 <code>git restore</code> / 清理未跟踪文件回到 5.2 检查点，把刚刚踩到的坑写成 2 句约束，新开干净会话重跑</p></div></div></div><div class=\"p-bar\" data-reveal=\"2\">记住：<b>AI 吐出来的代码不值钱，干净的 Git 检查点与补齐后的约束才值钱</b></div>",
       "steps": [
-        "暂停比较两种表现",
-        "表现一为什么错",
-        "表现二为什么对"
+        "什么时候适合原地纠偏",
+        "什么时候果断回检查点重来",
+        "AI 代码不值钱，检查点才值钱"
       ],
       "script": [
-        "【操作提示｜停留课件 p29 第 1 步，指向暂停提示与两张做法卡；停顿三秒】\n\n换一个边界情境：刚打开 /diff 页面、一次成功比较都还没有过，用户一上来就在 Before 填了 c16 里的非法 JSON。下面两种界面表现哪一种对？",
-        "【操作提示｜推进第 2 步，指向左侧卡片盖章与解析；不切窗口】\n\n做法一在画布上展示一份默认示例或上次残留的旧图。从未成功比较过却摆出一张比较结果，会直接误导用户以为当前输入比出了这张图。",
-        "【操作提示｜推进第 3 步，指向右侧卡片盖章与解析；讲完进入 p30】\n\n做法二展示空状态，同时给出指向 Before 的错误提示。“首次即错”没有历史结果可留，必须和“成功后再出错”严格区分开。"
+        "【操作提示｜停留课件 p29 第 1 步，指向左侧“原地纠偏”卡片；不切窗口】\n\n发现问题或者真的翻车之后，最难的决定是：继续在当前代码上修，还是直接清空重来？新手最容易掉进沉没成本陷阱，看着 AI 已经写了五百行，总想“再补两句应该能修好”。看清楚左侧的适用条件：只有当文件落点正确、禁区一行没碰、只是漏了一两个边界判断时，才给精准复现路径原地修，而且最多只给一两轮机会。",
+        "【操作提示｜推进第 2 步，指向右侧“果断回退重来”卡片；不切窗口】\n\n一旦踩中右边任何一条——比如碰了禁区、状态流已经搅成一团，或者连补两轮出现修 A 坏 B 的情况，就必须果断止损：用 git restore 和清理未跟踪文件回到 5.2 的干净检查点。把刚才踩出来的坑补成两句新约束，新开一条干净会话重跑，往往两分钟就出干净代码，比在烂代码上修半小时快得多。",
+        "【操作提示｜推进第 3 步，指向底部深色结论条；讲完进入 p30】\n\n记住这句话：AI 生成出来的代码一文不值，真正值钱的是手里干净的 Git 检查点和不断补齐的约束。"
       ],
       "teaching": [],
       "source": "index.html#p29",
@@ -196,17 +215,17 @@ window.lesson = {
       "segment": "自检与交接",
       "label": "带着什么进入 5.4",
       "title": "带着什么进入 5.4？",
-      "lead": "独立 /diff 路由已能输入两份 JSON、处理单侧报错并展示无外链超限提示，/editor 零改动。",
-      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">本节核心判断</h3><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">记住这件事</span><p>报错与上次结果分开<br>改坏一侧不冲掉旧图<br>首次即错才显示空状态</p></div></div><div data-reveal=\"1\"><h3>本节留下</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>独立路由 <code>/diff</code>、导航入口与内存态 <code>useDiff</code></span></li><li class=\"is-pass\"><span>通过走查的 <code>AC-14~18</code>、<code>AC-20</code> 与无外链超限</span></li><li class=\"is-pass\"><span>六项单输入禁区零改动记录</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节 5.4</h3><div class=\"p-box\" data-role=\"us\"><h3>收尾与整体验收</h3><p>补齐摘要、「只看变化」与状态符号定稿，跑通 AC-01~23、三端构建和 Review</p></div></div></div>",
+      "lead": "双输入 /diff 与报错保留已落地，同时带走了反抽卡三件套与翻车回退的止损线",
+      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">本节核心心法</h3><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">记住这件事</span><p>用 Non-goals 拦住加戏<br>识破 XY 绕弯当场打断<br>方向歪了果断回检查点</p></div></div><div data-reveal=\"1\"><h3>本节留下</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>独立路由 <code>/diff</code>、内存态 <code>useDiff</code> 与无外链超限</span></li><li class=\"is-pass\"><span>通过走查的 <code>AC-14~18</code>、<code>AC-20</code> 与禁区零改动</span></li><li class=\"is-pass\"><span>反抽卡约束与两轮止损重跑经验</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节 5.4</h3><div class=\"p-box\" data-role=\"us\"><h3>大改动 Review 与整体验收</h3><p>补齐摘要、筛选与符号定稿后，解决「改了一大堆文件怎么审才敢合入」和防 AI 幻觉</p></div></div></div>",
       "steps": [
-        "核心判断",
+        "本节核心心法",
         "本节留下的成果",
-        "进入 5.4 整体验收"
+        "进入 5.4 分层 Review"
       ],
       "script": [
-        "【操作提示｜停留课件 p30 第 1 步，指向左侧重点贴纸；不切窗口】\n\n总结 5.3 的核心认识：错误提示和上次成功结果是两件独立的状态，一侧写错不能把已经算好的结果图冲掉。",
-        "【操作提示｜推进第 2 步，指向中间“本节留下”清单；不切窗口】\n\n完成本节后，网页版已经有了独立的 /diff 路由、内存态 useDiff、通过走查的单侧报错与无外链超限提示，而且原有 /editor 与单输入链路一行没改。",
-        "【操作提示｜推进第 3 步，指向右侧下一节预告卡】\n\n走到这里，模型、映射和双输入都通了。下一节 5.4，我们补齐差异摘要、「只看变化」和状态符号定稿，再回答：各部分都做了，能说整个功能完成了吗？"
+        "【操作提示｜停留课件 p30 第 1 步，指向左侧“本节核心心法”贴纸；不切窗口】\n\n收束 5.3，记住三条实战心法：用 Non-goals 拦住加戏，识破 XY 绕弯当场打断，方向歪了果断回检查点重跑。",
+        "【操作提示｜推进第 2 步，指向中间“本节留下”清单；不切窗口】\n\n到这里，分支上留下了独立路由 /diff、内存态 useDiff、通过走查的报错保留与无外链超限提示，以及六项单输入禁区零改动的记录。",
+        "【操作提示｜推进第 3 步，指向右侧下一节预告卡】\n\n下一节 5.4，我们补齐最后一块界面收尾并拉通整章验收，同时正面解决学员最焦虑的问题：改了十几个文件根本跟读不动，到底怎么分层 Review、怎么抓出 /review 的幻觉，才敢把代码合进去。"
       ],
       "teaching": [],
       "source": "index.html#p30",
@@ -219,20 +238,20 @@ window.lesson = {
       "seconds": 90
     },
     {
-      "label": "已经得到的结果",
+      "label": "任务边界",
+      "seconds": 90
+    },
+    {
+      "label": "对照实验",
       "seconds": 270
     },
     {
-      "label": "怎样发出请求",
-      "seconds": 120
-    },
-    {
-      "label": "完成边界",
-      "seconds": 120
+      "label": "救场与落地",
+      "seconds": 240
     },
     {
       "label": "自检与交接",
-      "seconds": 180
+      "seconds": 90
     }
   ]
 };

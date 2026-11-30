@@ -170,10 +170,10 @@ window.lesson = {
         "按四项硬证据收口"
       ],
       "script": [
-        "【操作提示｜停留课件 p17 第 1 步，指向左上角改动边界卡；切到终端对照 git diff --stat 与 git status 后切回课件】\n\nCodex 汇报做完后，照样先核对改动边界，不直接信口头总结。看左上角本次实测结果：改动集中在共享包的映射层、节点状态透传、独立画布组件和校验脚本上，原有解析器、旧画布外壳和网页端一行没碰；纯逻辑映射继续留在无 React 子入口，带 React 的画布组件只走主入口，没有把两边混在一起。",
+        "【操作提示｜停留课件 p17 第 1 步，指向左上角改动边界卡；切到终端对照 git diff --stat 与 git status 后切回课件】\n\nok，Agent 汇报做完后，照样先核对改动边界，不直接信口头总结。我们先看当前的改动范围：改动集中在共享包的映射层、节点状态透传、独立画布组件和校验脚本上，基本上做的都是增量修改，没有动原先的逻辑；",
         "【操作提示｜推进第 2 步，指向右侧深色终端卡；按 lint、build、check-diff.ts 顺序对照实测输出】\n\n边界没越界，再看右侧三段命令闭环。第一条 lint 首跑抓出 16 处格式问题，格式化后重跑通过；第二条 build 正常产出无 React 的 diff 入口和共享纯逻辑分块，原主入口样式也没变；第三条跑扩展后的校验脚本，不仅 5.1 原来的 13 组模型全绿，新增的 5 组映射结构、2 组可见集和 3 组上限素材也全部通过。",
         "【操作提示｜推进第 3 步，指向左下角硬判据卡片；不切窗口】\n\n重点盯一下左下角这几个硬判据：最关键的 c18 算上 150 个删除节点一共 2051 个，脚本确认它判了超限而且不再产出图数据；同时验证了无 React 子入口干净无污染，另外顺手跑了插件端构建和网页端静态检查，确认共享包新增可选字段没有破坏现有用户。",
-        "【操作提示｜推进第 4 步，指向底部结论条与演练输出弹窗；讲完进入 p18】\n\n四项硬证据齐备——禁区零改动、子入口零 React、c18 判超限、三段命令全绿，才算把映射任务收口。完整终端日志放在右下角弹窗里供对照。收口前再回头确认一个容易踩的核对误区：为什么只在 After 里找节点，永远验不出删除规则？我们看下一页。"
+        "【操作提示｜推进第 4 步，指向底部结论条与演练输出弹窗；讲完进入 p18】\n\n判断 task02 完成，主要是四个证据——没有预期外的改动、子入口没有引入 React、c18 判超限、三段命令全绿，才算把映射任务收口。完整终端日志放在右下角弹窗里供对照。在正式收口之前需要提醒大家一个多轮 Vibe Coding 里特别容易踩的雷： Agent 在干增量开发时，为什么不能只看新功能跑通？我们看下一页。"
       ],
       "repro": {
         "label": "跟做：查边界并跑完映射验收",
@@ -200,19 +200,19 @@ window.lesson = {
     {
       "id": "p18",
       "segment": "完成边界",
-      "label": "只在 After 里找节点，为何验不出删除",
-      "title": "只在 After 里找节点，为何验不出删除？",
-      "lead": "对照错误的单侧核对与正确的合并图数据核对，守住本节的验收边界。",
-      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>只查 After 输入或单侧树</h3><span class=\"p-tag\" data-role=\"gate\">✗ 查不到删除</span></div><p style=\"font-size:19.5px\">被删字段的原始键值只来自 <b>Before</b>；在 After 里找不到节点，绝不能反推「删除项不必保留」</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>查映射产出的 NodeData / EdgeData</h3><span class=\"p-tag\" data-role=\"ok\">✓ 证据成立</span></div><p style=\"font-size:19.5px\">直接核实 <code>/active</code> 与被删子树节点存在、标为 <code>removed</code>，连边正确，且 <code>c18</code>（2051 节点）判为超限</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">另一条边界：图数据能算出可见集合与超限结果 <b>不等于</b>「只看变化」界面和超限提示框已验收</div>",
+      "label": "增量交给 Agent，最容易踩什么雷",
+      "title": "增量交给 Agent，最容易踩什么雷？",
+      "lead": "多轮 Vibe Coding 最怕新功能刚跑通，上一轮立好的边界却被顺手改坏。",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>只盯「新功能跑通」</h3><span class=\"p-tag\" data-role=\"gate\">✗ 增量越界雷区</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42\"><p style=\"margin:0\"><b>顺手破隔离：</b>图省事把带 React 的新组件混进旧纯逻辑入口，上一轮规矩悄悄失效</p><p style=\"margin:0\"><b>顺手改旧盘：</b>觉得「一起改更完整」，顺手碰原画布、网页端或把阈值写死</p><p style=\"margin:0\"><b>改弱旧防线：</b>扩写脚本时改掉旧断言，或只验新逻辑不查下游，表面通过却已埋雷</p></div></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>新功能与旧防线一起验</h3><span class=\"p-tag\" data-role=\"ok\">✓ 增量守界做法</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42\"><p style=\"margin:0\"><b>先查边界再信汇报：</b>核对改动清单，确认禁区文件零改动、原有端未受波及</p><p style=\"margin:0\"><b>复验上一轮红线：</b>确认无 React 子入口干净，且上一轮 13 组模型断言一条不少</p><p style=\"margin:0\"><b>让未做项继续留白：</b>本轮不做的页面与交互留给后续切片，不让 Agent 提前拍板</p></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">Vibe Coding 增量开发不是「一轮轮往上堆代码」，而是<b>每次只扩一层、同时守住前面每一层的边界</b></div>",
       "steps": [
-        "只查 After 为何失效",
-        "核对映射节点、连边与上限",
-        "数据就绪不等于界面已验收"
+        "只盯新功能容易踩哪些雷",
+        "增量收口怎样守住旧防线",
+        "扩一层也要守住前几层边界"
       ],
       "script": [
-        "【操作提示｜停留课件 p18 第 1 步，指向左侧错误核对方式；停顿两秒】\n\n映射写完后，先做一个判断：如果只在 After 那份 JSON 里找节点，为什么永远没法核对删除规则？",
-        "【操作提示｜推进第 2 步，指向右侧正确核对方式；不切窗口】\n\n因为被删节点的原始键值只存在于 Before。核对删除必须直接检查映射产出的 NodeData 和 EdgeData，确认 /active 和被删子树都在节点列表里、状态标为 removed，而且 c18 这类包含大量删除节点的案例确实被计入了上限。",
-        "【操作提示｜推进第 3 步，指向底部提示条；讲完进入 p19】\n\n同时记住另一条边界：哪怕脚本里已经算对了可见集合和超限判定，也只证明底层数据达标，不能提前把网页端界面交互标成已验收。"
+        "【操作提示｜停留课件 p18 第 1 步，指向左侧“只盯新功能跑通”雷区卡；停顿两秒】\n\n5.2 是我们第一次让 Agent 在上一轮代码上做增量开发，这一步在 Vibe Coding 里最容易踩的雷，就是只盯着新功能跑没跑通，却放任 Agent 顺手越界。比如它图省事，把带 React 的组件混进上一轮的无 React 入口，或者觉得“顺便改了更完整”，直接碰了原画布和网页端，甚至在扩写校验脚本时把旧断言改弱了。表面看新需求跑通了，上一轮立好的规矩却悄悄失效了。",
+        "【操作提示｜推进第 2 步，指向右侧“新功能与旧防线一起验”做法卡；不切窗口】\n\n想避开这个雷，增量收口时一定要把新功能和旧防线放在一起验：先看改动清单确认禁区没碰，再复验上一轮的无 React 入口和 13 组旧断言是不是依然全绿，同时确认后续任务该留白的地方没有被 Agent 提前抢跑。",
+        "【操作提示｜推进第 3 步，指向底部结论条；讲完进入 p19】\n\n记住这句话：多轮 Vibe Coding 不是一轮轮往上堆代码，而是每次只扩一层、同时守住前面每一层的边界。除了防止 Agent 越界，我们自己验收时也不能越界签收——下面做一道小判断。"
       ],
       "teaching": [],
       "source": "index.html#p18",
@@ -221,19 +221,19 @@ window.lesson = {
     {
       "id": "p19",
       "segment": "自检与交接",
-      "label": "图数据算出了可见集合，哪种判断对",
-      "title": "图数据算出了可见集合，哪种判断对？",
-      "lead": "脚本已经确认映射数据能算出「只看变化」的可见节点集合，先判断该怎样记录验收状态。",
-      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先自己判断，再看参考结论</span><div class=\"ch5-quiz-grid\"><div class=\"ch5-qcard\"><div class=\"ch5-qcard-head\"><span class=\"ch5-qcard-num\">1</span><p class=\"ch5-qcard-say\">直接把「只看变化」标记为验收通过，后面不用再查</p></div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 做法不对</span><div class=\"ch5-qcard-ans\" data-role=\"gate\" data-reveal=\"1\">不对。本节只验证了底层图数据结构，不能替代后续任务的开关交互与界面渲染走查</div></div><div class=\"ch5-qcard\"><div class=\"ch5-qcard-head\"><span class=\"ch5-qcard-num\">2</span><p class=\"ch5-qcard-say\">只确认图数据已具备筛选所需的祖先与状态信息，开关与网页走查留到 5.4</p></div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 做法正确</span><div class=\"ch5-qcard-ans\" data-role=\"ok\" data-reveal=\"2\">对。数据层核对只证明映射达标，端到端筛选体验要等 5.4 接上界面后再验收</div></div></div>",
+      "label": "纯逻辑很顺，到了真实界面还稳得住吗",
+      "title": "纯逻辑很顺，到了真实界面还稳得住吗？",
+      "lead": "5.1 和 5.2 用同一套节奏把单任务委托和增量守界练成基本功；进入界面与多文件改动后，真正的难题才刚开始",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:0.92fr 1.08fr;gap:18px;align-items:stretch\"><div class=\"p-box\" data-role=\"ok\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">5.1–5.2 已练稳的基本功</h3><span class=\"p-tag\" data-role=\"ok\">纯数据层</span></div><ul class=\"ch5-mini-list\" style=\"margin-top:8px;gap:8px\"><li>指准规格入口发短指令，不靠对话长篇复述</li><li>用零依赖脚本与 <code>git diff --stat</code> 盯紧边界</li><li>增量扩层时顺手复验上一轮的旧防线</li></ul></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:22px\">进界面与大改动后的三个深水区</h3><span class=\"p-tag\" data-role=\"gate\">后面真会卡</span></div><div style=\"display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4\"><p style=\"margin:0\"><b>① 防抽卡与救场：</b>放手做容易跑偏加戏，写歪了怎么及时止损</p><p style=\"margin:0\"><b>② 大改动不敢审：</b>改十几份文件跟读不动，AI Review 还会幻觉</p><p style=\"margin:0\"><b>③ 验证尺度难拿捏：</b>高风险要死守，但过度保护会让开发寸步难行</p></div></div></div><div class=\"p-bar\" data-reveal=\"2\">从 5.3 起不再重复演示「怎么写五要素 Prompt」，直接切入这三块真实工程难题</div>",
       "steps": [
-        "暂停比较两种判断",
-        "判断一为什么错",
-        "判断二为什么对"
+        "5.1–5.2 已练稳的基本功",
+        "界面与大改动的三个深水区",
+        "5.3 起切入真实工程难题"
       ],
       "script": [
-        "【操作提示｜停留课件 p19 第 1 步，指向暂停提示与两张做法卡；停顿三秒】\n\n脚本已经验证图数据能算出筛选后的可见集合了。面对这个结果，下面两种做法哪一种对？先自己判断。",
-        "【操作提示｜推进第 2 步，指向左侧卡片盖章与解析；不切窗口】\n\n做法一直接宣布「只看变化」验收通过。这把底层数据核对当成了用户界面验收，跳过开关交互和页面渲染检查，属于越界签收。",
-        "【操作提示｜推进第 3 步，指向右侧卡片盖章与解析；讲完进入 p20】\n\n做法二只确认当前图数据已具备筛选所需的祖先和状态信息，把开关交互与端到端走查留到 5.4 界面接通后再验。每一层测试只为它实际覆盖的对象背书。"
+        "【操作提示｜剪去 p18 结尾“下面做一道小判断”后直接切入 p19；停留课件 p19 第 1 步，指向左侧“已练稳的基本功”，不切窗口】\n\n做到这里，你可能会发现 5.1 和 5.2 用了同一套节奏：先指准规格入口发短指令，再拿零依赖脚本和 git diff 查边界，增量扩层的时候顺手复验上一轮的旧防线。我们故意用两节纯数据层任务，把这套基本功练稳。",
+        "【操作提示｜推进第 2 步，指向右侧“进界面与大改动后的三个深水区”；不切窗口】\n\n但是真进了界面和多文件改动，光靠顺风局的套路就远远不够了。接下来立刻会撞上三个真实难题：第一，不设边界放手做，AI 很容易抽卡加戏甚至越界，写歪了怎么止损救场；第二，一旦改了十几个文件，代码根本跟读不动，拿 AI Review 来帮忙又怕它产生幻觉；第三，哪些地方必须硬保护，哪些地方属于过度验证，尺度很难拿捏。",
+        "【操作提示｜推进第 3 步，指向底部深色结论条；讲完进入 p20】\n\n所以从 5.3 开始，我们不再重复演示怎么写五要素 Prompt，直接切入这三块真实工程难题。"
       ],
       "teaching": [],
       "source": "index.html#p19",
@@ -242,19 +242,19 @@ window.lesson = {
     {
       "id": "p20",
       "segment": "自检与交接",
-      "label": "带着什么进入 5.3",
-      "title": "带着什么进入 5.3？",
-      "lead": "共享包已经能产出带四种状态的合并图与 DiffGraph 组件，且原画布组件零改动。",
-      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">本节核心判断</h3><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">记住这件事</span><p>删除节点来自 Before<br>两侧投影进同一份合并图<br>removed 节点必须计入上限</p></div></div><div data-reveal=\"1\"><h3>本节留下</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>合并图映射、可见集计算与 <code>c17</code>–<code>c19</code> 上限断言</span></li><li class=\"is-pass\"><span>独立的 <code>DiffGraph.tsx</code> 与 <code>NodeData</code> 可选状态</span></li><li class=\"is-pass\"><span>原 <code>JSONCrackComponent</code> 零改动的构建结果</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节 5.3</h3><div class=\"p-box\" data-role=\"us\"><h3>独立路由双输入与报错</h3><p>在 apps/www 新增 /diff 页面接入双输入，看一边出错时已有结果该怎么办</p></div></div></div>",
+      "label": "带着什么进入后半章",
+      "title": "带着什么进入后半章？",
+      "lead": "共享包合并图与 DiffGraph 已落地且原画布零改动；后半章按三个独立工程主题推进",
+      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">5.2 核心留存</h3><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">记住这件事</span><p>删除节点来自 Before<br>合并图纳入 removed 上限<br>增量扩层守住旧防线</p></div></div><div data-reveal=\"1\"><h3>本节留下</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>合并图映射、可见集与 <code>c17</code>–<code>c19</code> 断言</span></li><li class=\"is-pass\"><span>独立的 <code>DiffGraph.tsx</code> 与原画布零改动</span></li><li class=\"is-pass\"><span>单任务委托与增量守界的基本功</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>后半章换挡路线</h3><div class=\"p-box\" data-role=\"us\"><h3>5.3 救场 → 5.4 Review → 5.5 复盘</h3><p>5.3 借 /diff 做放手抽卡 vs 守边界实跑对照与救场；5.4 讲大改动分层 Review 与防幻觉；5.5 沉淀高频卡点招数与中场复盘</p></div></div></div>",
       "steps": [
-        "核心判断",
+        "5.2 核心留存",
         "本节留下的成果",
-        "进入 5.3 双输入"
+        "后半章换挡路线"
       ],
       "script": [
-        "【操作提示｜停留课件 p20 第 1 步，指向左侧重点贴纸；不切窗口】\n\n小结一下 5.2：被删除的节点来自 Before，必须把两侧投影进同一份合并图数据，并且把 removed 节点计入节点数量上限。",
-        "【操作提示｜推进第 2 步，指向中间“本节留下”清单；不切窗口】\n\n本节完成后，共享包里已经有了合并图映射、可见集计算、含 removed 上限断言的 check-diff.ts，以及对原画布组件零改动的独立 DiffGraph.tsx。",
-        "【操作提示｜推进第 3 步，指向右侧下一节预告卡】\n\n现在核心计算、映射和合并图组件都准备好了，但网页端还只有单输入编辑器。下一节 5.3，我们在网页版新建独立的 /diff 路由接入双输入，看看一边输入写错时，已经算出来的结果该怎么办。"
+        "【操作提示｜停留课件 p20 第 1 步，指向左侧“5.2 核心留存”贴纸；不切窗口】\n\n先把 5.2 的核心结论收住：被删除的节点来自 Before，必须把两侧投影进同一份合并图数据，把 removed 节点计入上限，并且增量扩层时守住旧防线。",
+        "【操作提示｜推进第 2 步，指向中间“本节留下”清单；不切窗口】\n\n到这里，共享包里已经有了合并图映射、可见集计算、含 removed 上限的校验脚本、对原画布零改动的 DiffGraph.tsx，以及我们刚刚练熟的单任务守界基本功。",
+        "【操作提示｜推进第 3 步，指向右侧“后半章换挡路线”卡片】\n\n带着这套底子进入后半章：5.3 借着 /diff 双输入任务，拿「放手抽卡」和「守边界」做实跑对照，再讲写歪了怎么救场；5.4 讲大改动分层 Review、防 AI 幻觉和验证尺度；5.5 沉淀高频卡点招数与大项目中场复盘。"
       ],
       "teaching": [],
       "source": "index.html#p20",
