@@ -1,6 +1,6 @@
 # 第 5 章：SDD - 按规格分片实现 JSON Diff
 
-> 状态（2026-11-27）：全章按 `course-prep` 轻量化模式维护，已对齐第 4 章实录提交的规格基线 `course/ch04-baseline`（`bae7d023`）。5.1–5.4 非实操页与 5.5 全部页面的视觉构图、排版及可照读口播已完成同步；8 张实操页（`p06`、`p07`、`p16`、`p17`、`p26`、`p27`、`p36`、`p37`）保留轻量占位，待正式录制时按真实运行结果补充；5.5 演示片段待按录制版本核验后嵌入。现有各节 `STORYBOARD.md` 作为历史底稿只读备查，不再双写同步。
+> 状态（2026-11-29）：全章按 `course-prep` 轻量化模式维护，已对齐第 4 章实录提交的规格基线 `course/ch04-baseline`（`bae7d023`）。5.1 全部页面（含 `p06`、`p07`）已对齐干净基线实测结果；5.2–5.4 非实操页与 5.5 全部页面的视觉构图、排版及可照读口播已完成同步；其余 6 张实操页（`p16`、`p17`、`p26`、`p27`、`p36`、`p37`）保留轻量占位，待正式录制时按真实运行结果补充；5.5 演示片段待按录制版本核验后嵌入。现有各节 `STORYBOARD.md` 作为历史底稿只读备查，不再双写同步。
 
 ## 本章教学核心与全章约定
 
@@ -15,7 +15,7 @@
 
 | 小节 | 展示与阅读 | 逐字稿 | 当前状态 |
 | --- | --- | --- | --- |
-| 5.1 规格写好了，怎么知道第一个任务做对了 | [PPT](lessons/01-diff-model/index.html?mode=slides#p01) | [讲解全文](lessons/01-diff-model/speaker.html) | `p01`–`p05`、`p08`–`p10` 视觉与口播已对齐实录基线（无 React 入口 + `check-diff.ts` + 13 组素材 `c01`–`c13`）；`p06`、`p07` 实操占位 |
+| 5.1 规格写好了，怎么知道第一个任务做对了 | [PPT](lessons/01-diff-model/index.html?mode=slides#p01) | [讲解全文](lessons/01-diff-model/speaker.html) | 全部页面（`p01`–`p10`）视觉与口播已对齐干净基线实测结果（无 React 入口 + `check-diff.ts` + `c01`–`c13` + 反向验证） |
 | 5.2 字段删掉了，结果图上怎样看见它 | [PPT](lessons/02-merge-graph/index.html?mode=slides#p11) | [讲解全文](lessons/02-merge-graph/speaker.html) | `p11`–`p15`、`p18`–`p20` 视觉与口播已对齐（`DiffGraph.tsx`、`NodeData` 可选字段、可见集与 `c17`–`c19` 上限判定）；`p16`、`p17` 实操占位 |
 | 5.3 一边输入错了，已经得到的结果怎么办 | [PPT](lessons/03-dual-input/index.html?mode=slides#p21) | [讲解全文](lessons/03-dual-input/speaker.html) | `p21`–`p25`、`p28`–`p30` 视觉与口播已对齐（独立路由 `/diff`、内存态 `useDiff`、无外链超限与 `c14`–`c16` 报错路径）；`p26`、`p27` 实操占位 |
 | 5.4 各部分都做了，能说整个功能完成了吗 | [PPT](lessons/04-acceptance/index.html?mode=slides#p31) | [讲解全文](lessons/04-acceptance/speaker.html) | `p31`–`p35`、`p38`–`p40` 视觉与口播已对齐（状态符号定稿、`AC-01`～`AC-23`、三端 `lint/build` 与 `AC-23` 回归）；`p36`、`p37` 实操占位 |

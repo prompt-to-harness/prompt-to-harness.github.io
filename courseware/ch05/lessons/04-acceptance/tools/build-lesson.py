@@ -26,6 +26,7 @@ lesson = Lesson(
         "确认教学副本处于同一功能分支，TASK-01~TASK-03 已完成且共享包已最新 build",
         "启动 pnpm dev:www（开发环境上限 2000），准备浏览器 360px 窄窗、Network 面板与灰度检查",
         "编辑器打开 ACCEPTANCE.md（AC-01~AC-23）、TASKS.md（TASK-04）与全部 20 组素材（含 c23-single-input）",
+        "确认终端网络/代理可访问 Google Fonts，避免运行 pnpm --filter www build 时 next/font 拉取字体报错",
     ],
 )
 scene = lesson.scene
@@ -191,23 +192,48 @@ scene(
     lead="接上摘要与筛选并定稿符号，跑通 23 条验收、三端 lint/build 与单输入回归。",
     html=(
         diff_arch(active="ui", done=("model", "graph", "input"), reveal=0)
-        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">AC-01~23 + 三端六命令回归</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
-        '<p style="font-size:18.5px"><code>dev:www</code> 走完 20 组素材（含 360px、灰度与 <code>c23</code> 单输入）；跑通 <code>www / react / vscode</code> 各自 <code>lint + build</code></p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">守住未决边界与人工 Review</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
-        '<p style="font-size:18.5px">不加 <code>REQ-032~037</code> 扩展能力，不做第 6 章 <code>CR-01</code>；可用 <code>/review</code> 查 diff，由人按证据裁决</p>'
-        '<div style="margin-top:8px">'
+        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch">'
+        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">AC-01~23 + 三端六命令回归</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
+        '<p style="font-size:18px;line-height:1.4"><code>dev:www</code> 走完 20 组素材（含 360px、灰度与 <code>c23</code> 单输入）；跑通 <code>www / react / vscode</code> 各自 <code>lint + build</code></p></div>'
+        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">守住未决边界与人工 Review</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
+        '<p style="font-size:18px;line-height:1.4">不加 <code>REQ-032~037</code> 扩展能力，不做第 6 章 <code>CR-01</code>；可用 <code>/review</code> 查 diff，由人按证据裁决</p></div></div>'
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="font-size:18px;padding:7px 14px">本节补齐摘要、筛选与符号定稿，并用 AC-01~23、三端回归与 Review 完成整章收口</div>'
         + pop(
-            "TASK-04 委托请求要素参考（按自己的规格调整）",
+            "TASK-04 Prompt 书写要素（完整短 Prompt 示例见 p36）",
             "查看请求要素参考",
-            '<p style="margin:0 0 8px">请阅读 <code>TASK-04</code> 及关联 Spec、<code>ACCEPTANCE.md</code>（AC-01~23）与全套 20 组素材，完成摘要、筛选、状态符号定稿与整体验收</p>'
-            '<p style="margin:0 0 8px">允许范围：完善 <code>features/diff/**</code>、<code>useDiff.ts</code>（仅内存，不持久化）、<code>pages/diff.tsx</code> 与 <code>Navbar.tsx</code>，在 <code>CustomNode</code> / <code>ObjectNode</code> / <code>TextNode</code> 定稿非纯颜色状态文字或符号（AC-21）；如有映射缺陷可修 <code>src/diff/**</code></p>'
-            '<p style="margin:0 0 8px">禁止改动：<code>§0</code> 六个禁止修改文件，且摘要仅展示直接差异数（不做 REQ-035 清单 / REQ-036 分类计数，不写 REQ-033 持久化，不做第 6 章 <code>CR-01</code>）</p>'
-            '<p style="margin:0">走完 <code>AC-01</code>~<code>AC-23</code>（含 360px、灰度、Network、<code>c23-single-input</code>），跑通 <code>www</code> / <code>jsoncrack-react</code> / <code>vscode</code> 的 <code>lint</code> 与 <code>build</code> 并核查 <code>git diff --stat</code></p>',
+            '<div class="ch5-el-grid">'
+            '<div class="ch5-el-card" data-role="ctx">'
+            '<div class="ch5-el-top"><h4>① 规格入口与全量清单</h4><span class="p-chip" data-role="ctx">指准入口</span></div>'
+            '<p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code> 的 <code>TASK-04</code>、全程禁区、<code>ACCEPTANCE.md</code>（<code>AC-01~23</code>）与全套 20 组素材（含 <code>c23-single-input</code>），衔接 5.1–5.3 已有实现</p>'
+            '<p><b>为什么：</b>收尾阶段要拉通全套 23 条验收，直接挂钩仓库里的全量清单，避免凭记忆漏查边界案例</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="us">'
+            '<div class="ch5-el-top"><h4>② 收尾落点与禁区防线</h4><span class="p-chip" data-role="us">锁死范围</span></div>'
+            '<p><b>写什么：</b>完善 <code>features/diff/**</code>、<code>useDiff.ts</code>、<code>pages/diff.tsx</code>、<code>Navbar.tsx</code>，在 <code>CustomNode</code> / <code>ObjectNode</code> / <code>TextNode</code> 定稿状态符号（映射缺陷可修 <code>src/diff/**</code>）；禁改 <code>§0</code> 六文件与 <code>NotSupported.tsx</code></p>'
+            '<p><b>为什么：</b>把最后改动收束在摘要、筛选与节点符号定稿上，确保共享包改动不波及单输入与 VS Code 端</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="agent">'
+            '<div class="ch5-el-top"><h4>③ 摘要口径与未决克制</h4><span class="p-chip" data-role="agent">守住未决</span></div>'
+            '<p><b>写什么：</b>摘要仅显直接差异数（祖先不计入、切筛选不变），灰度下可辨四状态（<code>AC-21</code>）；不做 <code>REQ-032~037</code>（分类计数、清单、持久化等）与第 6 章 <code>CR-01</code></p>'
+            '<p><b>为什么：</b>收口时最容易顺手加需求，明确克制未决项才能让验收结果与已批准 Spec 一一对应</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="gate">'
+            '<div class="ch5-el-top"><h4>④ 偏差分流与不改期望</h4><span class="p-chip" data-role="gate">防自证坑</span></div>'
+            '<p><b>写什么：</b>写清走查遇偏差的回环规则——规则清楚修实现或步骤，绝不改期望迁就代码；漏案例先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code>；改产品行为须由人批准同步 <code>SPEC</code></p>'
+            '<p><b>为什么：</b>防止 Agent 在整体验收遇失败时私自篡改断言或虚构规格缺口来强行通过</p>'
+            '</div>'
+            '<div class="ch5-el-card is-wide" data-role="ok">'
+            '<div class="ch5-el-top"><h4>⑤ 全量回归、三端构建与 Review</h4><span class="p-chip" data-role="ok">定死收口</span></div>'
+            '<p><b>写什么：</b>在 <code>dev:www</code> 走完 <code>AC-01~23</code>（含 <code>360px</code>、灰度、Network、<code>c23</code>），跑通 <code>www</code> / <code>jsoncrack-react</code> / <code>vscode</code> 三端 <code>lint + build</code>，回报 <code>git diff --stat</code> 与 <code>/review</code> 结果供人裁决</p>'
+            '<p><b>为什么：</b>局部通过不能替代整体验收，六条构建与全量走查证据齐备才算第 5 章完成，衔接 <code>p37</code> 核对</p>'
+            '</div>'
+            '</div>'
+            '<p class="ch5-el-foot">以上五项是组织 TASK-04 请求的书写要素，按自己仓库的文档章节号调整即可；具体发出的完整短 Prompt 原文见下一页 <code>p36</code></p>',
         )
-        + "</div></div></div>"
+        + "</div>"
     ),
     steps=["接入摘要、筛选与符号定稿", "AC-01~23 与三端六命令回归", "未决边界与 Review 要求"],
 )

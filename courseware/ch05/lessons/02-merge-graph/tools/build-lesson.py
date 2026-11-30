@@ -150,28 +150,80 @@ scene(
     steps=["只看 After 会丢节点", "投影两侧生成合并图数据", "新建 DiffGraph 复用节点组件"],
 )
 
+P14_C06_CARD = (
+    '<div class="ch5-case-card" data-reveal="0">'
+    '<div class="ch5-case-head"><span><code>c06</code> · 整棵对象删除</span><span class="ch5-case-tag is-rem">子树全留</span></div>'
+    '<div class="ch5-case-json">'
+    '<div class="ch5-case-row"><span class="ch5-case-side">Before</span><span class="ch5-case-src">{"keep":1, <span class="is-del">"cfg":{"host":"h",</span><br><span class="is-del">"port":80,"tls":{"on":true}}</span>}</span></div>'
+    '<div class="ch5-case-row"><span class="ch5-case-side">After</span><span class="ch5-case-src">{"keep":1}</span></div>'
+    "</div>"
+    '<ul class="p-tree ch5-case-tree">'
+    '<li><span class="p-path">keep: 1</span></li>'
+    f'<li class="is-block"><span class="p-path">cfg</span>{sym_badge("rem")}'
+    "<ul>"
+    f'<li class="is-block"><span class="p-path">host: "h", port: 80</span>{sym_badge("rem", "−")}</li>'
+    f'<li class="is-block"><span class="p-path">tls: {{ on: true }}</span>{sym_badge("rem", "−")}</li>'
+    "</ul></li></ul></div>"
+)
+
+P14_C08_CARD = (
+    '<div class="ch5-case-card" data-reveal="0">'
+    '<div class="ch5-case-head"><span><code>c08</code> · 整棵数组删除</span><span class="ch5-case-tag is-rem">元素全留</span></div>'
+    '<div class="ch5-case-json">'
+    '<div class="ch5-case-row"><span class="ch5-case-side">Before</span><span class="ch5-case-src">{"keep":1, <span class="is-del">"list":[1,2,3]</span>}</span></div>'
+    '<div class="ch5-case-row"><span class="ch5-case-side">After</span><span class="ch5-case-src">{"keep":1}</span></div>'
+    "</div>"
+    '<ul class="p-tree ch5-case-tree">'
+    '<li><span class="p-path">keep: 1</span></li>'
+    f'<li class="is-block"><span class="p-path">list</span>{sym_badge("rem")}'
+    "<ul>"
+    f'<li class="is-block"><span class="p-path">[0]: 1</span>{sym_badge("rem", "−")}</li>'
+    f'<li class="is-block"><span class="p-path">[1]: 2</span>{sym_badge("rem", "−")}</li>'
+    f'<li class="is-block"><span class="p-path">[2]: 3</span>{sym_badge("rem", "−")}</li>'
+    "</ul></li></ul></div>"
+)
+
+P14_C03_CARD = (
+    '<div class="ch5-case-card" data-reveal="1">'
+    '<div class="ch5-case-head"><span><code>c03</code> · 只看变化可见集</span><span class="ch5-case-tag is-vis">留祖先+删</span></div>'
+    '<div class="ch5-case-json">'
+    '<div class="ch5-case-row"><span class="ch5-case-side">Before</span><span class="ch5-case-src">{"user":{"name":"Lin","age":<span class="is-chg">20</span>},<br><span class="is-del">"active":true</span>}</span></div>'
+    '<div class="ch5-case-row"><span class="ch5-case-side">After</span><span class="ch5-case-src">{"user":{"name":"Lin","age":<span class="is-chg">21</span>},<br><span class="is-add">"role":"student"</span>}</span></div>'
+    "</div>"
+    '<ul class="p-tree ch5-case-tree">'
+    f'<li class="is-open"><span class="p-path">user</span>{sym_badge("anc")}'
+    "<ul>"
+    '<li class="is-dim"><span class="p-path">name: Lin</span><span class="p-note">筛选隐藏</span></li>'
+    f'<li class="is-target"><span class="p-path">age: 20 → 21</span>{sym_badge("chg")}</li>'
+    "</ul></li>"
+    f'<li class="is-block"><span class="p-path">active: true</span>{sym_badge("rem")}</li>'
+    f'<li class="is-allow"><span class="p-path">role: student</span>{sym_badge("add")}</li>'
+    "</ul></div>"
+)
+
 scene(
     id="p14",
     segment="被删掉的字段",
     label="本节检查到哪一步，才算映射做完",
     title="本节检查到哪一步，才算映射做完？",
-    lead="明确合并图节点、可见集合与上限判定的核对口径，并与网页界面交互划清边界。",
+    lead="对照 c06、c08、c03 三组真实素材，明确合并图子树保留、可见集合与上限判定的核对口径，并与网页界面交互划清边界。",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:stretch">'
-        '<div data-reveal="0">'
-        '<h3 style="font-size:20px;margin:0 0 6px">图数据算出的「只看变化」可见集合</h3>'
-        + TREE_VISIBLE
+        '<div class="ch5-case-grid">'
+        + P14_C06_CARD
+        + P14_C08_CARD
+        + P14_C03_CARD
         + "</div>"
-        '<div style="display:flex;flex-direction:column;gap:10px;justify-content:center">'
-        '<div class="p-box" data-role="ctx" data-reveal="0" style="padding:12px 16px">'
-        '<span class="p-tag" data-role="ctx">1 · 子树保留与可见集合</span>'
-        '<p style="font-size:18.5px"><code>c06 / c08</code> 被删子树全节点仍在图中；<code>c03</code> 筛选可见集保留必要祖先与 <code>removed</code>，排除 <code>/user/name</code></p></div>'
-        '<div class="p-box" data-role="tool" data-reveal="1" style="padding:12px 16px">'
-        '<span class="p-tag" data-role="tool">2 · 上限判定（参数传入 2000）</span>'
-        '<p style="font-size:18.5px"><code>c19</code>（101 节点）正常构图；<code>c17</code>（2102）与 <code>c18</code>（含 150 个 <code>removed</code> 共 2051）必须判超限（<code>REQ-025</code>）</p></div></div></div>'
-        '<div class="p-bar" data-reveal="2">本节只验<b>数据映射、可见集与超限判定</b>；状态符号定稿、网页开关与超限提示框留给后续任务</div>'
+        '<div class="p-box ch5-limit-bar" data-role="tool" data-reveal="2">'
+        '<span class="p-tag" data-role="tool" style="margin:0;font-size:15.5px;padding:4px 10px">2 · 上限判定（参数 2000）</span>'
+        '<div class="ch5-limit-items">'
+        '<span><code>c19</code> 101 节点 <b class="is-ok">✓ 正常构图</b></span>'
+        '<span><code>c17</code> 2102 节点 <b class="is-err">✗ 超限</b></span>'
+        '<span><code>c18</code> 1901 + 150 <code>removed</code> = 2051 <b class="is-err">✗ 必须判超限（REQ-025）</b></span>'
+        "</div></div>"
+        '<div class="p-bar ch5-p14-bar" data-reveal="3">本节只验<b>数据映射、可见集与超限判定</b>；状态符号定稿、网页开关与超限提示框留给后续任务</div>'
+        '<p class="source-note">实际素材：docs/specs/fixtures/c06-object-removed.*、c08-array-removed.*、c03-nested.* 与 c17–c19</p>'
     ),
-    steps=["子树节点与筛选可见集合", "removed 计入上限判定", "界面提示与交互留后续任务"],
+    steps=["c06 与 c08 被删子树全留", "c03 只看变化可见集合", "removed 计入上限判定", "界面提示与交互留后续任务"],
 )
 
 
@@ -184,22 +236,48 @@ scene(
     lead="在架构图上锁定 DiffGraph 与可选字段改动，不碰原画布外壳与网页端。",
     html=(
         diff_arch(active="graph", done=("model",), reveal=0)
-        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">扩展脚本 + 共享包构建</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
-        '<p style="font-size:18.5px">扩展 <code>scripts/check-diff.ts</code> 断言 <code>c05</code>–<code>c08</code>、可见集与 <code>c17</code>–<code>c19</code>；跑共享包 <code>lint / build</code></p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:12px 16px">'
-        '<div class="p-head"><h3 style="font-size:22px">新增 DiffGraph，不动原组件外壳</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
-        '<p style="font-size:18.5px"><code>NodeData</code> 增可选状态并在节点组件透传；上限由调用方传参，共享包不写死默认值（待 <b>5.4</b> 定稿符号形态）</p>'
-        '<div style="margin-top:8px">'
+        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch">'
+        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">扩展脚本 + 共享包构建</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
+        '<p style="font-size:18px;line-height:1.4">扩展 <code>scripts/check-diff.ts</code> 断言 <code>c05</code>–<code>c08</code>、可见集与 <code>c17</code>–<code>c19</code>；跑共享包 <code>lint / build</code></p></div>'
+        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 16px">'
+        '<div class="p-head"><h3 style="font-size:21px">新增 DiffGraph，不动原组件外壳</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
+        '<p style="font-size:18px;line-height:1.4"><code>NodeData</code> 增可选状态并在节点组件透传；上限由调用方传参，共享包不写死默认值（待 <b>5.4</b> 定稿符号形态）</p></div></div>'
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="font-size:18px;padding:7px 14px">本节只落合并图映射、可见集与独立 DiffGraph，网页交互与状态符号定稿留给 5.3–5.4</div>'
         + pop(
-            "TASK-02 委托请求要素参考（按自己的规格调整）",
+            "TASK-02 Prompt 书写要素（完整短 Prompt 示例见 p16）",
             "查看请求要素参考",
-            '<p style="margin:0 0 8px">请阅读 <code>TASK-02</code> 及关联 Spec、Acceptance、Plan 与素材（<code>c05</code>–<code>c08</code>、<code>c17</code>–<code>c19</code>），基于 5.1 已验证的差异模型完成合并图映射与 <code>DiffGraph</code></p>'
-            '<p style="margin:0 0 8px">允许范围：在 <code>packages/jsoncrack-react/src/diff/**</code> 实现节点/边映射、可见集计算与含 <code>removed</code> 的上限判定；新增独立画布外壳 <code>DiffGraph.tsx</code> 复用同一套节点/边与布局；<code>types.ts</code> 为 <code>NodeData</code> 增可选状态字段并在 <code>CustomNode</code> / <code>ObjectNode</code> / <code>TextNode</code> 透传。上限数值一律由参数接收，不在共享包写死默认值或读环境变量</p>'
-            '<p style="margin:0">禁止改动：<code>parser.ts</code>、<code>JSONCrackComponent.tsx</code>、已有 <code>NodeData</code> 字段语义与 <code>apps/**</code>。扩展 <code>scripts/check-diff.ts</code>（参数传入上限 2000）跑过全量断言，再跑通 <code>pnpm --filter jsoncrack-react lint</code> 与 <code>build</code></p>',
+            '<div class="ch5-el-grid">'
+            '<div class="ch5-el-card" data-role="ctx">'
+            '<div class="ch5-el-top"><h4>① 规格入口与 5.1 衔接</h4><span class="p-chip" data-role="ctx">指准入口</span></div>'
+            '<p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code> 的 <code>TASK-02</code>、全程禁区与 <code>PLAN.md §2.1</code>，要求复用 5.1 差异模型并自查 <code>c03</code>、<code>c05</code>–<code>c08</code>、<code>c17</code>–<code>c19</code></p>'
+            '<p><b>为什么：</b>在 5.1 成果上增量推进，指准入口文档比在对话里复述映射细节省上下文，也不与规格打架</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="us">'
+            '<div class="ch5-el-top"><h4>② 允许落点与单输入隔离</h4><span class="p-chip" data-role="us">锁死范围</span></div>'
+            '<p><b>写什么：</b>只改 <code>src/diff/**</code>、新增 <code>DiffGraph.tsx</code>、<code>types.ts</code> 为 <code>NodeData</code> 增可选状态并透传；<code>DiffGraph</code> 只从 <code>src/index.ts</code> 导出，保持 <code>src/diff/index.ts</code>（<code>./diff</code>）零 React 依赖；禁改 <code>parser.ts</code>、<code>JSONCrackComponent.tsx</code> 与 <code>apps/**</code></p>'
+            '<p><b>为什么：</b>保住 5.1 无 React 子入口与单输入 / VS Code 零影响，防止 Agent 顺手改原外壳或提前动网页端</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="agent">'
+            '<div class="ch5-el-top"><h4>③ 合并图保留与阶段留白</h4><span class="p-chip" data-role="agent">划清阶段</span></div>'
+            '<p><b>写什么：</b>明确合并图保留 <code>removed</code> 与整棵被删子树、可见集保留必要祖先与删除项；同时交代符号定稿、筛选开关与超限弹窗留给 5.3–5.4</p>'
+            '<p><b>为什么：</b>防止只按 After 构图丢失删除项，也防止 Agent 越界提前把后续界面交互和样式一起做完</p>'
+            '</div>'
+            '<div class="ch5-el-card" data-role="gate">'
+            '<div class="ch5-el-top"><h4>④ 参数化上限与防漏计约束</h4><span class="p-chip" data-role="gate">防复用坑</span></div>'
+            '<p><b>写什么：</b>节点上限一律由函数与组件参数接收（共享包不写死默认值、不读环境变量），且节点计数必须把 <code>removed</code> 算进去（如 <code>c18</code> 达 <code>2051</code> 须判超限）</p>'
+            '<p><b>为什么：</b>避免共享包耦合 <code>apps/www</code> 环境配置，也防止漏算 <code>removed</code> 导致 <code>c18</code> 误判为未超限</p>'
+            '</div>'
+            '<div class="ch5-el-card is-wide" data-role="ok">'
+            '<div class="ch5-el-top"><h4>⑤ 扩展验证与回报证据</h4><span class="p-chip" data-role="ok">定死收口</span></div>'
+            '<p><b>写什么：</b>扩展 <code>scripts/check-diff.ts</code>（显式传参上限 <code>2000</code>）覆盖 <code>c05</code>–<code>c08</code>、可见集与 <code>c17</code>–<code>c19</code>，顺序跑通共享包 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code>，回报 <code>git diff --stat</code> 与实测输出</p>'
+            '<p><b>为什么：</b>把「映射完成」落到节点/边数据断言、构建产物与禁区零改动证据上，直接衔接 <code>p17</code> 核对</p>'
+            '</div>'
+            '</div>'
+            '<p class="ch5-el-foot">以上五项是组织 TASK-02 请求的书写要素，按自己仓库的文档章节号调整即可；具体发出的完整短 Prompt 原文见下一页 <code>p16</code></p>',
         )
-        + "</div></div></div>"
+        + "</div>"
     ),
     steps=["锁定 DiffGraph 与可选字段边界", "扩展 check-diff 与共享包构建", "委托要素与参数化上限"],
 )
