@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """5.2 字段删掉了，结果图上怎样看见它：页面源，生成 lesson.js。"""
 import sys
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
@@ -13,6 +14,7 @@ from lessonkit import (  # noqa: E402
     pending,
     pop,
     quiz_cards,
+    repro,
     sketch_recap,
     sym_badge,
 )
@@ -23,7 +25,7 @@ lesson = Lesson(
     "字段删掉了，结果图上怎样看见它",
     summary="从同一组嵌套素材里被删掉的字段出发，看清只按 After 构图为什么看不见它，再把两侧映射到独立合并图组件并核对结构与上限判定。",
     prep=[
-        "确认教学副本处于 5.1 功能分支，TASK-01 差异模型与 check-diff.ts（c01–c13）已通过且工作区干净",
+        "确认教学副本处于 5.1 完成提交（讲师示例为 ff7b7b54），check-diff.ts（c01–c13）已通过且 git status --short 为空",
         "编辑器定位 docs/specs/TASKS.md（TASK-02）、PLAN.md §2.1 及 fixtures/c03-nested、c05~c08、c17~c19",
         "核对开发环境节点上限 2000（c17=2102、c18=2051 含 150 removed、c19=101）均由参数传入共享包",
     ],
@@ -78,6 +80,18 @@ TREE_VISIBLE = (
     f'<li class="is-allow"><span class="p-path">role: student</span>{sym_badge("add")}</li>'
     "</ul>"
 )
+
+PROMPT_P16_TASK02 = """请阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§2（TASK-02）、§5（Draft 边界）和 §6（非目标），并按 §2「输入」表自行查阅关联的 SPEC.md、ACCEPTANCE.md、PLAN.md、fixtures/README.md 与 index.json，以及 5.1 已实现的 packages/jsoncrack-react/src/diff/** 和 scripts/check-diff.ts。
+
+请**只完成 TASK-02（合并图映射与独立 DiffGraph 组件）**，严格遵守允许改动范围、禁止改动清单与完成标准，不引入任何新依赖或测试框架；状态标记的最终文字/符号样式留给 TASK-04，节点点击详情（REQ-034）与 apps/** 界面改动本轮不做。
+
+额外补充四点源码约束：
+1. 保持无 React 子入口（PLAN 风险 R-1）：纯逻辑合并图映射、可见集计算与上限判定从 packages/jsoncrack-react/src/diff/index.ts（"./diff"）导出；带 React 的 DiffGraph.tsx 只能从主入口 src/index.ts（"."）导出，严禁进入 src/diff/index.ts，确保 dist/diff.js 保持零 React 依赖。
+2. 对齐节点口径与组件透传：节点数严格遵循 docs/specs/fixtures/README.md §1（对象标量属性作为父节点 NodeData.text 中的 NodeRow 行，不单独成节点；合并图节点数 = Before 侧节点数 + 仅 After 独有的 added 节点数）。给 NodeData 与 NodeRow 新增可选差异状态及 hasDiffDescendant 字段，不改变既有字段语义；在 CustomNode.tsx、ObjectNode.tsx、TextNode.tsx 透传可选状态时，统一从 nodeProps.properties 取完整 NodeData，并同步更新 ObjectNode.tsx / TextNode.tsx 的 propsAreEqual，确保不传差异字段时行为与改动前完全一致。
+3. 节点上限完全参数化：合并图映射函数与 DiffGraph 的上限数值必须由参数显式传入，共享包内不硬编码默认值、不读取环境变量；节点计数必须计入 removed 节点（c18-limit-removed 合并图 2051 节点在上限 2000 下必须判超限）。
+4. 增量扩展 packages/jsoncrack-react/scripts/check-diff.ts（保留 TASK-01 全部 13 组素材断言，继续直接导入构建产物 ../dist/diff.js 且只用 Node 原生可运行语法）：新增合并图节点/边断言（c05–c08 整棵增删子树保留、c03 与 c06「只看变化」可见集）与显式传参上限 2000 的上限断言（c19 正常构图、c17 与 c18 均判超限）；断言预期直接取自 fixtures/README.md、index.json 与 ACCEPTANCE.md，不要调用待测逻辑生成期望。
+
+完成后按顺序跑通：pnpm --filter jsoncrack-react lint、pnpm --filter jsoncrack-react build、node packages/jsoncrack-react/scripts/check-diff.ts，并附上 git diff --stat、git status --short --untracked-files=all 和命令实测输出。"""
 
 
 # ---------- 开篇 ----------
@@ -282,12 +296,56 @@ scene(
     steps=["锁定 DiffGraph 与可选字段边界", "扩展 check-diff 与共享包构建", "委托要素与参数化上限"],
 )
 
-pending(
-    scene,
-    "p16",
-    "怎样发出请求",
-    "当前副本对得上起点吗？请求该怎么发出？",
-    "实操页占位：正式录制时在 5.1 功能分支上发出 TASK-02 合并图映射请求",
+scene(
+    id="p16",
+    segment="怎样发出请求",
+    label="当前副本对得上起点吗？请求该怎么发出",
+    title="当前副本对得上起点吗？请求该怎么发出？",
+    lead="先核对 5.1 检查点与干净工作区，再用短指令把 Codex 指向 TASK-02 与关联规格，发完盯紧三个动工信号。",
+    html=(
+        '<div class="ch5-handoff">'
+        '<div class="ch5-handoff-card" data-reveal="0">'
+        '<div><h3>切到实操 · TASK-02</h3>'
+        '<p>在 5.1 差异模型基线上构建合并图映射与 DiffGraph</p></div>'
+        '<div><span class="p-env">5.1 已提交（ff7b7b54）</span>'
+        '<span class="p-env">git status --short → 空</span>'
+        '<span class="p-env">新开 Codex 会话</span></div>'
+        '<div class="ch5-handoff-note">确认 5.1 <code>check-diff.ts</code> 13 组素材已绿，再增量推进映射层</div>'
+        "</div>"
+        '<div style="display:flex;flex-direction:column;gap:7px;min-width:0">'
+        '<div class="p-box" data-role="agent" data-reveal="1" style="padding:8px 14px">'
+        '<div class="p-head" style="margin-bottom:3px"><h3 style="font-size:20px">短指令结构（不复述规格正文）</h3>'
+        '<span class="p-tag" data-role="agent" style="font-size:16px;padding:4px 9px">指向规格</span></div>'
+        '<p style="font-size:17px;line-height:1.34"><b>指入口：</b>读 <code>TASKS.md</code> §0/§2/§5/§6，复用 5.1 模型并自查 <code>SPEC</code> / <code>ACCEPTANCE</code> / <code>PLAN</code> / <code>fixtures</code></p>'
+        '<p style="font-size:17px;line-height:1.34;margin-top:2px"><b>补约束：</b><code>DiffGraph</code> 只从主入口导出保住 <code>./diff</code> 零 React；上限参数化；同步更新 <code>propsAreEqual</code></p>'
+        '<p style="font-size:17px;line-height:1.34;margin-top:2px"><b>定命令：</b>扩展 <code>check-diff.ts</code> 覆 <code>c05</code>–<code>c08</code> 与 <code>c17</code>–<code>c19</code>，顺序跑 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code></p>'
+        "</div>"
+        '<ol class="p-watch ch5-watch" data-reveal="2">'
+        "<li><div>先读齐规格与现有节点组件再动工<small>通读 TASK-02、PLAN §2.1、5.1 diff 源码与 CustomNode/ObjectNode，不凭猜测写映射</small></div></li>"
+        "<li><div>只触碰共享包允许范围<small>改动落在 src/diff/**、DiffGraph.tsx 与节点透传，不碰 parser.ts、JSONCrackComponent 与 apps/**</small></div></li>"
+        "<li><div>守住无 React 入口与参数化上限<small>DiffGraph 不进 src/diff/index.ts；上限由参数接收且 c18（2051 含 removed）必判超限</small></div></li>"
+        "</ol></div></div>"
+        '<div class="ch5-foot-dock" data-reveal="1">'
+        '<div class="p-bar is-light">短指令靠 5.1 检查点与仓库规格兜底，不必把映射细节整段贴进对话</div>'
+        + pop(
+            "本次演练发送的 TASK-02 完整 Prompt（供参考）",
+            "查看完整 Prompt 原文",
+            '<p style="margin:0 0 8px">按自己仓库里的任务章节与规则编号改写，以下为本次演练发出的完整短 Prompt</p>'
+            '<div class="p-code"><div class="p-code-head"><span>本次演练实际发出的 TASK-02 短 Prompt</span><span>按自己的 TASKS.md 章节号调整</span></div>'
+            f'<pre style="white-space:pre-wrap;font-size:15.5px;line-height:1.55">{escape(PROMPT_P16_TASK02)}</pre></div>',
+        )
+        + "</div>"
+    ),
+    steps=["核对 5.1 起点与新开会话", "用短指令指向规格发任务", "盯紧三个动工信号"],
+    repro=repro(
+        [
+            ("核对工作区停在 5.1 完成提交且干净，确认 5.1 差异模型校验脚本全部通过。", "git status --short --untracked-files=all && node packages/jsoncrack-react/scripts/check-diff.ts"),
+            ("新开一个 Codex 会话，参照本页「查看完整 Prompt 原文」按自己文档的章节编号组织并发送 TASK-02 请求。", None),
+            ("观察 Agent 是否先通读规格与节点组件源码，确认未碰禁区且 DiffGraph 未进入无 React 子入口。", None),
+        ],
+        note="章节号与编号按自己的 docs/specs/TASKS.md 调整，不必逐字照搬。",
+        label="跟做：核对起点并发出 TASK-02",
+    ),
 )
 
 
