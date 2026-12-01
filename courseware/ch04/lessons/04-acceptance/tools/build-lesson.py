@@ -23,16 +23,37 @@ from lessonkit import (  # noqa: E402
     sym_badge,
 )
 
-# p44 案例组：(揭示组, 案例或检查组, 核对要点)
-GROUPS = [
-    (0, "相同输入、键换序", "差异数都为 0"),
-    (0, "增删改、嵌套", "核对状态、计数和筛选；整棵增删时根计 1 处"),
-    (0, "数组按索引", "<code>[10,20]</code> → <code>[5,10,20]</code>，两处 changed、一处 added，共 3 处，不报告移动"),
-    (1, "类型、空值", "类型变化按已批准规则核算；<code>null</code> 与字段缺失按同样规则处理，并有对应验收案例"),
-    (1, "非法输入", "指明是 Before 还是 After 出错，保留上次有效结果"),
-    (1, "节点上限", "按 dev:www 环境的 2000 核算，removed 计入；超限不画图，只提示图太大"),
-    (2, "窄屏、可辨认", "360px 宽窗口可操作、可查看；状态不单靠颜色；键盘不是必做组"),
-    (2, "本地处理", "只查这次比较有没有把 JSON 发出去"),
+# p44 案例分组：(reveal步, 语义色, 组名, [(小标题, 大白话说明), ...])
+RULE_GROUPS = [
+    (
+        0,
+        "us",
+        "1 · 正常比对",
+        [
+            ("相同与键换序", "差异数全为 0"),
+            ("增删改与嵌套", "对状态、计数和筛选；整块增删只在根算 1 处"),
+            ("数组按索引", "<code>[10,20]</code> → <code>[5,10,20]</code>，2 处 changed + 1 处 added 共 3 处，不报移动"),
+        ],
+    ),
+    (
+        1,
+        "gate",
+        "2 · 边界、报错与上限",
+        [
+            ("类型与 null", "类型变化记 <code>changed</code>；<code>null</code> 按路径不存在处理并配专门例子"),
+            ("非法输入", "指明 Before 还是 After 错，保留上次有效结果"),
+            ("节点上限", "按 <code>dev:www</code> 的 2000 算，<code>removed</code> 计入；超限不画图，只提示图太大"),
+        ],
+    ),
+    (
+        2,
+        "ctx",
+        "3 · 窄屏、可读与本地",
+        [
+            ("窄屏与非纯色", "360px 窄屏能用；状态必配文字或符号（键盘非必做）"),
+            ("本地处理", "只查这次比较有没有把 JSON 发往网络"),
+        ],
+    ),
 ]
 
 PROMPT_P45_TEACHER = """请先阅读已经审过的 docs/specs/SPEC.md，根据其中已批准（Approved）的 32 条规则（REQ-001~REQ-031 与 REQ-038），起草 docs/specs/ACCEPTANCE.md，并在 docs/specs/fixtures/ 下保存固定素材与素材索引。同时建立实际存在的 REQ-* 与 AC-* 的对应关系。
@@ -61,7 +82,7 @@ PROMPT_P45_TEACHER = """请先阅读已经审过的 docs/specs/SPEC.md，根据�
 
 lesson = Lesson(
     __file__, "4.4", "光靠文字规则，拿什么判对错",
-    summary="用一对嵌套 JSON 手工核算路径、状态和计数，写成可重复核对的验收案例，扩展到一组覆盖，再交给 Agent 起草第三份规格 Acceptance。",
+    summary="拿一组嵌套 JSON 手算一遍路径、状态和计数，写成能反复对账的例子，补齐一组覆盖，再让 Agent 起草第三份文档 Acceptance。",
 )
 scene = lesson.scene
 
@@ -105,16 +126,16 @@ TREE_FILTERED = (
 scene(
     id="p39", segment="开篇", layout="lesson-cover",
     label="光靠文字规则，拿什么判对错", title="光靠文字，拿什么判对错？",
-    lead="上一节留下了经过审查的 Spec。这一节用固定输入、动作和可核算结果，写成第三份规格 Acceptance",
+    lead="这一节把定好的文字规矩变成能反复对账的例子和素材，写出文档 Acceptance。",
     html=cover_handoff(
         now=4, lit=("Acceptance",), done=("Brief", "Spec"),
-        prev_tag="4.3 承接", prev_title="经过审查的 SPEC.md",
-        prev_desc="核心规则 · 代价范围 · Open 问题去向",
-        next_tag="4.4 产出",
+        prev_tag="4.3 接过来", prev_title="审过的 SPEC.md",
+        prev_desc="核心规矩 · 代价范围 · Open 问题去向",
+        next_tag="4.4 要产出",
         deliverables=[
-            "按规则手算过的嵌套样例",
+            "按规矩手算出来的嵌套例子",
             "<code>ACCEPTANCE.md</code>（Given–When–Then）",
-            "固定素材 <code>docs/specs/fixtures/</code>",
+            "固定测试素材 <code>docs/specs/fixtures/</code>",
         ],
     ),
     steps=["本章位置", "这一节补哪一层", "从自己的 Spec 开始"],
@@ -125,10 +146,10 @@ scene(
 scene(
     id="p40", segment="手工核算",
     label="这句话够不够", title="只显示变化，并统计差异数量",
-    lead="这句规则看似明确。光靠它，还不够判断做对了。下面是合成样例，先按已确认的规则自己判断，不是产品跑出来的结果。",
+    lead="这页拿「只显示变化并统计差异数量」这句规矩和一组嵌套 JSON 起头，说明光靠文字还不够，得先亲手算一遍答案。",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 18px">'
-        '<span class="p-tag" data-role="us">一句规则</span>'
+        '<span class="p-tag" data-role="us">一句规矩</span>'
         '<h3 style="font-size:22px;margin:6px 0 0">“只显示变化，并统计差异数量”</h3></div>'
         '<style>'
         '#p40 .p40-trees{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;min-width:0}'
@@ -141,18 +162,18 @@ scene(
         '<div class="p40-trees" data-reveal="1">'
         + plain_tree("Before", TREE_BEFORE) + plain_tree("After", TREE_AFTER) + '</div>'
         '<div class="p-box" data-role="us" data-reveal="2" style="display:flex;flex-direction:column;justify-content:center;padding:14px 18px">'
-        '<span class="p-tag" data-role="us">请先判断</span>'
-        '<h3 style="font-size:22px;margin:8px 0 0;line-height:1.38">哪些地方变了，各是什么状态？</h3>'
-        '<p style="margin:8px 0 0;font-size:18px;color:var(--p-muted)">这页先不公布答案</p></div></div>'
-        '<p class="source-note" style="margin-top:6px">合成教学样例，按已确认规则手算；JSON Diff 尚未实现</p>'
+        '<span class="p-tag" data-role="us">先自己算一下</span>'
+        '<h3 style="font-size:22px;margin:8px 0 0;line-height:1.38">哪几处变了，各是什么状态？</h3>'
+        '<p style="margin:8px 0 0;font-size:18px;color:var(--p-muted)">先停几秒想想，下一页对答案</p></div></div>'
+        '<p class="source-note" style="margin-top:6px">教学小例子，按已定规矩手算；JSON Diff 尚未实现</p>'
     ),
     steps=["一句规则", "一对结构树", "先自己判断"],
 )
 
 scene(
     id="p41", segment="手工核算",
-    label="哪些地方变了", title="这组 JSON 里，哪些地方变了？",
-    lead="按已经确认的规则，把路径和状态核对出来。这是手算结果，不是产品跑出来的。",
+    label="哪些地方变了", title="这组 JSON 里，哪几处变了？",
+    lead="这页把刚才那组嵌套 JSON 的手算结果摊出来：一共 3 处直接差异，父节点 /user 只挂提醒标记带路，不算进总数。",
     html=(
         '<style>'
         '#p41 .p41-trees{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;min-width:0}'
@@ -167,27 +188,27 @@ scene(
         + plain_tree("Before", TREE_BEFORE) + plain_tree("After", TREE_AFTER) + '</div>'
         '<div>'
         '<div class="p-matrix" style="grid-template-columns:minmax(0,0.9fr) minmax(0,1.15fr) minmax(0,1.1fr)" data-reveal="0">'
-        '<div class="is-head"><span>路径</span><span>直接状态</span><span>理由</span></div>'
-        f'<div><span style="font-family:var(--p-mono);font-size:17px">/user/age</span><span>{sym_badge("chg", "~ changed")}</span><span style="font-size:17.5px">数值由 20 变成 21</span></div>'
-        f'<div><span style="font-family:var(--p-mono);font-size:17px">/active</span><span>{sym_badge("rem", "− removed")}</span><span style="font-size:17.5px">只存在于 Before</span></div>'
-        f'<div><span style="font-family:var(--p-mono);font-size:17px">/role</span><span>{sym_badge("add", "+ added")}</span><span style="font-size:17.5px">只存在于 After</span></div>'
+        '<div class="is-head"><span>路径</span><span>状态</span><span>原因</span></div>'
+        f'<div><span style="font-family:var(--p-mono);font-size:17px">/user/age</span><span>{sym_badge("chg", "~ changed")}</span><span style="font-size:17.5px">20 变成 21</span></div>'
+        f'<div><span style="font-family:var(--p-mono);font-size:17px">/active</span><span>{sym_badge("rem", "− removed")}</span><span style="font-size:17.5px">只在 Before 里有</span></div>'
+        f'<div><span style="font-family:var(--p-mono);font-size:17px">/role</span><span>{sym_badge("add", "+ added")}</span><span style="font-size:17.5px">只在 After 里有</span></div>'
         '</div>'
         '<div class="p-box is-soft" data-role="ctx" data-reveal="1" style="padding:8px 12px;margin-top:8px">'
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
         '<span class="p-tag" data-role="ctx">/user</span>'
         f'{sym_badge("anc", "▽ hasDiffDescendant")}{sym_badge("nocnt", "不计入")}</div>'
-        '<p style="margin:5px 0 0;font-size:17.5px">对象本身是 <code>unchanged</code>，靠派生标记带路</p></div>'
+        '<p style="margin:5px 0 0;font-size:17.5px">对象本身是 <code>unchanged</code>，只挂连带提醒标记带路，不计入总数</p></div>'
         '</div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:8px">直接差异共 <b>3 处</b>；还没有打开“只看变化”</div>'
-        '<p class="source-note" style="margin-top:4px">按已确认规则手算；JSON Diff 尚未实现</p>'
+        '<div class="p-bar" data-reveal="2" style="margin-top:8px">直接差异一共 <b>3 处</b>（还没打开“只看变化”）</div>'
+        '<p class="source-note" style="margin-top:4px">按已定规矩手算；JSON Diff 尚未实现</p>'
     ),
     steps=["三条路径", "/user 怎么计", "共 3 处"],
 )
 
 scene(
     id="p42", segment="手工核算",
-    label="筛选后计数变不变", title="筛选后留下了 /user，差异数要不要变成 4？",
-    lead="打开“只看变化”后，图上会留下什么？请先判断差异数变不变。",
+    label="筛选后计数变不变", title="“只看变化”留下了 /user，差异数变不变？",
+    lead="这页看打开「只看变化」后的画面：没变的 /user/name 藏起来，/user 留着帮忙定位，但差异总数还是 3 处不变。",
     html=(
         '<style>#p42 .p-tree{padding:8px 14px;font-size:17px;line-height:1.38}</style>'
         + judge_split(
@@ -196,15 +217,15 @@ scene(
             ),
             right_cards=(
                 '<div class="p-box" data-role="us" data-reveal="1" style="padding:12px 16px">'
-                '<span class="p-tag" data-role="us">学员判断</span>'
-                '<h3 style="font-size:21px;margin:8px 0 0">留下了 <code>/user</code>，差异数要不要从 3 变成 4？</h3></div>'
+                '<span class="p-tag" data-role="us">先自己判断</span>'
+                '<h3 style="font-size:21px;margin:8px 0 0">图上留着 <code>/user</code>，差异数要不要从 3 变成 4？</h3></div>'
                 '<div class="p-box" data-role="ok" data-reveal="2" style="padding:12px 16px">'
-                '<span class="p-tag" data-role="ok">✓ 不要，仍为 3 处</span>'
-                '<p style="font-size:18px;margin:8px 0 0">保留 <code>/user</code> 祖先只为了定位差异，筛选前后计数规则不变</p></div>'
+                '<span class="p-tag" data-role="ok">✓ 不用，还是 3 处</span>'
+                '<p style="font-size:18px;margin:8px 0 0">留着 <code>/user</code> 只是帮人顺着找到 <code>/user/age</code>，筛选前后计数规矩不变</p></div>'
             ),
             cols="minmax(0,1.16fr) minmax(0,0.84fr)",
         )
-        + '<p class="source-note" style="margin-top:8px">合并图为课程自绘示意，JSON Diff 尚未实现</p>'
+        + '<p class="source-note" style="margin-top:8px">合并图为课程示意，JSON Diff 尚未实现</p>'
     ),
     steps=["筛选后留下什么", "先判断计数", "仍为 3"],
 )
@@ -213,25 +234,25 @@ scene(
 # ---------- 写成验收 ----------
 scene(
     id="p43", segment="写成验收",
-    label="写成可核对的案例", title="怎样把刚才的判断写成可重复核对的案例？",
-    lead="刚才的判断不能只留在讲述里。写成输入、动作和预期，以后每次都能按同样条件检查。这就是 Acceptance。",
+    label="写成可核对的案例", title="怎么把刚才的手算，写成能反复对账的例子？",
+    lead="这页把刚才的手算装进 Given–When–Then 模板：固定输入、操作和预期结果，写进 ACCEPTANCE.md 并把测试 JSON 存进 fixtures 目录。",
     html=(
         '<div class="ch4-2col-wide" style="--cols:minmax(0,1.32fr) minmax(0,0.88fr);gap:14px;align-items:start">'
         '<div class="ch4-gwt" data-reveal="0">'
         '<div class="ch4-gwt-row"><span class="p-tag" data-role="ctx">Given · 给定</span>'
-        '<span style="font-size:18px">上面固定的 Before 和 After，筛选设为关闭</span></div>'
+        '<span style="font-size:18px">刚才那组固定的 Before 和 After，“只看变化”先关着</span></div>'
         '<div class="ch4-gwt-row"><span class="p-tag" data-role="tool">When · 操作</span>'
-        '<span style="font-size:18px">比较两份输入，再开启“只看变化”</span></div>'
+        '<span style="font-size:18px">执行比较，再打开“只看变化”</span></div>'
         '<div class="ch4-gwt-row"><span class="p-tag" data-role="ok">Then · 预期</span>'
-        '<span style="font-size:17.5px"><code>/user/age</code> 为 <code>changed</code>、<code>/active</code> 为 <code>removed</code>、<code>/role</code> 为 <code>added</code>；差异数为 3，筛选前后不变；<code>/user</code> 保留，<code>/user/name</code> 隐藏</span></div>'
+        '<span style="font-size:17.5px"><code>/user/age</code> 为 <code>changed</code>、<code>/active</code> 为 <code>removed</code>、<code>/role</code> 为 <code>added</code>；总数是 3 且筛选前后不变；<code>/user</code> 留着、<code>/user/name</code> 藏起</span></div>'
         '</div>'
         '<div class="ch4-stack">'
-        '<div class="p-box" data-role="ctx" data-reveal="1"><span class="p-tag" data-role="ctx">写入哪里</span>'
+        '<div class="p-box" data-role="ctx" data-reveal="1"><span class="p-tag" data-role="ctx">写进哪份文档</span>'
         '<h3 style="font-size:21px;margin:6px 0 4px"><code>ACCEPTANCE.md</code></h3>'
-        '<p style="font-size:18px;margin:0">给 <code>AC-*</code> 编号，关联自己 Spec 里的 <code>REQ-*</code></p></div>'
-        '<div class="p-box" data-role="ctx" data-reveal="2"><span class="p-tag" data-role="ctx">固定素材</span>'
+        '<p style="font-size:18px;margin:0">编上 <code>AC-*</code> 号，指回自己 Spec 里的 <code>REQ-*</code></p></div>'
+        '<div class="p-box" data-role="ctx" data-reveal="2"><span class="p-tag" data-role="ctx">固定素材放哪</span>'
         '<h3 style="font-size:21px;margin:6px 0 4px"><code>docs/specs/fixtures/</code></h3>'
-        '<p style="font-size:18px;margin:0">和其它规格资产放在一起，不能只写“应该正确”</p></div>'
+        '<p style="font-size:18px;margin:0">把测试 JSON 存进仓库，别只写一句“结果应该正确”</p></div>'
         '</div></div>'
     ),
     steps=["Given–When–Then", "编号和关联", "固定素材放哪里"],
@@ -239,33 +260,45 @@ scene(
 
 scene(
     id="p44", segment="写成验收",
-    label="一条案例够不够", title="一条案例够不够覆盖全部规则？",
-    lead="一个嵌套案例盖不住全部已批准规则。回到 Spec，优先复用上一节已经用过的小例子，再补错误和使用条件。",
+    label="一条案例够不够", title="光靠这一个例子，能盖住全部规矩吗？",
+    lead="这页盘点需要补齐的全部验收覆盖：除了嵌套例子，还要补上换序、数组、null、输错报错、节点上限、纯本地和界面可读这几类。",
     html=(
-        '<style>#p44 .p-matrix span{padding:4px 10px;font-size:17.5px;line-height:1.28}</style>'
-        '<div class="p-matrix" style="grid-template-columns:195px minmax(0,1fr)">'
-        '<div class="is-head" data-reveal="0"><span>案例或检查组</span><span>需要核对什么</span></div>'
+        '<style>'
+        '#p44 .ch4-rule-card{padding:9px 13px;gap:6px}'
+        '#p44 .ch4-rule-items{gap:5px}'
+        '#p44 .ch4-rule-item{padding-top:5px}'
+        '#p44 .ch4-rule-item span{font-size:17px;line-height:1.34}'
+        '</style>'
+        '<div class="ch4-rule-groups">'
         + "".join(
-            f'<div data-reveal="{g}"><span style="font-weight:700">{b}</span><span>{d}</span></div>'
-            for g, b, d in GROUPS)
+            f'<div class="p-box ch4-rule-card" data-role="{role}" data-reveal="{rv}">'
+            f'<span class="p-tag" data-role="{role}">{head}</span>'
+            '<div class="ch4-rule-items">'
+            + "".join(
+                f'<div class="ch4-rule-item"><strong>{name}</strong><span>{desc}</span></div>'
+                for name, desc in items
+            )
+            + '</div></div>'
+            for rv, role, head, items in RULE_GROUPS
+        )
         + '</div>'
-        '<div class="p-bar" data-reveal="3" style="margin-top:8px">这几组通过了，还<b>不能</b>宣布整功能验收完成：错误、上限、窄屏、可辨认、本地处理仍要核对</div>'
+        '<div class="p-bar" data-reveal="3" style="margin-top:4px">前面几组过了还<b>不算验收完</b>：报错、上限、窄屏、非纯色和本地处理都得逐项过关</div>'
     ),
     steps=["常见案例", "类型、错误与上限", "窄屏与本地处理", "几个案例通过就算完成吗"],
 )
 
 scene(
     id="p45", segment="写成验收",
-    label="让 Agent 起草验收", title="怎样让 Agent 起草验收？",
-    lead="结合自己已经审过的 Spec 组织请求：说明依据和目标文件，要求每条案例写清固定输入、动作和预期，并关联实际存在的 REQ",
+    label="让 Agent 起草验收", title="让 Agent 起草第三份文档：Acceptance",
+    lead="这页说明起草 Acceptance 的请求要点：让 Agent 照着审过的 Spec 和手算边界，写出带编号对应关系的验收文档和固定素材，先不改代码。",
     html=spec_delegation(
         inputs=[("docs/specs/SPEC.md", "已审过且已批准的 REQ-*"), ("p41–p44 手算", "路径、状态、计数与 8 组边界")],
-        inputs_note="若发现规则冲突，先回 4.3 把 Spec 审清楚",
+        inputs_note="若发现规则前后打架，先回 4.3 把 Spec 审清楚",
         elements=[
             (0, "依据与目标", "依据与产出", "按已审过的 <code>SPEC.md</code> 起草验收和固定素材"),
-            (1, "案例写法", "每条案例", "Given / When / Then 固定，关联实际存在的 <code>REQ-*</code>"),
-            (2, "改动范围", "范围与未决", "只写规格和验收素材，不改生产代码；未决交给人"),
-            (3, "请求参考", "按实际调整", "打开真实文件抽查，不只看“已完成”"),
+            (1, "案例写法", "每条例子", "Given / When / Then 固定，指回实际存在的 <code>REQ-*</code>"),
+            (2, "改动范围", "范围与未定", "只写文档和素材，不改代码；没定的交给人"),
+            (3, "请求参考", "按实际调整", "打开真实文件抽查，别只听一句“已完成”"),
         ],
         output_title="请 Agent 起草",
         output_files=[("docs/specs/ACCEPTANCE.md", "含 AC-* 与预期"), ("docs/specs/fixtures/", "固定测试 JSON 输入")],
@@ -292,24 +325,24 @@ scene(
         ("打开自己在上一节审过的 SPEC.md，对照怎样写成案例、以及案例组那两页，整理要覆盖的已批准规则和仍未决定的问题。", None),
         ("向 Agent 说明依据、目标文件和案例要求，按本次实际内容组织起草请求。只写规格和验收素材，不改生产代码。", None),
         ("打开得到的 ACCEPTANCE.md 和 fixtures，按下一页的观察点抽查。", None),
-    ], note="请求措辞和编号会因 Spec 不同而变化；未决行为仍需人决定。", label="跟做：起草验收"),
+    ], note="请求措辞和编号会因 Spec 不同而变化；没定的行为仍需人决定。", label="跟做：起草验收"),
 )
 
 scene(
     id="p46", segment="写成验收",
-    label="验收文档审什么", title="验收文档审什么？",
-    lead="打开 Agent 生成的 ACCEPTANCE.md 和固定素材，对照手算和自己的 Spec 抽查。打开实际文件核对，不要只看“已完成”。",
+    label="验收文档审什么", title="验收文档写好了，怎么审？",
+    lead="这页列出审 Acceptance 的三步抽查：核对嵌套例子是否和手算一致、边界报错能否照着重测、每条已批规则是否都配齐了验收。",
     html=review_board(
         doc_tag="ACCEPTANCE.md + fixtures/",
         docs=[
-            ("docs/specs/ACCEPTANCE.md", "Given/When/Then 清楚，关联实际的 REQ-*"),
-            ("docs/specs/fixtures/", "输入输出固定可重现，与路径口径一致"),
+            ("docs/specs/ACCEPTANCE.md", "Given/When/Then 清楚，指回实际的 REQ-*"),
+            ("docs/specs/fixtures/", "输入输出固定能重现，路径写法前后一致"),
         ],
-        doc_note="发现与规则冲突时，先回 4.3 把 Spec 审清楚",
+        doc_note="发现和规矩冲突，先回 4.3 把 Spec 审清",
         checks=[
-            (0, "嵌套案例", "路径、状态、计数、筛选是否和手算一致"),
-            (1, "错误或边界", "前置、动作、预期是否足以按同步骤重做"),
-            (2, "覆盖检查", "已批准规则都有对应 AC，并且真正在核对那条行为"),
+            (0, "抽查嵌套例子", "路径、状态、计数和筛选是不是和手算一致"),
+            (1, "抽查报错或边界", "前置、动作和预期能不能照着重做一遍"),
+            (2, "检查规则覆盖", "每条已批规则都有对应 AC，且真在验那条行为"),
         ],
         footer_bar="审完看 <b>git status</b>：新增只在 docs/specs/；本节不提交",
         example_pop=pop("一次实跑：路径写法和本地处理口径", "示例：路径与口径",
@@ -336,13 +369,13 @@ scene(
 # ---------- 自检与交接 ----------
 scene(
     id="p47", segment="自检与交接",
-    label="哪段能当验收案例", title="这两段文字，哪段能当验收案例？",
-    lead="能重复核对的，才能当验收案例。",
+    label="哪段能当验收案例", title="这两段话，哪段能当验收标准？",
+    lead="这页对比两段验收写法：只说「结果应该正确」没法测，写死具体路径、状态、差异数和显隐结果的，才算能反复复查的验收标准。",
     html=quiz_cards(
         "“比较这两份 JSON，筛选后结果应该正确。”",
-        "<b>不能当</b>：没写清是哪些路径、什么状态、差异数是多少",
-        "“<code>/user/age</code> 为 <code>changed</code>，<code>/active</code> 为 <code>removed</code>，<code>/role</code> 为 <code>added</code>；差异数为 3，筛选前后不变；<code>/user</code> 保留，<code>/user/name</code> 隐藏。”",
-        '<b>能当</b>：输入、动作对上后，可以按同样条件再检查一遍<br><a href="#p43">回看怎样写成案例</a>',
+        "<b>不能当</b>：没写明哪几条路径、什么状态、差异数是几，谁也没法照着验",
+        "“<code>/user/age</code> 为 <code>changed</code>，<code>/active</code> 为 <code>removed</code>，<code>/role</code> 为 <code>added</code>；差异数为 3，筛选前后不变；<code>/user</code> 留着，<code>/user/name</code> 藏起。”",
+        '<b>能当</b>：输入和动作对上以后，任何人都能按同样条件复查一遍<br><a href="#p43">回看怎么写例子</a>',
         right=2,
         stamps=("✗ 不能当", "✓ 能当"),
         labels=("第一段", "第二段"),
@@ -352,14 +385,14 @@ scene(
 
 scene(
     id="p48", segment="自检与交接",
-    label="小结", title="这一节留下什么",
-    lead="已批准的规则被写成可核算的案例。未决规则仍由人决定。下一节再决定怎么实施。",
+    label="小结", title="这一节我们留下了什么",
+    lead="这页收尾 4.4：盘点手算对过的 ACCEPTANCE.md、固定素材和对应表，总结用固定输入和预期来判对错的习惯。",
     html=sketch_recap(
-        "一个判断", "KEY",
-        ["固定输入", "动作和预期", "能重复核对"],
-        "留下的",
-        ["经过核算的 ACCEPTANCE.md", "docs/specs/fixtures/", "REQ-* 与 AC-* 的对应关系"],
-        "下一节", "4.5 都定清楚了，为什么不一次写完？", "决定怎样实施；规格到 4.5 一起提交",
+        "一个习惯", "KEY",
+        ["固定输入", "固定动作和预期", "谁测都一个结果"],
+        "这一节留下",
+        ["手算对过的 ACCEPTANCE.md", "固定素材 docs/specs/fixtures/", "REQ-* 和 AC-* 的对应表"],
+        "下一节", "4.5 都定清楚了，为什么不一次写完？", "定代码改法、拆小任务，最后一起提交",
     ),
     steps=["一个判断", "留下的", "下一节"],
 )

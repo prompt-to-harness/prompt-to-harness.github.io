@@ -115,14 +115,14 @@ def chapter_map(now):
 # 全章锚点图：五层规格（4.1 STORYBOARD“围绕同一句需求介绍五层关系”）。4.1 逐层揭示，4.2–4.5 点亮本节对应层。
 # 每层：名称、眼前要回答的问题、留下的文件
 LAYERS = [
-    ("Brief", "谁在什么场景下用，这次做到哪？", "BRIEF.md"),
-    ("Spec", "什么算不同，用户看到什么？", "SPEC.md"),
-    ("Acceptance", "给定输入，怎样判对错？", "ACCEPTANCE.md"),
-    ("Plan", "在这个仓库里怎么改？", "PLAN.md"),
-    ("Tasks", "按什么顺序做，怎样算完成？", "TASKS.md"),
+    ("Brief", "谁来用、什么场景、做到哪？", "BRIEF.md"),
+    ("Spec", "什么算不同、界面怎么显？", "SPEC.md"),
+    ("Acceptance", "给一组输入，怎么判对错？", "ACCEPTANCE.md"),
+    ("Plan", "在这套代码里怎么改？", "PLAN.md"),
+    ("Tasks", "分几步做、每步怎么验？", "TASKS.md"),
 ]
 # 两条返回回路：(从哪层, 回到哪层, 说明)
-LOOPS = [("Acceptance", "Spec", "规则没定 → 回 Spec"), ("Tasks", "Plan", "改法要调 → 回 Plan")]
+LOOPS = [("Acceptance", "Spec", "测出规则没定清 → 回 Spec 拍板"), ("Tasks", "Plan", "拆着发现改法要调 → 回 Plan 调整")]
 ANCHOR_STYLES = ("stairs", "flow", "files")
 
 
