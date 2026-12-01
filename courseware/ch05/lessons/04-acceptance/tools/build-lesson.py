@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""5.4 各部分都做了，能说整个功能完成了吗：页面源，生成 lesson.js。"""
+"""5.4 改了一大堆怎么敢用？分层 Review 与整体验收：页面源，生成 lesson.js。"""
 import sys
 from pathlib import Path
 
@@ -9,280 +9,244 @@ from lessonkit import (  # noqa: E402
     Lesson,
     cover_handoff,
     diff_arch,
-    json_card,
     pending,
-    pop,
-    quiz_cards,
-    sketch_recap,
-    sym_badge,
 )
 
 lesson = Lesson(
     __file__,
     "5.4",
-    "各部分都做了，能说整个功能完成了吗",
-    summary="先把摘要、「只看变化」与状态符号定稿接到界面，再按 AC-01~AC-23、三端 lint/build 与单输入回归判断整个功能是否完成。",
+    "改了一大堆怎么敢用？分层 Review 与整体验收",
+    summary="补齐摘要、「只看变化」与状态符号并完成全量验收；重点掌握多文件大改动的四层漏斗 Review、抓出 /review 幻觉的方法，以及按风险拿捏验证尺度",
     prep=[
-        "确认教学副本处于同一功能分支，TASK-01~TASK-03 已完成且共享包已最新 build",
-        "启动 pnpm dev:www（开发环境上限 2000），准备浏览器 360px 窄窗、Network 面板与灰度检查",
+        "确认教学分支处于 5.3 检查点，TASK-01~TASK-03 已完成且共享包已最新 build",
+        "启动 pnpm dev:www（开发环境上限 2000），准备浏览器 360px 屏幕尺寸、Network 面板与灰度检查",
         "编辑器打开 ACCEPTANCE.md（AC-01~AC-23）、TASKS.md（TASK-04）与全部 20 组素材（含 c23-single-input）",
         "确认终端网络/代理可访问 Google Fonts，避免运行 pnpm --filter www build 时 next/font 拉取字体报错",
     ],
 )
 scene = lesson.scene
 
-NESTED_BEFORE = [
-    "{",
-    '  "user": { "name": "Lin", "age": 20 },',
-    '  "active": true',
-    "}",
-]
 
-NESTED_AFTER = [
-    "{",
-    '  "user": { "name": "Lin", "age": 21 },',
-    '  "role": "student"',
-    "}",
-]
+def _spot_arrow(idx, delay="0.12s"):
+    return (
+        '<svg viewBox="0 0 112 16" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch5-sarr-{idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+        "</defs>"
+        f'<path class="ch5-draw-unit" pathLength="1" style="--delay:{delay}" d="M 4 8 L 102 8" fill="none" stroke="#D9481C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ch5-sarr-{idx})"/>'
+        "</svg>"
+    )
 
-TREE_COUNT = (
-    '<ul class="p-tree ch5-tree">'
-    f'<li class="is-open"><span class="p-path">/</span>{sym_badge("anc")}{sym_badge("nocnt")}'
-    "<ul>"
-    f'<li class="is-open"><span class="p-path">user</span>{sym_badge("anc")}{sym_badge("nocnt")}'
-    "<ul>"
-    '<li><span class="p-path">name: Lin</span></li>'
-    f'<li class="is-target"><span class="p-path">age: 20 → 21</span>{sym_badge("chg")}{sym_badge("cnt")}</li>'
-    "</ul></li>"
-    f'<li class="is-block"><span class="p-path">active: true</span>{sym_badge("rem")}{sym_badge("cnt")}</li>'
-    f'<li class="is-allow"><span class="p-path">role: student</span>{sym_badge("add")}{sym_badge("cnt")}</li>'
-    "</ul></li></ul>"
-)
 
-TREE_HIDE_ALL = (
-    '<ul class="p-tree ch5-tree">'
-    f'<li class="is-target"><span class="p-path">age: 20 → 21</span>{sym_badge("chg")}</li>'
-    f'<li class="is-block"><span class="p-path">active: true</span>{sym_badge("rem")}</li>'
-    f'<li class="is-allow"><span class="p-path">role: student</span>{sym_badge("add")}</li>'
-    "</ul>"
-)
-
-TREE_KEEP_CONTEXT = (
-    '<ul class="p-tree ch5-tree">'
-    f'<li class="is-open"><span class="p-path">/</span>{sym_badge("anc")}'
-    "<ul>"
-    f'<li class="is-open"><span class="p-path">user</span>{sym_badge("anc")}'
-    "<ul>"
-    '<li class="is-dim"><span class="p-path">name: Lin</span><span class="p-note">隐藏</span></li>'
-    f'<li class="is-target"><span class="p-path">age: 20 → 21</span>{sym_badge("chg")}</li>'
-    "</ul></li>"
-    f'<li class="is-block"><span class="p-path">active: true</span>{sym_badge("rem")}</li>'
-    f'<li class="is-allow"><span class="p-path">role: student</span>{sym_badge("add")}</li>'
-    "</ul></li></ul>"
-)
+def _matrix_row(reveal, cls, name, m1, m2, m3, why):
+    rv = f' data-reveal="{reveal}"'
+    c = f" {cls}" if cls else ""
+    return (
+        f'<span class="{c.strip()}"{rv}>{name}</span>'
+        f'<span class="p-c{c}" data-mk="{m1}"{rv}></span>'
+        f'<span class="p-c{c}" data-mk="{m2}"{rv}></span>'
+        f'<span class="p-c{c}" data-mk="{m3}"{rv}></span>'
+        f'<span class="{c.strip()}"{rv}>{why}</span>'
+    )
 
 
 # ---------- 开篇 ----------
 scene(
     id="p31",
     segment="开篇",
-    layout="lesson-cover",
-    label="各部分都做了，能说整个功能完成了吗",
-    title="能说整个功能完成了吗？",
-    lead="模型、DiffGraph 与 /diff 已通；本节补齐摘要筛选、定稿符号并全量验收",
+    label="改了一大堆怎么敢用？分层 Review 与整体验收",
+    title="改了一大堆，怎么才敢合入？",
+    lead="5.4 一边补齐摘要筛选和状态符号，一边解决多文件大改动怎么审、怎么抓 AI Review 幻觉、验证做多重",
     html=cover_handoff(
         4,
         "5.1–5.3 已就位",
-        "模型、合并图与 /diff 报错保留已通",
-        "界面尚缺差异摘要、「只看变化」开关与四状态文字/符号定稿",
-        "5.4 分两段收口",
+        "模型、合并图与 /diff 双输入已通",
+        "界面尚缺差异摘要、「只看变化」与符号定稿；四切片累计已跨共享包与网页端十几个文件",
+        "5.4 要拿下三件事",
         [
-            "前半段：补齐摘要、筛选、定稿状态符号（<code>AC-21</code>）",
-            "后半段：全量 <code>AC-01~23</code>、三端 <code>lint/build</code> 与 Review",
+            "功能收尾：补齐摘要、筛选、非纯颜色符号（<code>AC-21</code>）与三端回归",
+            "大改动 Review：<b>四层漏斗审法</b>，外加抓出 <code>/review</code> 幻觉三要素",
+            "验证尺度：区分<b>高风险硬保护</b>与<b>过度验证</b>，冲突按层级回溯",
         ],
     ),
-    steps=["本章位置", "5.1–5.3 已就位", "两段收口安排"],
+    steps=["本章位置", "5.1–5.3 已就位", "5.4 要拿下三件事"],
 )
 
 
-# ---------- 还没看见的部分 ----------
+# ---------- 收尾锚点 ----------
 scene(
     id="p32",
-    segment="还没看见的部分",
-    label="同一组嵌套案例，摘要差异数是几",
-    title="同一组嵌套案例，摘要差异数是几？",
-    lead="先补齐界面上的差异摘要区，用 c03-nested 核对摘要数字为什么是 3 而不是 5。",
+    segment="收尾锚点",
+    label="收尾只补三块拼图，为什么现在不敢直接合",
+    title="收尾只补三块拼图，为什么现在不敢直接合？",
+    lead="最后一片 TASK-04 只补三处可见细节，但四切片攒下的跨包改动量已经让「逐行通读」彻底失灵",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch">'
-        '<div data-reveal="0">'
-        '<h3 style="font-size:20px;margin:0 0 6px">同一组嵌套输入（c03-nested）</h3>'
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
-        + json_card("Before", NESTED_BEFORE)
-        + json_card("After", NESTED_AFTER)
-        + "</div>"
-        '<div class="p-bar is-light" style="margin-top:10px;padding:7px 14px;font-size:18.5px">同理：<code>c05~c08</code> 整棵对象或数组增删只在根部计 <b>1</b> 处（<code>AC-05~08</code>）</div>'
-        "</div>"
-        '<div data-reveal="1">'
-        '<h3 style="font-size:20px;margin:0 0 6px">逐节点核对是否计入摘要（AC-03）</h3>'
-        + TREE_COUNT
-        + "</div></div>"
-        '<div class="p-bar" data-reveal="2">摘要差异数为 <b>3</b>，不是 5——只统计直接差异处，<code>/</code> 与 <code>/user</code> 祖先标记不重复计入</div>'
+        diff_arch(active="ui", done=("model", "graph", "input"), reveal=0)
+        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch">'
+        '<div class="p-set" data-role="ctx" data-reveal="1" style="padding:9px 14px">'
+        '<h3 style="font-size:19px;margin:0 0 6px">TASK-04 只补这三处细节</h3>'
+        '<div class="p-items" style="gap:5px">'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>差异摘要：</b>只计直接差异（<code>c03</code> 计 3 非 5），不抢跑 <code>REQ-036</code></div>'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>只看变化：</b>保留必要祖先与 <code>removed</code>，切换不改计数</div>'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>符号定稿：</b>去色可辨四状态（<code>AC-21</code>），不写 <code>CR-01</code></div>'
+        "</div></div>"
+        '<div class="p-box" data-role="gate" data-reveal="2" style="padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px">'
+        '<div><div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">合入前的真实冲突</h3><span class="p-tag" data-role="gate">不敢签收</span></div>'
+        '<p class="p-big" style="font-size:23px;color:#A8350F">4 个切片 · 跨两包 · 十几个文件</p></div>'
+        '<div class="ch5-miss-chips">'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 从头读到尾看麻</span>'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 拆碎 commit 割裂</span>'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 盲信 AI 总结没底</span>'
+        "</div></div></div>"
     ),
-    steps=["嵌套输入与子树规则", "祖先标记不计入差异数", "摘要差异数为 3"],
+    steps=["四切片架构合拢位置", "TASK-04 只补三处可见细节", "面对十几个文件的合入焦虑"],
 )
 
+
+# ---------- 大改动 Review ----------
 scene(
     id="p33",
-    segment="还没看见的部分",
-    label="打开「只看变化」，图上该留下什么",
-    title="打开「只看变化」，图上该留下什么？",
-    lead="把 5.2 图数据里的可见集合接到「只看变化」开关上，对照两种筛选效果。",
+    segment="大改动 Review",
+    label="改了十几个文件跟读不动，大改动怎么 Review",
+    title="改了十几个文件跟读不动，大改动怎么 Review？",
+    lead="别在十几份文件上平均用力：用四层渐窄漏斗逐级过滤，把人的精力全部留给那 20% 核心状态与契约",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:stretch">'
-        '<div data-reveal="0" style="display:flex;flex-direction:column;justify-content:space-between">'
-        '<div><div class="p-head" style="margin-bottom:6px"><h3 style="font-size:21px;margin:0">藏掉全部未变化节点</h3><span class="p-chip" data-role="gate">✗ 上下文丢失</span></div>'
-        + TREE_HIDE_ALL
-        + "</div>"
-        '<div class="p-bar is-light" style="margin-top:8px;padding:7px 14px;font-size:18.5px"><code>/user</code> 容器消失，看不出 <code>age</code> 属于哪个对象</div></div>'
-        '<div data-reveal="1" style="display:flex;flex-direction:column;justify-content:space-between">'
-        '<div><div class="p-head" style="margin-bottom:6px"><h3 style="font-size:21px;margin:0">保留通向差异的必要祖先</h3><span class="p-chip" data-role="ok">✓ AC-03 · REQ-016~19</span></div>'
-        + TREE_KEEP_CONTEXT
-        + "</div>"
-        '<div class="p-bar is-light" style="margin-top:8px;padding:7px 14px;font-size:18.5px">保留 <code>/user</code> 与 <code>removed</code>，隐藏 <code>/user/name</code>，差异数仍为 <b>3</b></div></div></div>'
-        '<div class="p-bar" data-reveal="2"><code>c06</code> 整棵被删子树在「只看变化」下同样保留显示；关闭开关后 <code>/user/name</code> 恢复</div>'
+        '<div class="ch5-funnel ch5-keep-lit">'
+        '<div class="ch5-funnel-row" data-reveal="0">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="us" style="--w:100%">'
+        '<strong>L1 · 30 秒审形状</strong><span>扫 <code>git diff --stat</code> · 落点与依赖</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="us"><b>形状错直接打回</b>，一行代码不读</div></div>'
+        '<div class="ch5-funnel-row" data-reveal="0">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="tool" style="--w:84%">'
+        '<strong>L2 · 跑工具筛错</strong><span>脚本 + 三端 <code>lint/build</code> + 走查</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="tool">确定性检查先筛掉 <b>80% 表面错</b></div></div>'
+        '<div class="ch5-funnel-row" data-reveal="1">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="gate" style="--w:68%">'
+        '<strong>L3 · 精读 20% 核心</strong><span>只逐行看状态流、契约与上限</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="gate">样式 JSX <b>浏览器看</b>，不死磕代码</div></div>'
+        '<div class="ch5-funnel-row" data-reveal="1">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="agent" style="--w:54%">'
+        '<strong>L4 · 反问 AI 自证</strong><span>追问假设与最怕回归点</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="agent">顺着声明<b>定向抽查源码</b></div></div>'
+        "</div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">提交粒度按<b>「可独立验证、可独立回退的完整切片」</b>（5.1–5.4），不为形式硬拆碎 commit</div>'
     ),
-    steps=["全藏会丢失路径上下文", "保留必要祖先与 removed", "切换开关不改变差异数"],
+    steps=["L1 审形状与 L2 工具先筛 80% 错", "L3 精读 20% 高风险与 L4 反问自证", "按可验证完整切片组织提交"],
 )
 
 scene(
     id="p34",
-    segment="还没看见的部分",
-    label="收尾验收查什么？对不上时回哪一层",
-    title="收尾验收查什么？对不上时回哪一层？",
-    lead="前半段定稿符号并局部核对，后半段跑通全套 23 条验收、三端构建与单输入回归。",
+    segment="大改动 Review",
+    label="用 /review 让 AI 帮审代码，怎么抓出它的幻觉",
+    title="用 /review 让 AI 帮审代码，怎么抓出它的幻觉？",
+    lead="把 /review 吐出来的常见假意见摆在桌面上逐行拆穿：AI 只是第一道筛子，人靠三要素拍板",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="0" style="padding:11px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">前半段：符号定稿与局部检查</h3><span class="p-tag" data-role="ctx">AC-21</span></div>'
-        '<p style="font-size:18px">1. <b>非纯颜色可辨认</b>：定稿节点文字/符号，去色下分辨四状态<br>2. <b>摘要与筛选</b>：仅显示直接差异数，不提前固化 <code>REQ-036</code></p></div>'
-        '<div class="p-box" data-role="us" data-reveal="1" style="padding:11px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">后半段：全量验收与三端回归</h3><span class="p-tag" data-role="us">AC-01~23</span></div>'
-        '<p style="font-size:18px">走完 <b>20 组素材 AC-01~23</b> + <code>360px</code>（<code>AC-22</code>）+ 单输入（<code>AC-23</code>）+ <code>www/react/vscode</code> 六命令 + Review</p></div></div>'
-        '<div class="p-grid" style="--n:3;gap:14px" data-reveal="2">'
-        '<div class="p-box is-soft" data-role="tool" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="tool" style="margin-bottom:6px">规则清楚 · 结果偏离</span>'
-        '<p style="font-size:18px">修代码或核对步骤，<b>绝不改期望</b></p></div>'
-        '<div class="p-box is-soft" data-role="ctx" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="ctx" style="margin-bottom:6px">规则已定 · 漏了案例</span>'
-        '<p style="font-size:18px">先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code> 再回归</p></div>'
-        '<div class="p-box is-soft" data-role="gate" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="gate" style="margin-bottom:6px">产品行为本身要改</span>'
-        '<p style="font-size:18px"><b>由人批准</b>后同步 <code>SPEC → AC → TASKS</code></p></div></div>'
+        '<div class="ch5-spot-wrap ch5-keep-lit">'
+        '<div class="ch5-spot-row" data-reveal="0">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“这里 <code>node.path</code> <em>没有判空</em>，运行时可能抛 TypeError”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 误报幻觉</span>'
+        + _spot_arrow(1, "0.10s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>只看局部 diff 片段，没看上游类型收窄，虚空挑刺</div></div>'
+        '<div class="ch5-spot-row" data-reveal="0">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“建议把变量 <code>cnt</code> <em>重命名为 count</em> 以提升可读性”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 漏报盲区</span>'
+        + _spot_arrow(2, "0.28s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>紧盯命名微瑕，却漏掉 <code>c18</code> 少算 <code>removed</code> 节点上限</div></div>'
+        '<div class="ch5-spot-row" data-reveal="1">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“整体结构很清晰，<em>微调两处注释</em>后即可合入”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 迎合敷衍</span>'
+        + _spot_arrow(3, "0.46s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>顺着乐观问法直接放行，放过跨状态重置漏洞</div></div>'
+        "</div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">防幻觉三要素：每条评论必须给出<b>① 文件行号 + ② 触发输入路径 + ③ 与哪条规则冲突</b>，拿不出就存疑核源码</div>'
     ),
-    steps=["状态符号定稿与局部核对", "AC-01~23 与三端六命令回归", "结果对不上时的三条回环路径"],
+    steps=["拆穿误报幻觉与漏报盲区", "拆穿迎合式敷衍放行", "用三要素反查幻觉，人做最终裁决"],
 )
 
 
-# ---------- 怎样发出请求 ----------
+# ---------- 验证尺度 ----------
 scene(
     id="p35",
-    segment="怎样发出请求",
-    label="怎样发一次请求，完成收尾与整体验收",
-    title="怎样发一次请求，完成收尾与整体验收？",
-    lead="接上摘要与筛选并定稿符号，跑通 23 条验收、三端 lint/build 与单输入回归。",
+    segment="验证尺度",
+    label="是不是每个小改动都要写 23 条验收？防过度验证",
+    title="是不是每个小改动都要写 23 条验收？防过度验证",
+    lead="用情境×尺度矩阵把保护力气花在刀刃上：哪些必须硬锁死，哪些靠肉眼 5 秒确认更划算",
     html=(
-        diff_arch(active="ui", done=("model", "graph", "input"), reveal=0)
-        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">AC-01~23 + 三端六命令回归</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
-        '<p style="font-size:18px;line-height:1.4"><code>dev:www</code> 走完 20 组素材（含 360px、灰度与 <code>c23</code> 单输入）；跑通 <code>www / react / vscode</code> 各自 <code>lint + build</code></p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">守住未决边界与人工 Review</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
-        '<p style="font-size:18px;line-height:1.4">不加 <code>REQ-032~037</code> 扩展能力，不做第 6 章 <code>CR-01</code>；可用 <code>/review</code> 查 diff，由人按证据裁决</p></div></div>'
-        '<div class="ch5-foot-dock" data-reveal="2">'
-        '<div class="p-bar is-light" style="font-size:18px;padding:7px 14px">本节补齐摘要、筛选与符号定稿，并用 AC-01~23、三端回归与 Review 完成整章收口</div>'
-        + pop(
-            "TASK-04 Prompt 书写要素（完整短 Prompt 示例见 p36）",
-            "查看请求要素参考",
-            '<div class="ch5-el-grid">'
-            '<div class="ch5-el-card" data-role="ctx">'
-            '<div class="ch5-el-top"><h4>① 规格入口与全量清单</h4><span class="p-chip" data-role="ctx">指准入口</span></div>'
-            '<p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code> 的 <code>TASK-04</code>、全程禁区、<code>ACCEPTANCE.md</code>（<code>AC-01~23</code>）与全套 20 组素材（含 <code>c23-single-input</code>），衔接 5.1–5.3 已有实现</p>'
-            '<p><b>为什么：</b>收尾阶段要拉通全套 23 条验收，直接挂钩仓库里的全量清单，避免凭记忆漏查边界案例</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="us">'
-            '<div class="ch5-el-top"><h4>② 收尾落点与禁区防线</h4><span class="p-chip" data-role="us">锁死范围</span></div>'
-            '<p><b>写什么：</b>完善 <code>features/diff/**</code>、<code>useDiff.ts</code>、<code>pages/diff.tsx</code>、<code>Navbar.tsx</code>，在 <code>CustomNode</code> / <code>ObjectNode</code> / <code>TextNode</code> 定稿状态符号（映射缺陷可修 <code>src/diff/**</code>）；禁改 <code>§0</code> 六文件与 <code>NotSupported.tsx</code></p>'
-            '<p><b>为什么：</b>把最后改动收束在摘要、筛选与节点符号定稿上，确保共享包改动不波及单输入与 VS Code 端</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="agent">'
-            '<div class="ch5-el-top"><h4>③ 摘要口径与未决克制</h4><span class="p-chip" data-role="agent">守住未决</span></div>'
-            '<p><b>写什么：</b>摘要仅显直接差异数（祖先不计入、切筛选不变），灰度下可辨四状态（<code>AC-21</code>）；不做 <code>REQ-032~037</code>（分类计数、清单、持久化等）与第 6 章 <code>CR-01</code></p>'
-            '<p><b>为什么：</b>收口时最容易顺手加需求，明确克制未决项才能让验收结果与已批准 Spec 一一对应</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="gate">'
-            '<div class="ch5-el-top"><h4>④ 偏差分流与不改期望</h4><span class="p-chip" data-role="gate">防自证坑</span></div>'
-            '<p><b>写什么：</b>写清走查遇偏差的回环规则——规则清楚修实现或步骤，绝不改期望迁就代码；漏案例先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code>；改产品行为须由人批准同步 <code>SPEC</code></p>'
-            '<p><b>为什么：</b>防止 Agent 在整体验收遇失败时私自篡改断言或虚构规格缺口来强行通过</p>'
-            '</div>'
-            '<div class="ch5-el-card is-wide" data-role="ok">'
-            '<div class="ch5-el-top"><h4>⑤ 全量回归、三端构建与 Review</h4><span class="p-chip" data-role="ok">定死收口</span></div>'
-            '<p><b>写什么：</b>在 <code>dev:www</code> 走完 <code>AC-01~23</code>（含 <code>360px</code>、灰度、Network、<code>c23</code>），跑通 <code>www</code> / <code>jsoncrack-react</code> / <code>vscode</code> 三端 <code>lint + build</code>，回报 <code>git diff --stat</code> 与 <code>/review</code> 结果供人裁决</p>'
-            '<p><b>为什么：</b>局部通过不能替代整体验收，六条构建与全量走查证据齐备才算第 5 章完成，衔接 <code>p37</code> 核对</p>'
-            '</div>'
-            '</div>'
-            '<p class="ch5-el-foot">以上五项是组织 TASK-04 请求的书写要素，按自己仓库的文档章节号调整即可；具体发出的完整短 Prompt 原文见下一页 <code>p36</code></p>',
-        )
+        '<div class="p-matrix ch5-matrix ch5-keep-lit" style="--n:3">'
+        '<div class="is-head"><span>改动对象</span><span class="p-c">硬断言</span><span class="p-c">肉眼看</span><span class="p-c">不锁死</span><span>判断依据</span></div>'
+        "<div>"
+        + _matrix_row(0, "is-key", "<code>/editor</code> 与零外发", "fit", "lack", "lack", "不可逆破坏与隐私底线")
+        + "</div><div>"
+        + _matrix_row(0, "", "<code>src/diff/</code> 与 <code>c18</code> 上限", "fit", "lack", "lack", "纯规则算法，脚本稳快准")
+        + "</div><div>"
+        + _matrix_row(0, "", "报错留旧图 / 首次空态", "fit", "fit", "lack", "状态机分支，脚本加走查")
+        + "</div><div>"
+        + _matrix_row(1, "", "按钮间距、圆角与配色", "over", "fit", "lack", "5 秒看浏览器，写断言易误报")
+        + "</div><div>"
+        + _matrix_row(1, "", "内部函数名与 DOM 层级", "over", "lack", "fit", "一换写法就红，纯属自我捆绑")
         + "</div>"
+        '<div class="p-legend" data-reveal="1">'
+        '<span><i data-mk="fit"></i> 刚好</span>'
+        '<span><i data-mk="over"></i> 过度保护</span>'
+        '<span><i data-mk="lack"></i> 不够</span>'
+        "<b>按不可逆风险分层</b></div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">剪枝准绳：<b>行为没变、只换写法它就红，或维护成本高于拦下的 bug，就是过度保护，果断删</b></div>'
     ),
-    steps=["接入摘要、筛选与符号定稿", "AC-01~23 与三端六命令回归", "未决边界与 Review 要求"],
+    steps=["前三行高风险必须硬保护", "后两行不要过度保护", "用一条准绳做减法剪枝"],
 )
 
+
+# ---------- 整体验收 ----------
 pending(
     scene,
     "p36",
-    "怎样发出请求",
-    "当前副本对得上起点吗？请求该怎么发出？",
-    "实操页占位：正式录制时在 5.3 分支基础上发出 TASK-04 收尾与整体验收请求",
+    "整体验收",
+    "发出 TASK-04 收尾与整体验收请求？",
+    "实操页占位：正式录制时在 5.3 检查点上发出 TASK-04 摘要、筛选、符号定稿与回归请求",
 )
 
-
-# ---------- 完成边界 ----------
 pending(
     scene,
     "p37",
-    "完成边界",
-    "怎样判断摘要、筛选和整个功能做到了完成边界？",
-    "实操页占位：正式录制时展示 AC-01~23、三端 lint/build、禁区零改动与 Review 结果",
+    "整体验收",
+    "实测核对：四层漏斗 Review、/review 排幻觉与三端构建？",
+    "实操页占位：正式录制时演示按四层漏斗审 diff、核验 /review 评论三要素，并展示 AC-01~23 与三端 lint/build 结果",
 )
 
 scene(
     id="p38",
-    segment="完成边界",
+    segment="整体验收",
     label="摘要和筛选能用了，就算功能做完了吗",
     title="摘要和筛选能用了，就算功能做完了吗？",
-    lead="对照四层验证各自的覆盖面，看清为什么局部接通不能代替整体验收。",
+    lead="每一级检查只兜住它踩的那一级台阶：前面三级全绿，也绝不等于最顶层的整体验收过关",
     html=(
-        '<div class="p-grid" style="--n:4;gap:14px">'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="0" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.1 check-diff</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保纯函数</h3>'
-        '<p style="font-size:18px">证明 c01–c13 模型逻辑，不保画布与页面</p></div>'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="0" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.2 映射脚本</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保图数据与上限</h3>'
-        '<p style="font-size:18px">证明节点结构与 c18 超限，不保网页交互</p></div>'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="1" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.3 + 5.4 前半</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保局部界面</h3>'
-        '<p style="font-size:18px">nested 上能读摘要和切开关，未覆全量边界</p></div>'
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="gate">5.4 后半必查</span>'
-        '<h3 style="font-size:21px;margin:4px 0">整体验收收口</h3>'
-        '<p style="font-size:18px">AC-01~23、360px、AC-23、三端构建与 Review</p></div></div>'
-        '<div class="p-bar" data-reveal="2">四层证据各司其职、<b>不能互相替代</b>；全套 <code>AC-01~23</code>、三端 <code>lint/build</code> 与 Review 全过才算完成</div>'
+        '<div class="ch5-stairs-wrap ch5-keep-lit">'
+        '<div class="p-stairs" style="--n:4;--rise:22px">'
+        '<div class="p-stair" style="--i:0" data-reveal="0">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.1 · 纯函数</h3>'
+        '<p><code>check-diff</code> 只保 c01–c13 模型逻辑，不保画布与页面</p></div></div>'
+        '<div class="p-stair" style="--i:1" data-reveal="0">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.2 · 映射与上限</h3>'
+        '<p>映射脚本只保图数据与 <code>c18</code>，不保网页交互</p></div></div>'
+        '<div class="p-stair" style="--i:2" data-reveal="1">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.3 + 5.4 前半</h3>'
+        '<p>nested 上能读摘要、切开关，未覆全量边界</p></div></div>'
+        '<div class="p-stair" style="--i:3" data-reveal="1">'
+        '<span class="p-here">这里才算收口</span>'
+        '<div class="p-box" data-role="gate"><h3>5.4 后半 · 整体验收</h3>'
+        '<p><code>AC-01~23</code>、360px 屏幕尺寸、<code>AC-23</code>、三端构建与 Review</p></div></div>'
+        '<div class="p-bar p-base" data-reveal="2">四层检查逐级叠加、<b>不能互相替代</b>；全部过关才算交付第 5 章</div>'
+        "</div></div>"
     ),
-    steps=["前两节离线脚本边界", "界面局部接通 vs 全量收口", "四层证据不可互相替代"],
+    steps=["前两级离线脚本台阶", "局部界面台阶 vs 顶层收口台阶", "四层检查逐级叠加不可替代"],
 )
 
 
@@ -290,17 +254,43 @@ scene(
 scene(
     id="p39",
     segment="自检与交接",
-    label="走查结果与规则冲突，哪种做法对",
-    title="走查结果与规则冲突，哪种做法对？",
-    lead="整体验收走查时，如果发现计数、祖先保留或超限行为与已批准规则不符，先判断怎么处理。",
-    html=quiz_cards(
-        "顺着当前代码表现去改规则，或虚构一条「漏掉的需求」替代码圆场",
-        "不对。不能篡改已批准规则迁就错误实现，也不能把已确认的规则重新说成未决",
-        "以已批准规则为准：实现偏离修代码，漏案例补 Acceptance 与 Tasks，改行为须由人批准更新 Spec",
-        "对。按真实原因分流回到对应层；若原本没有规格缺口就直接验证，绝不生造问题",
-        right=2,
+    label="整体验收对不上预期，该回到哪一层处理",
+    title="整体验收对不上预期，该回到哪一层处理？",
+    lead="发现偏差不靠改期望迁就代码，沿三条分诊路线回到对应文档或代码层精准处置",
+    html=(
+        '<div class="ch5-branch-grid ch5-keep-lit">'
+        '<div class="ch5-branch-root" data-role="us" data-reveal="0">'
+        '<h3>走查发现偏差</h3>'
+        '<p>先拿已批准 Spec 做标尺，看问题出在哪一层</p></div>'
+        '<div class="ch5-branch-fork" data-reveal="1">'
+        '<svg viewBox="0 0 46 210" preserveAspectRatio="none" aria-hidden="true">'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.06s" d="M 2 105 L 18 105 L 18 32 L 44 32" fill="none" stroke="#0F8A7A" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.18s" d="M 2 105 L 44 105" fill="none" stroke="#9C8B66" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.30s" d="M 2 105 L 18 105 L 18 178 L 44 178" fill="none" stroke="#D9481C" stroke-width="2.6" stroke-linecap="round"/>'
+        "</svg></div>"
+        '<div class="ch5-branch-lanes" style="gap:7px">'
+        '<div class="ch5-branch-lane" data-role="tool" data-reveal="0" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>① 规则清楚 · 写偏</strong><small>例：摘要把祖先算成 5 非 3</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">直接修实现或核对操作步骤</div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#0F8A7A">绝不改期望</div></div>'
+        '<div class="ch5-branch-lane" data-role="ctx" data-reveal="1" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>② 规则已定 · 漏案</strong><small>例：筛选漏了被删子树用例</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#9C8B66">补齐再回归</div></div>'
+        '<div class="ch5-branch-lane" data-role="gate" data-reveal="2" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>③ 产品行为要改</strong><small>例：保留旧图加提示（<code>CR-01</code>）</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">同步改 <code>SPEC → AC → TASKS</code></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#D9481C">须由人批准</div></div>'
+        "</div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">守住底线：<b>没有规格缺口就直接验证，绝不生造问题；确需改产品行为必须由人批准</b></div>'
     ),
-    steps=["暂停比较两种处理", "做法一为什么错", "做法二为什么对"],
+    steps=["路线 ①：规则清楚只修代码", "路线 ②：漏了案例先补 AC 与 Tasks", "路线 ③：产品行为要改必须人批"],
 )
 
 scene(
@@ -308,21 +298,25 @@ scene(
     segment="自检与交接",
     label="带着什么进入 5.5",
     title="带着什么进入 5.5？",
-    lead="JSON Diff 在第 5 章的开发与验收至此全部收口，成果将交接给第 6 章。",
-    html=sketch_recap(
-        "本节核心判断",
-        ["界面拼齐不等于做完", "AC-01~23 + 三端回归", "冲突按层级回溯规格"],
-        "交接给第 6 章",
-        [
-            "通过 <code>AC-01~23</code> 的 JSON Diff 与本地检查点",
-            "三端 <code>lint/build</code>、Review 结论与可解释 diff",
-            "完整的 <code>CH05_IMPLEMENTATION.md</code>",
-        ],
-        "下一节 5.5",
-        "可带走的招数",
-        "不再写新功能、不设门禁，轻松看一组随手能用的 Vibe Coding 招数",
+    lead="JSON Diff 在第 5 章的开发、分层 Review 与整体验收至此收口，成果将交接给第 6 章",
+    html=(
+        '<div class="ch5-p20-top">'
+        '<div class="ch5-p20-pin" data-reveal="0">'
+        '<div class="ch5-takeaway-card"><span class="ch5-takeaway-pin">大改动收口心法</span>'
+        '<p>四层漏斗先筛边界<br>三要素抓死幻觉</p></div></div>'
+        '<div class="ch5-p20-exits" data-reveal="1"><h3>交接给第 6 章</h3>'
+        '<ul class="p-exits">'
+        '<li class="is-pass"><span>通过 <code>AC-01~23</code> 的 JSON Diff 与本地检查点</span></li>'
+        '<li class="is-pass"><span>三端 <code>lint/build</code>、分层 Review 与可解释 diff</span></li>'
+        '<li class="is-pass"><span>完整的 <code>CH05_IMPLEMENTATION.md</code></span></li>'
+        "</ul></div></div>"
+        '<div class="ch5-route-box" data-reveal="2">'
+        '<div class="ch5-route-label"><span class="p-tag" data-role="tool">下一站 5.5</span>'
+        '<span>不再写新功能、不设门禁，轻松带走 4 个高频卡点招数并校准大项目能力坐标</span></div>'
+        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b><code>/side</code> 保信噪比 · <code>/fork</code> 平行试错 · 半成品截图 · 只读参谋写 Prompt · 中场能力阶梯</b></div>'
+        "</div>"
     ),
-    steps=["核心判断", "交接给第 6 章的成果", "进入 5.5 经验分享"],
+    steps=["大改动收口心法", "交接给第 6 章的成果", "进入 5.5 招数与复盘"],
 )
 
 lesson.write()

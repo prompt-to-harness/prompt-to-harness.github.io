@@ -22,13 +22,7 @@ from lessonkit import (  # noqa: E402
     sketch_recap,
 )
 
-lesson = Lesson(__file__, "4.1", "接手大项目，还能边聊边改吗", summary="核对固定基线，用新人简报和最小用例认识已有工程，再由新增需求引出五层规格。", prep=[
-    "在已有项目之外的空目录里，按 p02 实验说明第 1–4 步取得副本并创建 course/ch04-baseline，再按 p05 实验说明第 1–5 步装好依赖；录制时 A、B 和 p06 都用这一份副本，p02 只现场演示核对。",
-    "开录前在该副本根目录运行 git status --short，应无输出；运行 lsof -i :3000，应无输出，有残留的 next dev 先结束。",
-    "终端停在副本根目录；Codex 在 p03 现场新开会话，不提前启动。",
-    "B 段 Agent 可能自行做十多分钟的验证（2026-11-06 讲师运行时约 13 分钟，按截图时间推算），录制不打断，剪辑时压缩等待，记下开始和结束时间点。",
-    "录完结束 Agent 留在后台的服务：lsof -i :3000 找到进程后结束它。",
-])
+lesson = Lesson(__file__, "4.1", "接手大项目，还能边聊边改吗", summary="先对齐同一版代码，让 Agent 出具带出处的项目简报并跑通最小例子，再从新需求引出五份规格文档。")
 scene = lesson.scene
 
 UPSTREAM = "https://github.com/AykutSarac/jsoncrack.com"
@@ -56,47 +50,47 @@ PNPM = "10.20.0"  # 根 package.json 的 packageManager
 scene(
     id="p01", segment="开篇", layout="lesson-cover",
     label="接手大项目，还能边聊边改吗", title="大项目，还能边聊边改吗？",
-    lead="本章接手开源工程 JSON Crack，为新增的 JSON 对比功能准备规格",
+    lead="这一章不再从零写项目，而是接手开源工具 JSON Crack，给它加上对比功能。",
     html=(
         chapter_map(1) +
-        '<div class="ch4-split" style="--cols:minmax(0,1fr) 74px minmax(0,1fr);margin-top:8px">'
-        '<div class="p-box" data-role="us" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="us">前三章</span><h3 style="margin:6px 0 0">从想法出发</h3><p style="font-size:18.5px;margin:4px 0 0">个人主页与小游戏，边做边补要求</p></div>'
+        '<div class="ch4-split" style="--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px">'
+        '<div class="p-box" data-role="us" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="us">前三章 · 从 0 开始做</span><h3 style="margin:6px 0 0">想到哪改到哪</h3><p style="font-size:18.5px;margin:4px 0 0">个人主页和小游戏，需求边做边补</p></div>'
         '<div class="ch4-arrow" data-reveal="1"><span>这一章</span><i>→</i></div>'
-        '<div class="p-box" data-role="ink" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="ink">第 4 章</span><h3 style="margin:6px 0 0">接手已有工程</h3><p style="font-size:18.5px;margin:4px 0 0">JSON Crack：正在维护的开源项目</p></div></div>'
-        '<div class="ch4-split" style="--cols:minmax(0,1fr) 74px minmax(0,1fr);margin-top:6px" data-reveal="2">'
-        '<div class="p-box is-soft" data-role="ink" style="padding:10px 16px"><h3 style="margin:0">现有能力</h3><p style="font-size:18.5px;margin:4px 0 0">把 JSON 转成交互图，浏览结构</p></div>'
-        '<div class="ch4-arrow"><span>在它上面加</span><i>→</i></div>'
-        '<div class="p-box is-dashed" data-role="ink" style="padding:10px 16px"><h3 style="margin:0">要加的功能</h3><p style="font-size:18.5px;margin:4px 0 0">JSON Diff：比较两份 JSON，高亮不同</p></div></div>'
+        '<div class="p-box" data-role="ink" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="ink">第 4 章 · 接手现成项目</span><h3 style="margin:6px 0 0">在别人代码上加功能</h3><p style="font-size:18.5px;margin:4px 0 0">JSON Crack：正在维护的开源工程</p></div></div>'
+        '<div class="ch4-split" style="--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:6px" data-reveal="2">'
+        '<div class="p-box is-soft" data-role="ink" style="padding:10px 16px"><h3 style="margin:0">它现在能做什么</h3><p style="font-size:18.5px;margin:4px 0 0">把一段 JSON 画成交互图，方便看结构</p></div>'
+        '<div class="ch4-arrow"><span>我们要加上</span><i>→</i></div>'
+        '<div class="p-box is-dashed" data-role="ink" style="padding:10px 16px"><h3 style="margin:0">新功能：JSON Diff</h3><p style="font-size:18.5px;margin:4px 0 0">同时比两份 JSON，把不同的地方高亮出来</p></div></div>'
     ),
-    steps=["本章位置", "换一种情境", "现有能力与要加的功能"],
+    steps=["本章位置", "换一种开发场景", "已有能力和要加的功能"],
 )
 
 # ---------- 固定起点 ----------
 scene(
     id="p02", segment="固定起点",
-    label="取得并核对基线", title="先拿到同一份起点",
-    lead="课件给出上游仓库、Release 和完整 commit。依据它们取得副本，再核对手里的这一份是不是这一版。",
+    label="先拿到同一版代码", title="先拿到同一版代码",
+    lead="这页把上手前的代码版本定死：对照仓库地址、v5.0.0 和完整 commit，确认本地分支和工作区都干净，大家从同一份代码起步。",
     html=(
         '<div class="ch4-2col-wide" style="align-items:start">'
         '<div class="p-matrix" data-reveal="0" style="grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)">'
-        '<div class="is-head"><span>课件给出</span><span>内容</span></div>'
+        '<div class="is-head"><span>课件给出</span><span>三项信息</span></div>'
         '<div><span>上游仓库</span><span>AykutSarac/jsoncrack.com</span></div>'
-        f'<div><span>Release</span><span>{RELEASE}</span></div>'
+        f'<div><span>Release 版本</span><span>{RELEASE}</span></div>'
         f'<div class="is-key"><span>完整 commit</span><span style="font-family:var(--p-mono);font-size:17px;overflow-wrap:anywhere">{SHA}</span></div>'
         '</div>'
         '<div class="p-matrix" data-reveal="1" style="grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)">'
-        '<div class="is-head"><span>本地核对</span><span>应该是</span></div>'
-        '<div><span>HEAD</span><span>等于完整 commit</span></div>'
-        f'<div><span>分支</span><span>{BRANCH}</span></div>'
-        '<div><span>工作区</span><span>干净，没有未提交的改动</span></div>'
+        '<div class="is-head"><span>本地核对</span><span>三件事</span></div>'
+        '<div><span>HEAD</span><span>对上这串完整 commit</span></div>'
+        f'<div><span>分支</span><span>建在 {BRANCH}</span></div>'
+        '<div><span>工作区</span><span>干净，没有没提交的改动</span></div>'
         '</div></div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:16px">Release 帮助识别版本，<b>完整 commit</b> 固定实际使用的代码；后面的结论都对应这一版</div>'
+        '<div class="p-bar is-light" data-reveal="2" style="margin-top:16px">Release 方便认版本，<b>完整 commit</b> 才锁死代码——后面讲的启动和目录都按这一版算</div>'
     ),
     steps=["课件给出的三项信息", "取得副本并核对", "为什么固定这一版"],
     refs=[
-        ref("JSON Crack 上游仓库", UPSTREAM, "基线"),
-        ref(f"Release {RELEASE}", f"{UPSTREAM}/releases/tag/{RELEASE}", "基线"),
-        ref("完整 commit", f"{UPSTREAM}/commit/{SHA}", "基线"),
+        ref("JSON Crack 上游仓库", UPSTREAM, "代码版本"),
+        ref(f"Release {RELEASE}", f"{UPSTREAM}/releases/tag/{RELEASE}", "代码版本"),
+        ref("完整 commit", f"{UPSTREAM}/commit/{SHA}", "代码版本"),
     ],
     repro=repro([
         ("在已有项目之外准备一个空目录，在这里克隆上游仓库并进入仓库目录。", f"git clone {UPSTREAM}.git\ncd jsoncrack.com"),
@@ -111,15 +105,15 @@ scene(
 # ---------- 认识工程 ----------
 scene(
     id="p03", segment="认识工程", layout="prompt-scene", prompt=PROMPT_A,
-    label="先要一份新人简报", title="陌生工程，先要一份带出处的简报",
-    lead="基线核对后，眼前仍是陌生工程。先让 Agent 读 README、项目文档、目录和启动配置，给出能核对的简报；运行留到下一步。",
+    label="先要一份新人简报", title="陌生项目，先让 Agent 给一份带出处的简报",
+    lead="这页列出接手陌生项目时发给 Agent 的第一条请求：只让它读文档和配置，交出一份带出处的简报，先不装依赖也不动代码。",
     html=(
         SHORT_PROMPT.format(id="p03") +
         '<div class="demo-notes"><ol class="p-notes">'
-        '<li data-reveal="0"><span><b>读什么</b><small>README、项目文档、目录和启动配置</small></span></li>'
-        '<li data-reveal="1"><span><b>要什么</b><small>做什么、主要目录、怎样启动 Web 应用</small></span></li>'
-        '<li data-reveal="2"><span><b>给出处</b><small>关键结论能打开核对，不确定的直接说</small></span></li>'
-        '<li class="is-risk" data-reveal="3"><span><b>先不动手</b><small>不安装、不启动、不改文件</small></span></li></ol></div>'
+        '<li data-reveal="0"><span><b>先划定看哪里</b><small>只看 README、项目文档、目录和启动配置</small></span></li>'
+        '<li data-reveal="1"><span><b>只要三件事</b><small>项目做什么、主要目录干嘛、Web 应用怎么启</small></span></li>'
+        '<li data-reveal="2"><span><b>必须给出处</b><small>关键结论要能翻原文核对，不确定的直接说</small></span></li>'
+        '<li class="is-risk" data-reveal="3"><span><b>先别动手</b><small>不装依赖、不启动、不改任何文件</small></span></li></ol></div>'
     ),
     steps=["读什么", "要什么", "给出处", "先不动手"],
     refs=[
@@ -130,28 +124,28 @@ scene(
 
 scene(
     id="p04", segment="认识工程",
-    label="抽查简报的一条依据", title="简报里说的，能对上原文吗？",
-    lead="从现场回复里挑一条和启动有关的结论，打开它给的出处，再和这一版仓库里的原文对照。目录用途以文档能支持的为限，函数入口留到 4.2。",
+    label="抽查简报的一条依据", title="简报里的话，对得上原文吗？",
+    lead="这页演示怎么抽查 Agent 的简报：挑一条启动命令，顺着它给的出处翻开 README.md 和 package.json，亲眼对一遍。",
     html=(
         NARROW +
         '<div class="p-walk"><div>'
         '<div class="p-src" data-reveal="1" style="--lh:26px">'
-        '<div class="p-fn">README.md（固定版本，第 108–119 行）</div>'
+        '<div class="p-fn">README.md（这一版仓库，第 108–119 行）</div>'
         '<div class="p-ln"><i>108</i><code>3. Install packages</code></div>'
         '<div class="p-ln"><i>111</i><code>   pnpm install</code></div>'
         '<div class="p-ln"><i>114</i><code>4. Run the web app</code></div>'
         '<div class="p-ln"><i>117</i><code>   pnpm dev:www</code></div>'
         '<div class="p-ln"><i>119</i><code><span class="c">   # Running on http://localhost:3000/</span></code></div></div>'
         '<div class="p-src" data-reveal="2" style="--lh:26px;margin-top:10px">'
-        '<div class="p-fn">package.json（固定版本，第 15、31–35 行）</div>'
+        '<div class="p-fn">package.json（这一版仓库，第 15、31–35 行）</div>'
         '<div class="p-ln"><i>15</i><code>"dev:www": "turbo run dev --filter=www",</code></div>'
         '<div class="p-ln"><i>32</i><code>"node": "&gt;=24",</code></div>'
         '<div class="p-ln"><i>33</i><code>"pnpm": "&gt;=10"</code></div>'
         f'<div class="p-ln"><i>35</i><code>"packageManager": "pnpm@{PNPM}",</code></div></div>'
         '</div>'
-        '<ol class="p-notes"><li data-reveal="0"><span><b>挑一条启动结论</b><small>来自现场回复</small></span></li>'
-        '<li data-reveal="1"><span><b>打开它给的出处</b><small>README 的 Development 段</small></span></li>'
-        '<li data-reveal="2"><span><b>命令定义在哪</b><small>根 package.json 的脚本和环境要求</small></span></li></ol></div>'
+        '<ol class="p-notes"><li data-reveal="0"><span><b>挑一条启动说法</b><small>先从现场回复里抓一句</small></span></li>'
+        '<li data-reveal="1"><span><b>翻 README 对一下</b><small>看看 Development 那段是不是这么写的</small></span></li>'
+        '<li data-reveal="2"><span><b>再看 package.json</b><small>确认命令怎么定义、Node 和 pnpm 要几版</small></span></li></ol></div>'
     ),
     steps=["挑一条结论", "对上 README", "对上 package.json"],
     refs=[
@@ -162,15 +156,15 @@ scene(
 
 scene(
     id="p05", segment="认识工程", layout="prompt-scene", prompt=PROMPT_B,
-    label="带跑一个最小用例", title="让 Agent 带我们用起来一次",
-    lead="有了启动依据，再让 Agent 按这一版仓库的说明带跑 Web 应用，用一段简单 JSON 体验现有功能。依赖安装在录制前完成，步骤见实验说明。",
+    label="带跑一个最小用例", title="让 Agent 带我们跑起来试一次",
+    lead="这页给出发给 Agent 的第二条请求：让它照仓库说明带我们跑起项目、试一段简单 JSON，说清哪些真跑通了、卡住别乱改。",
     html=(
         SHORT_PROMPT.format(id="p05") +
         '<div class="demo-notes"><ol class="p-notes">'
-        '<li data-reveal="0"><span><b>按这一版的说明</b><small>启动 Web 应用</small></span></li>'
-        '<li data-reveal="1"><span><b>一段简单 JSON</b><small>告诉我怎样操作、看什么</small></span></li>'
-        '<li data-reveal="2"><span><b>分清两类结果</b><small>建议的步骤 · 实际验证到的</small></span></li>'
-        '<li class="is-risk" data-reveal="3"><span><b>遇到阻塞先说明</b><small>不改源码，不升级依赖</small></span></li></ol></div>'
+        '<li data-reveal="0"><span><b>按这版说明启动</b><small>照仓库里的命令把 Web 应用跑起来</small></span></li>'
+        '<li data-reveal="1"><span><b>拿简单 JSON 试一次</b><small>告诉我们怎么操作、界面上看什么</small></span></li>'
+        '<li data-reveal="2"><span><b>分清建议和实测</b><small>哪些是它猜的步骤，哪些是它真跑通的</small></span></li>'
+        '<li class="is-risk" data-reveal="3"><span><b>卡住就停下来问</b><small>遇到报错先说明，别擅自改源码或升依赖</small></span></li></ol></div>'
     ),
     steps=["按这一版的说明", "一段简单 JSON", "分清两类结果", "遇到阻塞先说明"],
     refs=[
@@ -191,7 +185,7 @@ scene(
 scene(
     id="p06", segment="认识工程",
     label="这次实际走到了哪一步", title="这次实际走到了哪一步？",
-    lead="先看 Agent 回复里哪些结论标为实测，有没有附上命令和输出；再自己启动服务，在浏览器里核对。Agent 建议运行某条命令，说明它提出了一个步骤；命令输出和浏览器画面，才说明这次走到了哪里。浏览器里的输入和观察由讲师来做。",
+    lead="这页说明怎么确认项目真跑起来了：分清 Agent 只是给建议还是真测过，再自己在终端起服务、进浏览器粘一段 JSON 看图。",
     html=(
         '<div class="ch4-2col" style="--cols:minmax(0,1fr) minmax(0,1.12fr);align-items:start">'
         '<div class="ch4-stack"><div class="p-code" data-reveal="2"><div class="p-code-head"><span>示例 JSON</span><span>粘进左侧编辑器</span></div>'
@@ -224,40 +218,46 @@ scene(
 # ---------- 新增需求 ----------
 scene(
     id="p07", segment="新增需求",
-    label="初始需求", title="要加的功能，说清楚了吗？",
-    lead="看过现有能力，再看本章唯一的初始需求。它指向了具体产品和改动方向，下面四个问题还没有答案。",
+    label="初始需求", title="需求一句话，够不够直接动手？",
+    lead="这页拆解这一章要加的 JSON Diff 需求：一句话听着挺清楚，但谁来用、什么算不同、怎么判对错、代码怎么改都没定，还不能直接开工。",
     html=(
-        f'<div class="p-box" data-role="us" data-reveal="0" style="padding:14px 20px"><span class="p-tag" data-role="us">初始需求</span>'
-        f'<h3 style="font-size:28px;margin:8px 0 0">“{REQUIREMENT}”</h3></div>'
-        '<div class="ch4-grid-4" style="margin-top:14px" data-reveal="1">'
-        '<div class="p-box is-dashed" data-role="ink"><h3>谁在用？</h3><p style="font-size:18px;margin:4px 0 0">什么场景下比较两份 JSON</p></div>'
-        '<div class="p-box is-dashed" data-role="ink"><h3>什么算不同？</h3><p style="font-size:18px;margin:4px 0 0">换顺序、换类型、删字段</p></div>'
-        '<div class="p-box is-dashed" data-role="ink"><h3>怎样检查？</h3><p style="font-size:18px;margin:4px 0 0">给定输入，结果对不对</p></div>'
-        '<div class="p-box is-dashed" data-role="ink"><h3>怎么改？</h3><p style="font-size:18px;margin:4px 0 0">在现有工程里选什么改法</p></div>'
+        f'<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px"><span class="p-tag" data-role="us">初始需求</span>'
+        f'<h3 style="font-size:26px;margin:6px 0 0">“{REQUIREMENT}”</h3></div>'
+        '<div class="ch4-qchain" style="margin-top:4px" data-reveal="1">'
+        '<div class="p-box is-dashed ch4-qstep" data-role="ink"><span class="ch4-qstep-num">1</span><h3>谁来用？</h3><p>什么场景下要比两份 JSON</p></div>'
+        '<div class="p-box is-dashed ch4-qstep" data-role="ink"><span class="ch4-qstep-num">2</span><h3>算什么不同？</h3><p>换顺序、改类型、删字段怎么算</p></div>'
+        '<div class="p-box is-dashed ch4-qstep" data-role="ink"><span class="ch4-qstep-num">3</span><h3>怎么判对错？</h3><p>给一组输入，结果谁说了算</p></div>'
+        '<div class="p-box is-dashed ch4-qstep" data-role="ink"><span class="ch4-qstep-num">4</span><h3>代码怎么改？</h3><p>在现成项目里动哪几个文件最稳</p></div>'
         '</div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:14px">方向已经明确，还不足以<b>直接动手</b></div>'
+        '<div class="p-bar is-light" data-reveal="2" style="margin-top:4px">方向很清楚，但四个问题没定，还不能<b>直接动手写代码</b></div>'
     ),
     steps=["一句需求", "四个还不知道的问题", "还不能直接动手"],
 )
 
 scene(
     id="p08", segment="新增需求",
-    label="长 Prompt 能当规格吗", title="把 Prompt 写到三千字，行不行？",
-    lead="长 Prompt 做完四件事，也能当规格用。但这类工作往往伴随长上下文，压缩之后，早先写下的约束容易丢失或变淡。",
+    label="长 Prompt 能当规格吗", title="把 Prompt 写到三千字，直接干行不行？",
+    lead="这页解释为什么不能靠一条超长 Prompt 硬写：字多不等于想透了，聊久了规矩还会被挤掉，得把定好的事写成独立文档，这就是 SDD。",
     html=(
-        '<div class="ch4-split" style="--cols:minmax(0,1fr) 86px minmax(0,1.08fr)">'
-        '<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 16px"><span class="p-tag" data-role="us">可以</span><h3 style="margin:6px 0 2px">做完四件事的长 Prompt</h3>'
-        '<ul style="margin:4px 0;padding-left:20px;font-size:18.5px;line-height:1.45"><li>事实核验</li><li>规则批准</li><li>验收设计</li><li>实施拆分</li></ul>'
-        '<p style="font-size:18px;margin:0">字数写长，不会自动完成它们</p></div>'
-        '<div class="ch4-arrow" data-reveal="1"><span>多轮补充<br>和执行</span><i>→</i></div>'
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:12px 16px"><span class="p-tag" data-role="gate">不推荐</span><h3 style="margin:6px 0 2px">长上下文被压缩之后</h3>'
-        '<div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;font-size:18px">'
-        '<span class="p-item">约束：对象键换序……</span>'
-        '<span class="p-item" style="border-style:dashed;color:#5B6573;background:#F7F4EC">约束：数组插入……（逐渐变淡）</span>'
-        '<span class="p-item" style="border-style:dashed;color:#6E7684;background:#F3EFE6;text-decoration:line-through">约束：删除的字段……</span>'
-        '</div><p style="font-size:18px;margin:6px 0 0">少了哪一条，事后不容易发现</p></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:8px">把约定写成<b>能单独查阅、按版本维护的文件</b>：SDD，规格驱动开发</div>'
-        '<p class="source-note" style="margin-top:2px">右栏为课程自绘示意，不代表某个产品的具体压缩方式</p>'
+        '<div class="ch4-split ch4-causal" style="--cols:minmax(0,1fr) 114px minmax(0,1.1fr)">'
+        '<div class="p-box ch4-causal-card" data-role="us" data-reveal="0">'
+        '<div><span class="p-tag" data-role="us">要求特别高</span><h3>光把字写长没用</h3>'
+        '<ul style="margin:8px 0 0;padding-left:20px;font-size:18.5px;line-height:1.5">'
+        '<li>仓库事实查清楚了吗</li>'
+        '<li>模糊规则拍板了吗</li>'
+        '<li>怎么验收、分几步改写明白了吗</li></ul></div>'
+        '<p class="ch4-causal-foot">字多不代表这些都想透了</p></div>'
+        '<div class="ch4-arrow" data-reveal="1"><span>多轮聊着聊着</span><i>→</i></div>'
+        '<div class="p-box ch4-causal-card" data-role="gate" data-reveal="1">'
+        '<div><span class="p-tag" data-role="gate">更麻烦的风险</span><h3>上下文一压缩，规矩就悄悄丢了</h3>'
+        '<div class="ch4-fade-list" style="margin-top:8px">'
+        '<span class="p-item">规矩 1：对象键换顺序不算变</span>'
+        '<span class="p-item is-fading">规矩 2：数组中间插一项怎么算……（开始变淡）</span>'
+        '<span class="p-item is-lost">规矩 3：删掉的字段要留在图上（被挤掉了）</span>'
+        '</div></div>'
+        '<p class="ch4-causal-foot">少了哪一条，做完才发现</p></div></div>'
+        '<div class="p-bar" data-reveal="2" style="margin-top:6px">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规格驱动开发）</b></div>'
+        '<p class="source-note" style="margin-top:0">右栏为课程示意，用来说明压缩风险，不代表某个产品的具体压缩方式</p>'
     ),
     steps=["做完四件事也能用", "长上下文里的风险", "写成文件：SDD"],
 )
@@ -265,26 +265,26 @@ scene(
 # ---------- 五层规格 ----------
 scene(
     id="p09", segment="五层规格",
-    label="五层规格", title="五份文档，各回答一个问题",
-    lead="围绕同一句 JSON Diff 需求，依次展开 Brief、Spec、Acceptance、Plan、Tasks。各层的具体内容在 4.2–4.5 逐步形成。",
+    label="五层规格", title="把大需求拆成五份文档，各管一件事",
+    lead="这页一览 SDD 的五份文档：Brief、Spec、Acceptance、Plan 和 Tasks 各管一件事，查出问题按原因回到对应那份改。",
     html=anchor(ANCHOR, reveal_each=True, loops=True, loop_reveal=5),
     steps=["Brief", "Spec", "Acceptance", "Plan", "Tasks", "两条返回回路"],
 )
 
 scene(
     id="p10", segment="五层规格",
-    label="对应与返回", title="写好以后，怎么对上？",
-    lead="验收案例对应需求，实现任务指向相关需求和验收。发现问题时，先判断它在决定什么，再回到对应的层。",
+    label="对应与返回", title="五份文档写好了，怎么串起来？",
+    lead="这页讲五份文档怎么连成一条线：靠编号把规则、验收例子和任务一一对上，并且画清界线——Spec 只写界面效果，Plan 才写代码改法。",
     html=(
         '<div class="ch4-trace-chain" style="--n:3" data-reveal="0">'
-        '<div class="p-box ch4-trace-step" data-role="ctx"><h3>实现任务</h3><p>Tasks</p></div>'
-        '<div class="p-box ch4-trace-step" data-role="tool"><h3>验收案例</h3><p>Acceptance</p></div>'
-        '<div class="p-box ch4-trace-step" data-role="us"><h3>需求规则</h3><p>Spec</p></div>'
+        '<div class="p-box ch4-trace-step" data-role="us"><div><div class="ch4-trace-head"><span class="ch4-trace-id">1 · Spec</span></div><h3>定行为规则</h3><p>给每条规则编个号</p></div><span class="ch4-trace-file">SPEC.md</span></div>'
+        '<div class="p-box ch4-trace-step" data-role="tool"><div><div class="ch4-trace-head"><span class="ch4-trace-id">2 · Acceptance</span></div><h3>配验收例子</h3><p>每条例子指回对应规则</p></div><span class="ch4-trace-file">ACCEPTANCE.md</span></div>'
+        '<div class="p-box ch4-trace-step" data-role="ctx"><div><div class="ch4-trace-head"><span class="ch4-trace-id">3 · Tasks</span></div><h3>拆实现任务</h3><p>每个任务绑上规则和例子</p></div><span class="ch4-trace-file">TASKS.md</span></div>'
         '</div>'
-        '<div class="ch4-2col" style="margin-top:12px" data-reveal="1">'
-        '<div class="p-box is-dashed" data-role="us"><h3>↩ 案例暴露规则没定</h3><p style="font-size:18.5px;margin:4px 0 0">回 Spec，由人决定，再同步验收</p></div>'
-        '<div class="p-box is-dashed" data-role="ink"><h3>↩ 只是改法要调</h3><p style="font-size:18.5px;margin:4px 0 0">回 Plan，核对相关任务</p></div></div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:12px">Spec 写<b>用户能观察到的行为</b>，Plan 写<b>代码怎么改</b></div>'
+        '<div class="ch4-return-grid" style="margin-top:6px" data-reveal="1">'
+        '<div class="p-box is-dashed ch4-return-card" data-role="us"><h3>↩ 测出规则根本没定清</h3><p>回 Spec 由人拍板，再同步验收例子</p></div>'
+        '<div class="p-box is-dashed ch4-return-card" data-role="ink"><h3>↩ 规则没错，只是改法要调</h3><p>回 Plan 换方案，核对受影响的任务</p></div></div>'
+        '<div class="p-bar is-light" data-reveal="2" style="margin-top:4px">画清一条界线：<b>Spec 只写用户能看到的效果</b>，<b>Plan 才写代码怎么改</b></div>'
     ),
     steps=["对应关系", "两种返回", "行为与改法分开"],
 )
@@ -292,14 +292,14 @@ scene(
 # ---------- 自检与交接 ----------
 scene(
     id="p11", segment="自检与交接",
-    label="三个问题放哪一层", title="这三个问题，各放哪一层？",
-    lead="先判断每句话正在决定什么，再放进对应的层。",
+    label="三个问题放哪一层", title="这三个问题，该放进哪份文档？",
+    lead="这页拿三个具体问题练手分工：问谁要用归 Brief，问键换序算不算变归 Spec，问先改哪个文件归 Plan。",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先自己判断，再往下看</span>'
         + q3_cards([
-            ("Brief", "us", "1. “谁需要这个功能？”", "说明使用者、场景和目标"),
-            ("Spec", "tool", "2. “键换顺序算不算变？”", "由人决定可观察行为，随后再配验收案例"),
-            ("Plan", "ctx", "3. “先改哪里？”", '结合现有代码选择方案<br><a href="#p09">回看五层规格</a>'),
+            ("Brief", "us", "1. “谁要用这个功能？”", "先搞清使用者、场景和这次做到哪"),
+            ("Spec", "tool", "2. “键换顺序算不算变？”", "这是界面上能看到的规矩，由人拍板，再配验收例子"),
+            ("Plan", "ctx", "3. “先改仓库里哪个文件？”", '要结合现有代码选改法<br><a href="#p09">回看五份文档</a>'),
         ], ans_reveals=(1, 2, 3))
     ),
     steps=["三个问题", "谁需要", "键换顺序", "先改哪里"],
@@ -307,14 +307,14 @@ scene(
 
 scene(
     id="p12", segment="自检与交接",
-    label="小结", title="这一节留下什么",
-    lead="固定起点、认识工程，再把新增需求的问题放回五层。下一节从需求原文开始，形成 Brief。",
+    label="小结", title="这一节我们留下了什么",
+    lead="这页收尾 4.1：总结对齐代码、跑通项目和理清五份文档分工这几项成果，记住动手前先问清楚正在定什么事。",
     html=sketch_recap(
-        "一个判断", "KEY",
-        ["先问在决定什么", "再放进对应层"],
-        "留下的",
-        ["对上版本的副本", "能核对的简报", "跑通一次的最小用例", "五层各自的分工"],
-        "下一节", "4.2 贴上需求原文，就能直接写吗？", "从飞书里的需求笔记开始",
+        "一个习惯", "KEY",
+        ["先问在定什么事", "再写进对应文档"],
+        "这一节留下",
+        ["和课件同一版的代码", "带出处的项目简报", "跑通一次的简单 JSON 示例", "五份文档各自管什么"],
+        "下一节", "4.2 贴上需求原文，就能直接写吗？", "从飞书里的需求笔记出发，写出第一份文档 Brief",
     ),
     steps=["一个判断", "留下的", "下一节"],
 )

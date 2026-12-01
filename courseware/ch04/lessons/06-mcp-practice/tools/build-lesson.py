@@ -26,7 +26,7 @@ scene = lesson.scene
 scene(
     id="p59", segment="开篇", layout="lesson-cover",
     label="除了读一份需求，MCP 日常还能怎么帮我们干活", title="还能怎么帮我们干活？",
-    lead="上一节已经提交规格基线。这一节不再改 JSON Diff，先做飞书 CLI 主演示，再做实用 MCP 工具推荐",
+    lead="这一节不改 JSON Diff，带你用飞书 CLI 和常用 MCP 办几件日常实事。",
     html=cover_handoff(
         now=6, lit=(), done=("Brief", "Spec", "Acceptance", "Plan", "Tasks"),
         prev_tag="4.5 规格基线已提交", prev_title="五层规格全部到位",
@@ -46,7 +46,7 @@ scene(
 scene(
     id="p60", segment="接入飞书",
     label="怎样把飞书接到这次要用的工具上", title="怎样把飞书接到这次要用的工具上？",
-    lead="接入飞书有两种方式。下一页把两套都接上，后面的读写演示用飞书 CLI",
+    lead="这页对比接入飞书的两种方式：个人日常推荐用飞书 CLI，团队搭工作流更适合用飞书 MCP，后面演示主要用飞书 CLI。",
     html=(
         '<div class="ch4-2col" data-reveal="0">'
         '<div class="p-box" data-role="us"><span class="p-tag" data-role="us">个人使用</span>'
@@ -106,7 +106,7 @@ scene(
     id="p61", segment="飞书 CLI",
     label="怎样登录并接上飞书 MCP 和飞书 CLI",
     title="怎样登录并接上飞书 MCP 和飞书 CLI？",
-    lead="这一页要把两套都接上。接好之后，后面的读写演示用飞书 CLI。不要把密钥或授权详情贴进对话。",
+    lead="这页展示飞书 MCP 和飞书 CLI 各自的接入流程：前者先建应用再本地配置，后者把官方文档交给 Agent 装好技能再由人授权。",
     html=(
         '<style>'
         '#p61 .p-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
@@ -182,7 +182,7 @@ scene(
     id="p62", segment="飞书 CLI", layout="prompt-scene", prompt=PROMPT_P62,
     label="怎样用一句话加一个链接，让 Agent 读出飞书云文档",
     title="怎样用一句话加一个链接，让 Agent 读出飞书云文档？",
-    lead="把下面这句带活动方案链接的请求发给本地 Agent，也可换成你有权访问的飞书文档链接。不要改写这篇用于阅读的文档",
+    lead="这页演示用一句话加一个链接让 Agent 读飞书云文档，重点是读完必须打开原文对一遍，不能光信对话里的转述。",
     html=(
         "<style>body[data-mode='slides'] #p62 .prompt{height:auto;min-height:190px;max-height:280px}</style>"
         '<div class="demo-notes"><ol class="p-notes">'
@@ -221,7 +221,7 @@ scene(
     id="p63", segment="飞书 CLI",
     label="除了读取，怎样让 Agent 更新、新建飞书云文档",
     title="除了读取，怎样让 Agent 更新、新建飞书云文档？",
-    lead="要写清改哪一份、改什么，不要覆盖无关内容。更新和新建是两件事，都要回到实际位置核对。不要改活动方案，也不要改 4.2 的需求笔记",
+    lead="这页演示用 Agent 更新和新建飞书云文档：更新要指明只改哪一条、别覆盖别处，新建要指定目录，做完都得进文档亲眼确认。",
     html=(
         '<div class="ch4-p63-pair">'
         '<div class="p-box" data-role="ctx" data-reveal="0">'
@@ -270,7 +270,7 @@ scene(
     id="p64", segment="飞书 CLI", layout="prompt-scene", prompt=PROMPT_P64,
     label="怎样用一段 prompt 修改飞书电子表格",
     title="怎样用一段 prompt 修改飞书电子表格？",
-    lead="先分清这是单独的电子表格，不要用云文档里的普通表格代替。只改一个格子，再打开实际表格核对",
+    lead="这页演示让 Agent 修改飞书电子表格：先分清它不是云文档里的普通表格，再只改指定那一格，改完打开原表核对。",
     html=(
         "<style>body[data-mode='slides'] #p64 .prompt{height:auto;min-height:220px;max-height:335px}</style>"
         '<div class="demo-notes"><ol class="p-notes">'
@@ -299,7 +299,7 @@ scene(
     id="p65", segment="飞书 CLI", layout="prompt-scene", prompt=PROMPT_P65,
     label="怎样用一段 prompt 创建任务追踪多维表格",
     title="怎样用一段 prompt 创建任务追踪多维表格？",
-    lead="用一段 prompt 新建多维表格，用来追踪团队任务。这一页是创建，不要用已有表顶替。建好后打开实际表格核对",
+    lead="这页演示用一段话让 Agent 在指定目录新建任务追踪多维表格，建好后亲自打开检查位置、字段和初始记录。",
     html=(
         "<style>body[data-mode='slides'] #p65 .prompt{height:auto;min-height:220px;max-height:335px}</style>"
         '<div class="demo-notes"><ol class="p-notes">'
@@ -376,7 +376,7 @@ scene(
     id="p66", segment="实用 MCP", layout="prompt-scene", prompt=PROMPT_P66,
     label="同一份数据怎样变成图",
     title="同一份数据怎样变成图？",
-    lead="先核对照入的三个教学数据，再用 AntV Chart MCP 生成柱状图。生成后打开项目根目录里的图片核对，不能只看对话。默认会把图表交到远程服务去渲染，本机启动了 MCP，并不等于数据只留在本机。不要把图表回写到飞书当作必须完成的环节",
+    lead="这页演示用 AntV Chart MCP 把数据画成柱状图：跑完要打开本地生成的图片核对，同时留意默认会发往远程服务渲染。",
     html=(
         "<style>"
         "body[data-mode='slides'] #p66 .prompt{height:auto;min-height:220px;max-height:348px;display:flex;flex-direction:column;overflow:hidden}"
@@ -510,7 +510,7 @@ scene(
     id="p67", segment="实用 MCP", layout="prompt-scene", prompt=PROMPT_P67,
     label="出行约束怎样落到地点和路线",
     title="出行约束怎样落到地点和路线？",
-    lead="先看清这几条出行约束，再用高德地图 MCP 做一次真实查询。生成后分别核对文字行程、电脑浏览器里的路线，以及能否在 APP 里打开专属地图。专属地图的 https 等价链接常常只打开官网首页，不等于已经看到路线；返回一个链接，也不等于手机已经打开",
+    lead="这页演示用高德地图 MCP 按条件查地点和路线，查完要分开核对文字行程、电脑端路线和手机 APP 里的打开效果。",
     html=(
         "<style>"
         "body[data-mode='slides'] #p67 .prompt{height:auto;min-height:220px;max-height:348px;display:flex;flex-direction:column;overflow:hidden}"
@@ -769,7 +769,7 @@ scene(
     id="p68", segment="实用 MCP",
     label="这几个常用 MCP 各能看见什么结果",
     title="这几个常用 MCP 各能看见什么结果？",
-    lead="四个常用 MCP 排成田字，都要看见实际结果，做不到的按实际范围讲。点击卡内按钮查看指引、请求与效果示意",
+    lead="这页介绍四个常用 MCP：12306 查车次余票、Playwright 控浏览器、Context7 查库文档、Blender 做 3D 场景，每个都要看实际结果。",
     html=(
         "<style>"
         "#p68 .p-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"
@@ -831,7 +831,7 @@ scene(
 scene(
     id="p69", segment="其他推荐",
     label="还可以再看这三个", title="还可以再看这三个？",
-    lead="画面来自项目公开演示，不是这一节已经实跑的结果。GitHub 与 MiniMax 为官方实现，FreeCAD 为社区实现，不要求装齐",
+    lead="这页补充介绍三个公开演示案例：GitHub 管 Issue、MiniMax 生成图音视频、FreeCAD 做建模，按需了解不用全装。",
     html=(
         '<div class="ch4-rec-grid">'
         '<div class="p-box ch4-rec-card" data-role="tool" data-reveal="0">'
@@ -865,7 +865,7 @@ scene(
 scene(
     id="p70", segment="自检与交接",
     label="文档已经改好了，接下来检查什么", title="文档已经改好了，接下来检查什么？",
-    lead="请先判断，再看参考结论。这是本节的学员判断",
+    lead="这页借一道小判断点出用工具的底线：看到 Agent 说「改好了」或「建好了」，一定要打开实际文档或表格亲眼核对。",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先自己判断，再往下看</span>'
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px">'
@@ -884,7 +884,7 @@ scene(
 scene(
     id="p71", segment="自检与交接",
     label="小结", title="这一节留下什么",
-    lead="看懂即可。选做的成果和规格主线分开，不打断这次交接",
+    lead="这页收尾 4.6：记住用外部工具一定要核对来源和实际结果，工具实践和主线分开，下一章接着 4.5 的规格文档正式写代码。",
     html=sketch_recap(
         "一个判断", "KEY",
         ["对照来源", "和实际结果", "不能只看对话"],
