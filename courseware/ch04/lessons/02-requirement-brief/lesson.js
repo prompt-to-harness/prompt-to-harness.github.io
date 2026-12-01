@@ -152,7 +152,7 @@ window.lesson = {
       "id": "p18",
       "segment": "够不够",
       "label": "原文够不够决定行为",
-      "title": "原文够不够让人决定行为？",
+      "title": "需求原文是否能直接指导开发？",
       "lead": "逐句看原文，会发现几种不同的话：愿望、约束、连需求方也没想清楚的，还有要回到代码里才能判断的。话写得再顺，也不会自己变成规则。",
       "html": "<style>#p18 .p-matrix span{padding:4px 10px}#p18 .p-chip{font-size:17px;padding:2px 10px}</style><div class=\"p-matrix\" style=\"grid-template-columns:minmax(0,1fr) 156px\"><div class=\"is-head\" data-reveal=\"0\"><span>原文</span><span>这句话是</span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“在 JSON Crack 里同时放两份 JSON……把不同的地方高亮出来”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"us\">愿望</span></span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“数组也要支持”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"us\">愿望</span></span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“最好能只看变化的部分”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"us\">愿望</span></span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“数据里可能有内部配置，最好不要上传到别的地方”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"ink\">约束</span></span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“后端返回的字段顺序有时会变，这算不算改动，组里意见不太一致”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"gate\">没想清楚</span></span></div><div><span data-reveal=\"0\" style=\"font-size:18px\">“文件可能比较大，几千行的那种”</span><span data-reveal=\"1\"><span class=\"p-chip\" data-role=\"ctx\">要回代码看</span></span></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:10px\">还没说清：<b>什么算不同 · 数组怎样对上 · 只看变化时留下哪些</b></div>",
       "steps": [
@@ -350,7 +350,7 @@ window.lesson = {
       "id": "p24",
       "segment": "自检与交接",
       "label": "两句话能当规则或授权吗",
-      "title": "这两句话，能当规则或授权吗？",
+      "title": "下面这两句话，能当规则或授权吗？",
       "lead": "判断一句话能不能直接用，先问它出自谁、有没有依据、由谁决定。",
       "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先自己判断，再看参考结论</span><div class=\"ch4-quiz-grid\"><div class=\"ch4-qcard\"><div class=\"ch4-qcard-top\"><div class=\"ch4-qcard-id\"><span class=\"ch4-qcard-num\">1</span><span class=\"ch4-qcard-label\">Agent 建议</span></div><span class=\"ch4-qcard-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 不能当规则</span></div><p class=\"ch4-qcard-say\">Agent 建议“数组按索引比较”，能直接写进 Brief 当作已批准规则吗？</p><div class=\"ch4-qcard-ans\" data-role=\"gate\" data-reveal=\"1\"><b>不能</b>：记下建议和依据，采用与否要人决定，留在 Open 问题里，交给 4.3</div></div><div class=\"ch4-qcard\"><div class=\"ch4-qcard-top\"><div class=\"ch4-qcard-id\"><span class=\"ch4-qcard-num\">2</span><span class=\"ch4-qcard-label\">需求方末尾</span></div><span class=\"ch4-qcard-stamp\" data-role=\"gate\" data-reveal=\"2\">✗ 不算授权</span></div><p class=\"ch4-qcard-say\">原文最后一句“开发同学看完可以直接动手做”，算不算可以跳过 Open 问题的授权？</p><div class=\"ch4-qcard-ans\" data-role=\"gate\" data-reveal=\"2\"><b>不算</b>：这是需求方的说法，记下即可；会改变实现的问题还没定，就不能动手<br><a href=\"#p21\">回看三类信息</a></div></div></div>",
       "steps": [
@@ -373,7 +373,7 @@ window.lesson = {
       "label": "小结",
       "title": "这一节留下什么",
       "lead": "原文取回仓库并核对了来源，带着需求查清了相关的源码事实，写出了带出处的 Brief。下一节逐项决定 Open 问题里的行为。",
-      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">一个判断</h3><div class=\"ch4-takeaway-card\"><span class=\"ch4-takeaway-pin\">KEY</span><p>出自谁<br>有没有依据<br>由谁决定</p></div></div><div data-reveal=\"1\"><h3>留下的</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>需求原文快照</span></li><li class=\"is-pass\"><span>带来源和事实的 Brief</span></li><li class=\"is-pass\"><span>Open 问题清单</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节</h3><div class=\"p-box\" data-role=\"us\"><h3>4.3 要求写得再细，为什么还会跑偏？</h3><p>逐项决定 Open 问题里的行为</p></div></div></div>",
+      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">一个判断</h3><div class=\"ch4-takeaway-card\"><span class=\"ch4-takeaway-pin\">KEY</span><p>出自谁<br>有没有依据<br>由谁决定</p></div></div><div data-reveal=\"1\"><h3>留下的</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>需求原文快照</span></li><li class=\"is-pass\"><span>带来源和事实的 Brief</span></li><li class=\"is-pass\"><span>Open 问题清单</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节</h3><div class=\"p-box\" data-role=\"us\"><h3>4.3 如何解决 Brief 遗留问题，并确定行为规范？</h3><p>逐项决定 Open 问题里的行为</p></div></div></div>",
       "steps": [
         "一个判断",
         "留下的",

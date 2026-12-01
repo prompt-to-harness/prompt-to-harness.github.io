@@ -1333,6 +1333,874 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
   overflow: visible;
 }
 
+/* ---------- 5.3–5.5 通用视觉增强：步骤保亮 & pathLength=1 单次描边 ---------- */
+.ch5-keep-lit .step-past {
+  opacity: 1;
+}
+
+@keyframes ch5-draw-unit-kf {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ch5-draw-unit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .ch5-draw-unit {
+  stroke-dashoffset: 1;
+  animation: ch5-draw-unit-kf 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch5-draw-unit {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- 手绘对话气泡与缺口芯片 ---------- */
+.ch5-quote-bubble {
+  position: relative;
+  isolation: isolate;
+  padding: 11px 16px;
+  font-size: 18px;
+  line-height: 1.42;
+  color: var(--ct, #243042);
+}
+
+.ch5-quote-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #5A51D1);
+  border-radius: 14px 12px 14px 4px;
+  background: var(--cl, #EDEBFB);
+  filter: url(#p-rough);
+}
+
+.ch5-quote-bubble q {
+  display: block;
+  quotes: none;
+  font-weight: 700;
+}
+
+.ch5-quote-bubble em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, rgba(217, 72, 28, 0.32) 62%);
+  padding: 0 2px;
+}
+
+.ch5-miss-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.ch5-miss-chips > span:not(.p-tag) {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1.5px solid #B9B3A6;
+  background: #FFFDF7;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #243042;
+}
+
+.ch5-lane-panel[data-role="ok"] .ch5-miss-chips > span:not(.p-tag) {
+  border-color: #15803D;
+  color: #11652F;
+}
+
+/* ---------- 5.3 p24：四行水平对齐 A/B 分叉对照轨 ---------- */
+.ch5-ab-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ch5-ab-head,
+.ch5-ab-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ch5-ab-head > span {
+  display: inline-block;
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  background: var(--cl, #ECE8DE);
+  color: var(--ct, #243042);
+  border: 1.5px solid var(--c, #B9B3A6);
+}
+
+.ch5-ab-head > .is-center {
+  justify-self: center;
+}
+
+.ch5-ab-cell {
+  position: relative;
+  isolation: isolate;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  font-size: 16.5px;
+  line-height: 1.32;
+  color: #18202B;
+  min-width: 0;
+}
+
+.ch5-ab-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.8px solid var(--c, #B9B3A6);
+  border-radius: 10px 8px 11px 9px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-ab-cell code {
+  font-size: 14.5px;
+}
+
+.ch5-ab-dim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ECE8DE;
+  border: 1px solid #B9B3A6;
+  font-size: 15px;
+  font-weight: 700;
+  color: #243042;
+}
+
+/* ---------- 5.3 p25：三道收敛闸门通道 ---------- */
+.ch5-gate-flow {
+  display: grid;
+  grid-template-columns: 148px 30px repeat(3, minmax(0, 1fr)) 30px 142px;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ch5-gate-end {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ch5-gate-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 12px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-gate-end.is-dashed::before {
+  border-style: dashed;
+}
+
+.ch5-gate-end h3 {
+  font: 400 22px/1.2 var(--p-title);
+  color: var(--ct, #243042);
+  margin: 0;
+}
+
+.ch5-gate-end p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: #4A5260;
+}
+
+.ch5-gate-node {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ch5-gate-node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 12px 10px 13px 9px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-gate-node h3 {
+  font: 400 21px/1.22 var(--p-title);
+  color: var(--ct, #243042);
+  margin: 2px 0 0;
+}
+
+.ch5-gate-node p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #18202B;
+}
+
+.ch5-gate-stop {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+  border-left: 3px solid var(--c, #243042);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ct, #243042);
+}
+
+.ch5-gate-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch5-gate-arr svg {
+  width: 28px;
+  height: 18px;
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- 5.3 p29 & 5.4 p39：分流决策树 ---------- */
+.ch5-branch-grid {
+  display: grid;
+  grid-template-columns: 188px 46px minmax(0, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ch5-branch-root {
+  position: relative;
+  isolation: isolate;
+  padding: 14px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ch5-branch-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.4px solid var(--c, #243042);
+  border-radius: 13px 10px 14px 11px;
+  background: var(--cl, #E8EAEE);
+  filter: url(#p-rough);
+}
+
+.ch5-branch-root h3 {
+  font: 400 23px/1.25 var(--p-title);
+  color: var(--ct, #243042);
+  margin: 0;
+}
+
+.ch5-branch-root p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: #4A5260;
+}
+
+.ch5-branch-fork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch5-branch-fork svg {
+  width: 46px;
+  height: 100%;
+  min-height: 160px;
+  display: block;
+  overflow: visible;
+}
+
+.ch5-branch-lanes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ch5-branch-lane {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 200px 24px minmax(0, 1fr) 24px 168px;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.ch5-branch-lane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 12px 10px 12px 9px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-branch-cond strong {
+  display: block;
+  font: 400 19px/1.22 var(--p-title);
+  color: var(--ct, #243042);
+}
+
+.ch5-branch-cond small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #4A5260;
+}
+
+.ch5-branch-step {
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: #18202B;
+}
+
+.ch5-branch-step code {
+  font-size: 14.5px;
+}
+
+.ch5-branch-out {
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--c, #243042);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ch5-branch-arr {
+  text-align: center;
+  font: 700 20px/1 var(--p-mono);
+  color: var(--ct, #243042);
+}
+
+/* ---------- 5.4 p33：真·渐窄四层漏斗 ---------- */
+.ch5-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch5-funnel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 296px;
+  gap: 8px;
+  align-items: center;
+}
+
+.ch5-funnel-well {
+  display: flex;
+  justify-content: center;
+}
+
+.ch5-funnel-tier {
+  position: relative;
+  isolation: isolate;
+  width: var(--w, 100%);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ch5-funnel-tier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 10px 10px 14px 14px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-funnel-tier strong {
+  font: 400 19.5px/1.2 var(--p-title);
+  color: var(--ct, #243042);
+  white-space: nowrap;
+}
+
+.ch5-funnel-tier span {
+  font-size: 16px;
+  color: #18202B;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ch5-funnel-out {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #FFFDF7;
+  border: 1.5px solid #B9B3A6;
+  border-left: 4px solid var(--c, #243042);
+  font-size: 16px;
+  line-height: 1.3;
+  color: #18202B;
+}
+
+.ch5-funnel-out b {
+  color: var(--ct, #243042);
+}
+
+/* ---------- 5.4 p34：三行 /review 幻觉抓包舞台 ---------- */
+.ch5-spot-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ch5-spot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 126px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.ch5-spot-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.ch5-spot-mid svg {
+  width: 112px;
+  height: 16px;
+  display: block;
+  overflow: visible;
+}
+
+.ch5-spot-truth {
+  position: relative;
+  isolation: isolate;
+  padding: 9px 14px;
+  font-size: 16.5px;
+  line-height: 1.36;
+  color: #18202B;
+}
+
+.ch5-spot-truth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid #D9481C;
+  border-radius: 10px 8px 11px 9px;
+  background: #FCE6DD;
+  filter: url(#p-rough);
+}
+
+.ch5-spot-truth b {
+  color: #A8350F;
+}
+
+/* ---------- 5.4 p35：紧凑矩阵微调 ---------- */
+.ch5-matrix.p-matrix span {
+  padding: 7px 9px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.ch5-matrix.p-matrix .is-head span {
+  font-size: 15.5px;
+}
+
+.ch5-matrix.p-matrix [data-mk] {
+  font-size: 21px;
+}
+
+.ch5-matrix.p-matrix .p-legend {
+  padding-top: 6px;
+  font-size: 15.5px;
+}
+
+.ch5-matrix.p-matrix .p-legend b {
+  font-size: 17.5px;
+}
+
+/* ---------- 5.4 p38 & 5.5 p46：紧凑阶梯图 ---------- */
+.ch5-stairs-wrap .p-stairs {
+  height: auto;
+  min-height: 296px;
+}
+
+.ch5-stairs-wrap .p-stair .p-box {
+  padding: 11px 14px;
+}
+
+.ch5-stairs-wrap .p-stair h3 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.ch5-stairs-wrap .p-stair p {
+  font-size: 16.5px;
+  line-height: 1.36;
+}
+
+.ch5-stairs-wrap .p-stairs .p-base {
+  margin-top: 8px;
+  padding: 8px 18px;
+  font-size: 20px;
+}
+
+/* ---------- 5.5 p42：主线高速通道 × 隔离墙 × /side 旁路 ---------- */
+.ch5-side-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ch5-side-lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) 34px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4px;
+}
+
+.ch5-side-step {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.ch5-side-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid #243042;
+  border-radius: 11px 9px 12px 10px;
+  background: #E8EAEE;
+  filter: url(#p-rough);
+}
+
+.ch5-side-step strong {
+  font: 400 19.5px/1.2 var(--p-title);
+  color: #243042;
+}
+
+.ch5-side-step small {
+  font-size: 15.5px;
+  line-height: 1.32;
+  color: #4A5260;
+}
+
+.ch5-side-wall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 12px;
+  border-top: 2px dashed #D9481C;
+  border-bottom: 2px dashed #D9481C;
+  background: rgba(252, 230, 221, 0.55);
+  color: #A8350F;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.ch5-side-bot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 56px minmax(0, 0.65fr);
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------- 5.5 p43：Y 型平行试错分叉舞台 ---------- */
+.ch5-fork-stage {
+  display: grid;
+  grid-template-columns: 270px 64px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* ---------- 5.5 p44：拟真半成品界面 + 红色圈选框 ---------- */
+.ch5-mock-ui {
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #F9F8F3;
+}
+
+.ch5-mock-pane {
+  border: 1px solid #CFCAC0;
+  border-radius: 5px;
+  background: #fff;
+  padding: 6px 8px;
+  font-family: var(--p-mono);
+  font-size: 13.5px;
+  color: #4A5260;
+}
+
+.ch5-mock-ring {
+  grid-column: 1 / -1;
+  position: relative;
+  padding: 7px 10px;
+  border: 2.5px dashed #D9481C;
+  border-radius: 8px;
+  background: #FCE6DD;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #A8350F;
+}
+
+/* ---------- 5.5 p45：双会话隔离泳道 ---------- */
+.ch5-dual-lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) 216px minmax(0, 0.92fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ch5-lane-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ch5-lane-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 13px 10px 14px 11px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ch5-doc-chip {
+  padding: 3px 8px;
+  border-radius: 4px 10px 4px 4px;
+  border: 1.5px solid #9C8B66;
+  background: #FFFDF7;
+  font-family: var(--p-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: #6E6043;
+}
+
+.ch5-noise-band {
+  padding: 5px 9px;
+  border: 1.5px dashed #9C8B66;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 14.5px;
+  color: #6E6043;
+}
+
+.ch5-lane-gate {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ch5-lane-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid #243042;
+  border-radius: 12px;
+  background: #E8EAEE;
+  filter: url(#p-rough);
+}
+
+/* ---------- 5.3 p21：三件核心任务单独突出卡 ---------- */
+body[data-mode="slides"] #p21.lesson-cover .scene-content {
+  gap: 10px;
+}
+
+.ch5-p21-bridge {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: #4A5260;
+}
+
+.ch5-p21-bridge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.8px dashed #9C8B66;
+  border-radius: 10px;
+  background: #F2EDE1;
+  filter: url(#p-rough);
+}
+
+.ch5-p21-bridge .p-tag {
+  margin: 0;
+  flex: none;
+  font-size: 14.5px;
+  padding: 3px 9px;
+}
+
+.ch5-p21-bridge strong {
+  color: #243042;
+}
+
+.ch5-p21-goals-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ch5-p21-goals-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ch5-p21-goals-head .p-tag {
+  margin: 0;
+  font-size: 15.5px;
+  padding: 3px 11px;
+}
+
+.ch5-p21-goals-head span:last-child {
+  font-size: 16px;
+  font-weight: 700;
+  color: #5B6573;
+}
+
+.ch5-p21-goals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ch5-p21-card {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ch5-p21-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.5px solid var(--c, #243042);
+  border-radius: 13px 10px 14px 11px;
+  background: var(--cl, #FFFDF7);
+  box-shadow: 0 3px 0 rgba(36, 48, 66, 0.08);
+  filter: url(#p-rough);
+}
+
+.ch5-p21-num {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c, #243042);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ch5-p21-card h3 {
+  margin: 2px 0 0;
+  font: 400 22px/1.24 var(--p-title);
+  color: var(--ct, #243042);
+}
+
+.ch5-p21-card h3 code {
+  font-size: 19px;
+}
+
+.ch5-p21-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.42;
+  color: #243042;
+}
+
 /* ---------- 窄屏阅读模式（360px 零横向溢出） ---------- */
 @media (max-width: 760px) {
   body[data-mode="scroll"] .ch5-cover-grid,
@@ -1457,5 +2325,54 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
 
   body[data-mode="scroll"] .ch5-svg-head .p-tag {
     white-space: nowrap;
+  }
+
+  body[data-mode="scroll"] .ch5-ab-head {
+    display: none;
+  }
+
+  body[data-mode="scroll"] .ch5-ab-row,
+  body[data-mode="scroll"] .ch5-gate-flow,
+  body[data-mode="scroll"] .ch5-branch-grid,
+  body[data-mode="scroll"] .ch5-branch-lane,
+  body[data-mode="scroll"] .ch5-funnel-row,
+  body[data-mode="scroll"] .ch5-spot-row,
+  body[data-mode="scroll"] .ch5-side-lane,
+  body[data-mode="scroll"] .ch5-side-bot,
+  body[data-mode="scroll"] .ch5-fork-stage,
+  body[data-mode="scroll"] .ch5-dual-lane,
+  body[data-mode="scroll"] .ch5-p21-goals {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px;
+  }
+
+  body[data-mode="scroll"] .ch5-p21-bridge {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  body[data-mode="scroll"] .ch5-funnel-tier {
+    width: 100% !important;
+    flex-wrap: wrap;
+  }
+
+  body[data-mode="scroll"] .ch5-funnel-tier span {
+    text-align: left;
+  }
+
+  body[data-mode="scroll"] .ch5-branch-fork,
+  body[data-mode="scroll"] .ch5-spot-mid svg {
+    display: none;
+  }
+
+  body[data-mode="scroll"] .ch5-gate-arr svg,
+  body[data-mode="scroll"] .ch5-branch-arr {
+    transform: rotate(90deg);
+    margin: 2px auto;
+  }
+
+  body[data-mode="scroll"] .ch5-stairs-wrap .p-stairs {
+    height: auto;
+    min-height: 0;
   }
 }

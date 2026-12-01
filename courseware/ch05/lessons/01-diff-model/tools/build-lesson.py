@@ -60,16 +60,6 @@ FIXTURE_CARDS_ROW2 = [
     ("ok", "c11~c13 null 等价", "null 视同路径不存在（REQ-003）"),
 ]
 
-EXPECT_ROWS = [
-    ("c02-key-order", True, "对象键换序：差异数 0，全部 unchanged，无顺序变化条目"),
-    ("c01-identical", True, "相同输入：差异数 0，全部节点 unchanged"),
-    ("c03-nested / c04-crud", False, "差异数 3；c03 的 / 与 /user 带 hasDiffDescendant 不计处"),
-    ("c09-array-index", False, "[10,20] → [5,10,20] 差异数 3（0、1 改，2 增），无移动标记"),
-    ("c10-type-change", False, '/count 由 1 变为 "1" 记 changed，差异数 1，不单分类型分类'),
-    ("c05~c08 子树整增删", False, "新增或删除 /cfg（5 节点）、/list（4 节点）均只在根计 1 处"),
-    ("c11~c13 null 等价", False, "null 视同缺失：null↔1 记 added/removed（1 处）；双 null 记 0"),
-]
-
 PROMPT_P06_TASK01 = """请阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§1（TASK-01）、§5（Draft 边界）和 §6（非目标），并按 §1「输入」表自行查阅关联的 SPEC.md、ACCEPTANCE.md、PLAN.md、fixtures/README.md 与 index.json。
 
 请**只完成 TASK-01（差异模型纯逻辑）**，严格遵守允许改动范围、禁止改动清单与完成标准，不引入任何新依赖或测试框架。
@@ -411,26 +401,107 @@ scene(
     ),
 )
 
+def _p08_picket(x, w, code, label, fill="#E3F2E6", stroke="#15803D", label_fill="#11652F"):
+    cx = x + w / 2
+    return (
+        f'<path filter="url(#p-rough)" d="M {x} 74 L {cx} 56 L {x + w} 74 L {x + w} 174 L {x} 174 Z" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="2.1"/>'
+        f'<text x="{cx}" y="114" text-anchor="middle" style="font-family:var(--p-mono)" font-size="12.5" font-weight="700" fill="#243042">{code}</text>'
+        f'<text x="{cx}" y="137" text-anchor="middle" style="font-family:var(--p-body)" font-size="13" font-weight="700" fill="{label_fill}">{label}</text>'
+    )
+
+
+P08_LEFT_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 560 242" role="img" aria-label="只立起 c01 和 c02 两根木桩没有横梁，中间大缺口让 bug 直接钻过去">'
+    "<defs>"
+    '<marker id="ch5-p08-l-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    "</defs>"
+    '<rect x="26" y="12" width="124" height="28" rx="14" fill="#E3F2E6" stroke="#15803D" stroke-width="1.8"/>'
+    '<text x="88" y="31" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" font-weight="700" fill="#11652F">只立了 2 根桩</text>'
+    '<g filter="url(#p-rough)">'
+    '<path d="M 36 80 L 58 60 L 80 80 L 80 174 L 36 174 Z" fill="#F2EDE1" stroke="#9C8B66" stroke-width="2.2"/>'
+    '<path d="M 96 80 L 118 60 L 140 80 L 140 174 L 96 174 Z" fill="#F2EDE1" stroke="#9C8B66" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="58" y="114" text-anchor="middle" style="font-family:var(--p-mono)" font-size="13.5" font-weight="700" fill="#243042">c01</text>'
+    '<text x="58" y="142" text-anchor="middle" style="font-family:var(--p-body)" font-size="15" font-weight="700" fill="#15803D">✓</text>'
+    '<text x="118" y="114" text-anchor="middle" style="font-family:var(--p-mono)" font-size="13.5" font-weight="700" fill="#243042">c02</text>'
+    '<text x="118" y="142" text-anchor="middle" style="font-family:var(--p-body)" font-size="15" font-weight="700" fill="#15803D">✓</text>'
+    + "".join(
+        f'<path d="M {px} 82 L {px + 26} 66 L {px + 52} 82 L {px + 52} 174 L {px} 174 Z" '
+        'fill="none" stroke="#C8C2B4" stroke-width="1.8" stroke-dasharray="5 4"/>'
+        for px in (176, 246, 316, 386, 456)
+    )
+    + '<rect x="182" y="8" width="358" height="44" rx="9" fill="#FCE6DD" stroke="#D9481C" stroke-width="2"/>'
+    '<text x="361" y="26" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#AC3615">大缺口没围上：bug 直接钻过去</text>'
+    '<text x="361" y="44" text-anchor="middle" style="font-family:var(--p-body)" font-size="12.5" fill="#8E2C0C">增删改 · 子树 · 数组 · 类型 · null 全漏掉</text>'
+    '<path class="ch5-breach-path" style="--dash:120;--delay:0.12s" d="M 236 54 L 236 160" fill="none" stroke="#D9481C" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-p08-l-arr-red)"/>'
+    '<path class="ch5-breach-path" style="--dash:120;--delay:0.28s" d="M 446 54 L 446 160" fill="none" stroke="#D9481C" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-p08-l-arr-red)"/>'
+    '<rect x="270" y="96" width="142" height="28" rx="7" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.8"/>'
+    '<text x="341" y="115" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" font-weight="700" fill="#AC3615">中间缺 11 组 case</text>'
+    '<line x1="16" y1="174" x2="544" y2="174" stroke="#9C8B66" stroke-width="2"/>'
+    '<g filter="url(#p-rough)">'
+    '<rect x="16" y="186" width="528" height="50" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="280" y="206" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#AC3615">单个 case 跑通，只证明这一根桩没倒</text>'
+    '<text x="280" y="226" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" fill="#8E2C0C">没连成一片，照样围不住整个功能</text>'
+    "</svg>"
+)
+
+P08_RIGHT_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 560 242" role="img" aria-label="13 组 case 全部立起来并由两道横梁串成一整片围栏，才能证明整个功能完整">'
+    "<defs>"
+    '<marker id="ch5-p08-r-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    "</defs>"
+    '<rect x="90" y="6" width="380" height="32" rx="16" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.8"/>'
+    '<text x="280" y="27" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#AC3615">边界问题撞上来 → 全部被围栏拦在外面</text>'
+    '<line x1="200" y1="38" x2="200" y2="51" stroke="#D9481C" stroke-width="2.2" marker-end="url(#ch5-p08-r-arr-red)"/>'
+    '<line x1="360" y1="38" x2="360" y2="51" stroke="#D9481C" stroke-width="2.2" marker-end="url(#ch5-p08-r-arr-red)"/>'
+    + "".join(
+        _p08_picket(px, 64, code, lbl)
+        for px, code, lbl in (
+            (29, "c01", "相同"),
+            (102, "c02", "键换序"),
+            (175, "c03–04", "增删改"),
+            (248, "c05–08", "整子树"),
+            (321, "c09", "数组位"),
+            (394, "c10", "改类型"),
+            (467, "c11–13", "null值"),
+        )
+    )
+    + '<rect x="18" y="78" width="524" height="8" rx="4" fill="#0F8A7A"/>'
+    '<rect x="18" y="156" width="524" height="8" rx="4" fill="#0F8A7A"/>'
+    '<path class="ch5-lock-path" style="--dash:540;--delay:0.15s" d="M 18 82 L 542 82" fill="none" stroke="#8FE3A6" stroke-width="2" stroke-linecap="round"/>'
+    '<path class="ch5-lock-path" style="--dash:540;--delay:0.3s" d="M 18 160 L 542 160" fill="none" stroke="#8FE3A6" stroke-width="2" stroke-linecap="round"/>'
+    '<line x1="16" y1="174" x2="544" y2="174" stroke="#15803D" stroke-width="2"/>'
+    '<g filter="url(#p-rough)">'
+    '<rect x="16" y="186" width="528" height="50" rx="10" fill="#E3F2E6" stroke="#15803D" stroke-width="2.4"/>'
+    "</g>"
+    '<text x="280" y="206" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#11652F">13 组 case 串成一片，才变成完整围栏</text>'
+    '<text x="280" y="226" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" fill="#11652F">再配独立入口 + lint / build + 禁区没动，才算过关</text>'
+    "</svg>"
+)
+
 scene(
     id="p08",
     segment="完成边界",
-    label="只过两组案例，模型任务算完成了吗",
-    title="只过两组案例，模型任务算完成了吗？",
-    lead="相同输入和对象键换序都通过了，先对照完整 13 组期望表判断还差什么。",
+    label="只过一两个 case，能算功能完整吗",
+    title="只过一两个 case，能算功能完整吗？",
+    lead="每个 case 单独跑通，只像立起一根木桩；把 13 组串成一片，才叫围栏",
     html=(
-        '<div class="ch5-table">'
-        '<div class="is-head"><span>固定素材（c01–c13）</span><span>当前状态</span><span>独立核算期望（取自 index.json 与 AC-01~13）</span></div>'
-        + "".join(
-            f'<div data-reveal="{0 if done else 1}">'
-            f'<span><code>{name}</code></span>'
-            f'<span><em style="font-style:normal" class="p-chip" data-role="{"ok" if done else "gate"}">{"已抽查 ✓" if done else "仍须核对"}</em></span>'
-            f"<span>{exp}</span></div>"
-            for name, done, exp in EXPECT_ROWS
-        )
+        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
+        '<div class="ch5-svg-card" data-role="gate" data-reveal="0">'
+        '<div class="ch5-svg-head"><h3>零散木桩 · 围不住</h3><span class="p-tag" data-role="gate">✗ 单点通过</span></div>'
+        + P08_LEFT_SVG
         + "</div>"
-        '<div class="p-bar" data-reveal="2">还不算完成：<b>13 组素材</b>全过、无 React 入口能在 Node 下导入、<code>lint / build</code> 通过且禁区零改动才算完成</div>'
+        '<div class="ch5-svg-card" data-role="ok" data-reveal="1">'
+        '<div class="ch5-svg-head"><h3>连成一片 · 才是围栏</h3><span class="p-tag" data-role="ok">✓ 13 组串通</span></div>'
+        + P08_RIGHT_SVG
+        + "</div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">单个 case 跑通只证明<b>这一根木桩没倒</b>；只有把 <b>13 组 case 串成围栏</b>、守住入口与禁区，功能才算完整</div>'
     ),
-    steps=["已抽查的两组零差异案例", "其余十一组必查规则", "回看入口与 diff 边界"],
+    steps=["单测几个 case 就像插几根木桩，缺口照样漏 bug", "13 组串成一片才变成完整围栏", "串通 13 组并守住入口与禁区，功能才算完整"],
 )
 
 

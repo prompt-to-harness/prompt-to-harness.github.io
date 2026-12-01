@@ -88,7 +88,7 @@ PROMPT_P36_REVISE = """请按以下 4 条审查意见修改 docs/specs/SPEC.md�
 4. 确认 §11 冲突结论：CF-1 按课程决定 3（REQ-002）执行，CF-2 按课程决定 10（REQ-024）执行，在 §11 注明已由需求负责人确认，BRIEF.md 保持不变；其余 Draft（REQ-032~REQ-037）继续保留为 Draft，不要自行补充决定。
 改完后汇总改动点，并运行 git status --short --untracked-files=all 给我看。"""
 
-lesson = Lesson(__file__, "4.3", "要求写得再细，为什么还会跑偏", summary="用几段小 JSON 看清同一句需求的几种合理结果，由人决定行为，再让 Agent 起草、讲师逐条审，写成第二份规格 Spec。")
+lesson = Lesson(__file__, "4.3", "如何解决 Brief 遗留问题，并确定行为规范？", summary="用几段小 JSON 看清同一句需求的几种合理结果，由人决定行为，再让 Agent 起草、讲师逐条审，写成第二份规格 Spec。")
 scene = lesson.scene
 
 
@@ -106,7 +106,7 @@ def verdict(tag, role, title, note):
 # ---------- 开篇 ----------
 scene(
     id="p26", segment="开篇", layout="lesson-cover",
-    label="要求写得再细，为什么还会跑偏", title="写细了，怎么还会跑偏？",
+    label="如何解决 Brief 遗留问题，并确定行为规范？", title="写细了，怎么还会跑偏？",
     lead="Brief 最后列着 Open 问题。这一节逐条看清它们有几种合理做法，由人决定，写成第二份规格 Spec",
     html=cover_handoff(
         now=3, lit=("Spec",), done=("Brief",),
@@ -186,7 +186,7 @@ scene(
         '<li>+ 5　added</li><li>10　不变</li><li>20　不变</li></ul>'
         '<h3 style="font-size:22px;margin:0">1 处差异</h3></div>'
         '</div>'
-        '<div class="p-bar" data-reveal="3" style="margin-top:14px">商品列表里的对象，<b>按哪个字段认是同一个</b>？LCS、业务主键都是对齐办法，选不选由人定</div>'
+        '<div class="p-bar" data-reveal="3" style="margin-top:14px">怎么才算<b>“同一个元素”</b>、用哪种对齐方式，必须由人来定</div>'
     ),
     steps=["插入一项", "按索引", "按元素对齐", "怎样算同一个"],
 )
@@ -204,7 +204,7 @@ scene(
         '<div class="p-box" data-role="ink"><h3 style="font-size:21px;margin:0 0 6px">实现者 B</h3><p style="font-size:18px;margin:0">键序不算，按元素对齐</p></div>'
         '<div class="p-box" data-role="agent"><h3 style="font-size:21px;margin:0 0 6px">Agent</h3><p style="font-size:18px;margin:0">按它采用的常见做法补上</p></div>'
         '</div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:14px">能消除分歧的，是<b>人看过结果和代价后作出的决定</b>，写成规则</div>'
+        '<div class="p-bar" data-reveal="2" style="margin-top:14px">看清代价后<b>由人拍板</b>，写成大家都遵守的规则</div>'
     ),
     steps=["原文写了什么", "各自补上默认", "由人决定，写成规则"],
 )

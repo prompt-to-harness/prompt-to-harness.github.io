@@ -91,7 +91,7 @@ scene(
         '<div class="p-sketch" style="align-items:start"><div data-reveal="0"><h3>本章交付</h3><ul class="p-exits" style="gap:8px;font-size:18px">'
         '<li class="is-pass">两个游戏，已发布</li><li class="is-pass">缺陷闭环与两条规则</li><li class="is-pass">插件审查与停用证据</li><li class="is-pass">需求债务清单</li></ul></div>'
         '<div data-reveal="1"><h3 style="text-align:center">一个问题</h3><div class="p-star" style="width:260px;font-size:22px">这条规则<br>是谁定的？</div></div>'
-        '<div class="p-next" data-reveal="2"><h3>第 4 章</h3><div class="p-box" data-role="us"><h3>SDD</h3><p>为 JSON Diff 建立可执行规范</p></div></div></div>'
+        '<div class="p-next" data-reveal="2"><h3>第 4 章</h3><div class="p-box" data-role="us"><h3>SDD</h3><p>规范驱动开发--为新项目创建 SDD 规范文档</p></div></div></div>'
         '<p class="p-links" data-reveal="2" style="margin-top:12px"><a href="../../practice/homepage-v2/index.html" target="_blank" rel="noopener">试玩讲师的本章成品</a></p>'
     ),
     steps=["交付", "贯穿的问题", "下一章"],

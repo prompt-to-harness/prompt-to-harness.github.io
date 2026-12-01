@@ -56,7 +56,7 @@ PNPM = "10.20.0"  # 根 package.json 的 packageManager
 scene(
     id="p01", segment="开篇", layout="lesson-cover",
     label="接手大项目，还能边聊边改吗", title="大项目，还能边聊边改吗？",
-    lead="本章接手开源工程 JSON Crack，为新增的 JSON 对比功能准备规格",
+    lead="",
     html=(
         chapter_map(1) +
         '<div class="ch4-split" style="--cols:minmax(0,1fr) 74px minmax(0,1fr);margin-top:8px">'
@@ -74,8 +74,8 @@ scene(
 # ---------- 固定起点 ----------
 scene(
     id="p02", segment="固定起点",
-    label="取得并核对基线", title="先拿到同一份起点",
-    lead="课件给出上游仓库、Release 和完整 commit。依据它们取得副本，再核对手里的这一份是不是这一版。",
+    label="取得并核对基线", title="先拿到同一份代码",
+    lead="",
     html=(
         '<div class="ch4-2col-wide" style="align-items:start">'
         '<div class="p-matrix" data-reveal="0" style="grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)">'

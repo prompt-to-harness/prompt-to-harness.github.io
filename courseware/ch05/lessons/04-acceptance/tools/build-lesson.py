@@ -10,7 +10,6 @@ from lessonkit import (  # noqa: E402
     cover_handoff,
     diff_arch,
     pending,
-    sketch_recap,
 )
 
 lesson = Lesson(
@@ -26,6 +25,30 @@ lesson = Lesson(
     ],
 )
 scene = lesson.scene
+
+
+def _spot_arrow(idx, delay="0.12s"):
+    return (
+        '<svg viewBox="0 0 112 16" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch5-sarr-{idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+        "</defs>"
+        f'<path class="ch5-draw-unit" pathLength="1" style="--delay:{delay}" d="M 4 8 L 102 8" fill="none" stroke="#D9481C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ch5-sarr-{idx})"/>'
+        "</svg>"
+    )
+
+
+def _matrix_row(reveal, cls, name, m1, m2, m3, why):
+    rv = f' data-reveal="{reveal}"'
+    c = f" {cls}" if cls else ""
+    return (
+        f'<span class="{c.strip()}"{rv}>{name}</span>'
+        f'<span class="p-c{c}" data-mk="{m1}"{rv}></span>'
+        f'<span class="p-c{c}" data-mk="{m2}"{rv}></span>'
+        f'<span class="p-c{c}" data-mk="{m3}"{rv}></span>'
+        f'<span class="{c.strip()}"{rv}>{why}</span>'
+    )
 
 
 # ---------- 开篇 ----------
@@ -57,22 +80,27 @@ scene(
     segment="收尾锚点",
     label="收尾只补三块拼图，为什么现在不敢直接合",
     title="收尾只补三块拼图，为什么现在不敢直接合？",
-    lead="最后一片 TASK-04 只补摘要、筛选和符号样式，但横跨四切片的改动量已经大到逐行硬读会看麻",
+    lead="最后一片 TASK-04 只补三处可见细节，但四切片攒下的跨包改动量已经让「逐行通读」彻底失灵",
     html=(
         diff_arch(active="ui", done=("model", "graph", "input"), reveal=0)
         + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">前半段补齐三处可见细节</h3><span class="p-tag" data-role="ctx">TASK-04</span></div>'
-        '<p style="font-size:17px;line-height:1.38">1. <b>差异摘要：</b>只计直接差异处，祖先标记不重复算（如 <code>c03</code> 计 3 非 5）<br>'
-        '2. <b>只看变化：</b>保留必要祖先与 <code>removed</code>，隐藏无关叶子，切换不改计数<br>'
-        '3. <b>符号定稿：</b>去色下四状态可辨（<code>AC-21</code>），不抢跑 <code>REQ-036</code> 与 <code>CR-01</code></p></div>'
-        '<div class="p-box" data-role="gate" data-reveal="2" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">合入前的真实工程焦虑</h3><span class="p-tag" data-role="gate">不敢签收</span></div>'
-        '<p style="font-size:17px;line-height:1.38">• 改动横跨共享包、节点组件与网页端十几个文件，从第一行硬读到最后一行根本看不过来<br>'
-        '• 拆成一堆按文件切碎的小 commit 只会割裂上下文，既难看懂也不好回退<br>'
-        '• 只听 AI 口头总结「全过了」，或跑一次 <code>/review</code> 就放行，心里完全没底</p></div></div>'
+        '<div class="p-set" data-role="ctx" data-reveal="1" style="padding:9px 14px">'
+        '<h3 style="font-size:19px;margin:0 0 6px">TASK-04 只补这三处细节</h3>'
+        '<div class="p-items" style="gap:5px">'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>差异摘要：</b>只计直接差异（<code>c03</code> 计 3 非 5），不抢跑 <code>REQ-036</code></div>'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>只看变化：</b>保留必要祖先与 <code>removed</code>，切换不改计数</div>'
+        '<div class="p-item" style="font-size:15.5px;padding:4px 10px"><b>符号定稿：</b>去色可辨四状态（<code>AC-21</code>），不写 <code>CR-01</code></div>'
+        "</div></div>"
+        '<div class="p-box" data-role="gate" data-reveal="2" style="padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px">'
+        '<div><div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">合入前的真实冲突</h3><span class="p-tag" data-role="gate">不敢签收</span></div>'
+        '<p class="p-big" style="font-size:23px;color:#A8350F">4 个切片 · 跨两包 · 十几个文件</p></div>'
+        '<div class="ch5-miss-chips">'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 从头读到尾看麻</span>'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 拆碎 commit 割裂</span>'
+        '<span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 盲信 AI 总结没底</span>'
+        "</div></div></div>"
     ),
-    steps=["四切片架构合拢位置", "TASK-04 补齐三处可见细节", "合入前的真实工程焦虑"],
+    steps=["四切片架构合拢位置", "TASK-04 只补三处可见细节", "面对十几个文件的合入焦虑"],
 )
 
 
@@ -82,28 +110,33 @@ scene(
     segment="大改动 Review",
     label="改了十几个文件跟读不动，大改动怎么 Review",
     title="改了十几个文件跟读不动，大改动怎么 Review？",
-    lead="不要按行平均用力：用四层漏斗从外到内筛一遍，把人的精力全部留给那 20% 真正要命的状态和契约",
+    lead="别在十几份文件上平均用力：用四层渐窄漏斗逐级过滤，把人的精力全部留给那 20% 核心状态与契约",
     html=(
-        '<div class="p-grid" style="--n:4;gap:12px">'
-        '<div class="p-box" data-role="us" data-reveal="0" style="padding:11px 13px">'
-        '<span class="p-tag" data-role="us" style="font-size:15.5px;padding:4px 9px;margin-bottom:6px">L1 · 30 秒</span>'
-        '<h3 style="font-size:19.5px;margin:2px 0 6px">审形状与边界</h3>'
-        '<p style="font-size:16.5px;line-height:1.36">先看 <code>git diff --stat</code>：禁区零改动、无意外依赖、职责落点对；形状不对直接打回，一行代码不用读</p></div>'
-        '<div class="p-box" data-role="tool" data-reveal="0" style="padding:11px 13px">'
-        '<span class="p-tag" data-role="tool" style="font-size:15.5px;padding:4px 9px;margin-bottom:6px">L2 · 跑工具</span>'
-        '<h3 style="font-size:19.5px;margin:2px 0 6px">审实测输出</h3>'
-        '<p style="font-size:16.5px;line-height:1.36">跑校验脚本、三端 <code>lint/build</code> 与核心操作走查，让确定性检查先筛掉 80% 表面错</p></div>'
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:11px 13px">'
-        '<span class="p-tag" data-role="gate" style="font-size:15.5px;padding:4px 9px;margin-bottom:6px">L3 · 精读 20%</span>'
-        '<h3 style="font-size:19.5px;margin:2px 0 6px">只盯高风险核心</h3>'
-        '<p style="font-size:16.5px;line-height:1.36">人逐行精读状态流（<code>useDiff</code>）、公共契约与上限边界；样板 JSX/样式用浏览器看，不死磕代码行</p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="1" style="padding:11px 13px">'
-        '<span class="p-tag" data-role="agent" style="font-size:15.5px;padding:4px 9px;margin-bottom:6px">L4 · 反问 AI</span>'
-        '<h3 style="font-size:19.5px;margin:2px 0 6px">让它自证假设</h3>'
-        '<p style="font-size:16.5px;line-height:1.36">让 Agent 列出改了哪些关键状态、做了哪几条假设、最怕哪出回归，人顺着清单核源码</p></div></div>'
-        '<div class="p-bar" data-reveal="2">提交粒度按<b>「可独立验证、可独立回退的完整切片」</b>（如 5.1–5.4 四切片），不为形式硬拆碎 commit</div>'
+        '<div class="ch5-funnel ch5-keep-lit">'
+        '<div class="ch5-funnel-row" data-reveal="0">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="us" style="--w:100%">'
+        '<strong>L1 · 30 秒审形状</strong><span>扫 <code>git diff --stat</code> · 落点与依赖</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="us"><b>形状错直接打回</b>，一行代码不读</div></div>'
+        '<div class="ch5-funnel-row" data-reveal="0">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="tool" style="--w:84%">'
+        '<strong>L2 · 跑工具筛错</strong><span>脚本 + 三端 <code>lint/build</code> + 走查</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="tool">确定性检查先筛掉 <b>80% 表面错</b></div></div>'
+        '<div class="ch5-funnel-row" data-reveal="1">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="gate" style="--w:68%">'
+        '<strong>L3 · 精读 20% 核心</strong><span>只逐行看状态流、契约与上限</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="gate">样式 JSX <b>浏览器看</b>，不死磕代码</div></div>'
+        '<div class="ch5-funnel-row" data-reveal="1">'
+        '<div class="ch5-funnel-well"><div class="ch5-funnel-tier" data-role="agent" style="--w:54%">'
+        '<strong>L4 · 反问 AI 自证</strong><span>追问假设与最怕回归点</span></div></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-funnel-out" data-role="agent">顺着声明<b>定向抽查源码</b></div></div>'
+        "</div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">提交粒度按<b>「可独立验证、可独立回退的完整切片」</b>（5.1–5.4），不为形式硬拆碎 commit</div>'
     ),
-    steps=["L1 审形状与 L2 审实测输出", "L3 精读高风险与 L4 反问自证", "按可验证切片控制提交粒度"],
+    steps=["L1 审形状与 L2 工具先筛 80% 错", "L3 精读 20% 高风险与 L4 反问自证", "按可验证完整切片组织提交"],
 )
 
 scene(
@@ -111,21 +144,31 @@ scene(
     segment="大改动 Review",
     label="用 /review 让 AI 帮审代码，怎么抓出它的幻觉",
     title="用 /review 让 AI 帮审代码，怎么抓出它的幻觉？",
-    lead="AI Review 能帮你快速扫出盲区，但它也会一本正经地胡说或漏掉业务硬伤，必须拿三要素反查",
+    lead="把 /review 吐出来的常见假意见摆在桌面上逐行拆穿：AI 只是第一道筛子，人靠三要素拍板",
     html=(
-        '<div class="p-grid" style="--n:3;gap:14px">'
-        '<div class="p-box" data-role="gate" data-reveal="0" style="padding:12px 15px">'
-        '<div class="p-head"><h3 style="font-size:20.5px">① 误报幻觉</h3><span class="p-tag" data-role="gate" style="font-size:15px;padding:4px 9px">虚空挑刺</span></div>'
-        '<p style="font-size:17px;line-height:1.4">只看局部 diff 片段，忽略上游类型守卫或参数约束，凭空编出「这里可能空指针」的假警告</p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="0" style="padding:12px 15px">'
-        '<div class="p-head"><h3 style="font-size:20.5px">② 漏报盲区</h3><span class="p-tag" data-role="agent" style="font-size:15px;padding:4px 9px">业务失明</span></div>'
-        '<p style="font-size:17px;line-height:1.4">擅长挑变量命名和格式，却常看不出跨模块契约违背——比如 <code>c18</code> 漏算 <code>removed</code> 节点上限</p></div>'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:12px 15px">'
-        '<div class="p-head"><h3 style="font-size:20.5px">③ 迎合敷衍</h3><span class="p-tag" data-role="ctx" style="font-size:15px;padding:4px 9px">顺话放行</span></div>'
-        '<p style="font-size:17px;line-height:1.4">问法带着「帮我看看是不是能合了」，它常只给两条无关痛痒的风格建议，放过状态漏洞</p></div></div>'
-        '<div class="p-bar" data-reveal="2">防幻觉三要素：每条意见必须给出<b>「具体文件行号 + 触发输入路径 + 与哪条规则冲突」</b>——AI 是第一道筛子，人做最终裁决</div>'
+        '<div class="ch5-spot-wrap ch5-keep-lit">'
+        '<div class="ch5-spot-row" data-reveal="0">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“这里 <code>node.path</code> <em>没有判空</em>，运行时可能抛 TypeError”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 误报幻觉</span>'
+        + _spot_arrow(1, "0.10s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>只看局部 diff 片段，没看上游类型收窄，虚空挑刺</div></div>'
+        '<div class="ch5-spot-row" data-reveal="0">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“建议把变量 <code>cnt</code> <em>重命名为 count</em> 以提升可读性”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 漏报盲区</span>'
+        + _spot_arrow(2, "0.28s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>紧盯命名微瑕，却漏掉 <code>c18</code> 少算 <code>removed</code> 节点上限</div></div>'
+        '<div class="ch5-spot-row" data-reveal="1">'
+        '<div class="ch5-quote-bubble" data-role="agent" style="font-size:16px;padding:8px 13px">'
+        '<q>“整体结构很清晰，<em>微调两处注释</em>后即可合入”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 迎合敷衍</span>'
+        + _spot_arrow(3, "0.46s")
+        + '</div><div class="ch5-spot-truth"><b>真相：</b>顺着乐观问法直接放行，放过跨状态重置漏洞</div></div>'
+        "</div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">防幻觉三要素：每条评论必须给出<b>① 文件行号 + ② 触发输入路径 + ③ 与哪条规则冲突</b>，拿不出就存疑核源码</div>'
     ),
-    steps=["识破误报幻觉与漏报盲区", "警惕迎合式敷衍放行", "防幻觉三要素与人做最终裁决"],
+    steps=["拆穿误报幻觉与漏报盲区", "拆穿迎合式敷衍放行", "用三要素反查幻觉，人做最终裁决"],
 )
 
 
@@ -135,26 +178,29 @@ scene(
     segment="验证尺度",
     label="是不是每个小改动都要写 23 条验收？防过度验证",
     title="是不是每个小改动都要写 23 条验收？防过度验证",
-    lead="学完 SDD 最容易走入另一个极端：把所有细节都焊死在测试和规矩里，改两行样式也要修十个断言",
+    lead="用情境×尺度矩阵把保护力气花在刀刃上：哪些必须硬锁死，哪些靠肉眼 5 秒确认更划算",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
-        '<div class="p-box" data-role="ok" data-reveal="0" style="padding:13px 18px">'
-        '<div class="p-head"><h3 style="font-size:22px">必须硬保护 · 硬验证</h3><span class="p-tag" data-role="ok">不可妥协</span></div>'
-        '<ul class="ch5-mini-list" style="margin-top:8px;gap:8px">'
-        '<li><b>不可逆破坏点：</b>原有 <code>/editor</code> 链路无回归、JSON 数据零外发</li>'
-        '<li><b>核心纯逻辑与边界：</b><code>src/diff/</code> 算法、子树计数、<code>c18</code> 节点上限</li>'
-        '<li><b>关键状态机转换：</b>报错归属、保留上次有效图、首次即错空状态</li>'
-        "</ul></div>"
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:13px 18px">'
-        '<div class="p-head"><h3 style="font-size:22px">不要过度保护 · 过度验证</h3><span class="p-tag" data-role="gate">反繁文缛节</span></div>'
-        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4">'
-        '<p style="margin:0">• <b>易变 UI 细节：</b>按钮间距、圆角配色，5 秒肉眼在浏览器看比写脆弱断言划算得多</p>'
-        '<p style="margin:0">• <b>内部私有实现：</b>别写死内部函数名、私有 state 或 DOM 嵌套层级</p>'
-        '<p style="margin:0">• <b>一错加一规：</b>不为一个偶发小错就往规矩里永久叠三条补丁</p>'
-        "</div></div></div>"
-        '<div class="p-bar" data-reveal="2">一条准绳：<b>行为没变、只换写法它就红，或维护成本高于它拦下的 bug，就是过度保护，果断删</b></div>'
+        '<div class="p-matrix ch5-matrix ch5-keep-lit" style="--n:3">'
+        '<div class="is-head"><span>改动对象</span><span class="p-c">硬断言</span><span class="p-c">肉眼看</span><span class="p-c">不锁死</span><span>判断依据</span></div>'
+        "<div>"
+        + _matrix_row(0, "is-key", "<code>/editor</code> 与零外发", "fit", "lack", "lack", "不可逆破坏与隐私底线")
+        + "</div><div>"
+        + _matrix_row(0, "", "<code>src/diff/</code> 与 <code>c18</code> 上限", "fit", "lack", "lack", "纯规则算法，脚本稳快准")
+        + "</div><div>"
+        + _matrix_row(0, "", "报错留旧图 / 首次空态", "fit", "fit", "lack", "状态机分支，脚本加走查")
+        + "</div><div>"
+        + _matrix_row(1, "", "按钮间距、圆角与配色", "over", "fit", "lack", "5 秒看浏览器，写断言易误报")
+        + "</div><div>"
+        + _matrix_row(1, "", "内部函数名与 DOM 层级", "over", "lack", "fit", "一换写法就红，纯属自我捆绑")
+        + "</div>"
+        '<div class="p-legend" data-reveal="1">'
+        '<span><i data-mk="fit"></i> 刚好</span>'
+        '<span><i data-mk="over"></i> 过度保护</span>'
+        '<span><i data-mk="lack"></i> 不够</span>'
+        "<b>按不可逆风险分层</b></div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">剪枝准绳：<b>行为没变、只换写法它就红，或维护成本高于拦下的 bug，就是过度保护，果断删</b></div>'
     ),
-    steps=["哪些地方必须硬保护", "哪些地方不要过度验证", "判断过度保护的一条准绳"],
+    steps=["前三行高风险必须硬保护", "后两行不要过度保护", "用一条准绳做减法剪枝"],
 )
 
 
@@ -180,28 +226,27 @@ scene(
     segment="整体验收",
     label="摘要和筛选能用了，就算功能做完了吗",
     title="摘要和筛选能用了，就算功能做完了吗？",
-    lead="对照四层检查各自的覆盖面，看清为什么局部界面跑通不能代替整体验收",
+    lead="每一级检查只兜住它踩的那一级台阶：前面三级全绿，也绝不等于最顶层的整体验收过关",
     html=(
-        '<div class="p-grid" style="--n:4;gap:14px">'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="0" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.1 check-diff</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保纯函数</h3>'
-        '<p style="font-size:18px">证明 c01–c13 模型逻辑，不保画布与页面</p></div>'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="0" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.2 映射脚本</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保图数据与上限</h3>'
-        '<p style="font-size:18px">证明节点结构与 c18 超限，不保网页交互</p></div>'
-        '<div class="p-box is-soft" data-role="ctx" data-reveal="1" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="ctx">5.3 + 5.4 前半</span>'
-        '<h3 style="font-size:21px;margin:4px 0">只保局部界面</h3>'
-        '<p style="font-size:18px">nested 上能读摘要和切开关，未覆全量边界</p></div>'
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:12px 14px">'
-        '<span class="p-tag" data-role="gate">5.4 后半必查</span>'
-        '<h3 style="font-size:21px;margin:4px 0">整体验收收口</h3>'
-        '<p style="font-size:18px">AC-01~23、360px 屏幕尺寸、AC-23、三端构建与 Review</p></div></div>'
-        '<div class="p-bar" data-reveal="2">四层检查各司其职、<b>不能互相替代</b>；全套 <code>AC-01~23</code>、三端 <code>lint/build</code> 与分层 Review 全过才算完成</div>'
+        '<div class="ch5-stairs-wrap ch5-keep-lit">'
+        '<div class="p-stairs" style="--n:4;--rise:22px">'
+        '<div class="p-stair" style="--i:0" data-reveal="0">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.1 · 纯函数</h3>'
+        '<p><code>check-diff</code> 只保 c01–c13 模型逻辑，不保画布与页面</p></div></div>'
+        '<div class="p-stair" style="--i:1" data-reveal="0">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.2 · 映射与上限</h3>'
+        '<p>映射脚本只保图数据与 <code>c18</code>，不保网页交互</p></div></div>'
+        '<div class="p-stair" style="--i:2" data-reveal="1">'
+        '<div class="p-box is-soft" data-role="ctx"><h3>5.3 + 5.4 前半</h3>'
+        '<p>nested 上能读摘要、切开关，未覆全量边界</p></div></div>'
+        '<div class="p-stair" style="--i:3" data-reveal="1">'
+        '<span class="p-here">这里才算收口</span>'
+        '<div class="p-box" data-role="gate"><h3>5.4 后半 · 整体验收</h3>'
+        '<p><code>AC-01~23</code>、360px 屏幕尺寸、<code>AC-23</code>、三端构建与 Review</p></div></div>'
+        '<div class="p-bar p-base" data-reveal="2">四层检查逐级叠加、<b>不能互相替代</b>；全部过关才算交付第 5 章</div>'
+        "</div></div>"
     ),
-    steps=["前两节离线脚本边界", "界面局部接通 vs 全量收口", "四层检查不可互相替代"],
+    steps=["前两级离线脚本台阶", "局部界面台阶 vs 顶层收口台阶", "四层检查逐级叠加不可替代"],
 )
 
 
@@ -211,24 +256,41 @@ scene(
     segment="自检与交接",
     label="整体验收对不上预期，该回到哪一层处理",
     title="整体验收对不上预期，该回到哪一层处理？",
-    lead="整体验收一旦对不上规则，不靠拍脑袋改期望迁就代码，而是按真实原因分流回到对应层",
+    lead="发现偏差不靠改期望迁就代码，沿三条分诊路线回到对应文档或代码层精准处置",
     html=(
-        '<div class="p-grid" style="--n:3;gap:14px">'
-        '<div class="p-box" data-role="tool" data-reveal="0" style="padding:12px 15px">'
-        '<span class="p-tag" data-role="tool" style="margin-bottom:6px">① 规则清楚 · 实现偏离</span>'
-        '<h3 style="font-size:20px;margin:2px 0 6px">修代码，绝不改期望</h3>'
-        '<p style="font-size:17px;line-height:1.4">例：摘要把 <code>c03</code> 祖先算进去变成 5 而不是 3。规格清楚，直接修实现或核对步骤，绝不改期望迁就代码</p></div>'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:12px 15px">'
-        '<span class="p-tag" data-role="ctx" style="margin-bottom:6px">② 规则已定 · 漏了案例</span>'
-        '<h3 style="font-size:20px;margin:2px 0 6px">先补 AC 与 Tasks</h3>'
-        '<p style="font-size:17px;line-height:1.4">例：「只看变化」规则已定，但验收表漏了一组被删子树案例。先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code> 再回归</p></div>'
-        '<div class="p-box" data-role="gate" data-reveal="2" style="padding:12px 15px">'
-        '<span class="p-tag" data-role="gate" style="margin-bottom:6px">③ 产品行为本身要改</span>'
-        '<h3 style="font-size:20px;margin:2px 0 6px">人批同步四层文档</h3>'
-        '<p style="font-size:17px;line-height:1.4">例：保留旧结果时要求加可见提示文本（第 6 章 <code>CR-01</code>）。必须由人批准并同步 <code>SPEC → AC → TASKS</code></p></div></div>'
-        '<div class="p-bar" data-reveal="2">守住这一条：<b>没有规格缺口就直接验证，不生造问题；确需改产品行为必须由人批准</b></div>'
+        '<div class="ch5-branch-grid ch5-keep-lit">'
+        '<div class="ch5-branch-root" data-role="us" data-reveal="0">'
+        '<h3>走查发现偏差</h3>'
+        '<p>先拿已批准 Spec 做标尺，看问题出在哪一层</p></div>'
+        '<div class="ch5-branch-fork" data-reveal="1">'
+        '<svg viewBox="0 0 46 210" preserveAspectRatio="none" aria-hidden="true">'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.06s" d="M 2 105 L 18 105 L 18 32 L 44 32" fill="none" stroke="#0F8A7A" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.18s" d="M 2 105 L 44 105" fill="none" stroke="#9C8B66" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path class="ch5-draw-unit" pathLength="1" style="--delay:0.30s" d="M 2 105 L 18 105 L 18 178 L 44 178" fill="none" stroke="#D9481C" stroke-width="2.6" stroke-linecap="round"/>'
+        "</svg></div>"
+        '<div class="ch5-branch-lanes" style="gap:7px">'
+        '<div class="ch5-branch-lane" data-role="tool" data-reveal="0" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>① 规则清楚 · 写偏</strong><small>例：摘要把祖先算成 5 非 3</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">直接修实现或核对操作步骤</div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#0F8A7A">绝不改期望</div></div>'
+        '<div class="ch5-branch-lane" data-role="ctx" data-reveal="1" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>② 规则已定 · 漏案</strong><small>例：筛选漏了被删子树用例</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">先补 <code>ACCEPTANCE</code> 与 <code>TASKS</code></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#9C8B66">补齐再回归</div></div>'
+        '<div class="ch5-branch-lane" data-role="gate" data-reveal="2" style="padding:8px 13px">'
+        '<div class="ch5-branch-cond"><strong>③ 产品行为要改</strong><small>例：保留旧图加提示（<code>CR-01</code>）</small></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-step">同步改 <code>SPEC → AC → TASKS</code></div>'
+        '<div class="ch5-branch-arr">→</div>'
+        '<div class="ch5-branch-out" style="--c:#D9481C">须由人批准</div></div>'
+        "</div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">守住底线：<b>没有规格缺口就直接验证，绝不生造问题；确需改产品行为必须由人批准</b></div>'
     ),
-    steps=["规则清楚实现偏离：修代码", "规则已定漏案例：补 AC 与 Tasks", "行为要改：人批同步 Spec"],
+    steps=["路线 ①：规则清楚只修代码", "路线 ②：漏了案例先补 AC 与 Tasks", "路线 ③：产品行为要改必须人批"],
 )
 
 scene(
@@ -237,18 +299,22 @@ scene(
     label="带着什么进入 5.5",
     title="带着什么进入 5.5？",
     lead="JSON Diff 在第 5 章的开发、分层 Review 与整体验收至此收口，成果将交接给第 6 章",
-    html=sketch_recap(
-        "大改动收口心法",
-        ["四层漏斗先筛形状边界", "/review 必须追问三要素", "只硬保护不可逆高风险"],
-        "交接给第 6 章",
-        [
-            "通过 <code>AC-01~23</code> 的 JSON Diff 与本地检查点",
-            "三端 <code>lint/build</code>、分层 Review 与可解释 diff",
-            "完整的 <code>CH05_IMPLEMENTATION.md</code>",
-        ],
-        "下一节 5.5",
-        "高频卡点招数与中场复盘",
-        "不再写新功能、不设门禁，带走 3 个实战高频招数并校准大项目中场能力坐标",
+    html=(
+        '<div class="ch5-p20-top">'
+        '<div class="ch5-p20-pin" data-reveal="0">'
+        '<div class="ch5-takeaway-card"><span class="ch5-takeaway-pin">大改动收口心法</span>'
+        '<p>四层漏斗先筛边界<br>三要素抓死幻觉</p></div></div>'
+        '<div class="ch5-p20-exits" data-reveal="1"><h3>交接给第 6 章</h3>'
+        '<ul class="p-exits">'
+        '<li class="is-pass"><span>通过 <code>AC-01~23</code> 的 JSON Diff 与本地检查点</span></li>'
+        '<li class="is-pass"><span>三端 <code>lint/build</code>、分层 Review 与可解释 diff</span></li>'
+        '<li class="is-pass"><span>完整的 <code>CH05_IMPLEMENTATION.md</code></span></li>'
+        "</ul></div></div>"
+        '<div class="ch5-route-box" data-reveal="2">'
+        '<div class="ch5-route-label"><span class="p-tag" data-role="tool">下一站 5.5</span>'
+        '<span>不再写新功能、不设门禁，轻松带走 4 个高频卡点招数并校准大项目能力坐标</span></div>'
+        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b><code>/side</code> 保信噪比 · <code>/fork</code> 平行试错 · 半成品截图 · 只读参谋写 Prompt · 中场能力阶梯</b></div>'
+        "</div>"
     ),
     steps=["大改动收口心法", "交接给第 6 章的成果", "进入 5.5 招数与复盘"],
 )

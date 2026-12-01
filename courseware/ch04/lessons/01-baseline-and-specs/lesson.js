@@ -17,7 +17,7 @@ window.lesson = {
       "layout": "lesson-cover",
       "label": "接手大项目，还能边聊边改吗",
       "title": "大项目，还能边聊边改吗？",
-      "lead": "本章接手开源工程 JSON Crack，为新增的 JSON 对比功能准备规格",
+      "lead": "",
       "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>4.1</b>接手工程</li><li><b>4.2</b>形成 Brief</li><li><b>4.3</b>批准 Spec</li><li><b>4.4</b>写验收</li><li><b>4.5</b>拆任务</li><li><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 74px minmax(0,1fr);margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"us\">前三章</span><h3 style=\"margin:6px 0 0\">从想法出发</h3><p style=\"font-size:18.5px;margin:4px 0 0\">个人主页与小游戏，边做边补要求</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>这一章</span><i>→</i></div><div class=\"p-box\" data-role=\"ink\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"ink\">第 4 章</span><h3 style=\"margin:6px 0 0\">接手已有工程</h3><p style=\"font-size:18.5px;margin:4px 0 0\">JSON Crack：正在维护的开源项目</p></div></div><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 74px minmax(0,1fr);margin-top:6px\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">现有能力</h3><p style=\"font-size:18.5px;margin:4px 0 0\">把 JSON 转成交互图，浏览结构</p></div><div class=\"ch4-arrow\"><span>在它上面加</span><i>→</i></div><div class=\"p-box is-dashed\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">要加的功能</h3><p style=\"font-size:18.5px;margin:4px 0 0\">JSON Diff：比较两份 JSON，高亮不同</p></div></div>",
       "steps": [
         "本章位置",
@@ -37,8 +37,8 @@ window.lesson = {
       "id": "p02",
       "segment": "固定起点",
       "label": "取得并核对基线",
-      "title": "先拿到同一份起点",
-      "lead": "课件给出上游仓库、Release 和完整 commit。依据它们取得副本，再核对手里的这一份是不是这一版。",
+      "title": "先拿到同一份代码",
+      "lead": "",
       "html": "<div class=\"ch4-2col-wide\" style=\"align-items:start\"><div class=\"p-matrix\" data-reveal=\"0\" style=\"grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)\"><div class=\"is-head\"><span>课件给出</span><span>内容</span></div><div><span>上游仓库</span><span>AykutSarac/jsoncrack.com</span></div><div><span>Release</span><span>v5.0.0</span></div><div class=\"is-key\"><span>完整 commit</span><span style=\"font-family:var(--p-mono);font-size:17px;overflow-wrap:anywhere\">e99288b4eff060dcd53428f2a3a5c2f28eecffa6</span></div></div><div class=\"p-matrix\" data-reveal=\"1\" style=\"grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)\"><div class=\"is-head\"><span>本地核对</span><span>应该是</span></div><div><span>HEAD</span><span>等于完整 commit</span></div><div><span>分支</span><span>course/ch04-baseline</span></div><div><span>工作区</span><span>干净，没有未提交的改动</span></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:16px\">Release 帮助识别版本，<b>完整 commit</b> 固定实际使用的代码；后面的结论都对应这一版</div>",
       "steps": [
         "课件给出的三项信息",
