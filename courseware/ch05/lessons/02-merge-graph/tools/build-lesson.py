@@ -14,7 +14,6 @@ from lessonkit import (  # noqa: E402
     json_card,
     pop,
     repro,
-    sketch_recap,
     sym_badge,
 )
 
@@ -466,61 +465,191 @@ scene(
     ),
 )
 
+P18_BREACH_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 560 242" role="img" aria-label="只盯新功能跑通导致三条红色越界线穿墙破坏旧防线">'
+    "<defs>"
+    '<marker id="ch5-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    "</defs>"
+    '<g filter="url(#p-rough)">'
+    '<rect x="110" y="6" width="340" height="58" rx="11" fill="#EDEBFB" stroke="#5A51D1" stroke-width="2.4"/>'
+    "</g>"
+    '<text x="126" y="30" style="font-family:var(--p-body)" font-size="16.5" font-weight="700" fill="#2A2380">5.2 DiffGraph + 映射</text>'
+    '<text x="126" y="52" style="font-family:var(--p-body)" font-size="14.5" fill="#5A51D1">Agent 汇报：新功能已跑通</text>'
+    '<rect x="358" y="15" width="80" height="26" rx="13" fill="#E3F2E6" stroke="#15803D" stroke-width="1.8"/>'
+    '<text x="398" y="33" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#11652F">✓ 全绿</text>'
+    '<line x1="10" y1="108" x2="550" y2="108" stroke="#9C8B66" stroke-width="2" stroke-dasharray="7 5"/>'
+    '<g filter="url(#p-rough)">'
+    '<rect x="6" y="148" width="170" height="86" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    '<rect x="195" y="148" width="170" height="86" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    '<rect x="384" y="148" width="170" height="86" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="91" y="174" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">./diff 入口</text>'
+    '<text x="91" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#AC3615">混入 React</text>'
+    '<text x="91" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#AC3615">✗ 破隔离</text>'
+    '<text x="280" y="174" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#243042">13 组旧断言</text>'
+    '<text x="280" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#AC3615">悄悄被改弱</text>'
+    '<text x="280" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#AC3615">✗ 失防线</text>'
+    '<text x="469" y="174" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">原画布 / www</text>'
+    '<text x="469" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#AC3615">顺手改旧盘</text>'
+    '<text x="469" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#AC3615">✗ 越禁区</text>'
+    '<path class="ch5-breach-path" style="--dash:150;--delay:0.12s" d="M 195 64 C 175 102, 112 104, 91 142" fill="none" stroke="#D9481C" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ch5-arr-red)"/>'
+    '<path class="ch5-breach-path" style="--dash:90;--delay:0.38s" d="M 280 64 L 280 142" fill="none" stroke="#D9481C" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ch5-arr-red)"/>'
+    '<path class="ch5-breach-path" style="--dash:150;--delay:0.62s" d="M 365 64 C 385 102, 448 104, 469 142" fill="none" stroke="#D9481C" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ch5-arr-red)"/>'
+    '<g class="ch5-breach-mark" style="--delay:0.46s"><circle cx="142" cy="108" r="11" fill="#D9481C"/><text x="142" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#fff">✗</text></g>'
+    '<g class="ch5-breach-mark" style="--delay:0.66s"><circle cx="280" cy="108" r="11" fill="#D9481C"/><text x="280" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#fff">✗</text></g>'
+    '<g class="ch5-breach-mark" style="--delay:0.88s"><circle cx="418" cy="108" r="11" fill="#D9481C"/><text x="418" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#fff">✗</text></g>'
+    "</svg>"
+)
+
+P18_GUARD_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 560 242" role="img" aria-label="三道安检闸门锁死边界并护住旧防线">'
+    "<defs>"
+    '<marker id="ch5-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#15803D"/></marker>'
+    "</defs>"
+    '<g filter="url(#p-rough)">'
+    '<rect x="110" y="6" width="340" height="58" rx="11" fill="#E3F2E6" stroke="#15803D" stroke-width="2.4"/>'
+    "</g>"
+    '<text x="280" y="30" text-anchor="middle" style="font-family:var(--p-body)" font-size="17" font-weight="700" fill="#11652F">5.2 DiffGraph + 映射</text>'
+    '<text x="280" y="52" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#11652F">只在允许目录增量落点</text>'
+    '<path class="ch5-lock-path" style="--dash:170;--delay:0.10s" d="M 195 64 C 175 82, 112 80, 91 92 L 91 142" fill="none" stroke="#15803D" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-arr-green)"/>'
+    '<path class="ch5-lock-path" style="--dash:90;--delay:0.32s" d="M 280 64 L 280 142" fill="none" stroke="#15803D" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-arr-green)"/>'
+    '<path class="ch5-lock-path" style="--dash:170;--delay:0.54s" d="M 365 64 C 385 82, 448 80, 469 92 L 469 142" fill="none" stroke="#15803D" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-arr-green)"/>'
+    '<rect x="14" y="92" width="154" height="32" rx="16" fill="#0F8A7A"/>'
+    '<text x="91" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="15" font-weight="700" fill="#fff">查子入口零 React</text>'
+    '<rect x="203" y="92" width="154" height="32" rx="16" fill="#0F8A7A"/>'
+    '<text x="280" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="15" font-weight="700" fill="#fff">复验 13 组旧断言</text>'
+    '<rect x="392" y="92" width="154" height="32" rx="16" fill="#0F8A7A"/>'
+    '<text x="469" y="113" text-anchor="middle" style="font-family:var(--p-body)" font-size="15" font-weight="700" fill="#fff">查 diff 禁区留白</text>'
+    '<g filter="url(#p-rough)">'
+    '<rect x="6" y="148" width="170" height="86" rx="10" fill="#E3F2E6" stroke="#15803D" stroke-width="2.2"/>'
+    '<rect x="195" y="148" width="170" height="86" rx="10" fill="#E3F2E6" stroke="#15803D" stroke-width="2.2"/>'
+    '<rect x="384" y="148" width="170" height="86" rx="10" fill="#F2EDE1" stroke="#9C8B66" stroke-width="2.2" stroke-dasharray="7 5"/>'
+    "</g>"
+    '<text x="91" y="174" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">./diff 入口</text>'
+    '<text x="91" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#11652F">无 React 污染</text>'
+    '<text x="91" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#11652F">✓ 隔离守住</text>'
+    '<text x="280" y="174" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#243042">13 组旧断言</text>'
+    '<text x="280" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#11652F">一条不少全绿</text>'
+    '<text x="280" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#11652F">✓ 地基稳固</text>'
+    '<text x="469" y="174" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">原画布 / www</text>'
+    '<text x="469" y="198" text-anchor="middle" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#6E6043">零改动继续留白</text>'
+    '<text x="469" y="221" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" fill="#6E6043">✓ 留 5.3–5.4</text>'
+    "</svg>"
+)
+
 scene(
     id="p18",
     segment="完成边界",
     label="增量交给 Agent，最容易踩什么雷",
     title="增量交给 Agent，最容易踩什么雷？",
-    lead="多轮 Vibe Coding 最怕新功能刚跑通，上一轮立好的边界却被顺手改坏。",
+    lead="只盯新功能跑通时，越界改动会顺着依赖悄悄穿破旧防线；必须用三道检查闸门锁死边界",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">'
-        '<div class="p-box" data-role="gate" data-reveal="0" style="padding:14px 18px">'
-        '<div class="p-head"><h3>只盯「新功能跑通」</h3><span class="p-tag" data-role="gate">✗ 增量越界雷区</span></div>'
-        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42">'
-        '<p style="margin:0"><b>顺手破隔离：</b>图省事把带 React 的新组件混进旧纯逻辑入口，上一轮规矩悄悄失效</p>'
-        '<p style="margin:0"><b>顺手改旧盘：</b>觉得「一起改更完整」，顺手碰原画布、网页端或把阈值写死</p>'
-        '<p style="margin:0"><b>改弱旧防线：</b>扩写脚本时改掉旧断言，或只验新逻辑不查下游，表面通过却已埋雷</p>'
-        "</div></div>"
-        '<div class="p-box" data-role="ok" data-reveal="1" style="padding:14px 18px">'
-        '<div class="p-head"><h3>新功能与旧防线一起验</h3><span class="p-tag" data-role="ok">✓ 增量守界做法</span></div>'
-        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.42">'
-        '<p style="margin:0"><b>先查边界再信汇报：</b>核对改动清单，确认禁区文件零改动、原有端未受波及</p>'
-        '<p style="margin:0"><b>复验上一轮红线：</b>确认无 React 子入口干净，且上一轮 13 组模型断言一条不少</p>'
-        '<p style="margin:0"><b>让未做项继续留白：</b>本轮不做的页面与交互留给后续切片，不让 Agent 提前拍板</p>'
-        "</div></div></div>"
-        '<div class="p-bar is-light" data-reveal="2">Vibe Coding 增量开发不是「一轮轮往上堆代码」，而是<b>每次只扩一层、同时守住前面每一层的边界</b></div>'
+        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
+        '<div class="ch5-svg-card" data-role="gate" data-reveal="0">'
+        '<div class="ch5-svg-head"><h3>只盯「新功能跑通」</h3><span class="p-tag" data-role="gate">✗ 表面绿 · 底下穿墙</span></div>'
+        + P18_BREACH_SVG
+        + "</div>"
+        '<div class="ch5-svg-card" data-role="ok" data-reveal="1">'
+        '<div class="ch5-svg-head"><h3>新功能与旧防线一起验</h3><span class="p-tag" data-role="ok">✓ 扩一层 · 锁旧界</span></div>'
+        + P18_GUARD_SVG
+        + "</div></div>"
+        '<div class="p-bar is-light" data-reveal="2" style="padding:8px 18px;font-size:20px">Vibe Coding 增量开发不是「一轮轮往上堆代码」，而是<b>每次只扩一层、同时锁住前面每一层的边界</b></div>'
     ),
-    steps=["只盯新功能容易踩哪些雷", "增量收口怎样守住旧防线", "扩一层也要守住前几层边界"],
+    steps=["只盯新功能：三条红线穿墙破坏旧防线", "三道安检闸门：扩一层同时锁住旧界", "每次只扩一层、守住前几层边界"],
 )
 
 
 # ---------- 自检与交接 ----------
+def _shift_arrow(idx, label, delay):
+    return (
+        '<div class="ch5-shift-mid" data-reveal="1">'
+        f'<span class="ch5-shift-var">{label}</span>'
+        '<svg class="ch5-shift-arrow" viewBox="0 0 142 18" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch5-arr-shift-{idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+        "</defs>"
+        f'<path class="ch5-shift-path" style="--dash:132;--delay:{delay}" d="M 4 9 L 130 9" fill="none" stroke="#D9481C" stroke-width="3" stroke-linecap="round" marker-end="url(#ch5-arr-shift-{idx})"/>'
+        "</svg></div>"
+    )
+
+
+def _shift_row(idx, left_title, left_sub, var_label, delay, right_title, right_tag, right_sub):
+    return (
+        '<div class="ch5-shift-row">'
+        '<div class="ch5-shift-cell" data-role="ok" data-reveal="0">'
+        f'<div class="ch5-shift-top"><strong>{left_title}</strong></div>'
+        f"<small>{left_sub}</small></div>"
+        + _shift_arrow(idx, var_label, delay)
+        + '<div class="ch5-shift-cell" data-role="gate" data-reveal="1">'
+        f'<div class="ch5-shift-top"><strong>{right_title}</strong><span class="p-chip" data-role="gate">{right_tag}</span></div>'
+        f"<small>{right_sub}</small></div></div>"
+    )
+
+
 scene(
     id="p19",
     segment="自检与交接",
     label="纯逻辑很顺，到了真实界面还稳得住吗",
     title="纯逻辑很顺，到了真实界面还稳得住吗？",
-    lead="5.1 和 5.2 用同一套节奏把单任务委托和增量守界练成基本功；进入界面与多文件改动后，真正的难题才刚开始",
+    lead="前两节练稳的三条前提，一跨进网页界面和多文件改动就会同时失效，直接撞出后半章三大难题",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:18px;align-items:stretch">'
-        '<div class="p-box" data-role="ok" data-reveal="0" style="padding:14px 18px">'
-        '<div class="p-head"><h3 style="font-size:22px">5.1–5.2 已练稳的基本功</h3><span class="p-tag" data-role="ok">纯数据层</span></div>'
-        '<ul class="ch5-mini-list" style="margin-top:8px;gap:8px">'
-        '<li>指准规格入口发短指令，不靠对话长篇复述</li>'
-        '<li>用零依赖脚本与 <code>git diff --stat</code> 盯紧边界</li>'
-        '<li>增量扩层时顺手复验上一轮的旧防线</li>'
-        "</ul></div>"
-        '<div class="p-box" data-role="gate" data-reveal="1" style="padding:14px 18px">'
-        '<div class="p-head"><h3 style="font-size:22px">进界面与大改动后的三个深水区</h3><span class="p-tag" data-role="gate">后面真会卡</span></div>'
-        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:17.5px;line-height:1.4">'
-        '<p style="margin:0"><b>① 防抽卡与救场：</b>放手做容易跑偏加戏，写歪了怎么及时止损</p>'
-        '<p style="margin:0"><b>② 大改动不敢审：</b>改十几份文件跟读不动，AI Review 还会幻觉</p>'
-        '<p style="margin:0"><b>③ 验证尺度难拿捏：</b>高风险要死守，但过度保护会让开发寸步难行</p>'
-        "</div></div></div>"
-        '<div class="p-bar" data-reveal="2">从 5.3 起不再重复演示「怎么写五要素 Prompt」，直接切入这三块真实工程难题</div>'
+        '<div class="ch5-shift-wrap">'
+        '<div class="ch5-shift-head">'
+        '<span data-role="ok" data-reveal="0">5.1–5.2 浅水区前提 · 纯数据层</span>'
+        '<span class="ch5-shift-hmid" data-role="ctx" data-reveal="1">跨进界面 / 多文件后</span>'
+        '<span data-role="gate" data-reveal="1">撞出的深水区难题</span>'
+        "</div>"
+        + _shift_row(
+            1,
+            "规则写死 · 短指令就稳",
+            "纯函数输入输出明确，几乎没有留白",
+            "界面交互留白多",
+            "0.10s",
+            "① 抽卡加戏 · 写歪难收场",
+            "5.3 解决",
+            "AI 爱顺手改旧盘，或 XY 绕弯治标埋雷",
+        )
+        + _shift_row(
+            2,
+            "改动小 · 脚本加 diff 扫完",
+            "单包只改几份文件，逐行看也跟得住",
+            "跨包改十几个文件",
+            "0.32s",
+            "② 跟读不动 · /review 会幻觉",
+            "5.4 解决",
+            "人眼硬读看麻，盲信 AI Review 又不敢合",
+        )
+        + _shift_row(
+            3,
+            "素材固定 · 断言条条锁死",
+            "13 组纯数据输入全靠硬校验兜底",
+            "UI 细节频繁调整",
+            "0.54s",
+            "③ 过度保护 · 改两行全红",
+            "5.4 解决",
+            "不按风险分层反而把日常迭代拖死",
+        )
+        + "</div>"
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:20px">从 5.3 起不再重复演示「写五要素 Prompt」，顺着这三条因果线逐个打通真实工程深水区</div>'
     ),
-    steps=["5.1–5.2 已练稳的基本功", "界面与大改动的三个深水区", "5.3 起切入真实工程难题"],
+    steps=["5.1–5.2 成立的三条前提", "变量一变，撞出三大深水区难题", "5.3 起顺着因果线各个击破"],
 )
+
+def _route_arrow(idx, delay):
+    return (
+        '<div class="ch5-route-arrow" aria-hidden="true">'
+        '<svg viewBox="0 0 48 20">'
+        "<defs>"
+        f'<marker id="ch5-arr-r{idx}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#243042"/></marker>'
+        "</defs>"
+        f'<path class="ch5-shift-path" style="--dash:40;--delay:{delay}" d="M 4 10 L 38 10" fill="none" stroke="#243042" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-arr-r{idx})"/>'
+        "</svg></div>"
+    )
+
 
 scene(
     id="p20",
@@ -528,20 +657,37 @@ scene(
     label="带着什么进入后半章",
     title="带着什么进入后半章？",
     lead="共享包合并图与 DiffGraph 已落地且原画布零改动；后半章按三个独立工程主题推进",
-    html=sketch_recap(
-        "5.2 核心留存",
-        ["删除节点来自 Before", "合并图纳入 removed 上限", "增量扩层守住旧防线"],
-        "本节留下",
-        [
-            "合并图映射、可见集与 <code>c17</code>–<code>c19</code> 断言",
-            "独立的 <code>DiffGraph.tsx</code> 与原画布零改动",
-            "单任务委托与增量守界的基本功",
-        ],
-        "后半章换挡路线",
-        "5.3 救场 → 5.4 Review → 5.5 复盘",
-        "5.3 借 /diff 做放手抽卡 vs 守边界实跑对照与救场；5.4 讲大改动分层 Review 与防幻觉；5.5 沉淀高频卡点招数与中场复盘",
+    html=(
+        '<div class="ch5-p20-top">'
+        '<div class="ch5-p20-pin" data-reveal="0">'
+        '<div class="ch5-takeaway-card"><span class="ch5-takeaway-pin">5.2 核心结论</span>'
+        '<p>增量开发新功能时<br>必须守住旧功能不被破坏</p></div></div>'
+        '<div class="ch5-p20-exits" data-reveal="1"><h3>本节留下</h3>'
+        '<ul class="p-exits">'
+        '<li class="is-pass"><span>合并图映射、可见集与 <code>c17</code>–<code>c19</code> 断言</span></li>'
+        '<li class="is-pass"><span>独立的 <code>DiffGraph.tsx</code> 与原画布零改动</span></li>'
+        '<li class="is-pass"><span>单任务委托与增量守界的基本功</span></li>'
+        "</ul></div></div>"
+        '<div class="ch5-route-box" data-reveal="2">'
+        '<div class="ch5-route-label">'
+        '<span class="p-tag" data-role="us">后半章换挡路线</span>'
+        '<span>不再重复演示写 Prompt，按三个工程难题逐节推进</span>'
+        "</div>"
+        '<div class="ch5-route-flow">'
+        '<div class="ch5-route-node" data-role="gate">'
+        '<div class="ch5-route-head"><span class="ch5-route-num">5.3</span><strong>防抽卡与救场</strong></div>'
+        "<p>借 diff 功能对比 '抽卡' 和 '守规矩' ；<br>翻车了怎么挽回</p></div>"
+        + _route_arrow(1, "0.12s")
+        + '<div class="ch5-route-node" data-role="us">'
+        '<div class="ch5-route-head"><span class="ch5-route-num">5.4</span><strong>分层 Review 与收口</strong></div>'
+        "<p>改了一大堆怎么审、怎么抓 AI 瞎审；<br>哪些该硬验，哪些别过度保护</p></div>"
+        + _route_arrow(2, "0.36s")
+        + '<div class="ch5-route-node" data-role="tool">'
+        '<div class="ch5-route-head"><span class="ch5-route-num">5.5</span><strong>卡点招数与复盘</strong></div>'
+        "<p>带走 4 个卡住时马上能用的顺手招数；<br>看看学到这里，能搞定多大的项目</p></div>"
+        "</div></div>"
     ),
-    steps=["5.2 核心留存", "本节留下的成果", "后半章换挡路线"],
+    steps=["5.2 核心结论", "本节留下的成果", "后半章换挡路线"],
 )
 
 lesson.write()
