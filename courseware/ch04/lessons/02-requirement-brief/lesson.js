@@ -1,5 +1,5 @@
 window.lesson = {
-  "title": "贴上需求原文，就能直接写吗",
+  "title": "贴上需求原文，就能直接动手吗？",
   "chapter": "第 4 章 · SDD",
   "section": "04.02",
   "summary": "用 MCP 把飞书里的需求原文存进仓库，带着需求查代码，把愿望、事实和待定问题分开，写出第一份文档 Brief。",
@@ -8,8 +8,8 @@ window.lesson = {
       "id": "p13",
       "segment": "开篇",
       "layout": "lesson-cover",
-      "label": "贴上需求原文，就能直接写吗",
-      "title": "贴上原文，就能直接写吗？",
+      "label": "贴上需求原文，就能直接动手吗？",
+      "title": "贴上需求原文，就能直接动手吗？",
       "lead": "这一节从飞书取回需求原文，带着它查清源码，写出第一份文档 Brief。",
       "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>4.1</b>接手工程</li><li class=\"is-now\"><b>4.2</b>形成 Brief</li><li><b>4.3</b>批准 Spec</li><li><b>4.4</b>写验收</li><li><b>4.5</b>拆任务</li><li><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-layers\" data-reveal=\"1\"><div class=\"ch4-layer is-lit\"><div class=\"ch4-layer-top\"><h3>Brief</h3><span class=\"ch4-layer-state\">本节</span></div><code>BRIEF.md</code></div><div class=\"ch4-layer is-todo\"><div class=\"ch4-layer-top\"><h3>Spec</h3><span class=\"ch4-layer-state\">后续</span></div><code>SPEC.md</code></div><div class=\"ch4-layer is-todo\"><div class=\"ch4-layer-top\"><h3>Acceptance</h3><span class=\"ch4-layer-state\">后续</span></div><code>ACCEPTANCE.md</code></div><div class=\"ch4-layer is-todo\"><div class=\"ch4-layer-top\"><h3>Plan</h3><span class=\"ch4-layer-state\">后续</span></div><code>PLAN.md</code></div><div class=\"ch4-layer is-todo\"><div class=\"ch4-layer-top\"><h3>Tasks</h3><span class=\"ch4-layer-state\">后续</span></div><code>TASKS.md</code></div></div><div class=\"ch4-handoff\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ctx\"><span class=\"p-tag\" data-role=\"ctx\">4.1 接过来</span><h3>同一版代码与五份文档分工</h3><p>对上版本的代码 · 项目简报 · 跑通的示例 · 五层分工</p></div><div class=\"ch4-arrow\" aria-hidden=\"true\"><i>→</i></div><div class=\"p-box\" data-role=\"us\"><span class=\"p-tag\" data-role=\"us\">4.2 要产出</span><ul class=\"ch4-mini-list\"><li>原样存进仓库的需求原稿 <code>requirement-note.md</code></li><li>带着源码出处的 <code>BRIEF.md</code></li><li>分清愿望、事实和待定问题的清单</li></ul></div></div>",
       "steps": [
@@ -83,18 +83,18 @@ window.lesson = {
       "label": "MCP 是什么",
       "title": "MCP：怎么让 Agent 自己去读飞书？",
       "lead": "这页介绍怎么用 MCP 让 Agent 自己读飞书：本机跑飞书官方服务，但只给它开两个只读工具，先拿节点 ID，再读正文。",
-      "html": "<div class=\"p-flow\" style=\"--n:3;column-gap:56px\" data-reveal=\"0\"><div class=\"p-node\" data-role=\"agent\"><h3>Codex</h3><p>MCP 客户端</p></div><div class=\"p-node\" data-role=\"tool\"><h3>lark-mcp</h3><p>飞书官方服务，本机运行</p></div><div class=\"p-node\" data-role=\"ink\"><h3>飞书</h3><p>需求笔记所在文档</p></div></div><div class=\"p-set is-solid\" data-role=\"tool\" data-reveal=\"1\" style=\"margin-top:8px;padding:8px 16px\"><h3 style=\"font-size:19px;margin:0 0 5px\">只给它列出这两个读取工具：</h3><div class=\"p-items\" style=\"display:flex;flex-direction:column;gap:5px\"><div class=\"p-item\" style=\"font-size:18px;padding:5px 10px\"><code>wiki_v2_space_getNode</code>　先解析知识库节点，拿到文档 ID</div><div class=\"p-item\" style=\"font-size:18px;padding:5px 10px\"><code>docx_v1_document_rawContent</code>　再按文档 ID 读出正文</div></div></div><p data-reveal=\"2\" style=\"margin:6px 0 0;font-size:18.5px\">Agent 自己选要调哪个工具，拿到内容后直接送进对话——跟第 2 章看到的工具返回是一回事</p><div class=\"p-bar\" data-reveal=\"3\" style=\"margin-top:8px\">服务跑在本机、带着讲师自己的飞书账号，所以<b>只开放这两个只读工具</b></div>",
+      "html": "<div class=\"p-flow\" style=\"--n:3;column-gap:56px\" data-reveal=\"0\"><div class=\"p-node\" data-role=\"agent\"><h3>Codex</h3><p>MCP 客户端</p></div><div class=\"p-node\" data-role=\"tool\"><h3>lark-mcp</h3><p>飞书官方服务，本机运行</p></div><div class=\"p-node\" data-role=\"ink\"><h3>飞书</h3><p>需求笔记所在文档</p></div></div><div class=\"p-set is-solid\" data-role=\"tool\" data-reveal=\"1\" style=\"margin-top:8px;padding:8px 16px\"><h3 style=\"font-size:19px;margin:0 0 5px\">只给它列出这两个读取工具：</h3><div class=\"p-items\" style=\"display:flex;flex-direction:column;gap:5px\"><div class=\"p-item\" style=\"font-size:18px;padding:5px 10px\"><code>wiki_v2_space_getNode</code>　先解析知识库节点，拿到文档 ID</div><div class=\"p-item\" style=\"font-size:18px;padding:5px 10px\"><code>docx_v1_document_rawContent</code>　再按文档 ID 读出正文</div></div></div><p data-reveal=\"2\" style=\"margin:6px 0 0;font-size:18.5px\">Agent 自己选要调哪个工具，拿到内容后直接送进对话——跟第 2 章看到的工具返回是一回事</p><div class=\"p-bar\" data-reveal=\"3\" style=\"margin-top:8px\">登的是讲师自己的飞书账号，怕改坏或删掉里面的文档，所以<b>只让读，不让改和删</b></div>",
       "steps": [
         "三方",
         "工具列表",
         "调用与返回",
-        "只开放读取"
+        "只让读，不让改"
       ],
       "script": [
         "【操作提示｜停留课件 p15 第 1 步，从左到右指 Codex、lark-mcp、飞书三个节点】\n\n让 Agent 自己去读飞书，靠的是 MCP。你可以把它理解成 Agent 连外部工具的统一插口。这里有三个角色：Codex 是客户端，中间的 lark-mcp 是飞书官方的服务、跑在我自己电脑上，最右边是飞书云文档。",
         "【操作提示｜推进第 2 步，指向工具列表】\n\n连上之后，MCP 服务会告诉 Agent 它有哪些工具可以用。这里我只给它列了两个：一个专门解析知识库链接、拿到真正的文档 ID；另一个拿着文档 ID 把正文读出来。",
-        "【操作提示｜推进第 3 步，指向中间那一行说明】\n\nAgent 看到这两个工具，自己决定先调哪个再调哪个，读回来的正文会直接进对话里——跟第二章咱们拆开请求看到的工具返回是一回事。",
-        "【操作提示｜推进第 4 步，指向底部横条；讲完进入 p16】\n\n注意一个安全原则：这个服务跑在我电脑上、带着我自己的飞书账号，能干嘛全看开放了哪些工具。所以这里只开了两个只读权限，写操作一个都不给，跟第一章讲的最小权限完全一样。至于怎么配置 MCP，咱们放到 4.6 再细讲。"
+        "【操作提示｜推进第 3 步，指向中间那一行说明】\n\nAgent 看到这两个工具，自己决定先调哪个再调哪个，读回来的正文会直接进对话上下文里——跟第二章咱们拆开请求看到的工具返回是一回事。",
+        "【操作提示｜推进第 4 步，指向底部横条；讲完进入 p16】\n\n最后提醒一个安全问题：这里登的是我自己的飞书账号，你给它开什么权限，它就能替你在飞书里干什么。这次咱们只是想把需求文档读回来，万一开了修改或删除，不小心把里面的文档改坏了、删掉了就麻烦了。所以我只给它开了读的权限，改和删一个都没给——这和第一章讲的最小权限是一个道理。至于具体怎么配，咱们放到 4.6 再细讲。"
       ],
       "teaching": [],
       "source": "index.html#p15",
@@ -108,7 +108,7 @@ window.lesson = {
       "label": "让 Agent 读原文",
       "title": "让 Agent 读原文，一字不改存进仓库",
       "lead": "这页说明让 Agent 读取飞书的请求怎么写：先确认只开了两个只读工具，再让它把原文一字不改存进仓库，读不到就报错别乱猜。",
-      "html": "<style>body[data-mode='slides'] #p16 .prompt{height:auto;min-height:230px;max-height:336px;display:flex;flex-direction:column;overflow:hidden}body[data-mode='slides'] #p16 .prompt pre{overflow:auto;flex:1;min-height:0}</style><style>#p16 .p-notes{gap:5px}#p16 .p-notes li{padding:5px 12px;font-size:17.5px;line-height:1.32}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>给清文档链接</b><small>知识库链接先解析节点，再拿文档 ID</small></span></li><li data-reveal=\"1\"><span><b>一字不改存下来</b><small>原样存到 docs/specs/sources/requirement-note.md</small></span></li><li data-reveal=\"2\"><span><b>把过程报清楚</b><small>调了什么工具、返回了什么、标题和读取时间</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>失败就直接报错</b><small>读不到就说错在哪，不准自己猜内容</small></span></li></ol><div class=\"ch4-pop-dock\" data-reveal=\"3\" style=\"margin-top:4px;padding:5px 12px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap\"><span class=\"ch4-pop-dock-hint\">确认服务只列 2 个只读工具</span><details class=\"p-pop\"><summary>示例画面：/mcp</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>Codex 里的 MCP 服务</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><a href=\"assets/codex-mcp-list-20261108.png\"><img src=\"assets/codex-mcp-list-20261108.png\" alt=\"Codex 输入 /mcp 后列出四个已连接的 MCP 服务，其中 feishu 有 2 个工具\" style=\"display:block;max-width:100%;max-height:360px;width:auto;margin:auto\"></a><p style=\"font-size:17px;color:var(--p-muted);margin:8px 0 0\">2026-11-08 讲师在基线副本里输入 /mcp 的结果；feishu 是飞书服务，其余三项是 Codex 自带的</p></div></details></div></div>",
+      "html": "<style>body[data-mode='slides'] #p16 .prompt{height:auto;min-height:230px;max-height:336px;display:flex;flex-direction:column;overflow:hidden}body[data-mode='slides'] #p16 .prompt pre{overflow:auto;flex:1;min-height:0}</style><style>#p16 .p-notes{gap:5px}#p16 .p-notes li{padding:5px 12px;font-size:17.5px;line-height:1.32}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>给清文档链接</b><small>解析节点拿到文档 ID</small></span></li><li data-reveal=\"1\"><span><b>一字不改存下来</b><small>原样存到 docs/specs/sources/requirement-note.md</small></span></li><li data-reveal=\"2\"><span><b>把过程报清楚</b><small>调了什么工具、返回了什么、标题和读取时间</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>失败就直接报错</b><small>读不到就说错在哪，不准自己猜内容</small></span></li></ol><div class=\"ch4-pop-dock\" data-reveal=\"3\" style=\"margin-top:4px;padding:5px 12px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap\"><span class=\"ch4-pop-dock-hint\">确认服务只列 2 个只读工具</span><details class=\"p-pop\"><summary>示例画面：/mcp</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>Codex 里的 MCP 服务</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><a href=\"assets/codex-mcp-list-20261108.png\"><img src=\"assets/codex-mcp-list-20261108.png\" alt=\"Codex 输入 /mcp 后列出四个已连接的 MCP 服务，其中 feishu 有 2 个工具\" style=\"display:block;max-width:100%;max-height:360px;width:auto;margin:auto\"></a><p style=\"font-size:17px;color:var(--p-muted);margin:8px 0 0\">2026-11-08 讲师在基线副本里输入 /mcp 的结果；feishu 是飞书服务，其余三项是 Codex 自带的</p></div></details></div></div>",
       "steps": [
         "读哪篇",
         "原样保存",
@@ -116,7 +116,7 @@ window.lesson = {
         "失败就报错"
       ],
       "script": [
-        "【操作提示｜停留课件 p16 第 1 步，指向“给清文档链接”；不切窗口】\n\n好，现在让 Agent 自己动手读。发请求前先把四条要求立清楚：第一条，把飞书笔记的链接给它，提醒它这是知识库链接，得先解析节点拿到文档 ID 再读正文。",
+        "【操作提示｜停留课件 p16 第 1 步，指向“给清文档链接”；不切窗口】\n\n好，现在让 Agent 自己动手读。发请求前先把四条要求立清楚：第一条，把飞书文档的链接给它，提醒它这是知识库链接，得先解析节点拿到文档 ID 再读正文。",
         "【操作提示｜推进第 2 步，指向“一字不改存下来”】\n\n第二条，读回来之后一字不改、原样存进仓库里的 docs/specs/sources/requirement-note.md，千万别让它自作主张帮你总结或者改写。",
         "【操作提示｜推进第 3 步，指向“把过程报清楚”】\n\n第三条，让它把过程报清楚：调用了哪个工具、返回了什么、文件存在哪，顺便把文档标题和读取时间报出来，方便咱们等会儿记录来源。",
         "【操作提示｜推进第 4 步，指向“失败就直接报错”；随后切到终端，在基线副本根目录启动 codex 新会话，先输入 /mcp，指出 feishu 一行的“2 tools”；再从课件复制请求原文，换成需求笔记链接后发送；每次 MCP 工具调用弹出确认时，读出工具名再批准；等它回复完切回课件进入 p17。现场 /mcp 显示异常时，点开本页“示例画面：/mcp”】\n\n第四条，读不到就老老实实报错，不准自己脑补。发请求前我们先敲一下 /mcp 确认一眼：feishu 这一行确实只有两个工具。好，把请求发出去。每次调用飞书工具前，Codex 都会弹框问我们，确认是读取再放行。"
@@ -161,8 +161,8 @@ window.lesson = {
         "还没说清的"
       ],
       "script": [
-        "【操作提示｜停留课件 p18 第 1 步，从左上到右下扫过四张卡里的原文】\n\n原文已经稳稳当当存进仓库了。现在回到这一节最核心的问题：需求方写了这么一大段，能直接开工写代码吗？我们把原文拆成四块来看。",
-        "【操作提示｜推进第 2 步，依次指四张卡揭示的归类标签与说明】\n\n你会发现这里面混着四种完全不同的话：像高亮不同、支持数组、只看变化，这些只是需求方想要的效果，也就是愿望，没说具体怎么算；不要上传内部配置，这是一条硬约束，绝对不能碰；字段顺序算不算改，需求方自己都没想清楚；至于几千行的文件能不能撑住，光看原文不知道，得回代码里查才知道。",
+        "【操作提示｜停留课件 p18 第 1 步，从左上到右下扫过四张卡里的原文】\n\n原文已经稳稳当当存进仓库了。现在回到这一节最核心的问题：需求方写了这么一大段，能直接开工写代码吗？你会发现这里面混着四种完全不同的话，我们把原文拆成四块来看。",
+        "【操作提示｜推进第 2 步，依次指四张卡揭示的归类标签与说明】\n\n像高亮不同、支持数组、只看变化，这些只是需求方想要的效果，也就是愿望，没说具体怎么算；不要上传内部配置，这是一条硬约束，绝对不能碰；字段顺序算不算改，需求方自己都没想清楚；至于几千行的文件能不能撑住，光看原文不知道，得回代码里查才知道。",
         "【操作提示｜推进第 3 步，指向底部横条；讲完进入 p19】\n\n而且就算只看愿望，三个大坑也全悬在空中：到底什么算不同、数组插一项怎么对上、只看变化时父节点留不留？需求写得再顺，也不会自动变成开发规则。下一步，我们就带着这些问题去查代码。"
       ],
       "teaching": [],
@@ -200,7 +200,7 @@ window.lesson = {
       "label": "调查结论对得上源码吗",
       "title": "Agent 查出来的结论，对得上源码吗？",
       "lead": "这页拿「节点上限」做源码抽查：顺着 Agent 给的路径和行号翻开配置和组件代码，亲眼确认现有限制到底是多少。",
-      "html": "<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style><style>#p20 .p-src .p-ln{height:auto;min-height:30px}#p20 .p-src .p-ln code{white-space:pre-wrap;overflow-wrap:anywhere}</style><div class=\"p-walk\"><div><div class=\"p-src\" data-reveal=\"1\" style=\"--lh:26px\"><div class=\"p-fn\">apps/www/.env · src/constants/graph.ts（这一版仓库）</div><div class=\"p-ln\"><i>1</i><code>NEXT_PUBLIC_NODE_LIMIT=800</code></div><div class=\"p-ln\"><i>6</i><code>export const SUPPORTED_LIMIT = +(process.env.NEXT_PUBLIC_NODE_LIMIT as string);</code></div></div><div class=\"p-src\" data-reveal=\"2\" style=\"--lh:26px;margin-top:10px\"><div class=\"p-fn\">packages/jsoncrack-react/src/JSONCrackComponent.tsx（这一版仓库）</div><div class=\"p-ln\"><i>182</i><code>const graph = parseGraph(jsonText);</code></div><div class=\"p-ln\"><i>192</i><code>if (graph.nodes.length &gt; maxRenderableNodes) {</code></div></div></div><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>挑一条关键结论</b><small>先从回复里抓「节点上限」这一条</small></span></li><li data-reveal=\"1\"><span><b>查上限在哪定的</b><small>环境变量配的，生产环境默认 800</small></span></li><li data-reveal=\"2\"><span><b>查在哪拦下来的</b><small>建完图按节点数判断，不是按行数</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>这一步只收事实</b><small>回复里顺嘴提的代码改法，留到 4.5 再说</small></span></li></ol></div>",
+      "html": "<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style><style>#p20 .p-src .p-ln{height:auto;min-height:30px}#p20 .p-src .p-ln code{white-space:pre-wrap;overflow-wrap:anywhere}</style><div class=\"p-walk\"><div><div class=\"p-src\" data-reveal=\"1\" style=\"--lh:26px\"><div class=\"p-fn\">apps/www/.env · src/constants/graph.ts（这一版仓库）</div><div class=\"p-ln\"><i>1</i><code>NEXT_PUBLIC_NODE_LIMIT=800</code></div><div class=\"p-ln\"><i>6</i><code>export const SUPPORTED_LIMIT = +(process.env.NEXT_PUBLIC_NODE_LIMIT as string);</code></div></div><div class=\"p-src\" data-reveal=\"2\" style=\"--lh:26px;margin-top:10px\"><div class=\"p-fn\">packages/jsoncrack-react/src/JSONCrackComponent.tsx（这一版仓库）</div><div class=\"p-ln\"><i>182</i><code>const graph = parseGraph(jsonText);</code></div><div class=\"p-ln\"><i>192</i><code>if (graph.nodes.length &gt; maxRenderableNodes) {</code></div></div></div><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>挑一条关键结论</b><small>先从回复里抓「节点上限」这一条</small></span></li><li data-reveal=\"1\"><span><b>查上限在哪定的</b><small>环境变量当中读取，默认值 800</small></span></li><li data-reveal=\"2\"><span><b>查在哪拦下来的</b><small>建完图按节点数判断，不是按行数</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>这一步只收事实</b><small>回复里顺嘴提的代码改法，留到 4.5 再说</small></span></li></ol></div>",
       "steps": [
         "挑一条结论",
         "上限在哪设定",
@@ -209,7 +209,7 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停留课件 p20 第 1 步；切到 Codex 回复，读出关于节点上限的那条结论和它给的路径、行号，再切回课件】\n\n调查结果回来了。我们挑一条最关心的抽查一下：节点上限。它正好回答原文里“几千行文件”能不能放得下。",
-        "【操作提示｜推进第 2 步，指向 .env 第 1 行和 graph.ts 第 6 行；需要时点开底部链接对照原文】\n\n顺着它给的路径翻源码：上限写在环境变量里，生产环境默认是 800，graph.ts 第 6 行把它读进来。",
+        "【操作提示｜推进第 2 步，指向 .env 第 1 行和 graph.ts 第 6 行；需要时点开底部链接对照原文】\n\n顺着它给的路径翻源码：上限写在环境变量里，默认值是 800，graph.ts 第 6 行把它读进来。",
         "【操作提示｜推进第 3 步，指向第 182 行和第 192 行】\n\n拦在哪里呢？在共享包的组件里，先调 parseGraph 把 JSON 建成图，再拿图里的节点数跟上限比。你看，仓库算的是节点数，不是文本行数！几千行到底算不算超限，咱们留到下一节定口径。",
         "【操作提示｜推进第 4 步，指向最后一条批注；若回复里有谈改法的段落，切到回复指出那一段，再切回课件；讲完进入 p21】\n\n提醒大家一个坑：就算 Agent 给全了路径和行号，也别全信。我上次排练的时候，它有几个行号就对不上，所以自己做的时候一定要抽查几条。另外它回复里可能还会顺嘴提两句代码怎么改，这一步先只收事实，改法留到 4.5 再拍板。"
       ],
@@ -268,7 +268,7 @@ window.lesson = {
       "label": "让 Agent 起草 Brief",
       "title": "让 Agent 起草第一份文档：Brief",
       "lead": "这页说明起草 Brief 的请求怎么下：只用本地原稿和查清的代码事实，按固定七个小节写 docs/specs/BRIEF.md，没定的全留进 Open 问题。",
-      "html": "<style>body[data-mode='slides'] #p22 .prompt{height:auto;min-height:230px;max-height:336px;display:flex;flex-direction:column;overflow:hidden}body[data-mode='slides'] #p22 .prompt pre{overflow:auto;flex:1;min-height:0}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>只按两份材料写</b><small>存到本地的需求原稿 + 刚才查清的源码事实</small></span></li><li data-reveal=\"1\"><span><b>固定七个小节</b><small>来源、场景、目标、非目标、约束、成功信号、Open 问题</small></span></li><li data-reveal=\"2\"><span><b>不准替人拍板</b><small>没定的事全进 Open 问题并附出处，建议标明是建议</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>只新建这一个文件</b><small>不碰代码，写完跑 git status 给我们看</small></span></li></ol></div>",
+      "html": "<style>body[data-mode='slides'] #p22 .prompt{height:auto;min-height:230px;max-height:336px;display:flex;flex-direction:column;overflow:hidden}body[data-mode='slides'] #p22 .prompt pre{overflow:auto;flex:1;min-height:0}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>只按两份材料写</b><small>存到本地的需求原稿 + 刚才查清的源码事实</small></span></li><li data-reveal=\"1\"><span><b>固定七个小节</b><small>来源、场景、目标、非目标、约束、成功信号、Open 问题</small></span></li><li data-reveal=\"2\"><span><b>不准替人拍板</b><small>没定的事全都写进 Open 问题并附出处，建议要标明是建议</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>只新建这一个文件</b><small>不碰代码，写完跑 git status 给我们看</small></span></li></ol></div>",
       "steps": [
         "依据什么",
         "七个小节",
@@ -276,7 +276,7 @@ window.lesson = {
         "只新建一个文件"
       ],
       "script": [
-        "【操作提示｜停留课件 p22 第 1 步，指向“只按两份材料写”；不切窗口】\n\n信息分成三堆后，现在让 Agent 起草第一份文档：Brief。先把材料范围卡死：只许根据存进仓库的需求原稿，和刚才查清的源码事实来写。",
+        "【操作提示｜停留课件 p22 第 1 步，指向“只按两份材料写”；不切窗口】\n\n信息分成三堆后，现在让 Agent 起草第一份文档：Brief。先把材料范围卡死：只许根据需求文档的原文，和刚才调查到的代码情况。",
         "【操作提示｜推进第 2 步，指向“固定七个小节”】\n\n结构也给它定死七个小节：来源、使用者与场景、目标、非目标、已核实约束、成功信号，最后是 Open 问题。",
         "【操作提示｜推进第 3 步，指向“不准替人拍板”】\n\n最核心的要求是：原文里没定下来、又会影响怎么实现的地方，全部放进 Open 问题并附上出处，绝对不准替需求方做决定。有建议可以写在下面，但必须标清楚是建议。",
         "【操作提示｜推进第 4 步，指向“只新建这一个文件”；随后切到 Codex，在同一会话发送请求原文，等它回复完切回课件进入 p23】\n\n最后提醒它只新建 docs/specs/BRIEF.md 这一个文件，不改别的，写完跑一下 git status 给我看。好，发请求。"
@@ -359,9 +359,9 @@ window.lesson = {
         "原文里的“直接动手”"
       ],
       "script": [
-        "【操作提示｜停留课件 p24 第 1 步，指向暂停标记和两道题；停顿数秒】\n\n停下来做个两道题的小测验：第一句，Agent 建议数组按索引比，能直接当成定下来的规矩写进 Brief 吗？第二句，原文最后那句“开发同学看完可以直接动手做”，算不算开工授权？想几秒再看答案。",
+        "【操作提示｜停留课件 p24 第 1 步，指向暂停标记和两道题；停顿数秒】\n\n我们还是通过两个问题来同步一下理解：第一，Agent 建议数组按索引比，能直接当成定下来的规矩写进 Brief 吗？第二，原文最后那句“开发同学看完可以直接动手做”，算不算开工授权？想几秒再看答案。",
         "【操作提示｜推进第 2 步，揭示第 1 题答案】\n\n第一句，不能。把建议和理由记在问题下面就行，采用与否得由人拍板，留在 Open 问题交给下一节。",
-        "【操作提示｜推进第 3 步，揭示第 2 题答案；讲完进入 p25】\n\n第二句，也不算。这只是需求方口头说一句，会影响实现的规则还没定下来，怎么能直接动手呢？以后拿不准一句话能不能用，就问这三件：谁说的、凭什么、归谁拍板。"
+        "【操作提示｜推进第 3 步，揭示第 2 题答案；讲完进入 p25】\n\n第二句，也不算。这只是需求方口头说一句，会影响实现的规则还没定下来，怎么能直接动手呢？以后大家如果拿到某个模糊的信息，就问三个问题：谁说的、凭什么、归谁拍板。"
       ],
       "teaching": [],
       "source": "index.html#p24",
@@ -380,8 +380,8 @@ window.lesson = {
         "下一节"
       ],
       "script": [
-        "【操作提示｜停留课件 p25 第 1 步，指向左侧重点贴纸卡】\n\n回到这一节开头的问题：贴上需求原文，就能直接写代码吗？肯定不能。记住今天这个习惯：遇到一句话，先问谁说的、再问凭什么、最后看归谁定。",
-        "【操作提示｜推进第 2 步，依次指三项交付清单】\n\n这一节我们在仓库里留下了三样实在的东西：一份原样存下来的需求原稿、一份带来源和源码事实的 BRIEF.md，还有一份等我们拍板的 Open 问题清单。",
+        "【操作提示｜停留课件 p25 第 1 步，指向左侧重点贴纸卡】\n\n回到这一节开头的问题：贴上需求原文，就能直接动手吗？肯定不能。记住今天这个习惯：遇到一句话，先问谁说的、再问凭什么、最后看归谁定。",
+        "【操作提示｜推进第 2 步，依次指三项交付清单】\n\n这一节我们留下了三样实在的东西：一份原样存下来的需求原稿、一份带事实证据的 BRIEF.md，还有一份等我们拍板的 Open 问题清单。",
         "【操作提示｜推进第 3 步，指向下一节卡片】\n\n下一节 4.3，我们就把这份 Open 问题清单摊开，把“到底什么算不同”一条一条由人拍板定死。"
       ],
       "teaching": [],

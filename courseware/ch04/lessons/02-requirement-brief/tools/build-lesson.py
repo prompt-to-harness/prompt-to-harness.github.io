@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""4.2 贴上需求原文，就能直接写吗：页面源，生成 lesson.js；连贯内容以分镜为准。
+"""4.2 贴上需求原文，就能直接动手吗？：页面源，生成 lesson.js；连贯内容以分镜为准。
 
 分镜见 ../STORYBOARD.md；页面登记、章节地图与输出见 courseware/ch04/tools/lessonkit.py。
 口播在 script.json；生成前先修改这些源文件。需求原文只在 materials/requirement-note/note.md 维护，本页面源读取它。
@@ -65,7 +65,7 @@ BRIEF_SECTIONS = [
 ]
 SHORT_PROMPT = "<style>body[data-mode='slides'] #{id} .prompt{{height:auto;min-height:230px;max-height:336px;display:flex;flex-direction:column;overflow:hidden}}body[data-mode='slides'] #{id} .prompt pre{{overflow:auto;flex:1;min-height:0}}</style>"
 
-lesson = Lesson(__file__, "4.2", "贴上需求原文，就能直接写吗", summary="用 MCP 把飞书里的需求原文存进仓库，带着需求查代码，把愿望、事实和待定问题分开，写出第一份文档 Brief。")
+lesson = Lesson(__file__, "4.2", "贴上需求原文，就能直接动手吗？", summary="用 MCP 把飞书里的需求原文存进仓库，带着需求查代码，把愿望、事实和待定问题分开，写出第一份文档 Brief。")
 scene = lesson.scene
 
 
@@ -91,7 +91,7 @@ TITLE, META, SECTIONS = note_parts()
 # ---------- 开篇 ----------
 scene(
     id="p13", segment="开篇", layout="lesson-cover",
-    label="贴上需求原文，就能直接写吗", title="贴上原文，就能直接写吗？",
+    label="贴上需求原文，就能直接动手吗？", title="贴上需求原文，就能直接动手吗？",
     lead="这一节从飞书取回需求原文，带着它查清源码，写出第一份文档 Brief。",
     html=cover_handoff(
         now=2, lit=("Brief",), done=(),
@@ -179,9 +179,9 @@ scene(
         '<div class="p-item" style="font-size:18px;padding:5px 10px"><code>docx_v1_document_rawContent</code>　再按文档 ID 读出正文</div>'
         '</div></div>'
         '<p data-reveal="2" style="margin:6px 0 0;font-size:18.5px">Agent 自己选要调哪个工具，拿到内容后直接送进对话——跟第 2 章看到的工具返回是一回事</p>'
-        '<div class="p-bar" data-reveal="3" style="margin-top:8px">服务跑在本机、带着讲师自己的飞书账号，所以<b>只开放这两个只读工具</b></div>'
+        '<div class="p-bar" data-reveal="3" style="margin-top:8px">登的是讲师自己的飞书账号，怕改坏或删掉里面的文档，所以<b>只让读，不让改和删</b></div>'
     ),
-    steps=["三方", "工具列表", "调用与返回", "只开放读取"],
+    steps=["三方", "工具列表", "调用与返回", "只让读，不让改"],
 )
 
 # ---------- 读取原文 ----------
@@ -193,7 +193,7 @@ scene(
         SHORT_PROMPT.format(id="p16") +
         '<style>#p16 .p-notes{gap:5px}#p16 .p-notes li{padding:5px 12px;font-size:17.5px;line-height:1.32}</style>'
         '<div class="demo-notes"><ol class="p-notes">'
-        '<li data-reveal="0"><span><b>给清文档链接</b><small>知识库链接先解析节点，再拿文档 ID</small></span></li>'
+        '<li data-reveal="0"><span><b>给清文档链接</b><small>解析节点拿到文档 ID</small></span></li>'
         f'<li data-reveal="1"><span><b>一字不改存下来</b><small>原样存到 {SNAPSHOT}</small></span></li>'
         '<li data-reveal="2"><span><b>把过程报清楚</b><small>调了什么工具、返回了什么、标题和读取时间</small></span></li>'
         '<li class="is-risk" data-reveal="3"><span><b>失败就直接报错</b><small>读不到就说错在哪，不准自己猜内容</small></span></li></ol>'
@@ -288,7 +288,7 @@ scene(
         '<div class="p-ln"><i>192</i><code>if (graph.nodes.length &gt; maxRenderableNodes) {</code></div></div>'
         '</div>'
         '<ol class="p-notes"><li data-reveal="0"><span><b>挑一条关键结论</b><small>先从回复里抓「节点上限」这一条</small></span></li>'
-        '<li data-reveal="1"><span><b>查上限在哪定的</b><small>环境变量配的，生产环境默认 800</small></span></li>'
+        '<li data-reveal="1"><span><b>查上限在哪定的</b><small>环境变量当中读取，默认值 800</small></span></li>'
         '<li data-reveal="2"><span><b>查在哪拦下来的</b><small>建完图按节点数判断，不是按行数</small></span></li>'
         '<li class="is-risk" data-reveal="3"><span><b>这一步只收事实</b><small>回复里顺嘴提的代码改法，留到 4.5 再说</small></span></li></ol></div>'
     ),
@@ -335,7 +335,7 @@ scene(
         '<div class="demo-notes"><ol class="p-notes">'
         '<li data-reveal="0"><span><b>只按两份材料写</b><small>存到本地的需求原稿 + 刚才查清的源码事实</small></span></li>'
         '<li data-reveal="1"><span><b>固定七个小节</b><small>来源、场景、目标、非目标、约束、成功信号、Open 问题</small></span></li>'
-        '<li data-reveal="2"><span><b>不准替人拍板</b><small>没定的事全进 Open 问题并附出处，建议标明是建议</small></span></li>'
+        '<li data-reveal="2"><span><b>不准替人拍板</b><small>没定的事全都写进 Open 问题并附出处，建议要标明是建议</small></span></li>'
         '<li class="is-risk" data-reveal="3"><span><b>只新建这一个文件</b><small>不碰代码，写完跑 git status 给我们看</small></span></li></ol></div>'
     ),
     steps=["依据什么", "七个小节", "不替人决定", "只新建一个文件"],
