@@ -10,7 +10,7 @@ window.lesson = {
       "layout": "lesson-cover",
       "label": "接手大项目，还能边聊边改吗",
       "title": "大项目，还能边聊边改吗？",
-      "lead": "这一章不再从零写项目，而是接手开源工具 JSON Crack，给它加上对比功能。",
+      "lead": "接手开源工具 JSON Crack，给它加上 JSON 对比功能。",
       "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>4.1</b>接手工程</li><li><b>4.2</b>形成 Brief</li><li><b>4.3</b>批准 Spec</li><li><b>4.4</b>写验收</li><li><b>4.5</b>拆任务</li><li><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"us\">前三章 · 从 0 开始做</span><h3 style=\"margin:6px 0 0\">想到哪改到哪</h3><p style=\"font-size:18.5px;margin:4px 0 0\">个人主页和小游戏，需求边做边补</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>这一章</span><i>→</i></div><div class=\"p-box\" data-role=\"ink\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"ink\">第 4 章 · 接手现成项目</span><h3 style=\"margin:6px 0 0\">在别人代码上加功能</h3><p style=\"font-size:18.5px;margin:4px 0 0\">JSON Crack：正在维护的开源工程</p></div></div><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:6px\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">它现在能做什么</h3><p style=\"font-size:18.5px;margin:4px 0 0\">把一段 JSON 画成交互图，方便看结构</p></div><div class=\"ch4-arrow\"><span>我们要加上</span><i>→</i></div><div class=\"p-box is-dashed\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">新功能：JSON Diff</h3><p style=\"font-size:18.5px;margin:4px 0 0\">同时比两份 JSON，把不同的地方高亮出来</p></div></div>",
       "steps": [
         "本章位置",
@@ -31,7 +31,7 @@ window.lesson = {
       "segment": "固定起点",
       "label": "先拿到同一版代码",
       "title": "先拿到同一版代码",
-      "lead": "这页把上手前的代码版本定死：对照仓库地址、v5.0.0 和完整 commit，确认本地分支和工作区都干净，大家从同一份代码起步。",
+      "lead": "先对一遍版本号和 commit，确保大家从同一份代码起步。",
       "html": "<div class=\"ch4-2col-wide\" style=\"align-items:start\"><div class=\"p-matrix\" data-reveal=\"0\" style=\"grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)\"><div class=\"is-head\"><span>课件给出</span><span>三项信息</span></div><div><span>上游仓库</span><span>AykutSarac/jsoncrack.com</span></div><div><span>Release 版本</span><span>v5.0.0</span></div><div class=\"is-key\"><span>完整 commit</span><span style=\"font-family:var(--p-mono);font-size:17px;overflow-wrap:anywhere\">e99288b4eff060dcd53428f2a3a5c2f28eecffa6</span></div></div><div class=\"p-matrix\" data-reveal=\"1\" style=\"grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr)\"><div class=\"is-head\"><span>本地核对</span><span>三件事</span></div><div><span>HEAD</span><span>对上这串完整 commit</span></div><div><span>分支</span><span>建在 course/ch04-baseline</span></div><div><span>工作区</span><span>干净，没有没提交的改动</span></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:16px\">Release 方便认版本，<b>完整 commit</b> 才锁死代码——后面讲的启动和目录都按这一版算</div>",
       "steps": [
         "课件给出的三项信息",
@@ -104,7 +104,7 @@ window.lesson = {
       "prompt": "我刚接手这个项目。先看 README、项目文档、目录和启动配置，简要介绍它做什么、主要目录各做什么、怎样启动 Web 应用。关键结论给出处，不确定的直接说明。仅通过阅读文档与配置回答，暂时不要执行安装或启动命令，先不深入实现代码，也不修改文件。",
       "label": "先要一份新人简报",
       "title": "陌生项目，先让 Agent 给一份带出处的简报",
-      "lead": "这页列出接手陌生项目时发给 Agent 的第一条请求：只让它读文档和配置，交出一份带出处的简报，先不装依赖也不动代码。",
+      "lead": "让 Agent 先只读文档和配置，交出一份带出处的项目简报，先不动代码。",
       "html": "<style>body[data-mode='slides'] #p03 .prompt{height:auto;min-height:250px;max-height:330px}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>先划定看哪里</b><small>只看 README、项目文档、目录和启动配置</small></span></li><li data-reveal=\"1\"><span><b>只要三件事</b><small>项目做什么、主要目录干嘛、Web 应用怎么启</small></span></li><li data-reveal=\"2\"><span><b>必须给出处</b><small>关键结论要能翻原文核对，不确定的直接说</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>先别动手</b><small>不装依赖、不启动、不改任何文件</small></span></li></ol></div>",
       "steps": [
         "读什么",
@@ -141,7 +141,7 @@ window.lesson = {
       "segment": "认识工程",
       "label": "抽查简报的一条依据",
       "title": "简报里的话，对得上原文吗？",
-      "lead": "这页演示怎么抽查 Agent 的简报：挑一条启动命令，顺着它给的出处翻开 README.md 和 package.json，亲眼对一遍。",
+      "lead": "挑一条启动命令，翻开 README 和 package.json 亲眼对一遍。",
       "html": "<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style><div class=\"p-walk\"><div><div class=\"p-src\" data-reveal=\"1\" style=\"--lh:26px\"><div class=\"p-fn\">README.md（这一版仓库，第 108–119 行）</div><div class=\"p-ln\"><i>108</i><code>3. Install packages</code></div><div class=\"p-ln\"><i>111</i><code>   pnpm install</code></div><div class=\"p-ln\"><i>114</i><code>4. Run the web app</code></div><div class=\"p-ln\"><i>117</i><code>   pnpm dev:www</code></div><div class=\"p-ln\"><i>119</i><code><span class=\"c\">   # Running on http://localhost:3000/</span></code></div></div><div class=\"p-src\" data-reveal=\"2\" style=\"--lh:26px;margin-top:10px\"><div class=\"p-fn\">package.json（这一版仓库，第 15、31–35 行）</div><div class=\"p-ln\"><i>15</i><code>\"dev:www\": \"turbo run dev --filter=www\",</code></div><div class=\"p-ln\"><i>32</i><code>\"node\": \"&gt;=24\",</code></div><div class=\"p-ln\"><i>33</i><code>\"pnpm\": \"&gt;=10\"</code></div><div class=\"p-ln\"><i>35</i><code>\"packageManager\": \"pnpm@10.20.0\",</code></div></div></div><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>挑一条启动说法</b><small>先从现场回复里抓一句</small></span></li><li data-reveal=\"1\"><span><b>翻 README 对一下</b><small>看看 Development 那段是不是这么写的</small></span></li><li data-reveal=\"2\"><span><b>再看 package.json</b><small>确认命令怎么定义、Node 和 pnpm 要几版</small></span></li></ol></div>",
       "steps": [
         "挑一条结论",
@@ -178,7 +178,7 @@ window.lesson = {
       "prompt": "按当前版本仓库里的说明，带我启动 Web 应用，用一段简单 JSON 体验现有功能。告诉我怎样操作、看什么，区分建议步骤和实际验证到的结果。遇到阻塞先说明，暂时不修改源码或升级依赖。",
       "label": "带跑一个最小用例",
       "title": "让 Agent 带我们跑起来试一次",
-      "lead": "这页给出发给 Agent 的第二条请求：让它照仓库说明带我们跑起项目、试一段简单 JSON，说清哪些真跑通了、卡住别乱改。",
+      "lead": "让 Agent 照说明把项目跑起来、试一段简单 JSON，卡住先问别乱改。",
       "html": "<style>body[data-mode='slides'] #p05 .prompt{height:auto;min-height:250px;max-height:330px}</style><div class=\"demo-notes\"><ol class=\"p-notes\"><li data-reveal=\"0\"><span><b>按这版说明启动</b><small>照仓库里的命令把 Web 应用跑起来</small></span></li><li data-reveal=\"1\"><span><b>拿简单 JSON 试一次</b><small>告诉我们怎么操作、界面上看什么</small></span></li><li data-reveal=\"2\"><span><b>分清建议和实测</b><small>哪些是它猜的步骤，哪些是它真跑通的</small></span></li><li class=\"is-risk\" data-reveal=\"3\"><span><b>卡住就停下来问</b><small>遇到报错先说明，别擅自改源码或升依赖</small></span></li></ol></div>",
       "steps": [
         "按这一版的说明",
@@ -249,7 +249,7 @@ window.lesson = {
       "segment": "认识工程",
       "label": "这次实际走到了哪一步",
       "title": "这次实际走到了哪一步？",
-      "lead": "这页说明怎么确认项目真跑起来了：分清 Agent 只是给建议还是真测过，再自己在终端起服务、进浏览器粘一段 JSON 看图。",
+      "lead": "分清 Agent 只是给建议还是真测过，再自己起服务进浏览器看图验证。",
       "html": "<div class=\"ch4-2col\" style=\"--cols:minmax(0,1fr) minmax(0,1.12fr);align-items:start\"><div class=\"ch4-stack\"><div class=\"p-code\" data-reveal=\"2\"><div class=\"p-code-head\"><span>示例 JSON</span><span>粘进左侧编辑器</span></div><pre style=\"padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px\">{\n  &quot;name&quot;: &quot;Alice&quot;,\n  &quot;skills&quot;: [&quot;JavaScript&quot;, &quot;Python&quot;],\n  &quot;profile&quot;: { &quot;city&quot;: &quot;Hangzhou&quot; }\n}</pre></div><div class=\"ch4-pop-dock\" data-reveal=\"2\"><span class=\"ch4-pop-dock-hint\">无法现场启动时，点开核对实跑编辑器画面</span><details class=\"p-pop\"><summary>示例画面</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>示例画面</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><a href=\"assets/editor-sample-20261106.png\"><img src=\"assets/editor-sample-20261106.png\" alt=\"JSON Crack 编辑器：左侧是示例 JSON，右侧交互图里根节点显示 name、skills、profile，skills 展开为 JavaScript 和 Python，profile 展开为 city: Hangzhou\" style=\"display:block;max-width:100%;height:auto\"></a><p style=\"font-size:17px;color:var(--p-muted);margin:8px 0 0\">2026-11-06 讲师在基线副本上启动服务，粘贴本页示例 JSON 后的编辑器画面（JSON Crack v5.0.0）</p></div></details></div></div><ol class=\"p-watch\"><li data-reveal=\"0\">Agent 的回复<small>哪条标为实测 · 有没有命令和输出</small></li><li data-reveal=\"1\">在终端启动服务<small>哪个副本 · 出现 Ready · 地址</small></li><li data-reveal=\"2\">输入<small>普通字段、数组、嵌套对象</small></li><li data-reveal=\"3\">画面<small>每个字段在图里的哪个节点</small></li></ol></div><div class=\"p-bar is-light\" data-reveal=\"3\" style=\"margin-top:14px\">命令输出和画面，才说明<b>这次走到了哪里</b></div>",
       "steps": [
         "Agent 的回复",
@@ -302,7 +302,7 @@ window.lesson = {
       "segment": "新增需求",
       "label": "初始需求",
       "title": "需求一句话，够不够直接动手？",
-      "lead": "这页拆解这一章要加的 JSON Diff 需求：一句话听着挺清楚，但谁来用、什么算不同、怎么判对错、代码怎么改都没定，还不能直接开工。",
+      "lead": "需求一句话很清楚，但四个关键问题没定，还不能直接写代码。",
       "html": "<div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:12px 18px\"><span class=\"p-tag\" data-role=\"us\">初始需求</span><h3 style=\"font-size:26px;margin:6px 0 0\">“为 JSON Crack 增加 JSON 对比功能，把不同的地方高亮出来”</h3></div><div class=\"ch4-qchain\" style=\"margin-top:4px\" data-reveal=\"1\"><div class=\"p-box is-dashed ch4-qstep\" data-role=\"ink\"><span class=\"ch4-qstep-num\">1</span><h3>谁来用？</h3><p>什么场景下要比两份 JSON</p></div><div class=\"p-box is-dashed ch4-qstep\" data-role=\"ink\"><span class=\"ch4-qstep-num\">2</span><h3>算什么不同？</h3><p>换顺序、改类型、删字段怎么算</p></div><div class=\"p-box is-dashed ch4-qstep\" data-role=\"ink\"><span class=\"ch4-qstep-num\">3</span><h3>怎么判对错？</h3><p>给一组输入，结果谁说了算</p></div><div class=\"p-box is-dashed ch4-qstep\" data-role=\"ink\"><span class=\"ch4-qstep-num\">4</span><h3>代码怎么改？</h3><p>在现成项目里动哪几个文件最稳</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:4px\">方向很清楚，但四个问题没定，还不能<b>直接动手写代码</b></div>",
       "steps": [
         "一句需求",
@@ -323,7 +323,7 @@ window.lesson = {
       "segment": "新增需求",
       "label": "长 Prompt 能当规格吗",
       "title": "把 Prompt 写到三千字，直接干行不行？",
-      "lead": "这页解释为什么不能靠一条超长 Prompt 硬写：字多不等于想透了，聊久了规矩还会被挤掉，得把定好的事写成独立文档，这就是 SDD。",
+      "lead": "超长 Prompt 字多不等于想透了，聊久了规矩还会被挤掉，得写成独立文档。",
       "html": "<div class=\"ch4-split ch4-causal\" style=\"--cols:minmax(0,1fr) 114px minmax(0,1.1fr)\"><div class=\"p-box ch4-causal-card\" data-role=\"us\" data-reveal=\"0\"><div><span class=\"p-tag\" data-role=\"us\">要求特别高</span><h3>光把字写长没用</h3><ul style=\"margin:8px 0 0;padding-left:20px;font-size:18.5px;line-height:1.5\"><li>仓库事实查清楚了吗</li><li>模糊规则拍板了吗</li><li>怎么验收、分几步改写明白了吗</li></ul></div><p class=\"ch4-causal-foot\">字多不代表这些都想透了</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>多轮聊着聊着</span><i>→</i></div><div class=\"p-box ch4-causal-card\" data-role=\"gate\" data-reveal=\"1\"><div><span class=\"p-tag\" data-role=\"gate\">更麻烦的风险</span><h3>上下文一压缩，规矩就悄悄丢了</h3><div class=\"ch4-fade-list\" style=\"margin-top:8px\"><span class=\"p-item\">规矩 1：对象键换顺序不算变</span><span class=\"p-item is-fading\">规矩 2：数组中间插一项怎么算……（开始变淡）</span><span class=\"p-item is-lost\">规矩 3：删掉的字段要留在图上（被挤掉了）</span></div></div><p class=\"ch4-causal-foot\">少了哪一条，做完才发现</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:6px\">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规格驱动开发）</b></div><p class=\"source-note\" style=\"margin-top:0\">右栏为课程示意，用来说明压缩风险，不代表某个产品的具体压缩方式</p>",
       "steps": [
         "做完四件事也能用",
@@ -344,7 +344,7 @@ window.lesson = {
       "segment": "五层规格",
       "label": "五层规格",
       "title": "把大需求拆成五份文档，各管一件事",
-      "lead": "这页一览 SDD 的五份文档：Brief、Spec、Acceptance、Plan 和 Tasks 各管一件事，查出问题按原因回到对应那份改。",
+      "lead": "把大需求拆成五份文档，从需求、规矩、验收到计划和任务，各管一件事。",
       "html": "<div class=\"p-stairs\" style=\"--n:5;--rise:34px;column-gap:14px\"><div class=\"p-stair\" style=\"--i:0\" data-reveal=\"0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Brief</span><h3 style=\"font-size:23px;margin:8px 0 6px\">谁来用、什么场景、做到哪？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">BRIEF.md</p></div></div><div class=\"p-stair\" style=\"--i:1\" data-reveal=\"1\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Spec</span><h3 style=\"font-size:23px;margin:8px 0 6px\">什么算不同、界面怎么显？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">SPEC.md</p></div></div><div class=\"p-stair\" style=\"--i:2\" data-reveal=\"2\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Acceptance</span><h3 style=\"font-size:23px;margin:8px 0 6px\">给一组输入，怎么判对错？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">ACCEPTANCE.md</p></div></div><div class=\"p-stair\" style=\"--i:3\" data-reveal=\"3\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Plan</span><h3 style=\"font-size:23px;margin:8px 0 6px\">在这套代码里怎么改？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">PLAN.md</p></div></div><div class=\"p-stair\" style=\"--i:4\" data-reveal=\"4\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Tasks</span><h3 style=\"font-size:23px;margin:8px 0 6px\">分几步做、每步怎么验？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">TASKS.md</p></div></div><div class=\"p-base\" data-reveal=\"5\" style=\"display:flex;gap:28px;font-size:20px\"><span>↺ 测出规则没定清 → 回 Spec 拍板</span><span>↺ 拆着发现改法要调 → 回 Plan 调整</span></div></div>",
       "steps": [
         "Brief",
@@ -371,7 +371,7 @@ window.lesson = {
       "segment": "五层规格",
       "label": "对应与返回",
       "title": "五份文档写好了，怎么串起来？",
-      "lead": "这页讲五份文档怎么连成一条线：靠编号把规则、验收例子和任务一一对上，并且画清界线——Spec 只写界面效果，Plan 才写代码改法。",
+      "lead": "靠编号串起规则、验收和任务：Spec 写界面效果，Plan 写代码改法。",
       "html": "<div class=\"ch4-trace-chain\" style=\"--n:3\" data-reveal=\"0\"><div class=\"p-box ch4-trace-step\" data-role=\"us\"><div><div class=\"ch4-trace-head\"><span class=\"ch4-trace-id\">1 · Spec</span></div><h3>定行为规则</h3><p>给每条规则编个号</p></div><span class=\"ch4-trace-file\">SPEC.md</span></div><div class=\"p-box ch4-trace-step\" data-role=\"tool\"><div><div class=\"ch4-trace-head\"><span class=\"ch4-trace-id\">2 · Acceptance</span></div><h3>配验收例子</h3><p>每条例子指回对应规则</p></div><span class=\"ch4-trace-file\">ACCEPTANCE.md</span></div><div class=\"p-box ch4-trace-step\" data-role=\"ctx\"><div><div class=\"ch4-trace-head\"><span class=\"ch4-trace-id\">3 · Tasks</span></div><h3>拆实现任务</h3><p>每个任务绑上规则和例子</p></div><span class=\"ch4-trace-file\">TASKS.md</span></div></div><div class=\"ch4-return-grid\" style=\"margin-top:6px\" data-reveal=\"1\"><div class=\"p-box is-dashed ch4-return-card\" data-role=\"us\"><h3>↩ 测出规则根本没定清</h3><p>回 Spec 由人拍板，再同步验收例子</p></div><div class=\"p-box is-dashed ch4-return-card\" data-role=\"ink\"><h3>↩ 规则没错，只是改法要调</h3><p>回 Plan 换方案，核对受影响的任务</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:4px\">画清一条界线：<b>Spec 只写用户能看到的效果</b>，<b>Plan 才写代码怎么改</b></div>",
       "steps": [
         "对应关系",
@@ -392,7 +392,7 @@ window.lesson = {
       "segment": "自检与交接",
       "label": "三个问题放哪一层",
       "title": "这三个问题，该放进哪份文档？",
-      "lead": "这页拿三个具体问题练手分工：问谁要用归 Brief，问键换序算不算变归 Spec，问先改哪个文件归 Plan。",
+      "lead": "用三个问题练分工：谁要用写 Brief，界面规矩写 Spec，改哪里写 Plan。",
       "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先自己判断，再往下看</span><div class=\"ch4-q3-grid\"><div class=\"p-box ch4-q3-card\" data-role=\"ink\"><div class=\"ch4-q3-head\"><span class=\"p-tag\" data-role=\"us\" data-reveal=\"1\">Brief</span></div><h3 style=\"margin:0;font-size:21px\">1. “谁要用这个功能？”</h3><p style=\"margin:0;font-size:18px;line-height:1.45\" data-reveal=\"1\">先搞清使用者、场景和这次做到哪</p></div><div class=\"p-box ch4-q3-card\" data-role=\"ink\"><div class=\"ch4-q3-head\"><span class=\"p-tag\" data-role=\"tool\" data-reveal=\"2\">Spec</span></div><h3 style=\"margin:0;font-size:21px\">2. “键换顺序算不算变？”</h3><p style=\"margin:0;font-size:18px;line-height:1.45\" data-reveal=\"2\">这是界面上能看到的规矩，由人拍板，再配验收例子</p></div><div class=\"p-box ch4-q3-card\" data-role=\"ink\"><div class=\"ch4-q3-head\"><span class=\"p-tag\" data-role=\"ctx\" data-reveal=\"3\">Plan</span></div><h3 style=\"margin:0;font-size:21px\">3. “先改仓库里哪个文件？”</h3><p style=\"margin:0;font-size:18px;line-height:1.45\" data-reveal=\"3\">要结合现有代码选改法<br><a href=\"#p09\">回看五份文档</a></p></div></div>",
       "steps": [
         "三个问题",
@@ -415,7 +415,7 @@ window.lesson = {
       "segment": "自检与交接",
       "label": "小结",
       "title": "这一节我们留下了什么",
-      "lead": "这页收尾 4.1：总结对齐代码、跑通项目和理清五份文档分工这几项成果，记住动手前先问清楚正在定什么事。",
+      "lead": "拿齐同一版代码、跑通项目、理清五份文档分工，动手前先问清在定什么。",
       "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">一个习惯</h3><div class=\"ch4-takeaway-card\"><span class=\"ch4-takeaway-pin\">KEY</span><p>先问在定什么事<br>再写进对应文档</p></div></div><div data-reveal=\"1\"><h3>这一节留下</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>和课件同一版的代码</span></li><li class=\"is-pass\"><span>带出处的项目简报</span></li><li class=\"is-pass\"><span>跑通一次的简单 JSON 示例</span></li><li class=\"is-pass\"><span>五份文档各自管什么</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节</h3><div class=\"p-box\" data-role=\"us\"><h3>4.2 贴上需求原文，就能直接动手吗？</h3><p>从飞书里的需求笔记出发，写出第一份文档 Brief</p></div></div></div>",
       "steps": [
         "一个判断",

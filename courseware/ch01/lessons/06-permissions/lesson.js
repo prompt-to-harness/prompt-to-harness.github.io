@@ -9,7 +9,7 @@ window.lesson = {
       "label": "生成个人主页，需要多少权限？",
       "title": "生成个人主页，需要多少权限？",
       "lead": "上一节已经生成并检查了本地个人主页。现在回看过程中的请求：读写项目、安装依赖、启动服务和浏览器检查，各自为什么需要？哪些能力超出了这次任务？",
-      "html": "<style>body[data-mode=\"slides\"] #p32 h2{font-size:54px}</style><ol class=\"p-map\"><li class=\"is-done\"><b>1.1</b>第一次 AI 协作闭环</li><li class=\"is-done\"><b>1.2</b>Agent 执行机制与 AI 协作基础</li><li class=\"is-done\"><b>1.3</b>工具使用与权限</li><li class=\"is-done\"><b>1.4</b>写清个人主页的需求</li><li class=\"is-done\"><b>1.5</b>生成并检查个人主页</li><li class=\"is-now\"><b>1.6</b>最小权限：为什么不能给 Agent 所有权限</li></ol><div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr;margin-top:14px\"><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"0\"><span class=\"p-tag\" data-role=\"ctx\">刚完成的任务</span><p class=\"p-big\" style=\"font-weight:500\">生成并检查本地个人主页</p></div><div class=\"p-join\" data-reveal=\"1\"><b>?</b></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"tool\">逐项判断</span><p>读写项目 · 安装依赖<br>本地运行 · 浏览器检查</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">每项能力，<b>对应哪个任务动作？</b></div>",
+      "html": "<style>body[data-mode=\"slides\"] #p32 h2{font-size:54px}</style><ol class=\"p-map\"><li class=\"is-done\"><b>1.1</b>第一次让 AI 改代码</li><li class=\"is-done\"><b>1.2</b>Agent 执行机制与 AI 协作基础</li><li class=\"is-done\"><b>1.3</b>工具使用与权限</li><li class=\"is-done\"><b>1.4</b>写清个人主页的需求</li><li class=\"is-done\"><b>1.5</b>生成并检查个人主页</li><li class=\"is-now\"><b>1.6</b>最小权限：为什么不能给 Agent 所有权限</li></ol><div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr;margin-top:14px\"><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"0\"><span class=\"p-tag\" data-role=\"ctx\">刚完成的任务</span><p class=\"p-big\" style=\"font-weight:500\">生成并检查本地个人主页</p></div><div class=\"p-join\" data-reveal=\"1\"><b>?</b></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"tool\">逐项判断</span><p>读写项目 · 安装依赖<br>本地运行 · 浏览器检查</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">每项能力，<b>对应哪个任务动作？</b></div>",
       "steps": [
         "回看主页任务",
         "辨认请求",
@@ -255,7 +255,7 @@ window.lesson = {
         },
         {
           "title": "补做入口",
-          "text": "CLI 未就绪回课前准备（0.2），当前权限不清回工具使用与权限（1.3），个人主页构建或改动检查缺项回生成并检查个人主页（1.5）；首次实践未完成时回第一次 AI 协作闭环（1.1）。"
+          "text": "CLI 未就绪回课前准备（0.2），当前权限不清回工具使用与权限（1.3），个人主页构建或改动检查缺项回生成并检查个人主页（1.5）；首次实践未完成时回第一次让 AI 改代码（1.1）。"
         },
         {
           "title": "记录边界",

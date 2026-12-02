@@ -92,7 +92,7 @@ TITLE, META, SECTIONS = note_parts()
 scene(
     id="p13", segment="开篇", layout="lesson-cover",
     label="贴上需求原文，就能直接动手吗？", title="贴上需求原文，就能直接动手吗？",
-    lead="这一节从飞书取回需求原文，带着它查清源码，写出第一份文档 Brief。",
+    lead="从飞书取回需求文档，带着它查清代码，写出第一份文档 Brief。",
     html=cover_handoff(
         now=2, lit=("Brief",), done=(),
         prev_tag="4.1 接过来", prev_title="同一版代码与五份文档分工",
@@ -142,7 +142,7 @@ html_p14 = (
 scene(
     id="p14", segment="需求原文",
     label="需求方写了什么", title="需求方在飞书里写了什么？",
-    lead="这页把需求方写在飞书里的笔记摊开看：里面既有想要的对比效果和限制，也夹着两条他自己都没定下来的问题。",
+    lead="摊开飞书里的需求笔记，看看需求方想要什么、有什么限制，又漏了哪些问题。",
     html=html_p14,
     steps=["背景", "希望做到", "还没想清楚的", "它在哪里"],
     repro={
@@ -165,7 +165,7 @@ scene(
 scene(
     id="p15", segment="需求原文",
     label="MCP 是什么", title="MCP：怎么让 Agent 自己去读飞书？",
-    lead="这页介绍怎么用 MCP 让 Agent 自己读飞书：本机跑飞书官方服务，但只给它开两个只读工具，先拿节点 ID，再读正文。",
+    lead="用飞书 MCP 让 Agent 读文档，只开两个只读工具，防止误改误删。",
     html=(
         '<div class="p-flow" style="--n:3;column-gap:56px" data-reveal="0">'
         '<div class="p-node" data-role="agent"><h3>Codex</h3><p>MCP 客户端</p></div>'
@@ -188,7 +188,7 @@ scene(
 scene(
     id="p16", segment="读取原文", layout="prompt-scene", prompt=PROMPT_READ,
     label="让 Agent 读原文", title="让 Agent 读原文，一字不改存进仓库",
-    lead="这页说明让 Agent 读取飞书的请求怎么写：先确认只开了两个只读工具，再让它把原文一字不改存进仓库，读不到就报错别乱猜。",
+    lead="让 Agent 把需求文档原样存进仓库，只开只读工具，读不到直接报错。",
     html=(
         SHORT_PROMPT.format(id="p16") +
         '<style>#p16 .p-notes{gap:5px}#p16 .p-notes li{padding:5px 12px;font-size:17.5px;line-height:1.32}</style>'
@@ -211,7 +211,7 @@ scene(
 scene(
     id="p17", segment="读取原文",
     label="读到的和原文一样吗", title="读下来的内容，和飞书原文一样吗？",
-    lead="这页讲怎么验存到本地的需求原稿：看清两次工具调用的结果，抽一段跟飞书原文比一比，再把五项读取来源记下来。",
+    lead="看清两次读取返回的结果，抽一段和飞书原文比对，顺手记下来源信息。",
     html=(
         '<div class="ch4-2col" style="--cols:minmax(0,1.08fr) minmax(0,1fr);align-items:start">'
         '<ol class="p-watch">'
@@ -238,7 +238,7 @@ TRIAGE_CARDS = [
 scene(
     id="p18", segment="够不够",
     label="原文够不够决定行为", title="需求原文写得这么细，能直接开工吗？",
-    lead="这页把飞书原文拆成四种话：哪些只是愿望、哪些是硬约束、哪些需求方自己也没想清、哪些得查代码才知道，所以还不能直接开工。",
+    lead="需求文档里混着想法、硬要求、待定问题和待查代码四种话，还不能直接开工。",
     html=(
         '<div class="ch4-triage-grid">'
         + "".join(
@@ -258,7 +258,7 @@ scene(
 scene(
     id="p19", segment="调查源码", layout="prompt-scene", prompt=PROMPT_INVESTIGATE,
     label="带着需求查什么", title="带着需求去查代码，重点看什么？",
-    lead="这页列出带着需求查代码的请求要点：让 Agent 顺着输入到渲染的流程，查清节点上限、共用代码和检查命令，每条都要带行号、只读不改。",
+    lead="带着需求顺着输入到画图的流程查代码，摸清节点上限和入口，全程只读不改。",
     html=(
         SHORT_PROMPT.format(id="p19") +
         '<div class="demo-notes"><ol class="p-notes">'
@@ -273,7 +273,7 @@ scene(
 scene(
     id="p20", segment="调查源码",
     label="调查结论对得上源码吗", title="Agent 查出来的结论，对得上源码吗？",
-    lead="这页拿「节点上限」做源码抽查：顺着 Agent 给的路径和行号翻开配置和组件代码，亲眼确认现有限制到底是多少。",
+    lead="拿「节点上限」抽查源码，顺着路径和行号翻开配置，亲眼确认现有限制。",
     html=(
         NARROW +
         '<style>#p20 .p-src .p-ln{height:auto;min-height:30px}#p20 .p-src .p-ln code{white-space:pre-wrap;overflow-wrap:anywhere}</style>'
@@ -304,7 +304,7 @@ scene(
 scene(
     id="p21", segment="分开三类",
     label="事实与要人决定的", title="查完代码，把信息分成三堆",
-    lead="这页把写 Brief 前的材料分成三堆：需求方的愿望、查实的源码事实、以及留给人拍板的待定问题，Agent 提的建议也不能当成定论。",
+    lead="把信息分成想法、代码事实和待定问题三堆，Agent 的建议不能直接当定论。",
     html=(
         '<div class="ch4-3col">'
         '<div class="p-box" data-role="us" data-reveal="0" style="display:flex;flex-direction:column;gap:6px">'
@@ -329,7 +329,7 @@ scene(
 scene(
     id="p22", segment="形成 Brief", layout="prompt-scene", prompt=PROMPT_BRIEF,
     label="让 Agent 起草 Brief", title="让 Agent 起草第一份文档：Brief",
-    lead="这页说明起草 Brief 的请求怎么下：只用本地原稿和查清的代码事实，按固定七个小节写 docs/specs/BRIEF.md，没定的全留进 Open 问题。",
+    lead="按需求文档和代码情况起草 BRIEF.md，没定的全放进 Open 问题。",
     html=(
         SHORT_PROMPT.format(id="p22") +
         '<div class="demo-notes"><ol class="p-notes">'
@@ -344,7 +344,7 @@ scene(
 scene(
     id="p23", segment="形成 Brief",
     label="Brief 审什么", title="Brief 写好了，怎么审？",
-    lead="这页给出审 Brief 的三步清单：核对来源和目标、查非目标和约束有没有依据、确认 Open 问题没被偷偷拍板，最后看 git status 没碰代码。",
+    lead="对照清单逐节审 BRIEF.md，确认没偷偷替人拍板、代码一行没动。",
     html=review_board(
         doc_tag="docs/specs/BRIEF.md（7 个固定小节）",
         docs=[
@@ -371,7 +371,7 @@ scene(
 scene(
     id="p24", segment="自检与交接",
     label="两句话能当规则或授权吗", title="这两句话，能直接当规矩或开工授权吗？",
-    lead="这页拿两句容易踩坑的话来分辨：Agent 的建议不能直接当规矩，需求方一句「可以直接动手」也不能跳过没定清的问题。",
+    lead="Agent 的建议不能当规矩，需求方一句「可以直接做」也不算跳过待定问题。",
     html=quiz_cards(
         "Agent 建议“数组按索引比较”，能直接写进 Brief 当成定下来的规矩吗？",
         "<b>不能</b>：把建议和理由记下来就行，用不用由人定，留在 Open 问题交给 4.3",
@@ -387,7 +387,7 @@ scene(
 scene(
     id="p25", segment="自检与交接",
     label="小结", title="这一节我们留下了什么",
-    lead="这页收尾 4.2：盘点本地需求原稿、BRIEF.md 和 Open 问题清单三样成果，记住遇到信息先问清谁说的、凭什么、归谁定。",
+    lead="留好需求文档、BRIEF.md 和待定清单，遇到模糊话先问清归谁定。",
     html=sketch_recap(
         "一个习惯", "KEY",
         ["先问谁说的", "再问凭什么", "最后看归谁定"],

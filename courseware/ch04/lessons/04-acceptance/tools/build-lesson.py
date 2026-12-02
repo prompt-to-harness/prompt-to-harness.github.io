@@ -126,7 +126,7 @@ TREE_FILTERED = (
 scene(
     id="p39", segment="开篇", layout="lesson-cover",
     label="光靠文字规则，拿什么判对错", title="光靠文字，拿什么判对错？",
-    lead="这一节把定好的文字规矩变成能反复对账的例子和素材，写出文档 Acceptance。",
+    lead="把定好的文字规矩变成能反复对账的验收案例，写出文档 Acceptance。",
     html=cover_handoff(
         now=4, lit=("Acceptance",), done=("Brief", "Spec"),
         prev_tag="4.3 接过来", prev_title="审过的 SPEC.md",
@@ -135,7 +135,7 @@ scene(
         deliverables=[
             "按规矩手算出来的嵌套例子",
             "<code>ACCEPTANCE.md</code>（Given–When–Then）",
-            "固定测试素材 <code>docs/specs/fixtures/</code>",
+            "JSON 测试案例 <code>docs/specs/fixtures/</code>",
         ],
     ),
     steps=["本章位置", "这一节补哪一层", "从自己的 Spec 开始"],
@@ -146,7 +146,7 @@ scene(
 scene(
     id="p40", segment="手工核算",
     label="这句话够不够", title="只显示变化，并统计差异数量",
-    lead="这页拿「只显示变化并统计差异数量」这句规矩和一组嵌套 JSON 起头，说明光靠文字还不够，得先亲手算一遍答案。",
+    lead="拿「只显示变化并统计差异数」和一组嵌套 JSON，先亲手算一遍答案。",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 18px">'
         '<span class="p-tag" data-role="us">一句规矩</span>'
@@ -173,7 +173,7 @@ scene(
 scene(
     id="p41", segment="手工核算",
     label="哪些地方变了", title="这组 JSON 里，哪几处变了？",
-    lead="这页把刚才那组嵌套 JSON 的手算结果摊出来：一共 3 处直接差异，父节点 /user 只挂提醒标记带路，不算进总数。",
+    lead="手算嵌套 JSON：直接差异共 3 处，/user 只带路不算进总数。",
     html=(
         '<style>'
         '#p41 .p41-trees{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;min-width:0}'
@@ -208,7 +208,7 @@ scene(
 scene(
     id="p42", segment="手工核算",
     label="筛选后计数变不变", title="“只看变化”留下了 /user，差异数变不变？",
-    lead="这页看打开「只看变化」后的画面：没变的 /user/name 藏起来，/user 留着帮忙定位，但差异总数还是 3 处不变。",
+    lead="开启「只看变化」后只留 /user 带路，差异总数还是 3 处不变。",
     html=(
         '<style>#p42 .p-tree{padding:8px 14px;font-size:17px;line-height:1.38}</style>'
         + judge_split(
@@ -235,7 +235,7 @@ scene(
 scene(
     id="p43", segment="写成验收",
     label="写成可核对的案例", title="怎么把刚才的手算，写成能反复对账的例子？",
-    lead="这页把刚才的手算装进 Given–When–Then 模板：固定输入、操作和预期结果，写进 ACCEPTANCE.md 并把测试 JSON 存进 fixtures 目录。",
+    lead="把输入、操作和预期写成固定验收例子，测试 JSON 存进 fixtures 目录。",
     html=(
         '<div class="ch4-2col-wide" style="--cols:minmax(0,1.32fr) minmax(0,0.88fr);gap:14px;align-items:start">'
         '<div class="ch4-gwt" data-reveal="0">'
@@ -250,18 +250,18 @@ scene(
         '<div class="p-box" data-role="ctx" data-reveal="1"><span class="p-tag" data-role="ctx">写进哪份文档</span>'
         '<h3 style="font-size:21px;margin:6px 0 4px"><code>ACCEPTANCE.md</code></h3>'
         '<p style="font-size:18px;margin:0">编上 <code>AC-*</code> 号，指回自己 Spec 里的 <code>REQ-*</code></p></div>'
-        '<div class="p-box" data-role="ctx" data-reveal="2"><span class="p-tag" data-role="ctx">固定素材放哪</span>'
+        '<div class="p-box" data-role="ctx" data-reveal="2"><span class="p-tag" data-role="ctx">测试案例放哪</span>'
         '<h3 style="font-size:21px;margin:6px 0 4px"><code>docs/specs/fixtures/</code></h3>'
         '<p style="font-size:18px;margin:0">把测试 JSON 存进仓库，别只写一句“结果应该正确”</p></div>'
         '</div></div>'
     ),
-    steps=["Given–When–Then", "编号和关联", "固定素材放哪里"],
+    steps=["Given–When–Then", "编号和关联", "测试案例放哪里"],
 )
 
 scene(
     id="p44", segment="写成验收",
     label="一条案例够不够", title="光靠这一个例子，能盖住全部规矩吗？",
-    lead="这页盘点需要补齐的全部验收覆盖：除了嵌套例子，还要补上换序、数组、null、输错报错、节点上限、纯本地和界面可读这几类。",
+    lead="把换序、数组、null、报错、上限和纯本地这些情况全都补进验收例子。",
     html=(
         '<style>'
         '#p44 .ch4-rule-card{padding:9px 13px;gap:6px}'
@@ -290,14 +290,14 @@ scene(
 scene(
     id="p45", segment="写成验收",
     label="让 Agent 起草验收", title="让 Agent 起草第三份文档：Acceptance",
-    lead="这页说明起草 Acceptance 的请求要点：让 Agent 照着审过的 Spec 和手算边界，写出带编号对应关系的验收文档和固定素材，先不改代码。",
+    lead="让 Agent 照 Spec 和手算结果起草验收文档和测试例子，先不改代码。",
     html=spec_delegation(
         inputs=[("docs/specs/SPEC.md", "已审过且已批准的 REQ-*"), ("p41–p44 手算", "路径、状态、计数与 8 组边界")],
         inputs_note="若发现规则前后打架，先回 4.3 把 Spec 审清楚",
         elements=[
-            (0, "依据与目标", "依据与产出", "按已审过的 <code>SPEC.md</code> 起草验收和固定素材"),
+            (0, "依据与目标", "依据与产出", "按已审过的 <code>SPEC.md</code> 起草验收文档和测试案例"),
             (1, "案例写法", "每条例子", "Given / When / Then 固定，指回实际存在的 <code>REQ-*</code>"),
-            (2, "改动范围", "范围与未定", "只写文档和素材，不改代码；没定的交给人"),
+            (2, "改动范围", "范围与未定", "只写文档和测试案例，不改代码；没定的交给人"),
             (3, "请求参考", "按实际调整", "打开真实文件抽查，别只听一句“已完成”"),
         ],
         output_title="请 Agent 起草",
@@ -323,7 +323,7 @@ scene(
     steps=["依据与产出", "案例怎么写", "范围与未决事项", "按实际组织请求"],
     repro=repro([
         ("打开自己在上一节审过的 SPEC.md，对照怎样写成案例、以及案例组那两页，整理要覆盖的已批准规则和仍未决定的问题。", None),
-        ("向 Agent 说明依据、目标文件和案例要求，按本次实际内容组织起草请求。只写规格和验收素材，不改生产代码。", None),
+        ("向 Agent 说明依据、目标文件和案例要求，按本次实际内容组织起草请求。只写规格和测试案例，不改生产代码。", None),
         ("打开得到的 ACCEPTANCE.md 和 fixtures，按下一页的观察点抽查。", None),
     ], note="请求措辞和编号会因 Spec 不同而变化；没定的行为仍需人决定。", label="跟做：起草验收"),
 )
@@ -331,7 +331,7 @@ scene(
 scene(
     id="p46", segment="写成验收",
     label="验收文档审什么", title="验收文档写好了，怎么审？",
-    lead="这页列出审 Acceptance 的三步抽查：核对嵌套例子是否和手算一致、边界报错能否照着重测、每条已批规则是否都配齐了验收。",
+    lead="抽查验收文档和测试例子：对不对得上手算、能不能重跑、规矩盖全了吗。",
     html=review_board(
         doc_tag="ACCEPTANCE.md + fixtures/",
         docs=[
@@ -359,7 +359,7 @@ scene(
     ),
     steps=["嵌套案例", "错误或边界", "覆盖检查", "修改并检查"],
     repro=repro([
-        ("打开自己的 ACCEPTANCE.md 和固定素材，先抽查嵌套案例的路径、状态、计数和筛选，对照前面的手算。", None),
+        ("打开自己的 ACCEPTANCE.md 和测试案例，先抽查嵌套案例的路径、状态、计数和筛选，对照前面的手算。", None),
         ("再抽一个错误或边界案例，看前置、动作和预期是否足以重做；再检查已批准规则是否都有对应案例。", None),
         ("审出问题时，指出具体内容、对照依据、修改要求和范围，按实际情况交给 Agent 修改。回看修改处，再检查工作区。", "git status --short --untracked-files=all"),
     ], note="实际问题和编号可能不同；没有审出问题时继续核对，不必编造修改。有冲突先回到上一节把规则审清楚。本节不提交。", label="跟做：审查与修改"),
@@ -370,7 +370,7 @@ scene(
 scene(
     id="p47", segment="自检与交接",
     label="哪段能当验收案例", title="这两段话，哪段能当验收标准？",
-    lead="这页对比两段验收写法：只说「结果应该正确」没法测，写死具体路径、状态、差异数和显隐结果的，才算能反复复查的验收标准。",
+    lead="只说「结果应该正确」没法测，写死具体路径、状态和数量才算验收标准。",
     html=quiz_cards(
         "“比较这两份 JSON，筛选后结果应该正确。”",
         "<b>不能当</b>：没写明哪几条路径、什么状态、差异数是几，谁也没法照着验",
@@ -386,12 +386,12 @@ scene(
 scene(
     id="p48", segment="自检与交接",
     label="小结", title="这一节我们留下了什么",
-    lead="这页收尾 4.4：盘点手算对过的 ACCEPTANCE.md、固定素材和对应表，总结用固定输入和预期来判对错的习惯。",
+    lead="留好验收文档、测试案例和对应表，记住用固定输入和预期来判对错。",
     html=sketch_recap(
         "一个习惯", "KEY",
         ["固定输入", "固定动作和预期", "谁测都一个结果"],
         "这一节留下",
-        ["手算对过的 ACCEPTANCE.md", "固定素材 docs/specs/fixtures/", "REQ-* 和 AC-* 的对应表"],
+        ["手算对过的 ACCEPTANCE.md", "JSON 测试案例 docs/specs/fixtures/", "REQ-* 和 AC-* 的对应表"],
         "下一节", "4.5 都定清楚了，为什么不一次写完？", "定代码改法、拆小任务，最后一起提交",
     ),
     steps=["一个判断", "留下的", "下一节"],

@@ -22,3 +22,72 @@ body[data-mode='scroll'] #p14-check .closing{overflow-wrap:anywhere}
 #p09-agent .agent-rings-note .large-copy{font-size:27px;line-height:1.45;margin:4px 0 6px}
 body[data-mode='slides'] #p09-agent .agent-rings-diagram{max-height:400px}
 @media(max-width:1100px){body[data-mode='scroll'] #p09-agent .agent-rings{grid-template-columns:1fr;gap:24px}body[data-mode='scroll'] #p09-agent .agent-rings-diagram{max-width:440px;margin:0 auto}}
+
+/* P14：四级能力阶梯 + 实时微缩 SVG 动图 */
+#p14 .p14-stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:26px;align-items:end;height:306px;margin:0}
+#p14 .p14-stair{position:relative;margin-bottom:calc(var(--i,0) * 18px)}
+#p14 .p14-stair+.p14-stair::before{content:'';position:absolute;left:-21px;bottom:84px;width:17px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 30'%3E%3Cpath d='M2 28C4 18 8 12 12 6' fill='none' stroke='%23243042' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M7 5l8-4-1 9z' fill='%23243042'/%3E%3C/svg%3E") no-repeat center/contain}
+#p14 .p14-badge{position:absolute;left:10px;top:-32px;font:400 17px/1.2 var(--p-title);padding:3px 10px;border-radius:999px;white-space:nowrap;border:1.5px solid var(--c);background:var(--cl);color:var(--ct)}
+#p14 .p14-badge.is-hero{background:#0F8A7A;border-color:#0F8A7A;color:#fff}
+#p14 .p14-card{padding:12px 14px 13px;display:flex;flex-direction:column;gap:8px}
+#p14 .p14-stair.is-hero .p14-card::before{border-width:3px;box-shadow:0 4px 14px rgba(15,138,122,.16)}
+#p14 .p14-stage{width:100%;height:96px;line-height:0}
+#p14 .p14-svg{display:block;width:100%;height:96px}
+#p14 .p14-svg text{font-family:var(--p-body)}
+#p14 .p14-anim-code text{font-family:var(--p-mono),var(--p-body)}
+#p14 .p14-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap}
+#p14 .p14-head h3{font-size:25px;line-height:1.25;margin:0;display:flex;align-items:center;gap:6px}
+#p14 .p14-num{width:24px;height:24px;border-radius:50%;background:var(--c,#243042);color:#fff;font:400 15px/24px var(--p-title);text-align:center;flex:none}
+#p14 .p14-sub{font-size:15px;color:var(--p-muted);font-weight:700}
+#p14 .p14-desc{margin:0;font-size:18px;line-height:1.35;color:var(--p-muted)}
+#p14 .p-refs{margin-top:12px}
+
+/* P14 动效 1：补代码（灰字出现 → Tab 按下 → 采纳变绿） */
+@keyframes p14-ghost{0%,15%{opacity:.18;fill:#8A96A8}35%,55%{opacity:.95;fill:#8A96A8}68%,92%{opacity:1;fill:#8FE3A6}100%{opacity:.18;fill:#8A96A8}}
+@keyframes p14-tab{0%,48%{transform:translateY(0);filter:none}56%,68%{transform:translateY(2px);filter:brightness(1.25)}78%,100%{transform:translateY(0);filter:none}}
+@keyframes p14-cursor{0%,45%,100%{opacity:1}22%,68%{opacity:.15}}
+#p14 .p14-ghost{animation:p14-ghost 3.8s infinite ease-in-out}
+#p14 .p14-tabkey{transform-box:fill-box;transform-origin:center;animation:p14-tab 3.8s infinite ease-in-out}
+#p14 .p14-cursor{animation:p14-cursor 1.1s infinite steps(2,end)}
+
+/* P14 动效 2：查资料（资料行高亮 → 圆点流向回答框 → 回答亮起） */
+@keyframes p14-hl{0%,10%{opacity:.2}25%,80%{opacity:.95}95%,100%{opacity:.2}}
+@keyframes p14-dot{0%,22%{transform:translateX(0);opacity:0}30%{opacity:1}56%{transform:translateX(28px);opacity:1}64%,100%{transform:translateX(28px);opacity:0}}
+@keyframes p14-ans{0%,48%{opacity:.45}62%,88%{opacity:1}100%{opacity:.45}}
+#p14 .p14-rag-hl{animation:p14-hl 3.8s infinite ease-in-out}
+#p14 .p14-rag-dot{animation:p14-dot 3.8s infinite ease-in-out}
+#p14 .p14-rag-ans{animation:p14-ans 3.8s infinite ease-in-out}
+
+/* P14 动效 3：动手做（读文件 → 改代码 → 跑命令 顺序脉动循环） */
+@keyframes p14-tool-step{0%,28%{fill:#0F8A7A;stroke:#0B6B5F}38%,100%{fill:#FFFDF7;stroke:#0F8A7A}}
+@keyframes p14-tool-txt{0%,28%{fill:#FFFFFF}38%,100%{fill:#0B6B5F}}
+#p14 .p14-t1 rect{animation:p14-tool-step 3.6s infinite 0s}
+#p14 .p14-t1 text{animation:p14-tool-txt 3.6s infinite 0s}
+#p14 .p14-t2 rect{animation:p14-tool-step 3.6s infinite 1.2s}
+#p14 .p14-t2 text{animation:p14-tool-txt 3.6s infinite 1.2s}
+#p14 .p14-t3 rect{animation:p14-tool-step 3.6s infinite 2.4s}
+#p14 .p14-t3 text{animation:p14-tool-txt 3.6s infinite 2.4s}
+
+/* P14 动效 4：看图片（扫描线自上而下 → 红框锁住歪按钮 → 跳出提示气泡） */
+@keyframes p14-scan{0%,8%{transform:translateY(0);opacity:0}15%{opacity:.55}42%{transform:translateY(52px);opacity:.55}50%,100%{transform:translateY(52px);opacity:0}}
+@keyframes p14-vis-pop{0%,38%{opacity:0;transform:scale(.94)}50%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94)}}
+#p14 .p14-vis-scan{animation:p14-scan 4s infinite ease-in-out}
+#p14 .p14-vis-box,#p14 .p14-vis-msg{transform-box:fill-box;transform-origin:center;animation:p14-vis-pop 4s infinite ease-in-out}
+
+@media (prefers-reduced-motion:reduce){
+  #p14 .p14-ghost,#p14 .p14-tabkey,#p14 .p14-cursor,#p14 .p14-rag-hl,#p14 .p14-rag-dot,#p14 .p14-rag-ans,#p14 .p14-t1 rect,#p14 .p14-t1 text,#p14 .p14-t2 rect,#p14 .p14-t2 text,#p14 .p14-t3 rect,#p14 .p14-t3 text,#p14 .p14-vis-scan,#p14 .p14-vis-box,#p14 .p14-vis-msg{animation:none}
+  #p14 .p14-ghost{opacity:1;fill:#8FE3A6}
+  #p14 .p14-rag-dot{opacity:1;transform:translateX(14px)}
+  #p14 .p14-vis-scan{opacity:0}
+}
+
+/* 阅读模式自适应 */
+body[data-mode='scroll'] #p14 .p14-stairs{height:auto;padding-top:34px}
+@media(max-width:1020px){
+  body[data-mode='scroll'] #p14 .p14-stairs{grid-template-columns:1fr 1fr;gap:42px 22px;padding-top:34px}
+  body[data-mode='scroll'] #p14 .p14-stair{margin-bottom:0}
+  body[data-mode='scroll'] #p14 .p14-stair+.p14-stair::before{display:none}
+}
+@media(max-width:600px){
+  body[data-mode='scroll'] #p14 .p14-stairs{grid-template-columns:1fr}
+}
