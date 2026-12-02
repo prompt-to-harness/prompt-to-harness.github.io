@@ -10,6 +10,15 @@ body[data-mode="slides"] .lesson-cover .lede {
   line-height: 1.4;
 }
 
+body[data-mode="slides"] #p13.lesson-cover h2 {
+  font-size: 56px;
+}
+
+body[data-mode="slides"] #p26.lesson-cover h2 {
+  font-size: 44px;
+  top: 106px;
+}
+
 body[data-mode="slides"] .lesson-cover .scene-content {
   top: 268px;
   height: 362px;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""4.3 要求写得再细，为什么还会跑偏：页面源，生成 lesson.js；连贯内容以分镜为准。
+"""4.3 如何解决 Brief 遗留问题，并确定行为规范？：页面源，生成 lesson.js；连贯内容以分镜为准。
 
 分镜见 ../STORYBOARD.md；页面登记、章节地图与输出见 courseware/ch04/tools/lessonkit.py。
 口播在 script.json；生成前先修改这些源文件。
@@ -127,7 +127,7 @@ def verdict(tag, role, title, note):
 # ---------- 开篇 ----------
 scene(
     id="p26", segment="开篇", layout="lesson-cover",
-    label="如何解决 Brief 遗留问题，并确定行为规范？", title="写细了，怎么还会跑偏？",
+    label="如何解决 Brief 遗留问题，并确定行为规范？", title="如何解决 Brief 遗留问题，并确定行为规范？",
     lead="这一节看清同一句需求的不同做法，由人拍板定下规矩，写出第二份文档 Spec。",
     html=cover_handoff(
         now=3, lit=("Spec",), done=("Brief",),
