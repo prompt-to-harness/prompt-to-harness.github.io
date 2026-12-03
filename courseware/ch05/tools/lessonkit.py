@@ -251,7 +251,7 @@ def pending(scene_fn, pid, segment, question, note):
         segment=segment,
         label=question.rstrip("？"),
         title=question,
-        lead="本页在正式录制演练后按真实运行结果补充",
+        lead="正式录制实跑后按真实结果补充",
         html=f'<div class="p-bar is-light" data-reveal="0">{note}</div>',
         steps=["待录制演练后补充"],
     )

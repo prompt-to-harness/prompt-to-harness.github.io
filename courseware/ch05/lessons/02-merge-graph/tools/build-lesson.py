@@ -151,7 +151,7 @@ scene(
     layout="lesson-cover",
     label="字段删掉了，图上怎么看见它",
     title="删掉的字段，图上怎么看？",
-    lead="5.1 算出了差异数据；这一节把它们变成图，让删掉的字段也能看见",
+    lead="5.1 算出了差异结果，接着把它们画成图、让删掉的字段也能看见",
     html=cover_handoff(
         2,
         "5.1 已就位",
@@ -194,7 +194,7 @@ scene(
     segment="被删的字段",
     label="只拿 After 画图，被删的字段去哪了",
     title="只拿 After 画图，被删的字段去哪了？",
-    lead="看 c03 这组嵌套例子：只在 Before 里的 /active，按老办法画图会怎样",
+    lead="拿 c03 嵌套例子看看：只在旧数据里的 active，按老办法画会怎样",
     html=(
         '<div class="ch5-keep-lit ch5-p12-grid">'
         '<div style="display:flex;flex-direction:column;gap:10px;min-width:0">'
@@ -292,7 +292,7 @@ scene(
     segment="被删的字段",
     label="合并图里，哪些节点必须留下来",
     title="合并图里，哪些节点必须留下来？",
-    lead="先守住两条图数据规则：整块删除不能只留空壳，“只看变化”要留住上级路径",
+    lead="守住两条画图规矩：整块删掉不留空壳，「只看变化」留住上级路径",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
         '<div class="ch5-p14-grid">'
@@ -376,7 +376,7 @@ scene(
     segment="发指令",
     label="动手前：只扩这一层，多防哪两个新坑",
     title="动手前：只扩这一层，多防哪两个新坑？",
-    lead="怎么写短指令第一章和 5.1 都讲过了，这里直接看 5.2 要改哪、多防什么",
+    lead="短指令怎么写前面讲过了，直接看 5.2 要改哪、多防什么",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:9px">'
         '<div data-reveal="0">'
@@ -419,7 +419,7 @@ scene(
     segment="发指令",
     label="核对 5.1 起点，发出 TASK-02 指令",
     title="核对 5.1 起点，发出 TASK-02 指令",
-    lead="同样按「01 查起点 → 02 发短指令 → 03 盯新防线」三步切入实操",
+    lead="照样按查起点、发短指令、盯新防线三步切进实操",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
         '<div class="ch5-step-flow">'
@@ -616,7 +616,7 @@ scene(
     segment="验收过关",
     label="接着上一轮往下改，最容易踩什么雷",
     title="接着上一轮往下改，最容易踩什么雷？",
-    lead="只盯新功能跑通时，越界改动会顺着依赖悄悄改坏旧防线；必须用三道闸门一起守住",
+    lead="只顾新功能跑通容易改坏旧代码，靠三道检查一起守住",
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
         '<div class="ch5-svg-card" data-role="gate" data-reveal="0">'
@@ -666,7 +666,7 @@ scene(
     segment="复盘与换挡",
     label="纯数据很顺，到了真实界面还稳得住吗",
     title="纯数据很顺，到了真实界面还稳得住吗？",
-    lead="前两节练稳的三条顺风前提，一跨进网页界面和多文件改动就会失效，直接撞出后半章三大难题",
+    lead="一跨进网页界面和多文件改动，顺风条件就失效了，马上撞上三大难题",
     html=(
         '<div class="ch5-shift-wrap">'
         '<div class="ch5-shift-head">'
@@ -729,7 +729,7 @@ scene(
     segment="复盘与换挡",
     label="带着什么进入后半章",
     title="带着什么进入后半章？",
-    lead="合并图和 DiffGraph 已就位且老画布一行没改；后半章按三个工程难题推进",
+    lead="合并图和新画布已就位且老画布零改动，后半章逐个解决三个难题",
     html=(
         '<div class="ch5-p20-top">'
         '<div class="ch5-p20-pin" data-reveal="0">'

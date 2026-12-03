@@ -130,7 +130,7 @@ scene(
     layout="lesson-cover",
     label="第一个任务，怎么才算做对了",
     title="第一个任务怎么才算对？",
-    lead="第 4 章交完规格和例子，这一节先做完并验对第一个任务",
+    lead="规格和例子都齐了，先动手做完并验对第一个任务",
     html=cover_handoff(
         1,
         "第 4 章已交卷",
@@ -325,7 +325,7 @@ scene(
     segment="划定边界",
     label="怎么让 AI 只干这一件事",
     title="怎么让 AI 只干这一件事？",
-    lead="动手前按 1 → 2 → 3 做好三件事：锁死禁区、拆出能跑的入口、发短指令",
+    lead="动手前做好三件事：锁禁区、拆入口、发短指令",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:9px">'
         '<div data-reveal="0">'
@@ -372,7 +372,7 @@ scene(
     segment="划定边界",
     label="核对起点，把指令发给 Codex",
     title="核对起点，把指令发给 Codex",
-    lead="按「01 查起点 → 02 发短指令 → 03 盯三个信号」三步切到实操",
+    lead="按查起点、发短指令、盯信号三步切进实操",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
         '<div class="ch5-step-flow">'
@@ -457,7 +457,7 @@ scene(
     segment="验收过关",
     label="AI 说做完了，按哪三步亲自验",
     title="AI 说做完了，按哪三步亲自验？",
-    lead="别只信它的总结，按「查改动 → 跑命令 → 故意改坏试一次」三步验完才算过关",
+    lead="查改动、跑命令、故意改坏试一次，三步验完才算过",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:10px">'
         '<div class="ch5-verify-grid">'
@@ -600,7 +600,7 @@ scene(
     segment="验收过关",
     label="只过一两个 case，能算功能完整吗",
     title="只过一两个 case，能算功能完整吗？",
-    lead="每个例子单独跑通，只像立起一根木桩；把 13 组串成一片，才叫围栏",
+    lead="单个例子跑通只算一根木桩，13 组串起来才挡得住改坏",
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
         '<div class="ch5-svg-card" data-role="gate" data-reveal="0">'

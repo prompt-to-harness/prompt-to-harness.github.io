@@ -48,7 +48,7 @@ scene(
     segment="开篇",
     label="改了一大堆怎么敢用？分层 Review 与整体验收",
     title="改了一大堆，怎么才敢合入？",
-    lead="5.4 一边把摘要、筛选和状态符号补全，一边正面解决三件烦心事：十几个文件怎么审、AI 审查怎么抓假意见、检查做多重才不累",
+    lead="补完最后三处页面细节，顺手学会审大改动、抓假意见和拿捏检查力度",
     html=cover_handoff(
         4,
         "5.1–5.3 已就位",
@@ -71,7 +71,7 @@ scene(
     segment="收尾锚点",
     label="收尾只补三处界面细节，为什么现在还不敢直接合",
     title="收尾只补三处细节，为什么现在还不敢直接合？",
-    lead="TASK-04 本身只补三块小东西，但前四步攒下跨两包十几个文件的改动量，从头读到尾早就看不动了",
+    lead="收尾只补三处小细节，但攒了十几个文件已经没法逐行硬读",
     html=(
         diff_arch(active="ui", done=("model", "graph", "input"), reveal=0)
         + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch">'
@@ -101,7 +101,7 @@ scene(
     segment="大改动 Review",
     label="改了十几个文件硬读不动，大改动怎么 Review",
     title="改了十几个文件硬读不动，大改动怎么 Review？",
-    lead="别在十几个文件里平均用力：按四层漏斗从粗到细筛一遍，把人的眼力全留给最关键那 20% 核心规则",
+    lead="别在十几个文件上平均用力，按四层漏斗从粗到细把精力留给核心逻辑",
     html=(
         '<div class="ch5-funnel ch5-keep-lit">'
         '<div class="ch5-funnel-row" data-reveal="0">'
@@ -136,7 +136,7 @@ scene(
     segment="大改动 Review",
     label="用 /review 让 AI 帮审代码，怎么抓出它的假意见",
     title="用 /review 让 AI 帮审代码，怎么抓出它的假意见？",
-    lead="把 /review 常吐出来的三种假把式摆到桌面上：AI 只是先帮你过第一遍，真伪全靠三要素当场验",
+    lead="把 /review 常吐出来的三种假把式摊开看，真假全靠三要素当场验",
     html=(
         '<div class="ch5-spot-wrap ch5-keep-lit">'
         '<div class="ch5-spot-row" data-reveal="0">'
@@ -171,7 +171,7 @@ scene(
     layout="evidence-scene",
     label="一手文档看清 /review 到底干了什么",
     title="/review 只是只读初筛，不替你担责",
-    lead="输入 /review 后，Codex 会另起一位不碰工作区的独立审查员，对比 diff 按优先级列问题——它是高效率初筛器，最后拍板还得按三要素看源码",
+    lead="/review 是只读帮手，能扫 diff 排轻重，但最后拍板得靠人",
     html=(
         '<div class="p-shot" style="--shot-h:145px" data-reveal="0">'
         '  <div class="p-page">'
@@ -198,7 +198,7 @@ scene(
     segment="检查力度",
     label="是不是改一点点都要写 23 条验收？防止检查过头",
     title="是不是改一点点都要写 23 条验收？别查过头",
-    lead="把力气用在刀刃上：哪些地方必须靠自动脚本死守，哪些靠肉眼在浏览器看 5 秒更划算",
+    lead="把力气花在刀刃上：哪些必须写脚本死守，哪些肉眼看 5 秒更划算",
     html=(
         '<div class="p-matrix ch5-matrix ch5-keep-lit" style="--n:3">'
         '<div class="is-head"><span>改动部位</span><span class="p-c">自动脚本查</span><span class="p-c">肉眼看</span><span class="p-c">不锁死</span><span>这样选的原因</span></div>'
@@ -231,7 +231,7 @@ scene(
     layout="evidence-scene",
     label="行业一线归纳：脚本算 vs 大模型猜的分工边界",
     title="确定的规则交给脚本，别都丢给 AI 审",
-    lead="Birgitta Böckeler 把工程里的自动检验分成两类：确定性脚本毫秒级出结果且百分百稳定；大模型评审（LLM-as-judge）又慢又不稳定，只适合审需要理解语义的事",
+    lead="能用脚本几毫秒算对的别丢给 AI 猜，AI 只审需要看上下文的事",
     html=(
         '<div class="p-shot" style="--shot-h:210px" data-reveal="0">'
         '  <div class="p-page">'
@@ -258,7 +258,7 @@ scene(
     segment="整体验收",
     label="实操演练 1：发出 TASK-04 收尾与整体验收请求（待录制填入）",
     title="实操演练 1：发出 TASK-04 收尾与整体验收请求",
-    lead="录制时在 5.3 检查点上发出补摘要、只看变化与去色可辨符号的请求，跑完把实况补进下方",
+    lead="在 5.3 检查点上发出 TASK-04 指令，补齐摘要、筛选和状态符号",
     html=(
         '<div class="ch5-step-flow" data-reveal="0">'
         '<div class="ch5-step-box" style="--c:#2F6FED" data-reveal="0">'
@@ -297,7 +297,7 @@ scene(
     segment="整体验收",
     label="实操演练 2：四层漏斗、排幻觉与三端构建实测（待录制填入）",
     title="实操演练 2：四层漏斗扫 diff、抓假意见与三端构建",
-    lead="录制现场演示完四层审查、核查 /review 评论与全量 AC-01~23 构建后，把真实输出写进三栏",
+    lead="实跑四层审 diff、核验 /review 和三端构建，逐项确认过关",
     html=(
         '<div class="ch5-verify-grid is-3col">'
         '<div class="ch5-verify-col" style="--c:#243042" data-reveal="0">'
@@ -329,7 +329,7 @@ scene(
     segment="整体验收",
     label="摘要和开关都能点了，就算整章做完了吗",
     title="摘要和开关都能点了，就算整章做完了吗？",
-    lead="每一级检验只管得住它自己那一级：底下一两关绿了，不代表顶层整体验收就过关了",
+    lead="每级检查只管得住自己那一级，前面小关全绿不等于整体验收过关",
     html=(
         '<div class="ch5-stairs-wrap ch5-keep-lit">'
         '<div class="p-stairs" style="--n:4;--rise:22px">'
@@ -359,7 +359,7 @@ scene(
     segment="自检与交接",
     label="验收发现和预期对不上，该回哪一层改",
     title="验收发现和预期对不上，该回哪一层改？",
-    lead="碰到问题别图省事去改测试期望迁就烂代码：先看清问题出在实现、漏了案例，还是产品规则真要变",
+    lead="验收对不上时别偷改测试迁就代码，先分清错在实现、漏例还是改需求",
     html=(
         '<div class="ch5-branch-grid ch5-keep-lit">'
         '<div class="ch5-branch-root" data-role="us" data-reveal="0">'
@@ -402,7 +402,7 @@ scene(
     segment="自检与交接",
     label="带着什么进入 5.5",
     title="带着什么进入 5.5？",
-    lead="JSON Diff 在第 5 章的开发、分层 Review 与整体验收全部交卷，下一步进第 6 章前先轻松收尾",
+    lead="JSON Diff 开发与整体验收全部交卷，下一步轻松带走日常救场招数",
     html=(
         '<div class="ch5-p20-top">'
         '<div class="ch5-p20-pin" data-reveal="0">'

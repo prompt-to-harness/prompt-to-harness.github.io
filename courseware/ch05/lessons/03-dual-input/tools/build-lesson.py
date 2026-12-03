@@ -39,7 +39,7 @@ scene(
     layout="lesson-cover",
     label="不设边界会怎么翻车？双输入与跑偏救场",
     title="不设边界会怎么翻车？",
-    lead="5.3 直接上 /diff 双输入实战：先看放手写会歪成什么样，再学歪了以后怎么花最少代价救回来",
+    lead="直接做 /diff 双输入页面，先看放手写怎么歪，再学怎么救回来",
     html=(
         chapter_map(3)
         + '<div class="ch5-p21-bridge" data-reveal="1">'
@@ -79,7 +79,7 @@ scene(
     segment="任务边界",
     label="30 秒定死双输入范围：改什么、绝不碰什么",
     title="30 秒定死双输入范围：改什么、绝不碰什么？",
-    lead="先用目录树把允许动的新页面和绝不能碰的旧编辑器隔开，再写明「这次先不做什么」",
+    lead="先用目录树把新页面和老编辑器隔开，再写死「这次先不做啥」",
     html=(
         diff_arch(active="input", done=("model", "graph"), reveal=0)
         + '<div class="ch5-2col" style="display:grid;grid-template-columns:1.06fr 0.94fr;gap:14px;align-items:stretch">'
@@ -112,7 +112,7 @@ scene(
     segment="对照实验",
     label="放手让 AI「加个 Diff 页面」，会抽到什么卡",
     title="放手让 AI「加个 Diff 页面」，会抽到什么卡？",
-    lead="开一个临时分支 exp/vibe-diff-control，拿只写愿望的松散指令跑一次，和守边界做法正面比一比",
+    lead="开个临时分支跑一遍只提愿望的写法，和守边界做法正面比一比",
     html=(
         '<div class="p-pair" style="align-items:stretch">'
         '<div class="p-box" data-role="gate" data-reveal="0" style="padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">'
@@ -158,7 +158,7 @@ scene(
     layout="evidence-scene",
     label="为什么只靠「跟着感觉聊」会在真项目里失控",
     title="「忘掉代码」只适合小玩具",
-    lead="在从零写小 Demo 时可以不管实现细节，但放进已有大型仓库叠功能，不管边界和 diff 马上会改坏现有链路",
+    lead="小玩具可以不管代码，进到已有大项目不划边界马上会改坏老页面",
     html=(
         '<div class="p-shot" style="--shot-h:330px" data-reveal="0">'
         '  <div class="p-page">'
@@ -184,7 +184,7 @@ scene(
     segment="对照实验",
     label="对比尺度：放手写 vs 守边界，差别出在哪",
     title="对比尺度：放手写 vs 守边界，差别出在哪？",
-    lead="先定下这四项对比标尺；临时分支现场实跑的 git diff 行数与截图，正式录制后再原样填实",
+    lead="按四项条件正面对照，一眼看清放手写和守边界差在哪",
     html=(
         '<div class="ch5-ab-wrap ch5-keep-lit">'
         '<div class="ch5-ab-head">'
@@ -220,7 +220,7 @@ scene(
     segment="对照实验",
     label="不想靠运气抽卡，真正管用的三道护栏",
     title="不想靠运气抽卡，真正管用的是哪三句话？",
-    lead="光靠加长客套话没用；真正能卡死模型不飘的，是规则、不做清单和具体反例这三道防线",
+    lead="加长客套话没用，真正按住 AI 不飘的是规则、不做清单和反例",
     html=(
         '<div class="ch5-gate-flow ch5-keep-lit">'
         '<div class="ch5-gate-end is-dashed" data-reveal="0">'
@@ -253,7 +253,7 @@ scene(
     segment="救场与落地",
     label="发出 TASK-03：怎样边看 diff 边盯防它跑偏",
     title="实操演练 1：发完 TASK-03，怎样边看边防它跑偏？",
-    lead="录制时切回 5.2 干净检查点发出带不做清单的 TASK-03 指令，实跑后把真实过程和命令输出填入本页",
+    lead="从 5.2 检查点发出带护栏的 TASK-03 指令，边跑边盯 diff",
     html=(
         '<div class="ch5-step-flow" data-reveal="0">'
         '<div class="ch5-step-box" style="--c:#2F6FED" data-reveal="0">'
@@ -292,7 +292,7 @@ scene(
     segment="救场与落地",
     label="核对 /diff 落地：报错留旧图、首次空态与禁区检查",
     title="实操演练 2：/diff 上线后的三项真实核查",
-    lead="录制现场在 dev:www 验证 c14–c18、检查单输入文件与 build；真实结果录完再写进来",
+    lead="对照旧页禁区、浏览器报错留旧图和构建命令，逐项验通 /diff",
     html=(
         '<div class="ch5-verify-grid is-3col">'
         '<div class="ch5-verify-col" style="--c:#243042" data-reveal="0">'
@@ -324,7 +324,7 @@ scene(
     segment="救场与落地",
     label="写到一半跑偏或绕弯，怎么第一时间识破",
     title="写到一半跑偏或绕弯，怎么第一时间识破？",
-    lead="失控很少等到最后才爆；只要盯紧中途两件事——diff 里出现禁区文件、思考输出里出现绕弯补丁",
+    lead="写歪不用等最后才发现，中途盯紧越界改动和绕弯补丁就能抓到",
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:16px;align-items:stretch">'
         '<div style="display:flex;flex-direction:column;gap:8px;min-width:0" data-reveal="0">'
@@ -362,7 +362,7 @@ scene(
     segment="救场与落地",
     label="真的翻车了怎么救？打补丁 vs 退回重来",
     title="真的翻车了怎么救？直接看「硬补丁」和「回检查点重跑」的区别",
-    lead="别心疼那几轮报错代码：连续修两遍还越改越乱时，退回干净检查点 + 新开对话反而最快收工",
+    lead="连改两遍越修越乱时，退回干净检查点开新对话比硬打补丁快得多",
     html=(
         '<div class="ch5-gif-frame" data-reveal="0">'
         '  <img src="external/demo-patch-vs-reset.gif" alt="在错代码上连续打补丁越修越乱 vs git restore 回 5.2 检查点加边界一次通过的动态对比">'
@@ -392,7 +392,7 @@ scene(
     layout="evidence-scene",
     label="官方一手背书：连改两次不对，别再补第三次",
     title="连改两次不对，别赌第三次",
-    lead="连工具官方都反复强调：对话里塞着前两回的报错尝试时，模型每次都会继续顺着错思路接，不如 /rewind 退回并 /clear 重开",
+    lead="连官方手册都提醒：同一处改两次还不对，别硬修第三次，清空重开",
     html=(
         '<div class="p-shot" style="--shot-h:200px" data-reveal="0">'
         '  <div class="p-page">'
@@ -419,7 +419,7 @@ scene(
     segment="自检与交接",
     label="带着什么进入 5.4",
     title="带着什么进入 5.4？",
-    lead="双输入 /diff 和报错保留边界已经搭稳，同时带走防抽卡三句话与翻车退回检查点的止损线",
+    lead="把「不做清单」和「连歪两次就重来」记住，接着学大改动审查",
     html=(
         '<div class="ch5-p20-top">'
         '<div class="ch5-p20-pin" data-reveal="0">'

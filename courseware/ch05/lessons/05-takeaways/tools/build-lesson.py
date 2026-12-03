@@ -48,7 +48,7 @@ scene(
     segment="开篇",
     label="做着做着卡住了，还有哪些招数可以带走",
     title="卡住了，还有哪些招数？",
-    lead="前四节已经把 JSON Diff 做完并验过全套测试；这一节只看不跟做，轻松带走 4 个卡点招数并看清自己的能力进度",
+    lead="前面已交卷，只看不跟做，带走 4 个卡点招数再看看自己的进度",
     html=cover_handoff(
         5,
         "5.1–5.4 已交卷",
@@ -73,7 +73,7 @@ scene(
     segment="高频卡点招数",
     label="卡在局部小报错，怎么不把主会话搞乱",
     title="卡在局部小报错，怎么不把主会话搞乱？",
-    lead="主会话专心推进大任务时，把半路冒出的小报错或语法疑问挪进 /side 旁枝窗问完即走，别把主线开头立好的规矩冲没了",
+    lead="主线推进时遇到零碎报错，放进 /side 旁枝窗问完即关，别冲乱主线",
     html=(
         '<div class="ch5-gif-frame" data-reveal="0">'
         '  <img src="external/demo-side-chat.gif" alt="主会话推进 /diff 时，把突发小报错隔墙放进 /side 或 /btw 旁枝处理、不写入主线历史的动态演示">'
@@ -102,7 +102,7 @@ scene(
     segment="高频卡点招数",
     label="拿不准两种写法，怎么低成本平行试错",
     title="拿不准两种写法，怎么低成本平行试错？",
-    lead="遇到拿不准的改动方向时，用 /fork 从主线复制一条实验支线去试错；试歪直接丢掉，原主干丝毫不乱",
+    lead="拿不准两种写法时用 /fork 开支线试错，试歪直接扔、原主线不乱",
     html=(
         '<div class="ch5-fork-stage">'
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:14px 16px;display:flex;flex-direction:column;justify-content:center">'
@@ -140,7 +140,7 @@ scene(
     segment="高频卡点招数",
     label="调界面嘴说越调越歪，怎么按眼前画面直接改",
     title="调界面嘴说越调越歪，怎么按眼前画面直接改？",
-    lead="靠文字干描「左边一点、别挡按钮」最容易让 AI 猜错；页面做到一半按钮歪了，直接截图画框贴回当前对话最快",
+    lead="靠嘴描述位置最容易越调越歪，直接截半成品画面画框贴回去最快",
     html=(
         '<div class="ch5-gif-frame" data-reveal="0">'
         '  <img src="external/demo-screenshot-fix.gif" alt="/diff 顶栏按钮遮挡时，截图红框标出问题贴进对话、AI 精准定位改对齐的动态流程">'
@@ -169,7 +169,7 @@ scene(
     segment="高频卡点招数",
     label="规格越攒越多写不出 Prompt，怎么办",
     title="规格越攒越多写不出 Prompt，怎么办？",
-    lead="别硬着头皮一次性把十页文档塞进一条指令：拆成「只读参谋问清整理 → 人 30 秒拍板 → 干净新会话执行」三步",
+    lead="别硬凑超长指令：让只读参谋理清规则、人拍板 30 秒，再开新会话做",
     html=(
         '<div class="ch5-dual-lane">'
         '<div class="ch5-lane-panel" data-role="ctx" data-reveal="0">'
@@ -222,7 +222,7 @@ scene(
     layout="evidence-scene",
     label="官方一手建议：先让模型提问定规格，再新开会话写代码",
     title="先访谈出 SPEC，再开新会话去写",
-    lead="工具官方早就把这种拆法写进最佳实践：想法还没理顺时先让 AI 用选择题逼你把范围说透、生成 SPEC.md；规格一出来就果断新开干净会话去写",
+    lead="先让 AI 追问定出 SPEC.md，再另开干净新会话写代码",
     html=(
         '<div class="p-shot" style="--shot-h:175px" data-reveal="0">'
         '  <div class="p-page">'
@@ -249,7 +249,7 @@ scene(
     segment="中场复盘",
     label="学完前 5 章，在真实大项目里能做什么？还缺什么",
     title="学完前 5 章，在真实大项目里能做什么？还缺什么？",
-    lead="做一次实事求是的能力校准：前 5 章已经打通「陌生中型仓库单人可控改功能」，后面 6–9 章补上长程框架和自动化护栏",
+    lead="前 5 章已能进陌生中型仓库稳加功能，6–9 章再补框架和自动护栏",
     html=(
         '<div class="ch5-stairs-wrap">'
         '<div class="p-stairs" style="--n:3;--rise:36px">'
@@ -285,7 +285,7 @@ scene(
     segment="小结",
     label="带着什么离开第 5 章",
     title="带着什么离开第 5 章？",
-    lead="带走这章最实用的两条底线和 4 个日常招数；紧接着拿 5.4 做完的 JSON Diff 成品稳稳进第 6 章",
+    lead="带走第 5 章的核心习惯与 4 个小招数，拿着成品进第 6 章",
     html=(
         '<div class="ch5-p20-top">'
         '<div class="ch5-p20-pin" data-reveal="0">'
