@@ -50,7 +50,7 @@ PNPM = "10.20.0"  # 根 package.json 的 packageManager
 scene(
     id="p01", segment="开篇", layout="lesson-cover",
     label="接手大项目，还能边聊边改吗", title="大项目，还能边聊边改吗？",
-    lead="这一章不再从零写项目，而是接手开源工具 JSON Crack，给它加上对比功能。",
+    lead="接手开源工具 JSON Crack，给它加上 JSON 对比功能。",
     html=(
         chapter_map(1) +
         '<div class="ch4-split" style="--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px">'
@@ -69,7 +69,7 @@ scene(
 scene(
     id="p02", segment="固定起点",
     label="先拿到同一版代码", title="先拿到同一版代码",
-    lead="这页把上手前的代码版本定死：对照仓库地址、v5.0.0 和完整 commit，确认本地分支和工作区都干净，大家从同一份代码起步。",
+    lead="先对一遍版本号和 commit，确保大家从同一份代码起步。",
     html=(
         '<div class="ch4-2col-wide" style="align-items:start">'
         '<div class="p-matrix" data-reveal="0" style="grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)">'
@@ -106,7 +106,7 @@ scene(
 scene(
     id="p03", segment="认识工程", layout="prompt-scene", prompt=PROMPT_A,
     label="先要一份新人简报", title="陌生项目，先让 Agent 给一份带出处的简报",
-    lead="这页列出接手陌生项目时发给 Agent 的第一条请求：只让它读文档和配置，交出一份带出处的简报，先不装依赖也不动代码。",
+    lead="让 Agent 先只读文档和配置，交出一份带出处的项目简报，先不动代码。",
     html=(
         SHORT_PROMPT.format(id="p03") +
         '<div class="demo-notes"><ol class="p-notes">'
@@ -125,7 +125,7 @@ scene(
 scene(
     id="p04", segment="认识工程",
     label="抽查简报的一条依据", title="简报里的话，对得上原文吗？",
-    lead="这页演示怎么抽查 Agent 的简报：挑一条启动命令，顺着它给的出处翻开 README.md 和 package.json，亲眼对一遍。",
+    lead="挑一条启动命令，翻开 README 和 package.json 亲眼对一遍。",
     html=(
         NARROW +
         '<div class="p-walk"><div>'
@@ -157,7 +157,7 @@ scene(
 scene(
     id="p05", segment="认识工程", layout="prompt-scene", prompt=PROMPT_B,
     label="带跑一个最小用例", title="让 Agent 带我们跑起来试一次",
-    lead="这页给出发给 Agent 的第二条请求：让它照仓库说明带我们跑起项目、试一段简单 JSON，说清哪些真跑通了、卡住别乱改。",
+    lead="让 Agent 照说明把项目跑起来、试一段简单 JSON，卡住先问别乱改。",
     html=(
         SHORT_PROMPT.format(id="p05") +
         '<div class="demo-notes"><ol class="p-notes">'
@@ -185,7 +185,7 @@ scene(
 scene(
     id="p06", segment="认识工程",
     label="这次实际走到了哪一步", title="这次实际走到了哪一步？",
-    lead="这页说明怎么确认项目真跑起来了：分清 Agent 只是给建议还是真测过，再自己在终端起服务、进浏览器粘一段 JSON 看图。",
+    lead="分清 Agent 只是给建议还是真测过，再自己起服务进浏览器看图验证。",
     html=(
         '<div class="ch4-2col" style="--cols:minmax(0,1fr) minmax(0,1.12fr);align-items:start">'
         '<div class="ch4-stack"><div class="p-code" data-reveal="2"><div class="p-code-head"><span>示例 JSON</span><span>粘进左侧编辑器</span></div>'
@@ -219,7 +219,7 @@ scene(
 scene(
     id="p07", segment="新增需求",
     label="初始需求", title="需求一句话，够不够直接动手？",
-    lead="这页拆解这一章要加的 JSON Diff 需求：一句话听着挺清楚，但谁来用、什么算不同、怎么判对错、代码怎么改都没定，还不能直接开工。",
+    lead="需求一句话很清楚，但四个关键问题没定，还不能直接写代码。",
     html=(
         f'<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px"><span class="p-tag" data-role="us">初始需求</span>'
         f'<h3 style="font-size:26px;margin:6px 0 0">“{REQUIREMENT}”</h3></div>'
@@ -237,7 +237,7 @@ scene(
 scene(
     id="p08", segment="新增需求",
     label="长 Prompt 能当规格吗", title="把 Prompt 写到三千字，直接干行不行？",
-    lead="这页解释为什么不能靠一条超长 Prompt 硬写：字多不等于想透了，聊久了规矩还会被挤掉，得把定好的事写成独立文档，这就是 SDD。",
+    lead="超长 Prompt 字多不等于想透了，聊久了规矩还会被挤掉，得写成独立文档。",
     html=(
         '<div class="ch4-split ch4-causal" style="--cols:minmax(0,1fr) 114px minmax(0,1.1fr)">'
         '<div class="p-box ch4-causal-card" data-role="us" data-reveal="0">'
@@ -266,7 +266,7 @@ scene(
 scene(
     id="p09", segment="五层规格",
     label="五层规格", title="把大需求拆成五份文档，各管一件事",
-    lead="这页一览 SDD 的五份文档：Brief、Spec、Acceptance、Plan 和 Tasks 各管一件事，查出问题按原因回到对应那份改。",
+    lead="把大需求拆成五份文档，从需求、规矩、验收到计划和任务，各管一件事。",
     html=anchor(ANCHOR, reveal_each=True, loops=True, loop_reveal=5),
     steps=["Brief", "Spec", "Acceptance", "Plan", "Tasks", "两条返回回路"],
 )
@@ -274,7 +274,7 @@ scene(
 scene(
     id="p10", segment="五层规格",
     label="对应与返回", title="五份文档写好了，怎么串起来？",
-    lead="这页讲五份文档怎么连成一条线：靠编号把规则、验收例子和任务一一对上，并且画清界线——Spec 只写界面效果，Plan 才写代码改法。",
+    lead="靠编号串起规则、验收和任务：Spec 写界面效果，Plan 写代码改法。",
     html=(
         '<div class="ch4-trace-chain" style="--n:3" data-reveal="0">'
         '<div class="p-box ch4-trace-step" data-role="us"><div><div class="ch4-trace-head"><span class="ch4-trace-id">1 · Spec</span></div><h3>定行为规则</h3><p>给每条规则编个号</p></div><span class="ch4-trace-file">SPEC.md</span></div>'
@@ -293,7 +293,7 @@ scene(
 scene(
     id="p11", segment="自检与交接",
     label="三个问题放哪一层", title="这三个问题，该放进哪份文档？",
-    lead="这页拿三个具体问题练手分工：问谁要用归 Brief，问键换序算不算变归 Spec，问先改哪个文件归 Plan。",
+    lead="用三个问题练分工：谁要用写 Brief，界面规矩写 Spec，改哪里写 Plan。",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先自己判断，再往下看</span>'
         + q3_cards([
@@ -308,7 +308,7 @@ scene(
 scene(
     id="p12", segment="自检与交接",
     label="小结", title="这一节我们留下了什么",
-    lead="这页收尾 4.1：总结对齐代码、跑通项目和理清五份文档分工这几项成果，记住动手前先问清楚正在定什么事。",
+    lead="拿齐同一版代码、跑通项目、理清五份文档分工，动手前先问清在定什么。",
     html=sketch_recap(
         "一个习惯", "KEY",
         ["先问在定什么事", "再写进对应文档"],

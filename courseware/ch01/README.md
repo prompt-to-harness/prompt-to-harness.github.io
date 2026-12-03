@@ -14,7 +14,7 @@ python3 tools/serve-courseware.py
 
 | 小节 | 演示 |
 | --- | --- |
-| 1.1 第一次 AI 协作闭环 | [打开](lessons/01-environment/index.html) |
+| 1.1 第一次让 AI 改代码 | [打开](lessons/01-environment/index.html) |
 | 1.2 Agent 执行机制与 AI 协作基础 | [打开](lessons/02-agent/index.html) |
 | 1.3 工具使用与权限 | [打开](lessons/03-tools/index.html) |
 | 1.4 写清个人主页的需求 | [打开](lessons/04-prompt/index.html) |

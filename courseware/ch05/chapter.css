@@ -2201,6 +2201,510 @@ body[data-mode="slides"] #p21.lesson-cover .scene-content {
   color: #243042;
 }
 
+/* ---------- 5.1–5.2 强逻辑步进动效与分步组件 ---------- */
+@keyframes ch5-flow-draw-kf {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ch5-flow-march-kf {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ch5-stamp-drop-kf {
+  0% { opacity: 0; transform: scale(1.26) rotate(-5deg); }
+  70% { opacity: 1; transform: scale(0.96) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes ch5-meter-grow-kf {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.ch5-flow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .ch5-flow-line {
+  stroke-dashoffset: 1;
+  animation: ch5-flow-draw-kf 0.55s cubic-bezier(0.22, 0.8, 0.36, 1) var(--delay, 0.08s) forwards;
+}
+
+.ch5-flow-pulse {
+  stroke-dasharray: 7 5;
+}
+
+body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .ch5-flow-pulse {
+  animation: ch5-flow-march-kf 1.8s linear infinite;
+}
+
+.ch5-stamp-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .ch5-stamp-drop {
+  opacity: 0;
+  animation: ch5-stamp-drop-kf 0.38s cubic-bezier(0.2, 1.25, 0.4, 1) var(--delay, 0.14s) forwards;
+}
+
+.ch5-meter-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .ch5-meter-fill {
+  transform: scaleX(0);
+  animation: ch5-meter-grow-kf 0.6s cubic-bezier(0.22, 0.85, 0.36, 1) var(--delay, 0.1s) forwards;
+}
+
+.ch5-flow-svg {
+  width: 36px;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+
+.ch5-flow-svg.is-vert {
+  width: 22px;
+  height: 30px;
+}
+
+/* 三层递进阶梯（p04） */
+.ch5-tier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ch5-tier-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 11px 16px;
+}
+
+.ch5-tier-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.2px solid var(--c, #243042);
+  border-radius: 13px 10px 14px 11px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-tier-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ch5-tier-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c, #243042);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 700 17px/1 var(--p-mono);
+  flex: none;
+}
+
+.ch5-tier-badge h3 {
+  margin: 0;
+  font: 400 22px/1.2 var(--p-title);
+  color: var(--ct, #243042);
+}
+
+.ch5-tier-badge small {
+  display: block;
+  font-size: 14.5px;
+  color: #4A5260;
+  margin-top: 2px;
+}
+
+.ch5-tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.ch5-tier-chip {
+  background: #FFFDF7;
+  border: 1.5px solid #B9B3A6;
+  border-left: 4px solid var(--c, #243042);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 16.5px;
+  line-height: 1.32;
+  color: #18202B;
+}
+
+.ch5-tier-chip code {
+  font-family: var(--p-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ct, #243042);
+  margin-right: 6px;
+}
+
+/* 5.1 p05 & 5.2 p15 步骤标牌与下方双卡流 */
+.ch5-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--c, #243042);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ch5-p05-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ch5-p05-join {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch5-short-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch5-short-list li {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 12px;
+  background: #FFFDF7;
+  border: 1.5px solid #D5D0C4;
+  border-left: 4px solid var(--c, #243042);
+  border-radius: 8px;
+  font-size: 15.5px;
+  line-height: 1.36;
+  color: #18202B;
+}
+
+.ch5-short-list li b {
+  color: var(--ct, #243042);
+  font-weight: 700;
+}
+
+.ch5-short-list li code {
+  font-family: var(--p-mono);
+  font-size: 14px;
+  background: rgba(36, 48, 66, 0.06);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* 三步横向实操动线（p06 / p16） */
+.ch5-step-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) 36px minmax(0, 1.05fr) 36px minmax(0, 1.08fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ch5-step-card {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ch5-step-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.3px solid var(--c, #243042);
+  border-radius: 14px 11px 15px 10px;
+  background: var(--cl, #FFFDF7);
+  filter: url(#p-rough);
+}
+
+.ch5-step-card.is-dark::before {
+  background: #243042;
+  border-color: #243042;
+}
+
+.ch5-step-card.is-dark,
+.ch5-step-card.is-dark h3,
+.ch5-step-card.is-dark p {
+  color: #fff;
+}
+
+.ch5-step-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ch5-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c, #243042);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 700 15px/1 var(--p-mono);
+  flex: none;
+}
+
+.ch5-step-card.is-dark .ch5-step-num {
+  background: #FFD76A;
+  color: #243042;
+}
+
+.ch5-step-head h3 {
+  margin: 0;
+  font: 400 22px/1.2 var(--p-title);
+  color: var(--ct, #243042);
+}
+
+.ch5-step-card.is-dark .ch5-step-head h3 {
+  color: #FFD76A;
+}
+
+.ch5-step-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ch5-mini-bul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ch5-mini-bul li {
+  font-size: 16.5px;
+  line-height: 1.36;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(36, 48, 66, 0.14);
+}
+
+.ch5-step-card.is-dark .ch5-mini-bul li {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #E7E9EC;
+}
+
+.ch5-step-card.is-dark .ch5-mini-bul code {
+  color: #FFD76A;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* 三步验收流水线（p07 / p17） */
+.ch5-verify-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ch5-verify-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ch5-verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  font: 700 15.5px/1.2 var(--p-body);
+  color: var(--ct, #243042);
+}
+
+.ch5-verify-badge i {
+  font-style: normal;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c, #243042);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--p-mono);
+  font-size: 13.5px;
+}
+
+/* 5.2 p12 / p13 / p14 紧凑清晰布局 */
+.ch5-p12-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) 36px minmax(0, 0.82fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ch5-p12-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ch5-p14-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ch5-p14-sub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* 5.3–5.5 自绘 GIF 展示框与横排步骤 */
+.ch5-gif-frame {
+  max-width: 545px;
+  margin: 0 auto;
+  border: 2px solid #243042;
+  border-radius: 14px;
+  background: #F6F4EE;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(36, 48, 66, 0.08);
+}
+
+.ch5-step-box {
+  background: #FFFDF7;
+  border: 2px solid var(--c, #243042);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ch5-step-box p,
+.ch5-verify-grid.is-3col .ch5-verify-col p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.42;
+}
+
+.ch5-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 16px/1.2 var(--p-body);
+  color: #243042;
+}
+
+.ch5-step-badge i {
+  font-style: normal;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c, #243042);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--p-mono);
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+.ch5-verify-grid.is-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ch5-verify-grid.is-3col .ch5-verify-col {
+  background: #FFFDF7;
+  border: 2px solid var(--c, #243042);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ch5-gif-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ch5-gif-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  font: 700 13.5px/1.35 var(--p-body);
+  color: #3A4659;
+  background: #EFECE4;
+  border-top: 1px dashed #B9B3A6;
+}
+
+.ch5-flow-steps-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.ch5-pending-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px dashed #B06D22;
+  background: #FFF6E6;
+  color: #8A4F10;
+  font: 700 13px/1.3 var(--p-body);
+}
+
+.scene.evidence-scene .p-shot {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch5-flow-line { stroke-dashoffset: 0 !important; animation: none !important; }
+  .ch5-flow-pulse { animation: none !important; }
+  .ch5-stamp-drop { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .ch5-meter-fill { transform: scaleX(1) !important; animation: none !important; }
+}
+
 /* ---------- 窄屏阅读模式（360px 零横向溢出） ---------- */
 @media (max-width: 760px) {
   body[data-mode="scroll"] .ch5-cover-grid,
@@ -2212,8 +2716,26 @@ body[data-mode="slides"] #p21.lesson-cover .scene-content {
   body[data-mode="scroll"] .ch5-compact-grid,
   body[data-mode="scroll"] .ch5-handoff,
   body[data-mode="scroll"] .ch5-case-grid,
+  body[data-mode="scroll"] .ch5-tier-row,
+  body[data-mode="scroll"] .ch5-p05-flow,
+  body[data-mode="scroll"] .ch5-step-flow,
+  body[data-mode="scroll"] .ch5-verify-grid,
+  body[data-mode="scroll"] .ch5-p12-grid,
+  body[data-mode="scroll"] .ch5-p12-pair,
+  body[data-mode="scroll"] .ch5-p14-grid,
+  body[data-mode="scroll"] .ch5-p14-sub,
+  body[data-mode="scroll"] .ch5-flow-steps-3,
+  body[data-mode="scroll"] .ch5-short-list li,
   body[data-mode="scroll"] .ch5-2col {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body[data-mode="scroll"] .ch5-p05-join svg,
+  body[data-mode="scroll"] .ch5-step-arr svg,
+  body[data-mode="scroll"] .ch5-flow-steps-3 > .ch5-flow-svg,
+  body[data-mode="scroll"] .ch5-p12-grid > div > .ch5-flow-svg {
+    transform: rotate(90deg);
+    margin: 2px auto;
   }
 
   body[data-mode="scroll"] .ch5-limit-bar {

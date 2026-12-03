@@ -31,7 +31,7 @@ lesson = Lesson(
 scene = lesson.scene
 
 TASKS = [
-    ("us", "TASK-01", "差异模型", "按路径对齐，算状态、总数和父级提醒", "固定素材跑纯逻辑"),
+    ("us", "TASK-01", "差异模型", "按路径对齐，算状态、总数和父级提醒", "测试案例跑纯逻辑"),
     ("ctx", "TASK-02", "合并图映射", "接到现有图，留着 removed 和必要祖先", "图数据能表达状态与筛选"),
     ("tool", "TASK-03", "双输入与报错", "接 Before/After、单侧报错和上次有效结果", "正常比对、报错与恢复"),
     ("ok", "TASK-04", "摘要筛选验收", "接摘要、只看变化、非纯色和整体验收", "全套验收 + 老功能回归"),
@@ -74,13 +74,13 @@ scene(
     layout="lesson-cover",
     label="都定清楚了，为什么不一次写完",
     title="为什么不一次写完？",
-    lead="这一节定好代码怎么改、拆成能一步步检查的小任务，写出 Plan 和 Tasks。",
+    lead="定好代码改法、拆成能一步步检查的小任务，写出 Plan 和 Tasks。",
     html=cover_handoff(
         5,
         lit=("Plan",),
         done=("Brief", "Spec", "Acceptance"),
         prev_tag="4.4 接过来",
-        prev_title="规矩、验收与固定素材",
+        prev_title="规矩、验收与测试案例",
         prev_desc="打开自己的 <code>SPEC.md</code>、<code>ACCEPTANCE.md</code> 和 <code>docs/specs/fixtures/</code>",
         next_tag="4.5 要产出",
         deliverables=[
@@ -99,7 +99,7 @@ scene(
     segment="为什么写计划",
     label="为什么不能拼成一个长请求",
     title="规矩都齐了，干嘛不拼成一个长请求直接写？",
-    lead="这页解释为什么不把整个功能塞进一条长请求一次写完：改动面太大容易丢规矩、难定位，先定方案再拆小任务才能做一块验一块。",
+    lead="把整个功能塞进一条长请求太容易丢规矩，先定方案再拆小任务才稳。",
     html=(
         '<div class="ch4-split">'
         '<div class="p-box" data-role="gate" data-reveal="0" style="padding:14px 18px">'
@@ -127,7 +127,7 @@ scene(
     segment="为什么写计划",
     label="两种改法，该怎么选",
     title="两种改法，选哪一种？",
-    lead="这页对比两种代码改法：在界面里边算边画太容易互相牵连，课程选「先算差异模型、再映射到现有图」，方便先用素材验清纯逻辑。",
+    lead="比起界面里边算边画，选「先算差异模型再画图」，方便先用测试案例验纯逻辑。",
     html=(
         '<div class="ch4-2col" data-reveal="0">'
         '<div class="p-box is-dashed ch4-opt" data-role="gate">'
@@ -143,10 +143,10 @@ scene(
         '<span class="ch4-pipe-node is-good">差异模型</span><span class="ch4-pipe-arr">→</span>'
         '<span class="ch4-pipe-node is-good">合并图映射</span><span class="ch4-pipe-arr">→</span>'
         '<span class="ch4-pipe-node">现有图</span></div>'
-        '<div class="ch4-opt-meta"><span><b>验证</b> 纯逻辑先跑素材</span><span><b>好处</b> 算对了再往图上接</span></div></div></div>'
+        '<div class="ch4-opt-meta"><span><b>验证</b> 纯逻辑先跑测试案例</span><span><b>好处</b> 算对了再往图上接</span></div></div></div>'
         '<div class="p-box is-soft ch4-verdict-box" data-role="us" data-reveal="1">'
         '<span class="p-tag" data-role="us">课程选择</span>'
-        "<p><b>先拿固定素材验清「算得对不对」，再往现有图上接</b>——这是对照源码后的选择，路径和命令有源码依据再进 Plan</p></div>"
+        "<p><b>先拿测试案例验清「算得对不对」，再往现有图上接</b>——这是对照源码后的选择，路径和命令有源码依据再进 Plan</p></div>"
         '<div class="p-bar" data-reveal="2"><code>PLAN.md</code> 记方案、取舍、影响范围、风险和回退：换改法更新 <b>Plan</b>；改规矩回 <b>Spec</b>；没定的留给人</div>'
     ),
     steps=["两种改法", "课程倾向", "Plan 写什么"],
@@ -159,7 +159,7 @@ scene(
     segment="拆成四项任务",
     label="怎样拆成可检查的任务",
     title="怎么把方案拆成四个能检查的小任务？",
-    lead="这页把方案按先后依赖拆成四项小任务：从差异模型、合并图映射、双输入报错到摘要筛选验收，每做完一块都有明确验法。",
+    lead="按先后顺序拆成四个小任务：差异模型、合并图、双输入报错和整体验收。",
     html=(
         layer_strip(lit=("Tasks",), done=("Brief", "Spec", "Acceptance", "Plan"), compact=True, reveal=0)
         + '<div class="ch4-task-chain" data-reveal="1">'
@@ -181,7 +181,7 @@ scene(
     segment="拆成四项任务",
     label="一条规则怎样走到任务",
     title="一条规矩，是怎么一路走到任务的？",
-    lead="这页拿「忽略对象键顺序」从头串到尾：看一条规矩怎么靠编号连到验收例子，再落到模型任务和整体验收里。",
+    lead="拿「忽略对象键顺序」从头串一遍，看规矩怎么靠编号连到验收和任务。",
     html=(
         '<div class="ch4-rule-banner" data-reveal="0">'
         "<span>示例追踪规矩：<b>忽略对象键顺序</b></span>"
@@ -193,11 +193,11 @@ scene(
         '<span class="ch4-trace-file">SPEC.md</span></div>'
         '<div class="ch4-trace-step" data-role="tool" data-reveal="0">'
         '<div><div class="ch4-trace-head"><span class="ch4-trace-id">2 · AC-*</span></div>'
-        "<h3>验收配例子</h3><p>固定换序素材，预期 0 差异</p></div>"
+        "<h3>验收配例子</h3><p>换序测试案例，预期 0 差异</p></div>"
         '<span class="ch4-trace-file">ACCEPTANCE.md + fixtures/</span></div>'
         '<div class="ch4-trace-step" data-role="us" data-reveal="1">'
         '<div><div class="ch4-trace-head"><span class="ch4-trace-id">3 · TASK-01</span></div>'
-        "<h3>差异模型先验</h3><p>纯逻辑先跑通这组固定素材</p></div>"
+        "<h3>差异模型先验</h3><p>纯逻辑先跑通这组测试案例</p></div>"
         '<span class="ch4-trace-file">TASKS.md · 模型任务</span></div>'
         '<div class="ch4-trace-step" data-role="ok" data-reveal="1">'
         '<div><div class="ch4-trace-head"><span class="ch4-trace-id">4 · TASK-04</span></div>'
@@ -213,7 +213,7 @@ scene(
     segment="拆成四项任务",
     label="模型案例通过了就算完成吗",
     title="差异模型的例子全过了，能算整个功能完成吗？",
-    lead="这页借一道小判断强调分段验收的边界：差异模型测试全过只算第一项任务完工，后面三项和老功能回归都得逐项验完。",
+    lead="差异模型全过只算第一个任务完工，后面三项和老功能有没有坏还得逐项查。",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先自己判断，再看参考结论</span>'
         '<div class="ch4-judge-grid">'
@@ -244,11 +244,11 @@ scene(
     segment="起草与审查",
     label="让 Agent 起草计划和任务",
     title="让 Agent 起草 Plan 和 Tasks",
-    lead="这页列出起草 Plan 和 Tasks 的请求要点：拿着前面三份文档，让 Agent 先查清楚改动影响、比对两种改法，再写出计划和任务清单，生产代码一行不动。",
+    lead="先让 Agent 查改动、比做法，再写出 Plan 和 Tasks，不动代码。",
     html=spec_delegation(
         inputs=[
             ("SPEC.md", "已批准的行为规矩"),
-            ("ACCEPTANCE.md + fixtures/", "已手算的例子与固定素材"),
+            ("ACCEPTANCE.md + fixtures/", "已手算的验收与测试案例"),
             ("BRIEF.md · 已核实约束", "4.2 查实的仓库事实"),
         ],
         inputs_note="不重复走一遍 4.2 的源码导览",
@@ -284,7 +284,7 @@ scene(
     repro=repro(
         [
             ("在基线副本根目录发送，保留已有的 docs/specs/（不要清空）。打开已审过的 Spec、Acceptance，以及 Brief 里已核实的仓库事实，组织起草请求。", None),
-            ("先核对该实施的影响面，再比较两种改法，然后起草 PLAN.md 和 TASKS.md，并补全对应关系。只写规格，不改生产代码，也不要改已经审过的 Brief、Spec、Acceptance 和固定素材。", None),
+            ("先核对该实施的影响面，再比较两种改法，然后起草 PLAN.md 和 TASKS.md，并补全对应关系。只写规格，不改生产代码，也不要改已经审过的 Brief、Spec、Acceptance 和测试案例。", None),
             ("打开得到的 PLAN.md 和 TASKS.md，按下一页的观察点抽查。", None),
         ],
         note="请求措辞和编号会因自己的文档不同而变化；没定的行为仍需人决定。",
@@ -297,7 +297,7 @@ scene(
     segment="起草与审查",
     label="计划和任务审什么",
     title="计划和任务写好了，怎么审？怎么交？",
-    lead="这页讲怎么审和交 Plan 与 Tasks：打开正文抽查改法依据、任务依赖和对应表，确认没碰生产代码后，把五份文档一起提交。",
+    lead="抽查计划依据、任务先后和对应表，确认没改代码后一起提交。",
     html=review_board(
         doc_tag="打开实际文件对照",
         docs=[
@@ -328,7 +328,7 @@ scene(
             ("再抽查四项任务的依赖、验证和完成标准，并抽一条已批准需求，看能不能走到对应的案例和任务。", None),
             ("审出问题时，指出实际内容和依据，请 Agent 修改后再回看。没有问题时继续核对，不必编造修改。审完运行 git status，确认后由人提交规格文档，不要让 Agent 先提交。", "git status --short --untracked-files=all"),
         ],
-        note="实际问题和编号可能不同；没有审出问题时也不必编造修改。本节提交只含规格和素材，不改生产代码。",
+        note="实际问题和编号可能不同；没有审出问题时也不必编造修改。本节提交只含规格和测试案例，不改生产代码。",
         label="跟做：审查并提交规格基线",
     ),
 )
@@ -340,12 +340,12 @@ scene(
     segment="自检与交接",
     label="哪段能当实施计划",
     title="这两段话，哪段能当实施计划？",
-    lead="这页对比两段计划写法：光说「全部做完照验收测」没法下手，写清改法、任务边界、验法和检查点的，才算能执行的实施计划。",
+    lead="光说「做完照验收测」没法下手，写清怎么改、做到哪和怎么查才算计划。",
     html=(
         quiz_cards(
             "“把 JSON Diff 全部实现完，对照验收就行。”",
             "没说清怎么改、改哪里、怎么分段验和回退，没法按任务检查",
-            "“先做差异模型，再映射到现有图；四项任务按依赖验证：模型先跑固定素材；映射留着 removed 与必要祖先；双输入处理单侧报错并保留上次结果；摘要、筛选与老功能通过整体验收。”",
+            "“先做差异模型，再映射到现有图；四项任务按依赖验证：模型先跑测试案例；映射留着 removed 与必要祖先；双输入处理单侧报错并保留上次结果；摘要、筛选与老功能通过整体验收。”",
             '方案、范围、任务边界和验证全清楚，能检查也能留检查点 · <a href="#p51">回看改法</a> · <a href="#p52">回看拆任务</a>',
             right=2,
             stamps=("✗ 不能当计划", "✓ 能当计划"),
@@ -361,7 +361,7 @@ scene(
     segment="自检与交接",
     label="小结",
     title="这一节我们留下了什么",
-    lead="这页给 4.1 到 4.5 收尾：五份规格文档已经定版提交、代码一行没动，下一章就可以拿着任务清单从 TASK-01 正式开工。",
+    lead="五份文档审完提交、代码一行没动，下一章从 TASK-01 正式开工。",
     html=sketch_recap(
         "核心判断",
         "回答开篇",

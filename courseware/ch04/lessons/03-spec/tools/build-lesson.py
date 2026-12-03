@@ -128,7 +128,7 @@ def verdict(tag, role, title, note):
 scene(
     id="p26", segment="开篇", layout="lesson-cover",
     label="如何解决 Brief 遗留问题，并确定行为规范？", title="如何解决 Brief 遗留问题，并确定行为规范？",
-    lead="这一节看清同一句需求的不同做法，由人拍板定下规矩，写出第二份文档 Spec。",
+    lead="看清同一句需求的不同做法，由人拍板定规矩，写出第二份文档 Spec。",
     html=cover_handoff(
         now=3, lit=("Spec",), done=("Brief",),
         prev_tag="4.2 接过来", prev_title="Brief 和待定问题",
@@ -146,7 +146,7 @@ scene(
 scene(
     id="p27", segment="开篇",
     label="Open 问题里还剩什么", title="打开 Brief，Open 问题里还剩什么？",
-    lead="这页说明怎么看 Brief 里的 Open 问题：先分清它会怎样影响界面结果、有哪些依据，再记住 Agent 的建议只能参考，拍板得由人来做。",
+    lead="翻开 Brief 里的待定问题，看清对界面的影响，Agent 的建议只当参考。",
     html=(
         '<div class="ch4-2col">'
         '<div class="p-box" data-role="ctx" data-reveal="0"><span class="p-tag" data-role="ctx">1 · 先看问题和依据</span>'
@@ -171,7 +171,7 @@ scene(
 scene(
     id="p28", segment="几种结果",
     label="键换序与类型变化", title="键换了顺序、1 变成 \"1\"，算不算变？",
-    lead="这页用两组小 JSON 摆出两个分歧：对象键换顺序算不算改、数字 1 变成字符串 \"1\" 算不算变，不同理解会做出截然不同的结果。",
+    lead="用两组小 JSON 摆出分歧：键换顺序算不算改、1 变成 \"1\" 算不算变。",
     html=(
         '<div class="ch4-split" style="grid-template-columns:minmax(0,0.94fr) 28px minmax(0,1.22fr);gap:10px 12px;align-items:center">'
         '<div class="ch4-2col" data-reveal="0" style="gap:8px">'
@@ -195,7 +195,7 @@ scene(
 scene(
     id="p29", segment="几种结果",
     label="数组插入", title="数组开头插一项，后面怎么对上？",
-    lead="这页拿数组开头插一项做对比：按位置硬对会算出 3 处差异，先认出同一个元素再对齐只算 1 处，选哪种必须由人定死。",
+    lead="数组开头插一项，按位置比算 3 处、按内容配对算 1 处，必须由人定死。",
     html=(
         '<div class="ch4-split" style="--cols:minmax(0,0.78fr) minmax(0,1.08fr) minmax(0,1.08fr);gap:16px;align-items:start">'
         '<div data-reveal="0" style="display:flex;flex-direction:column;gap:10px">'
@@ -217,7 +217,7 @@ scene(
 scene(
     id="p30", segment="几种结果",
     label="为什么还会跑偏", title="要求写得挺细，为什么还是会跑偏？",
-    lead="这页点破需求写细了还是会跑偏的原因：只要规则留着空白，不同开发者和 Agent 都会按自己的习惯补上，必须先把分歧拍板写死。",
+    lead="需求留着空白，不同开发者和 Agent 就会各按习惯补上，必须先把分歧拍板。",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 18px">'
         '<span class="p-tag" data-role="us">需求原文</span>'
@@ -237,7 +237,7 @@ scene(
 scene(
     id="p31", segment="人来决定",
     label="课程怎么定", title="三个核心问题，课程这样拍板",
-    lead="这页直接给出三个核心问题的拍板和代价：忽略对象键顺序、数组按索引逐项比、值或类型变了都记为 changed。",
+    lead="拍板三条规矩：不看键的顺序、数组按位置比、值或类型变了都算改动。",
     html=(
         '<div class="p-qlist" style="gap:10px">'
         + "".join(
@@ -267,7 +267,7 @@ TREE_MERGED = (
 scene(
     id="p32", segment="人来决定",
     label="删掉的字段画在哪", title="删掉的字段，画在哪？",
-    lead="这页解决删掉的字段画在哪：只画 After 会直接丢掉删除项，所以改成一张合并图，留下 removed 节点，并给父节点挂提醒标记但不算进总数。",
+    lead="改成合并图，留下删掉的字段，再给父节点挂提醒标记，但不算进总数。",
     html=(
         '<div class="ch4-split" style="--cols:minmax(0,0.88fr) minmax(0,0.74fr) minmax(0,1.32fr);gap:14px;align-items:start">'
         '<div data-reveal="0" style="display:flex;flex-direction:column;gap:8px">'
@@ -285,7 +285,7 @@ scene(
 scene(
     id="p33", segment="人来决定",
     label="其余行为", title="计数、筛选、出错和上限，怎么定？",
-    lead="这页把剩下的日常规则一次定齐：怎么算总数、只看变化怎么筛、null 和输错怎么处理、节点上限和纯本地运行怎么守。",
+    lead="把计数、筛选、null、报错、节点上限和纯本地运行这些日常规矩一次定齐。",
     html=(
         '<div class="ch4-rule-groups">'
         + "".join(
@@ -308,7 +308,7 @@ scene(
 scene(
     id="p34", segment="写成 Spec",
     label="Spec 里写什么", title="拍完板，Spec 里到底写什么？",
-    lead="这页画清 Spec 的内容边界：只写用户能看见的效果，不写代码怎么改，并且每条规则都要配上编号、状态和来源。",
+    lead="Spec 只写界面效果，不写代码改法，每条规则配齐编号、状态和来源。",
     html=(
         '<div class="ch4-split" style="--cols:minmax(0,1fr) 52px minmax(0,1fr)">'
         '<div class="p-box" data-role="us" data-reveal="0"><span class="p-tag" data-role="us">进 Spec · 用户能看到的效果</span>'
@@ -329,7 +329,7 @@ scene(
 scene(
     id="p35", segment="写成 Spec",
     label="让 Agent 起草 Spec", title="让 Agent 起草第二份文档：Spec",
-    lead="这页说明起草 Spec 的请求要点：把 Brief 和刚拍板的决定清单交给 Agent，要求每条规则带编号、状态和来源，写清 Open 问题去向，不碰代码。",
+    lead="照 Brief 文档和拍板清单让 Agent 起草 SPEC.md，不碰代码。",
     html=spec_delegation(
         inputs=[("docs/specs/BRIEF.md", "已审过的问题与依据"), ("课程决定清单", "含键序、数组、类型与 null 规则")],
         inputs_note="把已拍板的决定逐条写进请求；还没定的标待定",
@@ -371,7 +371,7 @@ scene(
 scene(
     id="p36", segment="写成 Spec",
     label="Spec 审什么", title="Spec 写好了，怎么审？",
-    lead="这页列出审 Spec 的三项重点：查 Open 问题是否都有去处、规则里有没有混进代码改法、状态是不是和拍板一致，最后核对只改了文档。",
+    lead="审 SPEC.md 查三点：问题去向、别混进代码写法、状态和拍板一致。",
     html=review_board(
         doc_tag="docs/specs/SPEC.md（重点审三件事）",
         docs=[
@@ -409,7 +409,7 @@ scene(
 scene(
     id="p37", segment="自检与交接",
     label="哪条该留在 Spec", title="这两条，哪条该留在 Spec？",
-    lead="这页拿两条规则练手画界线：说界面效果的「类型不同记为 changed」留在 Spec，说组件和函数怎么调的留给 Plan。",
+    lead="分清两份文档的界线：界面效果留在 Spec，代码怎么写挪去 Plan。",
     html=quiz_cards(
         "“两个值类型不同，标记为 changed”",
         "<b>留在 Spec</b>：用户在图上就能看见，也能拿一组输入对出来",
@@ -426,7 +426,7 @@ scene(
 scene(
     id="p38", segment="自检与交接",
     label="小结", title="这一节我们留下了什么",
-    lead="这页收尾 4.3：盘点审过的 SPEC.md 和 Open 问题去向，总结先看清分歧和代价、再由人拍板写规矩的习惯。",
+    lead="拿到审过的 SPEC.md 和问题去向，记住先看清做法和代价再由人拍板。",
     html=sketch_recap(
         "一个习惯", "KEY",
         ["先看几种做法", "看清代价拍板", "写成编号规矩"],

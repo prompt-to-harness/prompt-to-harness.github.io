@@ -11,9 +11,11 @@ from lessonkit import (  # noqa: E402
     code_lines,
     cover_handoff,
     diff_arch,
+    flow_arrow_svg,
     json_card,
     pop,
     repro,
+    short_prompt_list,
     sketch_recap,
     teach,
 )
@@ -22,11 +24,11 @@ lesson = Lesson(
     __file__,
     "5.1",
     "规格写好了，怎么知道第一个任务做对了",
-    summary="先用 13 组固定素材完成并核对差异模型，再倒带复盘单任务三招基本功：发短指令指文件、建报错回路让 AI 自修、人定答案加故意改坏验真",
+    summary="先用 13 组固定例子做完并验对纯数据差异计算，再复盘单任务三招基本功：发短指令指文件、建报错回路让 AI 自修、人定答案加故意改坏验真",
     prep=[
-        "在教学副本 jsoncrack.com 核对当前位于第 4 章提交的规格基线（course/ch04-baseline），git status --short 为空，并清理 .gitignore 忽略的编译残留（如 pnpm --filter jsoncrack-react clean）",
+        "在教学副本 jsoncrack.com 核对当前停在第 4 章交卷的 course/ch04-baseline 分支，git status --short 为空，并清掉残留编译产物（pnpm --filter jsoncrack-react clean）",
         "编辑器预先打开 docs/specs/TASKS.md（TASK-01）、SPEC.md、ACCEPTANCE.md、PLAN.md 与 docs/specs/fixtures/index.json",
-        "确认终端 Node.js 版本可直接执行 packages/jsoncrack-react/scripts/check-diff.ts（Node 22.6+，推荐 Node 24+）",
+        "确认终端 Node.js 版本可直接运行 packages/jsoncrack-react/scripts/check-diff.ts（Node 22.6+，推荐 Node 24+）",
     ],
 )
 scene = lesson.scene
@@ -45,19 +47,6 @@ KEY_ORDER_AFTER = [
     '  "age": 20,',
     '  "name": "Lin"',
     "}",
-]
-
-FIXTURE_CARDS = [
-    ("ctx", "c01-identical", "完全一致 → 0 处差异"),
-    ("ctx", "c02-key-order", "对象键换序 → 0 处差异"),
-    ("us", "c03 · c04 嵌套与混合", "nested / crud 增删改 → 3 处"),
-    ("us", "c09-array-index", "[10,20] → [5,10,20] → 3 处"),
-]
-
-FIXTURE_CARDS_ROW2 = [
-    ("tool", "c10-type-change", '1 → "1" 记 changed → 1 处'),
-    ("tool", "c05~c08 子树整增删", "对象 / 数组子树仅根计 → 1 处"),
-    ("ok", "c11~c13 null 等价", "null 视同路径不存在（REQ-003）"),
 ]
 
 PROMPT_P06_TASK01 = """请阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§1（TASK-01）、§5（Draft 边界）和 §6（非目标），并按 §1「输入」表自行查阅关联的 SPEC.md、ACCEPTANCE.md、PLAN.md、fixtures/README.md 与 index.json。
@@ -139,188 +128,284 @@ scene(
     id="p01",
     segment="开篇",
     layout="lesson-cover",
-    label="规格写好了，怎么知道第一个任务做对了",
-    title="怎么知道第一个任务做对了？",
-    lead="上一章提交了规格基线，生产代码还没有 JSON Diff；这一节先完成并核对第一个任务",
+    label="第一个任务，怎么才算做对了",
+    title="第一个任务怎么才算对？",
+    lead="规格和例子都齐了，先动手做完并验对第一个任务",
     html=cover_handoff(
         1,
-        "第 4 章已就位",
-        "已提交的五层规格与 20 组固定素材",
-        "<code>docs/specs/</code> 与 <code>fixtures/</code> 已入库，生产代码尚未改动",
-        "5.1 完成后留下",
+        "第 4 章已交卷",
+        "写好的五层规格和 20 组例子",
+        "<code>docs/specs/</code> 和 <code>fixtures/</code> 都进了仓库，业务代码还没动",
+        "5.1 做完留下",
         [
-            "纯函数差异模型与不引入 React 的包导出入口",
-            "零依赖 <code>scripts/check-diff.ts</code> 核对 <b>13 组</b>素材通过",
-            "共享包 <code>lint / build</code> 通过与实施记录初稿",
+            "纯算数据的差异函数，外加一个不带 React 的入口",
+            "零依赖脚本 <code>check-diff.ts</code> 跑通 <b>13 组</b>标准答案",
+            "共享包 <code>lint / build</code> 全绿和改动记录",
         ],
     ),
-    steps=["本章位置", "第 4 章已就位", "本节要留下什么"],
+    steps=["本章位置", "第 4 章已交卷", "本节要留下"],
 )
 
 
-# ---------- 可核对的输入 ----------
+# ---------- 看懂考题 ----------
+P02_MATCH_SVG = (
+    '<svg viewBox="0 0 112 184" width="112" height="184" style="display:block" role="img" aria-label="三条交叉连线一一对上两侧的 name、age 和 tags">'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.05s" d="M 4 64 C 42 64, 70 132, 108 132" fill="none" stroke="#5A51D1" stroke-width="2.8" stroke-linecap="round"/>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.18s" d="M 4 98 L 108 98" fill="none" stroke="#0F8A7A" stroke-width="2.8" stroke-linecap="round"/>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.30s" d="M 4 132 C 42 132, 70 64, 108 64" fill="none" stroke="#15803D" stroke-width="2.8" stroke-linecap="round"/>'
+    '<rect x="8" y="4" width="96" height="30" rx="15" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.8"/>'
+    '<text x="56" y="24" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" font-weight="700" fill="#6E6043">只换了顺序</text>'
+    "</svg>"
+)
+
 scene(
     id="p02",
-    segment="可核对的输入",
-    label="这组输入，差异该是多少",
-    title="这组输入，差异该是多少？",
-    lead="先不讲任务步骤，打开 docs/specs/fixtures/c02-key-order.*，按已批准规则判断比较结果。",
+    segment="看懂考题",
+    label="这两份 JSON，算几处差异",
+    title="这两份 JSON，算几处差异？",
+    lead="先不急着动手，拿仓库里 c02 的例子试算一下",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:stretch">'
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch" data-reveal="0">'
-        + json_card("Before", KEY_ORDER_BEFORE, "c02-key-order.before.json")
-        + json_card("After", KEY_ORDER_AFTER, "c02-key-order.after.json")
+        '<div class="ch5-keep-lit" style="display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr) minmax(0,.82fr);gap:12px;align-items:center">'
+        '<div data-reveal="0">'
+        + json_card("Before", KEY_ORDER_BEFORE, "c02-key-order")
         + "</div>"
-        '<div class="p-box" data-role="us" data-reveal="2" style="display:flex;flex-direction:column;justify-content:center;padding:16px 20px">'
-        '<span class="p-tag" data-role="us">请先判断</span>'
-        '<h3 style="font-size:25px;margin:4px 0 8px">按已批准的 Spec，差异数是几？</h3>'
-        '<p style="font-size:19px;color:var(--p-muted)">提示：回想 4.3 对字段顺序的决定</p></div></div>'
-        '<div class="p-bar is-light" data-reveal="1">两份 JSON 的字段集合与值完全一致，只是 <code>name</code>、<code>age</code>、<code>tags</code> 的<b>键顺序</b>调换了</div>'
-        '<div class="p-bar" data-reveal="3">差异数为 <b>0</b>，全部节点为 <code>unchanged</code>，不产生任何增删改（<code>REQ-001</code> · <code>AC-02</code>）</div>'
-        '<p class="source-note">实际素材：docs/specs/fixtures/c02-key-order.before.json / after.json</p>'
+        '<div data-reveal="1">'
+        + P02_MATCH_SVG
+        + "</div>"
+        '<div data-reveal="0">'
+        + json_card("After", KEY_ORDER_AFTER, "c02-key-order")
+        + "</div>"
+        '<div style="display:flex;flex-direction:column;gap:10px;min-width:0">'
+        '<div class="p-box" data-role="us" data-reveal="2" style="padding:14px 18px">'
+        '<span class="p-tag" data-role="us">先算一算</span>'
+        '<h3 style="font-size:24px;margin:2px 0 6px">按第 4 章定好的规则，算几处差异？</h3>'
+        '<p style="font-size:18px;color:var(--p-muted)">提示：字段和值一个都没改，只是排的顺序调换了</p></div>'
+        '<div class="p-box ch5-stamp-drop" data-role="ok" data-reveal="3" style="padding:12px 16px;--delay:0.08s">'
+        '<span class="p-tag" data-role="ok">✓ 0 处差异</span>'
+        '<p style="font-size:19px;font-weight:700;color:#11652F">全部节点都是 <code>unchanged</code></p>'
+        '<p style="font-size:16px;color:#4A5260;margin-top:3px">规则 <code>REQ-001</code> · 案例 <code>AC-02</code></p>'
+        "</div></div></div>"
+        '<p class="source-note">实际例子：docs/specs/fixtures/c02-key-order.before.json / after.json</p>'
     ),
-    steps=["固定输入 Before 与 After", "只是键顺序不同", "先自己判断", "差异数为 0"],
+    steps=["看清左右两份输入", "三个字段都能一一对上", "先自己算一下", "结论：0 处差异"],
+)
+
+P03_TOP_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 1120 108" role="img" aria-label="对象内部换顺序结果不变，左右整份对调后增删方向完全反过来">'
+    "<defs>"
+    '<marker id="ch5-p03-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#15803D"/></marker>'
+    '<marker id="ch5-p03-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    "</defs>"
+    '<g filter="url(#p-rough)">'
+    '<rect x="4" y="6" width="540" height="96" rx="12" fill="#E3F2E6" stroke="#15803D" stroke-width="2.2"/>'
+    '<rect x="576" y="6" width="540" height="96" rx="12" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="24" y="34" style="font-family:var(--p-body)" font-size="18" font-weight="700" fill="#11652F">① 对象里面换顺序</text>'
+    '<rect x="408" y="14" width="118" height="28" rx="14" fill="#15803D"/>'
+    '<text x="467" y="33" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#fff">结果不变 · 0 处</text>'
+    '<text x="24" y="72" style="font-family:var(--p-mono)" font-size="18" fill="#18202B">{"a":1, "b":2}</text>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.1s" d="M 192 66 L 260 66" fill="none" stroke="#15803D" stroke-width="2.8" marker-start="url(#ch5-p03-arr-g)" marker-end="url(#ch5-p03-arr-g)"/>'
+    '<text x="274" y="72" style="font-family:var(--p-mono)" font-size="18" fill="#18202B">{"b":2, "a":1}</text>'
+    '<text x="596" y="34" style="font-family:var(--p-body)" font-size="18" font-weight="700" fill="#A8350F">② 把 Before / After 对调</text>'
+    '<rect x="974" y="14" width="124" height="28" rx="14" fill="#D9481C"/>'
+    '<text x="1036" y="33" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#fff">方向反了，全变</text>'
+    '<text x="596" y="64" style="font-family:var(--p-mono)" font-size="16.5" fill="#18202B">{"x":1} → {}</text>'
+    '<text x="738" y="64" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#A8350F">算删掉 (− removed)</text>'
+    '<text x="596" y="90" style="font-family:var(--p-mono)" font-size="16.5" fill="#18202B">{} → {"x":1}</text>'
+    '<text x="738" y="90" style="font-family:var(--p-body)" font-size="16" font-weight="700" fill="#11652F">反过来算新增 (+ added)</text>'
+    "</svg>"
+)
+
+P03_BOT_LEFT_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 510 170" role="img" aria-label="老解析器用自增序号发编号，换顺序后编号错位制造假差异">'
+    '<g filter="url(#p-rough)">'
+    '<rect x="4" y="4" width="502" height="162" rx="12" fill="#FFFDF7" stroke="#D9481C" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="20" y="30" style="font-family:var(--p-body)" font-size="17" font-weight="700" fill="#A8350F">踩坑写法：直接拿老 parser.ts 的节点编号比</text>'
+    '<rect x="20" y="46" width="166" height="44" rx="8" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.6"/>'
+    '<text x="103" y="73" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">Before: #1 name</text>'
+    '<rect x="20" y="106" width="166" height="44" rx="8" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.6"/>'
+    '<text x="103" y="133" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">After:  #3 name</text>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.15s" d="M 188 68 L 252 96" fill="none" stroke="#D9481C" stroke-width="2.8" stroke-linecap="round"/>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.25s" d="M 188 128 L 252 102" fill="none" stroke="#D9481C" stroke-width="2.8" stroke-linecap="round"/>'
+    '<g class="ch5-stamp-drop" style="--delay:0.35s">'
+    '<rect x="260" y="56" width="228" height="84" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2.2"/>'
+    '<text x="374" y="90" text-anchor="middle" style="font-family:var(--p-body)" font-size="18.5" font-weight="700" fill="#A8350F">✗ #1 ≠ #3 对不上</text>'
+    '<text x="374" y="118" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" fill="#8E2C0C">字段一换序，冒出一堆假差异</text>'
+    "</g></svg>"
+)
+
+P03_BOT_RIGHT_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 510 170" role="img" aria-label="绕开编号，改按 JSON 路径对齐两侧节点">'
+    "<defs>"
+    '<marker id="ch5-p03-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F8A7A"/></marker>'
+    "</defs>"
+    '<g filter="url(#p-rough)">'
+    '<rect x="4" y="4" width="502" height="162" rx="12" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="2.2"/>'
+    "</g>"
+    '<text x="20" y="30" style="font-family:var(--p-body)" font-size="17" font-weight="700" fill="#0B6B5F">正确写法：绕开编号，统一按 JSON 路径对齐</text>'
+    '<rect x="20" y="48" width="184" height="44" rx="8" fill="#FFFDF7" stroke="#0F8A7A" stroke-width="1.8"/>'
+    '<text x="112" y="75" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">Before /user/name</text>'
+    '<rect x="20" y="106" width="184" height="44" rx="8" fill="#FFFDF7" stroke="#0F8A7A" stroke-width="1.8"/>'
+    '<text x="112" y="133" text-anchor="middle" style="font-family:var(--p-mono)" font-size="15.5" font-weight="700" fill="#243042">After  /user/name</text>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.15s" d="M 206 70 L 266 96" fill="none" stroke="#0F8A7A" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-p03-arr-teal)"/>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.25s" d="M 206 128 L 266 102" fill="none" stroke="#0F8A7A" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-p03-arr-teal)"/>'
+    '<g class="ch5-stamp-drop" style="--delay:0.35s">'
+    '<rect x="272" y="56" width="220" height="84" rx="10" fill="#E3F2E6" stroke="#15803D" stroke-width="2.2"/>'
+    '<text x="382" y="90" text-anchor="middle" style="font-family:var(--p-body)" font-size="18.5" font-weight="700" fill="#11652F">✓ 路径直接对齐</text>'
+    '<text x="382" y="118" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" fill="#11652F">怎么换顺序都能找对人</text>'
+    "</g></svg>"
 )
 
 scene(
     id="p03",
-    segment="可核对的输入",
-    label="检查键顺序，还是对调两侧",
-    title="检查键顺序，还是对调两侧？",
-    lead="分清对象内部键换序与对调 Before / After 的区别，并看清为什么不能复用现有解析器的节点 id。",
+    segment="看懂考题",
+    label="换键顺序 ≠ 左右对调，为什么不用老编号",
+    title="换键顺序 ≠ 左右对调，为什么不用老编号？",
+    lead="先分清两种“换顺序”，再看为什么不能直接拿旧解析器的节点编号去比",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:20px" data-reveal="0">'
-        '<div class="p-box" data-role="ctx" style="padding:14px 18px"><div class="p-head"><h3>对象内部键换序</h3><span class="p-tag" data-role="ctx">结果不变</span></div>'
-        '<p style="font-family:var(--p-mono);font-size:18px">{"a":1,"b":2} ↔ {"b":2,"a":1}</p>'
-        '<p style="margin-top:6px">两侧同路径取值相同，差异数恒为 <b>0</b></p></div>'
-        '<div class="p-box" data-role="gate" style="padding:14px 18px"><div class="p-head"><h3>对调 Before 与 After</h3><span class="p-tag" data-role="gate">方向反转</span></div>'
-        '<p style="font-family:var(--p-mono);font-size:18px">{"x":1} → {} 为 removed；反过来是 added</p>'
-        '<p style="margin-top:6px">不能笼统写成「输入顺序不影响结果」</p></div></div>'
-        '<div class="p-pair" style="margin-top:4px">'
-        '<div class="p-box is-soft" data-role="gate" data-reveal="1" style="padding:12px 16px">'
-        '<span class="p-tag" data-role="gate">现有 parser.ts 的风险</span>'
-        '<p style="font-size:19.5px">用自增序号发放节点 <code>id</code>（<code>nodeId++</code>），两次解析同路径也会拿到不同编号</p></div>'
-        '<div class="p-join" data-reveal="2"><span>改用</span><i class="p-arrow"></i></div>'
-        '<div class="p-box" data-role="tool" data-reveal="2" style="padding:12px 16px">'
-        '<span class="p-tag" data-role="tool">差异模型做法</span>'
-        '<p style="font-size:19.5px">绕开节点 <code>id</code>，统一按 <code>/user/name</code> 这样的 <b>JSON 路径</b>对齐两侧</p></div></div>'
+        '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
+        '<div data-reveal="0">'
+        + P03_TOP_SVG
+        + "</div>"
+        '<div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:center">'
+        '<div data-reveal="1">'
+        + P03_BOT_LEFT_SVG
+        + "</div>"
+        '<div data-reveal="2" style="display:flex;justify-content:center">'
+        + flow_arrow_svg("p03-mid", "#0F8A7A", "0.08s", width=36)
+        + "</div>"
+        '<div data-reveal="2">'
+        + P03_BOT_RIGHT_SVG
+        + "</div></div></div>"
     ),
-    steps=["键换序 vs 对调两侧", "parser.ts 自增 id 风险", "按 JSON 路径对齐"],
+    steps=["分清键换顺序和左右对调", "老解析器自增编号会错位", "改按 JSON 路径对齐两侧"],
 )
 
 scene(
     id="p04",
-    segment="可核对的输入",
-    label="除了键换序，模型还要覆盖哪些情况",
-    title="除了键换序，模型还要覆盖哪些情况？",
-    lead="键换序只验证了一条规则；当前基线上 TASK-01 要用 13 组固定素材核对七类比较规则。",
+    segment="看懂考题",
+    label="13 组测试例子，分成哪三批",
+    title="13 组测试例子，分成哪三批？",
+    lead="不用死记编号，按从常见到容易算错的顺序分成三批来看",
     html=(
-        '<div class="ch5-fx-grid" data-reveal="0">'
-        + "".join(
-            f'<div class="ch5-fx-card" data-role="{r}"><code>{n}</code><span>{d}</span></div>'
-            for r, n, d in FIXTURE_CARDS
-        )
-        + "</div>"
-        '<div class="ch5-fx-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" data-reveal="1">'
-        + "".join(
-            f'<div class="ch5-fx-card" data-role="{r}"><code>{n}</code><span>{d}</span></div>'
-            for r, n, d in FIXTURE_CARDS_ROW2
-        )
-        + "</div>"
-        '<div class="p-bar" data-reveal="2">TASK-01 共 <b>13 组素材（c01–c13）</b>，只核对纯函数与无 React 入口；合并图、双输入、超限留后续任务</div>'
-        '<p class="source-note">对应 AC-02、AC-04～AC-13（含 AC-01、AC-03 模型侧），预期直接取自 fixtures/index.json</p>'
+        '<div class="ch5-keep-lit ch5-tier-stack">'
+        '<div class="ch5-tier-row" data-role="ctx" data-reveal="0">'
+        '<div class="ch5-tier-badge"><span class="ch5-tier-num">1</span><div><h3>基础情况</h3><small>先过常规增删改</small></div></div>'
+        '<div class="ch5-tier-chips">'
+        '<div class="ch5-tier-chip" data-role="ctx"><code>c01</code>一模一样 → 0 处</div>'
+        '<div class="ch5-tier-chip" data-role="ctx"><code>c02</code>键换顺序 → 0 处</div>'
+        '<div class="ch5-tier-chip" data-role="ctx"><code>c03 · c04</code>嵌套与增删改混合 → 各 3 处</div>'
+        "</div></div>"
+        '<div class="ch5-tier-row" data-role="gate" data-reveal="1">'
+        '<div class="ch5-tier-badge"><span class="ch5-tier-num">2</span><div><h3>容易算错的坑</h3><small>子树、数组与改类型</small></div></div>'
+        '<div class="ch5-tier-chips">'
+        '<div class="ch5-tier-chip" data-role="gate"><code>c05–c08</code>整块增删只在根部计 1 处</div>'
+        '<div class="ch5-tier-chip" data-role="gate"><code>c09</code>数组按位置比（插一个全错位）</div>'
+        '<div class="ch5-tier-chip" data-role="gate"><code>c10</code><code>1</code> → <code>"1"</code> 改类型算 changed</div>'
+        "</div></div>"
+        '<div class="ch5-tier-row" data-role="ok" data-reveal="2">'
+        '<div class="ch5-tier-badge"><span class="ch5-tier-num">3</span><div><h3>特殊约定 null</h3><small>第 4 章已拍板（REQ-003）</small></div></div>'
+        '<div class="ch5-tier-chips">'
+        '<div class="ch5-tier-chip" data-role="ok"><code>c11–c13</code>字段值为 <code>null</code> 一律视同这个字段不存在</div>'
+        '<div class="ch5-tier-chip" data-role="us"><b>只查纯数据计算：</b>画合并图、网页输入、超限留给后面</div>'
+        "</div></div></div>"
+        '<p class="source-note">对应 AC-02、AC-04～AC-13（含 AC-01、AC-03 的纯数据部分），答案直接取自 fixtures/index.json</p>'
     ),
-    steps=["四类基础与数组比较规则", "三类类型、子树与 null 规则", "13 组素材核对边界"],
+    steps=["第 1 批：常规增删改和换顺序", "第 2 批：整块子树、数组和改类型", "第 3 批：null 约定与本节边界"],
 )
 
 
-# ---------- 本章怎么干活 ----------
+# ---------- 动手前先划边界 ----------
 scene(
     id="p05",
-    segment="本章怎么干活",
-    label="怎样让 Agent 只完成这一个任务",
-    title="怎样让 Agent 只完成这一个任务？",
-    lead="先在全章架构图里锁死修改边界，再明确零依赖校验入口与委托请求要素。",
+    segment="划定边界",
+    label="怎么让 AI 只干这一件事",
+    title="怎么让 AI 只干这一件事？",
+    lead="动手前做好三件事：锁禁区、拆入口、发短指令",
     html=(
-        diff_arch(active="model", reveal=0)
-        + '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch">'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">无 React 入口 + 零依赖脚本</h3><span class="p-tag" data-role="ctx">怎么验</span></div>'
-        '<p style="font-size:18px;line-height:1.4">Node 下跑 <code>scripts/check-diff.ts</code> 对照 <code>index.json</code> 断言 <b>13 组素材</b>，再跑共享包 <code>lint / build</code></p></div>'
-        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 16px">'
-        '<div class="p-head"><h3 style="font-size:21px">请求要素与未决收敛</h3><span class="p-tag" data-role="agent">怎么派</span></div>'
-        '<p style="font-size:18px;line-height:1.4">带齐 <code>TASK-01</code>、禁止改动表与 <code>c01</code>–<code>c13</code>；<code>null</code> 按 <code>REQ-003</code> 视同缺失，<code>REQ-032</code>（<code>1</code> vs <code>1.0</code>）留单一比较点</p></div></div>'
-        '<div class="ch5-foot-dock" data-reveal="2">'
-        '<div class="p-bar is-light" style="font-size:18px;padding:7px 14px">任务级工作方式 5.1 只立一次：定范围 → 派任务 → 零依赖核对 → 查 diff，5.2–5.4 直接沿用</div>'
-        + pop(
-            "TASK-01 Prompt 书写要素（完整短 Prompt 示例见 p06）",
-            "查看请求要素参考",
-            '<div class="ch5-el-grid">'
-            '<div class="ch5-el-card" data-role="ctx">'
-            '<div class="ch5-el-top"><h4>① 规格入口与任务边界</h4><span class="p-chip" data-role="ctx">指准入口</span></div>'
-            '<p><b>写什么：</b>指到 <code>docs/specs/TASKS.md</code>（禁区、TASK-01、Draft、非目标），按输入表自查 <code>SPEC</code> / <code>ACCEPTANCE</code> / <code>PLAN</code> / <code>index.json</code></p>'
-            '<p><b>为什么：</b>规则与 13 组素材已入库，指入口比贴入 32 条规则省上下文，也避免与文档打架</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="us">'
-            '<div class="ch5-el-top"><h4>② 单点任务与改动禁区</h4><span class="p-chip" data-role="us">锁死范围</span></div>'
-            '<p><b>写什么：</b>只做纯逻辑差异模型（<code>src/diff/**</code>、导出入口与脚本），禁改 <code>parser.ts</code>、<code>JSONCrackComponent</code>、<code>components/**</code>、<code>apps/**</code>，不加测试框架</p>'
-            '<p><b>为什么：</b>写清允许面和禁区，防止顺手改现有解析器、破坏主入口或装入新依赖污染基线</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="agent">'
-            '<div class="ch5-el-top"><h4>③ 已定规则与 Draft 留白</h4><span class="p-chip" data-role="agent">区分未决</span></div>'
-            '<p><b>写什么：</b><code>null</code> 按 <code>REQ-003</code> 视同缺失；仍属 Draft 的 <code>REQ-032</code>（<code>1</code> 与 <code>1.0</code>）只留单一可替换比较点，不写死断言</p>'
-            '<p><b>为什么：</b>防止 Agent 替需求负责人拍板固化未决条款，也方便后续规则定稿时单点替换</p>'
-            '</div>'
-            '<div class="ch5-el-card" data-role="gate">'
-            '<div class="ch5-el-top"><h4>④ 源码级工程防坑约束</h4><span class="p-chip" data-role="gate">补齐硬约束</span></div>'
-            '<p><b>写什么：</b>多入口 <code>fileName</code> 互不覆盖且原 <code>"."</code> 入口不变；<code>check-diff.ts</code> 直导产物、仅用原生语法（不用 <code>enum</code>），断言直取 <code>index.json</code> 与 AC</p>'
-            '<p><b>为什么：</b>规格书侧重产品行为，提前写清构建、语法与防自证循环细节可避免首轮返工</p>'
-            '</div>'
-            '<div class="ch5-el-card is-wide" data-role="ok">'
-            '<div class="ch5-el-top"><h4>⑤ 验收命令与回报证据</h4><span class="p-chip" data-role="ok">定死收口</span></div>'
-            '<p><b>写什么：</b>定死命令顺序（共享包 <code>lint</code> → <code>build</code> → <code>node packages/jsoncrack-react/scripts/check-diff.ts</code> 覆 <code>c01</code>–<code>c13</code>），回报 <code>git diff --stat</code>、<code>git status --short --untracked-files=all</code> 与实测输出</p>'
-            '<p><b>为什么：</b>让「已完成」落到可核对的改动清单与终端证据上，直接衔接 <code>p07</code> 核对，而不只看口头总结</p>'
-            '</div>'
-            '</div>'
-            '<p class="ch5-el-foot">以上五项是组织 TASK-01 请求的书写要素，按自己仓库的文档章节号调整即可；本次演练发出的完整短 Prompt 原文见下一页 <code>p06</code></p>',
-        )
+        '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:9px">'
+        '<div data-reveal="0">'
+        '<div style="margin-bottom:5px"><span class="ch5-step-pill" data-role="us">① 划清动哪、不动哪：只改 src/diff/ 和导出配置，下面 6 个老文件一行不动</span></div>'
+        + diff_arch(active="model", reveal=None)
         + "</div>"
+        '<div class="ch5-p05-flow">'
+        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 14px">'
+        '<div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">② 拆出不带 React 的入口</h3><span class="p-tag" data-role="ctx" style="font-size:15px;padding:3px 9px">解决怎么验</span></div>'
+        '<p style="font-size:17px;line-height:1.38">仓库没测试框架，老入口又绑着浏览器。拆出纯逻辑入口，让 Node 直接跑 <code>check-diff.ts</code> 对 13 组答案</p></div>'
+        '<div class="ch5-p05-join" data-reveal="2">'
+        + flow_arrow_svg("p05-join", "#5A51D1", "0.1s", width=34)
+        + "</div>"
+        '<div class="p-box" data-role="agent" data-reveal="2" style="padding:10px 14px">'
+        '<div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">③ 发短指令，只补关键点</h3><span class="p-tag" data-role="agent" style="font-size:15px;padding:3px 9px">省上下文</span></div>'
+        '<p style="font-size:17px;line-height:1.38">第一章讲过怎么提要求，这里直接指文档路径；只补清 <code>null</code> 规则，没定的 <code>REQ-032</code> 先留口子</p></div>'
+        "</div>"
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="font-size:18px;padding:6px 14px">这套「定范围 → 拆入口 → 脚本验答案」的工作方式 5.1 立好，后面几节直接用</div>'
+        + pop(
+            "TASK-01 Prompt 写法要点速查（完整原文见下一页）",
+            "查看 Prompt 要点速查",
+            short_prompt_list(
+                [
+                    ("ctx", "① 指文档路径", "让它去读 <code>TASKS.md</code> 对应章节，自己查 <code>SPEC</code> / <code>ACCEPTANCE</code> / <code>PLAN</code> / <code>index.json</code>，别把 32 条规则抄进聊天"),
+                    ("us", "② 锁死改动禁区", "只做 <code>src/diff/**</code>、导出入口和校验脚本；老解析器、画布、<code>apps/**</code> 一行不动，也不装测试框架"),
+                    ("agent", "③ 区分已定与待定", "<code>null</code> 按 <code>REQ-003</code> 当成不存在；还没定稿的 <code>REQ-032</code>（<code>1</code> 和 <code>1.0</code>）只留一个好替换的判断函数，别写死答案"),
+                    ("gate", "④ 提前防源码坑", "多入口 <code>fileName</code> 别互相覆盖、原入口别改坏；<code>check-diff.ts</code> 直接跑构建产物，只用 Node 原生语法"),
+                    ("ok", "⑤ 定死验收和汇报", "按顺序跑完 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code>，交回 <code>git diff --stat</code>、文件清单和终端实测输出"),
+                ],
+                "按自己仓库的文档编号微调即可，实际发给 Codex 的完整短指令见下一页",
+            ),
+        )
+        + "</div></div>"
     ),
-    steps=["锁死架构与六文件禁区", "无 React 子入口与零依赖脚本", "委托要素与 REQ-032 边界"],
-    teaching=teach(("工作方式只立一次", "5.1 用这一页把“定范围 → 委托 → 零依赖预期核对 → 查 diff”立住，5.2–5.4 直接沿用，不再重复讲流程定义。")),
+    steps=["① 划清动哪、不动哪", "② 拆出不带 React 的入口", "③ 发短指令，只补关键点"],
+    teaching=teach(("工作方式只立一次", "5.1 把“划禁区 → 发短指令 → 跑脚本对答案”立稳，5.2 起直接沿用，不再重复讲流程。")),
 )
 
+
+# ---------- 实操发任务 ----------
 scene(
     id="p06",
-    segment="本章怎么干活",
-    label="当前副本对得上起点吗？请求该怎么发出",
-    title="当前副本对得上起点吗？请求该怎么发出？",
-    lead="先核对规格基线与干净工作区，再用短指令把 Codex 指向 TASKS.md 及关联规格，发完盯紧三个动工信号。",
+    segment="划定边界",
+    label="核对起点，把指令发给 Codex",
+    title="核对起点，把指令发给 Codex",
+    lead="按查起点、发短指令、盯信号三步切进实操",
     html=(
-        '<div class="ch5-handoff">'
-        '<div class="ch5-handoff-card" data-reveal="0">'
-        '<div><h3>切到实操 · TASK-01</h3>'
-        '<p>在干净的规格基线上启动纯逻辑差异模型</p></div>'
-        '<div><span class="p-env">course/ch04-baseline</span>'
-        '<span class="p-env">git status --short → 空</span>'
-        '<span class="p-env">新开 Codex 会话</span></div>'
-        '<div class="ch5-handoff-note">确认 <code>docs/specs/</code> 与 <code>fixtures/</code> 就位，顺手清理残留 <code>dist/</code> 再开工</div>'
-        "</div>"
-        '<div style="display:flex;flex-direction:column;gap:7px;min-width:0">'
-        '<div class="p-box" data-role="agent" data-reveal="1" style="padding:8px 14px">'
-        '<div class="p-head" style="margin-bottom:3px"><h3 style="font-size:20px">短指令结构（不复述规格正文）</h3>'
-        '<span class="p-tag" data-role="agent" style="font-size:16px;padding:4px 9px">指向规格</span></div>'
-        '<p style="font-size:17px;line-height:1.34"><b>指入口：</b>读 <code>TASKS.md</code> §0/§1/§5/§6，按输入表自查 <code>SPEC</code> / <code>ACCEPTANCE</code> / <code>PLAN</code> / <code>fixtures</code></p>'
-        '<p style="font-size:17px;line-height:1.34;margin-top:2px"><b>补约束：</b>多入口 <code>fileName</code> 互不覆盖；<code>check-diff.ts</code> 直导 <code>dist/diff.js</code> 且只用原生语法</p>'
-        '<p style="font-size:17px;line-height:1.34;margin-top:2px"><b>定命令：</b>顺序跑 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code>，附 <code>git diff --stat</code> 与 <code>git status</code></p>'
-        "</div>"
-        '<ol class="p-watch ch5-watch" data-reveal="2">'
-        "<li><div>先读齐规格再动工<small>依次读完 TASKS / SPEC / ACCEPTANCE / PLAN / index.json，不凭猜测写代码</small></div></li>"
-        "<li><div>只触碰允许修改清单<small>改动集中在 src/diff/**、入口配置与脚本，不碰禁区也不加测试框架</small></div></li>"
-        "<li><div>独立期望与 Draft 留白<small>断言取自 index.json 与 AC；REQ-032 留单一比较点不拍板</small></div></li>"
-        "</ol></div></div>"
+        '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
+        '<div class="ch5-step-flow">'
+        '<div class="ch5-step-card is-dark" data-reveal="0">'
+        '<div class="ch5-step-head"><span class="ch5-step-num">01</span><h3>查起点</h3></div>'
+        '<ul class="ch5-mini-bul">'
+        '<li>停在 <code>course/ch04-baseline</code></li>'
+        '<li><code>git status --short</code> 为空</li>'
+        '<li>清掉残留的 <code>dist/</code></li>'
+        "<li>新开一条干净的 Codex 对话</li>"
+        "</ul></div>"
+        '<div class="ch5-step-arr" data-reveal="1">'
+        + flow_arrow_svg("p06-a1", "#5A51D1", "0.08s", width=34)
+        + "</div>"
+        '<div class="ch5-step-card" data-role="agent" data-reveal="1">'
+        '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>发短指令</h3></div>'
+        '<ul class="ch5-mini-bul">'
+        '<li><b>指文档：</b>去读 <code>TASKS.md</code> 和关联规格</li>'
+        "<li><b>补防坑：</b>别覆盖文件名，脚本直导产物</li>"
+        '<li><b>定命令：</b>跑 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code></li>'
+        "</ul></div>"
+        '<div class="ch5-step-arr" data-reveal="2">'
+        + flow_arrow_svg("p06-a2", "#0F8A7A", "0.12s", width=34)
+        + "</div>"
+        '<div class="ch5-step-card" data-role="tool" data-reveal="2">'
+        '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>盯三个信号</h3></div>'
+        '<ul class="ch5-mini-bul">'
+        "<li>先读完规格和例子再写代码</li>"
+        "<li>只碰允许文件，没装测试框架</li>"
+        '<li>答案取自 <code>index.json</code>，<code>REQ-032</code> 没乱拍板</li>'
+        "</ul></div></div>"
         '<div class="ch5-foot-dock" data-reveal="1">'
-        '<div class="p-bar is-light">短指令靠仓库里的规格兜底，不必把 32 条规则重新贴进对话</div>'
+        '<div class="p-bar is-light">短指令靠仓库里的文档兜底，不用把 32 条规则重新贴进聊天</div>'
         + pop(
             "本次演练发送的 TASK-01 完整 Prompt（供参考）",
             "查看完整 Prompt 原文",
@@ -328,9 +413,9 @@ scene(
             '<div class="p-code"><div class="p-code-head"><span>本次演练实际发出的 TASK-01 短 Prompt</span><span>按自己的 TASKS.md 章节号调整</span></div>'
             f'<pre style="white-space:pre-wrap;font-size:15.5px;line-height:1.55">{escape(PROMPT_P06_TASK01)}</pre></div>',
         )
-        + "</div>"
+        + "</div></div>"
     ),
-    steps=["核对起点与新开会话", "用短指令指向规格发任务", "盯紧三个动工信号"],
+    steps=["01 查起点、清残留、开新对话", "02 发短指令切到 Codex 实操", "03 盯紧三个动工信号"],
     repro=repro(
         [
             ("进入教学副本根目录，核对当前处在规格基线且工作区干净，顺手清掉残留编译产物，按需要决定是否先切出功能分支。", "git status --short --untracked-files=all && pnpm --filter jsoncrack-react clean"),
@@ -343,43 +428,68 @@ scene(
 )
 
 
-# ---------- 完成边界 ----------
+# ---------- 验收过关 ----------
+P07_REVERSE_SVG = (
+    '<svg class="ch5-svg-stage" viewBox="0 0 560 94" role="img" aria-label="临时改坏两处核心规则，重跑立刻报错 4 条和 18 条，还原后恢复全绿">'
+    "<defs>"
+    '<marker id="ch5-p07-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    '<marker id="ch5-p07-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#15803D"/></marker>'
+    "</defs>"
+    '<rect x="4" y="10" width="174" height="72" rx="10" fill="#F2EDE1" stroke="#9C8B66" stroke-width="2"/>'
+    '<text x="91" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#243042">故意改坏 2 处规则</text>'
+    '<text x="91" y="64" text-anchor="middle" style="font-family:var(--p-mono)" font-size="12" fill="#6E6043">count.ts / compare.ts</text>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.08s" d="M 182 46 L 208 46" fill="none" stroke="#D9481C" stroke-width="2.6" marker-end="url(#ch5-p07-arr-r)"/>'
+    '<rect x="212" y="10" width="158" height="72" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2"/>'
+    '<text x="291" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#A8350F">✗ 立刻亮红灯</text>'
+    '<text x="291" y="64" text-anchor="middle" style="font-family:var(--p-body)" font-size="14" fill="#8E2C0C">拦下 4 条 / 18 条</text>'
+    '<path class="ch5-flow-line" pathLength="1" style="--delay:0.22s" d="M 374 46 L 400 46" fill="none" stroke="#15803D" stroke-width="2.6" marker-end="url(#ch5-p07-arr-g)"/>'
+    '<g class="ch5-stamp-drop" style="--delay:0.32s">'
+    '<rect x="404" y="10" width="152" height="72" rx="10" fill="#E3F2E6" stroke="#15803D" stroke-width="2.2"/>'
+    '<text x="480" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#11652F">✓ 还原后全绿</text>'
+    '<text x="480" y="64" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" fill="#11652F">真能拦错，不是空壳</text>'
+    "</g></svg>"
+)
+
 scene(
     id="p07",
-    segment="完成边界",
-    label="怎样判断这一次做到了完成边界",
-    title="怎样判断这一次做到了完成边界？",
-    lead="不拿 Agent 的完成说明当验收：先查改动边界与禁区，再看三命令实测闭环，并用反向验证确认断言非空转。",
+    segment="验收过关",
+    label="AI 说做完了，按哪三步亲自验",
+    title="AI 说做完了，按哪三步亲自验？",
+    lead="查改动、跑命令、故意改坏试一次，三步验完才算过",
     html=(
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:16px;align-items:stretch">'
-        '<div style="display:flex;flex-direction:column;gap:10px;min-width:0">'
-        '<div class="p-code ch5-code" data-reveal="0" style="font-size:15.5px;line-height:1.42">'
-        '<div class="p-code-head"><span>① 改动边界（本次演练实测）</span><span>4 改 · 7 新 · 0 禁区</span></div>'
+        '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:10px">'
+        '<div class="ch5-verify-grid">'
+        '<div class="ch5-verify-col">'
+        '<div data-reveal="0">'
+        '<div class="ch5-verify-badge" data-role="us"><i>01</i><span>查改动范围</span></div>'
+        '<div class="p-code ch5-code" style="font-size:15px;line-height:1.4">'
+        '<div class="p-code-head"><span>4 改 · 7 新（本次实操实测）</span><span class="ch5-stamp-drop" style="color:#11652F;font-weight:700;--delay:0.15s">✓ 6 个禁区一行没动</span></div>'
         "<pre>"
         + code_lines(
             ("", escape("M  package.json (+4) · vite.config.ts (+21/-3)")),
             ("", escape("M  src/index.ts (+3) · src/types.ts (+3)")),
-            ("", escape("?? src/diff/*.ts（6 文件，含 values.ts 数值比较点 isSameNumber）")),
-            ("", escape("?? scripts/check-diff.ts（零依赖，直导 dist/diff.js）")),
-            ("add", escape("禁区核对：parser.ts / JSONCrackComponent / apps/** 零改动")),
+            ("", escape("?? src/diff/*.ts（6 个文件，values.ts 留单点判断）")),
+            ("", escape("?? scripts/check-diff.ts（零依赖脚本）")),
         )
-        + "</pre></div>"
-        '<div class="p-box" data-role="tool" data-reveal="2" style="padding:10px 14px">'
-        '<div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">③ 反向验证：故意改坏规则重跑</h3>'
-        '<span class="p-tag" data-role="tool">防空转</span></div>'
-        '<p style="font-size:17.5px;line-height:1.42">故意改坏 <code>count.ts</code> 子树计数与 <code>compare.ts</code> 派生标记 → 分别立刻报错 <b>4 条 / 18 条</b>，实证脚本真能拦错</p>'
-        "</div></div>"
-        '<div class="p-term ch5-term" data-reveal="1">'
-        '<span class="dim"># ② 三段命令实测闭环（本次演练）</span>'
+        + "</pre></div></div>"
+        '<div class="p-box" data-role="tool" data-reveal="2" style="padding:8px 12px">'
+        '<div class="ch5-verify-badge" data-role="tool" style="margin-bottom:4px"><i>03</i><span>故意改坏试一次</span></div>'
+        + P07_REVERSE_SVG
+        + "</div></div>"
+        '<div class="ch5-verify-col" data-reveal="1">'
+        '<div class="ch5-verify-badge" data-role="ok"><i>02</i><span>按顺序跑三条验收命令</span></div>'
+        '<div class="p-term ch5-term" style="flex:1">'
         '<span class="cmd">$ pnpm --filter jsoncrack-react lint</span>'
-        '<span class="warn">首跑捕获 5 处 Prettier 格式错 → 格式化重跑 exit=0</span>'
+        '<span class="warn">首跑抓出 5 处格式错 → 修完重跑 exit=0</span>'
         '<span class="cmd">$ pnpm --filter jsoncrack-react build</span>'
-        '<span class="ok">dist/diff.js 5.03 kB（零 React import）· index.css 3.35 kB</span>'
+        '<span class="ok">编出 dist/diff.js 5.03 kB（零 React），保住 index.css</span>'
         '<span class="cmd">$ node packages/jsoncrack-react/scripts/check-diff.ts</span>'
-        '<span class="ok">✓ 13 个素材（c01–c13）逐条核对通过 (exit=0)</span>'
-        "</div></div>"
+        '<span class="ok">首跑曾拦下 1 处漏判，修完 13 组素材全绿 (exit=0)</span>'
+        "</div></div></div>"
         '<div class="ch5-foot-dock" data-reveal="3">'
-        '<div class="p-bar is-light">只看「已完成」不算数：<b>改动边界</b>、<b>无 React 产物</b>、<b>13 组独立断言</b>与<b>反测拦错</b>四项同过才收口</div>'
+        '<div class="p-bar is-light">改动干净 + 不带 React + 13 组全过 + 改坏能报错，四条齐了才算过关</div>'
         + pop(
             "本次演练实测输出记录（已脱敏）",
             "查看演练实测输出",
@@ -387,9 +497,9 @@ scene(
             '<div class="p-code"><div class="p-code-head"><span>git diff --stat · git status · 三命令与反测记录（本次演练）</span><span>已去除本机路径前缀</span></div>'
             f'<pre style="white-space:pre-wrap;font-size:14.5px;line-height:1.5">{escape(P07_RUN_LOG)}</pre></div>',
         )
-        + "</div>"
+        + "</div></div>"
     ),
-    steps=["先查改动边界与禁区", "再看三段命令实测闭环", "用反向验证确认断言非空转", "按四项硬证据收口"],
+    steps=["01 先查改动范围和禁区", "02 亲手跑通三条命令", "03 故意改坏试一次", "四条齐了才算过关"],
     repro=repro(
         [
             ("先核对改动边界与未跟踪文件清单，确认没有碰到 parser.ts、JSONCrackComponent、components/** 与 apps/**。", "git diff --stat && git status --short --untracked-files=all"),
@@ -401,6 +511,8 @@ scene(
     ),
 )
 
+
+# ---------- p08：零散木桩 vs 完整围栏 ----------
 def _p08_picket(x, w, code, label, fill="#E3F2E6", stroke="#15803D", label_fill="#11652F"):
     cx = x + w / 2
     return (
@@ -485,10 +597,10 @@ P08_RIGHT_SVG = (
 
 scene(
     id="p08",
-    segment="完成边界",
+    segment="验收过关",
     label="只过一两个 case，能算功能完整吗",
     title="只过一两个 case，能算功能完整吗？",
-    lead="每个 case 单独跑通，只像立起一根木桩；把 13 组串成一片，才叫围栏",
+    lead="单个例子跑通只算一根木桩，13 组串起来才挡得住改坏",
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">'
         '<div class="ch5-svg-card" data-role="gate" data-reveal="0">'
@@ -499,13 +611,13 @@ scene(
         '<div class="ch5-svg-head"><h3>连成一片 · 才是围栏</h3><span class="p-tag" data-role="ok">✓ 13 组串通</span></div>'
         + P08_RIGHT_SVG
         + "</div></div>"
-        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">单个 case 跑通只证明<b>这一根木桩没倒</b>；只有把 <b>13 组 case 串成围栏</b>、守住入口与禁区，功能才算完整</div>'
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">单个例子跑通只证明<b>这一根木桩没倒</b>；只有把 <b>13 组例子串成围栏</b>、守住入口与禁区，功能才算完整</div>'
     ),
-    steps=["单测几个 case 就像插几根木桩，缺口照样漏 bug", "13 组串成一片才变成完整围栏", "串通 13 组并守住入口与禁区，功能才算完整"],
+    steps=["只测一两个例子就像插两根木桩，缺口照样漏 bug", "13 组串成一片才变成完整围栏", "串通 13 组并守住入口与禁区，才算过关"],
 )
 
 
-# ---------- 技巧与交接 ----------
+# ---------- 复盘带走 ----------
 P09_LEFT_SVG = (
     '<svg class="ch5-svg-stage" viewBox="0 0 520 242" role="img" aria-label="两种常见错误发法被红叉拦住，干净对话与短指令直接送给 Codex">'
     "<defs>"
@@ -531,7 +643,7 @@ P09_LEFT_SVG = (
     '<rect x="8" y="102" width="268" height="130" rx="11" fill="#F2EDE1" stroke="#9C8B66" stroke-width="2.2"/>'
     '<rect x="358" y="118" width="154" height="98" rx="11" fill="#EDEBFB" stroke="#5A51D1" stroke-width="2.4"/>'
     "</g>"
-    '<text x="24" y="128" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#243042">p06 正确发法</text>'
+    '<text x="24" y="128" style="font-family:var(--p-body)" font-size="15.5" font-weight="700" fill="#243042">刚才的正确发法</text>'
     '<text x="24" y="156" style="font-family:var(--p-body)" font-size="14.5" fill="#6E6043">1. 新开干净对话</text>'
     '<text x="24" y="182" style="font-family:var(--p-body)" font-size="14.5" fill="#6E6043">2. 只给文档路径，不抄全文</text>'
     '<text x="24" y="208" style="font-family:var(--p-body)" font-size="14.5" fill="#6E6043">3. 补上容易踩的坑</text>'
@@ -579,7 +691,7 @@ P09_RIGHT_SVG = (
     '<path class="ch5-breach-path" style="--dash:490;--delay:0.35s" d="M 444 74 L 444 126 L 72 126 L 72 78" fill="none" stroke="#D9481C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ch5-p09-arr-red-loop)"/>'
     '<rect x="106" y="98" width="310" height="54" rx="10" fill="#FCE6DD" stroke="#D9481C" stroke-width="2"/>'
     '<text x="261" y="120" text-anchor="middle" style="font-family:var(--p-body)" font-size="14.5" font-weight="700" fill="#AC3615">有错立刻打回，让 AI 自己改</text>'
-    '<text x="261" y="141" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" fill="#AC3615">p07 拦下：格式错 · 改名 · 漏判</text>'
+    '<text x="261" y="141" text-anchor="middle" style="font-family:var(--p-body)" font-size="13.5" fill="#AC3615">刚才拦下：格式错 · 改名 · 漏判</text>'
     '<path class="ch5-lock-path" style="--dash:110;--delay:0.6s" d="M 510 74 L 510 170" fill="none" stroke="#15803D" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-p09-arr-green)"/>'
     '<text x="518" y="127" style="font-family:var(--p-body)" font-size="13.5" font-weight="700" fill="#11652F">改完重跑</text>'
     '<g filter="url(#p-rough)">'
@@ -595,10 +707,10 @@ P09_RIGHT_SVG = (
 
 scene(
     id="p09",
-    segment="技巧与交接",
-    label="跳出 TASK-01：刚才用对了哪两招",
-    title="跳出 TASK-01：刚才用对了哪两招？",
-    lead="把 p05–p07 倒回去看：先把话说明白，再让报错自己把代码逼对",
+    segment="复盘带走",
+    label="跳出这一个任务：刚才用对了哪两招",
+    title="跳出这一个任务：刚才用对了哪两招？",
+    lead="回头看刚才的操作：先把话说明白，再让报错自己把代码逼对",
     html=(
         '<div class="ch5-loop-pair">'
         '<div class="ch5-svg-card" data-role="agent" data-reveal="0">'
@@ -698,7 +810,7 @@ P09A_RIGHT_SVG = (
 
 scene(
     id="p09a",
-    segment="技巧与交接",
+    segment="复盘带走",
     label="AI 自己写、自己测，怎么防它糊弄你",
     title="AI 自己写、自己测，怎么防它糊弄你？",
     lead="检查全绿不代表真没问题：两招拆穿「假绿灯」",
@@ -719,7 +831,7 @@ scene(
 
 scene(
     id="p10",
-    segment="技巧与交接",
+    segment="复盘带走",
     label="带走这套单任务基本功，进入 5.2",
     title="带着什么进入 5.2？",
     lead="带走这三招简单好用的基本功，下一节开始第一次增量开发",
@@ -728,13 +840,13 @@ scene(
         ["发短指令，只指文件", "建检查脚本，报错打回", "人定答案，改坏验真"],
         "本节留下",
         [
-            "通过 <code>c01</code>–<code>c13</code> 验证的差异模型与无 React 入口",
+            "跑通 <code>c01</code>–<code>c13</code> 的差异计算和不带 React 的入口",
             "零依赖校验脚本 <code>scripts/check-diff.ts</code>",
-            "共享包 <code>lint / build</code> 结果与实施记录",
+            "共享包 <code>lint / build</code> 全绿结果",
         ],
         "下一节 5.2",
-        "合并图映射（DiffGraph）",
-        "沿用这三招做首次增量开发，把纯数据画成能看见删除字段的合并图",
+        "合并图和 DiffGraph",
+        "沿用这三招做第一次增量开发，把纯数据画成能看见被删字段的合并图",
     ),
     steps=["单任务三招基本功", "本节留下的成果", "进入 5.2 合并图"],
 )

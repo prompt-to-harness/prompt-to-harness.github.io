@@ -24,12 +24,12 @@ SECTIONS = [
     ("5.5", "可带走的招数"),
 ]
 
-# 全章共用的 JSON Diff 四步实施切片（5.1–5.4 逐节推进）
+# 全章共用的 JSON Diff 四步实施模块（5.1–5.4 逐节推进）
 ARCH_SLICES = [
-    ("model", "5.1 差异模型", "src/diff/ · 无 React", "路径比较、null 视同缺失与 check-diff"),
-    ("graph", "5.2 合并图映射", "DiffGraph + NodeData", "保留 removed、可见集与上限"),
-    ("input", "5.3 双输入与错误", "pages/diff + useDiff", "独立路由、内存态与报错保留"),
-    ("ui", "5.4 摘要 · 筛选 · 验收", "符号定稿 · AC-01~23", "补齐摘要与筛选，走完三端 lint/build"),
+    ("model", "5.1 差异模型", "src/diff/ · 不带 React", "按路径比对、处理 null，配脚本自查"),
+    ("graph", "5.2 合并图", "DiffGraph + 节点状态", "留住删除项、算可见范围、卡住上限"),
+    ("input", "5.3 双输入页面", "pages/diff + useDiff", "独立页面、出错留旧图、超限不跳外链"),
+    ("ui", "5.4 摘要 · 筛选 · 验收", "图标定稿 · 全套验收", "补齐摘要筛选，三端检查全通过"),
 ]
 
 
@@ -113,18 +113,59 @@ def chapter_map(now):
 def cover_handoff(now, prev_tag, prev_title, prev_desc, next_tag, deliverables):
     """每节开篇页统一构图：五节路线图 + 左右交接双栏（上节起点 → 本节交付）。"""
     items = "".join(f"<li>{d}</li>" for d in deliverables)
+    arrow_svg = (
+        '<svg viewBox="0 0 46 22" width="46" height="22">'
+        "<defs>"
+        f'<marker id="ch5-cov-arr-{now}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#243042"/></marker>'
+        "</defs>"
+        f'<path class="ch5-flow-line" pathLength="1" style="--delay:0.08s" d="M 3 11 L 37 11" fill="none" stroke="#243042" stroke-width="3" stroke-linecap="round" marker-end="url(#ch5-cov-arr-{now})"/>'
+        "</svg>"
+    )
     return (
         chapter_map(now)
         + '<div class="ch5-cover-grid">'
         f'<div class="p-box is-soft" data-role="ctx" data-reveal="1">'
         f'<span class="p-tag" data-role="ctx">{prev_tag}</span>'
         f"<h3>{prev_title}</h3><p>{prev_desc}</p></div>"
-        '<div class="ch5-cover-arrow" data-reveal="2" aria-hidden="true">→</div>'
+        f'<div class="ch5-cover-arrow" data-reveal="2" aria-hidden="true">{arrow_svg}</div>'
         f'<div class="p-box" data-role="us" data-reveal="2">'
         f'<span class="p-tag" data-role="us">{next_tag}</span>'
         f'<ul class="ch5-mini-list">{items}</ul></div>'
         "</div>"
     )
+
+
+def flow_arrow_svg(uid, color="#243042", delay="0.1s", width=36, vertical=False):
+    """带单次描边动画的流程连接箭头。"""
+    if vertical:
+        return (
+            f'<svg class="ch5-flow-svg is-vert" viewBox="0 0 22 {width}" aria-hidden="true">'
+            "<defs>"
+            f'<marker id="ch5-farr-{uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+            f'<path d="M 1 1 L 9 5 L 1 9 z" fill="{color}"/></marker>'
+            "</defs>"
+            f'<path class="ch5-flow-line" pathLength="1" style="--delay:{delay}" d="M 11 2 L 11 {width - 8}" fill="none" stroke="{color}" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-farr-{uid})"/>'
+            "</svg>"
+        )
+    return (
+        f'<svg class="ch5-flow-svg" viewBox="0 0 {width} 22" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch5-farr-{uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        f'<path d="M 1 1 L 9 5 L 1 9 z" fill="{color}"/></marker>'
+        "</defs>"
+        f'<path class="ch5-flow-line" pathLength="1" style="--delay:{delay}" d="M 2 11 L {width - 8} 11" fill="none" stroke="{color}" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch5-farr-{uid})"/>'
+        "</svg>"
+    )
+
+
+def short_prompt_list(items, foot):
+    """弹窗内精简大白话要点清单（替代塞满文字的五格大框）。"""
+    rows = "".join(
+        f'<li data-role="{role}"><b>{title}</b><span>{desc}</span></li>'
+        for role, title, desc in items
+    )
+    return f'<ol class="ch5-short-list">{rows}</ol><p class="ch5-el-foot">{foot}</p>'
 
 
 def diff_arch(active, done=(), reveal=0):
@@ -210,7 +251,7 @@ def pending(scene_fn, pid, segment, question, note):
         segment=segment,
         label=question.rstrip("？"),
         title=question,
-        lead="本页在正式录制演练后按真实运行结果补充",
+        lead="正式录制实跑后按真实结果补充",
         html=f'<div class="p-bar is-light" data-reveal="0">{note}</div>',
         steps=["待录制演练后补充"],
     )
