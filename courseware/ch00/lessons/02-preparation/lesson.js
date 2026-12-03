@@ -6,9 +6,9 @@ window.lesson = {
   "scenes": [
     {
       "id": "p12",
-      "label": "安装 & 接入 agent 工具",
-      "title": "安装 & 接入 agent 工具",
-      "lead": "安装 Codex 并接入模型; 用 Git 取得项目; 在浏览器打开欢迎页",
+      "label": "安装并接入 Codex 工具",
+      "title": "安装并接入 Codex 工具",
+      "lead": "先装好 Codex CLI 并配置好课程模型，这是后面所有实操的起点",
       "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>01</b>安装 &amp; 接入</li><li><b>02</b>Git 与项目</li><li><b>03</b>启动 course-starter</li></ol>",
       "steps": [
         "明确起点"
@@ -31,7 +31,7 @@ window.lesson = {
       "id": "p14",
       "label": "安装 Codex CLI，App 可选",
       "title": "安装 Codex CLI，App 可选",
-      "lead": "本课必须准备 Codex CLI，并通过一次真实请求核对模型接入。Codex App 是可选的图形界面；使用时单独核对安装与接入，不影响 CLI 的准备要求。",
+      "lead": "本课以 Codex CLI 为主，安装后需要发一次真实请求确认模型连通；Codex App 可按习惯选装",
       "html": "<div class=\"p-grid\" style=\"--n:2;align-items:start\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\"><h3>Codex App · 可选</h3><p class=\"p-go\"><a href=\"https://developers.openai.com/codex/app/\" target=\"_blank\" rel=\"noopener\">Codex App 官方说明</a></p></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\"><h3>Codex CLI · 必备</h3><p class=\"p-go\"><a href=\"https://learn.chatgpt.com/docs/codex/cli\" target=\"_blank\" rel=\"noopener\">Codex CLI 官方说明</a></p></div></div>",
       "steps": [
         "认识可选 App",
@@ -98,9 +98,9 @@ window.lesson = {
     },
     {
       "id": "p14a",
-      "label": "安装 Git & 取得 course-starter",
-      "title": "安装 Git & 取得 course-starter",
-      "lead": "安装 Codex 并接入模型; 用 Git 取得项目; 在浏览器打开欢迎页",
+      "label": "安装 Git 并获取课程项目",
+      "title": "安装 Git 并获取课程项目",
+      "lead": "接下来确认 Git 可用，把课程练习仓库 course-starter 克隆到本地",
       "html": "<ol class=\"p-map\"><li><b>01</b>安装 &amp; 接入</li><li class=\"is-now\"><b>02</b>Git 与项目</li><li><b>03</b>启动 course-starter</li></ol>",
       "steps": [
         "进入第二部分"
@@ -121,9 +121,9 @@ window.lesson = {
     },
     {
       "id": "p13",
-      "label": "用 Git 取得 course-starter",
-      "title": "用 Git 取得 course-starter",
-      "lead": "在终端把 course-starter 克隆到一个新目录，作为自己的本地练习项目。进入项目根目录，后续操作都使用这一份项目；发布前再建立个人远端仓库。",
+      "label": "用 Git 克隆 course-starter 到本地",
+      "title": "用 Git 克隆 course-starter 到本地",
+      "lead": "验证 Git 版本，把 course-starter 克隆到本地新目录并进入根目录",
       "html": "<div class=\"p-grid\" style=\"--n:2;align-items:start\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\"><h3>验证 Git 安装</h3><p><code>git --version</code></p></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\"><h3>下载并进入项目</h3><p><code>git clone https://github.com/prompt-to-harness/course-starter.git</code><br><code>cd course-starter</code></p></div></div>",
       "steps": [
         "确认 Git",
@@ -183,9 +183,9 @@ window.lesson = {
     },
     {
       "id": "p15",
-      "label": "Git status & diff",
-      "title": "Git status & diff",
-      "lead": "在 README.md 末尾加一行练习文字，比较保存前后的 Git 输出。然后尝试恢复",
+      "label": "用 Git 查看改动并恢复原状",
+      "title": "用 Git 查看改动并恢复原状",
+      "lead": "在 README.md 末尾加一行练习文字，用 git status 和 git diff 看清改动，再动手恢复原状",
       "html": "<div class=\"p-grid\" style=\"--n:2\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\"><h3>Git status</h3><p><code>git status --short</code></p><pre style=\"font-size:22px\"> M README.md</pre></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\"><h3>Git diff</h3><p><code>git diff -- README.md</code></p><pre style=\"font-size:20px;white-space:pre-wrap\">+Git 命令练习：我已经取得本地项目</pre></div></div>",
       "steps": [
         "查看文件状态",
@@ -231,9 +231,9 @@ window.lesson = {
     },
     {
       "id": "p15a",
-      "label": "本地启动 course-starter 验证",
-      "title": "本地启动 course-starter 验证",
-      "lead": "安装 Codex 并接入模型; 用 Git 取得项目; 在浏览器打开欢迎页",
+      "label": "在本地启动欢迎页并验证接入",
+      "title": "在本地启动欢迎页并验证接入",
+      "lead": "最后在本地跑起练习欢迎页，再用 Codex CLI 做一次只读检查",
       "html": "<ol class=\"p-map\"><li><b>01</b>安装 &amp; 接入</li><li><b>02</b>Git 与项目</li><li class=\"is-now\"><b>03</b>启动 course-starter</li></ol>",
       "steps": [
         "进入第三部分"
@@ -256,7 +256,7 @@ window.lesson = {
       "id": "p16",
       "label": "在本地启动欢迎页",
       "title": "在本地启动欢迎页",
-      "lead": "欢迎页是一个独立 HTML 文件。下面的本地服务从项目根目录提供文件，浏览器打开 /setup-check/，下一节继续使用同一页面。",
+      "lead": "从项目根目录启动本地静态服务，在浏览器打开练习欢迎页，确认看到原始欢迎语",
       "html": "<div class=\"p-box\" data-role=\"tool\" data-reveal=\"0\"><h3>启动本地 http server</h3><p><code>python3 -m http.server 4174 --bind 127.0.0.1</code></p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"margin-top:16px\"><h3>浏览器打开</h3><p><a href=\"http://localhost:4174/setup-check/\">http://localhost:4174/setup-check/</a></p><p>你好，欢迎来到我的练习页面</p></div>",
       "steps": [
         "启动本地服务",
@@ -311,9 +311,9 @@ window.lesson = {
     },
     {
       "id": "p17",
-      "label": "在 Codex CLI 发一次只读请求",
-      "title": "在 Codex CLI 发一次只读请求",
-      "lead": "从练习项目根目录启动 Codex CLI，发送下面的只读请求，核对返回的欢迎语与文件原文一致。Codex App 可选，它的结果不能替代 CLI 的这次检查。",
+      "label": "用 Codex CLI 发一次只读请求",
+      "title": "用 Codex CLI 发一次只读请求",
+      "lead": "在练习项目根目录启动 Codex CLI，发一条只读请求，核对返回结果与文件原文一致",
       "html": "<div class=\"p-box\" data-role=\"agent\" data-reveal=\"0\"><h3>发送请求</h3><p>只读取 setup-check/index.html，告诉我 h1#welcome-message 当前的完整文字，不修改任何文件</p></div>",
       "steps": [
         "打开同一项目",
@@ -352,10 +352,10 @@ window.lesson = {
     },
     {
       "id": "p18",
-      "label": "Recheck 三个准备项",
-      "title": "Recheck 三个准备项",
-      "lead": "开始首次修改前，确认 Codex CLI 能读取目标文件、Git 能查看变化、浏览器能打开自己的欢迎页。缺项先补齐，App 的可选操作不计入必需检查。",
-      "html": "<div class=\"p-grid\" style=\"--n:3\"><div class=\"p-box\" data-role=\"agent\" data-reveal=\"0\"><h3>模型能响应</h3><p>Codex CLI 正常安装<br>只读请求返回与原文一致</p></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\"><h3>Git 能看变化</h3><p>git 命令正常使用<br>git diff &amp; status 均正常查看</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"2\"><h3>欢迎页能打开</h3><p>本地正常启动 http serve<br>本地正常打开欢迎页</p></div></div><div class=\"p-bar is-light preparation-next\" data-reveal=\"3\"><h3>第一次修改：VibeCoding 的 \"Hello world!\"</h3><p class=\"preparation-lead\">保留当前准备，进入第一章第一小节(1.1节)完成第一次修改、检查与反馈</p><p><b>第一章：做出个人主页</b></p></div>",
+      "label": "出发前确认三项准备就绪",
+      "title": "出发前确认三项准备就绪",
+      "lead": "动手改代码前，确认 Codex CLI 能读文件、Git 能看变化、浏览器能打开本地欢迎页",
+      "html": "<div class=\"p-grid\" style=\"--n:3\"><div class=\"p-box\" data-role=\"agent\" data-reveal=\"0\"><h3>模型能响应</h3><p>Codex CLI 正常安装<br>只读请求返回与原文一致</p></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\"><h3>Git 能看变化</h3><p>git 命令正常使用<br>git diff &amp; status 均正常查看</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"2\"><h3>欢迎页能打开</h3><p>本地正常启动 http.server<br>本地正常打开欢迎页</p></div></div><div class=\"p-bar is-light preparation-next\" data-reveal=\"3\"><h3>第一次修改：Vibe Coding 的 \"Hello world!\"</h3><p class=\"preparation-lead\">保留当前准备，进入第 1 章 1.1 完成第一次修改、检查与反馈</p><p><b>第 1 章：做出个人主页</b></p></div>",
       "steps": [
         "检查接入",
         "检查 Git",

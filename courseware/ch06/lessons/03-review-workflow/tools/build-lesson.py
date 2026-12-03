@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import NARROW, Lesson, chapter_map, redrawn, ref, shot  # noqa: E402
+from lessonkit import NARROW, Lesson, redrawn, ref, shot  # noqa: E402
 
 lesson = Lesson(
     __file__, "6.3", "怎样判断这条 GSD 流程符合预期",
@@ -26,23 +26,22 @@ scene(
     id="p21", segment="开篇", layout="lesson-cover",
     label="怎样判断这条 GSD 流程符合预期",
     title="怎样判断这条 GSD 流程符合预期？",
-    lead="6.2 已生成工作流与计划；动手改代码前先踩一脚刹车，立一道人工验收闸门",
+    lead="6.2 已生成工作流与计划；动手改代码前先停一下，立一道人工验收闸门",
     html=(
-        chapter_map(3)
-        + '<div class="p-flow" style="--n:3;column-gap:38px;margin-top:18px" data-reveal="1">'
+        '<div class="p-flow" style="--n:3;column-gap:38px" data-reveal="0">'
         '<div class="p-node" data-role="ctx"><span class="p-num">6.2 已交出</span><h3>工作流与计划</h3><p>映射、验证矩阵与任务草稿</p></div>'
         '<div class="p-node" data-role="gate"><span class="p-num">6.3 · 当前闸门</span><h3>先验收流程本身</h3><p>不重做建流，也不急着改代码</p></div>'
         '<div class="p-node" data-role="us" style="opacity:.72"><span class="p-num">6.4 合格后再进</span><h3>红绿实现与 UAT</h3><p>用验过的流程改产品</p></div></div>'
-        + '<div class="p-bar" data-reveal="2" style="margin-top:12px">本节问题：怎样判断这条 GSD 流程符合预期？先验流程，再去实施</div>'
+        + '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节问题：怎样判断这条 GSD 流程符合预期？先验流程，再去实施</div>'
     ),
-    steps=["本章位置", "建流与实施之间的人工闸门", "本节问题"],
+    steps=["建流与实施之间的人工闸门", "本节问题"],
 )
 
 scene(
     id="p22", segment="验收标准",
-    label="框架标记完成了，是不是就等于流程通过了",
+    label="框架标了完成，就等于流程通过吗",
     title="框架标了完成，就等于流程通过吗？",
-    lead="框架打出的完成标记只说明命令步骤走完，不能代替人对规格依据、验证去向和停止条件的实际观察。",
+    lead="框架打出的完成标记只说明命令步骤走完了，不能代替人对规格依据、验证去向和停止条件的核对",
     html=(
         NARROW
         + '<div class="p-claim" style="gap:32px">'
@@ -66,9 +65,9 @@ scene(
 
 scene(
     id="p23", segment="验收标准",
-    label="验收时到底要看哪几件事",
+    label="验收工作流时，盯紧哪四件事",
     title="验收工作流时，盯紧哪四件事？",
-    lead="把验收标准收成四个象限：规格依据、验证去向、范围与停止条件、人工介入点。缺任何一项都不能进入 6.4。",
+    lead="把流程验收收成四个关键检查项，缺了任何一项都不能进入 6.4 写代码",
     html=(
         '<div class="p-quad" style="--h:158px">'
         '<div class="p-box" data-role="ctx" data-reveal="0"><h3>01</h3>'
@@ -90,9 +89,9 @@ scene(
 
 scene(
     id="p24", segment="验收标准",
-    label="对照刚才建好的工作流，这些检查点能对上吗",
+    label="对照 6.2 产物，现场逐项怎么查",
     title="对照 6.2 产物，现场逐项怎么查？",
-    lead="打开 6.2 留下的映射、验证矩阵和阶段计划，按四行检查表逐项核对；本页只列检查动作与拦截信号，不预写某一次现场结果。",
+    lead="打开 6.2 留下的映射、验证矩阵和阶段计划，按下面四行检查点逐项核对",
     html=(
         '<div class="p-rec" style="--rf:18px">'
         '<div class="is-head"><span>打开哪份产物</span><span>现场核对什么具体对象</span><span>出现什么信号就拦下</span></div>'
@@ -120,9 +119,9 @@ scene(
 
 scene(
     id="p25", segment="使用中的坑",
-    label="什么是钻牛角尖，课堂上怎么认出它",
+    label="什么是钻牛角尖，怎么当场认出它",
     title="什么是钻牛角尖，怎么当场认出它？",
-    lead="第一种高频陷阱：方向一开始就偏了，却在同一条无效路径上连续追加指令硬推，导致上下文越滚越长、问题还在原地。",
+    lead="第一种常见陷阱：方向一开始就偏了，却在同一条错路上连续追加指令硬推，让上下文越滚越长、问题还在原地",
     html=(
         '<div class="p-comic" style="height:292px">'
         '<div class="p-panel" data-reveal="0" style="padding:48px 16px 14px"><span class="p-cap">1 · 起点走偏</span>'
@@ -142,9 +141,9 @@ scene(
 
 scene(
     id="p26", segment="使用中的坑",
-    label="什么是 X-Y problem，它和 CR-01 有什么关系",
+    label="什么是 X-Y problem，和 CR-01 有何关系",
     title="什么是 X-Y problem，和 CR-01 有何关系？",
-    lead="第二种高频陷阱：把自己临时猜想的实现手段 Y 当成需求去追问 AI，忘了真正要交付给用户的产品行为 X。",
+    lead="第二种常见陷阱：把临时猜想的实现手段 Y 当成需求去追问 AI，忘了真正要交付给用户的行为 X",
     html=(
         '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px">'
         '<div class="p-box" data-role="ok" data-reveal="0" style="padding:16px 20px">'
@@ -165,7 +164,7 @@ scene(
     id="p26a", segment="使用中的坑", layout="evidence-scene",
     label="X-Y problem：为什么别拿手段代替问题",
     title="X-Y problem：为什么别拿手段代替问题？",
-    lead="打开 xyproblem.info 的经典定义：当你只拿着预设手段 Y 去提问时，AI 会顺从地把 Y 越写越复杂，却没人替你守住真正的目标 X。",
+    lead="对照 xyproblem.info 的经典定义：只拿着预设手段 Y 去提问时，AI 会顺着把 Y 越写越复杂，却没人替你守住真正的目标 X",
     html=shot(
         "external/xyproblem-definition.png",
         "xyproblem.info · The XY Problem — What is it?",
@@ -183,9 +182,9 @@ scene(
 
 scene(
     id="p27", segment="使用中的坑",
-    label="遇到问题，应该先做什么",
+    label="遇到问题时，硬推和排障差在哪",
     title="遇到问题时，硬推和排障差在哪？",
-    lead="出问题时不要连续加指令硬推，也不要先改代码再倒改规格凑数；按「先复现 → 缩小范围 → 对照已有规格 → 分流修改」四步走。",
+    lead="出问题时不要连续加指令硬推，也不要先改代码再倒改规格凑数，而是先复现、缩范围，再对照已有规格分流修改",
     html=redrawn(
         "gsd-workflow",
         "troubleshoot-loop",
@@ -198,9 +197,9 @@ scene(
 
 scene(
     id="p28", segment="使用中的坑",
-    label="哪些做法看似有进展，实则已经走偏",
+    label="哪些做法看似有进展，实则已走偏",
     title="哪些做法看似有进展，实则已走偏？",
-    lead="这四类做法表面上都在往前跑，但都会掏空后续验证的可靠性；在进入 6.4 实施前一次拦住。",
+    lead="下面这四类做法表面上都在往前跑，实际上会掏空后续验证的可靠性",
     html=(
         '<div class="p-rec" style="--rf:18px">'
         '<div class="is-head"><span>表面看起来像进展</span><span>背后漏掉了什么</span><span>在 6.3 怎么拦住</span></div>'
@@ -227,9 +226,9 @@ scene(
 
 scene(
     id="p29", segment="判断与自检",
-    label="计划写全了、框架也显示完成了，是不是就可以直接发布",
+    label="计划核完了、状态也绿了，能直接发布吗",
     title="计划核完了、状态也绿了，能直接发布吗？",
-    lead="计划写全了、框架也显示规划完成了，请对比「已拿到的」与「6.4 才要做的」，判断现在能不能直接发布。",
+    lead="对比已经拿到的计划核对结果和 6.4 才要做的真实交付，先判断现在能不能直接发布",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 18px">'
         '<div class="p-head"><h3 style="font-size:23px">学员判断：计划核对通过、框架状态也显示完成，现在能直接发布吗？</h3><span class="p-tag" data-role="us">先想一步</span></div></div>'
@@ -247,9 +246,9 @@ scene(
 
 scene(
     id="p30", segment="判断与自检",
-    label="工作流跑到一半失败了，这两种做法哪样对",
+    label="工作流跑到一半报错了，怎么应对",
     title="工作流跑到一半报错了，怎么应对？",
-    lead="工作流执行中途遇到报错或偏离时，请先暂停比较下面两种应对方式，再看盖章结论。",
+    lead="工作流执行中途遇到报错或跑偏时，先暂停比较下面两种应对方式",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
         '<div class="p-quiz" style="margin-top:12px">'
@@ -268,7 +267,7 @@ scene(
 scene(
     id="p31", segment="小结",
     label="带着什么进入 6.4", title="带着什么进入 6.4？",
-    lead="本节不产出生产代码。收住已验收的工作流、四项观察点与排障避坑共识，进入 6.4 用失败测试先行与人工 UAT 完成 CR-01。",
+    lead="这一节不改生产代码；带上核验好的工作流和排障共识，下一节用失败测试和人工走查完成 CR-01",
     html=(
         '<div class="p-sketch">'
         '<div class="p-ribbon" data-reveal="0">6.3 小结 · 流程先过人工关，排障不往死胡同推</div>'

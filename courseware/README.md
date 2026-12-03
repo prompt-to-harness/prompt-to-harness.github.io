@@ -2,13 +2,13 @@
 
 正式课件按章存放，每章按小节归组。当前内容依据[深蓝平台交付版大纲](../docs/course-outline.md)与[共同内部大纲](../docs/outline/course-outline-internal.md)。
 
-从[课程首页](index.html)选择章节和小节。第 1 章仍保留[章节首页](ch01/index.html)。
+从[课程首页](index.html)选择章节和小节；各章不再设独立章节首页。
 
 | 章节 | 阅读与演示 | 维护说明 |
 | --- | --- | --- |
 | 第 0 章：开场访谈 | [打开课件](ch00/index.html) | [讲解全文与维护](ch00/README.md) |
-| 第 1 章：做出个人主页 | [打开首页](ch01/index.html) | [文件组织、导出与验证](ch01/README.md) |
-| 第 2 章：迭代并发布个人主页（制作中） | [打开首页](ch02/index.html) | [章文件与分镜](ch02/README.md) |
+| 第 1 章：做出个人主页 | [从课程首页进入](index.html#ch01-title) | [文件组织、导出与验证](ch01/README.md) |
+| 第 2 章：迭代并发布个人主页（制作中） | [从课程首页进入](index.html#ch02-title) | [章文件与分镜](ch02/README.md) |
 
 可直接打开 HTML，或在仓库根目录运行：
 

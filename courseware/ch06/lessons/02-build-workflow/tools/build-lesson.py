@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import Lesson, chapter_map, redrawn, ref, shot  # noqa: E402
+from lessonkit import Lesson, redrawn, ref, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
 GSD_SHA = "b5b9814f033b6d32810562fd4068e1f107da29ec"
@@ -30,7 +30,7 @@ def pending(pid, segment, question, note):
     scene(
         id=pid, segment=segment,
         label=question.rstrip("？"), title=question,
-        lead="本页在演练之后再写",
+        lead="待演练后补入本次真实请求与运行记录",
         html=f'<div class="p-bar is-light" data-reveal="0">{note}</div>',
         steps=["待演练后制作"],
     )
@@ -40,10 +40,9 @@ scene(
     id="p11", segment="开篇", layout="lesson-cover",
     label="怎样在当前仓库把 GSD 工作流建起来",
     title="怎样在当前仓库把 GSD 工作流建起来？",
-    lead="6.1 已立住边界并完成只读摸底；这一节先明确靶子 CR-01，再把已有规格接进工作流，不改生产代码",
+    lead="6.1 已立住边界并完成只读摸底；这一节先明确目标 CR-01，再把已有规格接进工作流，不改生产代码",
     html=(
-        chapter_map(2)
-        + '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;margin-top:18px" data-reveal="1">'
+        '<div class="p-pair" style="grid-template-columns:1fr auto 1fr" data-reveal="0">'
         '<div class="p-box" data-role="ctx" style="padding:14px 18px">'
         '<div class="p-head"><h3>6.1 已完成</h3><span class="p-tag" data-role="ctx">只读摸底</span></div>'
         '<p>立住不覆盖 <code>docs/specs/</code> 的边界，留下代码库调查文档</p></div>'
@@ -51,16 +50,16 @@ scene(
         '<div class="p-box" data-role="tool" style="padding:14px 18px">'
         '<div class="p-head"><h3>指向 CR-01 建工作流</h3><span class="p-tag" data-role="tool">只排计划</span></div>'
         '<p>追加规则与四个案例，导入规格并确定零新增依赖验证矩阵</p></div></div>'
-        + '<div class="p-bar" data-reveal="2" style="margin-top:12px">本节问题：怎样在当前仓库把 GSD 工作流建起来？先定清靶子 CR-01，再动手建流</div>'
+        '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节问题：怎样在当前仓库把 GSD 工作流建起来？先定清目标 CR-01，再动手建流</div>'
     ),
-    steps=["本章位置", "从摸底到建流", "本节问题"],
+    steps=["从摸底到建流", "本节问题"],
 )
 
 scene(
     id="p12", segment="本章目标",
     label="CR-01 到底改的是什么，不改什么",
     title="CR-01 到底改什么，不改什么？",
-    lead="本章目标仍是 CR-01：不动底层比较算法，只在输入变非法、界面仍保留上次有效结果时，给用户补一句明确可见的提示。",
+    lead="这一节先看清 CR-01 的改动边界：不动底层比较算法，只在输入变非法、界面仍保留上次有效结果时补一句可见提示",
     html=(
         '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch">'
         '<div class="p-page" data-reveal="0">'
@@ -85,9 +84,9 @@ scene(
 
 scene(
     id="p13", segment="本章目标",
-    label="怎样才算这条规则被说清楚了",
+    label="怎样才算把这条规则说清楚了",
     title="怎样才算把这条规则说清楚了？",
-    lead="沿用大纲里的四个固定验收案例，全部落在用户看得见的行为与提示显隐上；规格追加进原五层文档，不把新规则说成第五章的旧缺陷。",
+    lead="用四个固定验收案例把规则写到用户看得见的行为上，再追加进原五层规格文档，不把新规则算成第 5 章的旧缺陷",
     html=(
         '<div class="p-matrix" style="grid-template-columns:138px minmax(0,1.08fr) minmax(0,1.25fr)" data-reveal="0">'
         '<div class="is-head"><span>验收编号</span><span>输入与连续动作</span><span>用户可见期望</span></div>'
@@ -104,9 +103,9 @@ scene(
 
 scene(
     id="p14", segment="当前仓库",
-    label="「当前仓库」指的是哪一份工作，建流前要核对什么",
+    label="「当前仓库」指哪份，建流前查什么",
     title="「当前仓库」指哪份，建流前查什么？",
-    lead="所谓当前仓库，不是课件仓库，而是学员自己的 JSON Crack 课程副本。建流前逐项核对真实检查点，缺哪项就当场记下。",
+    lead="要接手的是学员自己的 JSON Crack 课程副本，而不是课件仓库；建流前先逐项核对仓库状态，缺什么就如实记下",
     html=(
         '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start">'
         '<ul class="p-tree" data-reveal="0" style="font-size:19px">'
@@ -129,9 +128,9 @@ scene(
 
 scene(
     id="p15", segment="怎样建流",
-    label="怎样把已有规格接进工作流，而不另起一套规划",
+    label="已有规格怎样单向接进工作流",
     title="已有规格怎样单向接进工作流？",
-    lead="通过 ingest-docs、discuss-phase 与 plan-phase 把 docs/specs/ 接入 .planning/：权威需求留在原处，计划压缩为不超过三个串行任务，本节不改生产代码。",
+    lead="用 ingest-docs、discuss-phase 与 plan-phase 把 docs/specs/ 接入 .planning/，权威需求留在原处，计划限制在三个串行任务以内",
     html=redrawn(
         "gsd-workflow",
         "gsd-specs-handoff",
@@ -149,7 +148,7 @@ scene(
     id="p15a", segment="怎样建流", layout="evidence-scene",
     label="不往仓库装新包，靠什么跑自动验证",
     title="不往仓库装新包，靠什么跑自动验证？",
-    lead="衔接第 5 章不在上游仓库预装第三方测试框架的基线，采用零新增依赖方案：用 Node.js 24+ 内置的 node:test 与 node:assert 编写自动断言，不污染 pnpm-lock.yaml。",
+    lead="延续第 5 章不往上游仓库装第三方测试包的约定，改用 Node.js 24+ 内置的 node:test 和 node:assert 写自动断言",
     html=shot(
         "external/nodejs-builtin-test-runner.png",
         "nodejs.org · Node.js Documentation · Test runner (node:test)",
@@ -179,9 +178,9 @@ pending(
 
 scene(
     id="p18", segment="判断与自检",
-    label="工作流已经跑起来了，本章目标是不是就完成了",
+    label="工作流跑起来了，目标就算完成了吗",
     title="工作流跑起来了，目标就算完成了吗？",
-    lead="GSD 工作流和计划生成完毕后，请先对照三道关卡判断本章目标是否已经完成。",
+    lead="工作流和计划都生成好了，先对照下面三步判断 CR-01 是不是已经完成",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px">'
         '<div class="p-head"><h3 style="font-size:24px">学员判断：计划和映射都生成好了，CR-01 是不是就算做完了？</h3><span class="p-tag" data-role="us">先想一步</span></div></div>'
@@ -196,9 +195,9 @@ scene(
 
 scene(
     id="p19", segment="判断与自检",
-    label="导入后框架生成了一份新的产品需求，哪种做法对",
+    label="导入后多出一份新产品需求，怎么选",
     title="导入后多出一份新产品需求，怎么选？",
-    lead="导入规格后，如果框架在工作区生成了一份新的产品需求文档，请先暂停判断下面两种做法哪一种正确。",
+    lead="导入规格后如果多出一份新的产品需求文档，先暂停比较下面两种处理方式",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
         '<div class="p-quiz" style="margin-top:12px">'
@@ -217,7 +216,7 @@ scene(
 scene(
     id="p20", segment="小结",
     label="带着什么进入 6.3", title="带着什么进入 6.3？",
-    lead="本节还没有修改生产代码。收住 6.2 留下的规格变更、零新增依赖验证矩阵和计划初稿，进入 6.3 验收这条流程。",
+    lead="这一节还没有修改生产代码；带上新增的规格要求、零新增依赖验证清单和计划初稿，下一节先验收这条流程",
     html=(
         '<div class="p-sketch">'
         '<div class="p-ribbon" data-reveal="0">6.2 小结 · 靶子写进规格，进度交给工作流</div>'
