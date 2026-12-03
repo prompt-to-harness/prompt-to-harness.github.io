@@ -23,10 +23,10 @@ scene = lesson.scene
 
 
 def img_thumb(src, alt, badge="", height=118):
-    """带点击放大与右上角小标签的紧凑图片/动图预览框（依赖播放器默认图片弹窗）。"""
+    """带点击放大的紧凑图片/动图预览框（依赖播放器默认图片弹窗）。"""
     tag = (
         f'<span style="position:absolute;top:6px;right:6px;padding:2px 8px;border-radius:999px;'
-        f'background:rgba(24,32,43,.78);color:#fff;font-size:12.5px;font-weight:700">{html.escape(badge)}</span>'
+        f'background:rgba(24,32,43,.78);color:#fff;font-size:12.5px;font-weight:700;pointer-events:none">{html.escape(badge)}</span>'
         if badge else ""
     )
     return (
@@ -35,29 +35,27 @@ def img_thumb(src, alt, badge="", height=118):
     )
 
 
-def flow_banner(src, alt, height=176, reveal=0, badge="动态顺序 · 点击放大"):
+def flow_banner(src, alt, height=168, reveal=0, badge=""):
     """横幅步骤动图容器，纸色背景无缝融入画布。"""
     return (
         f'<div class="ch4-46-flow" data-reveal="{reveal}">'
         f'<a href="{src}"><img src="{src}" alt="{html.escape(alt)}" style="max-height:{height}px"></a>'
-        f'<span class="ch4-46-badge">{html.escape(badge)}</span>'
         f"</div>"
     )
 
 
 COMMON_CSS = """
 <style>
-.ch4-46-flow{position:relative;display:flex;justify-content:center;align-items:center;border:1.5px solid #D5D0C3;border-radius:12px;background:#F4F2EB;padding:6px 10px;overflow:hidden}
+.ch4-46-flow{position:relative;display:flex;justify-content:center;align-items:center;border:1.5px solid #D5D0C3;border-radius:12px;background:#F4F2EB;padding:5px 10px;overflow:hidden}
 .ch4-46-flow a{display:flex;justify-content:center;width:100%}
 .ch4-46-flow img{display:block;width:auto;max-width:100%;height:auto;border-radius:8px}
-.ch4-46-badge{position:absolute;top:6px;right:8px;padding:2px 8px;border-radius:999px;background:rgba(36,48,66,.76);color:#fff;font-size:12px;font-weight:700;pointer-events:none}
 .ch4-46-thumb{position:relative;display:block;border:1.5px solid #CFCAC0;border-radius:10px;background:#FFFDF7;overflow:hidden}
 .ch4-46-thumb img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
-.ch4-46-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.ch4-46-steps li{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1.5px solid #D3CEC2;border-radius:10px;background:#FFFDF7;font-size:16px;line-height:1.35}
-.ch4-46-steps b{display:block;font-size:16.5px;color:#18202B}
-.ch4-46-steps small{display:block;font-size:14.5px;color:#5B6573;margin-top:2px}
-.ch4-46-num{flex:none;width:23px;height:23px;border-radius:50%;background:#243042;color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:700;margin-top:1px}
+.ch4-46-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.ch4-46-steps li{display:flex;align-items:flex-start;gap:7px;padding:5px 8px;border:1.5px solid #D3CEC2;border-radius:10px;background:#FFFDF7;font-size:15px;line-height:1.32}
+.ch4-46-steps b{display:block;font-size:15.5px;color:#18202B}
+.ch4-46-steps small{display:block;font-size:13.5px;color:#5B6573;margin-top:1px}
+.ch4-46-num{flex:none;width:22px;height:22px;border-radius:50%;background:#243042;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
 .ch4-46-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 body[data-mode='scroll'] .ch4-46-steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 </style>
@@ -95,18 +93,19 @@ scene(
     lead="个人平时用推荐飞书 CLI，团队搭工作流再选飞书 MCP，后面实战主用飞书 CLI",
     html=(
         COMMON_CSS
-        + flow_banner("assets/flow-cli-vs-mcp.gif", "动图对比：飞书 CLI 走技能加命令行适合个人，飞书 MCP 走标准协议适合团队工作流", height=188, reveal=0, badge="动图对照 · 点击放大")
-        + '<div class="ch4-2col" style="margin-top:8px" data-reveal="1">'
-        '<div class="p-box" data-role="us" style="padding:10px 14px">'
-        '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:21px">个人日常 · 选飞书 CLI</h3><span class="p-tag" data-role="us">后面实战用它</span></div>'
-        '<p style="margin:0;font-size:17.5px;line-height:1.4">本质是一组技能包，装完重启 AI 工具就能直接跑命令，不用常驻服务</p>'
+        + "<style>body[data-mode='slides'] #p60 .scene-content{gap:8px}</style>"
+        + flow_banner("assets/flow-cli-vs-mcp.gif", "动图对比：飞书 CLI 走技能加命令行适合个人，飞书 MCP 走标准协议适合团队工作流", height=150, reveal=0)
+        + '<div class="ch4-2col" data-reveal="1">'
+        '<div class="p-box" data-role="us" style="padding:9px 14px">'
+        '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:20px">个人日常 · 选飞书 CLI</h3><span class="p-tag" data-role="us">后面实战用它</span></div>'
+        '<p style="margin:0;font-size:17px;line-height:1.38">本质是一组技能包，装完重启 AI 工具就能直接跑命令，不用常驻服务</p>'
         '</div>'
-        '<div class="p-box" data-role="tool" style="padding:10px 14px">'
-        '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:21px">团队协作 · 选飞书 MCP</h3><span class="p-tag" data-role="tool">4.2 用过</span></div>'
-        '<p style="margin:0;font-size:17.5px;line-height:1.4">按 MCP 标准协议接入，适合多人共用或串进团队自动化工作流</p>'
+        '<div class="p-box" data-role="tool" style="padding:9px 14px">'
+        '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:20px">团队协作 · 选飞书 MCP</h3><span class="p-tag" data-role="tool">4.2 用过</span></div>'
+        '<p style="margin:0;font-size:17px;line-height:1.38">按 MCP 标准协议接入，适合多人共用或串进团队自动化工作流</p>'
         '</div></div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:8px;font-size:18px;padding:7px 14px">'
-        '后面读写文档和表格用<b>飞书 CLI</b>；密钥与授权信息不放进公开材料，没接上也能直接看懂流程'
+        '<div class="p-bar is-light" data-reveal="2" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;font-size:16.5px">'
+        '<span>后面读写文档和表格主用<b>飞书 CLI</b>；密钥不进公开材料，没接上也能看懂</span>'
         + pop(
             "官方说明页参考",
             "官方说明页截图",
@@ -168,8 +167,8 @@ scene(
         "#p61 .p-repro .p-jumps a::after{content:\"↗\";color:#5B6573;font-weight:400}"
         "#p61 .p-repro .p-jumps a:hover,#p61 .p-repro .p-jumps a:focus-visible{background:#F1EEE4}"
         "</style>"
-        + flow_banner("assets/flow-feishu-setup.gif", "动图步骤：飞书 MCP 4 步接入与两个避坑点；飞书 CLI 3 步把文档链接丢给 AI 自动安装再点授权", height=175, reveal=0, badge="接入动图 · 点击放大")
-        + '<div class="ch4-2col" style="margin-top:10px">'
+        + flow_banner("assets/flow-feishu-setup.gif", "动图步骤：飞书 MCP 4 步接入与两个避坑点；飞书 CLI 3 步把文档链接丢给 AI 自动安装再点授权", height=175, reveal=0)
+        + '<div class="ch4-2col" style="margin-top:8px">'
         '<div class="p-box" data-role="tool" data-reveal="1" style="padding:10px 14px">'
         '<div class="p-head" style="margin-bottom:4px"><h3 style="font-size:20px">飞书 MCP（4 步）</h3><span class="p-tag" data-role="gate">2 个必看坑</span></div>'
         '<div class="ch4-46-chips">'
@@ -238,17 +237,17 @@ scene(
     lead="接好飞书 CLI 后，只要一句话加一个链接就能读文档，读完自己点开对两眼",
     html=(
         "<style>"
-        "body[data-mode='slides'] #p62 .prompt{height:auto;min-height:175px;max-height:245px}"
-        "#p62 .ch4-46-col{display:flex;flex-direction:column;gap:10px}"
+        "body[data-mode='slides'] #p62 .prompt{height:auto;min-height:175px;max-height:230px}"
+        "#p62 .ch4-46-col{display:flex;flex-direction:column;gap:7px}"
         "</style>"
         '<div class="ch4-46-col">'
-        + flow_banner("assets/flow-doc-read.gif", "三步读文档动图：1 一句话加链接，2 AI 调 CLI 读取总结，3 打开原文档抽查核对", height=205, reveal=0, badge="3 步读文档")
+        + flow_banner("assets/flow-doc-read.gif", "三步读文档动图：1 一句话加链接，2 AI 调 CLI 读取总结，3 打开原文档抽查核对", height=170, reveal=0)
         + '<ol class="ch4-46-steps">'
-        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>发一句话 + 链接</b><small>不用写复杂指令</small></div></li>'
-        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>AI 调 CLI 读正文</b><small>拉回内容并总结</small></div></li>'
-        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>打开原文档抽查</b><small>别光看聊天框回复</small></div></li>'
+        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>发短请求</b><small>一句话加链接</small></div></li>'
+        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>AI 读正文</b><small>调 CLI 总结要点</small></div></li>'
+        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>开原文查</b><small>别光信聊天框</small></div></li>'
         "</ol>"
-        '<div class="p-bar is-light" data-reveal="2" style="font-size:16.5px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        '<div class="p-bar is-light" data-reveal="2" style="font-size:15.5px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
         '<span>公开文档里展示的 CLI 读写画面参考</span>'
         + pop(
             "官方公开示例 · 飞书 CLI 读取与打开云文档",
@@ -289,17 +288,18 @@ scene(
     lead="改旧文档要写死只改哪一条，建新文档要指定目录，做完都得进文档亲眼看",
     html=(
         COMMON_CSS
-        + flow_banner("assets/flow-doc-edit-create.gif", "动图对比：左轨改旧文档只动第 2 条不动别处；右轨在指定目录新建签到说明", height=188, reveal=0, badge="改旧 vs 建新 · 点击放大")
-        + '<div class="ch4-2col" style="margin-top:8px">'
-        '<div class="p-box" data-role="ctx" data-reveal="0" style="padding:9px 14px">'
+        + "<style>body[data-mode='slides'] #p63 .scene-content{gap:8px}</style>"
+        + flow_banner("assets/flow-doc-edit-create.gif", "动图对比：左轨改旧文档只动第 2 条不动别处；右轨在指定目录新建签到说明", height=148, reveal=0)
+        + '<div class="ch4-2col">'
+        '<div class="p-box" data-role="ctx" data-reveal="0" style="padding:8px 14px">'
         '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:20px">1. 改旧文档 · 定点动一条</h3><span class="p-tag" data-role="ctx">写清范围</span></div>'
-        '<p style="margin:0;font-size:17px;line-height:1.4">只把评审补充第 2 条改成「每个主题后安排 10 分钟答疑」，别的地方一概不动</p>'
+        '<p style="margin:0;font-size:17px;line-height:1.38">只把评审补充第 2 条改成「每个主题后安排 10 分钟答疑」，别的条目不动</p>'
         '</div>'
-        '<div class="p-box" data-role="us" data-reveal="2" style="padding:9px 14px">'
+        '<div class="p-box" data-role="us" data-reveal="2" style="padding:8px 14px">'
         '<div class="p-head" style="margin-bottom:2px"><h3 style="font-size:20px">2. 建新文档 · 指定目录</h3><span class="p-tag" data-role="us">写清位置</span></div>'
-        '<p style="margin:0;font-size:17px;line-height:1.4">在演示目录新建「签到和入场说明」，写上三项提示，不碰目录里其他文档</p>'
+        '<p style="margin:0;font-size:17px;line-height:1.38">在演示目录新建「签到和入场说明」，写上三项提示，不碰其他文档</p>'
         '</div></div>'
-        '<div class="p-bar" data-reveal="1" style="margin-top:8px;font-size:17.5px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">'
+        '<div class="p-bar" data-reveal="1" style="font-size:16.5px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">'
         '<span>聊天框说「改好了」不算数——打开原文档确认第 2 条，建好再进目录看位置和正文</span>'
         + pop(
             "官方公开示例 · 创建完成回执与原文档",
@@ -340,18 +340,18 @@ scene(
     lead="先分清文章里的普通小表格和独立电子表格，只改指定那一格，改完打开原表看",
     html=(
         "<style>"
-        "body[data-mode='slides'] #p64 .prompt{height:auto;min-height:190px;max-height:295px}"
-        "#p64 .ch4-46-col{display:flex;flex-direction:column;gap:10px}"
+        "body[data-mode='slides'] #p64 .prompt{height:auto;min-height:190px;max-height:280px}"
+        "#p64 .ch4-46-col{display:flex;flex-direction:column;gap:7px}"
         "</style>"
         '<div class="ch4-46-col">'
-        + flow_banner("assets/flow-sheet-cell.gif", "动图展示：区分文档普通表与独立电子表格，锁定其他行列，只把场次 C 已报名从 11 改成 99", height=205, reveal=0, badge="改表动图")
+        + flow_banner("assets/flow-sheet-cell.gif", "动图展示：区分文档普通表与独立电子表格，锁定其他行列，只把场次 C 已报名从 11 改成 99", height=168, reveal=0)
         + '<ol class="ch4-46-steps">'
-        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>认准电子表格</b><small>别拿文档普通表当它</small></div></li>'
-        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>发请求只改一格</b><small>锁死名额和其他行</small></div></li>'
-        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>打开原表盯那格</b><small>数字变了才算数</small></div></li>'
+        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>认准独立表</b><small>别和文档表搞混</small></div></li>'
+        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>只改这一格</b><small>名额别行不动</small></div></li>'
+        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>开原表盯</b><small>数字变了才算</small></div></li>'
         "</ol>"
-        '<div class="p-bar is-light" data-reveal="2" style="font-size:16.5px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
-        '<span>请求已填好示例人数 99，也可换成你自己的表格</span>'
+        '<div class="p-bar is-light" data-reveal="2" style="font-size:15.5px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        '<span>示例人数 99，也可换成你自己的表</span>'
         + pop(
             "飞书官方 · 电子表格界面",
             "看官方电子表格",
@@ -380,18 +380,18 @@ scene(
     lead="指定好目录和四个字段，直接用一句话建出团队任务追踪多维表格",
     html=(
         "<style>"
-        "body[data-mode='slides'] #p65 .prompt{height:auto;min-height:190px;max-height:295px}"
-        "#p65 .ch4-46-col{display:flex;flex-direction:column;gap:9px}"
+        "body[data-mode='slides'] #p65 .prompt{height:auto;min-height:190px;max-height:255px}"
+        "#p65 .ch4-46-col{display:flex;flex-direction:column;gap:7px}"
         "</style>"
         '<div class="ch4-46-col">'
-        + flow_banner("assets/flow-bitable-create.gif", "动图展示：4 个字段依次生成并拼出任务追踪多维表格", height=195, reveal=0, badge="建多维表动图")
+        + flow_banner("assets/flow-bitable-create.gif", "动图展示：4 个字段依次生成并拼出任务追踪多维表格", height=160, reveal=0)
         + '<ol class="ch4-46-steps">'
-        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>定好 4 个字段</b><small>任务、时间、优先级、进度</small></div></li>'
-        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>新建在指定目录</b><small>不用已有旧表顶替</small></div></li>'
-        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>点进去检查一遍</b><small>看位置、表名和字段</small></div></li>'
+        '<li data-reveal="0"><span class="ch4-46-num">1</span><div><b>定 4 个字段</b><small>任务时间优先进度</small></div></li>'
+        '<li data-reveal="1"><span class="ch4-46-num">2</span><div><b>建在演示目录</b><small>不用旧表顶替</small></div></li>'
+        '<li data-reveal="2"><span class="ch4-46-num">3</span><div><b>点进去核对</b><small>看位置表名字段</small></div></li>'
         "</ol>"
-        '<div class="p-bar is-light" data-reveal="2" style="font-size:16.5px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
-        '<span>没用过多维表格？点右边看看官方长啥样</span>'
+        '<div class="p-bar is-light" data-reveal="2" style="font-size:15.5px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        '<span>没用过多维表格？点右边看官方界面</span>'
         + pop(
             "飞书官方 · 多维表格界面示例",
             "官方界面参考",
@@ -457,9 +457,9 @@ scene(
     lead="把 40/25/15 交给 AntV MCP 画图，打开本地图片看效果，记得它默认会走远程服务",
     html=(
         "<style>"
-        "body[data-mode='slides'] #p66 .prompt{height:auto;min-height:190px;max-height:310px;display:flex;flex-direction:column;overflow:hidden}"
+        "body[data-mode='slides'] #p66 .prompt{height:auto;min-height:190px;max-height:280px;display:flex;flex-direction:column;overflow:hidden}"
         "body[data-mode='slides'] #p66 .prompt pre{overflow:auto;flex:1;min-height:0}"
-        "#p66 .p-pop summary{font-size:16.5px;padding:4px 10px}"
+        "#p66 .p-pop summary{font-size:16px;padding:4px 10px}"
         "#p66 .p-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"
         "#p66 .p-pop .p-guide{display:grid;gap:10px;font-size:17px;line-height:1.5}"
         "#p66 .p-pop .p-guide p,#p66 .p-pop .p-guide h3{margin:0}"
@@ -471,15 +471,15 @@ scene(
         "body[data-mode='scroll'] #p66 .p-pop-body{position:absolute;left:0;right:0;width:auto;max-width:100%;box-sizing:border-box;z-index:2}"
         "body[data-mode='scroll'] #p66 .p-pops:has(.p-pop[open]){padding-bottom:calc(min(70vh,640px) + 8px)}"
         "body[data-mode='scroll'] #p66 .p-pops:has(.p-pop[open]) .p-pop[open] .p-pop-body{max-height:min(70vh,640px);overflow:auto}"
-        ".ch4-46-col{display:flex;flex-direction:column;gap:9px}"
+        "#p66 .ch4-46-col{display:flex;flex-direction:column;gap:7px}"
         "</style>"
         '<div class="ch4-46-col">'
-        + flow_banner("assets/flow-antv-remote.gif", "动图说明：先核对 40 25 15，经过本机 MCP 发到远程画图，再存回本地检查，涉密环境别用", height=186, reveal=0, badge="流程与安全动图")
+        + flow_banner("assets/flow-antv-remote.gif", "动图说明：先核对 40 25 15，经过本机 MCP 发到远程画图，再存回本地检查，涉密环境别用", height=172, reveal=0)
         + '<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;align-items:center">'
-        + img_thumb("assets/antv-column-chart-20261115.png", "实跑生成的柱状图缩略预览，点击放大", badge="实跑参考", height=100)
-        + '<div style="display:grid;gap:7px">'
+        + img_thumb("assets/antv-column-chart-20261115.png", "实跑生成的柱状图缩略预览，点击放大", badge="", height=94)
+        + '<div style="display:grid;gap:6px">'
         '<ol class="ch4-46-steps" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">'
-        '<li data-reveal="0" style="padding:5px 7px"><span class="ch4-46-num">1</span><div><b>对数字</b><small>40 / 25 / 15</small></div></li>'
+        '<li data-reveal="0" style="padding:5px 7px"><span class="ch4-46-num">1</span><div><b>对数字</b><small>40/25/15</small></div></li>'
         '<li data-reveal="1" style="padding:5px 7px"><span class="ch4-46-num">2</span><div><b>去画图</b><small>存到根目录</small></div></li>'
         '<li data-reveal="2" style="padding:5px 7px"><span class="ch4-46-num">3</span><div><b>开图查</b><small>核对数与字</small></div></li>'
         '</ol>'
@@ -547,9 +547,9 @@ scene(
     lead="申请 Key 记得选 Web 服务，查完把文字行程、电脑路线和手机 App 分开检查",
     html=(
         "<style>"
-        "body[data-mode='slides'] #p67 .prompt{height:auto;min-height:190px;max-height:310px;display:flex;flex-direction:column;overflow:hidden}"
+        "body[data-mode='slides'] #p67 .prompt{height:auto;min-height:190px;max-height:245px;display:flex;flex-direction:column;overflow:hidden}"
         "body[data-mode='slides'] #p67 .prompt pre{overflow:auto;flex:1;min-height:0;font-size:17.5px;line-height:1.45}"
-        "#p67 .p-pop summary{font-size:16.5px;padding:4px 10px}"
+        "#p67 .p-pop summary{font-size:16px;padding:4px 10px}"
         "#p67 .p-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}"
         "#p67 .p-pop .p-guide{display:grid;gap:10px;font-size:17px;line-height:1.5}"
         "#p67 .p-pop .p-guide p,#p67 .p-pop .p-guide h3{margin:0}"
@@ -561,15 +561,15 @@ scene(
         "body[data-mode='scroll'] #p67 .p-pop-body{position:absolute;left:0;right:0;width:auto;max-width:100%;box-sizing:border-box;z-index:2}"
         "body[data-mode='scroll'] #p67 .p-pops:has(.p-pop[open]){padding-bottom:calc(min(70vh,640px) + 8px)}"
         "body[data-mode='scroll'] #p67 .p-pops:has(.p-pop[open]) .p-pop[open] .p-pop-body{max-height:min(70vh,640px);overflow:auto}"
-        ".ch4-46-col{display:flex;flex-direction:column;gap:8px}"
+        "#p67 .ch4-46-col{display:flex;flex-direction:column;gap:7px}"
         "</style>"
         '<div class="ch4-46-col">'
-        + flow_banner("assets/flow-amap-check.gif", "动图说明：给条件查路线后，文字、电脑路线和手机 App 分开检查，https 专属链接常跳官网首页", height=184, reveal=0, badge="出行核对动图")
-        + '<div style="display:grid;grid-template-columns:145px 145px minmax(0,1fr);gap:8px;align-items:center">'
-        + img_thumb("assets/amap-nav-bus-20261115.jpg", "实跑参考：交通段浏览器路线，点击放大", badge="交通段", height=94)
-        + img_thumb("assets/amap-nav-walk-20261115.jpg", "实跑参考：步行段浏览器路线，点击放大", badge="步行段", height=94)
+        + flow_banner("assets/flow-amap-check.gif", "动图说明：给条件查路线后，文字、电脑路线和手机 App 分开检查，https 专属链接常跳官网首页", height=164, reveal=0)
+        + '<div style="display:grid;grid-template-columns:138px 138px minmax(0,1fr);gap:8px;align-items:center">'
+        + img_thumb("assets/amap-nav-bus-20261115.jpg", "实跑参考：交通段浏览器路线，点击放大", badge="", height=84)
+        + img_thumb("assets/amap-nav-walk-20261115.jpg", "实跑参考：步行段浏览器路线，点击放大", badge="", height=84)
         + '<div style="display:grid;gap:6px">'
-        '<div style="padding:5px 9px;border:1.5px solid #D9481C;border-radius:8px;background:#FCE6DD;font-size:14.5px;font-weight:700;color:#AC3615">⚠️ 申请 Key 必选「Web服务」</div>'
+        '<div style="padding:4px 9px;border:1.5px solid #D9481C;border-radius:8px;background:#FCE6DD;font-size:14.5px;font-weight:700;color:#AC3615;white-space:nowrap">⚠️ Key 必选「Web服务」</div>'
         '<div class="p-pops">'
         + pop("高德地图 MCP 安装指引", "安装指引", GUIDE_P67)
         + pop("高德官方图与实跑路线效果", "效果与官方图", PREVIEW_P67)
@@ -666,7 +666,7 @@ def mcp_card_visual(role, tag, title, hint, thumb_src, thumb_alt, prompt_title, 
         + prompt_pop(prompt_title, prompt_text)
         + pop68(preview_title, "效果示意", preview_html)
         + "</div></div>"
-        + img_thumb(thumb_src, thumb_alt, badge="点击放大", height=112)
+        + img_thumb(thumb_src, thumb_alt, badge="", height=112)
         + "</div></div>"
     )
 
@@ -819,7 +819,7 @@ scene(
         )
         + mcp_card_visual(
             "tool", "官方", "Playwright MCP",
-            "控制本地浏览器打开网页、点按钮，适合远程连服务器调试页面",
+            "控制本地浏览器开网页、点按钮，适合远程调试页面",
             "assets/playwright-docs-intro-20261116.jpg", "Playwright 浏览器打开文档页缩略图",
             "发给 Codex 的请求 · Playwright", PROMPT_P68_PLAYWRIGHT,
             "Playwright MCP 效果与官网图", PREVIEW_P68_PLAYWRIGHT,
@@ -827,7 +827,7 @@ scene(
         )
         + mcp_card_visual(
             "tool", "官方", "Context7",
-            "写代码查最新官方文档（请求走线上，拿到摘录对版本）",
+            "写代码查最新官方文档（请求走线上，记得对版本）",
             "assets/context7-home-official.jpg", "Context7 官方网站首页缩略图",
             "发给 Codex 的请求 · Context7", PROMPT_P68_CONTEXT7,
             "Context7 效果与官网图", PREVIEW_P68_CONTEXT7,
@@ -835,7 +835,7 @@ scene(
         )
         + mcp_card_visual(
             "ctx", "社区", "MCP for Blender",
-            "操作打开的 Blender 建 3D 模型；操作前存盘，看 3D 视窗结果",
+            "控制打开的 Blender 建 3D 模型；先存盘，看 3D 视窗",
             "assets/blender-torus-20261116.jpg", "Blender 3D 视窗圆环缩略图",
             "发给 Codex 的请求 · Blender", PROMPT_P68_BLENDER,
             "MCP for Blender 效果与仓库图", PREVIEW_P68_BLENDER,
@@ -868,13 +868,13 @@ scene(
         'alt="VS Code Copilot 调用 GitHub MCP：先列出 Issue，新建前弹出确认"></a></div></div>'
         '<div class="p-box ch4-rec-card" data-role="tool" data-reveal="1">'
         '<div class="ch4-mcp-head"><span class="p-tag" data-role="tool">官方</span><h3>MiniMax MCP</h3></div>'
-        '<p style="margin:0;font-size:17px;line-height:1.35">生成图片、语音或视频后，打开本地文件亲眼看</p>'
+        '<p style="margin:0;font-size:17px;line-height:1.35">生成图、语音或视频后，打开本地文件亲眼看</p>'
         '<div class="ch4-shot"><a href="assets/minimax-mcp-video-result-official.jpg">'
         '<img src="assets/minimax-mcp-video-result-official.jpg" '
         'alt="系统播放器正在播放 MiniMax 生成的冲浪视频"></a></div></div>'
         '<div class="p-box ch4-rec-card" data-role="ctx" data-reveal="2">'
         '<div class="ch4-mcp-head"><span class="p-tag" data-role="ctx">社区</span><h3>FreeCAD MCP</h3></div>'
-        '<p style="margin:0;font-size:17px;line-height:1.35">画工业零件三维模型，要在软件窗口看着它画出来</p>'
+        '<p style="margin:0;font-size:17px;line-height:1.35">画工业零件 3D 模型，要在软件窗口看着画</p>'
         '<div class="ch4-shot"><a href="assets/freecad-mcp-flange-official.gif">'
         '<img src="assets/freecad-mcp-flange-official.gif" '
         'alt="对话里调用 FreeCAD MCP，右侧窗口逐步画出法兰盘三维模型"></a></div></div>'
@@ -898,7 +898,7 @@ scene(
         '<div class="ch4-2col" style="grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:14px;align-items:stretch;margin-top:6px">'
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 14px;display:flex;flex-direction:column;gap:8px">'
         '<div class="p-head" style="margin-bottom:0"><h3 style="font-size:20px">如果聊天框里写着「文档已经改好了」或「多维表格已建好」</h3><span class="p-tag" data-role="us">自检</span></div>'
-        + img_thumb("assets/flow-verify-habit.gif", "动图说明：AI 回复改好了先停一步，打开原件看位置、标题字段、正文数字三件事", badge="动图 · 点击放大", height=188)
+        + img_thumb("assets/flow-verify-habit.gif", "动图说明：AI 回复改好了先停一步，打开原件看位置、标题字段、正文数字三件事", badge="", height=188)
         + '</div>'
         '<div style="display:flex;flex-direction:column;gap:8px;justify-content:space-between">'
         '<div class="p-box" data-role="ok" data-reveal="1" style="padding:10px 14px">'
