@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import Lesson, anchor, chapter_map, code_lines, redrawn, ref, repro, shot  # noqa: E402
+from lessonkit import Lesson, anchor, code_lines, redrawn, ref, repro, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
 GSD_TAG = "v1.13.0"
@@ -33,7 +33,7 @@ def pending(pid, segment, question, note):
     scene(
         id=pid, segment=segment,
         label=question.rstrip("？"), title=question,
-        lead="本页在演练之后再写",
+        lead="待演练后补入本次真实请求与运行记录",
         html=f'<div class="p-bar is-light" data-reveal="0">{note}</div>',
         steps=["待演练后制作"],
     )
@@ -44,10 +44,9 @@ scene(
     id="p01", segment="开篇", layout="lesson-cover",
     label="已有规格，为什么还要再接一套框架",
     title="已有规格，为什么还要再接一套框架？",
-    lead="第 4、5 章已经留下五层规格和通过验收的 JSON Diff；本章在已有项目上接工作流，不推倒重来",
+    lead="第 4、5 章已经留下五层规格和通过验收的 JSON Diff；这一章在已有项目上接入工作流，不推倒重来",
     html=(
-        chapter_map(1)
-        + '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;margin-top:18px" data-reveal="1">'
+        '<div class="p-pair" style="grid-template-columns:1fr auto 1fr" data-reveal="0">'
         '<div class="p-box" data-role="ctx" style="padding:14px 18px">'
         '<div class="p-head"><h3>第 4、5 章已交出</h3><span class="p-tag" data-role="ctx">既有成果</span></div>'
         '<p><code>docs/specs/</code> 五层规格 ＋ 已验收的 JSON Diff</p></div>'
@@ -55,18 +54,18 @@ scene(
         '<div class="p-box" data-role="us" style="padding:14px 18px">'
         '<div class="p-head"><h3>接入社区工作流</h3><span class="p-tag" data-role="us">增量变更</span></div>'
         '<p>组织摸底、验证与规则变更，不从零再建一套</p></div></div>'
-        + '<div class="p-bar" data-reveal="2" style="margin-top:12px">本节问题：手里已有规格，为什么还要再接一套框架？先认清名字和边界，再上手</div>'
+        + '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节问题：手里已有规格，为什么还要再接一套框架？先认清名字和边界，再上手</div>'
     ),
-    steps=["本章位置", "第 4、5 章交出什么", "本节问题"],
+    steps=["第 4、5 章交出什么", "本节问题"],
 )
 
 
 # ---------- 认清 SDD 与 GSD ----------
 scene(
     id="p02", segment="认清 SDD 与 GSD",
-    label="第 4、5 章已经在做的，为什么叫 SDD",
+    label="前面两章在做的，为什么叫 SDD",
     title="前面两章在做的，为什么叫 SDD？",
-    lead="用三句话收住对 SDD 的回顾，不再重讲第 4 章的五层定义；说完立刻进入 GSD。",
+    lead="用三句话回顾前两章已经做过的规格驱动开发，然后直接来看 GSD",
     html=(
         anchor(style="stairs", mini=True, done=ALL_LAYERS, reveal=0)
         + '<div class="p-grid" style="--n:3;margin-top:8px">'
@@ -77,12 +76,12 @@ scene(
         '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 14px">'
         '<span class="p-tag" data-role="ctx" style="margin-bottom:6px">2 · 工作顺序</span>'
         '<h3 style="font-size:23px;margin-bottom:4px">先写清行为再改码</h3>'
-        '<p style="font-size:18px">由人批准可观察规则与案例，再分片实现</p></div>'
+        '<p style="font-size:18px">由人批准可观察规则与案例，再分步实现</p></div>'
         '<div class="p-box" data-role="ok" data-reveal="2" style="padding:10px 14px">'
         '<span class="p-tag" data-role="ok" style="margin-bottom:6px">3 · 权威位置</span>'
         '<h3 style="font-size:23px;margin-bottom:4px">规格留在 docs/specs/</h3>'
         '<p style="font-size:18px">换工具或接框架，都不重写已批准的文档</p></div></div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:8px;padding:7px 18px;font-size:20px">三句话定位完毕：前面已经是工具无关的 SDD；接下来看社区实现 <b>GSD</b> 管什么</div>'
+        '<div class="p-bar is-light" data-reveal="2" style="margin-top:8px;padding:7px 18px;font-size:20px">前面两章已经在做工具无关的 SDD；接下来看社区实现 <b>GSD</b> 管什么</div>'
     ),
     steps=["前面两章已是 SDD", "先写清行为再改码", "规格不随工具重写"],
 )
@@ -90,7 +89,7 @@ scene(
 scene(
     id="p03", segment="认清 SDD 与 GSD",
     label="那么 GSD 是什么", title="那么 GSD 是什么？",
-    lead="GSD 是开源社区里的一套 SDD 工作流实现，用来接手已有规格，把调查、规划、执行和验证串起来。课程锁定固定版本，使用前先审查。",
+    lead="GSD 是一套开源的 SDD 工作流实现，用来接手已有规格，把调查、规划、执行和验证串起来",
     html=(
         '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px">'
         '<div class="p-box is-dashed" data-role="gate" data-reveal="0" style="padding:14px 18px">'
@@ -119,7 +118,7 @@ scene(
     id="p03a", segment="认清 SDD 与 GSD", layout="evidence-scene",
     label="官方仓库怎么定位 GSD Core",
     title="官方仓库怎么定位 GSD Core？",
-    lead="打开固定提交下的官方 README，看它怎样描述自己的定位、为什么拆给独立 subagent，以及每个阶段重复哪五步。",
+    lead="打开固定提交下的官方 README，看它怎样定位自己、为什么拆给独立 subagent，以及每个阶段重复哪五步",
     html=shot(
         "external/github-gsd-core-overview.png",
         "github.com · open-gsd/gsd-core · v1.13.0 README",
@@ -139,7 +138,7 @@ scene(
     id="p04", segment="认清 SDD 与 GSD",
     label="GSD 能接手什么，不能推翻什么",
     title="GSD 能接手什么，不能推翻什么？",
-    lead="进场前立住全章最硬的一条边界：框架用来接手既有规格和代码，绝不能另起一套规划去覆盖已经批准的文档。",
+    lead="进场前先立住一条红线：框架用来接手已有规格和代码，不能另起一套规划覆盖已批准的文档",
     html=(
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch">'
         '<div class="p-set is-solid" data-role="ok" data-reveal="0">'
@@ -165,9 +164,9 @@ scene(
 # ---------- 第一次上手 ----------
 scene(
     id="p05", segment="第一次上手",
-    label="第一次上手，应该看什么、不做什么",
+    label="第一次上手，先看什么、不做什么",
     title="第一次上手，先看什么、不做什么？",
-    lead="切去现场前先核对四项检查点，并划清本节只做只读摸底（onboard 与一次 mapper 委派），不导入改规格，也不改生产代码。",
+    lead="动手前先核对四项前置条件，这节只做只读摸底，不改规格也不改生产代码",
     html=(
         '<div class="p-bar is-light" data-reveal="0" style="font-size:20px">上手前四项检查点：<b>v1.13.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div>'
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px">'
@@ -189,9 +188,9 @@ scene(
 
 scene(
     id="p05a", segment="第一次上手",
-    label="四个 mapper 怎么分工，谁来核对结果",
+    label="四个 mapper 怎么分工，谁来核对",
     title="四个 mapper 怎么分工，谁来核对？",
-    lead="GSD 的完整调查把任务按 tech、arch、quality、concerns 分给四个独立上下文角色，分别写入 .planning/codebase/ 的七份文档；主 Agent 与人仍须抽查源码依据。",
+    lead="GSD 把代码调查拆给四个独立角色写入七份文档，但主 Agent 和人仍要抽查源码依据",
     html=redrawn(
         "gsd-workflow",
         "gsd-mapper-roles",
@@ -222,9 +221,9 @@ pending(
 # ---------- 判断与自检 ----------
 scene(
     id="p08", segment="判断与自检",
-    label="第一次接触做完了，是不是就可以开始改规则了",
+    label="摸底做完了，现在就能改规则吗",
     title="摸底做完了，现在就能改规则吗？",
-    lead="第一次接触做完后，先看我们处在本章四步路线里的哪一格，判断现在能不能直接动手改规则和生产代码。",
+    lead="先看清我们现在处在第 6 章四步路线里的哪一步，再判断能不能直接动手改代码",
     html=(
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px">'
         '<div class="p-head"><h3 style="font-size:24px">学员判断：摸底文档生成好了，现在就能直接改规则和代码吗？</h3><span class="p-tag" data-role="us">先想一步</span></div></div>'
@@ -240,9 +239,9 @@ scene(
 
 scene(
     id="p09", segment="判断与自检",
-    label="框架初始化时生成了另一套规划文档，哪种做法对",
+    label="初始化多出一套规划文档，怎么处理",
     title="初始化多出一套规划文档，怎么处理？",
-    lead="框架初始化时若生成了新的规划材料，请先暂停判断下面两种做法哪一种守住了本章边界，再看盖章结论。",
+    lead="如果框架初始化时生成了新的规划文档，先暂停比较下面两种做法哪一种守住了原有规格",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
         '<div class="p-quiz" style="margin-top:12px">'
@@ -261,7 +260,7 @@ scene(
 scene(
     id="p10", segment="小结",
     label="带着什么进入 6.2", title="带着什么进入 6.2？",
-    lead="收束 6.1 的核心判断与三项产出，准备在 6.2 明确变更目标 CR-01 并建立工作流。",
+    lead="记住这节的核心判断与三项结果，下一节去明确 CR-01 并把工作流建起来",
     html=(
         '<div class="p-sketch">'
         '<div class="p-ribbon" data-reveal="0">6.1 小结 · 先立住规格主权，再接社区框架</div>'

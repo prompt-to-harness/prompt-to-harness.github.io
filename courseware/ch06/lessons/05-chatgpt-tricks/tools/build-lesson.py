@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import NARROW, Lesson, chapter_map, redrawn, ref, shot  # noqa: E402
+from lessonkit import NARROW, Lesson, redrawn, ref, shot  # noqa: E402
 
 lesson = Lesson(
-    __file__, "6.5", "ChatGPT app 有哪些 trick 值得带走",
-    summary="先与 5.5 的 Codex CLI 招数分清边界，只讲网页、桌面和手机上的 ChatGPT 应用本身；七条招数只看不跟做，课上只演示核验过的项。",
+    __file__, "6.5", "ChatGPT 应用有哪些实用技巧值得带走",
+    summary="先和 Codex CLI 分清各自用途，再看网页、桌面和手机端 ChatGPT 的七个实用技巧，只看不跟做，课上只演示核验过的项。",
     prep=[
         "录制前按当前账号套餐、所在地区与客户端版本逐项核验七条能力；不可用或与 5.5 预留演示重叠的项直接留官方说明，不临场改用未证实操作。",
         "如需切真实应用窗口演示，先开启临时或演示专用空项目，遮盖个人历史对话标题、邮箱与私人文件。",
@@ -26,12 +26,11 @@ scene = lesson.scene
 
 scene(
     id="p41", segment="开篇", layout="lesson-cover",
-    label="ChatGPT app 有哪些 trick 值得带走",
-    title="ChatGPT app 有哪些 trick 值得带走？",
-    lead="6.4 已完成 CR-01 与真人 UAT；本节不改产品、不作第 7 章门禁，轻松看一组 ChatGPT 应用技巧",
+    label="ChatGPT 应用有哪些实用技巧值得带走",
+    title="ChatGPT 应用有哪些实用技巧值得带走？",
+    lead="6.4 已经完成 CR-01 与人工验收；这一节不改产品代码，轻松看一组 ChatGPT 日常使用技巧",
     html=(
-        chapter_map(5)
-        + '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px;margin-top:16px" data-reveal="1">'
+        '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px" data-reveal="0">'
         '<div class="p-box" data-role="ctx" style="padding:12px 18px">'
         '<div class="p-head"><h3 style="font-size:24px">5.5 已经讲过</h3><span class="p-tag" data-role="ctx">终端主入口</span></div>'
         '<p style="font-size:19px"><b>Codex CLI</b> 里的编码招数（<code>/side</code>、<code>/fork</code>、按截图改界面等）</p></div>'
@@ -39,16 +38,16 @@ scene(
         '<div class="p-box" data-role="tool" style="padding:12px 18px">'
         '<div class="p-head"><h3 style="font-size:24px">6.5 本节来看</h3><span class="p-tag" data-role="tool">只看不跟做</span></div>'
         '<p style="font-size:19px"><b>ChatGPT 应用</b>（网页 · 桌面 · 手机）；可选编码图形界面仍称 <b>Codex App</b></p></div></div>'
-        + '<div class="p-bar" data-reveal="2" style="margin-top:10px;font-size:20px">七条招数按录制版本核验挑选：核验过的看现象，未核验的只留官方说明，不作第 7 章门禁</div>'
+        + '<div class="p-bar" data-reveal="1" style="margin-top:16px;font-size:20px">七条技巧按录制版本核验挑选：核验过的现场演示，未核验的只留官方说明，课上只看不跟做</div>'
     ),
-    steps=["本章位置", "与 5.5 及 Codex App 分清边界", "只看不跟做的挑选用规"],
+    steps=["与 5.5 及 Codex App 分清边界", "只看不跟做的挑选用规"],
 )
 
 scene(
-    id="p42", segment="可以带走的招数",
-    label="怎样把一件事单独放在一起，避免和别的聊天串掉",
+    id="p42", segment="实用技巧",
+    label="怎样把一件事单独装好、不串掉",
     title="怎样把一件事单独装好、不串掉？",
-    lead="把文件、指令和对话放进同一个「项目」里；需要隔离时打开「仅项目记忆」，避免和别的聊天串在一起。",
+    lead="把文件、指令和对话收进同一个「项目」里，需要隔离时再打开「仅项目记忆」",
     html=(
         '<div class="p-pair" style="grid-template-columns:1.28fr auto 1fr;gap:18px;align-items:stretch">'
         '<div class="p-set is-solid" data-role="tool" data-reveal="0" style="padding:12px 18px 14px">'
@@ -65,17 +64,17 @@ scene(
         '<h3 style="font-size:23px">互不串味</h3>'
         '<p style="font-size:18.5px">外部日常闲聊习惯不带进来，项目内的阶段讨论也不外溢</p></div></div>'
         '<div class="p-bar" data-reveal="2" style="margin-top:8px;padding:7px 18px;font-size:19.5px">这是<b>项目内的定向隔离</b>，不是把整个账号的记忆一刀切关掉</div>'
-        '<p class="source-note">结构示意；课上只演示核验过的项，未核验则只留官方说明，不预写本次项目里的文件清单</p>'
+        '<p class="source-note">结构示意；课上只演示核验过的项，未核验的只留官方说明</p>'
     ),
     steps=["把文件、指令与对话收进项目", "打开「仅项目记忆」立起隔离墙", "定向隔离不等于关掉全部记忆"],
     refs=[ref("ChatGPT 中的项目（Projects）", "https://help.openai.com/zh-hans-cn/articles/10169521-projects-in-chatgpt", "官方说明")],
 )
 
 scene(
-    id="p43", segment="可以带走的招数",
+    id="p43", segment="实用技巧",
     label="想另试一条路时，怎样不把主线带跑",
     title="想另试一条路时，怎样不把主线带跑？",
-    lead="从一条回复点「在新对话中分支」：原主线还在，分出去的新对话用来试另一条路，正好呼应 6.3 的防止钻牛角尖。",
+    lead="从一条回复点「在新对话中分支」，主线继续留在原地，新对话用来试另一条思路",
     html=(
         '<div class="p-flow" style="--n:3;column-gap:36px;row-gap:6px">'
         '<div class="p-node" data-role="ink" data-reveal="0" style="grid-column:2;padding:10px 14px">'
@@ -97,10 +96,10 @@ scene(
 )
 
 scene(
-    id="p44", segment="可以带走的招数",
-    label="不必打开完整窗口时，怎样把眼前的画面问出去",
+    id="p44", segment="实用技巧",
+    label="不切完整窗口，怎样把眼前画面问出去",
     title="不切完整窗口，怎样把眼前画面问出去？",
-    lead="桌面版按 Option+Space 打开 Chat Bar，可直接截图提问；快捷键与入口以录制版本为准，不可用时只留官方说明。",
+    lead="桌面端按 Option+Space 打开 Chat Bar，就能直接框选屏幕截图提问",
     html=(
         NARROW
         + '<div class="p-walk" style="grid-template-columns:1.2fr 1fr;gap:24px;align-items:center">'
@@ -125,10 +124,10 @@ scene(
 )
 
 scene(
-    id="p45", segment="可以带走的招数",
+    id="p45", segment="实用技巧",
     label="Chat、Work 和 Codex，各适合干什么",
     title="Chat、Work 和 Codex，各适合干什么？",
-    lead="问答用 Chat，长任务和成品用 Work，写代码用 Codex。只有桌面版 Work 才能用本地文件；应用内 Codex 要与 Codex CLI、Codex App 分清。",
+    lead="问答用 Chat，长任务和成品用 Work，写代码用 Codex；注意把应用里的 Codex 和终端 Codex CLI、Codex App 分开",
     html=(
         '<div class="p-grid" style="--n:3;gap:16px">'
         '<div class="p-box" data-role="us" data-reveal="0" style="padding:14px 18px">'
@@ -148,10 +147,10 @@ scene(
 )
 
 scene(
-    id="p45a", segment="可以带走的招数", layout="evidence-scene",
+    id="p45a", segment="实用技巧", layout="evidence-scene",
     label="为什么桌面端名字这么容易叫混",
     title="为什么桌面端名字这么容易叫混？",
-    lead="打开 OpenAI 官方桌面工作台页面：Projects、Codex 与文档成品已被合进同一个桌面窗口，更需要把课程里的名称叫准。",
+    lead="打开 OpenAI 官方桌面工作台页面，看清 Projects、Codex 与文档成品怎样合进同一个桌面窗口",
     html=shot(
         "external/openai-chatgpt-desktop-workspace.png",
         "learn.chatgpt.com/codex/app · OpenAI — ChatGPT desktop app",
@@ -168,10 +167,10 @@ scene(
 )
 
 scene(
-    id="p46", segment="可以带走的招数",
-    label="定时任务看起来安排好了，它一定能用到项目里的文件吗",
+    id="p46", segment="实用技巧",
+    label="定时任务建在项目里，能读项目文件吗",
     title="定时任务建在项目里，能读项目文件吗？",
-    lead="定时任务可以按时间运行，也可以按 Gmail、Slack、GitHub 等事件运行；但在项目里创建的任务，访问不到该项目里的文件。",
+    lead="定时任务可以按时间或外部事件触发，但建在项目里的任务访问不到该项目里的文件",
     html=redrawn(
         "gsd-workflow",
         "scheduled-task-wall",
@@ -184,10 +183,10 @@ scene(
 )
 
 scene(
-    id="p47", segment="可以带走的招数",
-    label="这次只想问完就走，怎样不留下、也不带进习惯设定",
+    id="p47", segment="实用技巧",
+    label="只想问完就走，怎样不留痕也不串习惯",
     title="只想问完就走，怎样不留痕也不串习惯？",
-    lead="打开临时对话（Temporary Chat）：默认不进历史，处于临时状态时不用于改进模型，开始前还可以选择不带个性化。",
+    lead="打开临时对话（Temporary Chat）：默认不进历史记录、不用于训练模型，还可以选择不带个性化设置",
     html=(
         NARROW
         + '<div class="p-claim" style="gap:30px;align-items:center">'
@@ -207,10 +206,10 @@ scene(
 )
 
 scene(
-    id="p48", segment="可以带走的招数",
-    label="手机里怎样接着看桌面上的任务？它和云端是同一条路吗",
+    id="p48", segment="实用技巧",
+    label="手机里接着看桌面任务，和云端同路吗",
     title="手机里接着看桌面任务，和云端同路吗？",
-    lead="手机里的 Remote 页可以接着看桌面上的 Codex 任务，但它和云端任务不是同一条通路；课上只认清通路，不做成另一套编码课。",
+    lead="手机里的 Remote 页可以接着看桌面上的 Codex 任务，但它和云端任务不是同一条通路",
     html=redrawn(
         "gsd-workflow",
         "mobile-remote-paths",
@@ -222,10 +221,10 @@ scene(
 )
 
 scene(
-    id="p49", segment="自检与收束",
-    label="下面哪种说法是对的",
+    id="p49", segment="小结与自检",
+    label="产品边界自检：下面哪种说法是对的",
     title="产品边界自检：下面哪种说法是对的？",
-    lead="这是产品与术语边界自检，不是项目验收：不要把 ChatGPT 应用和 Codex App 混叫，也不要把未核验的能力讲成已经会用。",
+    lead="做一道产品与名称边界自检，分清 ChatGPT 应用和 Codex App",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先比较两种说法，自己选定再往下看</span>'
         '<div class="p-quiz" style="margin-top:12px">'
@@ -237,15 +236,15 @@ scene(
         '<div class="p-say">说法 B：ChatGPT 应用指网页、桌面和手机端产品；Codex App 指课程可选编码图形界面，名字与边界都要分开</div>'
         '<span class="p-stamp" data-role="ok" data-reveal="2">✓ 边界清楚</span>'
         '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">分清终端主入口、可选编码图形界面与日常应用入口，选工具才不踩空</div></div></div>'
-        '<p class="source-note">产品边界自检，不作为本章退出门禁</p>'
+        '<p class="source-note">产品与名称边界自检</p>'
     ),
     steps=["暂停比较两种说法", "说法 A：名称混用", "说法 B：边界清楚"],
 )
 
 scene(
-    id="p50", segment="自检与收束",
+    id="p50", segment="小结与自检",
     label="带着什么离开第 6 章", title="带着什么离开第 6 章？",
-    lead="本章项目成果定格在 6.4 的 CR-01、验证记录与真人 UAT；第 7 章从 dependency-cruiser 独立仓库冷启动，6.5 不作门禁。",
+    lead="第 6 章的 JSON Diff 成果定格在 6.4 的 CR-01 与人工验收；第 7 章会从 dependency-cruiser 独立仓库重新开始",
     html=(
         '<div class="p-sketch">'
         '<div class="p-ribbon" data-reveal="0">第 6 章收官 · 社区 SDD 跑通闭环，应用招数看清边界</div>'

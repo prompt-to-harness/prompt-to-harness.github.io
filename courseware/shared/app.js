@@ -46,7 +46,7 @@
     return row(refs.filter(ref => ref.kind === 'live'), `class="p-refs" data-reveal="${last}"`, '原文')
       + row(refs.filter(ref => ref.kind !== 'live'), 'class="p-refs source-note"', '延伸阅读');
   };
-  // 收束（scene.closing）：本页的判断和通往下一页的一句话，只在阅读模式显示。见 docs/production/lesson-authoring-playbook.md 第 4 节。
+  // 阅读模式不再渲染 scene.closing（“PPT 备注”），上下文概括由每页 lead 承担。见 docs/production/lesson-authoring-playbook.md 第 4 节。
   // 复现步骤（scene.repro）：折叠按钮，点开才显示；演示模式下在标题上方一行，展开后叠在画面上方。见 docs/production/parts.md 的 .p-repro。
   // step.links 是步骤文字里的可跳转片段，文字其余部分仍转义。
   const renderStepText = (step) => {
@@ -91,7 +91,7 @@
     <p class="scene-kicker">${kickerFor(scene)}</p>
     <h2 id="heading-${scene.id}" tabindex="-1">${scene.title}</h2>
     <p class="lede">${scene.lead}</p>${scene.repro?.place === 'content' ? '' : renderRepro(scene.repro)}
-    <div class="scene-content">${scene.prompt ? `<div class="prompt"><div class="prompt-label"><span>发给 Codex 的请求</span><button type="button" class="copy-button" data-copy="${index}">复制请求</button></div><pre><code class="language-text">${escape(scene.prompt)}</code></pre></div>` : ''}${renderCommands(scene.commands)}${scene.html}${scene.closing ? `<p class="closing">${scene.closing}</p>` : ''}${scene.repro?.place === 'content' ? renderRepro(scene.repro) : ''}${renderRefs(scene)}</div>
+    <div class="scene-content">${scene.prompt ? `<div class="prompt"><div class="prompt-label"><span>发给 Codex 的请求</span><button type="button" class="copy-button" data-copy="${index}">复制请求</button></div><pre><code class="language-text">${escape(scene.prompt)}</code></pre></div>` : ''}${renderCommands(scene.commands)}${scene.html}${scene.repro?.place === 'content' ? renderRepro(scene.repro) : ''}${renderRefs(scene)}</div>
   </section>`).join('');
   nav.innerHTML = scenes.map((scene, index) => (index === 0 || scenes[index - 1].segment !== scene.segment ? `<p class="nav-group">${scene.segment}</p>` : '')
     + `<a href="#${scene.id}" data-index="${index}">${window.lesson.navNumbers === false ? '' : `<span>${String(index + 1).padStart(2, '0')}</span>`}${scene.label}</a>`).join('');

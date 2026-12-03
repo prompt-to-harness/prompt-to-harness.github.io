@@ -4,7 +4,7 @@
 
 ## 打开
 
-从[课程首页](../index.html)进入，或直接打开 [index.html](index.html)。也可在课程仓库根目录运行：
+从[课程首页](../index.html#ch01-title)进入，或直接打开下方各节课件。也可在课程仓库根目录运行：
 
 ```bash
 python3 tools/serve-courseware.py
@@ -27,7 +27,6 @@ python3 tools/serve-courseware.py
 
 ```text
 ch01/
-├── index.html                 # 第一章入口
 ├── preparation.html           # 首次任务与验收
 ├── lessons/
 │   ├── 01-environment/         # 1.1 环境与首次闭环

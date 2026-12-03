@@ -16,29 +16,27 @@ window.lesson = {
       "layout": "lesson-cover",
       "label": "已有规格，为什么还要再接一套框架",
       "title": "已有规格，为什么还要再接一套框架？",
-      "lead": "第 4、5 章已经留下五层规格和通过验收的 JSON Diff；本章在已有项目上接工作流，不推倒重来",
-      "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>6.1</b>定位 SDD 与 GSD</li><li><b>6.2</b>构建工作流</li><li><b>6.3</b>验收流程</li><li><b>6.4</b>完成 CR-01</li><li><b>6.5</b>应用招数</li></ol><div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr;margin-top:18px\" data-reveal=\"1\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>第 4、5 章已交出</h3><span class=\"p-tag\" data-role=\"ctx\">既有成果</span></div><p><code>docs/specs/</code> 五层规格 ＋ 已验收的 JSON Diff</p></div><div class=\"p-join\"><span>第 6 章接着做</span><i class=\"p-arrow\"></i></div><div class=\"p-box\" data-role=\"us\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>接入社区工作流</h3><span class=\"p-tag\" data-role=\"us\">增量变更</span></div><p>组织摸底、验证与规则变更，不从零再建一套</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:12px\">本节问题：手里已有规格，为什么还要再接一套框架？先认清名字和边界，再上手</div>",
+      "lead": "第 4、5 章已经留下五层规格和通过验收的 JSON Diff；这一章在已有项目上接入工作流，不推倒重来",
+      "html": "<div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr\" data-reveal=\"0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>第 4、5 章已交出</h3><span class=\"p-tag\" data-role=\"ctx\">既有成果</span></div><p><code>docs/specs/</code> 五层规格 ＋ 已验收的 JSON Diff</p></div><div class=\"p-join\"><span>第 6 章接着做</span><i class=\"p-arrow\"></i></div><div class=\"p-box\" data-role=\"us\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>接入社区工作流</h3><span class=\"p-tag\" data-role=\"us\">增量变更</span></div><p>组织摸底、验证与规则变更，不从零再建一套</p></div></div><div class=\"p-bar\" data-reveal=\"1\" style=\"margin-top:16px\">本节问题：手里已有规格，为什么还要再接一套框架？先认清名字和边界，再上手</div>",
       "steps": [
-        "本章位置",
         "第 4、5 章交出什么",
         "本节问题"
       ],
       "script": [
-        "【操作提示｜停留课件 p01 第 1 步，指向顶部五节章节地图上的 6.1；不切窗口】\n\n从这一章开始，我们进入第六章。先看章节地图上的位置：全章一共五节，这一节是 6.1，我们先认清 SDD 和 GSD 的关系，再做第一次上手。",
-        "【操作提示｜推进第 2 步，指向左侧第 4、5 章留下的规格与功能，再指向右侧第 6 章的动作；不切窗口】\n\n先看左边：第 4 章已经在 JSON Crack 里写出了五层规格，第 5 章也按这套规格做出了通过本章验收的 JSON Diff。到了第六章，我们不是推倒重来、从零再建一套，而是在这份已有工程和既有规格上接一套社区工作流，完成一次小型规则变更。",
-        "【操作提示｜推进第 3 步，指向下方本节核心问题；讲完进入 p02】\n\n这就会引出一个很直接的问题：手里已经有写好的规格了，为什么还要再接一套框架？开场我们先不敲安装命令，先把名字和边界认清楚。第 4、5 章已经在做的事，为什么本身就叫 SDD？"
+        "【操作提示｜停留课件 p01 第 1 步，指向左侧第 4、5 章留下的规格与功能，再指向右侧第 6 章的动作；不切窗口】\n\n从这一章开始，我们进入第六章。先看左边：第 4 章已经在 JSON Crack 里写出了五层规格，第 5 章也按这套规格做出了通过本章验收的 JSON Diff。到了第六章，我们不是推倒重来、从零再建一套，而是在这份已有工程和既有规格上接一套社区工作流，完成一次小型规则变更。",
+        "【操作提示｜推进第 2 步，指向下方本节核心问题；讲完进入 p02】\n\n这就会引出一个很直接的问题：手里已经有写好的规格了，为什么还要再接一套框架？开场我们先不敲安装命令，先把名字和边界认清楚。前面两章已经在做的事，为什么本身就叫 SDD？"
       ],
       "teaching": [],
       "source": "index.html#p01",
-      "seconds": 90
+      "seconds": 60
     },
     {
       "id": "p02",
       "segment": "认清 SDD 与 GSD",
-      "label": "第 4、5 章已经在做的，为什么叫 SDD",
+      "label": "前面两章在做的，为什么叫 SDD",
       "title": "前面两章在做的，为什么叫 SDD？",
-      "lead": "用三句话收住对 SDD 的回顾，不再重讲第 4 章的五层定义；说完立刻进入 GSD。",
-      "html": "<div class=\"p-stairs\" data-reveal=\"0\" style=\"--n:5;--rise:14px;column-gap:12px;height:auto\"><div class=\"p-stair\" style=\"--i:0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Brief</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">BRIEF.md</p></div></div><div class=\"p-stair\" style=\"--i:1\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Spec</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">SPEC.md</p></div></div><div class=\"p-stair\" style=\"--i:2\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Acceptance</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">ACCEPTANCE.md</p></div></div><div class=\"p-stair\" style=\"--i:3\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Plan</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">PLAN.md</p></div></div><div class=\"p-stair\" style=\"--i:4\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Tasks</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">TASKS.md</p></div></div></div><div class=\"p-grid\" style=\"--n:3;margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"us\" style=\"margin-bottom:6px\">1 · 名字定位</span><h3 style=\"font-size:23px;margin-bottom:4px\">前面两章已是 SDD</h3><p style=\"font-size:18px\">不依赖特定框架，照样是规格驱动开发</p></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"ctx\" style=\"margin-bottom:6px\">2 · 工作顺序</span><h3 style=\"font-size:23px;margin-bottom:4px\">先写清行为再改码</h3><p style=\"font-size:18px\">由人批准可观察规则与案例，再分片实现</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"2\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"ok\" style=\"margin-bottom:6px\">3 · 权威位置</span><h3 style=\"font-size:23px;margin-bottom:4px\">规格留在 docs/specs/</h3><p style=\"font-size:18px\">换工具或接框架，都不重写已批准的文档</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:8px;padding:7px 18px;font-size:20px\">三句话定位完毕：前面已经是工具无关的 SDD；接下来看社区实现 <b>GSD</b> 管什么</div>",
+      "lead": "用三句话回顾前两章已经做过的规格驱动开发，然后直接来看 GSD",
+      "html": "<div class=\"p-stairs\" data-reveal=\"0\" style=\"--n:5;--rise:14px;column-gap:12px;height:auto\"><div class=\"p-stair\" style=\"--i:0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Brief</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">BRIEF.md</p></div></div><div class=\"p-stair\" style=\"--i:1\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Spec</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">SPEC.md</p></div></div><div class=\"p-stair\" style=\"--i:2\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Acceptance</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">ACCEPTANCE.md</p></div></div><div class=\"p-stair\" style=\"--i:3\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Plan</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">PLAN.md</p></div></div><div class=\"p-stair\" style=\"--i:4\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:8px 12px;\"><h3 style=\"font-size:20px;margin:0\">Tasks</h3><p style=\"font-family:var(--p-mono);font-size:14px;margin:2px 0 0\">TASKS.md</p></div></div></div><div class=\"p-grid\" style=\"--n:3;margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"us\" style=\"margin-bottom:6px\">1 · 名字定位</span><h3 style=\"font-size:23px;margin-bottom:4px\">前面两章已是 SDD</h3><p style=\"font-size:18px\">不依赖特定框架，照样是规格驱动开发</p></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"ctx\" style=\"margin-bottom:6px\">2 · 工作顺序</span><h3 style=\"font-size:23px;margin-bottom:4px\">先写清行为再改码</h3><p style=\"font-size:18px\">由人批准可观察规则与案例，再分步实现</p></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"2\" style=\"padding:10px 14px\"><span class=\"p-tag\" data-role=\"ok\" style=\"margin-bottom:6px\">3 · 权威位置</span><h3 style=\"font-size:23px;margin-bottom:4px\">规格留在 docs/specs/</h3><p style=\"font-size:18px\">换工具或接框架，都不重写已批准的文档</p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:8px;padding:7px 18px;font-size:20px\">前面两章已经在做工具无关的 SDD；接下来看社区实现 <b>GSD</b> 管什么</div>",
       "steps": [
         "前面两章已是 SDD",
         "先写清行为再改码",
@@ -58,7 +56,7 @@ window.lesson = {
       "segment": "认清 SDD 与 GSD",
       "label": "那么 GSD 是什么",
       "title": "那么 GSD 是什么？",
-      "lead": "GSD 是开源社区里的一套 SDD 工作流实现，用来接手已有规格，把调查、规划、执行和验证串起来。课程锁定固定版本，使用前先审查。",
+      "lead": "GSD 是一套开源的 SDD 工作流实现，用来接手已有规格，把调查、规划、执行和验证串起来",
       "html": "<div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr;gap:18px\"><div class=\"p-box is-dashed\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>它不是什么</h3><span class=\"p-tag\" data-role=\"gate\">别混淆</span></div><p>不是另一份产品需求，也不是用来替代 <code>docs/specs/</code> 的新规格</p></div><div class=\"p-join\" data-reveal=\"1\"><b>≠</b><span>角色边界</span></div><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3>它是什么</h3><span class=\"p-tag\" data-role=\"tool\">社区实现</span></div><p>接手已有项目与规格，把调查、规划、执行和验证组织成固定阶段</p></div></div><div class=\"p-code\" data-reveal=\"2\" style=\"margin-top:12px\"><div class=\"p-code-head\"><span>课程锁定版本（先审查再安装，不追 @latest）</span><span>MIT · Node.js &gt;= 24</span></div><pre><span style=\"display:block\">repo:   open-gsd/gsd-core (v1.13.0)</span><span class=\"hl\">commit: b5b9814f033b6d32810562fd4068e1f107da29ec</span><span style=\"display:block\">note:   录制前须实机核验安装与派发，未实测前不宣称已走通</span></pre></div>",
       "steps": [
         "它不是新需求",
@@ -106,7 +104,7 @@ window.lesson = {
       "layout": "evidence-scene",
       "label": "官方仓库怎么定位 GSD Core",
       "title": "官方仓库怎么定位 GSD Core？",
-      "lead": "打开固定提交下的官方 README，看它怎样描述自己的定位、为什么拆给独立 subagent，以及每个阶段重复哪五步。",
+      "lead": "打开固定提交下的官方 README，看它怎样定位自己、为什么拆给独立 subagent，以及每个阶段重复哪五步",
       "html": "<div class=\"p-shot\" style=\"--shot-h:340px\" data-reveal=\"0\"><div class=\"p-page\"><div class=\"p-page-bar\"><i></i><i></i><i></i>github.com · open-gsd/gsd-core · v1.13.0 README</div><a href=\"external/github-gsd-core-overview.png\"><img src=\"external/github-gsd-core-overview.png\" alt=\"GSD Core 官方 README 中 What is GSD Core 与 How it works 截图\"></a></div><p class=\"p-shot-note\" style=\"font-size:19px\" data-reveal=\"1\">五步循环 Discuss → Plan → Execute → Verify → Ship；课程固定锁在 v1.13.0，不追 @latest</p></div>",
       "steps": [
         "看官方定位与五步循环",
@@ -133,7 +131,7 @@ window.lesson = {
       "segment": "认清 SDD 与 GSD",
       "label": "GSD 能接手什么，不能推翻什么",
       "title": "GSD 能接手什么，不能推翻什么？",
-      "lead": "进场前立住全章最硬的一条边界：框架用来接手既有规格和代码，绝不能另起一套规划去覆盖已经批准的文档。",
+      "lead": "进场前先立住一条红线：框架用来接手已有规格和代码，不能另起一套规划覆盖已批准的文档",
       "html": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch\"><div class=\"p-set is-solid\" data-role=\"ok\" data-reveal=\"0\"><h3>能接手的既有资产</h3><div class=\"p-items\"><div class=\"p-item is-picked\"><code>docs/specs/</code> 已批准的五层规格<span class=\"p-mark\">需求依据</span></div><div class=\"p-item\">第 5 章已通过验收的 JSON Diff 实现</div><div class=\"p-item\">本地可定位、可回看的提交检查点</div></div></div><div class=\"p-set\" data-role=\"gate\" data-reveal=\"1\"><h3>不能推翻的三条红线</h3><div class=\"p-items\"><div class=\"p-item is-wrong\">另起一套规划，覆盖 <code>docs/specs/</code></div><div class=\"p-item is-wrong\">把框架生成的流程文件当成新产品需求</div><div class=\"p-item is-wrong\">把已完成的 JSON Diff 重列成全套新任务</div></div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:12px\">权威需求始终留在 <code>docs/specs/</code>；GSD 负责组织后续工作，无权改写既有依据</div>",
       "steps": [
         "能接手的既有资产",
@@ -152,9 +150,9 @@ window.lesson = {
     {
       "id": "p05",
       "segment": "第一次上手",
-      "label": "第一次上手，应该看什么、不做什么",
+      "label": "第一次上手，先看什么、不做什么",
       "title": "第一次上手，先看什么、不做什么？",
-      "lead": "切去现场前先核对四项检查点，并划清本节只做只读摸底（onboard 与一次 mapper 委派），不导入改规格，也不改生产代码。",
+      "lead": "动手前先核对四项前置条件，这节只做只读摸底，不改规格也不改生产代码",
       "html": "<div class=\"p-bar is-light\" data-reveal=\"0\" style=\"font-size:20px\">上手前四项检查点：<b>v1.13.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>本节只做（只读摸底）</h3><span class=\"p-tag\" data-role=\"tool\">6.1 范围</span></div><ul class=\"p-exits\" style=\"margin-top:10px;gap:8px\"><li class=\"is-pass\" style=\"font-size:20px\">运行 <code>$gsd-onboard</code> 认识现有仓库</li><li class=\"is-pass\" style=\"font-size:20px\">发起一次实际 mapper 调查，生产代码只读</li><li class=\"is-pass\" style=\"font-size:20px\">主 Agent 抽查源码出处与跨文档结论</li></ul></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"2\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>本节不做（留给后续）</h3><span class=\"p-tag\" data-role=\"gate\">严守边界</span></div><ul class=\"p-exits\" style=\"margin-top:10px;gap:8px\"><li class=\"is-stop\" style=\"font-size:20px\">不执行完整规格导入，不提前批准 CR-01</li><li class=\"is-stop\" style=\"font-size:20px\">不修改任何生产代码或已有五层规格</li><li class=\"is-stop\" style=\"font-size:20px\">不把已验收功能重拆成全套待开发任务</li></ul></div></div>",
       "steps": [
         "上手前四项检查点",
@@ -173,9 +171,9 @@ window.lesson = {
     {
       "id": "p05a",
       "segment": "第一次上手",
-      "label": "四个 mapper 怎么分工，谁来核对结果",
+      "label": "四个 mapper 怎么分工，谁来核对",
       "title": "四个 mapper 怎么分工，谁来核对？",
-      "lead": "GSD 的完整调查把任务按 tech、arch、quality、concerns 分给四个独立上下文角色，分别写入 .planning/codebase/ 的七份文档；主 Agent 与人仍须抽查源码依据。",
+      "lead": "GSD 把代码调查拆给四个独立角色写入七份文档，但主 Agent 和人仍要抽查源码依据",
       "html": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0\"><svg style=\"display:block;max-width:100%;height:auto;max-height:306px\" xmlns=\"http://www.w3.org/2000/svg\" class=\"lesson-diagram\" viewBox=\"0 0 1118 336\" width=\"1118\" height=\"336\"><defs><marker id=\"rd-arrow-gsd-mapper-roles\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5B6573\"/></marker></defs><g data-reveal=\"0\"><rect x=\"8\" y=\"18\" width=\"252\" height=\"142\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"26\" y=\"52\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"23\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"start\">JSON Crack 源码</text></g><g data-reveal=\"0\"><text x=\"26\" y=\"84\" style=\"font-family:'Course Mono',monospace\" font-size=\"18\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">apps/www · packages/</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"102\" width=\"214\" height=\"40\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"133\" y=\"129\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">生产代码只读 · 禁改</text></g><g data-reveal=\"0\"><rect x=\"8\" y=\"178\" width=\"252\" height=\"142\" rx=\"10\" fill=\"#F2EDE1\" stroke=\"#6E6043\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"26\" y=\"212\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"23\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">已有五层规格</text></g><g data-reveal=\"0\"><text x=\"26\" y=\"244\" style=\"font-family:'Course Mono',monospace\" font-size=\"18\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">docs/specs/*.md</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"262\" width=\"214\" height=\"40\" rx=\"10\" fill=\"#E3F2E6\" stroke=\"#15803D\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"133\" y=\"289\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#15803D\" text-anchor=\"middle\">权威需求 · 禁止覆盖</text></g><g data-reveal=\"1\"><rect x=\"312\" y=\"10\" width=\"482\" height=\"316\" rx=\"10\" fill=\"none\" stroke=\"#5A51D1\" stroke-width=\"2\" stroke-dasharray=\"8 6\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"330\" y=\"38\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#5A51D1\" text-anchor=\"start\">四个 mapper 独立上下文 → 分区写入 .planning/codebase/</text></g><g data-reveal=\"1\"><path d=\"M264 92L322 92\" stroke=\"#5B6573\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><path d=\"M264 246L322 246\" stroke=\"#5B6573\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"328\" y=\"54\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"87\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">tech</text></g><g data-reveal=\"1\"><path d=\"M444 80L474 80\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"54\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"78\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">STACK.md · INTEGRATIONS.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"98\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">技术栈与外部集成</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"120\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"153\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">arch</text></g><g data-reveal=\"1\"><path d=\"M444 146L474 146\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"120\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"144\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">ARCHITECTURE.md · STRUCTURE.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"164\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">模块边界与目录入口</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"186\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"219\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">quality</text></g><g data-reveal=\"1\"><path d=\"M444 212L474 212\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"186\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"210\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">CONVENTIONS.md · TESTING.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"230\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">编码规范与测试现状</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"252\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"285\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">concerns</text></g><g data-reveal=\"1\"><path d=\"M444 278L474 278\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"252\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"276\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">CONCERNS.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"296\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">潜在风险与遗留问题</text></g><g data-reveal=\"2\"><path d=\"M798 168L842 168\" stroke=\"#243042\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"2\"><rect x=\"846\" y=\"18\" width=\"264\" height=\"302\" rx=\"10\" fill=\"#E8EAEE\" stroke=\"#243042\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"866\" y=\"54\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"24\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"start\">主 Agent + 我们</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"74\" width=\"228\" height=\"58\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"99\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">1. 抽查源码出处</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"122\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">不拿文档行数当事实</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"144\" width=\"228\" height=\"58\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"169\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">2. 裁决跨文档冲突</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"192\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">未证实项明确标待核对</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"214\" width=\"228\" height=\"88\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"241\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"start\">3. 守住已完成边界</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"265\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#AC3615\" text-anchor=\"start\">不把已验收的 JSON Diff</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"287\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#AC3615\" text-anchor=\"start\">重新拆成全套待开发任务</text></g></svg><p class=\"source-note\">据 open-gsd/gsd-core v1.13.0 固定提交 codebase mapper 分区设计与 OpenAI Codex Subagents 文档绘制；Brooks/Conway 为协作成本类比</p></div>",
       "steps": [
         "左侧源码只读与规格禁改",
@@ -210,7 +208,7 @@ window.lesson = {
       "segment": "第一次上手",
       "label": "当前副本对得上起点吗？第一次接触该怎么发出",
       "title": "当前副本对得上起点吗？第一次接触该怎么发出？",
-      "lead": "本页在演练之后再写",
+      "lead": "待演练后补入本次真实请求与运行记录",
       "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">待备课实跑后再写；不预写 Agent 回答或运行结果</div>",
       "steps": [
         "待演练后制作"
@@ -227,7 +225,7 @@ window.lesson = {
       "segment": "第一次上手",
       "label": "怎样判断这次上手没有把已有规格覆盖掉",
       "title": "怎样判断这次上手没有把已有规格覆盖掉？",
-      "lead": "本页在演练之后再写",
+      "lead": "待演练后补入本次真实请求与运行记录",
       "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">待备课实跑后再写；不预写 Agent 回答或运行结果</div>",
       "steps": [
         "待演练后制作"
@@ -242,9 +240,9 @@ window.lesson = {
     {
       "id": "p08",
       "segment": "判断与自检",
-      "label": "第一次接触做完了，是不是就可以开始改规则了",
+      "label": "摸底做完了，现在就能改规则吗",
       "title": "摸底做完了，现在就能改规则吗？",
-      "lead": "第一次接触做完后，先看我们处在本章四步路线里的哪一格，判断现在能不能直接动手改规则和生产代码。",
+      "lead": "先看清我们现在处在第 6 章四步路线里的哪一步，再判断能不能直接动手改代码",
       "html": "<div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:12px 18px\"><div class=\"p-head\"><h3 style=\"font-size:24px\">学员判断：摸底文档生成好了，现在就能直接改规则和代码吗？</h3><span class=\"p-tag\" data-role=\"us\">先想一步</span></div></div><div class=\"p-flow\" style=\"--n:4;column-gap:32px;margin-top:12px\" data-reveal=\"1\"><div class=\"p-node\" data-role=\"ok\"><span class=\"p-num\">6.1 · 当前停在这</span><h3>认清边界与摸底</h3><p>规格未丢，完成只读抽查</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.2 · 下一步</span><h3>明确 CR-01 并建流</h3><p>导入规格，排验证矩阵</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.3 · 再下一步</span><h3>验收工作流</h3><p>核对去向，拦住跑偏</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.4 · 最后实施</span><h3>红绿测试与 UAT</h3><p>最小修改并人工验收</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:12px\"><b>还不可以</b>：本节只完成定位与只读摸底；指向 CR-01 的工作流要到 6.2 才建立</div>",
       "steps": [
         "先做判断",
@@ -263,9 +261,9 @@ window.lesson = {
     {
       "id": "p09",
       "segment": "判断与自检",
-      "label": "框架初始化时生成了另一套规划文档，哪种做法对",
+      "label": "初始化多出一套规划文档，怎么处理",
       "title": "初始化多出一套规划文档，怎么处理？",
-      "lead": "框架初始化时若生成了新的规划材料，请先暂停判断下面两种做法哪一种守住了本章边界，再看盖章结论。",
+      "lead": "如果框架初始化时生成了新的规划文档，先暂停比较下面两种做法哪一种守住了原有规格",
       "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先比较两种做法，自己选定再往下看</span><div class=\"p-quiz\" style=\"margin-top:12px\"><div class=\"p-q\" data-role=\"gate\"><div class=\"p-say\">做法 A：用框架新生成的规划覆盖原来的五层规格，后面全按新的走</div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 越界覆盖</span><div style=\"margin-top:8px;font-size:19px;color:#A8350F\" data-reveal=\"1\">已批准的 <code>docs/specs/</code> 是需求依据，覆盖后会丢失前面锁定的产品边界</div></div><div class=\"p-q\" data-role=\"ok\"><div class=\"p-say\">做法 B：保留已有规格作为需求依据，把新生成的材料当成待核对的工作资产</div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 守住依据</span><div style=\"margin-top:8px;font-size:19px;color:#11652F\" data-reveal=\"2\">框架产物只管辅助调查与执行进度，每一条都须对回既有规格核对</div></div></div>",
       "steps": [
         "暂停比较两种做法",
@@ -286,7 +284,7 @@ window.lesson = {
       "segment": "小结",
       "label": "带着什么进入 6.2",
       "title": "带着什么进入 6.2？",
-      "lead": "收束 6.1 的核心判断与三项产出，准备在 6.2 明确变更目标 CR-01 并建立工作流。",
+      "lead": "记住这节的核心判断与三项结果，下一节去明确 CR-01 并把工作流建起来",
       "html": "<div class=\"p-sketch\"><div class=\"p-ribbon\" data-reveal=\"0\">6.1 小结 · 先立住规格主权，再接社区框架</div><div data-reveal=\"0\"><h3 style=\"text-align:center\">一个核心判断</h3><div class=\"p-star\" style=\"width:220px;font-size:22px\">再接一套框架<br>是为了接手规格<br>不是另起炉灶</div></div><div data-reveal=\"1\"><h3>本节留下的</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\" style=\"font-size:21px\">SDD 与 GSD 的角色定位</li><li class=\"is-pass\" style=\"font-size:21px\">不覆盖 <code>docs/specs/</code> 的硬边界</li><li class=\"is-pass\" style=\"font-size:21px\">固定版本与一次经抽查的摸底</li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节</h3><div class=\"p-box\" data-role=\"us\"><h3>6.2 构建工作流</h3><p>亮出目标 CR-01，把已有规格接进 GSD 工作流</p></div></div></div>",
       "steps": [
         "一个核心判断",
@@ -306,7 +304,7 @@ window.lesson = {
   "segments": [
     {
       "label": "开篇",
-      "seconds": 90
+      "seconds": 60
     },
     {
       "label": "认清 SDD 与 GSD",
