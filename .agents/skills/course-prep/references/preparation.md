@@ -59,19 +59,20 @@
 
 ```text
 docs/outline/chNN-discussion.md   # 全章有效内容设计稿
-courseware/chNN/
-├── index.html                   # 学生交付阶段按确认范围确定导航
-├── materials/                   # 材料、证据与演示资源
-└── lessons/
-    ├── 01-topic/
-    │   ├── speaker.html         # 本节讲述页，定稿后可开放讲师视图
-    │   ├── script.json          # 本节唯一口播源
-    │   ├── index.html           # 本节完整 PPT 入口
-    │   └── …                    # 讲述线源、画面映射和构建文件
-    └── 02-topic/
-        ├── speaker.html        # 节内部分在同一页面中定位
-        ├── script.json
-        └── index.html
+courseware/
+├── index.html                   # 课程首页：直接导航到各章与各节（不设独立章节首页）
+└── chNN/
+    ├── materials/               # 材料、证据与演示资源
+    └── lessons/
+        ├── 01-topic/
+        │   ├── speaker.html     # 本节讲述页，定稿后可开放讲师视图
+        │   ├── script.json      # 本节唯一口播源
+        │   ├── index.html       # 本节完整 PPT 入口
+        │   └── …                # 讲述线源、画面映射和构建文件
+        └── 02-topic/
+            ├── speaker.html     # 节内部分在同一页面中定位
+            ├── script.json
+            └── index.html
 ```
 
 每章一个有效内容设计源，每小节一个讲述页及完整 PPT 入口；“一个”指一套有效内容及正式入口，不限制底层物理文件数量。节内部分与单页深链定位同一套课件，不另建分部分版本。真实案例链接保留原始定位。
