@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""5.1 规格写好了，怎么知道第一个任务做对了：页面源，生成 lesson.js。"""
+"""5.1 规范写好了，怎么知道第一个任务做对了：页面源，生成 lesson.js。"""
 import sys
 from html import escape
 from pathlib import Path
@@ -23,7 +23,7 @@ from lessonkit import (  # noqa: E402
 lesson = Lesson(
     __file__,
     "5.1",
-    "规格写好了，怎么知道第一个任务做对了",
+    "规范写好了，怎么知道第一个任务做对了",
     summary="先用 13 组固定例子做完并验对纯数据差异计算，再复盘单任务三招基本功：发短指令指文件、建报错回路让 AI 自修、人定答案加故意改坏验真",
     prep=[
         "在教学副本 jsoncrack.com 核对当前停在第 4 章交卷的 course/ch04-baseline 分支，git status --short 为空，并清掉残留编译产物（pnpm --filter jsoncrack-react clean）",
@@ -130,11 +130,11 @@ scene(
     layout="lesson-cover",
     label="第一个任务，怎么才算做对了",
     title="第一个任务怎么才算对？",
-    lead="规格和例子都齐了，先动手做完并验对第一个任务",
+    lead="规范和例子都齐了，先动手做完并验对第一个任务",
     html=cover_handoff(
         1,
         "第 4 章已交卷",
-        "写好的五层规格和 20 组例子",
+        "写好的五层规范和 20 组例子",
         "<code>docs/specs/</code> 和 <code>fixtures/</code> 都进了仓库，业务代码还没动",
         "5.1 做完留下",
         [
@@ -390,7 +390,7 @@ scene(
         '<div class="ch5-step-card" data-role="agent" data-reveal="1">'
         '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>发短指令</h3></div>'
         '<ul class="ch5-mini-bul">'
-        '<li><b>指文档：</b>去读 <code>TASKS.md</code> 和关联规格</li>'
+        '<li><b>指文档：</b>去读 <code>TASKS.md</code> 和关联规范</li>'
         "<li><b>补防坑：</b>别覆盖文件名，脚本直导产物</li>"
         '<li><b>定命令：</b>跑 <code>lint</code> → <code>build</code> → <code>check-diff.ts</code></li>'
         "</ul></div>"
@@ -400,7 +400,7 @@ scene(
         '<div class="ch5-step-card" data-role="tool" data-reveal="2">'
         '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>盯三个信号</h3></div>'
         '<ul class="ch5-mini-bul">'
-        "<li>先读完规格和例子再写代码</li>"
+        "<li>先读完规范和例子再写代码</li>"
         "<li>只碰允许文件，没装测试框架</li>"
         '<li>答案取自 <code>index.json</code>，<code>REQ-032</code> 没乱拍板</li>'
         "</ul></div></div>"
@@ -418,7 +418,7 @@ scene(
     steps=["01 查起点、清残留、开新对话", "02 发短指令切到 Codex 实操", "03 盯紧三个动工信号"],
     repro=repro(
         [
-            ("进入教学副本根目录，核对当前处在规格基线且工作区干净，顺手清掉残留编译产物，按需要决定是否先切出功能分支。", "git status --short --untracked-files=all && pnpm --filter jsoncrack-react clean"),
+            ("进入教学副本根目录，核对当前处在规范 baseline 且工作区干净，顺手清掉残留编译产物，按需要决定是否先切出功能分支。", "git status --short --untracked-files=all && pnpm --filter jsoncrack-react clean"),
             ("新开一个 Codex 会话，参照本页「查看完整 Prompt 原文」按自己文档的章节编号组织并发送 TASK-01 请求。", None),
             ("观察 Agent 是否先通读 TASKS / SPEC / ACCEPTANCE / PLAN / index.json，确认没有改动禁区或引入测试框架。", None),
         ],

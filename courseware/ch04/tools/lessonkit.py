@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 CHAPTER = "第 4 章 · SDD"
-SECTIONS = [("4.1", "接手工程"), ("4.2", "形成 Brief"), ("4.3", "批准 Spec"), ("4.4", "写验收"), ("4.5", "拆任务"), ("4.6", "MCP 工具")]
+SECTIONS = [("4.1", "接手项目"), ("4.2", "形成 Brief"), ("4.3", "批准 Spec"), ("4.4", "写验收"), ("4.5", "拆任务"), ("4.6", "MCP 工具")]
 
 # 阅读模式窄屏下，代码讲解（p-walk）、正反对照（p-claim）与主栏加侧栏（p-aside）改为单列，代码行允许折行
 NARROW = '<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style>'
@@ -112,7 +112,7 @@ def chapter_map(now):
     return '<ol class="p-map">' + "".join(items) + "</ol>"
 
 
-# 全章锚点图：五层规格（4.1 STORYBOARD“围绕同一句需求介绍五层关系”）。4.1 逐层揭示，4.2–4.5 点亮本节对应层。
+# 全章锚点图：五层规范（4.1 STORYBOARD“围绕同一句需求介绍五层关系”）。4.1 逐层揭示，4.2–4.5 点亮本节对应层。
 # 每层：名称、眼前要回答的问题、留下的文件
 LAYERS = [
     ("Brief", "谁来用、什么场景、做到哪？", "BRIEF.md"),
@@ -270,7 +270,7 @@ def cover_handoff(now, lit, done, prev_tag, prev_title, prev_desc, next_tag, del
 
 
 def spec_delegation(inputs, inputs_note, elements, output_title, output_files, pop_title, pop_label, pop_body, pop_hint):
-    """三段式「规格委托蓝图」（左输入依据 → 中请求四要素 → 右产出与示例弹窗，弹窗置于 .p-box 外以便全宽展开）。
+    """三段式「规范委托蓝图」（左输入依据 → 中请求四要素 → 右产出与示例弹窗，弹窗置于 .p-box 外以便全宽展开）。
 
     inputs: [(文件名, 简短说明), ...]
     elements: [(reveal步, data-key, 标签, 正文), ...]

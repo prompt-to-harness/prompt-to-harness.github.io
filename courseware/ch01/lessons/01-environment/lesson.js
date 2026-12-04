@@ -198,7 +198,7 @@ window.lesson = {
       "label": "只看这两行变化，够吗？",
       "title": "只看这两行变化，够吗？",
       "lead": "用两行文字前后对照，讲清楚一份结果只能证明一件事，不能拿局部代替全部检查",
-      "html": "<div class=\"p-walk\" style=\"grid-template-columns:1.35fr 1fr\"><div data-reveal=\"0\"><div class=\"p-src\" style=\"--lh:44px\"><div class=\"p-fn\">setup-check/index.html <span class=\"add\">+1</span><span class=\"del\">−1</span></div><div class=\"p-ln del\"><i>−</i><code>你好，欢迎来到我的练习页面</code></div><div class=\"p-ln add\"><i>+</i><code>你好，欢迎来到 Vibe Coding 课堂！</code></div></div><p class=\"source-note\" style=\"margin-top:8px\">欢迎语变化示意 · 红底是旧文字，绿底是新文字</p></div><ol class=\"p-notes\"><li class=\"is-ok\" data-reveal=\"0\"><span><b>能证明</b><small>这 1 句欢迎语从旧换成了新</small></span></li><li class=\"is-risk\" data-reveal=\"1\"><span><b>证明不了</b><small>其他文件没被顺手改动</small></span></li><li data-reveal=\"1\"><span><b>所以还要看</b><small>完整 git diff 输出、文件列表和浏览器页面</small></span></li></ol></div>",
+      "html": "<div class=\"p-walk\" style=\"grid-template-columns:1.35fr 1fr\"><div data-reveal=\"0\"><div class=\"p-src\" style=\"--lh:44px\"><div class=\"p-fn\">setup-check/index.html <span class=\"add\">+1</span><span class=\"del\">−1</span></div><div class=\"p-ln del\"><i>−</i><code>你好，欢迎来到我的练习页面</code></div><div class=\"p-ln add\"><i>+</i><code>你好，欢迎来到 Vibe Coding 课堂！</code></div></div></div><ol class=\"p-notes\"><li class=\"is-ok\" data-reveal=\"0\"><span><b>能证明</b><small>这 1 句欢迎语从旧换成了新</small></span></li><li class=\"is-risk\" data-reveal=\"1\"><span><b>证明不了</b><small>其他文件没被顺手改动</small></span></li><li data-reveal=\"1\"><span><b>所以还要看</b><small>完整 git diff 输出、文件列表和浏览器页面</small></span></li></ol></div>",
       "steps": [
         "① 这两行能说明什么",
         "② 它证明不了什么，还要补看啥"

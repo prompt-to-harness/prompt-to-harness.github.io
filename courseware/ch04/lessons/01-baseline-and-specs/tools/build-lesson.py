@@ -22,7 +22,7 @@ from lessonkit import (  # noqa: E402
     sketch_recap,
 )
 
-lesson = Lesson(__file__, "4.1", "接手大项目，还能边聊边改吗", summary="先对齐同一版代码，让 Agent 出具带出处的项目简报并跑通最小例子，再从新需求引出五份规格文档。")
+lesson = Lesson(__file__, "4.1", "接手大项目，还能边聊边改吗", summary="先对齐同一版代码，让 Agent 出具带出处的项目简报并跑通最小例子，再从新需求引出五份规范文档。")
 scene = lesson.scene
 
 UPSTREAM = "https://github.com/AykutSarac/jsoncrack.com"
@@ -50,13 +50,13 @@ PNPM = "10.20.0"  # 根 package.json 的 packageManager
 scene(
     id="p01", segment="开篇", layout="lesson-cover",
     label="接手大项目，还能边聊边改吗", title="大项目，还能边聊边改吗？",
-    lead="接手开源工具 JSON Crack，给它加上 JSON 对比功能。",
+    lead="接手开源项目 JSON Crack，给它加上 JSON 对比功能。",
     html=(
         chapter_map(1) +
         '<div class="ch4-split" style="--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px">'
         '<div class="p-box" data-role="us" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="us">前三章 · 从 0 开始做</span><h3 style="margin:6px 0 0">想到哪改到哪</h3><p style="font-size:18.5px;margin:4px 0 0">个人主页和小游戏，需求边做边补</p></div>'
         '<div class="ch4-arrow" data-reveal="1"><span>这一章</span><i>→</i></div>'
-        '<div class="p-box" data-role="ink" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="ink">第 4 章 · 接手现成项目</span><h3 style="margin:6px 0 0">在别人代码上加功能</h3><p style="font-size:18.5px;margin:4px 0 0">JSON Crack：正在维护的开源工程</p></div></div>'
+        '<div class="p-box" data-role="ink" data-reveal="1" style="padding:10px 16px"><span class="p-tag" data-role="ink">第 4 章 · 接手现成项目</span><h3 style="margin:6px 0 0">在别人代码上加功能</h3><p style="font-size:18.5px;margin:4px 0 0">JSON Crack：正在维护的开源项目</p></div></div>'
         '<div class="ch4-split" style="--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:6px" data-reveal="2">'
         '<div class="p-box is-soft" data-role="ink" style="padding:10px 16px"><h3 style="margin:0">它现在能做什么</h3><p style="font-size:18.5px;margin:4px 0 0">把一段 JSON 画成交互图，方便看结构</p></div>'
         '<div class="ch4-arrow"><span>我们要加上</span><i>→</i></div>'
@@ -99,12 +99,12 @@ scene(
         (f"逐项核对：第一行等于完整 commit；第二行是 {RELEASE}，说明当前提交正好是这个 Release；第三行是刚建的课程分支；最后一条没有输出，表示工作区干净。", "git rev-parse HEAD\ngit describe --tags --exact-match\ngit branch --show-current\ngit status --short"),
         ("后面的启动方式、目录介绍和调查结论都对应这一版。换机器或重新克隆之后，用第 4 步的四条命令再核对一次。", None),
         ("本地已有这个仓库且做过修改时，保留原目录，不要 reset 或丢弃改动；换一个目录另克隆一份练习副本，再从第 2 步做起。", f"git clone {UPSTREAM}.git jsoncrack-ch04\ncd jsoncrack-ch04"),
-    ], note="本流程只取得并核对代码，不安装依赖、不启动；环境要求与启动在后面说明。", label="实验说明：取得并核对固定基线"),
+    ], note="本流程只取得并核对代码，不安装依赖、不启动；环境要求与启动在后面说明。", label="实验说明：取得并核对固定 baseline"),
 )
 
-# ---------- 认识工程 ----------
+# ---------- 认识项目 ----------
 scene(
-    id="p03", segment="认识工程", layout="prompt-scene", prompt=PROMPT_A,
+    id="p03", segment="认识项目", layout="prompt-scene", prompt=PROMPT_A,
     label="先要一份新人简报", title="陌生项目，先让 Agent 给一份带出处的简报",
     lead="让 Agent 先只读文档和配置，交出一份带出处的项目简报，先不动代码。",
     html=(
@@ -123,7 +123,7 @@ scene(
 )
 
 scene(
-    id="p04", segment="认识工程",
+    id="p04", segment="认识项目",
     label="抽查简报的一条依据", title="简报里的话，对得上原文吗？",
     lead="挑一条启动命令，翻开 README 和 package.json 亲眼对一遍。",
     html=(
@@ -155,7 +155,7 @@ scene(
 )
 
 scene(
-    id="p05", segment="认识工程", layout="prompt-scene", prompt=PROMPT_B,
+    id="p05", segment="认识项目", layout="prompt-scene", prompt=PROMPT_B,
     label="带跑一个最小用例", title="让 Agent 带我们跑起来试一次",
     lead="让 Agent 照说明把项目跑起来、试一段简单 JSON，卡住先问别乱改。",
     html=(
@@ -175,7 +175,7 @@ scene(
         ("确认 Node.js 版本不低于 24。", "node -v"),
         (f"安装 pnpm。这个仓库在 package.json 里锁定了 pnpm@{PNPM}，安装时指定同一个版本；不写版本会装上最新的大版本。", f"npm install -g pnpm@{PNPM}"),
         ("如果你习惯用 Node.js 自带的 corepack 管理 pnpm，可以用下面这条代替上一步；下一步同样要核对版本。", "corepack enable pnpm"),
-        (f"进入基线副本的根目录，确认 pnpm 版本是 {PNPM}。", "cd jsoncrack.com\npnpm -v"),
+        (f"进入 baseline 副本的根目录，确认 pnpm 版本是 {PNPM}。", "cd jsoncrack.com\npnpm -v"),
         ("安装项目依赖。需要联网，耗时取决于网络；装完后工作区应仍然干净。", "pnpm install\ngit status --short"),
         ("启动 Web 应用。终端出现 Ready 和 http://localhost:3000 后，在浏览器打开编辑器页面；这个终端保持运行。", "pnpm dev:www"),
         ("打开编辑器页面。第一次打开可能先弹出一个说明对话框，关掉后再把示例 JSON 粘进左侧编辑器。", "http://localhost:3000/editor"),
@@ -183,7 +183,7 @@ scene(
 )
 
 scene(
-    id="p06", segment="认识工程",
+    id="p06", segment="认识项目",
     label="这次实际走到了哪一步", title="这次实际走到了哪一步？",
     lead="分清 Agent 只是给建议还是真测过，再自己起服务进浏览器看图验证。",
     html=(
@@ -195,7 +195,7 @@ scene(
               '<a href="assets/editor-sample-20261106.png"><img src="assets/editor-sample-20261106.png" '
               'alt="JSON Crack 编辑器：左侧是示例 JSON，右侧交互图里根节点显示 name、skills、profile，skills 展开为 JavaScript 和 Python，profile 展开为 city: Hangzhou" '
               'style="display:block;max-width:100%;height:auto"></a>'
-              '<p style="font-size:17px;color:var(--p-muted);margin:8px 0 0">2026-11-06 讲师在基线副本上启动服务，粘贴本页示例 JSON 后的编辑器画面（JSON Crack v5.0.0）</p>')
+              '<p style="font-size:17px;color:var(--p-muted);margin:8px 0 0">2026-11-06 讲师在 baseline 副本上启动服务，粘贴本页示例 JSON 后的编辑器画面（JSON Crack v5.0.0）</p>')
         + '</div></div>'
         '<ol class="p-watch">'
         '<li data-reveal="0">Agent 的回复<small>哪条标为实测 · 有没有命令和输出</small></li>'
@@ -207,11 +207,11 @@ scene(
     steps=["Agent 的回复", "启动服务", "输入", "画面"],
     repro=repro([
         ("保留完整的错误输出，记下执行的命令和所在目录，先不要急着换命令重试。", None),
-        ("核对环境：Node.js 与 pnpm 的版本，是否在基线副本的根目录，工作区是否干净。", "node -v\npnpm -v\npwd\ngit status --short"),
+        ("核对环境：Node.js 与 pnpm 的版本，是否在 baseline 副本的根目录，工作区是否干净。", "node -v\npnpm -v\npwd\ngit status --short"),
         ("提示 3000 端口被占用，或出现 Unable to acquire lock、is another instance of next dev running 时，多半是之前启动的服务还在后台运行，例如由 Agent 拉起、没有对应终端的那一个。先查是哪个进程在用；只是想看页面，直接打开 http://localhost:3000/editor 即可，要重启就先结束那个进程。", "lsof -i :3000"),
         ("Next.js 提示“inferred your workspace root”时，通常是上级目录里另有 lockfile；只要后面出现 Ready，就可以继续。", None),
-        ("不要通过修改锁文件、升降依赖或改源码来绕过问题；这一节的任务是认识固定基线。", None),
-        ("暂时跑不起来时，先跟着课件画面看懂演示；后面的规格内容不依赖本地运行。", None),
+        ("不要通过修改锁文件、升降依赖或改源码来绕过问题；这一节的任务是认识固定 baseline。", None),
+        ("暂时跑不起来时，先跟着课件画面看懂演示；后面的规范内容不依赖本地运行。", None),
     ], label="实验说明：启动受阻时怎么做"),
 )
 
@@ -236,7 +236,7 @@ scene(
 
 scene(
     id="p08", segment="新增需求",
-    label="长 Prompt 能当规格吗", title="把 Prompt 写到三千字，直接干行不行？",
+    label="长 Prompt 能当规范吗", title="把 Prompt 写到三千字，直接干行不行？",
     lead="超长 Prompt 字多不等于想透了，聊久了规矩还会被挤掉，得写成独立文档。",
     html=(
         '<div class="ch4-split ch4-causal" style="--cols:minmax(0,1fr) 114px minmax(0,1.1fr)">'
@@ -256,23 +256,23 @@ scene(
         '<span class="p-item is-lost">规矩 3：删掉的字段要留在图上（被挤掉了）</span>'
         '</div></div>'
         '<p class="ch4-causal-foot">少了哪一条，做完才发现</p></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:6px">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规格驱动开发）</b></div>'
+        '<div class="p-bar" data-reveal="2" style="margin-top:6px">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规范驱动开发）</b></div>'
         '<p class="source-note" style="margin-top:0">右栏为课程示意，用来说明压缩风险，不代表某个产品的具体压缩方式</p>'
     ),
     steps=["做完四件事也能用", "长上下文里的风险", "写成文件：SDD"],
 )
 
-# ---------- 五层规格 ----------
+# ---------- 五层规范 ----------
 scene(
-    id="p09", segment="五层规格",
-    label="五层规格", title="把大需求拆成五份文档，各管一件事",
+    id="p09", segment="五层规范",
+    label="五层规范", title="把大需求拆成五份文档，各管一件事",
     lead="把大需求拆成五份文档，从需求、规矩、验收到计划和任务，各管一件事。",
     html=anchor(ANCHOR, reveal_each=True, loops=True, loop_reveal=5),
     steps=["Brief", "Spec", "Acceptance", "Plan", "Tasks", "两条返回回路"],
 )
 
 scene(
-    id="p10", segment="五层规格",
+    id="p10", segment="五层规范",
     label="对应与返回", title="五份文档写好了，怎么串起来？",
     lead="靠编号串起规则、验收和任务：Spec 写界面效果，Plan 写代码改法。",
     html=(

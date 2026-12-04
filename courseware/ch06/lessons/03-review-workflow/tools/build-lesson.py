@@ -41,7 +41,7 @@ scene(
     id="p22", segment="验收标准",
     label="框架标了完成，就等于流程通过吗",
     title="框架标了完成，就等于流程通过吗？",
-    lead="框架打出的完成标记只说明命令步骤走完了，不能代替人对规格依据、验证去向和停止条件的核对",
+    lead="框架打出的完成标记只说明命令步骤走完了，不能代替人对规范依据、验证去向和停止条件的核对",
     html=(
         NARROW
         + '<div class="p-claim" style="gap:32px">'
@@ -51,7 +51,7 @@ scene(
         '<p style="margin-top:8px;font-size:18px;color:var(--p-muted)">只证明命令步骤跑完了，不证明计划内容没跑偏</p></div>'
         '<ul class="p-checks">'
         '<li data-reveal="0"><div><b>命令步骤已跑完</b><small>工作区里生成了阶段计划文件</small></div></li>'
-        '<li class="is-no" data-reveal="1"><div><b>原规格还是不是依据？</b><small>有没有偷偷另起一套需求，待人打开核对</small></div></li>'
+        '<li class="is-no" data-reveal="1"><div><b>原规范还是不是依据？</b><small>有没有偷偷另起一套需求，待人打开核对</small></div></li>'
         '<li class="is-no" data-reveal="1"><div><b>四个案例都有验证去向吗？</b><small>断言落在可见行为还是私有细节，待人核对</small></div></li>'
         '<li class="is-no" data-reveal="1"><div><b>停止条件与介入点清楚吗？</b><small>越界时能否当场停下，待人核对</small></div></li>'
         '</ul></div>'
@@ -71,7 +71,7 @@ scene(
     html=(
         '<div class="p-quad" style="--h:158px">'
         '<div class="p-box" data-role="ctx" data-reveal="0"><h3>01</h3>'
-        '<div class="p-quote">规格依据未变</div>'
+        '<div class="p-quote">规范依据未变</div>'
         '<div class="p-then"><code>docs/specs/</code> 仍是唯一源，CR-01 是追加而非替换</div></div>'
         '<div class="p-box" data-role="ok" data-reveal="1"><h3>02</h3>'
         '<div class="p-quote">验证去向齐全</div>'
@@ -84,7 +84,7 @@ scene(
         '<div class="p-then">任务间可停下抽查，绝不用「文档变长」冒充已核验</div></div>'
         '</div>'
     ),
-    steps=["01 规格依据未变", "02 验证去向齐全", "03 范围与停止条件", "04 人工检查点可介入"],
+    steps=["01 规范依据未变", "02 验证去向齐全", "03 范围与停止条件", "04 人工检查点可介入"],
 )
 
 scene(
@@ -98,7 +98,7 @@ scene(
         '<div class="is-fail" data-reveal="0">'
         '<div class="p-cell"><code>.planning/</code> 映射与阶段文档</div>'
         '<div class="p-cell"><code>REQ-CR01</code> 与原编号能否逐条指回 <code>docs/specs/</code></div>'
-        '<div class="p-why">脱离原规格另编一套新需求</div></div>'
+        '<div class="p-why">脱离原规范另编一套新需求</div></div>'
         '<div class="is-fail" data-reveal="0">'
         '<div class="p-cell">验证去向矩阵</div>'
         '<div class="p-cell"><code>AC-CR01-1~4</code> 与原验收是否落到 <code>node:test</code> / 浏览器 / 人工</div>'
@@ -114,7 +114,7 @@ scene(
         '</div>'
         '<div class="p-bar is-light" data-reveal="2" style="margin-top:10px;font-size:19px">只列通用核对单，不预写现场表格结果；全部过关后才放行到 6.4</div>'
     ),
-    steps=["查规格映射与验证矩阵", "查任务边界与工作区状态", "过关后才放行到 6.4"],
+    steps=["查规范映射与验证矩阵", "查任务边界与工作区状态", "过关后才放行到 6.4"],
 )
 
 scene(
@@ -131,12 +131,12 @@ scene(
         '<div class="p-bubble" style="font-size:19px">别改第 3 条，再补两条限制重试一次！</div>'
         '<div class="p-row"><div class="p-avatar" style="width:62px;height:62px">我们</div><div class="p-bubble is-ai" style="font-size:17px">收到，又加了 4 个新文件…</div></div></div>'
         '<div class="p-panel" data-reveal="2" style="padding:48px 16px 14px"><span class="p-cap">3 · 第 6 轮仍在原地</span>'
-        '<div class="p-term" style="font-size:15.5px;margin-bottom:4px;padding:6px 12px">context: 78%<br><span class="bad">规格被冲乱 · 原问题未解</span></div>'
+        '<div class="p-term" style="font-size:15.5px;margin-bottom:4px;padding:6px 12px">context: 78%<br><span class="bad">规范被冲乱 · 原问题未解</span></div>'
         '<div class="p-row"><div class="p-avatar" style="width:62px;height:62px">我们</div><div class="p-bubble" style="font-size:18px">路错了！停下换问题！</div></div></div>'
         '</div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:6px;padding:7px 18px;font-size:19.5px">识别信号：上下文越来越长、补丁越打越多、核心偏离没变 → <b>立刻喊停，回原规格重开</b></div>'
+        '<div class="p-bar" data-reveal="2" style="margin-top:6px;padding:7px 18px;font-size:19.5px">识别信号：上下文越来越长、补丁越打越多、核心偏离没变 → <b>立刻喊停，回原规范重开</b></div>'
     ),
-    steps=["第 1 格：起点已经偏离原规格", "第 2 格：顺着错路连续补指令", "第 3 格：上下文膨胀，果断喊停"],
+    steps=["第 1 格：起点已经偏离原规范", "第 2 格：顺着错路连续补指令", "第 3 格：上下文膨胀，果断喊停"],
 )
 
 scene(
@@ -184,15 +184,15 @@ scene(
     id="p27", segment="使用中的坑",
     label="遇到问题时，硬推和排障差在哪",
     title="遇到问题时，硬推和排障差在哪？",
-    lead="出问题时不要连续加指令硬推，也不要先改代码再倒改规格凑数，而是先复现、缩范围，再对照已有规格分流修改",
+    lead="出问题时不要连续加指令硬推，也不要先改代码再倒改规范凑数，而是先复现、缩范围，再对照已有规范分流修改",
     html=redrawn(
         "gsd-workflow",
         "troubleshoot-loop",
         style="course",
         max_height=336,
-        source="课程自绘：对照原地连续硬推死循环与先复现、缩小范围、对照规格再分流修改的四步法",
+        source="课程自绘：对照原地连续硬推死循环与先复现、缩小范围、对照规范再分流修改的四步法",
     ),
-    steps=["上排：连续硬推的死循环", "下排：复现、缩范围、对规格", "右侧分流：修工作流还是修实现"],
+    steps=["上排：连续硬推的死循环", "下排：复现、缩范围、对规范", "右侧分流：修工作流还是修实现"],
 )
 
 scene(
@@ -205,7 +205,7 @@ scene(
         '<div class="is-head"><span>表面看起来像进展</span><span>背后漏掉了什么</span><span>在 6.3 怎么拦住</span></div>'
         '<div class="is-fail" data-reveal="0">'
         '<div class="p-cell">还没核对映射就往下派发</div>'
-        '<div class="p-cell">输入依据可能已偏离原五层规格</div>'
+        '<div class="p-cell">输入依据可能已偏离原五层规范</div>'
         '<div class="p-why">先逐条核完编号映射再放行</div></div>'
         '<div class="is-fail" data-reveal="1">'
         '<div class="p-cell">先改实现，再补必过的测试</div>'
@@ -259,7 +259,7 @@ scene(
         '<div class="p-q" data-role="ok">'
         '<div class="p-say">做法 B：先复现并缩小范围，打开 <code>docs/specs/</code> 对清差距，再决定修流程还是修代码</div>'
         '<span class="p-stamp" data-role="ok" data-reveal="2">✓ 四步排障</span>'
-        '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">先锚定已批准规格看清真差距，改哪一层都有明确依据</div></div></div>'
+        '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">先锚定已批准规范看清真差距，改哪一层都有明确依据</div></div></div>'
     ),
     steps=["暂停比较两种做法", "做法 A：钻牛角尖", "做法 B：四步排障"],
 )
@@ -276,7 +276,7 @@ scene(
         '<div data-reveal="1"><h3>本节留下的</h3><ul class="p-exits" style="gap:10px">'
         '<li class="is-pass" style="font-size:21px">经四象限核对的工作流</li>'
         '<li class="is-pass" style="font-size:21px">钻牛角尖与 X-Y 避坑判断</li>'
-        '<li class="is-pass" style="font-size:21px">复现→缩范围→对规格排障法</li></ul></div>'
+        '<li class="is-pass" style="font-size:21px">复现→缩范围→对规范排障法</li></ul></div>'
         '<div class="p-next" data-reveal="2"><h3>下一节</h3><div class="p-box" data-role="us">'
         '<h3>6.4 完成 CR-01</h3>'
         '<p>先写失败测试，再做最小实现与回归，最后走一遍人工 UAT</p></div></div>'

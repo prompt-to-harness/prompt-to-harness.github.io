@@ -26,7 +26,7 @@ lesson = Lesson(
     __file__,
     "4.5",
     "都定清楚了，为什么不一次写完",
-    summary="比对两种代码改法并写下计划，按先后依赖拆成能检查的小任务，写出 Plan、Tasks 和完整对应表，提交规格文档，交给第 5 章。",
+    summary="比对两种代码改法并写下计划，按先后依赖拆成能检查的小任务，写出 Plan、Tasks 和完整对应表，提交规范文档，交给第 5 章。",
 )
 scene = lesson.scene
 
@@ -86,10 +86,10 @@ scene(
         deliverables=[
             "有源码依据的 <code>PLAN.md</code> 和分好边界的 <code>TASKS.md</code>",
             "集中串起来的 <code>REQ ↔ AC ↔ TASK</code> 对应表",
-            "由人提交定好版的规格文档，先不动代码",
+            "由人提交定好版的规范文档，先不动代码",
         ],
     ),
-    steps=["本章位置", "这一节补哪一层", "从自己的规格和验收开始"],
+    steps=["本章位置", "这一节补哪一层", "从自己的规范和验收开始"],
 )
 
 
@@ -271,7 +271,7 @@ scene(
             '<pre style="padding:12px 14px;white-space:pre-wrap;font-size:17px;line-height:1.55">'
             "请先阅读已审过的 docs/specs/SPEC.md、docs/specs/ACCEPTANCE.md，以及 docs/specs/BRIEF.md 里已核实的仓库事实（不要再走一遍从输入到渲染的导览）。\n\n"
             "先针对这次实施做一轮很薄的影响面核对，再比较「界面直接比较」与「独立差异模型再映射」两种改法并说明取舍；没有源码依据，不要把路径和命令写进计划。\n\n"
-            "随后起草 docs/specs/PLAN.md 与 docs/specs/TASKS.md，补全已批准需求、验收案例与任务的对应关系（至少把「忽略对象键顺序」串通）。只写规格，不改生产代码，不动既有文档与素材；剩余未决细则列出交给我。写完运行 git status --short --untracked-files=all。</pre></div>"
+            "随后起草 docs/specs/PLAN.md 与 docs/specs/TASKS.md，补全已批准需求、验收案例与任务的对应关系（至少把「忽略对象键顺序」串通）。只写规范，不改生产代码，不动既有文档与素材；剩余未决细则列出交给我。写完运行 git status --short --untracked-files=all。</pre></div>"
             '<p style="margin:12px 0 6px;font-size:17px"><b>课堂演练时教师 Prompt（供参考）</b>：按自己的 Spec / Acceptance 编号与实际内容调整，不必逐字照抄</p>'
             '<div class="p-code"><div class="p-code-head"><span>课堂演练时教师 Prompt（供参考）</span></div>'
             '<pre style="padding:12px 14px;white-space:pre-wrap;font-size:15.5px;line-height:1.55">'
@@ -283,8 +283,8 @@ scene(
     steps=["依据与产出", "先核对，再选择", "范围与未决事项", "按实际组织请求"],
     repro=repro(
         [
-            ("在基线副本根目录发送，保留已有的 docs/specs/（不要清空）。打开已审过的 Spec、Acceptance，以及 Brief 里已核实的仓库事实，组织起草请求。", None),
-            ("先核对该实施的影响面，再比较两种改法，然后起草 PLAN.md 和 TASKS.md，并补全对应关系。只写规格，不改生产代码，也不要改已经审过的 Brief、Spec、Acceptance 和测试案例。", None),
+            ("在 baseline 副本根目录发送，保留已有的 docs/specs/（不要清空）。打开已审过的 Spec、Acceptance，以及 Brief 里已核实的仓库事实，组织起草请求。", None),
+            ("先核对该实施的影响面，再比较两种改法，然后起草 PLAN.md 和 TASKS.md，并补全对应关系。只写规范，不改生产代码，也不要改已经审过的 Brief、Spec、Acceptance 和测试案例。", None),
             ("打开得到的 PLAN.md 和 TASKS.md，按下一页的观察点抽查。", None),
         ],
         note="请求措辞和编号会因自己的文档不同而变化；没定的行为仍需人决定。",
@@ -310,7 +310,7 @@ scene(
             (1, "抽查任务", "四项任务的依赖、验证和完成标准够不够检查？后一项是不是接着前一项"),
             (2, "抽查对应表", "挑一条已批规矩（如忽略键序），看能不能走到例子和任务；没定的留给人"),
         ],
-        footer_bar="审完看 <code>git status</code>：改动只在 <b>docs/specs/</b>；确认后<b>由人提交规格文档</b>，先不写代码",
+        footer_bar="审完看 <code>git status</code>：改动只在 <b>docs/specs/</b>；确认后<b>由人提交规范文档</b>，先不写代码",
         example_pop=pop(
             "一次实跑：审查与修改示例",
             "示例：备课实跑",
@@ -326,10 +326,10 @@ scene(
         [
             ("打开自己的 PLAN.md 和 TASKS.md，先抽查所选方案的取舍、影响范围，以及路径和命令有没有源码依据。", None),
             ("再抽查四项任务的依赖、验证和完成标准，并抽一条已批准需求，看能不能走到对应的案例和任务。", None),
-            ("审出问题时，指出实际内容和依据，请 Agent 修改后再回看。没有问题时继续核对，不必编造修改。审完运行 git status，确认后由人提交规格文档，不要让 Agent 先提交。", "git status --short --untracked-files=all"),
+            ("审出问题时，指出实际内容和依据，请 Agent 修改后再回看。没有问题时继续核对，不必编造修改。审完运行 git status，确认后由人提交规范文档，不要让 Agent 先提交。", "git status --short --untracked-files=all"),
         ],
-        note="实际问题和编号可能不同；没有审出问题时也不必编造修改。本节提交只含规格和测试案例，不改生产代码。",
-        label="跟做：审查并提交规格基线",
+        note="实际问题和编号可能不同；没有审出问题时也不必编造修改。本节提交只含规范和测试案例，不改生产代码。",
+        label="跟做：审查并提交规范 baseline",
     ),
 )
 
@@ -365,7 +365,7 @@ scene(
     html=sketch_recap(
         "核心判断",
         "回答开篇",
-        ["依然用 Prompt 发起", "但干活依据换成", "随时能查的规格文档"],
+        ["依然用 Prompt 发起", "但干活依据换成", "随时能查的规范文档"],
         "这一节留下",
         [
             "<code>PLAN.md</code> 和 <code>TASKS.md</code>",
@@ -374,7 +374,7 @@ scene(
         ],
         "下一章",
         "第 5 章 · 按任务实现",
-        "拿着提交好的规格文档从 TASK-01 动手；4.6 工具经验不打断交接",
+        "拿着提交好的规范文档从 TASK-01 动手；4.6 工具经验不打断交接",
     ),
     steps=["一个判断", "留下的", "交给第 5 章"],
 )

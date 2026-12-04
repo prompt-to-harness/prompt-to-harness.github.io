@@ -13,7 +13,7 @@ from lessonkit import NARROW, Lesson, chapter_map, code_lines, ref, repro, shot 
 lesson = Lesson(__file__, "2.5", "用好 context 的五个做法", summary="从费用、主动交接，到换工具、换服务、换版本：用已有实验观察 context 在不同使用条件下的差异。", prep=["费用采用 2026-11-01 补跑，其他页使用 10-21、10-22 独立实验及既有 Phistory 截图；录制时讲冻结记录，不现场重跑；不要说成刚录完的连续过程。", "p60 按 2026-11-01 核对的单价估算，不是账单；不计订阅折算。录制要讲当前价格时先核对价格与计费口径，再重算，不需要重跑模型。", "p61 交接沿用旧项目三条经历的例子；p62a 推理返回另含 high 档位补跑，两处均按画面说明来源。", "p62b 直接讲已有截图，不依赖现场网站加载；原文链接录前打开备用。要切原始记录时先遮盖账号、令牌、邮箱和本机路径。"] )
 scene = lesson.scene
 
-RUN = "数字来自讲师的一次运行（2026-10-21，课程基线，Codex 0.163.0 + MiniMax-M3.1-Flash，能力目录开）；随版本、模型、配置和任务变化，只说明结构"
+RUN = "数字来自讲师的一次运行（2026-10-21，课程 baseline，Codex 0.163.0 + MiniMax-M3.1-Flash，能力目录开）；随版本、模型、配置和任务变化，只说明结构"
 PRICE = ref("MiniMax 开放平台：定价", "https://platform.minimax.cn/docs/pricing/overview#%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B", "价格（2026-11-01 核对）")
 
 SECTION_QS = [
@@ -51,7 +51,7 @@ scene(
     repro=repro([
         ("先取得包含本轮 2.5 改动的课程分支或文件；Agent Lab 安装包只包含启动工具，不包含课件、讲稿和旧请求。打开本节 index.html 与 speaker.html，核对本页说明、p62 使用说明以及 p62b 的截图。", None),
         ("p60：采用 11-01 补跑的 8 次完整请求，已提供输入、缓存、输出明细与复算代码。私有实验包 fee-rerun 可离线逐条查看；金额按当日核对单价估算，未核对账单。", None),
-        ("p61：私有讲师实验包 2.5-20261101 已保存完整 Prompt、11 条请求、项目基线和未提交改动。先打开包内 index.html；需要重跑时用恢复脚本创建项目副本，不要使用 p62 的空目录。", None),
+        ("p61：私有讲师实验包 2.5-20261101 已保存完整 Prompt、11 条请求、项目 baseline 和未提交改动。先打开包内 index.html；需要重跑时用恢复脚本创建项目副本，不要使用 p62 的空目录。", None),
         ("p62：按该页使用说明重跑。自己准备 uv、两种 CLI、MINIMAX_API_KEY 和可用网络；两端分别使用启动输出中的 Dashboard 地址，不复用原讲师的端口或 HOME。", None),
         ("p62a：三组脱敏记录已收入私有讲师实验包，可离线查看；high 使用不同问题，是独立补跑。原临时项目已不存在，包内提供核对过核心文件的重建候选。Agent Lab 0.1.4 不能切换 ChatGPT；重跑需自有登录和服务配置。", None),
         ("p62b：使用本节 external 目录里的 Phistory 截图；文件已入库，不依赖现场网站可用。小结和七题也都在本节内。", None),
@@ -150,7 +150,7 @@ scene(
     lead="2026-10-22，同一 Codex 0.163.0、同一起点和只读问题，分别连接 MiniMax 与 ChatGPT 登录服务。前两行比较客户端发出的请求；最后一行比较返回的可见形式，其中 ChatGPT 推理条目来自另一次 high 档位补跑，不能说成原 low 档位请求的返回。模型、推理档位和接口配置也有差别，这不是只改变模型名称的质量评测。请求差异不都来自服务端处理；可见推理也不用于判断推理质量。",
     html=(
         '<div class="p-matrix" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.3fr)">'
-        '<div class="is-head" data-reveal="0"><span>同一句只读问题</span><span>MiniMax（课程基线）</span><span>ChatGPT 登录</span></div>'
+        '<div class="is-head" data-reveal="0"><span>同一句只读问题</span><span>MiniMax（课程 baseline）</span><span>ChatGPT 登录</span></div>'
         '<div data-reveal="0"><span>发送：系统指令</span><span>一句话，约 280 字符</span><span>完整内置指令，约 2.2 万字符</span></div>'
         '<div data-reveal="0"><span>发送：工具表示</span><span>在 tools 字段</span><span>在 input 的 additional_tools 消息中</span></div>'
         '<div data-reveal="1"><span>返回：推理条目</span><span>有正文，另有密文</span><span>high 补跑：正文为空，有密文</span></div>'

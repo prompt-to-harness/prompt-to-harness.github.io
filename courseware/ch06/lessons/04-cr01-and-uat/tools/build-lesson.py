@@ -43,7 +43,7 @@ scene(
     lead="6.3 已经核验过工作流与避坑；这一节按流程跑通失败测试、最小修改与人工验收",
     html=(
         '<div class="p-flow" style="--n:3;column-gap:38px" data-reveal="0">'
-        '<div class="p-node" data-role="ok"><span class="p-num">6.3 已放行</span><h3>核验过的工作流</h3><p>规格依据、验证去向与停止条件已齐</p></div>'
+        '<div class="p-node" data-role="ok"><span class="p-num">6.3 已放行</span><h3>核验过的工作流</h3><p>规范依据、验证去向与停止条件已齐</p></div>'
         '<div class="p-node" data-role="agent"><span class="p-num">前半程 · 实施</span><h3>先见红再最小修改</h3><p>内置 <code>node:test</code> 跑通四案例与回归</p></div>'
         '<div class="p-node" data-role="us"><span class="p-num">后半程 · 验收</span><h3>真人走查恢复路径</h3><p>亲眼确认提示、错误侧与空状态</p></div></div>'
         + '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节主线：开场不直接改产品源码，先让测试因正确原因失败，最后由人实际操作确认</div>'
@@ -162,7 +162,7 @@ scene(
         '<span class="p-stamp" data-role="gate" data-reveal="1">✗ 人造假绿</span>'
         '<div style="margin-top:8px;font-size:19px;color:#A8350F" data-reveal="1">靠改期望、跳测或吞异常拿到的绿色只是拔掉了警报，规则差距还在原地</div></div>'
         '<div class="p-q" data-role="ok">'
-        '<div class="p-say">做法 B：先核对失败是否确因已定规格差距引起，再做最小串行修改让同一断言通过</div>'
+        '<div class="p-say">做法 B：先核对失败是否确因已定规范差距引起，再做最小串行修改让同一断言通过</div>'
         '<span class="p-stamp" data-role="ok" data-reveal="2">✓ 真实变绿</span>'
         '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">绿色必须来自正确原因；断言先见证差距，再见证最小修复</div></div></div>'
         '<p class="source-note">教学对照，不是某一次实际失败记录</p>'

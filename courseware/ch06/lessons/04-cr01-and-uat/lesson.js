@@ -16,7 +16,7 @@ window.lesson = {
       "label": "用核验过的流程完成 CR-01 与人工验收",
       "title": "用核验过的流程完成 CR-01 与人工验收",
       "lead": "6.3 已经核验过工作流与避坑；这一节按流程跑通失败测试、最小修改与人工验收",
-      "html": "<div class=\"p-flow\" style=\"--n:3;column-gap:38px\" data-reveal=\"0\"><div class=\"p-node\" data-role=\"ok\"><span class=\"p-num\">6.3 已放行</span><h3>核验过的工作流</h3><p>规格依据、验证去向与停止条件已齐</p></div><div class=\"p-node\" data-role=\"agent\"><span class=\"p-num\">前半程 · 实施</span><h3>先见红再最小修改</h3><p>内置 <code>node:test</code> 跑通四案例与回归</p></div><div class=\"p-node\" data-role=\"us\"><span class=\"p-num\">后半程 · 验收</span><h3>真人走查恢复路径</h3><p>亲眼确认提示、错误侧与空状态</p></div></div><div class=\"p-bar\" data-reveal=\"1\" style=\"margin-top:16px\">本节主线：开场不直接改产品源码，先让测试因正确原因失败，最后由人实际操作确认</div>",
+      "html": "<div class=\"p-flow\" style=\"--n:3;column-gap:38px\" data-reveal=\"0\"><div class=\"p-node\" data-role=\"ok\"><span class=\"p-num\">6.3 已放行</span><h3>核验过的工作流</h3><p>规范依据、验证去向与停止条件已齐</p></div><div class=\"p-node\" data-role=\"agent\"><span class=\"p-num\">前半程 · 实施</span><h3>先见红再最小修改</h3><p>内置 <code>node:test</code> 跑通四案例与回归</p></div><div class=\"p-node\" data-role=\"us\"><span class=\"p-num\">后半程 · 验收</span><h3>真人走查恢复路径</h3><p>亲眼确认提示、错误侧与空状态</p></div></div><div class=\"p-bar\" data-reveal=\"1\" style=\"margin-top:16px\">本节主线：开场不直接改产品源码，先让测试因正确原因失败，最后由人实际操作确认</div>",
       "steps": [
         "从核验流程到实施与 UAT",
         "本节主线"
@@ -185,7 +185,7 @@ window.lesson = {
       "label": "测试报红碍眼时，这两种做法哪样对",
       "title": "测试报红碍眼时，这两种做法哪样对？",
       "lead": "测试失败让人不舒服时最容易走捷径，先暂停比较下面两种做法",
-      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先比较两种做法，自己选定再往下看</span><div class=\"p-quiz\" style=\"margin-top:12px\"><div class=\"p-q\" data-role=\"gate\"><div class=\"p-say\">做法 A：顺手改掉断言期望，或者先跳过这条失败测试，让终端面板先变绿</div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 人造假绿</span><div style=\"margin-top:8px;font-size:19px;color:#A8350F\" data-reveal=\"1\">靠改期望、跳测或吞异常拿到的绿色只是拔掉了警报，规则差距还在原地</div></div><div class=\"p-q\" data-role=\"ok\"><div class=\"p-say\">做法 B：先核对失败是否确因已定规格差距引起，再做最小串行修改让同一断言通过</div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 真实变绿</span><div style=\"margin-top:8px;font-size:19px;color:#11652F\" data-reveal=\"2\">绿色必须来自正确原因；断言先见证差距，再见证最小修复</div></div></div><p class=\"source-note\">教学对照，不是某一次实际失败记录</p>",
+      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先比较两种做法，自己选定再往下看</span><div class=\"p-quiz\" style=\"margin-top:12px\"><div class=\"p-q\" data-role=\"gate\"><div class=\"p-say\">做法 A：顺手改掉断言期望，或者先跳过这条失败测试，让终端面板先变绿</div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 人造假绿</span><div style=\"margin-top:8px;font-size:19px;color:#A8350F\" data-reveal=\"1\">靠改期望、跳测或吞异常拿到的绿色只是拔掉了警报，规则差距还在原地</div></div><div class=\"p-q\" data-role=\"ok\"><div class=\"p-say\">做法 B：先核对失败是否确因已定规范差距引起，再做最小串行修改让同一断言通过</div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 真实变绿</span><div style=\"margin-top:8px;font-size:19px;color:#11652F\" data-reveal=\"2\">绿色必须来自正确原因；断言先见证差距，再见证最小修复</div></div></div><p class=\"source-note\">教学对照，不是某一次实际失败记录</p>",
       "steps": [
         "暂停比较两种做法",
         "做法 A：人造假绿",
@@ -194,7 +194,7 @@ window.lesson = {
       "script": [
         "【操作提示｜停留课件 p39 第 1 步，指向暂停徽章与两张做法卡；停顿数秒；不切窗口】\n\n进入小结前做一次暂停自检。面对一条刺眼的失败测试，下面 A、B 两种做法哪样对？先自己选定，再往下看。",
         "【操作提示｜推进第 2 步，揭示做法 A 红色印章；不切窗口】\n\n做法 A 顺手改掉期望值，或者把这条测试跳过，让面板先变绿。这属于人造假绿：警报器被拔掉了，规则差距还原封不动留在产品里。",
-        "【操作提示｜推进第 3 步，揭示做法 B 绿色印章；讲完进入 p40】\n\n做法 B 先核对失败是不是来自已批准规格的真实差距，确认原因对了，再做最小修改让它变绿。只有来自正确原因的绿色才算数。"
+        "【操作提示｜推进第 3 步，揭示做法 B 绿色印章；讲完进入 p40】\n\n做法 B 先核对失败是不是来自已批准规范的真实差距，确认原因对了，再做最小修改让它变绿。只有来自正确原因的绿色才算数。"
       ],
       "teaching": [],
       "source": "index.html#p39",

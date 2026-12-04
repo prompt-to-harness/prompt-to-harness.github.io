@@ -20,7 +20,7 @@ REF = MAT / "mainline" / "reference"
 BRIEF = (MAT / "mainline" / "fixtures" / "brief-3.5.md").read_text().strip()
 PROMPT = (MAT / "mainline" / "fixtures" / "prompt-3.5.txt").read_text().strip()
 E = json.loads((REF / "3.5-summary.json").read_text()) if (REF / "3.5-summary.json").exists() else {}
-RUN = "计划与改动来自排练（courseware/ch03/materials/mainline/run-v3.sh，基线为 3.3 修复后的记忆翻牌）。" + MEASURED
+RUN = "计划与改动来自排练（courseware/ch03/materials/mainline/run-v3.sh，baseline 为 3.3 修复后的记忆翻牌）。" + MEASURED
 
 
 def li(items):
@@ -88,7 +88,7 @@ scene(
         '<div class="p-bar is-light" data-reveal="2">要不要多下载 300 多 kB，<b>由人按 Brief 决定</b></div>'
         '<p class="source-note">courseware/ch03/materials/bundle/：phaser 3.90.0、three 0.186.1、@react-three/fiber 9.8.1，Vite 构建，2026-10-06 一次运行；只测引入引擎本身，不是完整游戏</p>'
     ),
-    steps=["基线", "两种引擎", "谁来决定"],
+    steps=["baseline", "两种引擎", "谁来决定"],
     repro=repro([("在课程仓库根目录，用一份记忆翻牌首页比较三种方案的构建产物", "courseware/ch03/materials/bundle/compare.sh <记忆翻牌首页目录>")], note="需要能访问 npm 仓库。"),
 )
 
@@ -136,7 +136,7 @@ scene(
         '<div data-reveal="1"><span class="p-cell">新会话的请求</span><span class="p-cell">game-studio 出现 0 次（装着时 12 次）</span></div>'
         '<div data-reveal="2"><span class="p-cell">仓库</span><span class="p-cell">第二个游戏的代码还在</span></div>'
         '<div data-reveal="3"><span class="p-cell p-mono">npm run build</span><span class="p-cell">成功；两个游戏和首页都能用</span></div></div>'
-        '<p class="source-note">停用与请求检查在课程基线下实测（2026-10-06，materials/plugin/README.md）；卸载用 codex plugin remove，同样实测</p>'
+        '<p class="source-note">停用与请求检查在课程 baseline 下实测（2026-10-06，materials/plugin/README.md）；卸载用 codex plugin remove，同样实测</p>'
     ),
     steps=["停用", "新会话", "代码还在", "没有插件也能跑"],
 )

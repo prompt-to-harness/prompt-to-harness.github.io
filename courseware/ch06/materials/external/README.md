@@ -6,7 +6,7 @@
 
 | 目录或位置 | 内容 | 图元或来源入口 |
 | --- | --- | --- |
-| `gsd-workflow/` | 6.1 mapper 分工图、6.2 五层规格单向接入图、6.3 四步排障图、6.4 红绿双检查点分流图与 UAT 五步恢复链图、6.5 定时任务隔离墙图与手机 Remote 双通路图（课程手绘与 Excalidraw 两版） | [figures.py](gsd-workflow/figures.py) |
+| `gsd-workflow/` | 6.1 mapper 分工图、6.2 五层规范单向接入图、6.3 四步排障图、6.4 红绿双检查点分流图与 UAT 五步恢复链图、6.5 定时任务隔离墙图与手机 Remote 双通路图（课程手绘与 Excalidraw 两版） | [figures.py](gsd-workflow/figures.py) |
 | `../../lessons/01-sdd-and-gsd/external/` | 6.1 `p03a` 采用的 `open-gsd/gsd-core` 固定 commit README 核心说明截图 | GitHub 固定提交 `b5b9814f` |
 | `../../lessons/02-build-workflow/external/` | 6.2 `p15a` 采用的 Node.js 官方内置 `node:test` 测试运行器说明截图（支撑零新增依赖方案） | `nodejs.org/api/test.html` |
 | `../../lessons/03-review-workflow/external/` | 6.3 `p26a` 采用的 `xyproblem.info` 核心定义与六步现象截图 | `xyproblem.info` |
@@ -27,7 +27,7 @@
 | `gsd-workflow/redraw-gsd-specs-handoff-{course,excalidraw}.svg` | 课程自绘，对应大纲 6.2 `docs/specs/` 权威需求单向接入 `.planning/` 的边界约定 | 课程图元 · 2026-11-18 | 2026-11-18 生成 | 6.2 p15 | 采用课程手绘版（`course`），Excalidraw 版同目录留存；支持三步 `data-reveal` 揭示 |
 | `xy-problem/xyproblem-info-top.png` | [The XY Problem](https://xyproblem.info/) | `xyproblem.info` | 2026-11-18（1800×1800） | 6.3 p26a 取样 | 不用：含顶部目录框；改用只截“What is it?”核心定义与六步列表的版本，原图已删 |
 | `../../lessons/03-review-workflow/external/xyproblem-definition.png` | 同上，“What is it?”定义段与六条典型过程 | 同上 | 2026-11-18（1444×576） | 6.3 p26a | 采用：上下留白干净，直接印证 6.3“不拿预设手段 Y 代替真实产品问题 X” |
-| `gsd-workflow/redraw-troubleshoot-loop-{course,excalidraw}.svg` | 课程自绘，对照原地连续追加指令与“复现→缩小范围→对照规格→分流修改”四步排障法 | 课程图元 · 2026-11-18 | 2026-11-18 生成 | 6.3 p27 | 采用课程手绘版（`course`），Excalidraw 版同目录留存；支持三步 `data-reveal` 揭示 |
+| `gsd-workflow/redraw-troubleshoot-loop-{course,excalidraw}.svg` | 课程自绘，对照原地连续追加指令与“复现→缩小范围→对照规范→分流修改”四步排障法 | 课程图元 · 2026-11-18 | 2026-11-18 生成 | 6.3 p27 | 采用课程手绘版（`course`），Excalidraw 版同目录留存；支持三步 `data-reveal` 揭示 |
 | `testing-boundary/dijkstra-ewd249-testing.png`、`dijkstra-ewd303-testing.png`（未产出截图） | UT Austin E.W. Dijkstra Archive（`EWD249` / `EWD303`） | Edsger W. Dijkstra · 1970 | 2026-11-18 尝试截取 | 6.4 p38a 候选 | 不用：站点目标段加载超时未产出截图；Dijkstra 论断改在 p38a 口播与讲义中点明，主截图改用同属大纲指定经典的 Martin Fowler *Exploratory Testing* |
 | `testing-boundary/fowler-exploratory-testing.png` | [Exploratory Testing](https://martinfowler.com/bliki/ExploratoryTesting.html) | Martin Fowler · 2019-11-18 | 2026-11-18（1790×5752） | 6.4 p38a 取样 | 不用：整页含顶部作者肖像照片与底部书封；改用避开人像、只保留脚本测试「细网」局限性两段正文与配图的精裁版，原长图已删 |
 | `../../lessons/04-cr01-and-uat/external/fowler-testing-net.png` | 同上，“Scripted testing can only verify what is in the script…”至细网漏洞配图 | Martin Fowler · 2019-11-18 | 2026-11-18（1348×1425） | 6.4 p38a | 采用：无第三方人像照片，字迹与配图清晰，直接支撑 6.4 结尾“测试全绿不等于用户已经认可” |

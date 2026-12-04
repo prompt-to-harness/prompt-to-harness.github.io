@@ -6,8 +6,8 @@
 
 | 小节 | 内容入口 | 当前制作阶段 |
 | --- | --- | --- |
-| 6.1 已有规格，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 12 页（含 `p03a` 公开说明页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
-| 6.2 怎样在当前仓库把 GSD 工作流建起来 | [STORYBOARD](lessons/02-build-workflow/STORYBOARD.md) | 11 页（含 `p15` 规格接入图、`p15a` 零新增依赖 `node:test` 佐证页）；非实操页已完成视觉重设计与口播打磨；p16、p17 仍为实操占位 |
+| 6.1 已有规范，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 12 页（含 `p03a` 公开说明页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
+| 6.2 怎样在当前仓库把 GSD 工作流建起来 | [STORYBOARD](lessons/02-build-workflow/STORYBOARD.md) | 11 页（含 `p15` 规范接入图、`p15a` 零新增依赖 `node:test` 佐证页）；非实操页已完成视觉重设计与口播打磨；p16、p17 仍为实操占位 |
 | 6.3 怎样判断这条 GSD 流程符合预期 | [STORYBOARD](lessons/03-review-workflow/STORYBOARD.md) | 12 页（含三格漫画、`p26a` X-Y problem 公开佐证页、`p27` 四步排障图）；已完成视觉重设计与口播打磨；p24 只列检查点，不预写现场结果 |
 | 6.4 用核验过的流程完成 CR-01 与人工验收 | [STORYBOARD](lessons/04-cr01-and-uat/STORYBOARD.md) | 10 页（含 `p33` 红绿双检查点分流图、`p36` UAT 五步恢复链图、`p38a` Fowler 测试细网佐证页）；非实操页已完成视觉重设计与口播打磨；p34、p35、p37 仍为实操占位 |
 | 6.5 ChatGPT 应用有哪些实用技巧值得带走 | [STORYBOARD](lessons/05-chatgpt-tricks/STORYBOARD.md) | 11 页（含项目隔离对照、对话分支树、Chat Bar 示意、`p45a` 官方桌面工作台截图页、`p46` 定时任务隔离墙图、`p48` 手机 Remote 双通路图）；已完成视觉重设计与口播打磨，待录制前按版本核验可演示项 |
@@ -18,12 +18,12 @@
 
 | 讲透问题 | 材料或图元 | 形式 | 用在哪页 |
 | --- | --- | --- | --- |
-| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规格 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works） | 证据页：截图 + `live` 原文链接 | 6.1 `p03a` |
+| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规范 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works） | 证据页：截图 + `live` 原文链接 | 6.1 `p03a` |
 | Q6.1：调查分工与主 Agent 核验边界 | `gsd-mapper-roles`（四角色七文档分区 + 主 Agent 抽查）配 OpenAI Codex Subagents 官方文档链接 | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.1 `p05a` |
-| Q6.2：已有规格单向接入工作流、不被覆盖 | `gsd-specs-handoff`（`docs/specs/` 权威需求 → GSD 建流三步 → `.planning/` 进度区） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.2 `p15` |
+| Q6.2：已有规范单向接入工作流、不被覆盖 | `gsd-specs-handoff`（`docs/specs/` 权威需求 → GSD 建流三步 → `.planning/` 进度区） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.2 `p15` |
 | Q6.2：零新增依赖下怎样选定自动验证方式 | Node.js 官方文档 `Test runner (node:test)` 说明与断言示例 | 证据页：截图 + `live` 原文链接 | 6.2 `p15a` |
 | Q6.3：验收流程并避开 X-Y problem 与硬推 | `xyproblem.info` 核心定义与六步过程 | 证据页：截图 + `live` 原文链接 | 6.3 `p26a` |
-| Q6.3：遇到问题时的正确排障顺序 | `troubleshoot-loop`（原地连续硬推死循环 vs 复现→缩小范围→对照规格→分流修改） | 课程手绘 SVG（三步揭示） | 6.3 `p27` |
+| Q6.3：遇到问题时的正确排障顺序 | `troubleshoot-loop`（原地连续硬推死循环 vs 复现→缩小范围→对照规范→分流修改） | 课程手绘 SVG（三步揭示） | 6.3 `p27` |
 | Q6.4：失败测试先行与两条现场分流检查点 | `cr01-red-green-branches`（检查点 A 标准红绿闭环 vs 检查点 B 行为已有受控变异 + 人工三查） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.4 `p33` |
 | Q6.4：自动检查边界与真人 UAT 恢复路径 | `uat-recovery-chain`（自动检查汇总 → 五步连续恢复路径 → 首次非法空状态与现场观察项） | 课程手绘 SVG（三步揭示） | 6.4 `p36` |
 | Q6.4：为什么测试全绿不等于用户已经认可 | Martin Fowler *Exploratory Testing* 脚本测试「细网」局限性原文与配图（呼应 Dijkstra 论断） | 证据页：截图 + `live` 原文片段链接 | 6.4 `p38a` |

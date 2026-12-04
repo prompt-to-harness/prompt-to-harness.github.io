@@ -2,7 +2,7 @@
 
 每节的 tools/build-lesson.py 只写本节内容：
 
-    lesson = Lesson(__file__, "6.1", "已有规格，为什么还要再接一套框架", summary="…")
+    lesson = Lesson(__file__, "6.1", "已有规范，为什么还要再接一套框架", summary="…")
     scene = lesson.scene
     scene(id="p02", …)
     lesson.write()
@@ -145,7 +145,7 @@ def chapter_map(now):
     return '<ol class="p-map">' + "".join(items) + "</ol>"
 
 
-# 全章锚点图：五层规格（与第 4 章一致，6.1 回顾时用缩小版展示“已有规格在 docs/specs/”）。
+# 全章锚点图：五层规范（与第 4 章一致，6.1 回顾时用缩小版展示“已有规范在 docs/specs/”）。
 LAYERS = [
     ("Brief", "谁在什么场景下用，这次做到哪？", "BRIEF.md"),
     ("Spec", "什么算不同，用户看到什么？", "SPEC.md"),
@@ -158,7 +158,7 @@ ANCHOR_STYLES = ("stairs", "flow", "files")
 
 
 def anchor(style="stairs", lit=(), done=(), reveal_each=False, loops=False, loop_reveal=None, mini=False, reveal=None):
-    """五层规格阶梯锚点图。"""
+    """五层规范阶梯锚点图。"""
     assert style in ANCHOR_STYLES, style
     names = [n for n, _, _ in LAYERS]
     assert set(lit) <= set(names) and set(done) <= set(names), (lit, done)

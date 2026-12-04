@@ -2,7 +2,7 @@
 
 每节的 tools/build-lesson.py 维护本节画面结构，口播唯一来源在同目录 script.json：
 
-    lesson = Lesson(__file__, "5.1", "规格写好了，怎么知道第一个任务做对了", summary="…", prep=[…])
+    lesson = Lesson(__file__, "5.1", "规范写好了，怎么知道第一个任务做对了", summary="…", prep=[…])
     scene = lesson.scene
     scene(id="p01", …)
     lesson.write()

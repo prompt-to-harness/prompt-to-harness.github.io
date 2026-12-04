@@ -310,7 +310,7 @@ scene(
             '<pre style="padding:12px 14px;white-space:pre-wrap;font-size:17px;line-height:1.55">'
             '依据已审过的 docs/specs/SPEC.md 起草 docs/specs/ACCEPTANCE.md 和 docs/specs/fixtures/。\n'
             '每条案例写清固定输入、动作和预期，并关联实际存在的 REQ-*。\n'
-            '只写规格和验收素材，不修改生产代码；尚未决定的行为留给人决定。'
+            '只写规范和验收素材，不修改生产代码；尚未决定的行为留给人决定。'
             '</pre></div>'
             '<p style="margin:12px 0 6px;font-size:17px"><b>课堂演练时教师 Prompt（供参考）</b>：按自己的 Spec 编号与实际规则调整，不必逐字照抄</p>'
             '<div class="p-code"><div class="p-code-head"><span>课堂演练时教师 Prompt（供参考）</span></div>'
@@ -323,7 +323,7 @@ scene(
     steps=["依据与产出", "案例怎么写", "范围与未决事项", "按实际组织请求"],
     repro=repro([
         ("打开自己在上一节审过的 SPEC.md，对照怎样写成案例、以及案例组那两页，整理要覆盖的已批准规则和仍未决定的问题。", None),
-        ("向 Agent 说明依据、目标文件和案例要求，按本次实际内容组织起草请求。只写规格和测试案例，不改生产代码。", None),
+        ("向 Agent 说明依据、目标文件和案例要求，按本次实际内容组织起草请求。只写规范和测试案例，不改生产代码。", None),
         ("打开得到的 ACCEPTANCE.md 和 fixtures，按下一页的观察点抽查。", None),
     ], note="请求措辞和编号会因 Spec 不同而变化；没定的行为仍需人决定。", label="跟做：起草验收"),
 )
