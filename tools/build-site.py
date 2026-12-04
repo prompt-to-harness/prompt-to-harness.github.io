@@ -214,7 +214,8 @@ def prepare_memory_release(out: Path):
     prefix = 'window.lesson = '
     lesson = json.loads(data.read_text(encoding='utf-8').strip().removeprefix(prefix).removesuffix(';'))
     for scene in lesson['scenes']:
-        scene.pop('repro', None)
+        if (scene.get('repro') or {}).get('label') == '讲师材料':
+            scene.pop('repro', None)
         scene['html'] = scene['html'].replace(local_showcase + 'games/a2/index.html', 'games/a2/index.html')
     data.write_text(prefix + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
 
