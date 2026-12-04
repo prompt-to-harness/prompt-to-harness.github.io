@@ -153,7 +153,7 @@ scene(
                 "code": FEISHU_NOTE_URL,
                 "links": [{"text": "打开飞书需求笔记", "url": FEISHU_NOTE_URL}],
             },
-            {"text": "未接入飞书 MCP 时，在基线副本的根目录建好存放规格文档的目录。", "code": "mkdir -p docs/specs/sources"},
+            {"text": "未接入飞书 MCP 时，在 baseline 副本的根目录建好存放规范文档的目录。", "code": "mkdir -p docs/specs/sources"},
             {"text": f"把下面的原文原样保存为 {SNAPSHOT}，不要改写。", "code": NOTE},
             {"text": "稍后写 Brief 时，在“来源”一节写明：原文直接取自课程提供的原稿，并记下保存时间。", "code": ""},
         ],
@@ -202,7 +202,7 @@ scene(
         + pop("Codex 里的 MCP 服务", "示例画面：/mcp",
               '<a href="assets/codex-mcp-list-20261108.png"><img src="assets/codex-mcp-list-20261108.png" '
               'alt="Codex 输入 /mcp 后列出四个已连接的 MCP 服务，其中 feishu 有 2 个工具" style="display:block;max-width:100%;max-height:360px;width:auto;margin:auto"></a>'
-              '<p style="font-size:17px;color:var(--p-muted);margin:8px 0 0">2026-11-08 讲师在基线副本里输入 /mcp 的结果；feishu 是飞书服务，其余三项是 Codex 自带的</p>')
+              '<p style="font-size:17px;color:var(--p-muted);margin:8px 0 0">2026-11-08 讲师在 baseline 副本里输入 /mcp 的结果；feishu 是飞书服务，其余三项是 Codex 自带的</p>')
         + '</div></div>'
     ),
     steps=["读哪篇", "原样保存", "说清过程", "失败就报错"],

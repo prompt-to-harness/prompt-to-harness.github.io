@@ -13,7 +13,7 @@ from lessonkit import Lesson, chapter_map, repro, teach  # noqa: E402
 lesson = Lesson(__file__, "3.6", "那条规则，下次 Codex 从哪里知道", summary="对照对话、Skill、Memory、仓库四处说明；没落档的就是需求债务。")
 scene = lesson.scene
 
-MEM = "Memory 实验在课程基线（tools/clean-codex.sh，MiniMax）下运行，2026-10-06 共 9 轮，参考记录见 courseware/ch03/materials/memory/reference/。整理阶段约三分之一以 failed_agent 结束；画面中的为成功的那几轮。"
+MEM = "Memory 实验在课程 baseline（tools/clean-codex.sh，MiniMax）下运行，2026-10-06 共 9 轮，参考记录见 courseware/ch03/materials/memory/reference/。整理阶段约三分之一以 failed_agent 结束；画面中的为成功的那几轮。"
 
 scene(
     id="p38", segment="开篇", layout="lesson-cover",
@@ -55,7 +55,7 @@ scene(
         '<div class="p-item" data-reveal="1"><span class="p-chip" data-role="us">user</span> <b>AGENTS.md</b>：“# AGENTS.md instructions for …” + 全文 · 691 字</div>'
         '<div class="p-item is-unread" data-reveal="2"><b>docs/RULES.md</b>：不在请求里，模型自己决定读不读</div>'
         '<div class="p-item" data-reveal="2"><span class="p-chip" data-role="us">user</span> 我们这次的问题 · 20 字</div></div>'
-        '<p class="source-note">课程基线下的一次 codex exec 请求（2026-10-06），结构见 courseware/ch03/materials/memory/reference/compare-request-outline.json；子模块 ext/memories/src/prompts.rs（摘要截断到 2500 token）、core/src/config/mod.rs（AGENTS.md 上限 32 KiB）</p>'
+        '<p class="source-note">课程 baseline 下的一次 codex exec 请求（2026-10-06），结构见 courseware/ch03/materials/memory/reference/compare-request-outline.json；子模块 ext/memories/src/prompts.rs（摘要截断到 2500 token）、core/src/config/mod.rs（AGENTS.md 上限 32 KiB）</p>'
     ),
     steps=["Memory", "AGENTS.md", "自定义文件"],
     repro=repro([

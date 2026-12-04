@@ -308,7 +308,7 @@ scene(
         '<div class="ch5-verify-col" style="--c:#2F6FED" data-reveal="0">'
         '<div class="ch5-verify-badge"><i>2</i>/review 三要素验真</div>'
         '<p><span class="ch5-pending-tag">待录制实跑后填入</span></p>'
-        '<p>填写真实挑出的误报 / 真问题，核对行号、输入与规格条</p>'
+        '<p>填写真实挑出的误报 / 真问题，核对行号、输入与规范条目</p>'
         '</div>'
         '<div class="ch5-verify-col" style="--c:#176B53" data-reveal="0">'
         '<div class="ch5-verify-badge"><i>3</i>AC-01~23 与三端构建</div>'
@@ -391,7 +391,7 @@ scene(
         '<div class="ch5-branch-arr">→</div>'
         '<div class="ch5-branch-out" style="--c:#D9481C">必须由人点头批准</div></div>'
         "</div></div>"
-        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">底线只有一条：<b>文档和规格没缺口就直接测、绝不生造需求；真想改产品行为必须人点头</b></div>'
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19px">底线只有一条：<b>文档和规范没缺口就直接测、绝不生造需求；真想改产品行为必须人点头</b></div>'
     ),
     steps=["路线 ①：规则清楚只修代码", "路线 ②：漏了测试样本先补 AC 与 Tasks", "路线 ③：要改产品行为必须人拍板"],
 )

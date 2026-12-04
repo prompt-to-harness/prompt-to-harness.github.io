@@ -2,7 +2,7 @@ window.lesson = {
   "title": "接手大项目，还能边聊边改吗",
   "chapter": "第 4 章 · SDD",
   "section": "04.01",
-  "summary": "先对齐同一版代码，让 Agent 出具带出处的项目简报并跑通最小例子，再从新需求引出五份规格文档。",
+  "summary": "先对齐同一版代码，让 Agent 出具带出处的项目简报并跑通最小例子，再从新需求引出五份规范文档。",
   "scenes": [
     {
       "id": "p01",
@@ -10,16 +10,16 @@ window.lesson = {
       "layout": "lesson-cover",
       "label": "接手大项目，还能边聊边改吗",
       "title": "大项目，还能边聊边改吗？",
-      "lead": "接手开源工具 JSON Crack，给它加上 JSON 对比功能。",
-      "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>4.1</b>接手工程</li><li><b>4.2</b>形成 Brief</li><li><b>4.3</b>批准 Spec</li><li><b>4.4</b>写验收</li><li><b>4.5</b>拆任务</li><li><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"us\">前三章 · 从 0 开始做</span><h3 style=\"margin:6px 0 0\">想到哪改到哪</h3><p style=\"font-size:18.5px;margin:4px 0 0\">个人主页和小游戏，需求边做边补</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>这一章</span><i>→</i></div><div class=\"p-box\" data-role=\"ink\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"ink\">第 4 章 · 接手现成项目</span><h3 style=\"margin:6px 0 0\">在别人代码上加功能</h3><p style=\"font-size:18.5px;margin:4px 0 0\">JSON Crack：正在维护的开源工程</p></div></div><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:6px\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">它现在能做什么</h3><p style=\"font-size:18.5px;margin:4px 0 0\">把一段 JSON 画成交互图，方便看结构</p></div><div class=\"ch4-arrow\"><span>我们要加上</span><i>→</i></div><div class=\"p-box is-dashed\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">新功能：JSON Diff</h3><p style=\"font-size:18.5px;margin:4px 0 0\">同时比两份 JSON，把不同的地方高亮出来</p></div></div>",
+      "lead": "接手开源项目 JSON Crack，给它加上 JSON 对比功能。",
+      "html": "<ol class=\"p-map\"><li class=\"is-now\"><b>4.1</b>接手项目</li><li><b>4.2</b>形成 Brief</li><li><b>4.3</b>批准 Spec</li><li><b>4.4</b>写验收</li><li><b>4.5</b>拆任务</li><li><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:8px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"us\">前三章 · 从 0 开始做</span><h3 style=\"margin:6px 0 0\">想到哪改到哪</h3><p style=\"font-size:18.5px;margin:4px 0 0\">个人主页和小游戏，需求边做边补</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>这一章</span><i>→</i></div><div class=\"p-box\" data-role=\"ink\" data-reveal=\"1\" style=\"padding:10px 16px\"><span class=\"p-tag\" data-role=\"ink\">第 4 章 · 接手现成项目</span><h3 style=\"margin:6px 0 0\">在别人代码上加功能</h3><p style=\"font-size:18.5px;margin:4px 0 0\">JSON Crack：正在维护的开源项目</p></div></div><div class=\"ch4-split\" style=\"--cols:minmax(0,1fr) 98px minmax(0,1fr);margin-top:6px\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">它现在能做什么</h3><p style=\"font-size:18.5px;margin:4px 0 0\">把一段 JSON 画成交互图，方便看结构</p></div><div class=\"ch4-arrow\"><span>我们要加上</span><i>→</i></div><div class=\"p-box is-dashed\" data-role=\"ink\" style=\"padding:10px 16px\"><h3 style=\"margin:0\">新功能：JSON Diff</h3><p style=\"font-size:18.5px;margin:4px 0 0\">同时比两份 JSON，把不同的地方高亮出来</p></div></div>",
       "steps": [
         "本章位置",
         "换一种开发场景",
         "已有能力和要加的功能"
       ],
       "script": [
-        "【操作提示｜停留课件 p01 第 1 步，指向章节地图上的 4.1；不切窗口】\n\nhello大家好！我又来了！第三章结束时，我们的个人主页已经搭得七七八八了，里面也加上了两个小游戏，大家课后可以继续自由发挥。从这一章开始，我们换一个项目，也换一种工作方式。现实里干活，很少有机会让我们从零写一个新项目，大多数时候，都是接手一个别人已经在开发、在维护的工程。后面 4 到 6 章，我们就还原这种最常见的场景。",
-        "【操作提示｜推进第 2 步，先指左边“想到哪改到哪”，再指右边“在别人代码上加功能”】\n\n前面三章，项目都是从一个小想法开始的，需求想到哪我们改到哪。这一章不一样，我们要接手一个正在维护的开源工程，叫 JSON Crack，在它现有的功能上往上加需求。",
+        "【操作提示｜停留课件 p01 第 1 步，指向章节地图上的 4.1；不切窗口】\n\nhello大家好！我又来了！第三章结束时，我们的个人主页已经搭得七七八八了，里面也加上了两个小游戏，大家课后可以继续自由发挥。从这一章开始，我们换一个项目，也换一种工作方式。现实里干活，很少有机会让我们从零写一个新项目，大多数时候，都是接手一个别人已经在开发、在维护的项目。后面 4 到 6 章，我们就还原这种最常见的场景。",
+        "【操作提示｜推进第 2 步，先指左边“想到哪改到哪”，再指右边“在别人代码上加功能”】\n\n前面三章，项目都是从一个小想法开始的，需求想到哪我们改到哪。这一章不一样，我们要接手一个正在维护的开源项目，叫 JSON Crack，在它现有的功能上往上加需求。",
         "【操作提示｜推进第 3 步，先指“它现在能做什么”，再指虚线框“新功能：JSON Diff”；讲完进入 p02】\n\n我们先搞清楚要做什么：它现在能做的，是把一段 JSON 变成可交互的前端图像，方便看结构；我们要加上去的新功能，叫 JSON Diff，就是同时放两份 JSON 进来比较，把不同的地方高亮出来。那么问题来了：接手这么大一个项目，还能像前三章那样，边跟 AI 聊边改吗？先不急着下结论，第一步先把代码拿到手。"
       ],
       "teaching": [],
@@ -40,8 +40,8 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停留课件 p02 第 1 步，依次指向上游仓库、Release 版本和完整 commit；不切窗口】\n\n接手项目的第一件事，就是确保你手里的代码和我课件里的是同一版。课件上给了三项信息：上游仓库地址、Release v5.0.0，还有下面这一长串完整的 commit。记住，Release 标签是方便我们认版本号的，真正把代码锁死、保证一模一样的，是这串完整 commit。",
-        "【操作提示｜切到终端，在录前准备好的基线副本根目录执行本页“实验说明”第 2 步和第 4 步的命令；逐条读出标签指向的 commit、HEAD、标签、分支和 status 的实际输出，再切回课件】\n\n具体拉代码的步骤我都写在右上角的实验说明里了，大家可以照着把仓库拉到本地。我这里已经提前拉好了，就不重复拉了，直接切到终端核对一下：先确认 v5.0.0 指的就是这串 commit，再看三件事：当前的 HEAD 对没对上、分支是不是建在 course/ch04-baseline、工作区是不是干干净净的。",
-        "【操作提示｜推进课件第 3 步，指向底部横条】\n\n为什么要死磕这个版本号？因为后面讲的怎么启动、目录怎么分、代码在哪里改，全都对应这一版。版本一旦对不上，同一句结论你就找不着地方了。环境方面，这个项目要求 Node.js 24 以上、pnpm 10 以上；如果你本地一时没配好，先看懂演示和思路就行，不影响后面理解怎么写规格。"
+        "【操作提示｜切到终端，在录前准备好的 baseline 副本根目录执行本页“实验说明”第 2 步和第 4 步的命令；逐条读出标签指向的 commit、HEAD、标签、分支和 status 的实际输出，再切回课件】\n\n具体拉代码的步骤我都写在右上角的实验说明里了，大家可以照着把仓库拉到本地。我这里已经提前拉好了，就不重复拉了，直接切到终端核对一下：先确认 v5.0.0 指的就是这串 commit，再看三件事：当前的 HEAD 对没对上、分支是不是建在 course/ch04-baseline、工作区是不是干干净净的。",
+        "【操作提示｜推进课件第 3 步，指向底部横条】\n\n为什么要死磕这个版本号？因为后面讲的怎么启动、目录怎么分、代码在哪里改，全都对应这一版。版本一旦对不上，同一句结论你就找不着地方了。环境方面，这个项目要求 Node.js 24 以上、pnpm 10 以上；如果你本地一时没配好，先看懂演示和思路就行，不影响后面理解怎么写规范。"
       ],
       "refs": [
         {
@@ -64,7 +64,7 @@ window.lesson = {
         }
       ],
       "repro": {
-        "label": "实验说明：取得并核对固定基线",
+        "label": "实验说明：取得并核对固定 baseline",
         "steps": [
           {
             "text": "在已有项目之外准备一个空目录，在这里克隆上游仓库并进入仓库目录。",
@@ -99,7 +99,7 @@ window.lesson = {
     },
     {
       "id": "p03",
-      "segment": "认识工程",
+      "segment": "认识项目",
       "layout": "prompt-scene",
       "prompt": "我刚接手这个项目。先看 README、项目文档、目录和启动配置，简要介绍它做什么、主要目录各做什么、怎样启动 Web 应用。关键结论给出处，不确定的直接说明。仅通过阅读文档与配置回答，暂时不要执行安装或启动命令，先不深入实现代码，也不修改文件。",
       "label": "先要一份新人简报",
@@ -113,10 +113,10 @@ window.lesson = {
         "先不动手"
       ],
       "script": [
-        "【操作提示｜停留课件 p03 第 1 步，指向“先划定看哪里”；不切窗口】\n\n代码版本对上了，可眼前还是个陌生工程，文件多得看不过来。别一上来就自己硬翻代码，我们肯定是先让 Agent 帮忙探探路。发请求前先立第一条规矩，划定它看哪里：只看 README、项目文档、目录和启动配置，不用往实现代码里钻。",
+        "【操作提示｜停留课件 p03 第 1 步，指向“先划定看哪里”；不切窗口】\n\n代码版本对上了，可眼前还是个陌生项目，文件多得看不过来。别一上来就自己硬翻代码，我们肯定是先让 Agent 帮忙探探路。发请求前先立第一条规矩，划定它看哪里：只看 README、项目文档、目录和启动配置，不用往实现代码里钻。",
         "【操作提示｜推进第 2 步，指向“只要三件事”】\n\n第二步说清楚我们要什么：只要三件事——这个项目是干嘛的、几个主要目录分别管什么、我们本地怎么跑起来。要一份简单的导航就行，别让它把整个仓库从头到尾念一遍。",
         "【操作提示｜推进第 3 步，指向“必须给出处”】\n\n第三步最关键：每个重要结论都必须给出处，拿不准的地方直接说不知道。只有给了出处，我们才信得过、也才能翻原文对一遍。",
-        "【操作提示｜推进第 4 步，指向“先别动手”；随后切到终端，在基线副本根目录启动 codex 新会话，从课件复制请求原文发送，等它回复完再切回课件】\n\n第四步画好边界：这一轮只看文档和配置，别装依赖、别启动、也别改任何文件，跑起来留到下一步。顺便提一句，GitHub 和 Claude Code 的官方文档里也是这么建议探索新项目的，参考链接我放在页面下面了。好，现在把这条请求发出去。"
+        "【操作提示｜推进第 4 步，指向“先别动手”；随后切到终端，在 baseline 副本根目录启动 codex 新会话，从课件复制请求原文发送，等它回复完再切回课件】\n\n第四步画好边界：这一轮只看文档和配置，别装依赖、别启动、也别改任何文件，跑起来留到下一步。顺便提一句，GitHub 和 Claude Code 的官方文档里也是这么建议探索新项目的，参考链接我放在页面下面了。好，现在把这条请求发出去。"
       ],
       "refs": [
         {
@@ -138,7 +138,7 @@ window.lesson = {
     },
     {
       "id": "p04",
-      "segment": "认识工程",
+      "segment": "认识项目",
       "label": "抽查简报的一条依据",
       "title": "简报里的话，对得上原文吗？",
       "lead": "挑一条启动命令，翻开 README 和 package.json 亲眼对一遍。",
@@ -173,7 +173,7 @@ window.lesson = {
     },
     {
       "id": "p05",
-      "segment": "认识工程",
+      "segment": "认识项目",
       "layout": "prompt-scene",
       "prompt": "按当前版本仓库里的说明，带我启动 Web 应用，用一段简单 JSON 体验现有功能。告诉我怎样操作、看什么，区分建议步骤和实际验证到的结果。遇到阻塞先说明，暂时不修改源码或升级依赖。",
       "label": "带跑一个最小用例",
@@ -222,7 +222,7 @@ window.lesson = {
             "code": "corepack enable pnpm"
           },
           {
-            "text": "进入基线副本的根目录，确认 pnpm 版本是 10.20.0。",
+            "text": "进入 baseline 副本的根目录，确认 pnpm 版本是 10.20.0。",
             "code": "cd jsoncrack.com\npnpm -v"
           },
           {
@@ -246,11 +246,11 @@ window.lesson = {
     },
     {
       "id": "p06",
-      "segment": "认识工程",
+      "segment": "认识项目",
       "label": "这次实际走到了哪一步",
       "title": "这次实际走到了哪一步？",
       "lead": "分清 Agent 只是给建议还是真测过，再自己起服务进浏览器看图验证。",
-      "html": "<div class=\"ch4-2col\" style=\"--cols:minmax(0,1fr) minmax(0,1.12fr);align-items:start\"><div class=\"ch4-stack\"><div class=\"p-code\" data-reveal=\"2\"><div class=\"p-code-head\"><span>示例 JSON</span><span>粘进左侧编辑器</span></div><pre style=\"padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px\">{\n  &quot;name&quot;: &quot;Alice&quot;,\n  &quot;skills&quot;: [&quot;JavaScript&quot;, &quot;Python&quot;],\n  &quot;profile&quot;: { &quot;city&quot;: &quot;Hangzhou&quot; }\n}</pre></div><div class=\"ch4-pop-dock\" data-reveal=\"2\"><span class=\"ch4-pop-dock-hint\">无法现场启动时，点开核对实跑编辑器画面</span><details class=\"p-pop\"><summary>示例画面</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>示例画面</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><a href=\"assets/editor-sample-20261106.png\"><img src=\"assets/editor-sample-20261106.png\" alt=\"JSON Crack 编辑器：左侧是示例 JSON，右侧交互图里根节点显示 name、skills、profile，skills 展开为 JavaScript 和 Python，profile 展开为 city: Hangzhou\" style=\"display:block;max-width:100%;height:auto\"></a><p style=\"font-size:17px;color:var(--p-muted);margin:8px 0 0\">2026-11-06 讲师在基线副本上启动服务，粘贴本页示例 JSON 后的编辑器画面（JSON Crack v5.0.0）</p></div></details></div></div><ol class=\"p-watch\"><li data-reveal=\"0\">Agent 的回复<small>哪条标为实测 · 有没有命令和输出</small></li><li data-reveal=\"1\">在终端启动服务<small>哪个副本 · 出现 Ready · 地址</small></li><li data-reveal=\"2\">输入<small>普通字段、数组、嵌套对象</small></li><li data-reveal=\"3\">画面<small>每个字段在图里的哪个节点</small></li></ol></div><div class=\"p-bar is-light\" data-reveal=\"3\" style=\"margin-top:14px\">命令输出和画面，才说明<b>这次走到了哪里</b></div>",
+      "html": "<div class=\"ch4-2col\" style=\"--cols:minmax(0,1fr) minmax(0,1.12fr);align-items:start\"><div class=\"ch4-stack\"><div class=\"p-code\" data-reveal=\"2\"><div class=\"p-code-head\"><span>示例 JSON</span><span>粘进左侧编辑器</span></div><pre style=\"padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px\">{\n  &quot;name&quot;: &quot;Alice&quot;,\n  &quot;skills&quot;: [&quot;JavaScript&quot;, &quot;Python&quot;],\n  &quot;profile&quot;: { &quot;city&quot;: &quot;Hangzhou&quot; }\n}</pre></div><div class=\"ch4-pop-dock\" data-reveal=\"2\"><span class=\"ch4-pop-dock-hint\">无法现场启动时，点开核对实跑编辑器画面</span><details class=\"p-pop\"><summary>示例画面</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>示例画面</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><a href=\"assets/editor-sample-20261106.png\"><img src=\"assets/editor-sample-20261106.png\" alt=\"JSON Crack 编辑器：左侧是示例 JSON，右侧交互图里根节点显示 name、skills、profile，skills 展开为 JavaScript 和 Python，profile 展开为 city: Hangzhou\" style=\"display:block;max-width:100%;height:auto\"></a><p style=\"font-size:17px;color:var(--p-muted);margin:8px 0 0\">2026-11-06 讲师在 baseline 副本上启动服务，粘贴本页示例 JSON 后的编辑器画面（JSON Crack v5.0.0）</p></div></details></div></div><ol class=\"p-watch\"><li data-reveal=\"0\">Agent 的回复<small>哪条标为实测 · 有没有命令和输出</small></li><li data-reveal=\"1\">在终端启动服务<small>哪个副本 · 出现 Ready · 地址</small></li><li data-reveal=\"2\">输入<small>普通字段、数组、嵌套对象</small></li><li data-reveal=\"3\">画面<small>每个字段在图里的哪个节点</small></li></ol></div><div class=\"p-bar is-light\" data-reveal=\"3\" style=\"margin-top:14px\">命令输出和画面，才说明<b>这次走到了哪里</b></div>",
       "steps": [
         "Agent 的回复",
         "启动服务",
@@ -259,7 +259,7 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停留课件 p06 第 1 步；切到 Codex 窗口，在回复里找出一条标为实测的结论，指出它附带的命令和输出，再切回课件】\n\nOK，这个任务的思考过程比较长，我们直接跳过，直接来看 Agent 的回复。我们在 prompt 里边 要求 它讲清楚 建议步骤 和 实际验证到的结果 ；我们找一条它说实际验证过的结论，看它有没有给出 执行的动作 和 输出。有动作、有输出，这条才算有依据；只有一句“已验证”，那就没什么意义了，还是要我们自己去验证。",
-        "【操作提示｜推进第 2 步；切到终端，在基线副本根目录运行 pnpm dev:www，读出所在目录、Ready 和地址，再切回课件。若提示端口被占用或 Unable to acquire lock，说明 Agent 启动的服务仍在后台，改为直接打开 http://localhost:3000/editor。现场无法启动时，点开本页“示例画面”继续讲】\n\n我们接下来自己核对一次。要提一点：Agent 启动的服务，有时会在会话结束后继续留在后台，也有可能直接退出，这里我们的对话中显示 agent 启动的服务还是留在后台，我们手动 kill 一下。这里我们在终端启动一次，顺便看清命令和输出：服务是从哪个目录启动的，是不是我们刚核对过的那个副本，终端里有没有出现 Ready，地址是什么。如果你那边提示端口被占用，多半是 Agent 启动的服务还在运行，直接打开浏览器就行。",
+        "【操作提示｜推进第 2 步；切到终端，在 baseline 副本根目录运行 pnpm dev:www，读出所在目录、Ready 和地址，再切回课件。若提示端口被占用或 Unable to acquire lock，说明 Agent 启动的服务仍在后台，改为直接打开 http://localhost:3000/editor。现场无法启动时，点开本页“示例画面”继续讲】\n\n我们接下来自己核对一次。要提一点：Agent 启动的服务，有时会在会话结束后继续留在后台，也有可能直接退出，这里我们的对话中显示 agent 启动的服务还是留在后台，我们手动 kill 一下。这里我们在终端启动一次，顺便看清命令和输出：服务是从哪个目录启动的，是不是我们刚核对过的那个副本，终端里有没有出现 Ready，地址是什么。如果你那边提示端口被占用，多半是 Agent 启动的服务还在运行，直接打开浏览器就行。",
         "【操作提示｜推进第 3 步，指向示例 JSON；随后切到浏览器打开编辑器页面，有说明对话框先关掉，把示例 JSON 粘进左侧编辑器】\n\n这段 JSON 里有普通字段 name，有数组 skills，还有嵌套对象 profile。",
         "【操作提示｜推进第 4 步；在浏览器里依次指出 name、skills 的两个元素和 profile 下的 city 各在哪个节点，再切回课件指向底部横条；讲完进入 p07】\n\n我们要注意看这里每个字段出现在交互图的哪个节点上，数组的两个元素和嵌套的 city 又在哪里。Agent 回复当中建议运行某条命令，只说明它提出了一个步骤；命令输出和实际现象，才能够说明具体情况，不要盲目的看 agent 的回复就无脑相信。如果你那边启动有问题，可以看下课件当中的实验说明自查一下"
       ],
@@ -271,7 +271,7 @@ window.lesson = {
             "code": ""
           },
           {
-            "text": "核对环境：Node.js 与 pnpm 的版本，是否在基线副本的根目录，工作区是否干净。",
+            "text": "核对环境：Node.js 与 pnpm 的版本，是否在 baseline 副本的根目录，工作区是否干净。",
             "code": "node -v\npnpm -v\npwd\ngit status --short"
           },
           {
@@ -283,11 +283,11 @@ window.lesson = {
             "code": ""
           },
           {
-            "text": "不要通过修改锁文件、升降依赖或改源码来绕过问题；这一节的任务是认识固定基线。",
+            "text": "不要通过修改锁文件、升降依赖或改源码来绕过问题；这一节的任务是认识固定 baseline。",
             "code": ""
           },
           {
-            "text": "暂时跑不起来时，先跟着课件画面看懂演示；后面的规格内容不依赖本地运行。",
+            "text": "暂时跑不起来时，先跟着课件画面看懂演示；后面的规范内容不依赖本地运行。",
             "code": ""
           }
         ],
@@ -321,10 +321,10 @@ window.lesson = {
     {
       "id": "p08",
       "segment": "新增需求",
-      "label": "长 Prompt 能当规格吗",
+      "label": "长 Prompt 能当规范吗",
       "title": "把 Prompt 写到三千字，直接干行不行？",
       "lead": "超长 Prompt 字多不等于想透了，聊久了规矩还会被挤掉，得写成独立文档。",
-      "html": "<div class=\"ch4-split ch4-causal\" style=\"--cols:minmax(0,1fr) 114px minmax(0,1.1fr)\"><div class=\"p-box ch4-causal-card\" data-role=\"us\" data-reveal=\"0\"><div><span class=\"p-tag\" data-role=\"us\">要求特别高</span><h3>光把字写长没用</h3><ul style=\"margin:8px 0 0;padding-left:20px;font-size:18.5px;line-height:1.5\"><li>仓库事实查清楚了吗</li><li>模糊规则拍板了吗</li><li>怎么验收、分几步改写明白了吗</li></ul></div><p class=\"ch4-causal-foot\">字多不代表这些都想透了</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>多轮聊着聊着</span><i>→</i></div><div class=\"p-box ch4-causal-card\" data-role=\"gate\" data-reveal=\"1\"><div><span class=\"p-tag\" data-role=\"gate\">更麻烦的风险</span><h3>上下文一压缩，规矩就悄悄丢了</h3><div class=\"ch4-fade-list\" style=\"margin-top:8px\"><span class=\"p-item\">规矩 1：对象键换顺序不算变</span><span class=\"p-item is-fading\">规矩 2：数组中间插一项怎么算……（开始变淡）</span><span class=\"p-item is-lost\">规矩 3：删掉的字段要留在图上（被挤掉了）</span></div></div><p class=\"ch4-causal-foot\">少了哪一条，做完才发现</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:6px\">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规格驱动开发）</b></div><p class=\"source-note\" style=\"margin-top:0\">右栏为课程示意，用来说明压缩风险，不代表某个产品的具体压缩方式</p>",
+      "html": "<div class=\"ch4-split ch4-causal\" style=\"--cols:minmax(0,1fr) 114px minmax(0,1.1fr)\"><div class=\"p-box ch4-causal-card\" data-role=\"us\" data-reveal=\"0\"><div><span class=\"p-tag\" data-role=\"us\">要求特别高</span><h3>光把字写长没用</h3><ul style=\"margin:8px 0 0;padding-left:20px;font-size:18.5px;line-height:1.5\"><li>仓库事实查清楚了吗</li><li>模糊规则拍板了吗</li><li>怎么验收、分几步改写明白了吗</li></ul></div><p class=\"ch4-causal-foot\">字多不代表这些都想透了</p></div><div class=\"ch4-arrow\" data-reveal=\"1\"><span>多轮聊着聊着</span><i>→</i></div><div class=\"p-box ch4-causal-card\" data-role=\"gate\" data-reveal=\"1\"><div><span class=\"p-tag\" data-role=\"gate\">更麻烦的风险</span><h3>上下文一压缩，规矩就悄悄丢了</h3><div class=\"ch4-fade-list\" style=\"margin-top:8px\"><span class=\"p-item\">规矩 1：对象键换顺序不算变</span><span class=\"p-item is-fading\">规矩 2：数组中间插一项怎么算……（开始变淡）</span><span class=\"p-item is-lost\">规矩 3：删掉的字段要留在图上（被挤掉了）</span></div></div><p class=\"ch4-causal-foot\">少了哪一条，做完才发现</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:6px\">把定好的规矩写成能随时重读、跟着代码走的独立文件：这就是 <b>SDD（规范驱动开发）</b></div><p class=\"source-note\" style=\"margin-top:0\">右栏为课程示意，用来说明压缩风险，不代表某个产品的具体压缩方式</p>",
       "steps": [
         "做完四件事也能用",
         "长上下文里的风险",
@@ -333,7 +333,7 @@ window.lesson = {
       "script": [
         "【操作提示｜停留课件 p08 第 1 步，指向左栏“光把字写长没用”和三条追问】\n\n看到这你可能会问：前面三章我们不是学过写长 Prompt 吗？我直接写个三千字长 Prompt，把想到的全塞进去让 AI 干，行不行？倒也不是完全不行，但要求特别高：仓库事实你查清楚了吗？模糊的规则你拍板了吗？怎么验收、分几步改你写明白了吗？字数写得再长，不代表这些问题就自动想透了。",
         "【操作提示｜推进第 2 步，指向中间箭头和右栏三层渐淡条】\n\n就算你真花了心思全写进一个大 Prompt 里，还有个更麻烦的风险。这种大活儿往往要来回聊很多轮，第二章我们看过，对话一长，Agent 会自动压缩上下文。你最早定下的规矩——比如键换顺序不算变、删掉的字段要留着——聊着聊着就会被挤掉、忘掉。最要命的是，少了哪一条你当场根本看不出来，往往做完了才发现跑偏。",
-        "【操作提示｜推进第 3 步，指向底部横条；讲完进入 p09】\n\n所以回到这一节开头的问题：接手大项目，还能不能边聊边改？用来探索、聊方案当然可以，但真正拍板的规矩不能只留在聊天记录里。我们需要把我们决策好的东西保存成文件，让 agent 在需要的时候可以随时读到，类似于某些企业的 \"工作留痕\" 的思想。这就是这一章的核心办法：SDD，规格驱动开发——先把规矩和验收写清楚，再按着这些文档去写代码。"
+        "【操作提示｜推进第 3 步，指向底部横条；讲完进入 p09】\n\n所以回到这一节开头的问题：接手大项目，还能不能边聊边改？用来探索、聊方案当然可以，但真正拍板的规矩不能只留在聊天记录里。我们需要把我们决策好的东西保存成文件，让 agent 在需要的时候可以随时读到，类似于某些企业的 \"工作留痕\" 的思想。这就是这一章的核心办法：SDD，规范驱动开发——先把规矩和验收写清楚，再按着这些文档去写代码。"
       ],
       "teaching": [],
       "source": "index.html#p08",
@@ -341,8 +341,8 @@ window.lesson = {
     },
     {
       "id": "p09",
-      "segment": "五层规格",
-      "label": "五层规格",
+      "segment": "五层规范",
+      "label": "五层规范",
       "title": "把大需求拆成五份文档，各管一件事",
       "lead": "把大需求拆成五份文档，从需求、规矩、验收到计划和任务，各管一件事。",
       "html": "<div class=\"p-stairs\" style=\"--n:5;--rise:34px;column-gap:14px\"><div class=\"p-stair\" style=\"--i:0\" data-reveal=\"0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Brief</span><h3 style=\"font-size:23px;margin:8px 0 6px\">谁来用、什么场景、做到哪？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">BRIEF.md</p></div></div><div class=\"p-stair\" style=\"--i:1\" data-reveal=\"1\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Spec</span><h3 style=\"font-size:23px;margin:8px 0 6px\">什么算不同、界面怎么显？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">SPEC.md</p></div></div><div class=\"p-stair\" style=\"--i:2\" data-reveal=\"2\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Acceptance</span><h3 style=\"font-size:23px;margin:8px 0 6px\">给一组输入，怎么判对错？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">ACCEPTANCE.md</p></div></div><div class=\"p-stair\" style=\"--i:3\" data-reveal=\"3\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Plan</span><h3 style=\"font-size:23px;margin:8px 0 6px\">在这套代码里怎么改？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">PLAN.md</p></div></div><div class=\"p-stair\" style=\"--i:4\" data-reveal=\"4\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 14px;\"><span class=\"p-tag\" data-role=\"ctx\">Tasks</span><h3 style=\"font-size:23px;margin:8px 0 6px\">分几步做、每步怎么验？</h3><p style=\"font-family:var(--p-mono);font-size:16px;margin:0\">TASKS.md</p></div></div><div class=\"p-base\" data-reveal=\"5\" style=\"display:flex;gap:28px;font-size:20px\"><span>↺ 测出规则没定清 → 回 Spec 拍板</span><span>↺ 拆着发现改法要调 → 回 Plan 调整</span></div></div>",
@@ -368,7 +368,7 @@ window.lesson = {
     },
     {
       "id": "p10",
-      "segment": "五层规格",
+      "segment": "五层规范",
       "label": "对应与返回",
       "title": "五份文档写好了，怎么串起来？",
       "lead": "靠编号串起规则、验收和任务：Spec 写界面效果，Plan 写代码改法。",
@@ -442,7 +442,7 @@ window.lesson = {
       "seconds": 90
     },
     {
-      "label": "认识工程",
+      "label": "认识项目",
       "seconds": 450
     },
     {
@@ -450,7 +450,7 @@ window.lesson = {
       "seconds": 180
     },
     {
-      "label": "五层规格",
+      "label": "五层规范",
       "seconds": 270
     },
     {

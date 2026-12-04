@@ -69,8 +69,8 @@ scene(
     lead="不改 JSON Diff，带你用飞书 CLI 和顺手的 MCP 办几件平时真用得上的事",
     html=cover_handoff(
         now=6, lit=(), done=("Brief", "Spec", "Acceptance", "Plan", "Tasks"),
-        prev_tag="4.5 五份规格文档已定好", prev_title="写代码留给第 5 章",
-        prev_desc="这节不改 JSON Diff，也不继续写长长的规格文档",
+        prev_tag="4.5 五份规范文档已定好", prev_title="写代码留给第 5 章",
+        prev_desc="这节不改 JSON Diff，也不继续写长长的规范文档",
         next_tag="4.6 工具实战路线",
         deliverables=[
             "① 分清飞书 CLI 和 MCP，把两套都接上",
@@ -924,7 +924,7 @@ scene(
         ["先对来源", "再看实物", "别只信 AI 嘴上说"],
         "带走这两样",
         ["跑通一两个顺手工具的测试记录", "标清坑点和前提的常用工具清单"],
-        "下一章", "第 5 章 · 正式写代码", "拿着 4.5 定好的五份规格文档，从下章开始一步步实现 JSON Diff",
+        "下一章", "第 5 章 · 正式写代码", "拿着 4.5 定好的五份规范文档，从下章开始一步步实现 JSON Diff",
     ),
     steps=["记住一条习惯", "带走这两样", "带着 4.5 文档进入第 5 章"],
 )

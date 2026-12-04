@@ -27,7 +27,7 @@ lesson = Lesson(
     prep=[
         "使用独立小练习目录或课前备好的短片段/截图演示，绝不动第 5 章 JSON Diff 教学分支",
         "按手头录制版本的 Codex CLI 与可选桌面端逐一核对 /side（或 /btw）、/fork 与半成品截图贴入对话改 UI；缺的功能直接用口播加官方说明，不临时凑替代",
-        "备好「只读参谋 Agent 帮写 Prompt」演示：另开只读会话去翻规格目录，不写生产代码，只帮人梳理限制和生成干净执行指令",
+        "备好「只读参谋 Agent 帮写 Prompt」演示：另开只读会话去翻规范目录，不写生产代码，只帮人梳理限制和生成干净执行指令",
     ],
 )
 scene = lesson.scene
@@ -167,15 +167,15 @@ scene(
 scene(
     id="p45",
     segment="高频卡点招数",
-    label="规格越攒越多写不出 Prompt，怎么办",
-    title="规格越攒越多写不出 Prompt，怎么办？",
+    label="规范越攒越多写不出 Prompt，怎么办",
+    title="规范越攒越多写不出 Prompt，怎么办？",
     lead="别硬凑超长指令：让只读参谋理清规则、人拍板 30 秒，再开新会话做",
     html=(
         '<div class="ch5-dual-lane">'
         '<div class="ch5-lane-panel" data-role="ctx" data-reveal="0">'
         '<div class="p-head"><h3 style="font-size:20px">1. 只读参谋会话</h3><span class="p-tag" data-role="ctx">绝不改代码</span></div>'
         '<div class="ch5-doc-chips">'
-        '<span class="ch5-doc-chip">规格文档</span><span class="ch5-doc-chip">不做清单</span><span class="ch5-doc-chip">git status</span>'
+        '<span class="ch5-doc-chip">规范文档</span><span class="ch5-doc-chip">不做清单</span><span class="ch5-doc-chip">git status</span>'
         "</div>"
         '<p style="font-size:15.5px;margin:0">把你的大白话想法发给它，让它自己去翻仓库文档与改动状态，帮你列清不能改的地方和要选的几道选择题</p>'
         '<div class="ch5-noise-band">翻文档、辨冲突、问分歧的<b>杂七杂八全留在这个窗口</b>，绝不污染执行会话</div>'
@@ -220,7 +220,7 @@ scene(
     id="p45a",
     segment="高频卡点招数",
     layout="evidence-scene",
-    label="官方一手建议：先让模型提问定规格，再新开会话写代码",
+    label="官方一手建议：先让模型提问定规范，再新开会话写代码",
     title="先访谈出 SPEC，再开新会话去写",
     lead="先让 AI 追问定出 SPEC.md，再另开干净新会话写代码",
     html=(
@@ -234,7 +234,7 @@ scene(
     ),
     refs=[
         ref(
-            "Anthropic Claude Code 最佳实践（先访谈定规格，再开新会话写代码）",
+            "Anthropic Claude Code 最佳实践（先访谈定规范，再开新会话写代码）",
             "https://code.claude.com/docs/en/best-practices",
             "官方文档",
         )
@@ -264,7 +264,7 @@ scene(
         '<div class="p-box" data-role="us" style="padding:12px 16px">'
         '<span class="p-tag" data-role="us">4–5 章 · 当前能力</span>'
         '<h3 style="margin:6px 0 4px;font-size:21px">在陌生中型仓库里稳稳加功能</h3>'
-        '<p style="font-size:16px">先读懂项目，再靠五层规格、不做清单、分层 Review 和检查点退回，不改坏原有页面</p>'
+        '<p style="font-size:16px">先读懂项目，再靠五层规范、不做清单、分层 Review 和检查点退回，不改坏原有页面</p>'
         "</div></div>"
         '<div class="p-stair" style="--i:2" data-reveal="2">'
         '<div class="p-box" data-role="tool" style="padding:12px 16px">'
@@ -298,7 +298,7 @@ scene(
         '<ul class="p-exits">'
         '<li class="is-pass"><code>/side /btw</code> 另开旁枝问报错，不让废话占满主会话</li>'
         '<li class="is-fix"><code>/fork</code> 开支线试另一条写法，试歪直接丢、主干全不乱</li>'
-        '<li class="is-point">半成品截图画红框改界面；忘清规格时开只读参谋整理短指令</li>'
+        '<li class="is-point">半成品截图画红框改界面；忘清规范时开只读参谋整理短指令</li>'
         '<li class="is-stop"><code>/review</code> 当第一道筛子再用三要素验真；<code>/memories</code> 不能代替仓库文档</li>'
         "</ul></div></div>"
         '<div class="ch5-route-box" data-reveal="2">'
@@ -312,7 +312,7 @@ scene(
         f'<div class="ch5-route-arrow" aria-hidden="true">{flow_arrow_svg("p47-1", "#9C8B66", "0.10s", width=44)}</div>'
         '<div class="ch5-route-node is-now" data-role="tool">'
         '<div class="ch5-route-head"><span class="ch5-route-num">第 6 章</span><strong>框架 GSD 接管</strong></div>'
-        "<p>把过去靠人手盯规格、跑检验的繁琐动作交给框架自动管理</p></div>"
+        "<p>把过去靠人手盯规范、跑检验的繁琐动作交给框架自动管理</p></div>"
         f'<div class="ch5-route-arrow" aria-hidden="true">{flow_arrow_svg("p47-2", "#9C8B66", "0.22s", width=44)}</div>'
         '<div class="ch5-route-node is-done" data-role="ok">'
         '<div class="ch5-route-head"><span class="ch5-route-num">首战练习</span><strong>产品规则变更 CR-01</strong></div>'

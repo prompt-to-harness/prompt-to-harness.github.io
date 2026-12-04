@@ -16,7 +16,7 @@ SOFT_OK = '#E3F2E6'
 def gsd_mapper_roles():
     """6.1 p05a：GSD 四个 mapper 的只读调查、分区写入与主 Agent 核验边界。"""
     items = [
-        # Step 0: 左侧只读输入（生产代码 + 已有五层规格）
+        # Step 0: 左侧只读输入（生产代码 + 已有五层规范）
         ('box', 8, 18, 252, 142, {'stroke': INK, 'fill': PAPER, 'reveal': 0}),
         ('text', 26, 52, 'JSON Crack 源码', {'size': 23, 'font': 'title', 'color': INK, 'reveal': 0}),
         ('text', 26, 84, 'apps/www · packages/', {'size': 18, 'font': 'mono', 'color': MUTED, 'reveal': 0}),
@@ -24,7 +24,7 @@ def gsd_mapper_roles():
         ('text', 133, 129, '生产代码只读 · 禁改', {'size': 18, 'color': RISK_TEXT, 'weight': 700, 'anchor': 'middle', 'reveal': 0}),
 
         ('box', 8, 178, 252, 142, {'stroke': CTX, 'fill': SOFT_CTX, 'reveal': 0}),
-        ('text', 26, 212, '已有五层规格', {'size': 23, 'font': 'title', 'color': CTX, 'reveal': 0}),
+        ('text', 26, 212, '已有五层规范', {'size': 23, 'font': 'title', 'color': CTX, 'reveal': 0}),
         ('text', 26, 244, 'docs/specs/*.md', {'size': 18, 'font': 'mono', 'color': CTX, 'reveal': 0}),
         ('box', 26, 262, 214, 40, {'stroke': OK, 'fill': SOFT_OK, 'width': 2, 'reveal': 0}),
         ('text', 133, 289, '权威需求 · 禁止覆盖', {'size': 18, 'color': OK, 'weight': 700, 'anchor': 'middle', 'reveal': 0}),
@@ -77,7 +77,7 @@ def gsd_mapper_roles():
 def gsd_specs_handoff():
     """6.2 p15：已有 docs/specs/ 接入 GSD 工作流 .planning/ 的单向依赖与防覆盖边界。"""
     items = [
-        # Step 0: 左侧权威规格区 docs/specs/
+        # Step 0: 左侧权威规范区 docs/specs/
         ('box', 8, 14, 344, 304, {'stroke': CTX, 'fill': SOFT_CTX, 'reveal': 0}),
         ('text', 28, 48, 'docs/specs/（权威需求）', {'size': 24, 'font': 'title', 'color': CTX, 'reveal': 0}),
         ('box', 26, 66, 308, 46, {'stroke': CTX, 'fill': PAPER, 'width': 2, 'reveal': 0}),
@@ -88,13 +88,13 @@ def gsd_specs_handoff():
         ('text', 38, 210, 'ACCEPTANCE.md · 加 AC-CR01-1~4', {'size': 16.5, 'weight': 700, 'color': OK, 'reveal': 0}),
         ('box', 26, 238, 308, 44, {'stroke': CTX, 'fill': PAPER, 'width': 2, 'reveal': 0}),
         ('text', 38, 266, 'PLAN / TASKS · 追加链接与状态', {'size': 17, 'color': INK, 'reveal': 0}),
-        ('text', 28, 304, '原五层规格保留，不把新规则说成旧缺陷', {'size': 16, 'color': CTX, 'weight': 700, 'reveal': 0}),
+        ('text', 28, 304, '原五层规范保留，不把新规则说成旧缺陷', {'size': 16, 'color': CTX, 'weight': 700, 'reveal': 0}),
 
         # Step 1: 中间 GSD 建流三步 + 禁止反向覆盖
         ('arrow', 356, 134, 412, 134, {'color': TOOL, 'reveal': 1}),
         ('box', 416, 44, 276, 184, {'stroke': TOOL, 'fill': SOFT_TOOL, 'reveal': 1}),
         ('text', 434, 78, 'GSD 建流三步', {'size': 23, 'font': 'title', 'color': TOOL, 'reveal': 1}),
-        ('text', 434, 112, '1. ingest-docs 读五份规格', {'size': 17.5, 'color': INK, 'weight': 700, 'reveal': 1}),
+        ('text', 434, 112, '1. ingest-docs 读五份规范', {'size': 17.5, 'color': INK, 'weight': 700, 'reveal': 1}),
         ('text', 434, 146, '2. discuss-phase 1 锁范围', {'size': 17.5, 'color': INK, 'weight': 700, 'reveal': 1}),
         ('text', 434, 180, '3. plan-phase 1 排串行任务', {'size': 17.5, 'color': INK, 'weight': 700, 'reveal': 1}),
         ('text', 434, 210, '零新增依赖：内置 node:test', {'size': 16.5, 'color': TOOL, 'weight': 700, 'reveal': 1}),
@@ -122,7 +122,7 @@ def gsd_specs_handoff():
 
 
 def troubleshoot_loop():
-    """6.3 p27：出问题时的两条路——原地硬推死循环 vs 先复现对照规格四步法。"""
+    """6.3 p27：出问题时的两条路——原地硬推死循环 vs 先复现对照规范四步法。"""
     items = [
         # Step 0: 上排错误路径（连续硬推死循环）
         ('box', 8, 12, 1102, 126, {'stroke': RISK, 'fill': SOFT_RISK, 'dash': True, 'width': 2, 'reveal': 0}),
@@ -134,13 +134,13 @@ def troubleshoot_loop():
         ('text', 410, 92, '连续加指令硬推', {'size': 19, 'weight': 700, 'color': RISK_TEXT, 'anchor': 'middle', 'reveal': 0}),
         ('arrow', 534, 86, 580, 86, {'color': RISK, 'reveal': 0}),
         ('box', 584, 58, 250, 56, {'stroke': RISK, 'fill': PAPER, 'width': 2, 'reveal': 0}),
-        ('text', 709, 92, '先改代码再改规格凑数', {'size': 19, 'weight': 700, 'color': RISK_TEXT, 'anchor': 'middle', 'reveal': 0}),
+        ('text', 709, 92, '先改代码再改规范凑数', {'size': 19, 'weight': 700, 'color': RISK_TEXT, 'anchor': 'middle', 'reveal': 0}),
         ('arrow', 838, 86, 882, 86, {'color': RISK, 'reveal': 0}),
         ('box', 886, 58, 206, 56, {'stroke': RISK, 'fill': PAPER, 'width': 2, 'reveal': 0}),
         ('text', 989, 84, '上下文膨胀', {'size': 18, 'weight': 700, 'color': RISK_TEXT, 'anchor': 'middle', 'reveal': 0}),
         ('text', 989, 105, '↺ 仍在原地打转', {'size': 16, 'color': RISK_TEXT, 'anchor': 'middle', 'reveal': 0}),
 
-        # Step 1: 下排正确路径（先复现 → 缩小范围 → 对照已有规格）
+        # Step 1: 下排正确路径（先复现 → 缩小范围 → 对照已有规范）
         ('box', 8, 158, 1102, 168, {'stroke': INK, 'fill': PAPER, 'width': 2.5, 'reveal': 1}),
         ('text', 26, 190, '正确顺序：先看清差距，再决定动哪一层', {'size': 22, 'font': 'title', 'color': INK, 'reveal': 1}),
         ('box', 26, 210, 196, 88, {'stroke': INK, 'fill': SOFT_US, 'width': 2, 'reveal': 1}),
@@ -154,7 +154,7 @@ def troubleshoot_loop():
         ('arrow', 484, 254, 524, 254, {'color': INK, 'reveal': 1}),
 
         ('box', 528, 210, 232, 88, {'stroke': CTX, 'fill': SOFT_CTX, 'width': 2, 'reveal': 1}),
-        ('text', 544, 240, '3. 对照已有规格', {'size': 20, 'font': 'title', 'color': CTX, 'reveal': 1}),
+        ('text', 544, 240, '3. 对照已有规范', {'size': 20, 'font': 'title', 'color': CTX, 'reveal': 1}),
         ('text', 544, 268, '查 docs/specs/ 已批准项', {'size': 17, 'color': CTX, 'reveal': 1}),
 
         # Step 2: 分流决定改流程还是改实现

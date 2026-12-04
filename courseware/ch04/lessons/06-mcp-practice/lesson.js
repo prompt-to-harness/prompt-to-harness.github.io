@@ -11,7 +11,7 @@ window.lesson = {
       "label": "除了读一份需求，MCP 日常还能怎么帮我们干活",
       "title": "还能怎么帮我们干活？",
       "lead": "不改 JSON Diff，带你用飞书 CLI 和顺手的 MCP 办几件平时真用得上的事",
-      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>4.1</b>接手工程</li><li class=\"is-done\"><b>4.2</b>形成 Brief</li><li class=\"is-done\"><b>4.3</b>批准 Spec</li><li class=\"is-done\"><b>4.4</b>写验收</li><li class=\"is-done\"><b>4.5</b>拆任务</li><li class=\"is-now\"><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-layers\" data-reveal=\"1\"><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Brief</h3><span class=\"ch4-layer-state\">✓</span></div><code>BRIEF.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Spec</h3><span class=\"ch4-layer-state\">✓</span></div><code>SPEC.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Acceptance</h3><span class=\"ch4-layer-state\">✓</span></div><code>ACCEPTANCE.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Plan</h3><span class=\"ch4-layer-state\">✓</span></div><code>PLAN.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Tasks</h3><span class=\"ch4-layer-state\">✓</span></div><code>TASKS.md</code></div></div><div class=\"ch4-handoff\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ctx\"><span class=\"p-tag\" data-role=\"ctx\">4.5 五份规格文档已定好</span><h3>写代码留给第 5 章</h3><p>这节不改 JSON Diff，也不继续写长长的规格文档</p></div><div class=\"ch4-arrow\" aria-hidden=\"true\"><i>→</i></div><div class=\"p-box\" data-role=\"us\"><span class=\"p-tag\" data-role=\"us\">4.6 工具实战路线</span><ul class=\"ch4-mini-list\"><li>① 分清飞书 CLI 和 MCP，把两套都接上</li><li>② 飞书 CLI 实战：读、改、建文档，改表格、建多维表格</li><li>③ 顺手体验几个日常高频 MCP，记住打开实物对一遍</li></ul></div></div>",
+      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>4.1</b>接手项目</li><li class=\"is-done\"><b>4.2</b>形成 Brief</li><li class=\"is-done\"><b>4.3</b>批准 Spec</li><li class=\"is-done\"><b>4.4</b>写验收</li><li class=\"is-done\"><b>4.5</b>拆任务</li><li class=\"is-now\"><b>4.6</b>MCP 工具</li></ol><div class=\"ch4-layers\" data-reveal=\"1\"><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Brief</h3><span class=\"ch4-layer-state\">✓</span></div><code>BRIEF.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Spec</h3><span class=\"ch4-layer-state\">✓</span></div><code>SPEC.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Acceptance</h3><span class=\"ch4-layer-state\">✓</span></div><code>ACCEPTANCE.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Plan</h3><span class=\"ch4-layer-state\">✓</span></div><code>PLAN.md</code></div><div class=\"ch4-layer is-done\"><div class=\"ch4-layer-top\"><h3>Tasks</h3><span class=\"ch4-layer-state\">✓</span></div><code>TASKS.md</code></div></div><div class=\"ch4-handoff\" data-reveal=\"2\"><div class=\"p-box is-soft\" data-role=\"ctx\"><span class=\"p-tag\" data-role=\"ctx\">4.5 五份规范文档已定好</span><h3>写代码留给第 5 章</h3><p>这节不改 JSON Diff，也不继续写长长的规范文档</p></div><div class=\"ch4-arrow\" aria-hidden=\"true\"><i>→</i></div><div class=\"p-box\" data-role=\"us\"><span class=\"p-tag\" data-role=\"us\">4.6 工具实战路线</span><ul class=\"ch4-mini-list\"><li>① 分清飞书 CLI 和 MCP，把两套都接上</li><li>② 飞书 CLI 实战：读、改、建文档，改表格、建多维表格</li><li>③ 顺手体验几个日常高频 MCP，记住打开实物对一遍</li></ul></div></div>",
       "steps": [
         "这一节在第 4 章的位置",
         "写代码留给第 5 章",
@@ -19,7 +19,7 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停留课件 p59 第 1 步，指向章节地图上的 4.6；不切窗口】\n\n终于来到第 4 章最后一节了。前面聊了那么多文档和规矩，这节咱们换个轻松的，不讲抽象道理，直接上几样平时天天能用上的顺手工具。",
-        "【操作提示｜推进第 2 步，指向五层横向条（已全部完成）】\n\n4.5 那五份规格文档已经定好了，真正写代码留到第 5 章再动。所以这一节咱们不改 JSON Diff，也不继续写长长的规格文档。",
+        "【操作提示｜推进第 2 步，指向五层横向条（已全部完成）】\n\n4.5 那五份规范文档已经定好了，真正写代码留到第 5 章再动。所以这一节咱们不改 JSON Diff，也不继续写长长的规范文档。",
         "【操作提示｜推进第 3 步，指向右下方本节安排卡片；讲完进入 p60】\n\n还记得 4.2 吗？当时我们用飞书 MCP 读过一份需求。平时干活让 AI 调 MCP 确实很常见，但飞书官方现在更推荐个人用户直接用命令行工具 lark-cli。所以这节先带大家实战一遍飞书 CLI，再推荐几个特别好用的日常 MCP。这一节看懂怎么用、知道有啥坑就行，用到哪个装哪个。先分清飞书这两种接法有啥区别。"
       ],
       "teaching": [],
@@ -474,7 +474,7 @@ window.lesson = {
       "label": "小结",
       "title": "这一节带走什么",
       "lead": "挑自己用得上的工具跑通留笔记，第 5 章接着拿 4.5 定好的文档正式写代码",
-      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">记住一条</h3><div class=\"ch4-takeaway-card\"><span class=\"ch4-takeaway-pin\">KEY</span><p>先对来源<br>再看实物<br>别只信 AI 嘴上说</p></div></div><div data-reveal=\"1\"><h3>带走这两样</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>跑通一两个顺手工具的测试记录</span></li><li class=\"is-pass\"><span>标清坑点和前提的常用工具清单</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一章</h3><div class=\"p-box\" data-role=\"us\"><h3>第 5 章 · 正式写代码</h3><p>拿着 4.5 定好的五份规格文档，从下章开始一步步实现 JSON Diff</p></div></div></div>",
+      "html": "<div class=\"p-sketch\" style=\"align-items:start\"><div data-reveal=\"0\"><h3 style=\"text-align:center\">记住一条</h3><div class=\"ch4-takeaway-card\"><span class=\"ch4-takeaway-pin\">KEY</span><p>先对来源<br>再看实物<br>别只信 AI 嘴上说</p></div></div><div data-reveal=\"1\"><h3>带走这两样</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\"><span>跑通一两个顺手工具的测试记录</span></li><li class=\"is-pass\"><span>标清坑点和前提的常用工具清单</span></li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一章</h3><div class=\"p-box\" data-role=\"us\"><h3>第 5 章 · 正式写代码</h3><p>拿着 4.5 定好的五份规范文档，从下章开始一步步实现 JSON Diff</p></div></div></div>",
       "steps": [
         "记住一条习惯",
         "带走这两样",
@@ -483,7 +483,7 @@ window.lesson = {
       "script": [
         "【操作提示｜停留课件 p71 第 1 步，指向左侧重点贴纸卡】\n\n好了，4.6 到这里就先告一段落。这节主要带大家上手了飞书官方 CLI 和 MCP 的用法，又顺手推荐了一批日常写代码、查资料、画图、出行的实用 MCP 工具，希望能帮你在平时干活的时候省下不少时间。",
         "【操作提示｜推进第 2 步，指向中间「带走这两样」清单】\n\n这一节大家不用背命令，看懂原理之后，挑自己感兴趣的工具跑通一两个，顺手留好测试记录和踩坑笔记就够了。",
-        "【操作提示｜推进第 3 步，指向右侧「第 5 章」卡片】\n\n快乐的时光总是短暂的，接下来我们要把心收回到课程主线上了。拿着 4.5 已经定好的那五份规格文档，从第 5 章开始，咱们就要正式动手写 JSON Diff 的代码了，第 5 章见～"
+        "【操作提示｜推进第 3 步，指向右侧「第 5 章」卡片】\n\n快乐的时光总是短暂的，接下来我们要把心收回到课程主线上了。拿着 4.5 已经定好的那五份规范文档，从第 5 章开始，咱们就要正式动手写 JSON Diff 的代码了，第 5 章见～"
       ],
       "teaching": [],
       "source": "index.html#p71",

@@ -268,7 +268,7 @@ scene(
         f'<div class="ch5-step-arr" data-reveal="1">{flow_arrow_svg("p26-b", "#15803D", "0.14s")}</div>'
         '<div class="ch5-step-box" style="--c:#15803D" data-reveal="1">'
         '<div class="ch5-step-badge"><i>3</i>边做边看 diff</div>'
-        '<p><span class="ch5-pending-tag">待录制实跑后填入</span><br>盯着是否先读规格，有无多改文件</p>'
+        '<p><span class="ch5-pending-tag">待录制实跑后填入</span><br>盯着是否先读规范，有无多改文件</p>'
         '</div>'
         '</div>'
         '<div class="p-bar is-light" data-reveal="1" style="padding:8px 16px;font-size:18px">'

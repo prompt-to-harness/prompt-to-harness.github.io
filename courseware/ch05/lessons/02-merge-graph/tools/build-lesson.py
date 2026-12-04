@@ -447,12 +447,12 @@ scene(
         '<div class="ch5-step-card" data-role="tool" data-reveal="2">'
         '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>盯新防线</h3></div>'
         '<ul class="ch5-mini-bul">'
-        "<li>先读规格和老节点组件再动工</li>"
+        "<li>先读规范和老节点组件再动工</li>"
         "<li>没碰老画布外壳和网页端</li>"
         "<li><code>./diff</code> 零 React 且 <code>c18</code> 判超限</li>"
         "</ul></div></div>"
         '<div class="ch5-foot-dock" data-reveal="1">'
-        '<div class="p-bar is-light">短指令靠 5.1 检查点和仓库规格兜底，不用把细节全贴进聊天</div>'
+        '<div class="p-bar is-light">短指令靠 5.1 检查点和仓库规范兜底，不用把细节全贴进聊天</div>'
         + pop(
             "本次演练发送的 TASK-02 完整 Prompt（供参考）",
             "查看完整 Prompt 原文",
@@ -467,7 +467,7 @@ scene(
         [
             ("核对工作区停在 5.1 完成提交且干净，确认 5.1 差异模型校验脚本全部通过。", "git status --short --untracked-files=all && node packages/jsoncrack-react/scripts/check-diff.ts"),
             ("新开一个 Codex 会话，参照本页「查看完整 Prompt 原文」按自己文档的章节编号组织并发送 TASK-02 请求。", None),
-            ("观察 Agent 是否先通读规格与节点组件源码，确认未碰禁区且 DiffGraph 未进入无 React 子入口。", None),
+            ("观察 Agent 是否先通读规范与节点组件源码，确认未碰禁区且 DiffGraph 未进入无 React 子入口。", None),
         ],
         note="章节号与编号按自己的 docs/specs/TASKS.md 调整，不必逐字照搬。",
         label="跟做：核对起点并发出 TASK-02",

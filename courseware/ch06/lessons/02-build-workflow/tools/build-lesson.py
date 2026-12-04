@@ -3,7 +3,7 @@
 
 分镜见 ../STORYBOARD.md；页面登记、章节地图、外部截图与重画图内联见 courseware/ch06/tools/lessonkit.py。
 口播在 script.json；生成前先修改这些源文件。
-非实操页已完成视觉重设计、手绘规格接入图（p15）与零新增依赖 node:test 公开佐证页（p15a）；p16、p17 先占位。
+非实操页已完成视觉重设计、手绘规范接入图（p15）与零新增依赖 node:test 公开佐证页（p15a）；p16、p17 先占位。
 """
 import sys
 from pathlib import Path
@@ -16,7 +16,7 @@ GSD_SHA = "b5b9814f033b6d32810562fd4068e1f107da29ec"
 
 lesson = Lesson(
     __file__, "6.2", "怎样在当前仓库把 GSD 工作流建起来",
-    summary="先说清 CR-01 改什么、不改什么及四个验收案例，再核对接手检查点，采用零新增依赖方案把已有规格接进工作流；本节不改生产代码。",
+    summary="先说清 CR-01 改什么、不改什么及四个验收案例，再核对接手检查点，采用零新增依赖方案把已有规范接进工作流；本节不改生产代码。",
     prep=[
         "在已完成 6.1 onboard 与 mapper 摸底的 JSON Crack 课程副本上继续；确认 git diff 对生产源码仍为空。",
         "提前打开 docs/specs/SPEC.md 与 docs/specs/ACCEPTANCE.md，便于演示追加 REQ-CR01 与四个 AC-CR01-* 案例。",
@@ -40,7 +40,7 @@ scene(
     id="p11", segment="开篇", layout="lesson-cover",
     label="怎样在当前仓库把 GSD 工作流建起来",
     title="怎样在当前仓库把 GSD 工作流建起来？",
-    lead="6.1 已立住边界并完成只读摸底；这一节先明确目标 CR-01，再把已有规格接进工作流，不改生产代码",
+    lead="6.1 已立住边界并完成只读摸底；这一节先明确目标 CR-01，再把已有规范接进工作流，不改生产代码",
     html=(
         '<div class="p-pair" style="grid-template-columns:1fr auto 1fr" data-reveal="0">'
         '<div class="p-box" data-role="ctx" style="padding:14px 18px">'
@@ -49,7 +49,7 @@ scene(
         '<div class="p-join"><span>6.2 建流</span><i class="p-arrow"></i></div>'
         '<div class="p-box" data-role="tool" style="padding:14px 18px">'
         '<div class="p-head"><h3>指向 CR-01 建工作流</h3><span class="p-tag" data-role="tool">只排计划</span></div>'
-        '<p>追加规则与四个案例，导入规格并确定零新增依赖验证矩阵</p></div></div>'
+        '<p>追加规则与四个案例，导入规范并确定零新增依赖验证矩阵</p></div></div>'
         '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节问题：怎样在当前仓库把 GSD 工作流建起来？先定清目标 CR-01，再动手建流</div>'
     ),
     steps=["从摸底到建流", "本节问题"],
@@ -86,7 +86,7 @@ scene(
     id="p13", segment="本章目标",
     label="怎样才算把这条规则说清楚了",
     title="怎样才算把这条规则说清楚了？",
-    lead="用四个固定验收案例把规则写到用户看得见的行为上，再追加进原五层规格文档，不把新规则算成第 5 章的旧缺陷",
+    lead="用四个固定验收案例把规则写到用户看得见的行为上，再追加进原五层规范文档，不把新规则算成第 5 章的旧缺陷",
     html=(
         '<div class="p-matrix" style="grid-template-columns:138px minmax(0,1.08fr) minmax(0,1.25fr)" data-reveal="0">'
         '<div class="is-head"><span>验收编号</span><span>输入与连续动作</span><span>用户可见期望</span></div>'
@@ -98,7 +98,7 @@ scene(
         '<div class="p-bar is-light" data-reveal="1" style="margin-top:10px;font-size:20px">四条期望全写在<b>用户可见行为</b>上，不绑死私有状态字段或 CSS 类名</div>'
         '<div class="p-bar" data-reveal="2" style="margin-top:8px;font-size:20px">在原 <code>SPEC.md</code> / <code>ACCEPTANCE.md</code> 上追加，不追溯成旧缺陷；若已有等价提示只先记下检查点</div>'
     ),
-    steps=["四个固定验收案例", "期望落在可见行为", "追加规格，不追溯旧缺陷"],
+    steps=["四个固定验收案例", "期望落在可见行为", "追加规范，不追溯旧缺陷"],
 )
 
 scene(
@@ -112,13 +112,13 @@ scene(
         '<li class="is-dim"><span class="p-path">prompt-to-harness/</span><span class="p-note">课件仓库（不是操作对象）</span></li>'
         '<li class="is-open"><span class="p-path">jsoncrack.com/</span><span class="p-note">本地课程副本</span>'
         '<ul>'
-        '<li class="is-target"><span class="p-path">docs/specs/</span><span class="p-note">权威五层规格</span></li>'
+        '<li class="is-target"><span class="p-path">docs/specs/</span><span class="p-note">权威五层规范</span></li>'
         '<li class="is-allow"><span class="p-path">packages/ · apps/www/</span><span class="p-note">第 5 章实现</span></li>'
         '<li><span class="p-path">.planning/</span><span class="p-note">GSD 工作区</span></li>'
         '</ul></li></ul>'
         '<ol class="p-notes">'
         '<li class="is-ok" data-reveal="1"><span><b>本地实现检查点可定位</b><small>通过第 5 章验收的提交与干净工作区</small></span></li>'
-        '<li class="is-ok" data-reveal="1"><span><b>五层规格仍是唯一依据</b><small><code>docs/specs/</code> 未被初始化改写</small></span></li>'
+        '<li class="is-ok" data-reveal="1"><span><b>五层规范仍是唯一依据</b><small><code>docs/specs/</code> 未被初始化改写</small></span></li>'
         '<li data-reveal="1"><span><b>原验收状态与已知缺口清楚</b><small>哪些案例已核对、哪些待补自动检查</small></span></li>'
         '<li class="is-risk" data-reveal="2"><span><b>只认现场事实，不预写数字</b><small>缺哪一项就如实登记，不拿假设充当交接</small></span></li>'
         '</ol></div>'
@@ -128,8 +128,8 @@ scene(
 
 scene(
     id="p15", segment="怎样建流",
-    label="已有规格怎样单向接进工作流",
-    title="已有规格怎样单向接进工作流？",
+    label="已有规范怎样单向接进工作流",
+    title="已有规范怎样单向接进工作流？",
     lead="用 ingest-docs、discuss-phase 与 plan-phase 把 docs/specs/ 接入 .planning/，权威需求留在原处，计划限制在三个串行任务以内",
     html=redrawn(
         "gsd-workflow",
@@ -138,7 +138,7 @@ scene(
         max_height=308,
         source="课程自绘：对应大纲 6.2 将已有 docs/specs/ 接入 GSD .planning/ 的单向依赖与三任务上限约定",
     ),
-    steps=["左：权威规格只追加", "中：GSD 建流三步与禁令", "右：进度区与三个串行任务"],
+    steps=["左：权威规范只追加", "中：GSD 建流三步与禁令", "右：进度区与三个串行任务"],
     refs=[
         ref("GSD Core v1.13.0 固定源码", f"{GSD_REPO}/tree/{GSD_SHA}", "框架源码"),
     ],
@@ -166,7 +166,7 @@ scene(
 
 pending(
     "p16", "怎样建流",
-    "当前规格对得上吗？建流请求该怎么发出？",
+    "当前规范对得上吗？建流请求该怎么发出？",
     "待备课实跑后再写；不预写请求原文实例或 Agent 回答",
 )
 
@@ -197,12 +197,12 @@ scene(
     id="p19", segment="判断与自检",
     label="导入后多出一份新产品需求，怎么选",
     title="导入后多出一份新产品需求，怎么选？",
-    lead="导入规格后如果多出一份新的产品需求文档，先暂停比较下面两种处理方式",
+    lead="导入规范后如果多出一份新的产品需求文档，先暂停比较下面两种处理方式",
     html=(
         '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
         '<div class="p-quiz" style="margin-top:12px">'
         '<div class="p-q" data-role="gate">'
-        '<div class="p-say">做法 A：用新生成的产品需求替换原来的五层规格，后面直接按新需求规划</div>'
+        '<div class="p-say">做法 A：用新生成的产品需求替换原来的五层规范，后面直接按新需求规划</div>'
         '<span class="p-stamp" data-role="gate" data-reveal="1">✗ 偷换依据</span>'
         '<div style="margin-top:8px;font-size:19px;color:#A8350F" data-reveal="1">另起一套无关联的 GSD 需求，会让非目标、节点上限和错误恢复约束悄悄脱钩</div></div>'
         '<div class="p-q" data-role="ok">'
@@ -216,14 +216,14 @@ scene(
 scene(
     id="p20", segment="小结",
     label="带着什么进入 6.3", title="带着什么进入 6.3？",
-    lead="这一节还没有修改生产代码；带上新增的规格要求、零新增依赖验证清单和计划初稿，下一节先验收这条流程",
+    lead="这一节还没有修改生产代码；带上新增的规范要求、零新增依赖验证清单和计划初稿，下一节先验收这条流程",
     html=(
         '<div class="p-sketch">'
-        '<div class="p-ribbon" data-reveal="0">6.2 小结 · 靶子写进规格，进度交给工作流</div>'
+        '<div class="p-ribbon" data-reveal="0">6.2 小结 · 靶子写进规范，进度交给工作流</div>'
         '<div data-reveal="0"><h3 style="text-align:center">一个核心判断</h3>'
         '<div class="p-star" style="width:220px;font-size:22px">工作流跑起来<br>只是排好路线<br>还不等于做完</div></div>'
         '<div data-reveal="1"><h3>本节留下的</h3><ul class="p-exits" style="gap:10px">'
-        '<li class="is-pass" style="font-size:21px">追加进原规格的 CR-01 与四案例</li>'
+        '<li class="is-pass" style="font-size:21px">追加进原规范的 CR-01 与四案例</li>'
         '<li class="is-pass" style="font-size:21px">零新增依赖验证分流矩阵</li>'
         '<li class="is-pass" style="font-size:21px">≤ 3 个串行任务计划（未改生产码）</li></ul></div>'
         '<div class="p-next" data-reveal="2"><h3>下一节</h3><div class="p-box" data-role="us">'
