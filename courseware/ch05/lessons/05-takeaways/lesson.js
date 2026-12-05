@@ -40,17 +40,17 @@ window.lesson = {
       "segment": "实战招数演示",
       "label": "卡在局部小报错，怎么不把主会话搞乱",
       "title": "卡在局部小报错，怎么不把主会话搞乱？",
-      "lead": "借 TASK-03 推进 useDiff 时的突发小报错，把零碎问题放进 /side 或 /btw 旁枝问完即退",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\" style=\"padding:5px 14px;font-size:16px\"><b>场景（TASK-03）：</b>主会话已铺好 <code>useDiff.ts</code> 目标与 6 文件禁区，突然冒出一个局部类型或 API 报错</div><div class=\"ch5-gif-frame\" data-reveal=\"1\" style=\"max-width:455px\">  <img src=\"external/demo-side-chat.gif\" alt=\"主会话推进 /diff 时，把突发小报错隔墙放进 /side 或 /btw 旁枝处理、不写入主线历史的动态演示\">  <div class=\"ch5-gif-cap\">    <span>主会话：干净守住 TASK-03 目标与 6 文件禁区</span>    <span>旁枝提问：/side 或 /btw 问完即退、不写入主线历史</span>  </div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:6px 16px;font-size:18px\">核心不是背命令，而是<b>别让十轮零碎报错试探，把主会话开头写死的范围与禁区挤出注意力</b></div>",
+      "lead": "对比两条主会话历史：直接塞进去会冲乱开头约束，用 /side（/btw）隔开则主线零污染",
+      "html": "<div class=\"p-pair\" style=\"align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:11px 14px;display:flex;flex-direction:column;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">直接塞回主会话</h3><span class=\"p-tag\" data-role=\"gate\">上下文被冲乱</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div><div style=\"padding:7px 10px;border-radius:7px;background:#FCE6DD;border:1.5px dashed #D9481C;color:#8E2C0C\"><b>第 2–8 轮（插曲）：</b>问 TS 报错 → 试改 → 查 API → 再追问，7 轮排错塞满历史</div><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 9 轮：</b>接着写 <code>useDiff.ts</code> → <b style=\"color:#A8350F\">开头约束被挤远，AI 容易忘规矩</b></div></div></div><div class=\"p-join\" data-reveal=\"1\"><b>VS</b><span>同一卡点</span></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">用 /side（/btw）隔开</h3><span class=\"p-tag\" data-role=\"ok\">主线零污染</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div><div style=\"padding:6px 10px;border-radius:7px;background:#F2FBF4;border:1px solid #86EFAC\"><b>第 2 轮：</b>接着写 <code>useDiff.ts</code> → <b style=\"color:#11652F\">开头约束紧贴眼前</b></div></div><div style=\"padding:7px 10px;border-radius:8px;border:1.5px dashed #15803D;background:#F2FBF4;font-size:14.5px;line-height:1.4;color:#11652F\"><b>/side · /btw 临时旁枝：</b>把 TS 报错拿到旁边问明白，拿走答案直接关闭，一句话不写进主线历史</div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:7px 16px;font-size:18px\">核心不是背命令，而是<b>别让十轮零碎排错写进主会话历史，把开头约束挤出注意力</b></div>",
       "steps": [
-        "借 TASK-03 场景看主线被打断的卡点",
-        "切 Codex 演示 /side 或 /btw 旁枝问完即退",
-        "记住核心机制：护住主线开头约束"
+        "先看反面：把局部报错塞回主会话会怎么冲乱上下文",
+        "再看正面：切 Codex 演示 /side 或 /btw 旁枝问完即退",
+        "记住核心机制：不让零碎排错写进主线历史"
       ],
       "script": [
-        "【操作提示｜先看顶部 TASK-03 场景条】\n\n第一招专治「主线正推着功能，突然被一个局部小报错打断」。比如在 5.3 做 TASK-03 时，主会话开头好不容易铺好了 useDiff 目标、6 个单输入禁区文件和不做清单，写到一半突然冒出一个局部 TypeScript 类型疑问。千万别直接塞回主对话连问十轮。",
-        "【操作提示｜在独立演示副本上演示 /side 或 /btw 旁枝提问】\n\n【切换｜Codex 演示副本】\n\n在演示副本的主会话里，我们用命令里的 /btw（或桌面端的 /side）另开一句旁枝，把那个局部类型疑问直接问掉；得到答案后直接收起旁枝，再回看主会话历史，刚才问过的小问题没有混进主线。\n\n【切换｜课件】\n\n对照页面中间的示意图再看一遍：左边主会话一直只留目标和禁区，右边旁枝问完即退。",
-        "【操作提示｜落到底部总结条】\n\n记住这招最值钱的不是背命令拼写，而是护住你主会话开头写死的范围与禁区，别让十轮零碎排错把它挤出 AI 的注意力。"
+        "【操作提示｜先只展开左栏「直接塞回主会话」消息栈】\n\n第一招专治「主线正推着功能，突然被一个局部小报错打断」。比如在 5.3 做 TASK-03 时，主会话第 1 轮好不容易铺好了 useDiff 目标和 6 文件禁区。写到一半冒出一个局部 TypeScript 类型疑问，如果直接塞回主对话连追七轮，主会话历史立刻被大量排错塞满，第 9 轮接着写功能时，开头那些规矩就被挤得老远，AI 很容易忘。",
+        "【操作提示｜展开右栏「用 /side（/btw）隔开」，随即切演示副本实操】\n\n【切换｜Codex 演示副本】\n\n换成 /btw（或桌面端的 /side）：我们在演示副本里另开一句旁枝，把那个局部类型疑问直接问掉；拿到答案后收起旁枝，再看主会话历史。\n\n【切换｜课件】\n\n看右栏的结果：主会话里只有第 1 轮规则紧贴着第 2 轮实现，下面那张旁枝小纸条问完即关，一句话都不写进主线历史。",
+        "【操作提示｜落到底部总结条】\n\n记住这招最值钱的不是背命令拼写，而是别让十轮零碎排错写进主会话历史，护住你开头写死的范围与禁区。"
       ],
       "refs": [
         {

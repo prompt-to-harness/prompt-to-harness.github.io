@@ -73,26 +73,34 @@ scene(
     segment="实战招数演示",
     label="卡在局部小报错，怎么不把主会话搞乱",
     title="卡在局部小报错，怎么不把主会话搞乱？",
-    lead="借 TASK-03 推进 useDiff 时的突发小报错，把零碎问题放进 /side 或 /btw 旁枝问完即退",
+    lead="对比两条主会话历史：直接塞进去会冲乱开头约束，用 /side（/btw）隔开则主线零污染",
     html=(
-        '<div class="p-bar is-light" data-reveal="0" style="padding:5px 14px;font-size:16px">'
-        '<b>场景（TASK-03）：</b>主会话已铺好 <code>useDiff.ts</code> 目标与 6 文件禁区，突然冒出一个局部类型或 API 报错'
+        '<div class="p-pair" style="align-items:stretch">'
+        '<div class="p-box" data-role="gate" data-reveal="0" style="padding:11px 14px;display:flex;flex-direction:column;gap:8px">'
+        '<div class="p-head"><h3 style="font-size:20px">直接塞回主会话</h3><span class="p-tag" data-role="gate">上下文被冲乱</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38">'
+        '<div style="padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div>'
+        '<div style="padding:7px 10px;border-radius:7px;background:#FCE6DD;border:1.5px dashed #D9481C;color:#8E2C0C"><b>第 2–8 轮（插曲）：</b>问 TS 报错 → 试改 → 查 API → 再追问，7 轮排错塞满历史</div>'
+        '<div style="padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0"><b>第 9 轮：</b>接着写 <code>useDiff.ts</code> → <b style="color:#A8350F">开头约束被挤远，AI 容易忘规矩</b></div>'
+        "</div></div>"
+        '<div class="p-join" data-reveal="1"><b>VS</b><span>同一卡点</span></div>'
+        '<div class="p-box" data-role="ok" data-reveal="1" style="padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">'
+        '<div class="p-head"><h3 style="font-size:20px">用 /side（/btw）隔开</h3><span class="p-tag" data-role="ok">主线零污染</span></div>'
+        '<div style="display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38">'
+        '<div style="padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div>'
+        '<div style="padding:6px 10px;border-radius:7px;background:#F2FBF4;border:1px solid #86EFAC"><b>第 2 轮：</b>接着写 <code>useDiff.ts</code> → <b style="color:#11652F">开头约束紧贴眼前</b></div>'
         "</div>"
-        '<div class="ch5-gif-frame" data-reveal="1" style="max-width:455px">'
-        '  <img src="external/demo-side-chat.gif" alt="主会话推进 /diff 时，把突发小报错隔墙放进 /side 或 /btw 旁枝处理、不写入主线历史的动态演示">'
-        '  <div class="ch5-gif-cap">'
-        "    <span>主会话：干净守住 TASK-03 目标与 6 文件禁区</span>"
-        "    <span>旁枝提问：/side 或 /btw 问完即退、不写入主线历史</span>"
-        "  </div>"
-        "</div>"
-        '<div class="p-bar" data-reveal="2" style="padding:6px 16px;font-size:18px">'
-        "核心不是背命令，而是<b>别让十轮零碎报错试探，把主会话开头写死的范围与禁区挤出注意力</b>"
+        '<div style="padding:7px 10px;border-radius:8px;border:1.5px dashed #15803D;background:#F2FBF4;font-size:14.5px;line-height:1.4;color:#11652F">'
+        "<b>/side · /btw 临时旁枝：</b>把 TS 报错拿到旁边问明白，拿走答案直接关闭，一句话不写进主线历史"
+        "</div></div></div>"
+        '<div class="p-bar" data-reveal="2" style="padding:7px 16px;font-size:18px">'
+        "核心不是背命令，而是<b>别让十轮零碎排错写进主会话历史，把开头约束挤出注意力</b>"
         "</div>"
     ),
     steps=[
-        "借 TASK-03 场景看主线被打断的卡点",
-        "切 Codex 演示 /side 或 /btw 旁枝问完即退",
-        "记住核心机制：护住主线开头约束",
+        "先看反面：把局部报错塞回主会话会怎么冲乱上下文",
+        "再看正面：切 Codex 演示 /side 或 /btw 旁枝问完即退",
+        "记住核心机制：不让零碎排错写进主线历史",
     ],
     refs=[
         ref("Slash commands", "https://learn.chatgpt.com/docs/reference/slash-commands", "官方说明"),
