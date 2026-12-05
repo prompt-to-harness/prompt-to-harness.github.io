@@ -2,10 +2,10 @@ window.lesson = {
   "title": "不设边界会怎么翻车？双输入与跑偏救场",
   "chapter": "第 5 章 · SDD",
   "section": "05.03",
-  "summary": "在临时分支用 /diff 双输入做「放手抽卡 vs 守边界」对比实验，看清不立边界怎么改歪，总结防抽卡三招、抓出越界改动与 X-Y 绕弯，并学会果断回检查点重开",
+  "summary": "拿 /diff 双输入做一次「放手写 vs 划边界」对比实验，看清不立规矩怎么多花钱又改乱，把 /diff 页面稳稳做出来，再学会写歪时第一时间叫停和重来",
   "prep": [
-    "确认教学分支停在 5.2 检查点，TASK-01 模型与 TASK-02 合并图 / DiffGraph 已完成且共享包已最新 build",
-    "准备在 JSON Crack 仓库开临时对照分支 exp/vibe-diff-control 跑松散 Prompt 实验，录完删掉临时分支，保持主分支干净",
+    "确认教学分支停在 5.2 检查点（5759efcb），TASK-01 模型与 TASK-02 合并图 / DiffGraph 已完成且共享包已最新 build",
+    "备好本次 A/B 对照实跑分支与提交：对照组 A（feat/ch05-03-a / 3a3b90ec）与实验组 B（feat/ch05-03-b / 595183dd）",
     "准备启动 pnpm dev:www 本地服务，编辑器定位 docs/specs/TASKS.md（TASK-03）、PLAN.md §3 与 fixtures/c03、c14~c18",
     "确认网络/代理可拉取 Google Fonts，防止 pnpm --filter www build 时 next/font 拉字体报错"
   ],
@@ -16,17 +16,17 @@ window.lesson = {
       "layout": "lesson-cover",
       "label": "不设边界会怎么翻车？双输入与跑偏救场",
       "title": "不设边界会怎么翻车？",
-      "lead": "直接做 /diff 双输入页面，先看放手写怎么歪，再学怎么救回来",
-      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-now\"><b>5.3</b>双输入</li><li><b>5.4</b>整体验收</li><li><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-p21-bridge\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.2 已就位</span><span><b>底层差异计算和画图组件已经锁稳</b>；一进入网页双输入和交互，AI 就很容易自由发挥、顺手改坏旁边的旧页面</span></div><div class=\"ch5-p21-goals-wrap\" data-reveal=\"2\"><div class=\"ch5-p21-goals-head\"><span class=\"p-tag\" data-role=\"us\">5.3 要搞定三件事</span><span>一条主线把「先划边界 → 写歪怎么救 → 独立页面做出」全串起来</span></div><div class=\"ch5-p21-goals\"><div class=\"ch5-p21-card\" data-role=\"tool\"><span class=\"ch5-p21-num\">01 · 对比实验</span><h3>对比「放手抽卡」和「守规矩」</h3><p>同一个仓库同一个需求跑两遍，亲眼看清不立「不做清单」会歪在哪</p></div><div class=\"ch5-p21-card\" data-role=\"gate\"><span class=\"ch5-p21-num\">02 · 翻车救场</span><h3>抓出越界改动与绕弯补丁</h3><p>看懂什么时候顺手小修一两轮，什么时候马上回检查点重新来过</p></div><div class=\"ch5-p21-card\" data-role=\"ok\"><span class=\"ch5-p21-num\">03 · 网页上线</span><h3>做出独立的 <code>/diff</code> 对比页</h3><p>贴两份 JSON 就能实时对比，报错保留旧图、超限页内给提示、单输入旧页零改动</p></div></div></div>",
+      "lead": "做 /diff 双输入页面：先比放手写和划边界差在哪，再做出页面，最后学写歪怎么救",
+      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-now\"><b>5.3</b>双输入</li><li><b>5.4</b>整体验收</li><li><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-p21-bridge\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.2 已就位</span><span><b>底层算差异和画图都已就位</b>；一进网页交互，不先划清边界，AI 很容易到处加戏、顺手改坏老页面</span></div><div class=\"ch5-p21-goals-wrap\" data-reveal=\"2\"><div class=\"ch5-p21-goals-head\"><span class=\"p-tag\" data-role=\"us\">5.3 按顺序做三件事</span><span>先比清差别 → 再划好边界做出来 → 写歪了知道怎么救</span></div><div class=\"ch5-p21-flow\"><div class=\"ch5-p21-card\" data-role=\"tool\"><span class=\"ch5-p21-num\">01 · 先做对比</span><h3>比「放手写」和「划边界」</h3><p>同一个需求跑两遍，看清不写「先不做」会多改多少代码、多花多少钱</p></div><div class=\"ch5-step-arr\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p21-a1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#5A51D1\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.10s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#5A51D1\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p21-a1)\"/></svg></div><div class=\"ch5-p21-card\" data-role=\"ok\"><span class=\"ch5-p21-num\">02 · 做出 /diff 页</span><h3>加上三道边界跑通任务</h3><p>贴两份 JSON 实时对比，出错保留旧图、超限无外链，老页面一行不动</p></div><div class=\"ch5-step-arr\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p21-a2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#D9481C\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.20s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#D9481C\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p21-a2)\"/></svg></div><div class=\"ch5-p21-card\" data-role=\"gate\"><span class=\"ch5-p21-num\">03 · 写歪救场</span><h3>半路抓包和退回重来</h3><p>分清什么时候小修一两轮，什么时候连错两次果断退回 5.2 重开</p></div></div></div>",
       "steps": [
         "本章位置",
         "5.1–5.2 已就位",
-        "5.3 要搞定三件事"
+        "5.3 按顺序做三件事"
       ],
       "script": [
-        "【操作提示｜停在 5.3 封面页，自然接上 5.2 尾巴】\n\n前面两节我们已经把差异模型和画图组件铺好了，单个小功能跟着指令一步步走很容易写顺。\n\n但从这节开始，我们要在网页里做真正的双输入 /diff 页面——功能一多，最怕的就是 AI 热心过度，改个新页面顺手把旧编辑器弄坏了。",
-        "【操作提示｜展开中间过渡条，强调「设边界 vs 放手写」】\n\n所以这一节不再空聊技巧，我们直接用 /diff 双输入做对照：先看看放手不管、不划边界的时候会歪成啥样；再看歪了以后怎么花最少代价救回来。",
-        "【操作提示｜点亮右下三张任务卡片，定下本节路线】\n\n整节就干三件事：临时分支跑一遍放手抽卡对比、掌握歪了之后怎么抓和怎么救，然后把独立的 /diff 页面顺顺利利做出来。"
+        "【操作提示｜停在 5.3 封面页，自然接上 5.2 尾巴】\n\n前面两节我们已经把差异计算和画图组件做好了，单看一个小功能时，跟着指令一步步走很容易写顺。\n\n但从这一节开始，我们要在网页里做出真正的双输入 /diff 页面。一碰到网页和交互，AI 就很容易多事，改着新页面顺手把旧编辑器弄坏了。",
+        "【操作提示｜展开中间过渡条，强调先划边界再动手】\n\n所以这一节不空讲大道理，我们直接拿 /diff 双输入做个对比实验：看看不划边界放手让它写会怎样，划清边界之后又怎么稳稳做出来。",
+        "【操作提示｜按顺序点亮下方三张任务卡片】\n\n这一节按顺序干三件事：先跑一遍放手写和划边界的对比，再用三道边界把 /diff 页面做出来，最后学一下半路写歪了怎么第一时间叫停和重来。"
       ],
       "teaching": [],
       "source": "index.html#p21",
@@ -35,22 +35,22 @@ window.lesson = {
     {
       "id": "p22",
       "segment": "任务边界",
-      "label": "30 秒定死双输入范围：改什么、绝不碰什么",
-      "title": "30 秒定死双输入范围：改什么、绝不碰什么？",
-      "lead": "先用目录树把新页面和老编辑器隔开，再写死「这次先不做啥」",
-      "html": "<div class=\"ch5-arch\" data-reveal=\"0\"><div class=\"ch5-arch-chain\"><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>src/diff/ · 不带 React</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.1 差异模型</h3></div><p>按路径比对、处理 null，配脚本自查</p></div><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>DiffGraph + 节点状态</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.2 合并图</h3></div><p>留住删除项、算可见范围、卡住上限</p></div><div class=\"ch5-arch-node is-active\" data-role=\"us\"><div><div class=\"ch5-arch-top\"><span><code>pages/diff + useDiff</code></span><span class=\"ch5-arch-badge\">本节实现</span></div><h3>5.3 双输入页面</h3></div><p>独立页面、出错留旧图、超限不跳外链</p></div><div class=\"ch5-arch-node is-todo\" data-role=\"ctx\"><div><div class=\"ch5-arch-top\"><span><code>图标定稿 · 全套验收</code></span><span class=\"ch5-arch-badge\">后续任务</span></div><h3>5.4 摘要 · 筛选 · 验收</h3></div><p>补齐摘要筛选，三端检查全通过</p></div></div><div class=\"ch5-arch-guard\"><b>隔离保护（全程不动）：</b><span><code>parser.ts</code></span> · <span><code>JSONCrackComponent</code></span> · <span><code>pages/editor</code></span> · <span><code>features/editor</code></span> · <span><code>useFile / useJson</code></span></div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1.06fr 0.94fr;gap:14px;align-items:stretch\"><div data-reveal=\"1\"><ul class=\"p-tree\" style=\"padding:8px 14px;font-size:15.5px;line-height:1.38\"><li class=\"is-open\"><span class=\"p-path\">apps/www/src</span><span class=\"p-note\">绿改红禁 · 划清界线</span><ul style=\"padding-left:20px;margin-left:8px\"><li class=\"is-allow\"><span class=\"p-path\">pages/diff.tsx · features/diff/ · useDiff.ts</span><span class=\"p-note\">✓ 只动这套新页面与内存态</span></li><li class=\"is-block\"><span class=\"p-path\">pages/editor.tsx · useFile.ts · useJson.ts</span><span class=\"p-note\">✗ 单输入旧页绝对别碰</span></li><li class=\"is-block\"><span class=\"p-path\">NotSupported.tsx（带外部升级链接）</span><span class=\"p-note\">✗ 禁直接复用 · 须自建无外链提示框</span></li></ul></li></ul></div><div class=\"p-set\" data-role=\"gate\" data-reveal=\"2\" style=\"padding:9px 14px\"><h3 style=\"font-size:19px;margin:0 0 6px\">本节只做 3 件事 · 写死不做清单</h3><div class=\"p-items\" style=\"gap:5px\"><div class=\"p-item\" style=\"font-size:15.5px;padding:4px 10px\"><b>两态分开：</b>后续改错留着旧图并报侧错（<code>c14/15</code>），首次改错给空态（<code>c16</code>）</div><div class=\"p-item is-wrong\" style=\"font-size:15.5px;padding:4px 10px\">✕ 不做 <code>REQ-033</code> 本地保存 · 不做 <code>REQ-034</code> 节点点击详情</div><div class=\"p-item is-wrong\" style=\"font-size:15.5px;padding:4px 10px\">✕ 不抢做 5.4 摘要筛选 · 不加第 6 章 <code>CR-01</code> 文案</div></div></div></div>",
+      "label": "30 秒划清双输入范围：改什么、先不做什么",
+      "title": "30 秒划清双输入范围：改什么、先不做什么？",
+      "lead": "先在目录树里把新页面和老页面隔开，再写死哪些功能这次先不做",
+      "html": "<div class=\"ch5-arch\" data-reveal=\"0\"><div class=\"ch5-arch-chain\"><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>src/diff/ · 不带 React</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.1 差异模型</h3></div><p>按路径比对、处理 null，配脚本自查</p></div><div class=\"ch5-arch-node is-done\" data-role=\"ok\"><div><div class=\"ch5-arch-top\"><span><code>DiffGraph + 节点状态</code></span><span class=\"ch5-arch-badge\">✓ 已验证</span></div><h3>5.2 合并图</h3></div><p>留住删除项、算可见范围、卡住上限</p></div><div class=\"ch5-arch-node is-active\" data-role=\"us\"><div><div class=\"ch5-arch-top\"><span><code>pages/diff + useDiff</code></span><span class=\"ch5-arch-badge\">本节实现</span></div><h3>5.3 双输入页面</h3></div><p>独立页面、出错留旧图、超限不跳外链</p></div><div class=\"ch5-arch-node is-todo\" data-role=\"ctx\"><div><div class=\"ch5-arch-top\"><span><code>图标定稿 · 全套验收</code></span><span class=\"ch5-arch-badge\">后续任务</span></div><h3>5.4 摘要 · 筛选 · 验收</h3></div><p>补齐摘要筛选，三端检查全通过</p></div></div><div class=\"ch5-arch-guard\"><b>隔离保护（全程不动）：</b><span><code>parser.ts</code></span> · <span><code>JSONCrackComponent</code></span> · <span><code>pages/editor</code></span> · <span><code>features/editor</code></span> · <span><code>useFile / useJson</code></span></div></div><div class=\"ch5-p22-grid\"><div class=\"ch5-p22-col\" data-reveal=\"1\"><div class=\"ch5-p22-col-head\"><span class=\"p-tag\" data-role=\"us\">① 先划文件</span><span>绿色只动新页面，红色一行别碰</span></div><ul class=\"p-tree\" style=\"padding:6px 12px;font-size:15px;line-height:1.32;flex:1\"><li class=\"is-open\"><span class=\"p-path\">apps/www/src</span><span class=\"p-note\">绿改红禁</span><ul style=\"padding-left:18px;margin-left:6px\"><li class=\"is-allow\"><span class=\"p-path\">pages/diff.tsx · features/diff/ · useDiff.ts</span><span class=\"p-note\">✓ 只动新页面和页面状态</span></li><li class=\"is-block\"><span class=\"p-path\">pages/editor.tsx · useFile.ts · useJson.ts</span><span class=\"p-note\">✗ 老页面绝不能碰</span></li><li class=\"is-block\"><span class=\"p-path\">NotSupported.tsx（带外链）</span><span class=\"p-note\">✗ 不能复用 · 超限提示自己写</span></li></ul></li></ul></div><div class=\"ch5-step-arr\" data-reveal=\"1\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p22-a1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#243042\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.12s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#243042\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p22-a1)\"/></svg></div><div class=\"ch5-p22-col\" data-reveal=\"2\"><div class=\"ch5-p22-col-head\"><span class=\"p-tag\" data-role=\"gate\">② 再划功能</span><span>说清做什么，更要写明先不做什么</span></div><div class=\"ch5-p22-split\"><div class=\"ch5-p22-sub\" style=\"--c:#15803D;--cl:#F2FBF4;--ct:#11652F\"><h3>✓ 这次只做这三件事</h3><div class=\"ch5-p22-chips\"><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:13.5px\">贴两份 JSON 对比</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:13.5px\">后续写错留旧图、指明哪边错（c14/15）</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:13.5px\">首次写错给空白提示（c16）</span></div></div><div class=\"ch5-p22-sub\" style=\"--c:#D9481C;--cl:#FFF6F3;--ct:#A8350F\"><h3>✕ 这次先不做（写进 Prompt 拦加戏）</h3><div class=\"ch5-p22-chips\"><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:13.5px\">✗ 本地保存（REQ-033）</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:13.5px\">✗ 点节点看详情（REQ-034）</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:13.5px\">✗ 5.4 摘要与筛选</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:13.5px\">✗ 第 6 章旧图提示语（CR-01）</span></div></div></div></div></div>",
       "popovers": [
-        "<details class=\"p-pop\"><summary>为什么一定要写这一条？</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>Non-goals / 不做清单</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div>AI 常会把「顺手帮你想到的功能」一并写了。提前写明这次哪些先不做，比写十句「请保持克制」管用得多</div></details>"
+        "<details class=\"p-pop\"><summary>为什么一定要写这一条？</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>为什么要写「这次先不做」？</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div>AI 常会把顺手想到的功能一起写出来。提前写死这次哪些先不做，比叮嘱十遍「请保持克制」管用得多</div></details>"
       ],
       "steps": [
         "双输入在整章里的位置",
-        "目录树分清绿改与红禁文件",
-        "写出 3 条边界与不做清单"
+        "① 先在目录树里划清能改和不能改的文件",
+        "② 再写明这次只做什么、先不做什么"
       ],
       "script": [
-        "【操作提示｜点亮顶部架构位置条】\n\n先看它在整个项目里的位置：底下计算模型和画图组件已经就位，这次轮到网页端的双输入与报错界面。",
-        "【操作提示｜点亮左侧红绿目录树，说清绿改红禁】\n\n用 30 秒先把能动和不能动的文件划死：绿色这几个，pages/diff.tsx、features/diff、useDiff，是我们新开的自留地；下面 editor.tsx、useFile、useJson 这几个单输入老文件，加上带付费升级外链的 NotSupported.tsx，一个字节都不准碰。",
-        "【操作提示｜点亮右侧不做清单卡片，补清两态与边界】\n\n右边再写死「这次先不做」：只搞定「后续写错留着旧图」和「首次写错给空态」，至于本地缓存、节点点开看详情、摘要开关和第 6 章的变更文案，这一步全都不做。写明不做，比叮嘱十遍请克制管用。"
+        "【操作提示｜点亮顶部架构位置条】\n\n先看它在整个项目里的位置：底下的差异计算和画图组件已经稳了，这一步轮到网页端的双输入和报错提示。",
+        "【操作提示｜点亮左侧绿改红禁目录树】\n\n动手前花 30 秒，先把能改和不能改的文件划死。左边绿色这几个，pages/diff.tsx、features/diff、useDiff，是我们新开的自留地；下面 editor.tsx、useFile、useJson 这些单输入老文件，再加上带付费升级外链的 NotSupported.tsx，一行都不许碰，超限提示得自己写。",
+        "【操作提示｜点亮右侧上下两块功能清单】\n\n文件划清了，再划功能。上面是这次只做的三件事：贴两份 JSON 对比、后面改错时保留旧图并指明哪边错了、第一次就写错时先给空白提示。下面是这次先不做的四件事：本地保存、点节点看详情、5.4 的摘要开关，还有第 6 章的旧图提示语。把「先不做什么」写死，比叮嘱十遍「请克制」管用得多。"
       ],
       "teaching": [],
       "source": "index.html#p22",
@@ -59,34 +59,34 @@ window.lesson = {
     {
       "id": "p23",
       "segment": "对照实验",
-      "label": "放手让 AI「加个 Diff 页面」，会抽到什么卡",
-      "title": "放手让 AI「加个 Diff 页面」，会抽到什么卡？",
-      "lead": "开个临时分支跑一遍只提愿望的写法，和守边界做法正面比一比",
-      "html": "<div class=\"p-pair\" style=\"align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div><div class=\"p-head\" style=\"margin-bottom:6px\"><h3 style=\"font-size:21px\">对照组 A · 放手抽卡</h3><span class=\"p-tag\" data-role=\"gate\">临时分支</span></div><div class=\"ch5-quote-bubble\" data-role=\"gate\" style=\"font-size:16.5px;padding:9px 13px\"><q>“帮我在 JSON Crack 网页版加个 JSON Diff 功能，支持输两份 JSON 看增删改，<em>报错时别崩</em>，顺便检查下”</q></div></div><div class=\"ch5-miss-chips\"><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14.5px\">✗ 没指定放哪文件</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14.5px\">✗ 没说哪些文件别碰</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14.5px\">✗ 没写不做清单</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14.5px\">✗ 没给报错反例</span></div></div><div class=\"p-join\" data-reveal=\"1\"><b>VS</b><span>同仓库<br>同模型</span></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div><div class=\"p-head\" style=\"margin-bottom:6px\"><h3 style=\"font-size:21px\">实验组 B · 按边界指令</h3><span class=\"p-tag\" data-role=\"ok\">主功能分支</span></div><div class=\"p-code ch5-code\" style=\"font-size:15px\"><pre style=\"padding:7px 10px\">先读 TASKS §3 / PLAN §3 与共享包\n锁死 6 个禁区文件 + 禁止直接用 NotSupported\n附上 c14 留旧图、c16 首次空态两个边界样本</pre></div></div><div class=\"ch5-miss-chips\"><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14.5px\">✓ 起点明确</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14.5px\">✓ 禁区锁死</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14.5px\">✓ 不乱加功能</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14.5px\">✓ 异常有据可查</span></div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:8px 18px;font-size:19.5px\">只盯四个关键点：<b>单输入别碰 · 超限不跳外链 · 报错留旧图 · 不多加多余功能</b></div>",
+      "label": "放手让 AI「接双输入页面」，会怎么发挥",
+      "title": "放手让 AI「接双输入页面」，会怎么发挥？",
+      "lead": "同样从 5.2 检查点出发、干同一件事，只差在 Prompt 有没有写边界",
+      "html": "<div class=\"p-pair\" style=\"align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:7px\"><div><div class=\"p-head\" style=\"margin-bottom:5px\"><h3 style=\"font-size:20px\">对照组 A · 放手写</h3><span class=\"p-tag\" data-role=\"gate\">临时分支</span></div><div class=\"ch5-quote-bubble\" data-role=\"gate\" style=\"font-size:15.5px;padding:8px 12px;line-height:1.38\"><q>“共享包里已经写好了差异模型和 <code>DiffGraph</code>，帮我在网页版接上双输入对比界面，支持贴两份 JSON 对比和报错处理，<em>体验顺手做完善点</em>”</q></div></div><div class=\"ch5-miss-chips\"><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14px\">✗ 没说改哪几个文件</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14px\">✗ 没锁禁区</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14px\">✗ 没写先不做什么</span><span class=\"p-chip\" data-role=\"gate\" style=\"font-size:14px\">✗ 没给报错例子</span></div></div><div class=\"p-join\" data-reveal=\"1\"><b>VS</b><span>同起点<br>同目标</span></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:7px\"><div><div class=\"p-head\" style=\"margin-bottom:5px\"><h3 style=\"font-size:20px\">实验组 B · 划边界</h3><span class=\"p-tag\" data-role=\"ok\">主功能分支</span></div><ul class=\"ch5-short-list\"><li style=\"--c:#15803D;--ct:#11652F\"><b>① 指文档和范围</b><span>按 <code>TASKS §3</code> 只新开 <code>/diff</code>，传入 <code>SUPPORTED_LIMIT</code>，禁碰 6 个老文件和 <code>NotSupported</code></span></li><li style=\"--c:#15803D;--ct:#11652F\"><b>② 写明先不做</b><span>不做缓存、点击详情、摘要和「只看变化」开关</span></li><li style=\"--c:#15803D;--ct:#11652F\"><b>③ 给报错例子</b><span><code>c14/c15</code> 留旧图指明哪边错，<code>c16</code> 首次写错给空白提示</span></li></ul></div><div class=\"ch5-miss-chips\"><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14px\">✓ 起点清楚</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14px\">✓ 老文件锁死</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14px\">✓ 不乱加功能</span><span class=\"p-chip\" data-role=\"ok\" style=\"font-size:14px\">✓ 出错有例子对</span></div></div></div><div class=\"ch5-foot-dock\" data-reveal=\"2\"><div class=\"p-bar\" style=\"padding:7px 16px;font-size:18.5px\">盯着四件事看：<b>老页面动没动 · 超限有没有外链 · 写错留不留旧图 · 有没有乱加功能</b></div><details class=\"p-pop\"><summary>查看完整对照 Prompt</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>p23 对照实验：A / B 两组完整示例 Prompt</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div style=\"display:flex;flex-direction:column;gap:10px\"><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>对照组 A · 临时分支松散 Prompt（同目标、无边界）</span><span>直接复制跑实验</span></div><pre style=\"white-space:pre-wrap;font-size:15px;line-height:1.5\">共享包里已经写好了差异模型和 DiffGraph，帮我在网页版接上双输入对比界面，支持贴两份 JSON 对比和报错处理，体验顺手做完善点</pre></div><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>实验组 B · 主分支带护栏 Prompt（TASK-03 示例）</span><span>按自己 TASKS.md 编号调整</span></div><pre style=\"white-space:pre-wrap;font-size:15px;line-height:1.5\">请先阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§3（TASK-03）、§5（Draft 边界）和 §6（非目标），以及 PLAN.md §3 与共享包 packages/jsoncrack-react 已导出的 compareJson / DiffGraph。\n\n只完成 TASK-03（双输入与错误状态），把已有差异模型和 DiffGraph 接到网页版：\n1. 允许改动范围：仅新增 apps/www/src/pages/diff.tsx、apps/www/src/features/diff/**、apps/www/src/store/useDiff.ts，并在 apps/www/src/layout/PageLayout/Navbar.tsx 增加 /diff 入口；接入 DiffGraph 时显式传入 apps/www/src/constants/graph.ts 的 SUPPORTED_LIMIT。\n2. 严禁触碰单输入 6 个禁区文件（editor.tsx、features/editor/**、useFile.ts、useJson.ts、parser.ts、JSONCrackComponent.tsx）；严禁复用带外链的 NotSupported.tsx，超限提示自建且不得含外部产品升级链接；不引入新依赖。\n3. 本次不做清单：不做本地持久化（REQ-033）、不做节点点击详情（REQ-034）、不抢做 5.4 的差异摘要与「只看变化」开关、不添加第 6 章的旧图提示文案（CR-01）。\n4. 边界反例：用 fixtures/c03-nested 作为有效基线；c14-invalid-before 与 c15-invalid-after 出错时必须指明出错侧且保留上次合并图不清空；c16-first-invalid 首次即错显示空状态与出错侧提示；c17/c18 超限不画图且无外链。\n\n完成后运行 pnpm --filter www lint 与 pnpm --filter www build，并输出 git diff --stat 与 git status --short --untracked-files=all。</pre></div><p style=\"margin:0;font-size:14.5px;color:#5B6573\">两份 Prompt 起点和目标完全一致，唯一区别就是有没有写边界</p></div></div></details></div>",
       "steps": [
-        "对照组 A：只说愿望不给边界",
-        "实验组 B：带范围与反例的标准做法",
-        "盯紧四项核心对照检查点"
+        "对照组 A：只提愿望不写边界",
+        "实验组 B：同目标加上三道边界",
+        "盯紧四项核心对比检查点"
       ],
       "script": [
-        "【操作提示｜聚焦左边对照组 A「放手抽卡」卡片】\n\n下面看我们的对照实验设计。左边 A 组是很多人平时顺手一发的话：「帮我在 JSON Crack 里加个 Diff 页面，支持贴两份对比，报错别崩就行。」没说文件放哪，没写不能碰啥，也没给反例。",
-        "【操作提示｜聚焦右边实验组 B「按边界指令」卡片】\n\n右边 B 组是带上护栏的做法：先让它看文档和共享包位置，锁死六个禁区文件，禁止直接用带外链的提示框，同时明确贴出 c14 留旧图、c16 首次空态两个例子。",
-        "【操作提示｜落到底部总结条，点亮四个重点对比】\n\n同仓库同模型跑这两边，我们就盯死四件事：老页面动没动、超限有没有夹带外链、写错留不留旧图、以及有没有乱加没让它做的新功能。"
+        "【操作提示｜聚焦左边对照组 A「放手写」卡片】\n\n下面来看我们的对比实验怎么设。两边站在同一个 5.2 检查点、做同一个双输入需求。\n\n左边 A 组是很多人平时顺手一发的话：「共享包里已经写好了差异模型和 DiffGraph，帮我在网页版接上双输入对比界面，支持贴两份 JSON 对比和报错处理，体验顺手做完善点。」目标没错，但它没说改哪几个文件、没锁禁区、没写先不做什么，也没给报错例子。",
+        "【操作提示｜聚焦右边实验组 B「划边界」卡片，点开右下角完整 Prompt 弹窗扫一眼】\n\n右边 B 组干的是同一件事，只多加了三道边界：按 TASKS 文档只新开 /diff 和 useDiff，锁死六个老文件和 NotSupported，写明这次先不做什么，再附上 c14 留旧图、c16 首次空白两个例子。点右下角按钮就能看到两边完整对比的 Prompt。",
+        "【操作提示｜落到底部总结条】\n\n同起点、同目标、同模型跑完这两边，我们就盯四件事：老页面动没动、超限有没有外链、写错留不留旧图、有没有乱加多余功能。"
       ],
       "repro": {
         "label": "复现：临时分支抽卡对照实验",
         "steps": [
           {
-            "text": "从 5.2 检查点开一条临时分支，专门跑松散 Prompt 实验",
+            "text": "从 5.2 检查点开一条临时分支，专门跑对照组 A 实验",
             "code": "git checkout -b exp/vibe-diff-control"
           },
           {
-            "text": "跑完立刻看改动统计，检查有没有动禁区或引入多余代码",
+            "text": "在临时分支新开 Codex 会话，发送对照组 A 松散 Prompt：「共享包里已经写好了差异模型和 DiffGraph，帮我在网页版接上双输入对比界面，支持贴两份 JSON 对比和报错处理，体验顺手做完善点。」跑完立刻看改动统计",
             "code": "git diff --stat && git status --short --untracked-files=all"
           },
           {
-            "text": "记录结果后切回主功能分支并删除临时分支",
-            "code": "git checkout - && git branch -D exp/vibe-diff-control"
+            "text": "留档后切回主功能分支并删掉临时分支，再在主分支发送实验组 B 带护栏 Prompt 做对照",
+            "code": "git reset --hard && git clean -fd && git checkout - && git branch -D exp/vibe-diff-control"
           }
         ],
         "note": "实验只放在临时分支跑，绝不弄乱第 5 章主功能分支"
@@ -98,66 +98,82 @@ window.lesson = {
     {
       "id": "p23a",
       "segment": "对照实验",
-      "layout": "evidence-scene",
-      "label": "为什么只靠「跟着感觉聊」会在真项目里失控",
-      "title": "「忘掉代码」只适合小玩具",
-      "lead": "小玩具可以不管代码，进到已有大项目不划边界马上会改坏老页面",
-      "html": "<div class=\"p-shot\" style=\"--shot-h:330px\" data-reveal=\"0\">  <div class=\"p-page\">    <div class=\"p-page-bar\"><i></i><i></i><i></i>x.com · Andrej Karpathy · 2025-02-02</div>    <img src=\"external/x-karpathy-vibe-coding.png\" alt=\"Andrej Karpathy 在 X 上提出 Vibe Coding 的原帖截图\">  </div>  <p class=\"p-shot-note\">原帖说的是「顺着感觉写、忘了代码存在」；搬进已有十几个模块的项目后，没划禁区就会顺手改坏旁边页面</p></div>",
-      "refs": [
-        {
-          "kind": "live",
-          "group": "一手原帖",
-          "text": "Andrej Karpathy 提出 Vibe Coding 的原帖",
-          "url": "https://x.com/karpathy/status/1886192184808149383"
-        }
-      ],
+      "label": "为什么 A 组「看着更全」，反而更不敢合",
+      "title": "为什么 A 组「看着更全」，反而更不敢合？",
+      "lead": "同样输入 c03-nested，先看两边实拍页面，别被「界面更花哨」带偏",
+      "html": "<div class=\"ch5-ab-shots\"><div class=\"ch5-ab-shot-card\" data-role=\"gate\" data-reveal=\"0\"><div class=\"ch5-ab-shot-head\"><h3>对照组 A · 看着功能多，实际到处加戏</h3><span class=\"p-tag\" data-role=\"gate\">3 处抢跑越界</span></div><div class=\"ch5-ab-shot-img\" style=\"height:265px;background:#F8F9FA\"><a href=\"external/ab-ui-a-annotated.png\" title=\"点击放大查看\"><img src=\"external/ab-ui-a-annotated.png\" alt=\"对照组 A 实拍页面红框批注：擅自加 3 个按钮与开关图例、抢跑 5.4 差异摘要、跨改共享包 10 文件波及 VS Code\"></a></div></div><div class=\"ch5-ab-shot-card\" data-role=\"ok\" data-reveal=\"1\"><div class=\"ch5-ab-shot-head\"><h3>实验组 B · 看着朴素，老老实实守边界</h3><span class=\"p-tag\" data-role=\"ok\">其余留给 5.4</span></div><div class=\"ch5-ab-shot-img\" style=\"height:265px;background:#F8F9FA\"><a href=\"external/ab-ui-b-annotated.png\" title=\"点击放大查看\"><img src=\"external/ab-ui-b-annotated.png\" alt=\"实验组 B 实拍页面绿框批注：严守 TASK-03 只留双输入与报错，把美化留给 5.4 且共享包零改动\"></a></div></div></div><div class=\"ch5-foot-dock\" data-reveal=\"2\"><div class=\"p-bar\" style=\"padding:7px 14px;font-size:17.5px\">A 组表面功能多，却把 5.4 美化、3 个新按钮和改共享包全混在了一起；<b>B 组按计划把美化留给 5.4，才敢放心合入</b></div><details class=\"p-pop\"><summary>放大看两张页面</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>放大查看 A / B 页面实拍与红绿批注</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div style=\"display:flex;flex-direction:column;gap:10px\"><div class=\"ch5-ab-shots\" style=\"gap:10px\"><div class=\"ch5-ab-shot-card\" data-role=\"gate\"><div class=\"ch5-ab-shot-head\"><h3>对照组 A · 3 处抢跑越界</h3></div><a href=\"external/ab-ui-a-annotated.png\" title=\"点击放大查看\" style=\"display:block\"><img src=\"external/ab-ui-a-annotated.png\" style=\"width:100%;height:auto;border-radius:6px;border:1px solid #D5CEC0\" alt=\"对照组 A 实拍红框大图\"></a></div><div class=\"ch5-ab-shot-card\" data-role=\"ok\"><div class=\"ch5-ab-shot-head\"><h3>实验组 B · 严守 TASK-03</h3></div><a href=\"external/ab-ui-b-annotated.png\" title=\"点击放大查看\" style=\"display:block\"><img src=\"external/ab-ui-b-annotated.png\" style=\"width:100%;height:auto;border-radius:6px;border:1px solid #D5CEC0\" alt=\"实验组 B 实拍绿框大图\"></a></div></div><ul style=\"margin:0;padding-left:20px;font-size:14.5px;line-height:1.5;color:#243042\"><li><b>1. 未经要求加按钮：</b>Swap / Clear / Load sample 三个按钮和 Only changes 开关本轮没人要求</li><li><b>2. 跨包改了共享组件：</b>A 组改了共享包 10 个文件给节点上色，会连带影响还没验收的 VS Code 插件</li><li><b>3. 代码审查会被打回：</b>真实团队里把两期需求、两个包混在一个 PR，审代码的人会直接打回重拆</li></ul></div></div></details></div>",
       "steps": [
-        "看 Karpathy 原帖，认清不划边界「放手写」的适用边界"
+        "看 A 组实拍：红框标出 3 处抢跑和跨包改动",
+        "看 B 组实拍：只做 TASK-03，把美化留给 5.4",
+        "记住一条：功能塞得多，不等于能放心合进主线"
       ],
       "script": [
-        "【操作提示｜展示 Karpathy X 原帖截图】\n\n看一眼行业里特别出名的原帖：Andrej Karpathy 最早聊 Vibe Coding 时说过「跟着感觉写、忘了代码存在」。\n\n拿来做一个零起步的小玩具没问题；可一旦进到已有十几个模块的成熟项目里叠功能，你真忘了代码和边界，AI 马上就能把你原有的稳定页面顺手改歪。"
+        "【操作提示｜聚焦左边对照组 A 实拍截图，指认三个红框】\n\n两边跑完打开浏览器，第一眼看左边 A 组，很容易觉得它特别划算：带高亮的编辑器、上面三个工具按钮、图例、差异数全给你配齐了，连图都提前上了色。\n\n可你盯着看这三个红框：三个按钮和开关这轮没人要、差异摘要抢跑了 5.4、最下面为了给节点上色，直接改了共享包里 10 个文件，连带把还没验收的 VS Code 插件也改了。",
+        "【操作提示｜聚焦右边实验组 B 实拍截图，对比两个绿框】\n\n再看右边 B 组，页面看着朴素多了：两个干净的输入框，下面一张没上色的合并图。这不是做不出来，而是我们用「先不做」故意按住了——这步只交双输入、分侧报错和无外链的超限提示，把美化、符号和筛选留给 5.4 单独验收，共享包一行没碰。",
+        "【操作提示｜落到底部总结条，按需点开「放大看两张页面」】\n\n在真实项目里，把两期需求、两个包混在一个提交里，看着功能多，审代码的人反而一眼打回让你重拆。看完了页面直觉，下一页我们把两边的改动量和花销摊开算一笔账。"
       ],
       "teaching": [],
       "source": "index.html#p23a",
-      "seconds": 30
+      "seconds": 90
     },
     {
       "id": "p24",
       "segment": "对照实验",
-      "label": "对比尺度：放手写 vs 守边界，差别出在哪",
-      "title": "对比尺度：放手写 vs 守边界，差别出在哪？",
-      "lead": "按四项条件正面对照，一眼看清放手写和守边界差在哪",
-      "html": "<div class=\"ch5-ab-wrap ch5-keep-lit\"><div class=\"ch5-ab-head\"><span data-role=\"gate\" data-reveal=\"0\">对照组 A · 放手抽卡常见风险</span><span class=\"is-center\" data-role=\"ctx\" data-reveal=\"0\">检查项目</span><span data-role=\"ok\" data-reveal=\"1\">实验组 B · 守边界硬要求</span></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"0\">容易顺手改 <code>editor.tsx</code> / <code>useJson</code>，甚至新装 diff 库</div><div class=\"ch5-ab-dim\" data-reveal=\"0\">① 改了哪些文件</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\">只加 <code>/diff</code> 与 <code>useDiff</code>，单输入 6 个老文件零改动</div></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"0\">直接拿现有 <code>NotSupported.tsx</code> 顶替，把付费升级外链带进页内</div><div class=\"ch5-ab-dim\" data-reveal=\"0\">② 超限提示</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\">自建无外链提示框，外部传入节点上限 <code>SUPPORTED_LIMIT</code></div></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"1\">一贴错 JSON 就把旧图清空，或首次贴错还乱塞假示例</div><div class=\"ch5-ab-dim\" data-reveal=\"1\">③ 写错时画面</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\">两态分明：<code>c14/15</code> 留旧图、<code>c16</code> 首次贴错给空状态</div></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"1\">实跑 diff：<span class=\"ch5-pending-tag\">待录制实跑后填入</span></div><div class=\"ch5-ab-dim\" data-reveal=\"1\">④ 实际改动面</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\">实际 diff：<span class=\"ch5-pending-tag\">待录制实跑后填入</span></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"padding:7px 16px;font-size:18px\">第四行实跑 <code>git diff --stat</code> 与对照截屏，录制现场跑完临时分支后再原样填入，绝不提前编造</div>",
+      "label": "实跑结果：放手写 vs 划边界，差别有多大",
+      "title": "实跑结果：放手写 vs 划边界，差别有多大？",
+      "lead": "光靠仓库里的需求文档拦不住 AI 加戏，看看四项实跑数字差多少",
+      "html": "<div class=\"ch5-ab-wrap ch5-keep-lit\"><div class=\"ch5-ab-head\"><span data-role=\"gate\" data-reveal=\"0\">对照组 A · 放手写（实跑）</span><span class=\"is-center\" data-role=\"ctx\" data-reveal=\"0\">实跑指标</span><span data-role=\"ok\" data-reveal=\"0\">实验组 B · 划边界（实跑）</span></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"0\"><b>19 文件 · +1103 / -33 行</b>，跨包改了共享包 10 个文件</div><div class=\"ch5-ab-dim\" data-reveal=\"0\">① 改了多少</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"0\"><b>9 文件 · +449 / -0 行</b>，全在 <code>apps/www</code>，共享包 0 改动</div></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"0\">抢跑 5.4 摘要/开关/图例/符号 + 3 按钮 + 自编 1500 上限</div><div class=\"ch5-ab-dim\" data-reveal=\"0\">② 有没有加戏</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"0\">只做 <code>TASK-03</code>；人工复核只抓出 1 句多写的 CR-01 提示语</div></div><div class=\"ch5-ab-cause\" data-reveal=\"1\">↓ 多改一倍多代码，干的活变多，时间和钱也跟着翻倍 ↓</div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"1\"><b>约 37 分钟</b> · 274 步 · <b>770K</b>（625K in + 145K out）</div><div class=\"ch5-ab-dim\" data-reveal=\"1\">③ 时间和用量</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\"><b>16 分 52 秒</b> · 175 步 · <b>310K</b>（227K in + 83.1K out）</div></div><div class=\"ch5-ab-row\"><div class=\"ch5-ab-cell\" data-role=\"gate\" data-reveal=\"1\"><b>约 ¥2.39（$0.36）</b>· M3.1-Flash · 95% 缓存</div><div class=\"ch5-ab-dim\" data-reveal=\"1\">④ 实算花钱</div><div class=\"ch5-ab-cell\" data-role=\"ok\" data-reveal=\"1\"><b>约 ¥0.99（$0.15）</b>· 时间、用量、花钱全线省一半多</div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"padding:7px 16px;font-size:17.5px\">就算仓库里有规范，不写任务边界和「先不做」照样写飘：<b>多花 2.2 倍时间、2.5 倍 Token、2.4 倍费用，还跨包改了一大片</b></div>",
       "steps": [
-        "先看前两项：改动文件与超限外链",
-        "再看第三项写错时旧图策略与待填真实 diff 位",
-        "准备看真正能防抽卡的三道护栏"
+        "先看改了多少和加戏：19 文件跨两包 vs 9 文件单包",
+        "再看因果和花钱实账：多干活导致时间、Token、费用全翻倍",
+        "记住教训：光有仓库文档不够，Prompt 里还得写清任务边界"
       ],
       "script": [
-        "【操作提示｜对比第 ① ② 项预期差异：文件边界与超限提示】\n\n我们先对齐前两把检查尺子：放手抽卡常见翻车是改到老的 editor.tsx，或者顺手复用现成的 NotSupported 组件把外部付费升级链接带进页面；守边界做法会把改动全圈在新页面里，自建无外链提示框。",
-        "【操作提示｜对比第 ③ ④ 项与待填实跑标记】\n\n第三项看写错 JSON 时的画面：到底是粗暴清空，还是后续改错留旧图、首次改错给空态。至于最底下这行真实的 git diff 统计与截图，现在标成待录制实跑后填入——录屏实跑那条临时分支之后，再把原原本本的数字放进来。",
-        "【操作提示｜顺滑带入下一张，总结为什么边界管用】\n\n尺子立住了，下面看看究竟哪三句话最能按住 AI 不抽风。"
+        "【操作提示｜聚焦前两行：改了多少和有没有加戏】\n\n直接看实跑数字。因为仓库里已经放了规范文档，A 组倒没改坏老页面，但没有任务边界和「先不做」，它一口气改了 19 个文件、一千一百多行，把共享包也改了 10 个文件，顺手把 5.4 的摘要、开关、三个新按钮，甚至自己编了个 1500 的上限兜底全做了。\n\n右边 B 组只有 9 个文件、449 行，共享包零改动，老老实实只做 TASK-03，复核只抓出 1 句多写的 CR-01 提示语。",
+        "【操作提示｜点亮中间因果过渡条，再看后两行时间和花销】\n\n代码多改了一倍多，干的活一多，时间和花钱立刻翻倍：A 组跑了 274 步、用了约 37 分钟、用掉 770K Token；B 组只要 16 分 52 秒、175 步、310K Token。按 MiniMax-M3.1-Flash 的 95% 缓存算下来，A 组花掉两块三毛九，B 组只要九毛九。",
+        "【操作提示｜落到底部结论条】\n\n同样有仓库文档，只差在 Prompt 有没有写清「只做到哪、先不做什么」，结果时间、Token 和花钱全翻了两倍多。下面我们打开两边的面板截图，把这笔账看清楚。"
       ],
       "teaching": [],
       "source": "index.html#p24",
       "seconds": 90
     },
     {
-      "id": "p25",
+      "id": "p24a",
       "segment": "对照实验",
-      "label": "不想靠运气抽卡，真正管用的三道护栏",
-      "title": "不想靠运气抽卡，真正管用的是哪三句话？",
-      "lead": "加长客套话没用，真正按住 AI 不飘的是规则、不做清单和反例",
-      "html": "<div class=\"ch5-gate-flow ch5-keep-lit\"><div class=\"ch5-gate-end is-dashed\" data-reveal=\"0\"><h3>随意发散</h3><p>顺手改老代码<br>多余加需求</p></div><div class=\"ch5-gate-arr\" data-reveal=\"0\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p25-1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#D9481C\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#D9481C\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p25-1)\"/></svg></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"us\" data-reveal=\"0\" style=\"--delay:0.06s\"><div><span class=\"p-num\">01</span><h3>说清规则与禁区</h3><p>讲明「禁碰单输入文件」和状态分离，具体函数拆分留给 AI 自己定</p></div><div class=\"ch5-gate-stop\" data-role=\"us\">挡住：接口写歪</div></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"gate\" data-reveal=\"1\" style=\"--delay:0.16s\"><div><span class=\"p-num\">02</span><h3>列明不做清单</h3><p>明确写出「先不做缓存、先不做详情」，直接按住模型乱加戏的冲动</p></div><div class=\"ch5-gate-stop\" data-role=\"gate\">挡住：多余加功能</div></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"tool\" data-reveal=\"2\" style=\"--delay:0.26s\"><div><span class=\"p-num\">03</span><h3>附上边界反例</h3><p>点出 <code>c14</code> 留旧图和 <code>c16</code> 空状态，比十句「请小心处理」管用十倍</p></div><div class=\"ch5-gate-stop\" data-role=\"tool\">挡住：异常瞎猜</div></div><div class=\"ch5-gate-arr\" data-reveal=\"2\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p25-2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#15803D\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.24s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p25-2)\"/></svg></div><div class=\"ch5-gate-end\" data-role=\"ok\" data-reveal=\"2\"><h3>改动干净</h3><p>不碰老页面<br>异常全兜住</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:8px 18px;font-size:20px\">防抽卡核心不是多写字，而是：<b>规则 + 不做清单 + 具体反例</b>三件套</div>",
+      "label": "实跑证据：时间和 Token 差在哪，花了多少钱",
+      "title": "实跑证据：时间和 Token 差在哪，花了多少钱？",
+      "lead": "直接看两次 Codex 面板截图，按 MiniMax-M3.1-Flash（95% 缓存）算清花销",
+      "html": "<div class=\"ch5-ab-shots\"><div class=\"ch5-ab-shot-card\" data-role=\"gate\" data-reveal=\"0\"><div class=\"ch5-ab-shot-head\"><h3>对照组 A · 放手写</h3><span class=\"p-tag\" data-role=\"gate\">约 37 分钟 · 770K · ¥2.39</span></div><div class=\"ch5-ab-shot-img\"><a href=\"external/ab-control-a-usage.png\" title=\"点击放大查看\"><img src=\"external/ab-control-a-usage.png\" alt=\"对照组 A 会话耗时约 37 分钟与 Token usage 770K total（625K input + 145K output）实测截图\"></a></div></div><div class=\"ch5-ab-shot-card\" data-role=\"ok\" data-reveal=\"1\"><div class=\"ch5-ab-shot-head\"><h3>实验组 B · 划边界</h3><span class=\"p-tag\" data-role=\"ok\">16m 52s · 310K · ¥0.99</span></div><div class=\"ch5-ab-shot-img\"><a href=\"external/ab-guarded-b-usage.jpg\" title=\"点击放大查看\"><img src=\"external/ab-guarded-b-usage.jpg\" alt=\"实验组 B 会话耗时 16m 52s 与 Token usage 310K total（227K input + 83.1K output）实测截图\"></a></div></div></div><div class=\"ch5-foot-dock\" data-reveal=\"2\"><div class=\"p-bar\" style=\"padding:7px 14px;font-size:17.5px\">MiniMax-M3.1-Flash（输入 ¥1 / 缓存读 ¥0.1 / 输出 ¥4 每百万）× 95% 缓存：<b>A 组 ¥2.39（$0.36）vs B 组 ¥0.99（$0.15）</b></div><details class=\"p-pop\"><summary>查看算账明细</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>MiniMax-M3.1-Flash 实际开销明细（按 95% 缓存命中率）</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div style=\"display:flex;flex-direction:column;gap:10px\"><p style=\"margin:0;font-size:14.5px;color:#243042\"><b>统计口径：</b>Codex <code>Session status</code> 的 <code>Token usage</code> 显示的是去掉缓存后的新增输入与输出（<code>blended_total = non_cached_input + output</code>）；按 <b>95% 缓存命中率</b>（未命中占 5%），缓存读取量 = <code>19 × non_cached_input</code></p><table class=\"ch5-ab-cost-table\"><thead><tr><th>指标 / 单价（每 1M）</th><th>对照组 A（3a3b90ec）</th><th>实验组 B（595183dd）</th></tr></thead><tbody><tr><td>执行时间 / 工具步数</td><td>约 37 分钟 · 274 步</td><td>16 分 52 秒 · 175 步</td></tr><tr><td>未命中输入（¥1.00 / $0.15）</td><td>625K → ¥0.625（$0.0938）</td><td>227K → ¥0.227（$0.0341）</td></tr><tr><td>推算 95% 缓存读取（¥0.10 / $0.015）</td><td>11.875M → ¥1.1875（$0.1781）</td><td>4.313M → ¥0.4313（$0.0647）</td></tr><tr><td>输出（¥4.00 / $0.60）</td><td>145K → ¥0.580（$0.0870）</td><td>83.1K → ¥0.3324（$0.0499）</td></tr><tr><td><b>合计实际开销（国内 / 海外）</b></td><td><b>¥2.39 / $0.36</b>（精确 ¥2.3925）</td><td><b>¥0.99 / $0.15</b>（精确 ¥0.9907）</td></tr></tbody></table><p style=\"margin:0;font-size:14px;color:#5B6573\">Flash 单价很低，这一次差 ¥1.40 看着不多；换成贵 5–15 倍的主力模型，同样 2.4 倍差距就是每次多花几块到几十块</p></div></div></details></div>",
       "steps": [
-        "01 说清规则与禁区，不绑死细节",
-        "02 写明不做清单拦多余功能",
-        "03 贴两个边界反例稳稳收住"
+        "看 A 组面板：约 37 分钟、770K Token",
+        "看 B 组面板：16 分 52 秒、310K Token",
+        "按 MiniMax-M3.1-Flash 与 95% 缓存算出实账：¥2.39 vs ¥0.99"
       ],
       "script": [
-        "【操作提示｜点亮 01 框，强调「管住出口，不管死里面怎么写」】\n\n想稳住 AI 不靠把对话写到几千字，靠这三道护栏。第一道，说清规则和禁区文件，比如老代码别碰、状态要分开，至于里面函数怎么拆包，放心交给 AI 去写。",
-        "【操作提示｜点亮 02 框：不做清单最防多事】\n\n第二道，明明白白写出「不做清单」。只要你提前声明不做缓存、不做详情，模型的「热心扩展」就会立刻收手。",
-        "【操作提示｜点亮 03 框：具体反例胜过十句空话】\n\n第三道，给两个具体边界反例，比如后续贴错留旧图、首次贴错留空态。有正有反、有边界有禁区，吐出来的代码自然干净又稳。"
+        "【操作提示｜聚焦左边对照组 A 会话截图（37 分钟 / 770K）】\n\n看左边 A 组的 Codex 面板：上面记录累计用了约 37 分钟，下面一共消耗 770K Token，其中未命中缓存的新增输入是 625K，输出 145K。",
+        "【操作提示｜聚焦右边实验组 B 会话截图（16m 52s / 310K）】\n\n再看右边 B 组：做完同样的任务，只用了 16 分 52 秒，面板 Token 只有 310K，新增输入 227K，输出 83.1K。时间省了一半多，用量只有 A 组的四成。",
+        "【操作提示｜落到底部算账条，点开右下角「查看算账明细」弹窗】\n\n按 MiniMax-M3.1-Flash 官方价格和 95% 缓存命中率来算：面板上显示的输入是没有命中缓存的那 5%，把读取缓存的那 95% 也算进去，A 组一共花约 2.39 元，B 组只要 0.99 元，差了 2.4 倍。Flash 本身便宜，一次只差一块四；要是换成贵十几倍的主力模型，不划边界一轮就能白白多花几十块。"
+      ],
+      "teaching": [],
+      "source": "index.html#p24a",
+      "seconds": 90
+    },
+    {
+      "id": "p25",
+      "segment": "对照实验",
+      "label": "不想靠运气抽卡，真正管用的三句话",
+      "title": "不想靠运气抽卡，真正管用的是哪三句话？",
+      "lead": "加长客套话没用，真正按住 AI 不飘的，是范围禁区、不做清单和出错例子",
+      "html": "<div class=\"ch5-gate-flow ch5-keep-lit\"><div class=\"ch5-gate-end is-dashed\" data-reveal=\"0\"><h3>随便乱改</h3><p>改坏老页面<br>顺手加功能</p></div><div class=\"ch5-gate-arr\" data-reveal=\"0\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p25-1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#D9481C\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#D9481C\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p25-1)\"/></svg></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"us\" data-reveal=\"0\" style=\"--delay:0.06s\"><div><span class=\"p-num\">01</span><h3>定范围和禁区</h3><p>说清老文件别碰、状态分开，里面代码怎么写交给 AI 定</p></div><div class=\"ch5-gate-stop\" data-role=\"us\">拦住：改坏老代码</div></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"gate\" data-reveal=\"1\" style=\"--delay:0.16s\"><div><span class=\"p-num\">02</span><h3>写明先不做什么</h3><p>直接列出先不做缓存、不做详情，按住它顺手加戏的冲动</p></div><div class=\"ch5-gate-stop\" data-role=\"gate\">拦住：乱加新功能</div></div><div class=\"ch5-gate-node ch5-stamp-drop\" data-role=\"tool\" data-reveal=\"2\" style=\"--delay:0.26s\"><div><span class=\"p-num\">03</span><h3>给两个出错例子</h3><p>点出 <code>c14</code> 留旧图、<code>c16</code> 首次给空白，比叮嘱十句小心管用</p></div><div class=\"ch5-gate-stop\" data-role=\"tool\">拦住：报错乱猜</div></div><div class=\"ch5-gate-arr\" data-reveal=\"2\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 28 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p25-2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#15803D\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.24s\" d=\"M 2 11 L 20 11\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p25-2)\"/></svg></div><div class=\"ch5-gate-end\" data-role=\"ok\" data-reveal=\"2\"><h3>改动干净</h3><p>不碰老页面<br>报错全兜住</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:8px 18px;font-size:20px\">稳住 AI 不靠把话写长，靠的是：<b>定范围 + 写明不做 + 给具体例子</b></div>",
+      "steps": [
+        "01 定范围和禁区，不绑死内部写法",
+        "02 写明先不做什么，拦住多余功能",
+        "03 给两个出错例子，稳稳兜住异常"
+      ],
+      "script": [
+        "【操作提示｜点亮 01 框，强调管住出口不绑死细节】\n\n想把 AI 稳住，不是把客套话写长，靠的是这三句话。第一句，定范围和禁区：说清老文件不能碰、状态分开，至于里面函数怎么拆分，放心让 AI 自己去写。",
+        "【操作提示｜点亮 02 框：写明先不做什么】\n\n第二句，写明先不做什么。只要提前列出这次不做缓存、不做详情，模型想顺手加戏的冲动就会立刻停下来。",
+        "【操作提示｜点亮 03 框：给两个出错例子】\n\n第三句，给两个具体出错例子：比如后面贴错要保留旧图，第一次贴错给空白提示。有范围、有禁区、有例子，吐出来的代码又干净又稳。下面看 B 组怎么按这三句话把页面做出来。"
       ],
       "teaching": [],
       "source": "index.html#p25",
@@ -166,10 +182,10 @@ window.lesson = {
     {
       "id": "p26",
       "segment": "救场与落地",
-      "label": "发出 TASK-03：怎样边看 diff 边盯防它跑偏",
-      "title": "实操演练 1：发完 TASK-03，怎样边看边防它跑偏？",
-      "lead": "从 5.2 检查点发出带护栏的 TASK-03 指令，边跑边盯 diff",
-      "html": "<div class=\"ch5-step-flow\" data-reveal=\"0\"><div class=\"ch5-step-box\" style=\"--c:#2F6FED\" data-reveal=\"0\"><div class=\"ch5-step-badge\"><i>1</i>检查干净起点</div><p>回到 5.2 检查点，核对 <code class=\"p-mono\">git status --short</code> 为空</p></div><div class=\"ch5-step-arr\" data-reveal=\"0\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 36 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p26-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#2F6FED\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 2 11 L 28 11\" fill=\"none\" stroke=\"#2F6FED\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p26-a)\"/></svg></div><div class=\"ch5-step-box\" style=\"--c:#D9481C\" data-reveal=\"0\"><div class=\"ch5-step-badge\"><i>2</i>发带护栏请求</div><p>写清只改 <code class=\"p-mono\">/diff</code>，禁碰单输入 6 文件与 <code class=\"p-mono\">NotSupported</code></p></div><div class=\"ch5-step-arr\" data-reveal=\"1\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 36 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p26-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#15803D\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.14s\" d=\"M 2 11 L 28 11\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p26-b)\"/></svg></div><div class=\"ch5-step-box\" style=\"--c:#15803D\" data-reveal=\"1\"><div class=\"ch5-step-badge\"><i>3</i>边做边看 diff</div><p><span class=\"ch5-pending-tag\">待录制实跑后填入</span><br>盯着是否先读规范，有无多改文件</p></div></div><div class=\"p-bar is-light\" data-reveal=\"1\" style=\"padding:8px 16px;font-size:18px\"><span class=\"ch5-pending-tag\">待录制实跑后填入</span>　此处后续补上实跑 Prompt 截图、执行过程及有没有中途踩线纠偏</div>",
+      "label": "发出 TASK-03：怎么边跑边盯住它不跑偏",
+      "title": "实操演练 1：发出 TASK-03，怎么边跑边盯住它不跑偏？",
+      "lead": "从 5.2 检查点出发，按查起点、发指令、看 diff 三步把 /diff 做出来",
+      "html": "<div class=\"ch5-keep-lit\" style=\"display:flex;flex-direction:column;gap:12px\"><div class=\"ch5-step-flow\"><div class=\"ch5-step-card is-dark\" data-reveal=\"0\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">01</span><h3>核对起点</h3></div><ul class=\"ch5-mini-bul\"><li>停在 5.2 提交（<code>5759efcb</code>）</li><li><code>git status --short</code> 为空</li><li>新开一条干净的 Codex 对话</li></ul></div><div class=\"ch5-step-arr\" data-reveal=\"1\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 34 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p26-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#5A51D1\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 2 11 L 26 11\" fill=\"none\" stroke=\"#5A51D1\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p26-a)\"/></svg></div><div class=\"ch5-step-card\" data-role=\"agent\" data-reveal=\"1\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">02</span><h3>发带边界指令</h3></div><ul class=\"ch5-mini-bul\"><li>只新开 <code>/diff</code> 和 <code>useDiff</code></li><li>锁死 6 个老文件和 <code>NotSupported</code></li><li>写明不做项，附上 <code>c14</code> / <code>c16</code></li></ul></div><div class=\"ch5-step-arr\" data-reveal=\"2\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 34 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p26-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#15803D\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.14s\" d=\"M 2 11 L 26 11\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p26-b)\"/></svg></div><div class=\"ch5-step-card\" data-role=\"ok\" data-reveal=\"2\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">03</span><h3>跑完看 diff</h3></div><ul class=\"ch5-mini-bul\"><li><b>9 文件 +449 行</b>，共享包 0 改动</li><li>复核只抓出 1 句多写的 CR-01</li><li>无 React 入口顺手挡掉 SSR 500</li></ul></div></div><div class=\"ch5-foot-dock\" data-reveal=\"2\"><div class=\"p-bar is-light\" style=\"padding:7px 14px;font-size:17.5px\">B 组实测撞出意外收获：用 <code>jsoncrack-react/diff</code> 躲过 SSR 500 报错，正好证明 5.1 拆无 React 入口有用</div><details class=\"p-pop\"><summary>查看实跑记录</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>B 组实跑 Prompt 与过程记录（feat/ch05-03-b / 595183dd）</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div style=\"display:flex;flex-direction:column;gap:10px\"><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>实际发出的 TASK-03 带护栏 Prompt</span><span>16m 52s · 175 步</span></div><pre style=\"white-space:pre-wrap;font-size:14.5px;line-height:1.48\">请先阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§3（TASK-03）、§5（Draft 边界）和 §6（非目标），以及 PLAN.md §3 与共享包 packages/jsoncrack-react 已导出的 compareJson / DiffGraph。\n\n只完成 TASK-03（双输入与错误状态），把已有差异模型和 DiffGraph 接到网页版：\n1. 允许改动范围：仅新增 apps/www/src/pages/diff.tsx、apps/www/src/features/diff/**、apps/www/src/store/useDiff.ts，并在 apps/www/src/layout/PageLayout/Navbar.tsx 增加 /diff 入口；接入 DiffGraph 时显式传入 apps/www/src/constants/graph.ts 的 SUPPORTED_LIMIT。\n2. 严禁触碰单输入 6 个禁区文件（editor.tsx、features/editor/**、useFile.ts、useJson.ts、parser.ts、JSONCrackComponent.tsx）；严禁复用带外链的 NotSupported.tsx，超限提示自建且不得含外部产品升级链接；不引入新依赖。\n3. 本次不做清单：不做本地持久化（REQ-033）、不做节点点击详情（REQ-034）、不抢做 5.4 的差异摘要与「只看变化」开关、不添加第 6 章的旧图提示文案（CR-01）。\n4. 边界反例：用 fixtures/c03-nested 作为有效基线；c14-invalid-before 与 c15-invalid-after 出错时必须指明出错侧且保留上次合并图不清空；c16-first-invalid 首次即错显示空状态与出错侧提示；c17/c18 超限不画图且无外链。\n\n完成后运行 pnpm --filter www lint 与 pnpm --filter www build，并输出 git diff --stat 与 git status --short --untracked-files=all。</pre></div><div class=\"p-code ch5-code\"><div class=\"p-code-head\"><span>git diff --stat 与关键决策记录</span><span>feat/ch05-03-b</span></div><pre style=\"white-space:pre-wrap;font-size:14.5px;line-height:1.48\">===== 实验组 B（feat/ch05-03-b / 595183dd）git diff --stat =====\n apps/www/public/sitemap-0.xml             |  1 +\n apps/www/src/layout/PageLayout/Navbar.tsx | 11 +++++++++++\n 2 files changed, 12 insertions(+)\n\n===== 新增文件（7 个，全在 apps/www）=====\n?? apps/www/src/features/diff/DiffGraphCanvas.tsx\n?? apps/www/src/features/diff/DiffInputPanel.tsx\n?? apps/www/src/features/diff/DiffResultPanel.tsx\n?? apps/www/src/features/diff/DiffTooLarge.tsx\n?? apps/www/src/features/diff/DiffWorkspace.tsx\n?? apps/www/src/pages/diff.tsx\n?? apps/www/src/store/useDiff.ts\n\n===== 实跑关键发现 =====\n1. useDiff.ts 必须从 jsoncrack-react/diff 导入 compareJson：从主入口导入时 dev SSR 报 500（react-zoomable-ui 读取 navigator.vendor），正好印证 5.1/5.2 拆出无 React 子入口的价值\n2. 导航入口沿用 visibleFrom=&quot;sm&quot;，360px 窄屏无横向溢出\n3. 人工复核发现 1 处多写的提示语：DiffResultPanel.tsx / DiffWorkspace.tsx 带入了第 6 章的「Showing the last successful comparison.」（CR-01），按 p29 规则原地小修 1 轮去掉即可</pre></div></div></div></details></div></div>",
       "repro": {
         "label": "复现：5.3 TASK-03 实操核对命令",
         "steps": [
@@ -179,61 +195,65 @@ window.lesson = {
           },
           {
             "text": "Codex 跑完后立刻核查改了哪些文件",
-            "code": "git diff --stat"
+            "code": "git diff --stat && git status --short --untracked-files=all"
           }
         ],
-        "note": "实际发出的 Prompt 文本与实跑记录待录屏后补入"
+        "note": "对应本次演练提交 feat/ch05-03-b（595183dd）；若现场跑完发现带入 CR-01 文案，按 p29 原地小修 1 轮去掉"
       },
       "steps": [
-        "带看 1-2-3 实操骨架：起点、发指令、看 diff",
-        "标明实跑输出待录制完成后补填"
+        "01 核对 5.2 起点并开新对话",
+        "02 发出带三道边界的 TASK-03 指令",
+        "03 看 diff 结果和无 React 入口防 500 收获"
       ],
       "script": [
-        "【操作提示｜带看实操第 1 步和第 2 步卡片】\n\n这一页对应正式录制时的第一段上机实操：先确认工作区停在 5.2 检查点且完全干净，再把带上护栏和不做清单的 TASK-03 请求发出去。\n\n【操作提示｜正式录制时在此切入终端与 Codex 实操】",
-        "【操作提示｜指向第 3 步和底部待填提示，强调边跑边盯】\n\n注意看第 3 步：它开始改文件或刚写完的时候，第一时间盯住 git diff 看有没有跑出范围外。具体的实跑 Prompt 截图和过程记录，等正式录制跑完再原样填进这页。"
+        "【操作提示｜点亮 01 起点卡】\n\n看实验组 B 动手落地的三步流程。第一步先核对起点：确认代码停在 5.2 提交 5759efcb，git status 是空的，然后新开一条干净的 Codex 对话。",
+        "【操作提示｜点亮 02 发指令卡，可按需点右下角「查看实跑记录」】\n\n第二步把带三道边界的 TASK-03 指令发出去：只新开 /diff 和 useDiff，锁死 6 个老文件和 NotSupported，写明先不做什么，再附上 c14 和 c16 两个例子。",
+        "【操作提示｜点亮 03 看 diff 卡与底部意外收获条】\n\n第三步跑完立刻看 diff：一共 9 个文件加 449 行，共享包一行没动，复核只抓出 1 句多写的 CR-01。更有意思的是，在本地 dev 跑的时候，还顺手踩出一条验证：如果从主入口引入 compareJson，页面渲染会因为浏览器全局对象报 500 错；改从 5.1 拆出来的无 React 入口 jsoncrack-react/diff 引入，立刻就通了，正好印证前面守住纯逻辑入口的价值。"
       ],
       "teaching": [],
       "source": "index.html#p26",
-      "seconds": 60
+      "seconds": 90
     },
     {
       "id": "p27",
       "segment": "救场与落地",
-      "label": "核对 /diff 落地：报错留旧图、首次空态与禁区检查",
-      "title": "实操演练 2：/diff 上线后的三项真实核查",
-      "lead": "对照旧页禁区、浏览器报错留旧图和构建命令，逐项验通 /diff",
-      "html": "<div class=\"ch5-verify-grid is-3col\"><div class=\"ch5-verify-col\" style=\"--c:#243042\" data-reveal=\"0\"><div class=\"ch5-verify-badge\"><i>1</i>禁区零改动核对</div><p><span class=\"ch5-pending-tag\">待录制实跑后填入</span></p><p>用 <code class=\"p-mono\">git diff --stat</code> 验证旧编辑器、useFile、useJson 零改动</p></div><div class=\"ch5-verify-col\" style=\"--c:#2F6FED\" data-reveal=\"0\"><div class=\"ch5-verify-badge\"><i>2</i>AC-14~18 与 AC-20 走查</div><p><span class=\"ch5-pending-tag\">待录制实跑后填入</span></p><p>核实报错保留旧图、首次空态、页内超限提示不跳外链</p></div><div class=\"ch5-verify-col\" style=\"--c:#176B53\" data-reveal=\"0\"><div class=\"ch5-verify-badge\"><i>3</i>www 端检查与构建</div><p><span class=\"ch5-pending-tag\">待录制实跑后填入</span></p><p>记录 <code class=\"p-mono\">pnpm --filter www lint / build</code> 实测输出</p></div></div><div class=\"p-bar is-light\" data-reveal=\"1\" style=\"padding:8px 16px;font-size:18px\"><span class=\"ch5-pending-tag\">待录制实跑后填入</span>　录屏实测跑通后再回填三格实况，保证每条输出都有真实运行依据</div>",
+      "label": "核对 /diff 落地：先查改动，再点页面，最后跑构建",
+      "title": "实操演练 2：/diff 上线后的三步真实核查",
+      "lead": "别光听 AI 说「做好了」，按顺序查改动、点页面、跑命令才算数",
+      "html": "<div class=\"ch5-keep-lit\" style=\"display:flex;flex-direction:column;gap:12px\"><div class=\"ch5-step-flow\"><div class=\"ch5-step-card\" data-role=\"us\" data-reveal=\"0\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">01</span><h3>先查改动范围</h3></div><ul class=\"ch5-mini-bul\"><li><b>9 文件 +449 / -0 行</b>，共享包 0 改动</li><li>6 个老文件和 <code>NotSupported</code> 0 改动</li><li>小修 1 轮去掉多写的 CR-01 提示语</li></ul></div><div class=\"ch5-step-arr\" data-reveal=\"1\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 34 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p27-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#2F6FED\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 2 11 L 26 11\" fill=\"none\" stroke=\"#2F6FED\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p27-a)\"/></svg></div><div class=\"ch5-step-card\" data-role=\"ctx\" data-reveal=\"1\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">02</span><h3>浏览器逐项点一遍</h3></div><ul class=\"ch5-mini-bul\"><li><code>c14/c15</code> 指明哪边错，旧图还在</li><li><code>c16</code> 首次空白，<code>c17/c18</code> 超限无外链</li><li><code>AC-20</code> 无外发、360px 和 <code>/editor</code> 正常</li></ul></div><div class=\"ch5-step-arr\" data-reveal=\"2\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 34 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p27-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#15803D\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.14s\" d=\"M 2 11 L 26 11\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p27-b)\"/></svg></div><div class=\"ch5-step-card\" data-role=\"ok\" data-reveal=\"2\"><div class=\"ch5-step-head\"><span class=\"ch5-step-num\">03</span><h3>跑检查与构建</h3></div><ul class=\"ch5-mini-bul\"><li><code>pnpm --filter www lint</code> 全过</li><li><code>www build</code> <b>38/38</b> 静态页（含 <code>/diff</code>）</li><li><code>check-diff.ts</code> 23 条校验全绿</li></ul></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"padding:8px 16px;font-size:18px\">以上数据均来自 <code>feat/ch05-03-b</code>（<code>595183dd</code>）实测：看 <code>diff</code> + 点页面 + 跑构建，不凭 AI 口头汇报</div></div>",
       "steps": [
-        "展示禁区检查、浏览器行为与 www 构建三栏验收位",
-        "说明实跑结果将在录制后回填，继续看写歪后的救场信号"
+        "01 先查改动范围，顺手删掉多写的 CR-01",
+        "02 进浏览器走完 AC-14~20、360px 和老页回归",
+        "03 跑通 www lint、38 个静态页 build 和 check-diff"
       ],
       "script": [
-        "【操作提示｜逐一扫过 1 到 3 三栏检验位】\n\n这一页对应第二段实操验收：左边看 git diff 确认单输入老文件零改动；中间在本地页面走查报错留旧图、首次空态和页内超限提示；右边核对 www 端构建和检查结果。\n\n【操作提示｜正式录制时在此展示实测过程与日志】",
-        "【操作提示｜收束到底部标注，引出下一个真实话题】\n\n因为还没正式录屏实跑，三栏真实输出都清清楚楚留了「待录制实跑后填入」。接下来把视角切换到半路翻车的时候——真歪了怎么一眼识破？"
+        "【操作提示｜点亮 01 先查改动范围卡】\n\nAI 说做完了还不算数，按这三步亲自核查一遍。第一步先查改动范围：9 个文件加 449 行，共享包、6 个老文件和 NotSupported 都是零改动，顺手小修 1 轮把多写的那句 CR-01 提示语删掉。",
+        "【操作提示｜点亮 02 浏览器逐项点一遍卡】\n\n第二步进浏览器逐项点一遍：c14 和 c15 贴错能指明哪边错了，而且旧图还在；c16 第一次写错给空白提示；c17 和 c18 超限不画图也不跳外链；网络面板里没有把 JSON 发出去，360px 窄屏和老 /editor 页面也全都正常。",
+        "【操作提示｜点亮 03 跑检查与构建卡，落到底部条】\n\n第三步跑检查与构建：www 端的 lint 全过，build 产出包括 /diff 在内的 38 个静态页全绿，check-diff 校验脚本也全过。查完这三步，5.3 的 /diff 页面才算稳稳交卷。不过写代码不可能次次都顺风，要是半路就发现它写歪了怎么办？"
       ],
       "teaching": [],
       "source": "index.html#p27",
-      "seconds": 60
+      "seconds": 90
     },
     {
       "id": "p28",
       "segment": "救场与落地",
-      "label": "写到一半跑偏或绕弯，怎么第一时间识破",
-      "title": "写到一半跑偏或绕弯，怎么第一时间识破？",
-      "lead": "写歪不用等最后才发现，中途盯紧越界改动和绕弯补丁就能抓到",
-      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1.05fr 0.95fr;gap:16px;align-items:stretch\"><div style=\"display:flex;flex-direction:column;gap:8px;min-width:0\" data-reveal=\"0\"><div class=\"p-code ch5-code\" style=\"font-size:15px\"><div class=\"p-code-head\"><span>信号一 · git diff --stat 抓现行</span><span style=\"color:#A8350F\">跑出范围外</span></div><pre style='padding:7px 12px'><span style=\"display:block\">  apps/www/src/pages/diff.tsx       | +68</span><span style=\"display:block\">  apps/www/src/features/diff/useDiff| +42</span><span class=\"del\">! apps/www/src/pages/editor.tsx     | +19  ← 动了禁区</span><span class=\"del\">! apps/www/package.json             | +3   ← 擅自加包</span></pre></div><div class=\"p-box is-soft\" data-role=\"gate\" style=\"padding:8px 13px\"><p style=\"font-size:16.5px;line-height:1.35\"><b>当场做法：</b>看到名单以外的文件或新增依赖，立刻按停</p></div></div><div style=\"display:flex;flex-direction:column;gap:8px;min-width:0\" data-reveal=\"1\"><div class=\"p-box\" data-role=\"agent\" style=\"padding:11px 15px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div class=\"p-head\" style=\"margin-bottom:0\"><h3 style=\"font-size:21px\">信号二 · X-Y problem</h3><span class=\"p-tag\" data-role=\"agent\">治标埋雷</span></div><div class=\"ch5-quote-bubble\" data-role=\"agent\" style=\"font-size:16px;padding:9px 13px\"><q>“因为状态没对齐，<em>为了绕过这个问题</em>，我去共享包 DiffGraph 里加了一层延迟定时器做兼容”</q></div><p style=\"font-size:16.5px;line-height:1.36;color:#2A2380\"><b>当场抓手：</b>听到「为了绕过…再多加一层兼容」，说明在凑假补丁，不是在修 <code>useDiff</code> 真正问题</p></div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:8px 18px;font-size:19.5px\">见到越界文件或「绕弯凑补丁」话术<b>马上打断</b>，绝不等它改乱十几份文件再回头收拾</div>",
+      "label": "写到一半跑偏或绕弯，怎么第一时间发现",
+      "title": "写到一半跑偏或绕弯，怎么第一时间发现？",
+      "lead": "别等改完十几份文件才收拾，半路盯住两个信号就能当场叫停",
+      "html": "<div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1.05fr 0.95fr;gap:16px;align-items:stretch\"><div class=\"ch5-sig-col\" data-reveal=\"0\"><div class=\"p-code ch5-code\" style=\"font-size:15px\"><div class=\"p-code-head\"><span>信号 1 · git diff --stat 看出越界</span><span style=\"color:#A8350F\">跑出范围外</span></div><pre style='padding:7px 12px'><span style=\"display:block\">  apps/www/src/pages/diff.tsx       | +68</span><span style=\"display:block\">  apps/www/src/features/diff/useDiff| +42</span><span class=\"del\">! apps/www/src/pages/editor.tsx     | +19  ← 动了禁区</span><span class=\"del\">! apps/www/package.json             | +3   ← 擅自加包</span></pre></div><div class=\"ch5-sig-arr\"><svg class=\"ch5-flow-svg is-vert\" viewBox=\"0 0 22 24\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p28-v1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#D9481C\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.10s\" d=\"M 11 2 L 11 16\" fill=\"none\" stroke=\"#D9481C\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p28-v1)\"/></svg></div><div class=\"p-box is-soft\" data-role=\"gate\" style=\"padding:8px 13px\"><p style=\"font-size:16px;line-height:1.35\"><b>立刻叫停：</b>只要名单外的文件动了，或者偷装了新包，当场按停</p></div></div><div class=\"ch5-sig-col\" data-reveal=\"1\"><div class=\"p-box\" data-role=\"agent\" style=\"padding:10px 14px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px\"><div class=\"p-head\" style=\"margin-bottom:0\"><h3 style=\"font-size:20px\">信号 2 · 绕弯打补丁（X-Y problem）</h3><span class=\"p-tag\" data-role=\"agent\">越补越乱</span></div><div class=\"ch5-quote-bubble\" data-role=\"agent\" style=\"font-size:15.5px;padding:8px 12px\"><q>“因为状态没对齐，<em>为了绕过这个问题</em>，我去共享包 DiffGraph 里加了一层延迟定时器做兼容”</q></div></div><div class=\"ch5-sig-arr\"><svg class=\"ch5-flow-svg is-vert\" viewBox=\"0 0 22 24\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p28-v2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#5A51D1\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.16s\" d=\"M 11 2 L 11 16\" fill=\"none\" stroke=\"#5A51D1\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p28-v2)\"/></svg></div><div class=\"p-box is-soft\" data-role=\"agent\" style=\"padding:8px 13px\"><p style=\"font-size:16px;line-height:1.35;color:#2A2380\"><b>立刻叫停：</b>听到「为了绕过…再加一层」，说明在凑假补丁，不是在修 <code>useDiff</code> 本身</p></div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:8px 18px;font-size:19.5px\">看到越界文件，或者听见「为了绕过…多加一层」，<b>当场打断</b></div>",
       "popovers": [
-        "<details class=\"p-pop\"><summary>最隐蔽的翻车套路</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>什么是 X-Y problem？</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div>本来你只想修状态更新问题 X，AI 第一遍用错了路子，为了圆那个错路子又发明了一层补丁 Y。接着你陪它绕去修 Y，最后越修越离谱</div></details>"
+        "<details class=\"p-pop\"><summary>最隐蔽的翻车套路</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>什么是 X-Y problem？</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div>本来你只想修状态更新问题 X，AI 第一遍路子走歪了，为了圆那个错路子又加了一层补丁 Y。接着你陪它去修 Y，最后越改越乱</div></details>"
       ],
       "steps": [
-        "信号一：git diff --stat 里直接抓出越界行",
-        "信号二：思考输出里抓 X-Y problem 绕弯补丁",
-        "见到苗头当场叫停"
+        "信号 1：git diff --stat 里直接看出越界改动",
+        "信号 2：解释里听到「为了绕过…再加一层」绕弯补丁",
+        "见到这两个苗头当场叫停"
       ],
       "script": [
-        "【操作提示｜聚焦左边代码块：git diff 里直接抓现行】\n\n千万别等它改完十几个文件再去救。盯紧两个最直接的现行信号：第一个在 git diff --stat 里——只要看到禁区里的 editor.tsx 或 package.json 冒出改动行，马上停。",
-        "【操作提示｜聚焦右边引用气泡：抓 X-Y problem】\n\n第二个藏在 AI 的解释里，也就是常说的 X-Y problem。当你听到它说「因为状态没对齐，为了绕过它我多加了一层定时器兼容」，说明它不是在修真正问题，而是在给错误路子贴假补丁。",
-        "【操作提示｜落到底部行动 bar】\n\n见到越界文件，或者听到这种「为了绕过…额外补一层」的话术，当场按停，别等越兜越远。"
+        "【操作提示｜聚焦左栏信号 1：git diff --stat】\n\n写歪不用等最后才收拾，半路盯住两个信号就能当场发现。第一个看 git diff --stat：只要看见名单外的老文件比如 editor.tsx 冒出改动，或者 package.json 被擅自加了新包，二话不说先按停。",
+        "【操作提示｜聚焦右栏信号 2：绕弯打补丁引用气泡】\n\n第二个看 AI 解释自己怎么改的时候，也就是常说的 X-Y problem。当你听到它说「因为状态没对齐，为了绕过这个问题，我到共享包里加了一层延迟定时器做兼容」，说明它不是在修真正出问题的 useDiff，而是在给错路子硬贴假补丁。",
+        "【操作提示｜落到底部行动条】\n\n记住这两个信号：只要看到越界文件，或者听见「为了绕过…再加一层」，当场打断，别等它改乱十几份文件。"
       ],
       "teaching": [],
       "source": "index.html#p28",
@@ -242,17 +262,17 @@ window.lesson = {
     {
       "id": "p29",
       "segment": "救场与落地",
-      "label": "真的翻车了怎么救？打补丁 vs 退回重来",
-      "title": "真的翻车了怎么救？直接看「硬补丁」和「回检查点重跑」的区别",
-      "lead": "连改两遍越修越乱时，退回干净检查点开新对话比硬打补丁快得多",
-      "html": "<div class=\"ch5-gif-frame\" data-reveal=\"0\">  <img src=\"external/demo-patch-vs-reset.gif\" alt=\"在错代码上连续打补丁越修越乱 vs git restore 回 5.2 检查点加边界一次通过的动态对比\">  <div class=\"ch5-gif-cap\">    <span>左 A 路：在错代码上硬补 2 轮，修好 A 又弄坏 B</span>    <span>右 B 路：git restore 回检查点 + 新会话补 2 条边界一次过</span>  </div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\" data-reveal=\"1\"><div class=\"p-box is-soft\" data-role=\"tool\" style=\"padding:9px 14px\"><div class=\"p-head\" style=\"margin-bottom:3px\"><h3 style=\"font-size:18.5px\">什么时候能原地修？</h3><span class=\"p-tag\" data-role=\"ok\">限 1–2 轮</span></div><p style=\"font-size:15.5px;line-height:1.38\">改的文件全对、禁区零改动，只漏了 1 条小边界或提示文案，给精确报错直接改</p></div><div class=\"p-box\" data-role=\"gate\" style=\"padding:9px 14px\"><div class=\"p-head\" style=\"margin-bottom:3px\"><h3 style=\"font-size:18.5px\">什么时候必须重来？</h3><span class=\"p-tag\" data-role=\"gate\">别再打第 3 个补丁</span></div><p style=\"font-size:15.5px;line-height:1.38\">碰了禁区、状态搅乱、连修两轮修 A 坏 B——用 <code class=\"p-mono\">git restore</code> 回检查点，带着新学到的 2 句边界开新会话重跑</p></div></div>",
+      "label": "真的写歪了怎么救？原地小修 vs 退回重来",
+      "title": "真的写歪了怎么救？直接看「硬补丁」和「退回重来」的区别",
+      "lead": "连改两遍还是越修越乱时，退回干净检查点开新对话比硬补快得多",
+      "html": "<div class=\"ch5-gif-frame\" data-reveal=\"0\">  <img src=\"external/demo-patch-vs-reset.gif\" alt=\"在错代码上连续打补丁越修越乱 vs git restore 回 5.2 检查点加边界一次通过的动态对比\">  <div class=\"ch5-gif-cap\">    <span>左 A 路：在错代码上硬补 2 轮，修好 A 又弄坏 B</span>    <span>右 B 路：git restore 回检查点 + 新对话补 2 条边界一次过</span>  </div></div><div class=\"ch5-2col\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:12px\" data-reveal=\"1\"><div class=\"p-box is-soft\" data-role=\"tool\" style=\"padding:9px 14px\"><div class=\"p-head\" style=\"margin-bottom:5px\"><h3 style=\"font-size:18.5px\">什么时候能原地修？</h3><span class=\"p-tag\" data-role=\"ok\">限 1–2 轮</span></div><div class=\"ch5-rule-rows\"><div class=\"ch5-rule-row\"><span class=\"ch5-rule-lbl\">看情况</span><span>文件全对、没碰禁区，只差 1 条小边界或 1 句提示语</span></div><div class=\"ch5-rule-row\"><span class=\"ch5-rule-lbl\">怎么做</span><span>把具体报错指给它，原地改完重验即可</span></div></div></div><div class=\"p-box\" data-role=\"gate\" style=\"padding:9px 14px\"><div class=\"p-head\" style=\"margin-bottom:5px\"><h3 style=\"font-size:18.5px\">什么时候必须重来？</h3><span class=\"p-tag\" data-role=\"gate\">别试第 3 次</span></div><div class=\"ch5-rule-rows\"><div class=\"ch5-rule-row\"><span class=\"ch5-rule-lbl\">看情况</span><span>碰了禁区、状态搅乱，或改两遍修好 A 又弄坏 B</span></div><div class=\"ch5-rule-row\"><span class=\"ch5-rule-lbl\">怎么做</span><span><code class=\"p-mono\">git restore</code> 回 5.2，带新学到的 2 条边界开新对话重跑</span></div></div></div></div>",
       "steps": [
-        "对照动图看打补丁为什么容易修 A 坏 B",
-        "分清「限 1–2 轮原地修」和「直接回检查点重开」的界线"
+        "看动图对比：硬打补丁为什么容易修 A 坏 B",
+        "分清「限 1–2 轮原地修」和「直接退回检查点重开」的分界线"
       ],
       "script": [
-        "【操作提示｜停留看动图，讲透「打补丁 vs 退回重跑」的差距】\n\n一旦喊停，到底接着修还是重来？看这张动图对比：左边是在错代码上硬补，第一轮补完留旧图却弄坏了首次空态，第二轮去补空态又把状态线改乱了，越修越乱，是因为旧对话里还全堆着错误的上下文。\n\n右边直接 git restore 退回 5.2 检查点，新开一个干净对话，把刚踩出的两条边界补清再发，一遍就过。",
-        "【操作提示｜带看底下左右两张小卡，给出明确分叉尺子】\n\n所以标准特别简单：文件全对、只漏一两条边角小事，限定一两轮原地小修就行；但凡碰了禁区、状态搅乱或者连修两遍修 A 坏 B，立刻停手退回检查点，别补第三次。"
+        "【操作提示｜停留看动图，对比左路硬补丁与右路退回重跑】\n\n喊停之后，到底是接着原地修，还是干脆退回去重来？看这张动图：左边是在错代码上硬补，第一遍补完留旧图却弄坏了首次空白，第二遍去补空白又把状态改乱了，越修越乱，是因为旧对话里堆满了出错的上下文。\n\n右边直接 git restore 退回 5.2 检查点，新开一条干净对话，把刚踩出来的两条边界补进要求里重发，一遍就过。",
+        "【操作提示｜带看底下左右两张分流卡】\n\n所以分界线很简单：改的文件全对、禁区一行没动，只差一条小边界或一句提示语，把具体报错指给它，原地修一两轮就行；只要碰了禁区、状态搅乱，或者改两轮修好 A 又弄坏 B，立刻停手退回检查点重开，别试第三次。"
       ],
       "teaching": [],
       "source": "index.html#p29",
@@ -262,10 +282,10 @@ window.lesson = {
       "id": "p29a",
       "segment": "救场与落地",
       "layout": "evidence-scene",
-      "label": "官方一手背书：连改两次不对，别再补第三次",
-      "title": "连改两次不对，别赌第三次",
-      "lead": "连官方手册都提醒：同一处改两次还不对，别硬修第三次，清空重开",
-      "html": "<div class=\"p-shot\" style=\"--shot-h:200px\" data-reveal=\"0\">  <div class=\"p-page\">    <div class=\"p-page-bar\"><i></i><i></i><i></i>code.claude.com · Anthropic · 官方最佳实践</div>    <img src=\"external/anthropic-correct-twice-clear.png\" alt=\"Anthropic Claude Code 官方文档建议连改两次没对就执行 /rewind 与 /clear 的原文截图\">  </div>  <p class=\"p-shot-note\">记住：先用 Git 或 /rewind 把代码退回干净点，再用 /clear 换一条干净对话，把踩过的坑写成边界重发一遍</p></div>",
+      "label": "连改两次不对，别试第三次",
+      "title": "连改两次不对，别试第三次",
+      "lead": "Anthropic 官方手册也是同款建议：同一处改两次还不对，退回代码清空重开",
+      "html": "<div class=\"p-shot\" style=\"--shot-h:200px\" data-reveal=\"0\">  <div class=\"p-page\">    <div class=\"p-page-bar\"><i></i><i></i><i></i>code.claude.com · Anthropic · 官方最佳实践</div>    <img src=\"external/anthropic-correct-twice-clear.png\" alt=\"Anthropic Claude Code 官方文档建议连改两次没对就执行 /rewind 与 /clear 的原文截图\">  </div>  <p class=\"p-shot-note\">记住两步：先用 Git 或 /rewind 把代码退回干净点，再用 /clear 开一条新对话，把踩过的坑写进新要求重发</p></div>",
       "refs": [
         {
           "kind": "live",
@@ -275,10 +295,10 @@ window.lesson = {
         }
       ],
       "steps": [
-        "对照官方原话：连改两次不对直接清掉重开，不赌第三次"
+        "看官方原话：连改两次不对直接退回清空重开，别硬撑第三次"
       ],
       "script": [
-        "【操作提示｜展示 Anthropic 官方最佳实践截图，强化说服力】\n\n最后给一条官方实证。Anthropic 在自家最佳实践文档里写过完全一样的建议：如果同一件事你连续改了两次还没改对，千万别接着在原对话里修第三次。\n\n第三次去读前两回的失败记录只会越来越晕；按官方说的做——代码退回去，对话用 /clear 清掉，把刚明白的约束写进一条新指令重新开，往往一发就搞定。"
+        "【操作提示｜展示 Anthropic 官方最佳实践截图】\n\nAnthropic 官方最佳实践文档里也写了完全一样的建议：同一个问题你连续纠正两次还没对，就别在原对话里硬撑第三次。\n\n第三次接着前面两次失败的上下文往下聊，AI 只会越改越乱；按官方说的，先用 Git 或 /rewind 把代码退回干净状态，再用 /clear 开新对话，把新踩出来的边界写清楚重发一次。"
       ],
       "teaching": [],
       "source": "index.html#p29a",
@@ -289,17 +309,17 @@ window.lesson = {
       "segment": "自检与交接",
       "label": "带着什么进入 5.4",
       "title": "带着什么进入 5.4？",
-      "lead": "把「不做清单」和「连歪两次就重来」记住，接着学大改动审查",
-      "html": "<div class=\"ch5-p20-top\"><div class=\"ch5-p20-pin\" data-reveal=\"0\"><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">5.3 核心心法</span><p>不做清单拦加戏<br>连歪两次回检查点</p></div></div><div class=\"ch5-p20-exits\" data-reveal=\"1\"><h3>本节留下</h3><ul class=\"p-exits\"><li class=\"is-pass\"><span>独立 <code>/diff</code> 对比页规划与交互底稿：错保留旧图、超限不跳外链</span></li><li class=\"is-pass\"><span>防抽卡三道护栏：说清规则、写不做清单、贴具体反例</span></li><li class=\"is-pass\"><span>看 <code>diff</code> 越界 + X-Y 绕弯抓包，以及连错两轮退回重来铁律</span></li></ul></div></div><div class=\"ch5-route-box\" data-reveal=\"2\"><div class=\"ch5-route-label\"><span class=\"p-tag\" data-role=\"us\">下一站 5.4</span><span>补完摘要、只看变化与符号，正面搞定「一次改了十几个文件怎么才敢合进主线」</span></div><div class=\"p-bar is-light\" style=\"padding:8px 16px;font-size:18.5px\">核心预告：<b>四层漏斗快速审 diff · 抓出 <code>/review</code> 假意见三要素 · 哪些该写死脚本、哪些省掉</b></div></div>",
+      "lead": "记住「写明不做」和「连错两次就重来」，下一节学大改动怎么审",
+      "html": "<div class=\"ch5-p20-top\"><div class=\"ch5-p20-pin\" data-reveal=\"0\"><div class=\"ch5-takeaway-card\"><span class=\"ch5-takeaway-pin\">5.3 记住两句话</span><p>写明不做拦加戏<br>连错两次退回重来</p></div></div><div class=\"ch5-p20-exits\" data-reveal=\"1\"><h3>这一节留下</h3><ul class=\"p-exits\"><li class=\"is-pass\"><span>跑通验收的独立 <code>/diff</code> 页：错留旧图、超限无外链、老页一行没动</span></li><li class=\"is-pass\"><span>稳住 AI 的三句话：定范围禁区、写明先不做、给具体出错例子</span></li><li class=\"is-pass\"><span>盯 <code>diff</code> 越界和绕弯补丁，连错两次直接退回重开的规矩</span></li></ul></div></div><div class=\"ch5-route-box\" data-reveal=\"2\"><div class=\"ch5-route-label\"><span class=\"p-tag\" data-role=\"us\">下一站 5.4</span><span>补完差异摘要、「只看变化」和状态符号，接着搞定「一次改了十几个文件怎么查才敢合进主线」</span></div><div class=\"p-bar is-light\" style=\"padding:8px 16px;font-size:18.5px\">核心预告：<b>四层漏斗快速审 diff · 拆穿 <code>/review</code> 假意见三要素 · 哪些该写死脚本、哪些别过度检查</b></div></div>",
       "steps": [
-        "本节核心心法",
-        "本节留下的东西",
+        "5.3 记住两句话",
+        "这一节留下的三样东西",
         "带着问题进入 5.4 分层 Review"
       ],
       "script": [
-        "【操作提示｜聚焦左边手写便利贴，总结 5.3 核心心法】\n\n5.3 最核心的两条心法记在便利贴上：第一，用不做清单拦住模型自由加戏；第二，连歪两次果断退回检查点。",
-        "【操作提示｜扫过右侧三条成果清单】\n\n本节一共留下三样东西：不碰旧页面的双输入页面方案、防抽卡的三道护栏，以及看 diff 越界和 X-Y 绕弯的止损规矩。",
-        "【操作提示｜落到底部下一站提示，引出 5.4 分层 Review】\n\n功能写出来了，可前前后后一次改了十几个文件，到底怎么查才能放心合进主线？下一节 5.4 我们专门讲大改动分层验收。"
+        "【操作提示｜聚焦左边便利贴，总结 5.3 两句话】\n\n收尾一下 5.3，记住这两句话就行：第一，写明先不做，拦住 AI 到处加戏；第二，连错两次，果断退回检查点重来。",
+        "【操作提示｜扫过右侧三条成果清单】\n\n这一节一共留下三样东西：跑通验收、不碰老页面的独立 /diff 页；定范围、写明不做、给例子的防抽卡三句话；还有半路盯 diff 越界和绕弯补丁、连错两次就退回的止损规矩。",
+        "【操作提示｜落到底部下一站预告，引出 5.4】\n\n页面做出来了，可前前后后一次改了这么多文件，到底怎么审查才敢放心合进主线？下一节 5.4 我们补完差异摘要、「只看变化」和状态符号，专门解决大改动的分层审查和整体验收。"
       ],
       "teaching": [],
       "source": "index.html#p30",
@@ -317,11 +337,11 @@ window.lesson = {
     },
     {
       "label": "对照实验",
-      "seconds": 300
+      "seconds": 450
     },
     {
       "label": "救场与落地",
-      "seconds": 300
+      "seconds": 360
     },
     {
       "label": "自检与交接",
