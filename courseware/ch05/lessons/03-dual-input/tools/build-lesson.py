@@ -25,6 +25,7 @@ lesson = Lesson(
     prep=[
         "确认教学分支停在 5.2 检查点（5759efcb），TASK-01 模型与 TASK-02 合并图 / DiffGraph 已完成且共享包已最新 build",
         "备好本次 A/B 对照实跑分支与提交：对照组 A（feat/ch05-03-a / 3a3b90ec）与实验组 B（feat/ch05-03-b / 595183dd）",
+        "p27 演示 B 组 1 轮原地小修时，基于 595183dd 新开一条干净的 Codex 会话（不要续聊 B 组原对话，原对话上下文窗口已用 229K / 258K、仅剩 12%）",
         "准备启动 pnpm dev:www 本地服务，编辑器定位 docs/specs/TASKS.md（TASK-03）、PLAN.md §3 与 fixtures/c03、c14~c18",
         "确认网络/代理可拉取 Google Fonts，防止 pnpm --filter www build 时 next/font 拉字体报错",
     ],
@@ -39,7 +40,7 @@ scene(
     layout="lesson-cover",
     label="不设边界会怎么翻车？双输入与跑偏救场",
     title="不设边界会怎么翻车？",
-    lead="做 /diff 双输入页面：先比放手写和划边界差在哪，再做出页面，最后学写歪怎么救",
+    lead="做 /diff 双输入页面：先比放手写和划边界差在哪，再核查 B 组并小修定稿，最后学写歪怎么救",
     html=(
         chapter_map(3)
         + '<div class="ch5-p21-bridge" data-reveal="1">'
@@ -49,7 +50,7 @@ scene(
         '<div class="ch5-p21-goals-wrap" data-reveal="2">'
         '<div class="ch5-p21-goals-head">'
         '<span class="p-tag" data-role="us">5.3 按顺序做三件事</span>'
-        "<span>先比清差别 → 再划好边界做出来 → 写歪了知道怎么救</span>"
+        "<span>先比清差别 → 再核查 B 组并小修定稿 → 写歪了知道怎么救</span>"
         "</div>"
         '<div class="ch5-p21-flow">'
         '<div class="ch5-p21-card" data-role="tool">'
@@ -59,9 +60,9 @@ scene(
         "</div>"
         f'<div class="ch5-step-arr">{flow_arrow_svg("p21-a1", "#5A51D1", "0.10s", width=28)}</div>'
         '<div class="ch5-p21-card" data-role="ok">'
-        '<span class="ch5-p21-num">02 · 做出 /diff 页</span>'
-        "<h3>加上三道边界跑通任务</h3>"
-        "<p>贴两份 JSON 实时对比，出错保留旧图、超限无外链，老页面一行不动</p>"
+        '<span class="ch5-p21-num">02 · 核查与小修</span>'
+        "<h3>验完 B 组再做 1 轮小修</h3>"
+        "<p>查改动、点页面、跑构建，抓出 2 处偷跑的 CR-01 后开新会话定稿</p>"
         "</div>"
         f'<div class="ch5-step-arr">{flow_arrow_svg("p21-a2", "#D9481C", "0.20s", width=28)}</div>'
         '<div class="ch5-p21-card" data-role="gate">'
@@ -261,9 +262,18 @@ P26_RUN_LOG = """===== 实验组 B（feat/ch05-03-b / 595183dd）git diff --stat
 ?? apps/www/src/store/useDiff.ts
 
 ===== 实跑关键发现 =====
-1. useDiff.ts 必须从 jsoncrack-react/diff 导入 compareJson：从主入口导入时 dev SSR 报 500（react-zoomable-ui 读取 navigator.vendor），正好印证 5.1/5.2 拆出无 React 子入口的价值
-2. 导航入口沿用 visibleFrom="sm"，360px 窄屏无横向溢出
-3. 人工复核发现 1 处多写的提示语：DiffResultPanel.tsx / DiffWorkspace.tsx 带入了第 6 章的「Showing the last successful comparison.」（CR-01），按 p29 规则原地小修 1 轮去掉即可"""
+1. useDiff.ts 必须从 jsoncrack-react/diff 引入 compareJson：从主入口引入时，生产打包靠 tree-shaking 遮住了问题，一跑本地 dev 就直接报 500 错（react-zoomable-ui 顶层读取 navigator.vendor），换回 5.1 拆出的无 React 入口立刻正常
+2. 360px 窄屏发现导航右侧挤出 16px 后改用 visibleFrom="sm"；图默认贴左上角时克制不动共享包，只在网页侧 DiffGraphCanvas.tsx 用 CSS 居中
+3. 人工复查抓出 2 处多写的第 6 章 CR-01 旧图提示语：DiffResultPanel.tsx:36（Showing the last successful comparison. 及 stale prop）与 DiffWorkspace.tsx:76（The last successful comparison is still shown below.）；且 B 组原对话上下文窗口已用 229K / 258K（只剩 12%），应基于 595183dd 新开干净对话做 1 轮小修"""
+
+PROMPT_P27_FIX = """当前分支已切到 feat/ch05-03-b（595183dd）。请只做 1 轮定点小修，清理提前带入第 6 章 CR-01 的旧图提示文案：
+1. 允许改动范围：仅限 apps/www/src/features/diff/DiffWorkspace.tsx 与 apps/www/src/features/diff/DiffResultPanel.tsx。
+2. 具体修改：
+   - DiffWorkspace.tsx 第 76 行改为 "Fix it to compare again."（删掉 "The last successful comparison is still shown below."）；
+   - DiffResultPanel.tsx 移除 stale prop 以及对应的橙色 "Showing the last successful comparison." 提示条（同步去掉 DiffWorkspace.tsx 调用处的 stale 传参）。
+3. 必须保留 REQ-022 行为（输入出错时，上一次有效的合并图继续保留显示不清空），严禁改动其他文件、6 个单输入禁区文件与共享包 packages/jsoncrack-react。
+
+完成后运行 pnpm --filter www lint 与 pnpm --filter www build，并输出 git diff --stat 与 git diff。"""
 
 scene(
     id="p24",
@@ -283,9 +293,9 @@ scene(
         '<div class="ch5-ab-dim" data-reveal="0">① 改了多少</div>'
         '<div class="ch5-ab-cell" data-role="ok" data-reveal="0"><b>9 文件 · +449 / -0 行</b>，全在 <code>apps/www</code>，共享包 0 改动</div></div>'
         '<div class="ch5-ab-row">'
-        '<div class="ch5-ab-cell" data-role="gate" data-reveal="0">抢跑 5.4 摘要/开关/图例/符号 + 3 按钮 + 自编 1500 上限</div>'
+        '<div class="ch5-ab-cell" data-role="gate" data-reveal="0">抢跑 5.4 摘要/开关/图例/符号 + 3 按钮 + 双 Monaco + CR-01</div>'
         '<div class="ch5-ab-dim" data-reveal="0">② 有没有加戏</div>'
-        '<div class="ch5-ab-cell" data-role="ok" data-reveal="0">只做 <code>TASK-03</code>；人工复核只抓出 1 句多写的 CR-01 提示语</div></div>'
+        '<div class="ch5-ab-cell" data-role="ok" data-reveal="0">只做 <code>TASK-03</code>；人工复核抓出 2 处偷跑的 CR-01 提示语</div></div>'
         '<div class="ch5-ab-cause" data-reveal="1">↓ 多改一倍多代码，干的活变多，时间和钱也跟着翻倍 ↓</div>'
         '<div class="ch5-ab-row">'
         '<div class="ch5-ab-cell" data-role="gate" data-reveal="1"><b>约 37 分钟</b> · 274 步 · <b>770K</b>（625K in + 145K out）</div>'
@@ -388,100 +398,130 @@ scene(
 scene(
     id="p26",
     segment="救场与落地",
-    label="发出 TASK-03：怎么边跑边盯住它不跑偏",
-    title="实操演练 1：发出 TASK-03，怎么边跑边盯住它不跑偏？",
-    lead="从 5.2 检查点出发，按查起点、发指令、看 diff 三步把 /diff 做出来",
+    label="实操 1：接手 B 组代码，三步查完抓漏网",
+    title="实操 1：接手 B 组代码，三步查完抓漏网",
+    lead="直接切到 feat/ch05-03-b（595183dd），别光听 AI 说做好了，按三步亲手查一遍",
     html=(
         '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
         '<div class="ch5-step-flow">'
         '<div class="ch5-step-card is-dark" data-reveal="0">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">01</span><h3>核对起点</h3></div>'
+        '<div class="ch5-step-head"><span class="ch5-step-num">01</span><h3>先看改了哪</h3></div>'
         '<ul class="ch5-mini-bul">'
-        '<li>停在 5.2 提交（<code>5759efcb</code>）</li>'
-        '<li><code>git status --short</code> 为空</li>'
-        "<li>新开一条干净的 Codex 对话</li>"
+        "<li><b>9 文件 +449 行</b>，老页面和共享包一行没碰</li>"
+        '<li>换 <code>jsoncrack-react/diff</code> 躲过 500 报错</li>'
+        '<li>图居中只改 CSS，360px 补 <code>visibleFrom="sm"</code></li>'
         "</ul></div>"
         f'<div class="ch5-step-arr" data-reveal="1">{flow_arrow_svg("p26-a", "#5A51D1", "0.08s", width=34)}</div>'
-        '<div class="ch5-step-card" data-role="agent" data-reveal="1">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>发带边界指令</h3></div>'
+        '<div class="ch5-step-card" data-role="ctx" data-reveal="1">'
+        '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>浏览器点一遍</h3></div>'
         '<ul class="ch5-mini-bul">'
-        '<li>只新开 <code>/diff</code> 和 <code>useDiff</code></li>'
-        '<li>锁死 6 个老文件和 <code>NotSupported</code></li>'
-        '<li>写明不做项，附上 <code>c14</code> / <code>c16</code></li>'
+        '<li><code>c14/c15</code> 留住旧图，<b>抓出 2 处多写的 CR-01</b></li>'
+        '<li><code>c16</code> 首次出错给空白，<code>c17/c18</code> 超限无外链</li>'
+        '<li>没往外发数据，360px 和 <code>/editor</code> 老页都正常</li>'
         "</ul></div>"
         f'<div class="ch5-step-arr" data-reveal="2">{flow_arrow_svg("p26-b", "#15803D", "0.14s", width=34)}</div>'
         '<div class="ch5-step-card" data-role="ok" data-reveal="2">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>跑完看 diff</h3></div>'
+        '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>跑检查和打包</h3></div>'
         '<ul class="ch5-mini-bul">'
-        "<li><b>9 文件 +449 行</b>，共享包 0 改动</li>"
-        "<li>复核只抓出 1 句多写的 CR-01</li>"
-        '<li>无 React 入口顺手挡掉 SSR 500</li>'
+        '<li><code>pnpm --filter www lint</code> 全过</li>'
+        '<li><code>www build</code> <b>38/38</b> 静态页（含 <code>/diff</code>）</li>'
+        '<li><code>check-diff.ts</code> 23 条脚本全绿</li>'
         "</ul></div></div>"
         '<div class="ch5-foot-dock" data-reveal="2">'
         '<div class="p-bar is-light" style="padding:7px 14px;font-size:17.5px">'
-        'B 组实测撞出意外收获：用 <code>jsoncrack-react/diff</code> 躲过 SSR 500 报错，正好证明 5.1 拆无 React 入口有用'
+        '三步查完，老页面和共享包一行没碰，只抓出 <b>2 处不该多写的 CR-01 提示语</b>'
         "</div>"
         + pop(
-            "B 组实跑 Prompt 与过程记录（feat/ch05-03-b / 595183dd）",
-            "查看实跑记录",
+            "B 组实跑改动与 3 个关键发现（feat/ch05-03-b / 595183dd）",
+            "查看实跑核查记录",
             '<div style="display:flex;flex-direction:column;gap:10px">'
-            '<div class="p-code ch5-code"><div class="p-code-head"><span>实际发出的 TASK-03 带护栏 Prompt</span><span>16m 52s · 175 步</span></div>'
-            f'<pre style="white-space:pre-wrap;font-size:14.5px;line-height:1.48">{escape(PROMPT_P23_GUARDED)}</pre></div>'
-            '<div class="p-code ch5-code"><div class="p-code-head"><span>git diff --stat 与关键决策记录</span><span>feat/ch05-03-b</span></div>'
+            '<div class="p-code ch5-code"><div class="p-code-head"><span>git diff --stat 与 3 个关键发现</span><span>feat/ch05-03-b · 16m 52s · 175 步</span></div>'
             f'<pre style="white-space:pre-wrap;font-size:14.5px;line-height:1.48">{escape(P26_RUN_LOG)}</pre></div>'
+            '<div class="p-code ch5-code"><div class="p-code-head"><span>对照参考：B 组当时发出的 TASK-03 带护栏 Prompt</span><span>595183dd</span></div>'
+            f'<pre style="white-space:pre-wrap;font-size:14px;line-height:1.45">{escape(PROMPT_P23_GUARDED)}</pre></div>'
             "</div>",
         )
         + "</div></div>"
     ),
     repro=repro(
         [
-            ("确认停在 5.2 检查点", "git status --short --untracked-files=all"),
-            ("Codex 跑完后立刻核查改了哪些文件", "git diff --stat && git status --short --untracked-files=all"),
+            ("切到 B 组分支看看改了哪些文件，确认老页面和共享包一行没碰", "git checkout feat/ch05-03-b && git diff --stat 5759efcb..595183dd"),
+            ("起本地服务点一遍 c03、c14/c15（找那 2 处 CR-01 提示语）、c16、c17/c18、360px 和 /editor", "pnpm dev:www"),
+            ("跑通静态检查、全站打包和差异脚本", "pnpm --filter www lint && pnpm --filter www build && node --experimental-strip-types packages/jsoncrack-react/scripts/check-diff.ts"),
         ],
-        note="对应本次演练提交 feat/ch05-03-b（595183dd）；若现场跑完发现带入 CR-01 文案，按 p29 原地小修 1 轮去掉",
-        label="复现：5.3 TASK-03 实操核对命令",
+        note="对应演练提交 feat/ch05-03-b（595183dd）；先查完点出那 2 处 CR-01，再到下一页做 1 轮小修",
+        label="复现：B 组代码三步核查命令",
     ),
-    steps=["01 核对 5.2 起点并开新对话", "02 发出带三道边界的 TASK-03 指令", "03 看 diff 结果和无 React 入口防 500 收获"],
+    steps=[
+        "01 先看改了哪些文件，顺手看懂 B 组守住边界的两个细节",
+        "02 进浏览器逐项点一遍，在 c14/c15 抓出 2 处多写的 CR-01",
+        "03 跑完 lint、38 个静态页 build 和 check-diff",
+    ],
 )
 
 
 scene(
     id="p27",
     segment="救场与落地",
-    label="核对 /diff 落地：先查改动，再点页面，最后跑构建",
-    title="实操演练 2：/diff 上线后的三步真实核查",
-    lead="别光听 AI 说「做好了」，按顺序查改动、点页面、跑命令才算数",
+    label="实操 2：B 组小修 1 轮 vs A 组直接重来",
+    title="实操 2：B 组小修 1 轮 vs A 组直接重来",
+    lead="文件全对只多 2 处提示语就原地改代码，跨包写乱 19 个文件直接弃用回 5.2",
     html=(
-        '<div class="ch5-keep-lit" style="display:flex;flex-direction:column;gap:12px">'
-        '<div class="ch5-step-flow">'
-        '<div class="ch5-step-card" data-role="us" data-reveal="0">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">01</span><h3>先查改动范围</h3></div>'
-        '<ul class="ch5-mini-bul">'
-        "<li><b>9 文件 +449 / -0 行</b>，共享包 0 改动</li>"
-        '<li>6 个老文件和 <code>NotSupported</code> 0 改动</li>'
-        "<li>小修 1 轮去掉多写的 CR-01 提示语</li>"
-        "</ul></div>"
-        f'<div class="ch5-step-arr" data-reveal="1">{flow_arrow_svg("p27-a", "#2F6FED", "0.08s", width=34)}</div>'
-        '<div class="ch5-step-card" data-role="ctx" data-reveal="1">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>浏览器逐项点一遍</h3></div>'
-        '<ul class="ch5-mini-bul">'
-        '<li><code>c14/c15</code> 指明哪边错，旧图还在</li>'
-        '<li><code>c16</code> 首次空白，<code>c17/c18</code> 超限无外链</li>'
-        '<li><code>AC-20</code> 无外发、360px 和 <code>/editor</code> 正常</li>'
-        "</ul></div>"
-        f'<div class="ch5-step-arr" data-reveal="2">{flow_arrow_svg("p27-b", "#15803D", "0.14s", width=34)}</div>'
-        '<div class="ch5-step-card" data-role="ok" data-reveal="2">'
-        '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>跑检查与构建</h3></div>'
-        '<ul class="ch5-mini-bul">'
-        '<li><code>pnpm --filter www lint</code> 全过</li>'
-        '<li><code>www build</code> <b>38/38</b> 静态页（含 <code>/diff</code>）</li>'
-        '<li><code>check-diff.ts</code> 23 条校验全绿</li>'
-        "</ul></div></div>"
-        '<div class="p-bar is-light" data-reveal="2" style="padding:8px 16px;font-size:18px">'
-        '以上数据均来自 <code>feat/ch05-03-b</code>（<code>595183dd</code>）实测：看 <code>diff</code> + 点页面 + 跑构建，不凭 AI 口头汇报'
+        '<div class="p-pair" style="align-items:stretch">'
+        '<div class="ch5-sig-col" data-reveal="0" style="justify-content:space-between">'
+        '<div class="p-head" style="margin-bottom:2px;padding:0 4px"><h3 style="font-size:20px;color:#11652F">B 组 · 代码原地小修 1 轮</h3><span class="p-tag" data-role="ok">新开干净会话</span></div>'
+        '<div class="p-box is-soft" data-role="ok" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#E3F2E6;color:#11652F">① 看问题</span><span>9 文件全对、老代码没碰，只多 2 处 CR-01（<code>DiffWorkspace:76</code>、<code>DiffResultPanel:36</code>）</span></div>'
+        "</div>"
+        f'<div class="ch5-sig-arr" style="height:20px">{flow_arrow_svg("p27-b1", "#15803D", "0.08s", width=22, vertical=True)}</div>'
+        '<div class="p-box" data-role="ok" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#15803D;color:#fff">② 判对话</span><span>原对话只剩 <b>12%（229K / 258K）</b>，硬续聊容易触发压缩、越改越飘 → 开新对话</span></div>'
+        "</div>"
+        f'<div class="ch5-sig-arr" style="height:20px">{flow_arrow_svg("p27-b2", "#15803D", "0.16s", width=22, vertical=True)}</div>'
+        '<div class="p-box is-soft" data-role="ok" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#E3F2E6;color:#11652F">③ 怎么收</span><span>基于 <code>595183dd</code> 1 轮删 2 处和 <code>stale</code> → 核 diff 过构建 → 提交 5.3 成品</span></div>'
         "</div></div>"
+        '<div class="p-join" data-reveal="1"><b>VS</b><span>都是改错<br>两种走法</span></div>'
+        '<div class="ch5-sig-col" data-reveal="1" style="justify-content:space-between">'
+        '<div class="p-head" style="margin-bottom:2px;padding:0 4px"><h3 style="font-size:20px;color:#A8350F">A 组 · 直接放弃重来</h3><span class="p-tag" data-role="gate">别原地硬拆</span></div>'
+        '<div class="p-box is-soft" data-role="gate" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#FCE6DD;color:#A8350F">① 看问题</span><span>改了 19 个文件、跨改共享包 10 个，5.4 功能和 3 个按钮全混在一起</span></div>'
+        "</div>"
+        f'<div class="ch5-sig-arr" style="height:20px">{flow_arrow_svg("p27-a1", "#D9481C", "0.08s", width=22, vertical=True)}</div>'
+        '<div class="p-box" data-role="gate" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#D9481C;color:#fff">② 判对话</span><span>A 对话已跑 <b>274 步、770K</b>，在乱掉的上下文里硬拆只会修好 A 又弄坏 B</span></div>'
+        "</div>"
+        f'<div class="ch5-sig-arr" style="height:20px">{flow_arrow_svg("p27-a2", "#D9481C", "0.16s", width=22, vertical=True)}</div>'
+        '<div class="p-box is-soft" data-role="gate" style="padding:8px 12px">'
+        '<div class="ch5-rule-row" style="grid-template-columns:72px minmax(0,1fr)"><span class="ch5-rule-lbl" style="background:#FCE6DD;color:#A8350F">③ 怎么收</span><span>直接丢掉 <code>feat/ch05-03-a</code>，退回 5.2（<code>5759efcb</code>）开新对话发 B 组要求</span></div>'
+        "</div></div></div>"
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar" style="padding:7px 14px;font-size:17.5px">记住一句：<b>原地小修是代码就地改</b>；原对话只剩 12% 空间时别硬接着聊，开新对话指明行号更快更稳</div>'
+        + pop(
+            "p27 实操：B 组新开干净会话删 2 处 CR-01 的完整 Prompt",
+            "查看小修 Prompt",
+            '<div style="display:flex;flex-direction:column;gap:10px">'
+            '<div class="p-code ch5-code"><div class="p-code-head"><span>在 feat/ch05-03-b（595183dd）上新开 Codex 会话发送</span><span>只改 2 个文件</span></div>'
+            f'<pre style="white-space:pre-wrap;font-size:15px;line-height:1.5">{escape(PROMPT_P27_FIX)}</pre></div>'
+            '<p style="margin:0;font-size:14.5px;color:#5B6573">提醒：B 组原对话的上下文窗口只剩 12%（229K / 258K），新开一条干净对话能避免触发压缩或越改越飘，1 轮就能改完提交</p>'
+            "</div>",
+        )
+        + "</div>"
     ),
-    steps=["01 先查改动范围，顺手删掉多写的 CR-01", "02 进浏览器走完 AC-14~20、360px 和老页回归", "03 跑通 www lint、38 个静态页 build 和 check-diff"],
+    repro=repro(
+        [
+            ("确认停在 B 组提交 feat/ch05-03-b（595183dd），新开一条干净的 Codex 对话（别接着原 229K/258K 对话聊）", "git status --short --untracked-files=all"),
+            ("发出本页「查看小修 Prompt」里的指令，跑完看 diff 确认只动了 DiffWorkspace.tsx 和 DiffResultPanel.tsx", "git diff --stat && git diff"),
+            ("重跑 lint、build 和浏览器 c14/c15（旧图还在但没了 CR-01 提示），全过后再提交为 5.3 成品", "pnpm --filter www lint && pnpm --filter www build"),
+        ],
+        note="A 组（feat/ch05-03-a）只拿来当反面例子对比，别在上面硬改",
+        label="复现：B 组开新对话 1 轮小修定稿",
+    ),
+    steps=[
+        "左列 B 组：只多 2 处 CR-01，基于 595183dd 开新干净会话小修 1 轮",
+        "右列 A 组：19 文件跨改共享包，绝不硬拆，直接退回 5.2 重来",
+        "分清代码就地改和对话要不要续：原对话只剩 12% 空间就新开一条聊",
+    ],
 )
 
 
@@ -494,44 +534,44 @@ scene(
     html=(
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:16px;align-items:stretch">'
         '<div class="ch5-sig-col" data-reveal="0">'
-        '<div class="p-code ch5-code" style="font-size:15px">'
+        '<div class="p-code ch5-code" style="font-size:14.5px">'
         '<div class="p-code-head"><span>信号 1 · git diff --stat 看出越界</span><span style="color:#A8350F">跑出范围外</span></div>'
         "<pre style='padding:7px 12px'>"
         + code_lines(
-            ("", escape("  apps/www/src/pages/diff.tsx       | +68")),
-            ("", escape("  apps/www/src/features/diff/useDiff| +42")),
-            ("del", escape("! apps/www/src/pages/editor.tsx     | +19  ← 动了禁区")),
-            ("del", escape("! apps/www/package.json             | +3   ← 擅自加包")),
+            ("", escape("  apps/www/src/pages/diff.tsx                | +46")),
+            ("del", escape("! packages/jsoncrack-react/src/diff/DiffGraph| +64  ← A 组跨改共享包")),
+            ("del", escape("! packages/jsoncrack-react/src/components/*  | +158 ← 波及 VS Code")),
+            ("del", escape("! editor.tsx / package.json                 | 若动老禁区或加包，立刻停")),
         )
         + "</pre></div>"
         f'<div class="ch5-sig-arr">{flow_arrow_svg("p28-v1", "#D9481C", "0.10s", width=24, vertical=True)}</div>'
         '<div class="p-box is-soft" data-role="gate" style="padding:8px 13px">'
-        '<p style="font-size:16px;line-height:1.35"><b>立刻叫停：</b>只要名单外的文件动了，或者偷装了新包，当场按停</p></div></div>'
+        '<p style="font-size:16px;line-height:1.35"><b>立刻叫停：</b>像 A 组冒出共享包，或者碰了老页面、偷装了新包，马上按停</p></div></div>'
         '<div class="ch5-sig-col" data-reveal="1">'
         '<div class="p-box" data-role="agent" style="padding:10px 14px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px">'
-        '<div class="p-head" style="margin-bottom:0"><h3 style="font-size:20px">信号 2 · 绕弯打补丁（X-Y problem）</h3><span class="p-tag" data-role="agent">越补越乱</span></div>'
+        '<div class="p-head" style="margin-bottom:0"><h3 style="font-size:20px">信号 2 · 绕弯打补丁（X-Y problem）</h3><span class="p-tag" data-role="agent">常见反例</span></div>'
         '<div class="ch5-quote-bubble" data-role="agent" style="font-size:15.5px;padding:8px 12px">'
         '<q>“因为状态没对齐，<em>为了绕过这个问题</em>，我去共享包 DiffGraph 里加了一层延迟定时器做兼容”</q>'
         "</div></div>"
         f'<div class="ch5-sig-arr">{flow_arrow_svg("p28-v2", "#5A51D1", "0.16s", width=24, vertical=True)}</div>'
         '<div class="p-box is-soft" data-role="agent" style="padding:8px 13px">'
-        '<p style="font-size:16px;line-height:1.35;color:#2A2380"><b>立刻叫停：</b>听到「为了绕过…再加一层」，说明在凑假补丁，不是在修 <code>useDiff</code> 本身</p>'
+        '<p style="font-size:16px;line-height:1.35;color:#2A2380"><b>立刻叫停：</b>听见「为了绕过…再加一层」立刻打断；像 B 组遇 500 报错，直接换无 React 入口修掉真正原因才对</p>'
         "</div></div></div>"
         '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:19.5px">看到越界文件，或者听见「为了绕过…多加一层」，<b>当场打断</b></div>'
     ),
     popovers=[
         pop("什么是 X-Y problem？", "最隐蔽的翻车套路", "本来你只想修状态更新问题 X，AI 第一遍路子走歪了，为了圆那个错路子又加了一层补丁 Y。接着你陪它去修 Y，最后越改越乱"),
     ],
-    steps=["信号 1：git diff --stat 里直接看出越界改动", "信号 2：解释里听到「为了绕过…再加一层」绕弯补丁", "见到这两个苗头当场叫停"],
+    steps=["信号 1：git diff --stat 里直接看出 A 组跨包与禁区越界", "信号 2：解释里听到「为了绕过…再加一层」绕弯补丁", "见到这两个苗头当场叫停"],
 )
 
 
 scene(
     id="p29",
     segment="救场与落地",
-    label="真的写歪了怎么救？原地小修 vs 退回重来",
-    title="真的写歪了怎么救？直接看「硬补丁」和「退回重来」的区别",
-    lead="连改两遍还是越修越乱时，退回干净检查点开新对话比硬补快得多",
+    label="真的写歪了怎么救？硬打补丁 vs 退回重来",
+    title="真的写歪了怎么救？硬打补丁 vs 退回重来",
+    lead="连改两遍还越修越乱时，退回 5.2 干净点开新对话，比硬打补丁快得多",
     html=(
         '<div class="ch5-gif-frame" data-reveal="0">'
         '  <img src="external/demo-patch-vs-reset.gif" alt="在错代码上连续打补丁越修越乱 vs git restore 回 5.2 检查点加边界一次通过的动态对比">'
@@ -542,16 +582,16 @@ scene(
         '</div>'
         '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-reveal="1">'
         '<div class="p-box is-soft" data-role="tool" style="padding:9px 14px">'
-        '<div class="p-head" style="margin-bottom:5px"><h3 style="font-size:18.5px">什么时候能原地修？</h3><span class="p-tag" data-role="ok">限 1–2 轮</span></div>'
+        '<div class="p-head" style="margin-bottom:5px"><h3 style="font-size:18.5px">什么时候原地修？</h3><span class="p-tag" data-role="ok">限 1–2 轮</span></div>'
         '<div class="ch5-rule-rows">'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>文件全对、没碰禁区，只差 1 条小边界或 1 句提示语</span></div>'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span>把具体报错指给它，原地改完重验即可</span></div>'
+        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>文件全对、老代码没碰，像 B 组只多 2 处 CR-01 提示语</span></div>'
+        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span>把文件和行号直接指给它改；原对话快满就新开一条聊</span></div>'
         "</div></div>"
         '<div class="p-box" data-role="gate" style="padding:9px 14px">'
         '<div class="p-head" style="margin-bottom:5px"><h3 style="font-size:18.5px">什么时候必须重来？</h3><span class="p-tag" data-role="gate">别试第 3 次</span></div>'
         '<div class="ch5-rule-rows">'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>碰了禁区、状态搅乱，或改两遍修好 A 又弄坏 B</span></div>'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span><code class="p-mono">git restore</code> 回 5.2，带新学到的 2 条边界开新对话重跑</span></div>'
+        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>像 A 组跨包改乱、碰了老禁区，或修好 A 又弄坏 B</span></div>'
+        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span><code class="p-mono">git restore</code> 回 5.2，把新踩的坑写进要求重开对话</span></div>'
         "</div></div></div>"
     ),
     steps=["看动图对比：硬打补丁为什么容易修 A 坏 B", "分清「限 1–2 轮原地修」和「直接退回检查点重开」的分界线"],
@@ -565,14 +605,29 @@ scene(
     layout="evidence-scene",
     label="连改两次不对，别试第三次",
     title="连改两次不对，别试第三次",
-    lead="Anthropic 官方手册也是同款建议：同一处改两次还不对，退回代码清空重开",
+    lead="Anthropic 官方手册也是同款建议：同一处改两次还不对，别硬撑第三次",
     html=(
-        '<div class="p-shot" style="--shot-h:200px" data-reveal="0">'
+        '<div class="p-shot" style="--shot-h:190px" data-reveal="0">'
         '  <div class="p-page">'
         '    <div class="p-page-bar"><i></i><i></i><i></i>code.claude.com · Anthropic · 官方最佳实践</div>'
         '    <img src="external/anthropic-correct-twice-clear.png" alt="Anthropic Claude Code 官方文档建议连改两次没对就执行 /rewind 与 /clear 的原文截图">'
         '  </div>'
-        '  <p class="p-shot-note">记住两步：先用 Git 或 /rewind 把代码退回干净点，再用 /clear 开一条新对话，把踩过的坑写进新要求重发</p>'
+        '  <div class="ch5-flow-steps-3" style="margin-top:8px">'
+        '    <div class="p-box is-soft" data-role="gate" style="padding:8px 10px;text-align:center">'
+        '      <b style="color:#A8350F;font-size:16.5px">① 代码退干净</b>'
+        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 Git 或 <code>/rewind</code> 回退</div>'
+        '    </div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-1", "#D9481C", "0.08s", width=26)}</div>'
+        '    <div class="p-box is-soft" data-role="tool" style="padding:8px 10px;text-align:center">'
+        '      <b style="color:#0F6E61;font-size:16.5px">② 清空旧对话</b>'
+        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 <code>/clear</code> 清掉失败上下文</div>'
+        '    </div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-2", "#15803D", "0.16s", width=26)}</div>'
+        '    <div class="p-box is-soft" data-role="ok" style="padding:8px 10px;text-align:center">'
+        '      <b style="color:#11652F;font-size:16.5px">③ 补坑重发</b>'
+        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">把踩过的坑写进新要求</div>'
+        '    </div>'
+        '  </div>'
         '</div>'
     ),
     refs=[
@@ -607,7 +662,7 @@ scene(
         '<div class="ch5-route-box" data-reveal="2">'
         '<div class="ch5-route-label"><span class="p-tag" data-role="us">下一站 5.4</span>'
         '<span>补完差异摘要、「只看变化」和状态符号，接着搞定「一次改了十几个文件怎么查才敢合进主线」</span></div>'
-        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b>四层漏斗快速审 diff · 拆穿 <code>/review</code> 假意见三要素 · 哪些该写死脚本、哪些别过度检查</b></div>'
+        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b>全量功能验收 · 裸跑 <code>/review</code> 痛点 · 带规范尺子把 AI Review 做好</b></div>'
         "</div>"
     ),
     steps=["5.3 记住两句话", "这一节留下的三样东西", "带着问题进入 5.4 分层 Review"],

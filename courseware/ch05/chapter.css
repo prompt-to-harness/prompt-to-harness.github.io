@@ -2924,6 +2924,25 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
   color: #243042;
 }
 
+/* ---------- 5.4 p31 顺序两步 & p38 四步流水线 ---------- */
+.ch5-p31-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ch5-4step-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+  gap: 4px;
+  align-items: stretch;
+}
+
+.ch5-4step-flow .ch5-gate-arr svg {
+  width: 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ch5-flow-line { stroke-dashoffset: 0 !important; animation: none !important; }
   .ch5-flow-pulse { animation: none !important; }
@@ -3092,7 +3111,9 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
   body[data-mode="scroll"] .ch5-dual-lane,
   body[data-mode="scroll"] .ch5-p21-goals,
   body[data-mode="scroll"] .ch5-p21-flow,
-  body[data-mode="scroll"] .ch5-p22-grid {
+  body[data-mode="scroll"] .ch5-p22-grid,
+  body[data-mode="scroll"] .ch5-p31-flow,
+  body[data-mode="scroll"] .ch5-4step-flow {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 6px;
   }
