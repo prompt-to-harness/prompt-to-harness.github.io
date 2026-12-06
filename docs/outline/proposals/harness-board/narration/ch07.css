@@ -1,0 +1,11 @@
+.entry-links{font-size:13px;line-height:1.8}.overview{white-space:pre-line}.script p{white-space:pre-wrap}.preview iframe{height:min(70vh,650px)}
+.edit-banner{padding:10px 14px;border-left:3px solid #2b6a5b;background:#eef5f2;font-size:14px;line-height:1.6;margin:0 0 16px}
+.source-paragraph{margin:0 0 12px}.source-paragraph:last-child{margin-bottom:0}
+.script-editable p.narration:not([data-frozen="true"]){padding:10px 14px;border:1px solid #c9d2cc;border-radius:6px;background:#fffdf9;cursor:text;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+.script-editable p.narration:not([data-frozen="true"]):hover{border-color:#2b6a5b}
+.script-editable p.narration:not([data-frozen="true"]):focus{outline:2px solid #2b6a5b;outline-offset:1px;background:#fff}
+.script-editable p.narration[data-state="saving"]{opacity:.55}
+.script-editable p.narration[data-state="saved"]{box-shadow:inset 3px 0 0 #2b6a5b}
+.script-editable p.narration[data-state="error"]{outline:2px dashed #b84a39}
+p.narration[data-frozen="true"]{padding:10px 14px;border-left:3px solid #8a95a0;background:#f4f5f6;border-radius:4px;cursor:default}
+@media(max-width:520px){.ppt-plan{display:block;overflow-x:auto}.preview iframe{height:320px}}

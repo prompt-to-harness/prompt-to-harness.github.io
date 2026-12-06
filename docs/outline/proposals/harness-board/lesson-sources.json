@@ -1,0 +1,22 @@
+{
+  "lesson": 7,
+  "lessons": [
+    {
+      "id": "P1",
+      "number": "7.1",
+      "title": "三课关系、产品与数据",
+      "description": "明确三课关系、产品需求与数据边界",
+      "frozen": true,
+      "directory": "slides/l7-1",
+      "narration_source": "slides/l7-1/script.json",
+      "narration_url": "speaker.html#P1",
+      "narration_build": "python3 tools/build-ch07-narration.py",
+      "presentation_url": "slides/l7-1/index.html",
+      "presentation_source": "slides/l7-1/tools/build-lesson.py",
+      "presentation_script": "slides/l7-1/script.json",
+      "legacy_narration_url": "slides/l7-1/speaker.html"
+    }
+  ],
+  "narration_url": "speaker.html",
+  "narration_build": "python3 tools/build-ch07-narration.py"
+}
