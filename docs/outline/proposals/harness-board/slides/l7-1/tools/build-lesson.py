@@ -169,10 +169,10 @@ scene(
           ref("叠毛巾 · episodes.jsonl", TW + "meta/episodes.jsonl", "每条数据的目录")],
     teaching=teach(
         ("收录范围", "Hugging Face 上带 LeRobot 标签、按下载量排前 400 的数据集（2026-10-22 锁定），能读到说明的 370 个入库。"),
-        ("底子", "第二块用 Hugging Face 叠毛巾数据集页上的 Episodes Preview 做示意图：左边是一条条数据（每条写了时长和帧数），中间是三路摄像头和播放条，下面是状态和动作的曲线，正好是要讲的几层。层级关系和 LeRobot 数据格式说明一致（数据集 → episode → frame，每帧有 observation 和 action）。每块按要表达的关系选图：数量差异用分布图，“由多少个时刻组成”用时间条，“里面有什么”用拆解图。例子用 RoboCOIN 叠毛巾：数据条数、摄像头、任务描述条数都在 370 个数据集的中位数附近。"),
+        ("底子", "第二块用 Hugging Face 叠毛巾数据集页上的 Episodes Preview 截图做标注：左边是一条条数据（每条写了时长和帧数），中间是三路摄像头和播放条，下面是状态和动作的曲线，正好是要讲的几层。层级关系和 LeRobot 数据格式说明一致（数据集 → episode → frame，每帧有 observation 和 action）。每块按要表达的关系选图：数量差异用分布图，“由多少个时刻组成”用时间条，“里面有什么”用拆解图。例子用 RoboCOIN 叠毛巾：数据条数、摄像头、任务描述条数都在 370 个数据集的中位数附近。"),
         ("顺序", "照讲师 2026-10-29 口述的逐字稿：数据集 → 一条数据 → 一个时刻 → 说明（info.json）→ 任务描述。描述的各种写法放到第 2 节“数据是什么样”。"),
         ("数字来源", "全部来自 tools/data_map_facts.json，由 tools/make_data_map_facts.py 从快照 lerobot.db 和叠毛巾固定版本的 info.json、episodes.jsonl 算出。分布图和描述情况的比例条都不含数据条数为 0 的 5 个数据集（说明文件没填），比例条的分母是 365。说明节选里的值取自叠毛巾固定版本的 info.json。"),
-        ("截图", "公开版白板使用示意图。实录画面见 Hugging Face 数据集页。"),
+        ("截图", "白板使用 Hugging Face 公开数据集页的 Episodes Preview 局部截图，保留原页链接。三路画面来自 BAAI RoboCOIN 数据集，数据集许可为 Apache 2.0。"),
         ("全屏", "白板右上角的“全屏”按钮把白板铺满屏幕，底部的上一步、下一步照常可用，按 Esc 或再点一次退出。"),
     ),
 )

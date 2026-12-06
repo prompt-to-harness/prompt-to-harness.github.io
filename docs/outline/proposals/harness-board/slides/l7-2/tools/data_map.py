@@ -25,7 +25,7 @@ droid_ep, droid_tasks = F["droid_row"][0]
 N = F["datasets"]
 TOWEL = "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown"
 DROID = "jnogga/droid_success"
-SHOT = "materials/episode-preview.svg"
+SHOT = "materials/hf-towel-card.png"
 SHOT_W, SHOT_H = 824, 690  # 截图的 CSS 像素尺寸（存的是 2 倍图）
 
 

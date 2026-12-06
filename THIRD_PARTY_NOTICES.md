@@ -25,6 +25,8 @@
 
 `.agents/skills/course-prep/assets/course-reference/`随备课 Skill 保留了一张 RoboCOIN 数据集公开网页的历史截图，用于说明数据层级关系；原出处见包内样例与 `manifest.json`。截图内容和标识归各自权利人所有。随包字体的许可全文保留在该目录的 `shared/fonts/`，不纳入 MIT 授权范围。
 
+第 7.1 节无限画布复用同一局部截图，展示录制列表、三路相机和状态曲线。界面来自 Hugging Face，画面来自 BAAI RoboCOIN 数据集。数据集按 Apache 2.0 许可发布，原页保留完整来源信息。[RoboCOIN 数据集页](https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown)
+
 ## 工具与项目名称
 
 课程中提到的 Codex、Claude Code、GitHub、Vite、React 等产品和项目名称归各自权利人所有，本仓库与它们的权利人没有隶属或背书关系。
