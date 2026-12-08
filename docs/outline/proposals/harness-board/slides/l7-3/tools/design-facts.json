@@ -1,0 +1,26 @@
+{
+  "source": "courseware/ch07/materials/dataset/data/lerobot.db",
+  "sql": "select robot_type,count(*) from datasets d where robot_type in ('so_follower','so100','so100_follower','so101_follower','bi_so_follower') and fps=30 and exists(select 1 from cameras c where c.dataset_id=d.id and lower(c.camera) like '%wrist%') group by robot_type order by count(*) desc",
+  "rows": [
+    [
+      "so_follower",
+      5
+    ],
+    [
+      "so100",
+      4
+    ],
+    [
+      "so101_follower",
+      3
+    ],
+    [
+      "bi_so_follower",
+      2
+    ],
+    [
+      "so100_follower",
+      1
+    ]
+  ]
+}

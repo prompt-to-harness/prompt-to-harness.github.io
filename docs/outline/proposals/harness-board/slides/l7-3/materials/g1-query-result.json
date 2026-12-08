@@ -1,0 +1,590 @@
+{
+  "source": "courseware/ch07/materials/dataset/data/lerobot.db",
+  "sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+  "sql": "SELECT COUNT(*) AS dataset_count\nFROM datasets\nWHERE LOWER(robot_type) LIKE '%g1%';\n\nSELECT id, robot_type, 'https://' || 'huggingface.co' || '/datasets/' || id AS source\nFROM datasets\nWHERE LOWER(robot_type) LIKE '%g1%'\nORDER BY id;\n",
+  "count": 115,
+  "results": [
+    [
+      {
+        "dataset_count": 115
+      }
+    ],
+    [
+      {
+        "id": "BitRobot/HIW-500-LeRobot",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot"
+      },
+      {
+        "id": "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+        "robot_type": "g1_controller",
+        "source": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-G1-Controller"
+      },
+      {
+        "id": "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+        "robot_type": "g1_wbc",
+        "source": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-G1-WBC"
+      },
+      {
+        "id": "aarontung/g1-carry-box",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/aarontung/g1-carry-box"
+      },
+      {
+        "id": "aarontung/g1-fold-towel",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/aarontung/g1-fold-towel"
+      },
+      {
+        "id": "aarontung/g1-load-clothes-washing-machine",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/aarontung/g1-load-clothes-washing-machine"
+      },
+      {
+        "id": "allenai/fetchman-data",
+        "robot_type": "g1",
+        "source": "https://huggingface.co/datasets/allenai/fetchman-data"
+      },
+      {
+        "id": "mncai/G1_Dex3_Trash_LocoManipulation",
+        "robot_type": "unitree_g1_dex3",
+        "source": "https://huggingface.co/datasets/mncai/G1_Dex3_Trash_LocoManipulation"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ArrangePlates",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ArrangePlates"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ArrangeTestTubes",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ArrangeTestTubes"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Assembling_Motor",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Assembling_Motor"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Bag_Insert",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Bag_Insert"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Collect_Eggs",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Collect_Eggs"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ColorArrangement",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ColorArrangement"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ConveyorSorting",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ConveyorSorting"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_DisconnectEthernet",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_DisconnectEthernet"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_DualRobot_Clean_Table",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_DualRobot_Clean_Table"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Erase_Board",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Erase_Board"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_FoldTowel",
+        "robot_type": "unitree_g1_8520",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_FoldTowel"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Fold_Towel",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Fold_Towel"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_HangCup",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_HangCup"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Hang_Keys",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Hang_Keys"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Hang_Pants",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Hang_Pants"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Install_Screw_Head",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Install_Screw_Head"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Load_Shoes_On_Conveyor",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Load_Shoes_On_Conveyor"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_MountCameraRedGripper_Dataset",
+        "robot_type": "Unitree_G1_Gripper",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_MountCameraRedGripper_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_MountCamera_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_MountCamera_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Open_Bottle_Cap",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Open_Bottle_Cap"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Open_Box",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Open_Box"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_OrganizeBookshelf",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeBookshelf"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_OrganizePencilCase",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizePencilCase"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_OrganizeStationery",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeStationery"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_OrganizeTools",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeTools"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Organize_Desk",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Organize_Desk"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Organize_Tools",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Organize_Tools"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_PackDoll",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PackDoll"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_PackPhone",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PackPhone"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Pack_PencilBox",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pack_PencilBox"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Pack_PingPong",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pack_PingPong"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Packaged_Bread",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Packaged_Bread"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_PickOutBatteries",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PickOutBatteries"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Pour_Drink",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pour_Drink"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Pour_Medicine",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pour_Medicine"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Prepare_Fruit",
+        "robot_type": "G1_ALL",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Prepare_Fruit"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Put_Pens_In_Box",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Put_Pens_In_Box"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_RemovePinnedNote",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_RemovePinnedNote"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_SpellRobot",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_SpellRobot"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_StackBowls",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StackBowls"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Stack_Block",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Stack_Block"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_StoreEarphones",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StoreEarphones"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_StorePaddle",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StorePaddle"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Store_Camera",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Store_Camera"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Store_Hexagonal_Wrenches",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Store_Hexagonal_Wrenches"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_SyringeWaterTransfer",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_SyringeWaterTransfer"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Take_Food_Out_Oven",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Take_Food_Out_Oven"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ToolboxStorage",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ToolboxStorage"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Unlock",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Unlock"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Wipe_Board",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Wipe_Board"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_Wipe_Table",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Wipe_Table"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex1_ZipUp",
+        "robot_type": "unitree_g1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ZipUp"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex3_BlockStacking_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_BlockStacking_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex3_CameraPackaging_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_CameraPackaging_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex3_GraspSquare_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_GraspSquare_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex3_ObjectPlacement_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_ObjectPlacement_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_Dex3_ToastedBread_Dataset",
+        "robot_type": "Unitree_G1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_ToastedBread_Dataset"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Adjust_Sickbed",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Adjust_Sickbed"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Clean_Tea_Table_Garbage",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Clean_Tea_Table_Garbage"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Empty_Folder_In_Cabinet",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Empty_Folder_In_Cabinet"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Hang_Up_Clothes",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Hang_Up_Clothes"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Laundry_Basket_Washer",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Laundry_Basket_Washer"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Make_The_Bed",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Make_The_Bed"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Clothes",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Clothes"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Drinks",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Drinks"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Multiple_Cushions",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Multiple_Cushions"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Pickup_Pillow",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pickup_Pillow"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Put_Clothes_Into_Washing_Machine",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Clothes_Into_Washing_Machine"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Put_Plate_Into_Dishwasher",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Plate_Into_Dishwasher"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Put_Sink_Towel",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Sink_Towel"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Put_Vegetables_Into_Basket",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Vegetables_Into_Basket"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Sort_Fruit",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Sort_Fruit"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Supermarket_Shelf_Organizing",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Supermarket_Shelf_Organizing"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Tidy_Living_Room_Slippers",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Tidy_Living_Room_Slippers"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Tidy_The_Bed_And_Pick_Cloth_On_Bed_And_Put_In_Laundry",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Tidy_The_Bed_And_Pick_Cloth_On_Bed_And_Put_In_Laundry"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Brainco_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+        "robot_type": "unitree_g1_brainco",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Dex1_Put_Clothes_into_Washing_Machine",
+        "robot_type": "unitree_g1_dex1",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Dex1_Put_Clothes_into_Washing_Machine"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Clean_Living_Room",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Clean_Living_Room"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Clean_The_Living_Room",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Clean_The_Living_Room"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Empty_Folder_In_Cabinet",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Empty_Folder_In_Cabinet"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Cloth_On_Bed_And_Put_In_Laundry",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Cloth_On_Bed_And_Put_In_Laundry"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Basket_And_Put_Vegetables_Into_Basket",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Basket_And_Put_Vegetables_Into_Basket"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Clothes",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Clothes"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks_v0",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks_v0"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Fruit",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Fruit"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Multiple_Cushions",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Multiple_Cushions"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Plastic_Box_Parts",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Plastic_Box_Parts"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Push_Wheelchair",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Push_Wheelchair"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Clothes_Into_Basket",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Clothes_Into_Basket"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Clothes_into_Washing_Machine",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Clothes_into_Washing_Machine"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge_v0",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge_v0"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Plate_Into_Dishwasher",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Plate_Into_Dishwasher"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Sink_Towel",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Sink_Towel"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket_v0",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket_v0"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Sort_Fruit",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Sort_Fruit"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Supermarket_Shelf_Organizing",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Supermarket_Shelf_Organizing"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Tidy_Living_Room_Slippers",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Tidy_Living_Room_Slippers"
+      },
+      {
+        "id": "unitreerobotics/G1_WBT_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+        "robot_type": "unitree_g1_inspire",
+        "source": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher"
+      }
+    ]
+  ]
+}

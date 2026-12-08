@@ -1,0 +1,107 @@
+{
+  "source_file": "catalog.json",
+  "source_file_sha256": "90e79e81a06613878329fd9d1607599cf432c9743a3421224f88125dba0ca3e0",
+  "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+  "result": {
+    "scope": "机器人型号准备局部测试；fps=30、摄像头名含 wrist 固定",
+    "status": "completed",
+    "model_output": {
+      "robot_types": [
+        "so_follower",
+        "so100_follower",
+        "so101_follower"
+      ],
+      "reason": "问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。"
+    },
+    "sql": "SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN ('so_follower','so100_follower','so101_follower') AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id",
+    "rows": [
+      {
+        "id": "BlackWhite123/fold_cloth",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "LightwheelAI/leisaac-pick-orange",
+        "robot_type": "so101_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "LightwheelAI/leisaac-pick-orange-mimic-v0",
+        "robot_type": "so101_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "jccj/test_multiview_3d_reconstruction",
+        "robot_type": "so100_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "kmg0620/so101_bomb_pick_place_v1",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "ukachyuthan/imitation_learning_v2",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "youliangtan/so101-table-cleanup",
+        "robot_type": "so101_follower",
+        "fps": 30.0
+      }
+    ],
+    "count": 9
+  },
+  "source_log": "2026-11-03T02-40-18-00-00_p3-query-probe_WSUivmEa8H2mgK7xokyCmh.eval",
+  "source_log_sha256": "e4a3af6a00d10ea705b520b6d04ac12ea6b8c2aaad186035b0e9c4cf4673c738",
+  "model_event": {
+    "type": "model",
+    "stage": "robot_value_preparation",
+    "input": [
+      {
+        "role": "system",
+        "content": "你是数据集检索产品中的机器人型号条件准备步骤。\n根据用户问题，给出查询数据库 robot_type 字段时应使用的全部型号写法。\n若输入提供了库内真实候选，只能从真实候选选择；没有提供时，根据知识给出可能的写法。\n本步骤只处理机器人型号，其他查询条件由后续步骤处理。\n只输出 JSON 对象：robot_types 为字符串数组，reason 为判断理由字符串。\n不要输出 SQL，也不要编造查询结果。"
+      },
+      {
+        "role": "user",
+        "content": "{\"question\": \"找 so_follower 系列、带手腕摄像头、30 fps 的数据\", \"field\": \"datasets.robot_type\", \"field_meaning\": \"上传者记录的机器人型号原始写法\", \"actual_values\": [\"\", \"AI2_Alphabot_2\", \"AgiBot_A2D\", \"Agilex_Cobot_Magic\", \"Airbot_MMK2\", \"Franka\", \"G1_ALL\", \"GR1ArmsAndWaistFourierHands\", \"Galaxea_R1_Lite\", \"KIA Niro EV 2023\", \"PandaOmron\", \"R1Pro\", \"Realman_RMC-AIDA-L\", \"Unitree_G1\", \"Unitree_G1_Gripper\", \"Unitree_R1_A7_Dex1\", \"Unitree_Z1_Single\", \"WidowX\", \"a2d\", \"agilex_cobot_magic_v2\", \"aloha\", \"bi_so_follower\", \"bi_yam_follower\", \"bimanual_yam\", \"cobot_magic\", \"dex-hand\", \"dexmate + sharpa\", \"dexmate_vega1_and_sharpa_wave\", \"double_piper\", \"egosteer_realman_bimanual\", \"flexiv\", \"fr3\", \"franka\", \"franka_emika_panda_robotiq_2F-85\", \"franka_panda\", \"frodobot\", \"g1\", \"g1_controller\", \"g1_wbc\", \"google_robot\", \"handumi_raw\", \"hello_stretch\", \"human activity\", \"jaco_2\", \"kuka_iiwa\", \"language_table_xarm\", \"libero_panda\", \"maniskill_sim\", \"metaworld\", \"omx_follower\", \"openarm_bimanual\", \"openarms_follower\", \"panda\", \"reachy_mini\", \"robocasa\", \"robomimic\", \"sawyer\", \"so100\", \"so100_follower\", \"so101_follower\", \"so_follower\", \"unitree_g1\", \"unitree_g1_8520\", \"unitree_g1_brainco\", \"unitree_g1_dex1\", \"unitree_g1_dex3\", \"unitree_g1_inspire\", \"unknown\", \"ur5\", \"widowx\", \"x7s\", \"xarm\", \"yam_bimanual\", \"yor\"]}"
+      }
+    ],
+    "model": "MiniMax-M3.1-Flash-Preview",
+    "call": 1,
+    "retry": false,
+    "request_parameters": {
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "temperature": 0.1,
+      "reasoning_effort": "medium"
+    },
+    "reasoning_content": "We need only JSON. Need identify robot types matching so_follower series. Actual candidates include so_follower only likely. \"系列\" could so100_follower, so101_follower, so_follower? User says so_follower 系列 likely exact string series? Need include all candidate robot_type spellings corresponding. Since actual values supplied choose only. likely \"so_follower\". Maybe SO-100/101 follower are variants but not \"so_follower series\"? The wording \"so_follower 系列\" likely robot type exact. Need all model spellings query field should use. Candidates: so100_follower, so101_follower, so_follower. Are these \"so_follower 系列\"? Probably include three? Dataset retrieval ontology aliases. \"找 so_follower 系列、带手腕摄像头、30 fps 的数据\" likely robot type exact \"so_follower\", and other filters camera/fps. The question says so_follower series perhaps model family. We need return all matching database raw values. Since actual values list has so100_follower, so101_follower, so_follower. \"so_follower 系列\" could mean types containing follower in SO family. Include all three. Ensure JSON valid Chinese reason.",
+    "finish_reason": "stop",
+    "output": "{\"robot_types\":[\"so_follower\",\"so100_follower\",\"so101_follower\"],\"reason\":\"问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。\"}",
+    "usage": {
+      "total_tokens": 1109,
+      "total_characters": 0,
+      "prompt_tokens": 807,
+      "completion_tokens": 302,
+      "completion_tokens_details": {
+        "reasoning_tokens": 244
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 187
+      }
+    },
+    "seconds": 6.321,
+    "state": "done"
+  }
+}

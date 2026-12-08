@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- 试稿：从 V1 模块下方展开实验，再逐步把实验支持的改动接回 V1。
+     逐镜检查信息退场和画面内容；移动镜头在 130 ms 检查中间态。
+     原生全屏申请可在按下 Esc 后才完成。试稿在共享浮层已经关闭时退出迟到的原生全屏，
+     核验时等待 fullscreenElement 清空，窄窗口另开页面。
+     全屏底栏贴住视口底部。先应用全屏布局再测量底栏，进入原生全屏或调整尺寸时重新留出底栏空间。
+     共享课件服务 8841 短时拒连且重新绑定时报占用，改用独立静态服务 8838，未重启共享服务。
+     V2 节点计数只选择架构分组内的矩形，图例色块使用相同样式但不属于节点。
+     Inspect 事件文本含 INFO: 前缀，用 handoff:rewrite 的部分文本定位，而后和日志 JSON 对照。 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2 · 从典型 Query 推导 Workflow · 白板试稿</title>
+<script src="../canvas.js" defer></script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f4f2eb;
+    --board: #faf8f1;
+    --ink: #243042;
+    --muted: #566171;
+    --line: #d4cebf;
+    --accent: #126452;
+    --accent-bg: #e3efe6;
+    --warm: #ac3615;
+    --warm-bg: #fce6dd;
+    --blue: #264d78;
+    --blue-bg: #e9eff6;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--paper); }
+  main { max-width: 1500px; margin: auto; padding: 26px 34px 22px; }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 19px; }
+  .eyebrow, .quiet { color: var(--muted); font-size: 13px; }
+  .eyebrow { margin: 0 0 4px; font-weight: 650; letter-spacing: .04em; }
+  h1 { margin: 0; font-size: clamp(25px, 3vw, 36px); font-weight: 750; letter-spacing: -.045em; line-height: 1.25; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 22px; align-items: stretch; }
+  .scene { min-width: 0; }
+  .x-canvas { position: relative; overflow: hidden; background: var(--board); border: 1px solid var(--line); border-radius: 16px; }
+  .x-canvas svg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 640; overflow: hidden; }
+  .x-canvas [data-cams] { transform-box: view-box; transform-origin: 0 0; }
+  .x-canvas [data-on] { opacity: 1; }
+  .x-canvas .x-off { visibility: hidden; opacity: 0; }
+  .x-canvas.x-ready [data-on] { transition: opacity .32s ease; }
+  .x-canvas.x-ready [data-cams] { transition: transform .85s cubic-bezier(.22,.65,.28,1), opacity .32s ease; }
+  .x-full-layer .x-canvas { border: 0; border-radius: 0; }
+  .x-full-layer .x-canvas svg { aspect-ratio: auto; }
+  .x-canvas .x-full-btn { border-color: var(--line) !important; color: var(--muted) !important; }
+  svg text { fill: var(--ink); }
+  .board-title { font-size: 33px; font-weight: 750; letter-spacing: -.035em; }
+  .overline { font-size: 17px; font-weight: 700; letter-spacing: .06em; }
+  .node-title { font-size: 30px; font-weight: 750; letter-spacing: -.03em; }
+  .board-copy { font-size: 21px; }
+  .small { font-size: 17px; fill: var(--muted); }
+  .mono { font-family: ui-monospace, monospace; font-size: 18px; }
+  .big { font-size: 52px; font-weight: 780; }
+  .diagram-node { fill: var(--blue-bg); stroke: #9db3ca; stroke-width: 1.5; }
+  .new-node { fill: var(--accent-bg); stroke: #81af9f; stroke-width: 1.5; }
+  .hairline { stroke: var(--line); stroke-width: 1.5; }
+  .x-canvas.x-ready #lab-catalog { transition: opacity .32s ease, transform .72s cubic-bezier(.22,.65,.28,1); }
+  .x-canvas.x-ready #decision:not(.x-off) { transition: opacity .24s ease .6s; }
+  body[data-step="4"] #v1-rewrite { opacity: .67; }
+  body[data-step="5"] #v1-rewrite,
+  body[data-step="5"] #v1-query,
+  body[data-step="5"] #v1-answer { opacity: .68; }
+  body[data-step="6"] #v1-answer,
+  body[data-step="8"] #v1-query,
+  body[data-step="9"] #v1-query,
+  body[data-step="10"] #v1-query,
+  body[data-step="11"] #v1-query { opacity: .65; }
+  body:is([data-step="7"], [data-step="8"], [data-step="9"], [data-step="10"], [data-step="11"]) #v1-answer {
+    visibility: hidden;
+    opacity: 0;
+  }
+  body[data-step="9"] #lab-literal,
+  body[data-step="10"] #lab-literal,
+  body[data-step="10"] #lab-keywords { opacity: .66; }
+  body[data-step="11"] #lab-catalog { transform: translateX(-703px); }
+  body[data-step="11"] #so-request,
+  body[data-step="12"] #so-request,
+  body[data-step="13"] #so-request,
+  body[data-step="14"] #so-request { opacity: .66; }
+  body[data-step="12"] #v1-query-input,
+  body[data-step="13"] #v1-query-input { opacity: .55; stroke-dasharray: 4 6; }
+  body[data-step="13"] #add-candidates,
+  body[data-step="14"] #add-candidates,
+  body[data-step="14"] #add-judgment { opacity: .76; }
+  .v2-name { font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+  .positive { fill: var(--accent); }
+  .risk { fill: var(--warm); }
+  .model { fill: var(--blue); }
+  .line { fill: none; stroke: #707b8a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .trace { fill: none; stroke: var(--warm); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .return { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .notes { min-width: 0; border-left: 1px solid var(--line); padding: 17px 0 8px 21px; }
+  .notes h2 { margin: 5px 0 20px; font-size: 24px; letter-spacing: -.045em; line-height: 1.25; }
+  .notes h3 { margin: 17px 0 5px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .notes p, .notes ul { margin: 0; font-size: 15px; line-height: 1.65; }
+  .notes ul { padding-left: 17px; margin-top: 5px; }
+  .notes a { color: var(--accent); text-underline-offset: 3px; }
+  .lesson-footer { position: relative; z-index: 51; margin-top: 13px; background: var(--paper); }
+  body:has(.x-full-layer.is-open) { overflow: hidden; }
+  body:has(.x-full-layer.is-open) .lesson-footer {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 0 clamp(12px, 3vw, 34px) max(12px, env(safe-area-inset-bottom));
+  }
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+  button { cursor: pointer; font: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .move { border: 1px solid var(--line); background: #fffdf7; padding: 7px 13px; border-radius: 7px; font-size: 14px; white-space: nowrap; }
+  .move.next { background: var(--ink); border-color: var(--ink); color: #fffdf7; }
+  .move:disabled { opacity: .42; cursor: default; }
+  .stops { display: flex; align-items: stretch; justify-content: center; flex-wrap: wrap; gap: 5px; }
+  .stop { border: 0; border-top: 2px solid var(--line); background: transparent; padding: 4px 7px 2px; font-size: 13px; white-space: nowrap; color: var(--muted); }
+  .stop[aria-current="step"] { border-color: var(--ink); background: #ebe7da; color: var(--ink); font-weight: 650; }
+  @media (max-width: 1050px) {
+    main { padding: 17px; }
+    .stage { grid-template-columns: minmax(0, 1fr) 224px; gap: 12px; }
+    .notes { padding-left: 12px; }
+    .notes p, .notes ul { font-size: 14px; }
+  }
+  @media (max-width: 760px) {
+    header { align-items: start; flex-direction: column; gap: 5px; }
+    .stage { display: flex; flex-direction: column; }
+    .notes { padding: 13px 3px 7px; border-left: 0; border-top: 1px solid var(--line); }
+    .notes h2 { margin-bottom: 9px; }
+    .controls { align-items: start; }
+    .stops { justify-content: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .x-canvas.x-ready [data-on], .x-canvas.x-ready [data-cams],
+    .x-canvas.x-ready #lab-catalog, .x-canvas.x-ready #decision:not(.x-off) { transition: none; }
+  }
+</style>
+</head>
+<body data-mode="slides">
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">第 7 课 · 7.2 无限画布试稿</p>
+      <h1>从典型 Query 推导 Workflow</h1>
+    </div>
+    <span class="quiet">← → 切换镜头</span>
+  </header>
+  <div class="stage">
+    <section class="scene" aria-label="Workflow 推导白板">
+      <div class="x-canvas">
+        <svg viewBox="0 0 1200 640" role="img" aria-labelledby="board-name">
+          <title id="board-name">同一条检索 Workflow 从 G1 最小版到 SO 的查询前处理</title>
+          <defs>
+            <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#d9d2c1" opacity=".55"/>
+            </pattern>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="#707b8a"/>
+            </marker>
+            <marker id="trace-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="#ac3615"/>
+            </marker>
+            <marker id="return-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="#126452"/>
+            </marker>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#dots)"/>
+          <g id="world" data-on="0-" data-cams='[
+            [8,34,1184,602], [8,34,1184,602], [8,34,1184,602],
+            [8,34,1184,602], [8,34,1184,602],
+            [8,34,1184,602], [8,34,1184,602], [8,34,1184,602],
+            [8,88,1184,602], [8,88,1184,602], [8,88,1184,602],
+            [8,88,1184,602], [8,88,1184,602], [8,88,1184,602],
+            [8,88,1184,602], [8,88,1184,602]
+          ]'>
+            <g id="v1-architecture">
+              <text data-on="0-14" x="69" y="123" class="board-title">V1 · 最小检索流程</text>
+              <g id="g1-request" data-on="0-4">
+                <path d="M87 155 H450 Q465 155 465 170 V199 Q465 215 450 215 H148 L132 231 V215 H87 Q69 215 69 199 V170 Q69 155 87 155 Z"
+                  fill="#fffdf7" stroke="#8fa8be" stroke-width="1.7"/>
+                <text x="92" y="192" class="board-copy">「我要找宇树 G1 的数据。」</text>
+                <text data-on="0-0" x="69" y="285" class="small">预期拿到数据集和来源链接</text>
+                <path data-on="1-4" class="line" d="M132 232 V249" marker-end="url(#arrow)"/>
+              </g>
+              <g id="so-request" data-on="5-14">
+                <path d="M87 155 H698 Q715 155 715 170 V199 Q715 215 698 215 H148 L132 231 V215 H87 Q69 215 69 199 V170 Q69 155 87 155 Z"
+                  fill="#fff9f0" stroke="#b56d51" stroke-width="2"/>
+                <text x="92" y="192" class="board-copy" font-weight="650">「找 so_follower <tspan class="risk" font-weight="750">系列</tspan>、带手腕摄像头、30 fps 的数据」</text>
+                <path class="line" d="M132 232 V249" marker-end="url(#arrow)"/>
+              </g>
+
+              <g id="v1-rewrite" data-on="1-14" transform="translate(69 253)">
+                <rect class="diagram-node" width="278" height="128" rx="11"/>
+                <rect data-on="7-10" width="278" height="128" rx="11" fill="none" stroke="#ac3615" stroke-width="2.4"/>
+                <rect id="decision-target" data-on="11-14" width="278" height="128" rx="11" fill="none" stroke="#126452" stroke-width="2.6"/>
+                <text x="21" y="33" class="overline model">模型</text>
+                <text x="21" y="76" class="node-title">提取查询条件</text>
+                <text data-on="1-1" x="21" y="107" class="small">接收 Prompt 和原话</text>
+                <text data-on="2-4" x="21" y="107" class="mono">{"robot_keyword":"G1"}</text>
+                <text data-on="5-14" x="21" y="107" class="small">给出型号关键词</text>
+              </g>
+              <g id="g1-rewrite-input" data-on="1-1">
+                <path class="line" d="M347 315 H397"/>
+                <text x="414" y="307" class="small">Prompt 约定型号放在哪个字段</text>
+                <text x="414" y="339" class="mono">robot_keyword</text>
+              </g>
+              <g id="g1-question-handoff" data-on="1-2">
+                <path class="line" d="M130 382 V427"/>
+                <text x="69" y="456" class="small">代码把原话放进 question</text>
+                <text data-on="1-1" x="69" y="486" class="mono">{"question":"我要找宇树 G1 的数据。"}</text>
+              </g>
+
+              <g id="v1-query" data-on="2-">
+                <path id="v1-query-input" data-on="2-13" class="line" d="M348 317 H456" marker-end="url(#arrow)"/>
+                <text data-on="2-4" x="387" y="299" class="mono model">G1</text>
+                <g transform="translate(458 253)">
+                  <rect class="diagram-node" width="270" height="128" rx="11"/>
+                  <text x="21" y="33" class="overline model">代码</text>
+                  <text x="21" y="76" class="node-title">执行只读 SQL</text>
+                  <text id="g1-query-parameter" data-on="2-4" x="21" y="107" class="small">型号参数 G1</text>
+                  <text data-on="5-" x="21" y="107" class="small">数量、记录和来源</text>
+                </g>
+              </g>
+              <g id="g1-sql-binding" data-on="2-2">
+                <path class="line" d="M503 382 V418"/>
+                <text x="458" y="451" class="small">同一条 SQL，关键词由参数传入</text>
+                <text x="458" y="484" class="mono">instr(lower(robot_type), lower(<tspan class="model" font-weight="750">?</tspan>)) &gt; 0</text>
+                <text x="458" y="518" class="mono">execute(sql, (<tspan class="model" font-weight="750">keyword</tspan>,))</text>
+              </g>
+
+              <g id="v1-answer" data-on="4-">
+                <path class="line" d="M729 317 H837" marker-end="url(#arrow)"/>
+                <text data-on="4-4" x="751" y="298" class="small model">记录</text>
+                <path data-on="4-4" class="line" d="M465 187 H960 Q975 187 975 202 V249"
+                  stroke-dasharray="4 6" marker-end="url(#arrow)"/>
+                <text data-on="4-4" x="855" y="170" class="small model">用户原话</text>
+                <g transform="translate(839 253)">
+                  <rect class="diagram-node" width="270" height="128" rx="11"/>
+                  <text x="21" y="33" class="overline model">模型</text>
+                  <text x="21" y="76" class="node-title">组织回答</text>
+                  <text data-on="4-4" x="21" y="107" class="small">给出数据集示例与来源</text>
+                  <text data-on="5-" x="21" y="107" class="small">依据查到的记录</text>
+                </g>
+                <g id="g1-answer-example" data-on="4-4">
+                  <path class="line" d="M884 382 V418"/>
+                  <text x="839" y="449" class="board-copy model" font-weight="700">回答引用了这条记录</text>
+                  <text id="g1-answer-id" x="839" y="521" class="mono model" font-weight="700">BitRobot/HIW-500-LeRobot</text>
+                  <path d="M530 532 H773 Q782 532 789 527 L810 511 H829" class="line" marker-end="url(#arrow)"/>
+                </g>
+              </g>
+              <g id="g1-result" data-on="3-4">
+                <path class="line" d="M503 382 V418"/>
+                <text x="458" y="449" class="board-copy model" font-weight="700">SQLite 实查 · 115 条</text>
+                <g id="g1-result-anchor" data-on="3-4">
+                  <text x="458" y="484" class="small">首条记录</text>
+                  <text id="g1-record-id" x="458" y="521" class="mono">id<tspan x="530">BitRobot/HIW-500-LeRobot</tspan></text>
+                </g>
+                <g id="g1-result-row" data-on="3-3">
+                  <text x="458" y="549" class="mono">robot_type<tspan x="570">unitree_g1</tspan></text>
+                  <text x="458" y="577" class="mono">source</text>
+                  <text x="458" y="605" class="mono">https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot</text>
+                </g>
+              </g>
+              <g id="so-result" data-on="6-7">
+                <path class="line" d="M503 382 V407"/>
+                <text x="458" y="452" class="big risk">5</text>
+                <text x="499" y="447" class="board-copy risk" font-weight="700">份</text>
+                <text x="538" y="447" class="small">结果都是 so_follower</text>
+              </g>
+              <g id="diagnosis" data-on="7-10">
+                <path data-on="7-7" class="trace" d="M450 430 C400 430 379 398 350 369" marker-end="url(#trace-arrow)"/>
+                <path class="trace" d="M105 382 V407"/>
+                <text x="69" y="434" class="small">交给 SQL 的型号条件</text>
+                <text x="69" y="465" class="mono risk" font-weight="700">robot_type = 'so_follower'</text>
+              </g>
+            </g>
+
+            <g id="experiment" data-on="8-11">
+              <g id="experiment-heading" data-on="8-10">
+                <path id="to-experiment" d="M105 480 V498" class="trace" marker-end="url(#trace-arrow)"/>
+                <text x="69" y="529" class="v2-name">同题实测 · 换一种方式准备型号条件</text>
+                <text x="1109" y="529" text-anchor="end" class="small">手腕摄像头、30 fps 固定</text>
+                <path d="M69 544 H1109" class="hairline"/>
+              </g>
+
+              <g id="lab-literal" data-on="8-10">
+                <text x="69" y="583" class="v2-name">原词匹配</text>
+                <text x="69" y="614" class="mono">so_follower</text>
+                <text x="291" y="624" class="big risk">5</text>
+                <text x="328" y="619" class="small">份</text>
+              </g>
+              <g id="lab-keywords" data-on="9-10">
+                <path d="M388 564 V644" class="hairline"/>
+                <text x="420" y="583" class="v2-name">模型直接补词</text>
+                <text x="420" y="614" class="mono">+ so_follower_arm</text>
+                <text x="420" y="642" class="small">库中无此写法</text>
+                <text x="657" y="624" class="big risk">5</text>
+                <text x="694" y="619" class="small">份</text>
+              </g>
+              <g id="lab-catalog" data-on="10-11">
+                <rect x="772" y="553" width="337" height="107" rx="9" fill="#e3efe6"/>
+                <text x="793" y="583" class="v2-name positive">给模型真实候选</text>
+                <text x="793" y="614" class="mono">+ so100_follower</text>
+                <text x="793" y="642" class="mono">+ so101_follower</text>
+                <text x="1037" y="624" class="big positive">9</text>
+                <text x="1074" y="619" class="small positive">份</text>
+              </g>
+            </g>
+
+            <g id="decision" data-on="11-11">
+              <path id="to-v2" class="return" d="M106 553 V389" marker-end="url(#return-arrow)"/>
+              <text x="128" y="475" class="board-copy positive" font-weight="700">从准备型号条件这一步改起</text>
+            </g>
+
+            <g id="v2-draft" data-on="12-14">
+              <g id="add-candidates">
+                <path class="return" d="M106 382 V488" marker-end="url(#return-arrow)"/>
+                <rect x="69" y="493" width="278" height="125" rx="11" class="new-node"/>
+                <text x="90" y="523" class="overline positive">代码</text>
+                <text x="90" y="557" class="v2-name positive">查库取候选</text>
+                <text x="90" y="591" class="small">模型补的词可能不在库里</text>
+              </g>
+
+              <g id="add-judgment" data-on="13-14">
+                <path class="return" d="M348 552 H451" marker-end="url(#return-arrow)"/>
+                <rect x="458" y="493" width="270" height="125" rx="11" class="new-node"/>
+                <text x="479" y="523" class="overline positive">模型</text>
+                <text x="479" y="557" class="v2-name positive">按意图挑型号</text>
+                <text x="479" y="591" class="small">真实型号里也有别的系列</text>
+              </g>
+
+              <g id="add-validation" data-on="14-14">
+                <path class="return" d="M729 552 H832" marker-end="url(#return-arrow)"/>
+                <rect x="839" y="493" width="270" height="125" rx="11" class="new-node"/>
+                <text x="860" y="523" class="overline positive">代码</text>
+                <text x="860" y="557" class="v2-name positive">核对型号值</text>
+                <text x="860" y="591" class="small">拦住清单外的型号值</text>
+                <path class="return" d="M974 492 V446 Q974 435 963 435 H604 Q593 435 593 424 V388"
+                  marker-end="url(#return-arrow)"/>
+                <text x="761" y="416" class="small positive">已核对的型号条件</text>
+              </g>
+            </g>
+
+            <g id="v2-architecture" data-on="15-15">
+              <text x="69" y="123" class="board-title">V2 · 按意图准备查询依据</text>
+              <text x="69" y="227" class="overline positive">查询前处理</text>
+              <rect x="69" y="253" width="290" height="283" rx="11" class="new-node"/>
+              <path d="M80 254 H348 Q358 254 358 264 V350 H70 V264 Q70 254 80 254 Z" fill="var(--blue-bg)"/>
+              <text x="90" y="286" class="overline model">模型</text>
+              <text x="90" y="329" class="node-title">理解意图</text>
+              <path d="M105 383 V493" class="return" stroke-opacity=".55"/>
+              <circle cx="105" cy="383" r="4.5" fill="#126452"/>
+              <circle cx="105" cy="438" r="4.5" fill="#126452"/>
+              <circle cx="105" cy="493" r="4.5" fill="#126452"/>
+              <text x="126" y="390" class="small positive">代码</text>
+              <text x="176" y="390" class="v2-name">查库取候选</text>
+              <text x="126" y="445" class="small positive">模型</text>
+              <text x="176" y="445" class="v2-name">按意图挑型号</text>
+              <text x="126" y="500" class="small positive">代码</text>
+              <text x="176" y="500" class="v2-name">核对型号值</text>
+              <path class="return" d="M360 317 H455" marker-end="url(#return-arrow)"/>
+              <text x="407" y="300" text-anchor="middle" class="small positive">型号条件</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <aside class="notes" aria-live="polite" aria-atomic="true">
+      <div id="position" class="eyebrow"></div>
+      <h2 id="shot-title"></h2>
+      <h3>讲什么</h3>
+      <p id="talk"></p>
+      <h3>看哪份证据</h3>
+      <p id="evidence"></p>
+      <ul id="evidence-links"></ul>
+    </aside>
+  </div>
+
+  <footer class="lesson-footer">
+    <div class="controls">
+      <button id="prev" class="move" type="button">← 上一镜</button>
+      <nav id="shots" class="stops" aria-label="镜头定位"></nav>
+      <button id="next" class="move next" type="button">下一镜 →</button>
+    </div>
+  </footer>
+</main>
+<script>
+  const g1 = 'materials/g1-query-result.json';
+  const inspectG1 = new URL(
+    '/lab-runs/ch07-workflow-inspect/g1/index.html#/tasks/2026-12-02T13-25-27-00-00_g1-all_65oNWXXSLk73buAQ5aHCJc.json/samples/sample/g1-demo/1/transcript',
+    location.protocol === 'file:' ? 'http://127.0.0.1:8841' : location.origin,
+  ).href;
+  const g1Ppt = 'index.html?mode=slides&step=';
+
+  const literal = 'materials/query-20261103/01-literal.html';
+  const keywords = 'materials/query-20261103/02-keywords.html';
+  const catalog = 'materials/query-20261103/03-catalog.html';
+  const manifest = 'materials/query-20261103/manifest.json';
+  const shots = [
+    {
+      tab: 'G1 请求', title: '先读用户原话',
+      talk: '从「我要找宇树 G1 的数据」开始。我们需要把这句话里可供查询的部分提取出来，再去数据库里查。',
+      evidence: '打开 G1 运行记录，先指 Transcript 上方 INPUT 的原话。',
+      links: [['Inspect · 用户输入', inspectG1]],
+    },
+    {
+      tab: '提取条件', title: '画出提取查询条件',
+      talk: '气泡留在原位。代码用 question 交出这次的用户原话，同时向模型提供提取型号的 Prompt。Prompt 约定由 JSON 字段 robot_keyword 交出型号。',
+      evidence: '看 Inspect 的 MODEL:REWRITE 中 system 与 user 两条消息。录制时可按确认稿打开 run.py 和 workflow.py。',
+      links: [['Inspect · MODEL:REWRITE 输入', inspectG1], ['正式课件 · 原始改写代码入口', g1Ppt + '1#p01']],
+    },
+    {
+      tab: '交给 SQL', title: '沿 JSON 字段接上查询',
+      talk: '先对照改写的 output 与查询的 input。代码读出同一个 G1，再把它作为参数交给预写 SQL 的问号。',
+      evidence: '对照 HANDOFF:REWRITE → HANDOFF:QUERY 的 robot_keyword。本次日志的改写节点采用固定模型响应。查询代码入口定位 query 函数与 execute 的参数。',
+      links: [['Inspect · 改写与查询交接', inspectG1], ['正式课件 · 查询代码入口', g1Ppt + '2#p01']],
+    },
+    {
+      tab: '查询结果', title: '从查询展开真实记录',
+      talk: '顺着 SQL 模块下看输出。先看总数，再用首条记录辨认数据集 ID、型号和来源字段，然后把这些记录带到回答步骤。',
+      evidence: '在 HANDOFF:QUERY 核对 dataset_count 和 datasets 的首条记录。115 条是固定 SQLite 快照的实查结果。',
+      links: [['Inspect · 查询输出', inspectG1], ['固定快照 · 完整 SQL 与查询记录', g1]],
+    },
+    {
+      tab: '组织回答', title: '原话和记录一起进入回答',
+      talk: '组织回答时，模型同时接到用户原话和查询记录。看下方连起来的两处数据集 ID，回答引用的就是刚查到的这条。',
+      evidence: '对照 MODEL:ANSWER 的输入与 HANDOFF:ANSWER 的结果。模型响应来自固定示例，来源字段对应实际查到的记录。',
+      links: [['Inspect · 回答输入与结果', inspectG1]],
+    },
+    {
+      tab: '新请求', title: '换成一个系列请求',
+      talk: '先读 SO 气泡，指向同一个 Workflow 入口。用户要找的是整个系列，还附了手腕摄像头和 30 fps 两个条件。',
+      evidence: '确认同题探针的输入原话。等讲清请求，再揭晓查询结果。',
+      links: [['原词探针 · 用户请求', literal + '#input']],
+    },
+    {
+      tab: '5 份结果', title: '先看旧方法查到了什么',
+      talk: '保留 SO 气泡和三步流程。沿到 SQL 看实查结果：5 份的型号都叫 so_follower。下一步要查 SQL 究竟收到了哪些型号条件。',
+      evidence: '原词探针的 5 份是这一小步的实查结果。',
+      links: [['原词探针 · 5 份结果', literal + '#results']],
+    },
+    {
+      tab: '定位', title: '回查传给 SQL 的型号条件',
+      talk: '同屏指向气泡里的「系列」和 SQL 里的等号。查询只拿到 so_follower 这一种写法。接下来单独比较怎样准备型号条件。',
+      evidence: '看原词 SQL。手腕摄像头和 30 fps 条件都在。',
+      links: [['原词探针 · 实际 SQL', literal + '#query']],
+    },
+    {
+      tab: '对照', title: '从定位点展开同题对照',
+      talk: '从刚才定位的型号条件往下看。第一项保留原词，作为对照。接下来只换型号条件的来源，摄像头和帧率保持一致。',
+      evidence: '核对原词探针的输入、SQL 和 5 份记录。',
+      links: [['原词探针 · 局部实验记录', literal + '#input']],
+    },
+    {
+      tab: '补词', title: '让模型直接补词',
+      talk: '第二项让模型直接补词。它多给了 so_follower_arm，库里没有这种写法，所以仍查到 5 份。',
+      evidence: '对照模型补出的值和查询结果。',
+      links: [['直接补词 · 模型输出', keywords + '#output'], ['直接补词 · 查询结果', keywords + '#results']],
+    },
+    {
+      tab: '给候选', title: '从库内写法里判断系列',
+      talk: '第三项先查出库里真实的写法，再给模型判断。模型确认原来的写法和另外两种，实际查到 9 份。横着对照三次的结果。',
+      evidence: '核对同一次实验的候选输入、模型判断和 SQL 输出。',
+      links: [['真实候选 · 模型输入', catalog + '#input'], ['真实候选 · 模型输出', catalog + '#output'], ['同题实测 · 9 份', catalog + '#results']],
+    },
+    {
+      tab: '接回 V1', title: '从 9 份结果回到第一步',
+      talk: '把查到 9 份的那项移回「提取查询条件」下方。接下来就在原图这个位置，把新的型号条件怎样准备补出来。',
+      evidence: '先确认给真实候选的那次查询查到 9 份。',
+      links: [['同题实测 · 9 份', catalog + '#results'], ['三种做法 · 实验清单', manifest]],
+    },
+    {
+      tab: '查库取值', title: '先让代码查出真实型号',
+      talk: '直接补词时，模型给出了库里没有的 so_follower_arm。所以先在「提取查询条件」下方加一段代码，从数据库拿出真实的型号写法。',
+      evidence: '对照直接补词的输出与第三次实验实际交给模型的候选列表。',
+      links: [['直接补词 · 模型输出', keywords + '#output'], ['真实候选 · 模型输入', catalog + '#input']],
+    },
+    {
+      tab: '按意图挑', title: '让模型从候选里挑同系列',
+      talk: '列表里有很多真实型号，其中也有别的系列。把候选和用户原话一起给模型，判断哪些写法符合这次的 SO 系列请求。',
+      evidence: '并排看第三次实验的候选输入和模型返回的三个型号值。',
+      links: [['真实候选 · 模型输入', catalog + '#input'], ['真实候选 · 模型输出', catalog + '#output']],
+    },
+    {
+      tab: '核对交接', title: '代码核对后再交给 SQL',
+      talk: '给了候选，模型仍可能输出清单外的值。代码检查每个型号值都在候选中，再把通过检查的型号条件交给原来的 SQL 模块。画面上的绿线现在接通了。',
+      evidence: '用模型输出和实际 SQL 对照进入查询的三个值。候选范围核对是这里要补的交接规则。',
+      links: [['模型选出的型号', catalog + '#output'], ['实际 SQL · 使用的型号条件', catalog + '#query']],
+    },
+    {
+      tab: '整理成 V2', title: '把三项新增能力收进查询前处理',
+      talk: '把刚接上的三项工作收进左边的「查询前处理」。它对外只交出核对后的型号条件。右边还是刚才的只读 SQL 和组织回答。',
+      evidence: 'SO 的 9 份来自同题局部实验。V2 图整理的是本轮设计。',
+      links: [['V2 新增模块的实验依据', catalog + '#results']],
+    },
+  ];
+
+  window.lesson = { scenes: [{ steps: shots.map(shot => shot.tab) }] };
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const buttonRow = document.getElementById('shots');
+  const shotLinks = document.getElementById('evidence-links');
+  const buttons = shots.map((shot, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'stop';
+    button.textContent = shot.tab;
+    button.addEventListener('click', () => show(index));
+    buttonRow.append(button);
+    return button;
+  });
+  let step = 0;
+
+  function show(index) {
+    step = Math.max(0, Math.min(shots.length - 1, index));
+    document.body.dataset.step = step;
+    const shot = shots[step];
+    document.getElementById('position').textContent = '镜头 ' + (step + 1) + ' / ' + shots.length;
+    document.getElementById('shot-title').textContent = shot.title;
+    document.getElementById('talk').textContent = shot.talk;
+    document.getElementById('evidence').textContent = shot.evidence;
+    shotLinks.replaceChildren(...shot.links.map(([label, href]) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      item.append(link);
+      return item;
+    }));
+    buttons.forEach((button, i) => {
+      if (i === step) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    });
+    prev.disabled = step === 0;
+    next.disabled = step === shots.length - 1;
+    const url = new URL(location.href);
+    url.searchParams.set('step', step);
+    history.replaceState(null, '', url);
+    document.dispatchEvent(new CustomEvent('lesson-position', { detail: { current: 0, step, mode: 'slides' } }));
+  }
+
+  prev.addEventListener('click', () => show(step - 1));
+  next.addEventListener('click', () => show(step + 1));
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(step + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement && !document.querySelector('.x-full-layer.is-open')) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+  const requested = Number(new URLSearchParams(location.search).get('step'));
+  show(Number.isInteger(requested) ? requested : 0);
+</script>
+</body>
+</html>

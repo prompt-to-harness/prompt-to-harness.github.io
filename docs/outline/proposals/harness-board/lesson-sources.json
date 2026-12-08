@@ -15,6 +15,22 @@
       "presentation_source": "slides/l7-1/tools/build-lesson.py",
       "presentation_script": "slides/l7-1/script.json",
       "legacy_narration_url": "slides/l7-1/speaker.html"
+    },
+    {
+      "id": "P3",
+      "number": "7.2",
+      "title": "拿到产品需求，怎样设计初步 workflow",
+      "description": "拿到产品需求，怎样设计初步 workflow",
+      "frozen": true,
+      "directory": "slides/l7-3",
+      "narration_source": "slides/l7-3/script.json",
+      "narration_only_source": "slides/l7-3/narration-only.json",
+      "narration_url": "speaker.html#P3",
+      "narration_build": "python3 tools/build-ch07-narration.py",
+      "presentation_url": "slides/l7-3/index.html",
+      "presentation_source": "slides/l7-3/tools/build-lesson.py",
+      "presentation_script": "slides/l7-3/script.json",
+      "legacy_narration_url": "slides/l7-3/speaker.html"
     }
   ],
   "narration_url": "speaker.html",

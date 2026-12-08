@@ -1,0 +1,218 @@
+[
+  {
+    "board": "P3-1",
+    "segment": 0,
+    "scene": "p01",
+    "step": 0
+  },
+  {
+    "board": "P3-1",
+    "segment": 1,
+    "scene": "p01",
+    "step": 0
+  },
+  {
+    "board": "P3-1",
+    "segment": 2,
+    "scene": "p01",
+    "step": 1
+  },
+  {
+    "board": "P3-1",
+    "segment": 3,
+    "scene": "p01",
+    "step": 2
+  },
+  {
+    "board": "P3-1",
+    "segment": 4,
+    "scene": "p01",
+    "step": 3
+  },
+  {
+    "board": "P3-1",
+    "segment": 5,
+    "scene": "p01",
+    "step": 3
+  },
+  {
+    "board": "P3-2",
+    "segment": 0,
+    "scene": "pconditions",
+    "step": 0
+  },
+  {
+    "board": "P3-2",
+    "segment": 1,
+    "scene": "pconditions",
+    "step": 1
+  },
+  {
+    "board": "P3-2",
+    "segment": 2,
+    "scene": "pconditions",
+    "step": 2
+  },
+  {
+    "board": "P3-2",
+    "segment": 3,
+    "scene": "pconditions",
+    "step": 3
+  },
+  {
+    "board": "P3-2",
+    "segment": 4,
+    "scene": "pconditions",
+    "step": 4
+  },
+  {
+    "board": "P3-2",
+    "segment": 5,
+    "scene": "pconditions",
+    "step": 5
+  },
+  {
+    "board": "P3-2",
+    "segment": 6,
+    "scene": "pconditions",
+    "step": 5
+  },
+  {
+    "board": "P3-4",
+    "segment": 0,
+    "scene": "pwork",
+    "step": 0
+  },
+  {
+    "board": "P3-4",
+    "segment": 1,
+    "scene": "pwork",
+    "step": 0
+  },
+  {
+    "board": "P3-4",
+    "segment": 2,
+    "scene": "pwork",
+    "step": 0
+  },
+  {
+    "board": "P3-5",
+    "segment": 0,
+    "scene": "pwork",
+    "step": 0
+  },
+  {
+    "board": "P3-5",
+    "segment": 1,
+    "scene": "pwork",
+    "step": 1
+  },
+  {
+    "board": "P3-5",
+    "segment": 2,
+    "scene": "pwork",
+    "step": 1
+  },
+  {
+    "board": "P3-5",
+    "segment": 3,
+    "scene": "pwork",
+    "step": 2
+  },
+  {
+    "board": "P3-6",
+    "segment": 0,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-6",
+    "segment": 1,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-6",
+    "segment": 2,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-6",
+    "segment": 3,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-6",
+    "segment": 4,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-6",
+    "segment": 5,
+    "scene": "pwork",
+    "step": 3
+  },
+  {
+    "board": "P3-7",
+    "segment": 0,
+    "scene": "pinterfaces",
+    "step": 0
+  },
+  {
+    "board": "P3-7",
+    "segment": 1,
+    "scene": "pinterfaces",
+    "step": 1
+  },
+  {
+    "board": "P3-7",
+    "segment": 2,
+    "scene": "pinterfaces",
+    "step": 2
+  },
+  {
+    "board": "P3-7",
+    "segment": 3,
+    "scene": "pinterfaces",
+    "step": 2
+  },
+  {
+    "board": "P3-8",
+    "segment": 0,
+    "scene": "pinterfaces",
+    "step": 2
+  },
+  {
+    "board": "P3-8",
+    "segment": 1,
+    "scene": "pinterfaces",
+    "step": 3
+  },
+  {
+    "board": "P3-8",
+    "segment": 2,
+    "scene": "pinterfaces",
+    "step": 4
+  },
+  {
+    "board": "P3-8",
+    "segment": 3,
+    "scene": "pinterfaces",
+    "step": 5
+  },
+  {
+    "board": "P3-8",
+    "segment": 4,
+    "scene": "pinterfaces",
+    "step": 6
+  },
+  {
+    "board": "P3-9",
+    "segment": 0,
+    "scene": "pinterfaces",
+    "step": 6
+  }
+]

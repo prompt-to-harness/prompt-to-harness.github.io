@@ -175,7 +175,16 @@
       let el;
       switch (block.type) {
         case 'location':
-          el = node('div', block.text, 'location'); pptLocation(el, block.ppt); break;
+          if (block.kind && block.url) {
+            el = node('div', undefined, 'object-cue object-cue-' + block.kind);
+            el.append(node('strong', block.label || '', 'object-cue-label'));
+            const content = node('div', undefined, 'object-cue-content');
+            content.append(externalLink(block.text + ' ↗', block.url));
+            el.append(content);
+          } else {
+            el = node('div', block.text, 'location'); pptLocation(el, block.ppt);
+          }
+          break;
         case 'operation': {
           el = node('div', undefined, 'operation');
           if (block.timing) el.append(node('strong', block.timing, 'timing'));

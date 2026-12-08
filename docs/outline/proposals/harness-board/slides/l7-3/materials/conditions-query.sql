@@ -1,0 +1,2 @@
+SELECT count(*) AS dataset_count FROM (SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id);
+SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id;

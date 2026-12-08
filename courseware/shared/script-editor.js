@@ -1,5 +1,5 @@
 // Shared editor: source coordinates stay on the original paragraph nodes.
-export async function enableScriptEditing(root, {commentsEnabled = true} = {}) {
+export async function enableScriptEditing(root, {commentsEnabled = true, renderParagraph} = {}) {
   const commentsModule = new URL('speaker-comments.js', import.meta.url);
   // 口播存在本节 script.json。只有 tools/serve-courseware.py（sh tools/edit-courseware.sh 启动）提供
   // /__script/edit，写回后由 rebuild-lesson.py 重建 lesson.js；其他打开方式保持只读。
@@ -18,11 +18,14 @@ export async function enableScriptEditing(root, {commentsEnabled = true} = {}) {
       if (['localhost', '127.0.0.1'].includes(location.hostname)) addBanner('当前是只读页面。要改口播，运行 sh tools/edit-courseware.sh，从打开的浏览器进入逐字稿页。');
       return;
     }
-    makeEditable(async ({ intro, scene, screen, step, part, old, text, onDraft, strict = false }) => {
+    makeEditable(async ({ ref, intro, scene, screen, step, part, old, text, onDraft, strict = false }) => {
       while (true) {
+        const body = ref
+          ? { chapter7: true, ref, old, new: text }
+          : { page: location.pathname, intro, scene, screen, step, part, old, new: text };
         const response = await fetch('/__script/edit', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ page: location.pathname, intro, scene, screen, step, part, old, new: text }),
+          body: JSON.stringify(body),
         });
         const result = await response.json();
         if (response.status === 409 && typeof result.current === 'string') {
@@ -193,19 +196,34 @@ export async function enableScriptEditing(root, {commentsEnabled = true} = {}) {
     });
     updateHistory();
     root.querySelectorAll('p.narration, [data-script-edit]').forEach(p => {
+      if (p.dataset.frozen === 'true') return;
       p.contentEditable = 'plaintext-only';
       p.setAttribute('role', 'textbox');
       p.setAttribute('aria-multiline', 'true');
-      p.setAttribute('aria-label', p.dataset.intro === undefined
-        ? `${p.dataset.screen || p.dataset.scene} 第 ${Number(p.dataset.step) + 1} 步 · 口播 ${Number(p.dataset.part) + 1}`
-        : `开场白 ${Number(p.dataset.intro) + 1}`);
+      p.setAttribute('aria-label', p.dataset.sourceRef
+        ? p.dataset.sourceRef
+        : p.dataset.intro === undefined
+          ? `${p.dataset.screen || p.dataset.scene} 第 ${Number(p.dataset.step) + 1} 步 · 口播 ${Number(p.dataset.part) + 1}`
+          : `开场白 ${Number(p.dataset.intro) + 1}`);
       p.title = '点击编辑，Shift+Enter 换行，Enter 或点别处保存，Esc 撤销';
       p.spellcheck = false;
       // content-visibility 隐藏的段落可能返回空 innerText，不能当作被清空。
-      const readText = () => p.innerText || p.textContent;
-      let saved = p.textContent;
+      const hasSource = renderParagraph && p.dataset.source !== undefined;
+      let showingRenderedText = Boolean(hasSource);
+      let saved = hasSource ? p.dataset.source : p.textContent;
+      const readText = () => showingRenderedText ? saved : (p.innerText || p.textContent);
+      const showSaved = () => {
+        if (hasSource) {
+          renderParagraph(p, saved);
+          showingRenderedText = true;
+        } else {
+          p.textContent = saved;
+        }
+      };
       let saving = false, nativeHistory = false;
-      const draftKey = 'script-draft:' + location.pathname + ':' + JSON.stringify([p.dataset.intro, p.dataset.scene, p.dataset.screen, p.dataset.step, p.dataset.part]);
+      const draftKey = p.dataset.sourceRef
+        ? 'script-draft:' + location.pathname + ':' + p.dataset.sourceRef
+        : 'script-draft:' + location.pathname + ':' + JSON.stringify([p.dataset.intro, p.dataset.scene, p.dataset.screen, p.dataset.step, p.dataset.part]);
       const keepDraft = () => {
         try { sessionStorage.setItem(draftKey, JSON.stringify({old: saved, text: readText()})); } catch { /* 仍保留页面文字 */ }
       };
@@ -213,13 +231,20 @@ export async function enableScriptEditing(root, {commentsEnabled = true} = {}) {
       try {
         const draft = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
         if (draft && draft.text !== saved) {
+          showingRenderedText = false;
           p.textContent = draft.text; saved = draft.old;
           p.dataset.state = 'error'; p.title = '已恢复未保存草稿，编辑后按 Enter 保存；Esc 撤销';
         } else if (draft) clearDraft();
       } catch { /* 无可恢复草稿 */ }
       p.addEventListener('input', () => { nativeHistory = true; keepDraft(); });
       const intro = p.dataset.intro === undefined ? undefined : Number(p.dataset.intro);
-      p.addEventListener('focus', () => { p.dataset.state = 'editing'; });
+      p.addEventListener('focus', () => {
+        if (showingRenderedText) {
+          p.textContent = saved;
+          showingRenderedText = false;
+        }
+        p.dataset.state = 'editing';
+      });
       p.addEventListener('keydown', event => {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === 'Escape') { event.preventDefault(); p.textContent = saved; clearDraft(); p.blur(); }
@@ -227,21 +252,25 @@ export async function enableScriptEditing(root, {commentsEnabled = true} = {}) {
       });
       async function commit(text, replay = false) {
         if (saving) return false;
-        if (normalize(text) === normalize(saved)) { nativeHistory = false; clearDraft(); delete p.dataset.state; return true; }
+        if (normalize(text) === normalize(saved)) {
+          if (hasSource) showSaved();
+          nativeHistory = false; clearDraft(); delete p.dataset.state;
+          return true;
+        }
         if (!replay) keepDraft();
         pending++; updateHistory();
         saving = true;
         p.contentEditable = 'false';
         p.dataset.state = 'saving';
         try {
-          const result = await save({ intro, scene: p.dataset.scene, screen: p.dataset.screen, step: Number(p.dataset.step), part: Number(p.dataset.part), old: saved, text, strict: replay, onDraft: draft => { p.textContent = draft; keepDraft(); } });
+          const result = await save({ ref: p.dataset.sourceRef, intro, scene: p.dataset.scene, screen: p.dataset.screen, step: Number(p.dataset.step), part: Number(p.dataset.part), old: saved, text, strict: replay, onDraft: draft => { p.textContent = draft; keepDraft(); } });
           if (!replay && result.text !== result.before) {
             history.undo.push({key: draftKey, before: result.before, after: result.text});
             history.undo = history.undo.slice(-100); history.redo = [];
             status.textContent = '已保存，可撤销';
           }
-          p.textContent = result.text;
           saved = result.text; nativeHistory = false;
+          showSaved();
           clearDraft();
           p.dataset.state = 'saved'; p.title = result.note;
           root.dispatchEvent(new Event('script:changed'));

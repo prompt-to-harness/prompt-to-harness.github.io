@@ -8,4 +8,11 @@
 .script-editable p.narration[data-state="saved"]{box-shadow:inset 3px 0 0 #2b6a5b}
 .script-editable p.narration[data-state="error"]{outline:2px dashed #b84a39}
 p.narration[data-frozen="true"]{padding:10px 14px;border-left:3px solid #8a95a0;background:#f4f5f6;border-radius:4px;cursor:default}
+.object-cue{display:flex;align-items:baseline;gap:14px;padding:9px 14px;margin:16px 0 8px;border-left:3px solid var(--cue-edge);border-radius:3px;background:var(--cue-fill);color:#46534c;font-size:14px;line-height:1.6}
+.object-cue-ppt{--cue-edge:#728da2;--cue-fill:#edf2f5}
+.object-cue-spec{--cue-edge:#93829f;--cue-fill:#f1eef4}
+.object-cue-canvas,.object-cue-browser{--cue-edge:#779881;--cue-fill:#edf3ee}
+.object-cue-label{flex:0 0 48px;font-weight:600}
+.object-cue-content{min-width:0;overflow-wrap:anywhere}
+.object-cue-content a{color:inherit;text-underline-offset:3px}
 @media(max-width:520px){.ppt-plan{display:block;overflow-x:auto}.preview iframe{height:320px}}

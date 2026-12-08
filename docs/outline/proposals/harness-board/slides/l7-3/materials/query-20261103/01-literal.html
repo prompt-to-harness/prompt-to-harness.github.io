@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>① 提取原词查询 · 查询快照</title><style>
+:root{color-scheme:light;--ink:#172c38;--muted:#526977;--line:#d9e3e7;--accent:#087d78}*{box-sizing:border-box}html{scroll-padding-top:120px}body{margin:0;background:#f3f6f7;color:var(--ink);font:18px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}a{color:var(--accent)}header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px}h1{font-size:30px;line-height:1.35;margin:10px 0}h2{font-size:23px}h3{font-size:19px}small,.meta{font-size:14px;color:var(--muted)}main{max-width:1260px;margin:auto;padding:24px}.card,article{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.tag{display:inline-block;background:#e5f2ef;color:#14605c;border-radius:5px;padding:2px 9px;font-size:14px}.warn{background:#fff5df;border-left:4px solid #c78a1a;padding:12px 18px}.toolbar{position:sticky;top:0;z-index:3;background:#f3f6f7f5;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;max-height:110px;overflow:auto}.toolbar a,button{font:inherit;font-size:15px;background:white;border:1px solid #b7ccce;border-radius:7px;padding:6px 11px;text-decoration:none;color:var(--accent);cursor:pointer}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}aside{position:sticky;top:120px;align-self:start;max-height:75vh;overflow:auto}aside a{display:block;padding:7px 10px;font-size:14px;text-decoration:none;border-left:2px solid #ccdada}article:target,.card:target{outline:3px solid #12a99d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:16px;border-radius:7px;font:15px/1.65 ui-monospace,Menlo,monospace;max-height:540px;overflow:auto}pre:focus{outline:2px solid var(--accent)}.reply{white-space:pre-wrap;font-size:20px;line-height:1.8}summary{cursor:pointer;color:var(--accent);padding:7px 0}blockquote{margin:10px 0;border-left:3px solid #8abdb5;padding-left:18px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}body.recording .teacher{display:none}body.recording .layout{display:block}body.recording main{max-width:1150px}.recording header{padding:12px 28px}.recording h1{font-size:27px}.recording pre{font-size:18px;max-height:64vh}@media(max-width:850px){.layout{display:block}aside{position:static;max-height:220px}main{padding:14px}}@media print{.toolbar,aside,button{display:none}pre{max-height:none}article{break-inside:avoid}}
+td{overflow-wrap:anywhere}pre{font-size:18px}</style><header><a href="../query-test.html#literal">← 三份快照目录</a><h1>① 提取原词查询 · 核对摘录</h1><p><a href="../product-replay.html#case=literal&amp;event=1&amp;tab=input">在产品体验页中打开这次运行 →</a></p><span class="tag">真实 SQL · 静态回放</span></header><nav class="toolbar"><button id="record">录屏视图</button><a href="#input">1 输入</a><a href="#query">2 SQL</a><a href="#results">结果名单</a></nav><main><section class="card" id="input"><h2>1 · 原问题与关键词</h2><p class="reply">找 so_follower 系列、带手腕摄像头、30 fps 的数据</p><p>从原话提取的关键词：<strong>so_follower</strong></p><p>此步由代码提取并查询，没有模型调用。</p></section><section class="card" id="query"><h2>2 · 实际执行 SQL</h2><p>三个查询都固定 fps=30、摄像头名含 wrist。</p><pre tabindex="0">SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type=&#x27;so_follower&#x27; AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id</pre></section><section class="card" id="results"><h2>返回的数据集 · 5 份</h2><table><thead><tr><th>id</th><th>robot_type</th><th>fps</th></tr></thead><tbody><tr><td>BlackWhite123/fold_cloth</td><td>so_follower</td><td>30.0</td></tr><tr><td>Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full</td><td>so_follower</td><td>30.0</td></tr><tr><td>hungho77/so101_left_arm_pick_red_cube_into_pot</td><td>so_follower</td><td>30.0</td></tr><tr><td>kmg0620/so101_bomb_pick_place_v1</td><td>so_follower</td><td>30.0</td></tr><tr><td>ukachyuthan/imitation_learning_v2</td><td>so_follower</td><td>30.0</td></tr></tbody></table></section><section class="card" id="source"><h2>原始记录与来源</h2><details><summary>完整查询结果对象</summary><pre tabindex="0">{
+  &quot;question&quot;: &quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据&quot;,
+  &quot;keyword&quot;: &quot;so_follower&quot;,
+  &quot;sql&quot;: &quot;SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type=&#x27;so_follower&#x27; AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;id&quot;: &quot;BlackWhite123/fold_cloth&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;hungho77/so101_left_arm_pick_red_cube_into_pot&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;kmg0620/so101_bomb_pick_place_v1&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;ukachyuthan/imitation_learning_v2&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    }
+  ],
+  &quot;count&quot;: 5,
+  &quot;status&quot;: &quot;completed&quot;
+}</pre></details><p class="meta">2026-11-03 · literal.json · SHA256 fae35596cda2fb85323f31d29f4fe67df14aec3d7a5efe7d51cb9952f96d8e92</p><p><a href="01-literal.json">下载本页原始记录 JSON</a></p></section><div class="card teacher"><p>型号准备局部测试的静态回放，按实际发生的输入、输出、查询顺序阅读。两个模型方案各一次；本轮没有运行完整产品。</p><a href="../../index.html?mode=slides&step=0#pconditions">返回对应 PPT 步骤</a> · <a href="../../speaker.html#pconditions">返回逐字稿</a></div></main><script>
+document.querySelector('#record')?.addEventListener('click',()=>{document.body.classList.toggle('recording');document.querySelector('#record').textContent=document.body.classList.contains('recording')?'显示讲师备注':'录屏视图';requestAnimationFrame(()=>{const mark=document.querySelector('mark');if(mark)mark.scrollIntoView({block:'center'});else document.querySelector(':target')?.scrollIntoView({block:'start'});});});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(t){t.querySelectorAll('details[data-key]').forEach(d=>d.open=true);}}));
+document.querySelector('#find')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-case]').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));});
+let hit=0;
+document.querySelector('#search-record')?.addEventListener('click',()=>{const q=document.querySelector('#term').value.trim();if(!q)return;document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));const nodes=[...document.querySelectorAll('article details[data-key] pre')].filter(p=>p.textContent.toLowerCase().includes(q.toLowerCase()));if(!nodes.length){document.querySelector('#search-status').textContent='输出中没有匹配；可用浏览器查找检查完整事件';return;}const p=nodes[hit++%nodes.length],text=p.textContent,i=text.toLowerCase().indexOf(q.toLowerCase());p.textContent='';p.append(document.createTextNode(text.slice(0,i)));const mark=document.createElement('mark');mark.textContent=text.slice(i,i+q.length);p.append(mark,document.createTextNode(text.slice(i+q.length)));p.closest('details').open=true;mark.scrollIntoView({block:'center'});document.querySelector('#search-status').textContent=`匹配输出 ${(hit-1)%nodes.length+1}/${nodes.length}`;});
+</script></html>

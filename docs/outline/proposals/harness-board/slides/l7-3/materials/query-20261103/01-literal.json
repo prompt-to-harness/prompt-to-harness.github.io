@@ -1,0 +1,39 @@
+{
+  "source_file": "literal.json",
+  "source_file_sha256": "fae35596cda2fb85323f31d29f4fe67df14aec3d7a5efe7d51cb9952f96d8e92",
+  "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+  "result": {
+    "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+    "keyword": "so_follower",
+    "sql": "SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id",
+    "rows": [
+      {
+        "id": "BlackWhite123/fold_cloth",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "kmg0620/so101_bomb_pick_place_v1",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "ukachyuthan/imitation_learning_v2",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      }
+    ],
+    "count": 5,
+    "status": "completed"
+  }
+}

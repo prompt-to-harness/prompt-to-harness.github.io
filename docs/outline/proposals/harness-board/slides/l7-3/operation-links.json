@@ -1,0 +1,62 @@
+{
+  "pmethod:0": [],
+  "p01:0": [],
+  "p01:1": [],
+  "p01:2": [
+    {
+      "label": "查询记录",
+      "href": "materials/g1-query-result.json"
+    }
+  ],
+  "p01:3": [],
+  "pconditions:0": [
+    {
+      "label": "录前准备与 SQL",
+      "href": "materials/conditions-prep.html"
+    },
+    {
+      "label": "十五份结果回放",
+      "href": "materials/product-replay.html#case=so-confirmed-query&event=2&tab=output&return_step=0"
+    },
+    {
+      "label": "直接补词原输入",
+      "href": "materials/product-replay.html#case=keywords&event=0&tab=input"
+    },
+    {
+      "label": "同次输出",
+      "href": "materials/product-replay.html#case=keywords&event=0&tab=output"
+    },
+    {
+      "label": "历史型号判断的原始输入",
+      "href": "materials/product-replay.html#case=so-confirmed-query&event=0&tab=input"
+    },
+    {
+      "label": "历史判断结果",
+      "href": "materials/product-replay.html#case=so-confirmed-query&event=1&tab=output"
+    }
+  ],
+  "pcheck:0": [],
+  "pcheck:1": [],
+  "pcheck:2": [],
+  "pwork:0": [],
+  "pwork:1": [],
+  "pwork:2": [],
+  "pwork:3": [],
+  "pwork:4": [],
+  "pinterfaces:0": [
+    {
+      "label": "参考 Spec（课堂设计稿）",
+      "href": "materials/spec.html?back=pinterfaces&step=0#checks"
+    },
+    {
+      "label": "Inspect AI · 完整五题运行",
+      "href": "/lab-runs/ch07-workflow-inspect/practice/index.html",
+      "localOnly": true
+    },
+    {
+      "label": "Inspect AI · 下载量前三",
+      "href": "/lab-runs/ch07-workflow-inspect/practice/index.html#/tasks/2026-11-04T07-09-23-00-00_p3-practice_hirYYjH7riWnmyPwLtNVBc.json/samples/sample/rank/1/transcript",
+      "localOnly": true
+    }
+  ]
+}

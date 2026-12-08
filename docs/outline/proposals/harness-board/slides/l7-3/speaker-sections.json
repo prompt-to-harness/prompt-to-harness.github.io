@@ -1,0 +1,104 @@
+[
+  {
+    "id": "P3-0",
+    "title": "成品预览与 Workflow 三步流程",
+    "slots": [
+      [
+        "ppreview",
+        0
+      ],
+      [
+        "pmethod",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "P3-1",
+    "title": "同一道抽屉题，对照 R5 和 R4 的主链",
+    "slots": [
+      [
+        "pc01",
+        0
+      ],
+      [
+        "pc01a",
+        0
+      ]
+    ],
+    "recording": [
+      "P3-spec-intro"
+    ]
+  },
+  {
+    "id": "P3-2",
+    "title": "理解问题的输入与输出",
+    "slots": [
+      [
+        "pc02",
+        0
+      ],
+      [
+        "pc03",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "P3-2b",
+    "title": "用抽屉原文准备证据",
+    "slots": [
+      [
+        "pc04",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "P3-4",
+    "title": "查询、核查、回答与停止条件",
+    "slots": [
+      [
+        "pc07",
+        0
+      ],
+      [
+        "pc08",
+        0
+      ],
+      [
+        "pc09",
+        0
+      ],
+      [
+        "pc10",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "P3-build",
+    "title": "实现与初版验收",
+    "recording": [
+      "P3-build-prompt",
+      "P3-build-rank",
+      "P3-build-task",
+      "P3-build-partial"
+    ],
+    "slots": [],
+    "aliases": [
+      "P3-5",
+      "P3-6"
+    ]
+  },
+  {
+    "id": "P3-recap",
+    "title": "定方案与做第一版的实操经验",
+    "slots": [
+      [
+        "psummary",
+        0
+      ]
+    ]
+  }
+]
