@@ -2175,6 +2175,22 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
   filter: url(#p-rough);
 }
 
+/* ---------- 5.5 会话切换双栏 · 多弹窗组 ---------- */
+.ch5-cc-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ch5-pop-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  align-items: center;
+}
+
 /* ---------- 5.3 p21：三件核心任务单独突出卡 ---------- */
 body[data-mode="slides"] #p21.lesson-cover .scene-content {
   gap: 10px;
@@ -3426,6 +3442,7 @@ body[data-mode="slides"] .scene:not([hidden]) [data-reveal]:not(.step-hidden) .c
   body[data-mode="scroll"] .ch5-side-lane,
   body[data-mode="scroll"] .ch5-side-bot,
   body[data-mode="scroll"] .ch5-fork-stage,
+  body[data-mode="scroll"] .ch5-cc-stage,
   body[data-mode="scroll"] .ch5-dual-lane,
   body[data-mode="scroll"] .ch5-p21-goals,
   body[data-mode="scroll"] .ch5-p21-flow,
