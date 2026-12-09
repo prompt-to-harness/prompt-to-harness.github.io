@@ -63,6 +63,7 @@ for path in sorted(p for directory in content_roots for p in source_files(direct
             # These HTML strings are inserted into the current document.
             page.feed(scene.get('html', ''))
             page.feed(scene.get('notes', ''))
+            page.feed(scene.get('repro', {}).get('html', ''))
             for step in scene.get('repro', {}).get('steps', []):
                 page.links.extend(link['url'] for link in step.get('links', []))
     # 对照阅读页的定位与材料链接由 screen-plan 动态插入。
