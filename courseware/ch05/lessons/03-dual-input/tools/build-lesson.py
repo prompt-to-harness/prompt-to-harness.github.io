@@ -566,46 +566,187 @@ scene(
 )
 
 
+def _track_loop_svg(uid):
+    """红轨「兜圈打补丁」单次描边回折箭头：一眼表现修 A 坏 B 的纠缠路径。"""
+    return (
+        f'<svg viewBox="0 0 52 28" width="52" height="28" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch5-tloop-{uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+        "</defs>"
+        '<path class="ch5-flow-line" pathLength="1" style="--delay:0.12s" '
+        'd="M 2 20 C 12 20, 14 5, 25 5 C 34 5, 34 20, 26 20 C 19 20, 22 10, 44 16" '
+        f'fill="none" stroke="#D9481C" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ch5-tloop-{uid})"/>'
+        "</svg>"
+    )
+
+
+def _reset_back_svg():
+    """绿轨起点折返图标：一眼表现先退回干净检查点再往前。"""
+    return (
+        '<svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" style="flex-shrink:0">'
+        '<path d="M 6 5 L 2 9 L 6 13" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M 3 9 L 12 9 C 14.5 9, 16 10.5, 16 13" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round"/>'
+        "</svg>"
+    )
+
+
 scene(
     id="p29",
     segment="救场与落地",
-    label="真的写歪了怎么救？硬打补丁 vs 退回重来",
-    title="真的写歪了怎么救？硬打补丁 vs 退回重来",
-    lead="连改两遍还越修越乱时，退回 5.2 干净点开新对话，比硬打补丁快得多",
+    label="硬打补丁为什么越修越乱",
+    title="硬打补丁为什么越修越乱？",
+    lead="同样从写歪喊停出发，对比「旧对话硬补」和「退回 5.2 重发」两条路",
     html=(
-        '<div class="ch5-gif-frame" data-reveal="0">'
-        '  <img src="external/demo-patch-vs-reset.gif" alt="在错代码上连续打补丁越修越乱 vs git restore 回 5.2 检查点加边界一次通过的动态对比">'
-        '  <div class="ch5-gif-cap">'
-        '    <span>左 A 路：在错代码上硬补 2 轮，修好 A 又弄坏 B</span>'
-        '    <span>右 B 路：git restore 回检查点 + 新对话补 2 条边界一次过</span>'
+        '<div class="ch5-keep-lit ch5-tracks-wrap">'
+        '<div class="ch5-track is-patch" data-reveal="0">'
+        '  <div class="ch5-track-head">'
+        '    <div class="ch5-track-title"><span class="ch5-track-badge">硬打补丁</span><span>在错代码和旧对话里硬撑</span></div>'
+        '    <span class="ch5-ctx-pill">旧对话：堆满错记录</span>'
+        '  </div>'
+        '  <div class="ch5-track-flow">'
+        '    <div class="ch5-track-node">'
+        '      <strong><i class="ch5-track-step">1</i>写歪了</strong>'
+        '      <span>丢旧图，还碰了 <code>editor.tsx</code></span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn"><span>补第 1 遍</span>{flow_arrow_svg("p29-r1", "#D9481C", "0.08s", width=36)}</div>'
+        '    <div class="ch5-track-node">'
+        '      <strong><i class="ch5-track-step">2</i>想修回「留旧图」</strong>'
+        '      <span class="is-bad">✗ 首次报错 <code>c16</code> 坏了</span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn"><span>兜圈再补</span>{_track_loop_svg("p29-loop")}</div>'
+        '    <div class="ch5-track-node">'
+        '      <strong><i class="ch5-track-step">3</i>再去救 <code>c16</code></strong>'
+        '      <span class="is-bad">✗ <code>useDiff</code> 也改乱了</span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn">{flow_arrow_svg("p29-r3", "#D9481C", "0.22s", width=26)}</div>'
+        '    <div class="ch5-track-node is-end is-patch">'
+        '      <strong>✗ 修 A 坏 B，越修越乱</strong>'
+        '      <span>旧对话全是错记录，AI 顺着兜圈</span>'
+        '    </div>'
         '  </div>'
         '</div>'
-        '<div class="ch5-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-reveal="1">'
-        '<div class="p-box is-soft" data-role="tool" style="padding:9px 14px">'
-        '<div class="p-head" style="margin-bottom:5px"><h3 style="font-size:18.5px">什么时候原地修？</h3><span class="p-tag" data-role="ok">限 1–2 轮</span></div>'
-        '<div class="ch5-rule-rows">'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>文件全对、老代码没碰，像 B 组只多 2 处 CR-01 提示语</span></div>'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span>把文件和行号直接指给它改；原对话快满就新开一条聊</span></div>'
-        "</div></div>"
-        '<div class="p-box" data-role="gate" style="padding:9px 14px">'
-        '<div class="p-head" style="margin-bottom:5px"><h3 style="font-size:18.5px">什么时候必须重来？</h3><span class="p-tag" data-role="gate">别试第 3 次</span></div>'
-        '<div class="ch5-rule-rows">'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">看情况</span><span>像 A 组跨包改乱、碰了老禁区，或修好 A 又弄坏 B</span></div>'
-        '<div class="ch5-rule-row"><span class="ch5-rule-lbl">怎么做</span><span><code class="p-mono">git restore</code> 回 5.2，把新踩的坑写进要求重开对话</span></div>'
-        "</div></div></div>"
+        '<div class="ch5-track is-reset" data-reveal="1">'
+        '  <div class="ch5-track-head">'
+        '    <div class="ch5-track-title"><span class="ch5-track-badge">退回重来</span><span>先退回 5.2 检查点，再开新对话重发</span></div>'
+        '    <span class="ch5-ctx-pill">新对话：清零无包袱</span>'
+        '  </div>'
+        '  <div class="ch5-track-flow">'
+        '    <div class="ch5-track-node">'
+        f'      <strong><i class="ch5-track-step">1</i>{_reset_back_svg()}<span>退回 5.2</span></strong>'
+        '      <span><code>git restore</code> 清掉错代码</span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn"><span>换新对话</span>{flow_arrow_svg("p29-g1", "#15803D", "0.08s", width=36)}</div>'
+        '    <div class="ch5-track-node">'
+        '      <strong><i class="ch5-track-step">2</i>开一条干净新对话</strong>'
+        '      <span class="is-good">不带前面任何错记录</span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn"><span>写明规矩</span>{flow_arrow_svg("p29-g2", "#15803D", "0.14s", width=42)}</div>'
+        '    <div class="ch5-track-node">'
+        '      <strong><i class="ch5-track-step">3</i>把两条规矩写清楚</strong>'
+        '      <span>别碰老页面 + 分清 <code>c14/c16</code></span>'
+        '    </div>'
+        f'    <div class="ch5-track-conn">{flow_arrow_svg("p29-g3", "#15803D", "0.20s", width=26)}</div>'
+        '    <div class="ch5-track-node is-end is-reset">'
+        '      <strong>✓ 一遍写对</strong>'
+        '      <span>报错全对，老页面一行没碰</span>'
+        '    </div>'
+        '  </div>'
+        '</div>'
+        '<div class="p-bar" data-reveal="2" style="padding:7px 16px;font-size:18.5px">'
+        '写歪的代码删掉不可惜，干净的 5.2 检查点才值钱；<b>旧对话塞满错记录，硬补只会修好 A 又弄坏 B</b>'
+        '</div>'
+        '</div>'
     ),
-    steps=["看动图对比：硬打补丁为什么容易修 A 坏 B", "分清「限 1–2 轮原地修」和「直接退回检查点重开」的分界线"],
+    steps=[
+        "上轨硬打补丁：在旧对话里连补两遍，修好 A 又弄坏 B",
+        "下轨退回重来：退回 5.2 换新对话，写明规矩一遍写对",
+        "记住原因：错代码不可惜，旧对话堆满错记录才会越改越乱",
+    ],
 )
 
 
-# ---------- p29a evidence-scene: Anthropic 连改两次直接 /clear ----------
 scene(
     id="p29a",
+    segment="救场与落地",
+    label="喊停后怎么选：原地修还是重来",
+    title="喊停后怎么选：原地修还是重来？",
+    lead="按顺序看两件事：先看改没越界，再看原地修两轮成不成",
+    html=(
+        '<div class="ch5-keep-lit ch5-dec-wrap">'
+        '<div class="ch5-dec-top" data-reveal="0">'
+        '  <div class="p-box ch5-dec-box" data-role="us">'
+        '    <div class="p-head" style="margin-bottom:2px"><h3>① 先看改没越界</h3><span class="p-tag" data-role="us">看 diff</span></div>'
+        '    <p>碰了老页面或跨包改乱吗？</p>'
+        '  </div>'
+        '  <div class="ch5-dec-hconn">'
+        '    <b>没越界</b>'
+        f'    {flow_arrow_svg("p29a-g1", "#15803D", "0.08s", width=62)}'
+        '    <small>如 B 组小错</small>'
+        '  </div>'
+        '  <div class="p-box ch5-dec-box" data-role="ok">'
+        '    <div class="p-head" style="margin-bottom:2px"><h3>原地小修</h3><span class="p-tag" data-role="ok">最多 2 轮</span></div>'
+        '    <ul class="ch5-dec-list">'
+        '      <li>指明文件和行号改（如 B 组删 2 处 CR-01）</li>'
+        '      <li>原对话快满了，就新开一条聊</li>'
+        '    </ul>'
+        '  </div>'
+        '  <div class="ch5-dec-hconn">'
+        '    <b>修好了</b>'
+        f'    {flow_arrow_svg("p29a-g2", "#15803D", "0.16s", width=40)}'
+        '  </div>'
+        '  <div class="p-box is-soft ch5-dec-box" data-role="ok">'
+        '    <div class="p-head" style="margin-bottom:2px"><h3>✓ 查完提交</h3></div>'
+        '    <p>看 diff 跑构建，直接收工</p>'
+        '  </div>'
+        '</div>'
+        '<div class="ch5-dec-mid" data-reveal="1">'
+        '  <div class="ch5-dec-vdrop">'
+        '    <span class="ch5-dec-cond">越界了（如 A 组跨包、碰老页面）</span>'
+        f'    {flow_arrow_svg("p29a-d1", "#D9481C", "0.08s", width=22, vertical=True)}'
+        '  </div>'
+        '  <div></div>'
+        '  <div class="ch5-dec-vdrop">'
+        '    <span class="ch5-dec-cond">② 修两轮还不行（修 A 坏 B / 连错两次）</span>'
+        f'    {flow_arrow_svg("p29a-d2", "#D9481C", "0.14s", width=22, vertical=True)}'
+        '  </div>'
+        '  <div></div>'
+        '  <div></div>'
+        '</div>'
+        '<div class="p-box ch5-dec-reset" data-role="gate" data-reveal="1">'
+        '  <div class="p-head" style="margin-bottom:0">'
+        '    <h3 style="font-size:18.5px">立刻停手，退回 5.2 重来</h3>'
+        '    <span class="p-tag" data-role="gate">别试第 3 次</span>'
+        '  </div>'
+        '  <div class="ch5-dec-reset-steps">'
+        '    <div class="ch5-dec-step"><b>① 退回代码：</b><code>git restore</code> 回 5.2</div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-r1", "#D9481C", "0.16s", width=22)}</div>'
+        '    <div class="ch5-dec-step"><b>② 换新对话：</b>关掉旧对话重开一条</div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-r2", "#D9481C", "0.22s", width=22)}</div>'
+        '    <div class="ch5-dec-step"><b>③ 补坑重发：</b>把踩过的坑写进新要求</div>'
+        '  </div>'
+        '</div>'
+        '<div class="p-bar is-light" data-reveal="2" style="padding:7px 16px;font-size:18px">'
+        '记住这两条线：<b>没越界的小错，原地最多修两轮；一旦越界或连错两次，马上退回重来</b>'
+        '</div>'
+        '</div>'
+    ),
+    steps=[
+        "第 1 步看范围：没越界的小错，原地最多修两轮",
+        "两条红线：一越界，或修两轮仍修 A 坏 B，立刻退回 5.2 重来",
+        "记住这两条分界线",
+    ],
+)
+
+
+# ---------- p29b evidence-scene: Anthropic 连改两次直接 /clear ----------
+scene(
+    id="p29b",
     segment="救场与落地",
     layout="evidence-scene",
     label="连改两次不对，别试第三次",
     title="连改两次不对，别试第三次",
-    lead="Anthropic 官方手册也是同款建议：同一处改两次还不对，别硬撑第三次",
+    lead="Anthropic 官方手册也是这么建议的：同一处改两次还不对，别硬撑第三次",
     html=(
         '<div class="p-shot" style="--shot-h:190px" data-reveal="0">'
         '  <div class="p-page">'
@@ -615,14 +756,14 @@ scene(
         '  <div class="ch5-flow-steps-3" style="margin-top:8px">'
         '    <div class="p-box is-soft" data-role="gate" style="padding:8px 10px;text-align:center">'
         '      <b style="color:#A8350F;font-size:16.5px">① 代码退干净</b>'
-        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 Git 或 <code>/rewind</code> 回退</div>'
+        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 Git 或 <code>/rewind</code> 退回</div>'
         '    </div>'
-        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-1", "#D9481C", "0.08s", width=26)}</div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29b-1", "#D9481C", "0.08s", width=26)}</div>'
         '    <div class="p-box is-soft" data-role="tool" style="padding:8px 10px;text-align:center">'
-        '      <b style="color:#0F6E61;font-size:16.5px">② 清空旧对话</b>'
-        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 <code>/clear</code> 清掉失败上下文</div>'
+        '      <b style="color:#0F6E61;font-size:16.5px">② 清掉旧对话</b>'
+        '      <div style="font-size:14.5px;margin-top:2px;color:#243042">用 <code>/clear</code> 清掉改错记录</div>'
         '    </div>'
-        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29a-2", "#15803D", "0.16s", width=26)}</div>'
+        f'    <div class="ch5-flow-svg" style="display:flex;justify-content:center">{flow_arrow_svg("p29b-2", "#15803D", "0.16s", width=26)}</div>'
         '    <div class="p-box is-soft" data-role="ok" style="padding:8px 10px;text-align:center">'
         '      <b style="color:#11652F;font-size:16.5px">③ 补坑重发</b>'
         '      <div style="font-size:14.5px;margin-top:2px;color:#243042">把踩过的坑写进新要求</div>'

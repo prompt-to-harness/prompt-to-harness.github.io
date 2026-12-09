@@ -26,27 +26,30 @@ lesson = Lesson(
         "确认教学分支停在 5.3 检查点（feat/ch05-03-b），TASK-01~TASK-03 已完成且共享包已最新 build",
         "启动 pnpm dev:www（开发环境上限 2000），准备浏览器 360px 窄屏、Network 面板与黑白对比检查",
         "编辑器打开 docs/specs/SPEC.md、ACCEPTANCE.md（AC-01~AC-23）、TASKS.md（TASK-04）与全套 20 组素材",
-        "准备两段终端演示：1）在实现完成分支直接裸跑 /review 展示噪音与漏报；2）新开只读窗口带上规范对照 course/ch04-baseline 重审整分支",
+        "准备两段终端演示：1）在实现完成分支直接裸跑 /review 对照 course/ch04-baseline，展示漏报死循环、越界建议与缺红线核查；2）新开只读窗口带上规范重审整分支并用简洁 Prompt 修复两处真 bug",
         "确认网络/代理可访问 Google Fonts，避免 pnpm --filter www build 时 next/font 拉字体报错",
     ],
 )
 scene = lesson.scene
 
 
-PROMPT_TASK04 = """请先阅读 docs/specs/TASKS.md 的 §0（全程禁止改动）、§4（TASK-04）、§5（Draft 边界）和 §6（非目标），以及 SPEC.md、ACCEPTANCE.md（AC-01~AC-23）与 docs/specs/fixtures/。
+PROMPT_TASK04 = """请先阅读 docs/specs/TASKS.md（§0、§4、§5、§6）、docs/specs/SPEC.md 与 docs/specs/ACCEPTANCE.md，在当前 5.3 基线上只完成 TASK-04（差异摘要、「只看变化」开关、去色可辨状态标记与全量验收准备）。
 
-只完成 TASK-04，在已有 /diff 页面上补齐最后三处收尾并走完全套功能验收：
-1. 允许改动范围：仅修改 apps/www/src/pages/diff.tsx、apps/www/src/features/diff/**、apps/www/src/store/useDiff.ts 与必要的样式，补齐差异摘要区、「只看变化」开关和去色可辨的状态符号（AC-21）。
-2. 严禁触碰单输入 6 个禁区文件（editor.tsx、features/editor/**、useFile.ts、useJson.ts、parser.ts、JSONCrackComponent.tsx）；严禁复用带外链的 NotSupported.tsx；不引入新依赖。
-3. 本次不做清单：不抢做按状态分类统计（REQ-036）、不做点击节点查看新旧值（REQ-034）、不实现隐藏内容二次展开（REQ-033）、不提前添加第 6 章的「当前展示上次有效结果」提示语（CR-01）。
-4. 关键界面验收点：
-   - c03-nested 差异摘要显示为 3（不是 5）；c06-subtree 差异数为 2
-   - 打开「只看变化」时保留 /user 父节点与 removed 节点，差异数保持 3；关闭后恢复全部节点
-   - 灰度模式下仅靠符号与文字可区分 added / removed / changed / unchanged（AC-21）
-   - 2000 节点上限生效且无外部产品升级外链（c17、c18 含 removed 节点判超限，c19 正常）
-   - 加完新组件后重测 360px 窄屏不溢出、切换开关时 Network 无 JSON 外发（AC-20），走完 AC-01~23 与单输入 5 条老链路回归。
+1. 改动范围：仅限 apps/www/src/features/diff/**、apps/www/src/store/useDiff.ts、apps/www/src/pages/diff.tsx，以及 packages/jsoncrack-react/src/components/{CustomNode,ObjectNode,TextNode}.tsx、Node.module.css 和 src/diff/merged.ts（仅用于为状态符号留宽或修映射缺陷）。
+2. 禁止与不做：严禁触碰 §0 六个单输入禁区文件与 NotSupported.tsx，不引入新依赖；diffStatus 为 undefined 时单输入 /editor 与 VS Code 渲染零变化；不做 Draft 项（REQ-033~036，如持久化、节点详情、独立列表、分类计数），不加第 6 章的 CR-01 旧图提示语；不要自行 git commit。
+3. 两个实现细节注意：节点加状态符号后留足宽度避免文字截断；0 差异且开启「只看变化」时给出友好空态，不要空白或卡 loading。
 
-完成后运行共享包构建与三端 lint/build（pnpm --filter jsoncrack-react build && pnpm --filter www lint && pnpm --filter www build && pnpm --filter vscode lint），并输出 git diff --stat。"""
+完成后依次运行：
+pnpm --filter jsoncrack-react lint && pnpm --filter jsoncrack-react build && node packages/jsoncrack-react/scripts/check-diff.ts && pnpm --filter www lint && pnpm --filter www build && pnpm --filter vscode lint && pnpm --filter vscode build
+最后输出 git diff --stat 与 git status --short --untracked-files=all。"""
+
+POP_TASK04_PROMPT = pop(
+    "课程演示 Prompt：TASK-04（按自己规格编号调整）",
+    "查看课程演示 Prompt",
+    '<p style="margin:0 0 8px">按自己仓库里的任务章节与规则编号改写，以下为本次课程演示实际发出的 TASK-04 Prompt</p>'
+    '<div class="p-code ch5-code"><div class="p-code-head"><span>课程演示 Prompt · TASK-04</span><span>网页端 + 节点符号</span></div>'
+    f'<pre style="white-space:pre-wrap;font-size:14px;line-height:1.45">{escape(PROMPT_TASK04)}</pre></div>',
+)
 
 
 PROMPT_AI_REVIEW = """请作为只读代码审查员，对照第 4 章规范基线审阅当前分支的完整改动（仅输出审查报告，不要修改任何文件）。
@@ -63,6 +66,29 @@ PROMPT_AI_REVIEW = """请作为只读代码审查员，对照第 4 章规范基�
 输出格式强制要求：
 - 每条意见必须同时给出：① 文件名与行号、② 具体的触发输入或操作路径、③ 违背的 SPEC / AC 条款编号，以及严重度（Blocking / Warning）。
 - 拿不出以上三要素的内容不要写入；如果没有发现真实阻塞项，请明确写「未发现 Blocking 问题」，不要硬凑建议。"""
+
+
+PROMPT_FIX_PATHS = """请只修复刚才 AI Review 验真确认的 `paths.ts` 两处路径边界问题，并在校验脚本补齐回归用例：
+
+1. 根对象空字符串键死循环（Blocking）：`{"": 1}` vs `{"": 2}` 时，`joinPath("/", "")` 返回 `"/"`，导致 `merged.ts` 把根路径的父路径写回自身，触发 `visible.ts`（`computeVisiblePaths`）死循环；
+2. 含 `/` 键名路径碰撞（Warning）：`{"a/b": 1}` vs `{"a": {"b": 1}}`、`{"a/0": 1}` vs `{"a": [1]}` 拼出相同路径字符串，导致 `compare.ts` / `merged.ts` 覆盖并错标状态。
+
+要求：
+- 改动仅限 `packages/jsoncrack-react/src/diff/{paths,visible}.ts`（若路径编码需要，可同步调整 `compare.ts` / `merged.ts`）与 `packages/jsoncrack-react/scripts/check-diff.ts`；严禁触碰 §0 六个单输入禁区文件与 `NotSupported.tsx`，不引入新依赖，不要自行 `git commit`。
+- 保持 `ROOT_PATH = "/"` 及现有常规路径格式（如 `"/name"`、`"/tags/0"`）不变；在 `paths.ts` 对键段中的特殊分隔符做无碰撞编码，并保证空字符串键子路径与 `ROOT_PATH` 互不冲突；同时在 `visible.ts` 增加防环保护避免死循环。
+- 在 `packages/jsoncrack-react/scripts/check-diff.ts` 补充上述两类输入的回归断言（覆盖 `compareJson` 与 `buildMergedGraph`，含 `onlyChanges: true`）。
+
+完成后依次运行：
+pnpm --filter jsoncrack-react lint && pnpm --filter jsoncrack-react build && node packages/jsoncrack-react/scripts/check-diff.ts && pnpm --filter www lint && pnpm --filter www build && pnpm --filter vscode lint && pnpm --filter vscode build
+最后输出 `git diff --stat` 与 `git status --short --untracked-files=all`。"""
+
+POP_FIX_PATHS_PROMPT = pop(
+    "课程演示 Prompt：修复 Review 验真后的两处路径 Bug",
+    "查看修复 Prompt",
+    '<p style="margin:0 0 8px">在 L4 人工翻源码验真后，只针对确认过的真 bug 发简洁修复指令并补齐回归测试</p>'
+    '<div class="p-code ch5-code"><div class="p-code-head"><span>课程演示 Prompt · 修复 paths.ts 两处 Bug</span><span>空键死循环 + 含 / 键碰撞</span></div>'
+    f'<pre style="white-space:pre-wrap;font-size:14px;line-height:1.45">{escape(PROMPT_FIX_PATHS)}</pre></div>',
+)
 
 
 # ---------- 开篇 ----------
@@ -118,7 +144,7 @@ scene(
         '<div class="ch5-p22-col-head"><span class="p-tag" data-role="ok">① 这次只补这三处</span><span>接完就收工</span></div>'
         '<div class="ch5-p22-sub" style="--c:#15803D;--cl:#F2FBF4;--ct:#11652F;flex:1;justify-content:center;padding:4px 9px">'
         '<div class="p-items" style="gap:3px">'
-        '<div class="p-item" style="font-size:14.5px;padding:2px 8px"><b>差异摘要：</b>只数直接改动（<code>c03</code> 算 3，<code>c06</code> 算 2）</div>'
+        '<div class="p-item" style="font-size:14.5px;padding:2px 8px"><b>差异摘要：</b>只数直接改动（<code>c03</code> 算 3，<code>c06</code> 算 1）</div>'
         '<div class="p-item" style="font-size:14.5px;padding:2px 8px"><b>只看变化：</b>留住父节点和删掉的项，数字不变</div>'
         '<div class="p-item" style="font-size:14.5px;padding:2px 8px"><b>状态符号：</b>变成黑白也能靠符号和字认出来</div>'
         "</div></div></div>"
@@ -133,12 +159,7 @@ scene(
         "</div></div></div></div>"
         '<div class="ch5-foot-dock" data-reveal="2">'
         '<div class="p-bar is-light" style="padding:5px 14px;font-size:16.5px">收尾一样要写死不做清单，别临门一脚顺手改坏老页面</div>'
-        + pop(
-            "TASK-04 带边界参考 Prompt（按自己规格编号调整）",
-            "查看 TASK-04 Prompt",
-            '<div class="p-code ch5-code"><div class="p-code-head"><span>TASK-04 带护栏指令示例</span><span>只改 Diff 视图</span></div>'
-            f'<pre style="white-space:pre-wrap;font-size:14px;line-height:1.45">{escape(PROMPT_TASK04)}</pre></div>',
-        )
+        + POP_TASK04_PROMPT
         + "</div></div>"
     ),
     steps=["最后收尾在整章里的位置", "① 这次只补这三处界面细节", "② 同时划死三条不做边界"],
@@ -165,7 +186,7 @@ scene(
         '<div class="ch5-step-card" data-role="ctx" data-reveal="1">'
         '<div class="ch5-step-head"><span class="ch5-step-num">02</span><h3>点通三处新界面</h3></div>'
         '<ul class="ch5-mini-bul">'
-        '<li><code>c03</code> 算 3 不算 5，<code>c06</code> 算 2</li>'
+        '<li><code>c03</code> 算 3 不算 5，<code>c06</code> 算 1</li>'
         '<li>开「只看变化」留父节点和删除项</li>'
         '<li>切成黑白也能认出四种状态</li>'
         "</ul></div>"
@@ -177,15 +198,19 @@ scene(
         '<li>走完 23 条验收和 5 条老页面链路</li>'
         '<li>三端 <code>lint / build</code> 全部跑绿</li>'
         "</ul></div></div>"
-        '<div class="p-bar is-light" data-reveal="2" style="padding:8px 16px;font-size:18px">'
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="padding:7px 14px;font-size:17.5px">'
         '以浏览器亲手点过、终端跑绿为准，<b>别光听 AI 说「全部做好了」就放行</b>'
-        "</div></div>"
+        "</div>"
+        + POP_TASK04_PROMPT
+        + "</div></div>"
     ),
     repro=repro(
         [
             ("确认停在 5.3 检查点且工作区干净", "git status --short --untracked-files=all"),
+            ("新开一条干净的 Codex 会话，参照本页「查看课程演示 Prompt」发出 TASK-04 指令", None),
             ("TASK-04 写完立刻查改动文件范围", "git diff --stat"),
-            ("跑通共享包、网页与插件三端检查和构建", "pnpm --filter jsoncrack-react build && pnpm --filter www lint && pnpm --filter www build && pnpm --filter vscode lint"),
+            ("跑通共享包、网页与插件三端检查和构建", "pnpm --filter jsoncrack-react lint && pnpm --filter jsoncrack-react build && node packages/jsoncrack-react/scripts/check-diff.ts && pnpm --filter www lint && pnpm --filter www build && pnpm --filter vscode lint && pnpm --filter vscode build"),
         ],
         note="界面回归需覆盖 360px 窄屏、黑白模式、Network 无 JSON 外发（AC-20）以及单输入 Graph / Tree / 导入弹窗 / ?json= / widget",
         label="复现：5.4 TASK-04 与全量验收命令",
@@ -275,42 +300,64 @@ scene(
     segment="把 AI Review 做好",
     label="实操 2：裸跑 /review，为什么给不了信心",
     title="实操 2：裸跑 /review，为什么给不了信心？",
-    lead="不加任何要求直接敲一次 /review，看它吐出的三种结果为什么让人心里照样没底",
+    lead="不给业务规矩直接敲一次 /review，哪怕挑出几条像模像样的建议，看完心里照样没底",
     html=(
         '<div class="ch5-spot-wrap ch5-keep-lit">'
         '<div class="ch5-spot-row" data-reveal="0">'
         '<div class="ch5-quote-bubble" data-role="agent" style="font-size:15.5px;padding:8px 13px">'
-        '<q>“这里 <code>node.path</code> <em>没有判空</em>，运行时可能抛 TypeError”</q></div>'
-        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 瞎报空错</span>'
+        '<q>“The feature works well… <em>[P2] 含 <code>/</code> 键名会碰撞</em>”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 漏掉致命死循环</span>'
         + flow_arrow_svg("p36-1", "#D9481C", "0.10s", width=92)
-        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.12s"><b>真相：</b>只扫了眼前几行改动，没看前面早就判过类型，害你白查</div></div>'
+        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.12s"><b>真相：</b>同样读了 <code>paths.ts</code>，却漏掉空键 <code>{"": 1}</code> 引发的自环死循环，页面直接卡死</div></div>'
         '<div class="ch5-spot-row" data-reveal="0">'
         '<div class="ch5-quote-bubble" data-role="agent" style="font-size:15.5px;padding:8px 13px">'
-        '<q>“建议把变量 <code>cnt</code> <em>重命名为 count</em> 以提升可读性”</q></div>'
-        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 挑小细节漏大坑</span>'
+        '<q>“[P3] 建议改仓库 CI 配置，再把数组 <code>[2 items]</code> 改成只数筛选后的项”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 没尺子乱扩范围</span>'
         + flow_arrow_svg("p36-2", "#D9481C", "0.22s", width=92)
-        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.24s"><b>真相：</b>没给它业务规矩，盯着变量名挑刺半天，却漏掉 <code>c18</code> 少算删除节点</div></div>'
+        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.24s"><b>真相：</b>不知道本次任务边界，顺手让你动 CI、改数组标注，照单全改反踩坑</div></div>'
         '<div class="ch5-spot-row" data-reveal="1">'
         '<div class="ch5-quote-bubble" data-role="agent" style="font-size:15.5px;padding:8px 13px">'
-        '<q>“整体结构很清晰，<em>微调两处注释</em>后即可合入”</q></div>'
-        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 顺嘴直接放行</span>'
+        '<q>“status markers、only-changes 和单输入链路都 <em>check out</em>”</q></div>'
+        '<div class="ch5-spot-mid"><span class="p-chip" data-role="gate" style="font-size:14.5px">✗ 红线一项没核对</span>'
         + flow_arrow_svg("p36-3", "#D9481C", "0.34s", width=92)
-        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.36s"><b>真相：</b>在写代码的原窗口问「能合了吧」，它顺着说好话，放过状态没清空的坑</div></div>'
+        + '</div><div class="ch5-spot-truth ch5-stamp-drop" style="--delay:0.36s"><b>真相：</b>没逐条查 6 个老文件禁区、未批准依赖、<code>Draft</code> 偷跑和 <code>CR-01</code> 残留，合入心里没底</div></div>'
         "</div>"
-        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:18.5px">什么要求都不写的 /review，误报、漏报和敷衍混在一起，<b>哪怕列了五条建议也还是不敢合</b></div>'
+        '<div class="p-bar" data-reveal="2" style="padding:8px 18px;font-size:18.5px">不带业务规矩的 /review，<b>漏致命边界、混进越界建议、又不查项目红线</b>，哪怕列了五条也还是不敢合</div>'
     ),
     repro=repro(
         [
             ("先拉出从第 4 章起点到当前分支的改动规模", "git diff --stat course/ch04-baseline...HEAD"),
-            ("对照演示：在 Codex 里直接输入 /review（不给额外规范约束），观察其输出", "/review"),
+            ("对照演示：新开 Codex 输入 /review，选 Base branch -> course/ch04-baseline（不附额外规范）", "/review"),
         ],
-        note="重点对照裸跑 /review 与带规矩重审的区别，看清误报、挑小细节与原窗口顺嘴放行",
+        note="重点对照裸跑 /review 与带规矩重审的真实差异：看清漏报阻塞级死循环、混入越界建议与缺少红线清单",
         label="复现：5.4 裸跑 /review 反面演示",
+        html=(
+            '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #CFCAC0">'
+            '<p style="margin:0 0 8px;font-weight:700;color:#18202B;font-size:15px">'
+            '实测截图对照（点击图片可放大）：图中红框与标号 1–3 对应本页三条问题</p>'
+            '<a href="external/bare-review-annotated.png" style="display:block">'
+            '<img src="external/bare-review-annotated.png" '
+            'alt="裸跑 /review 实测截图，红框标出 1（paths.ts:6-8 漏掉空键死循环）、2（merged.ts:410-411 与 check-diff.ts:1-10 越界建议）和 3（首行笼统说 check out 未核查红线）" '
+            'style="display:block;width:100%;height:auto;border-radius:6px;border:1px solid #CFCAC0"></a>'
+            '<ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px;font-size:14.5px;line-height:1.5">'
+            '<li style="display:flex;gap:8px;align-items:flex-start">'
+            '<span style="flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#E11D48;color:#fff;font-weight:700;font-size:12.5px">1</span>'
+            '<span><b>漏掉致命死循环（<code>paths.ts:6-8</code>）：</b>图里第 2 条读到了 <code>packages/jsoncrack-react/src/diff/paths.ts:6-8</code>，只指出含 <code>/</code> 键名碰撞，却漏掉了同一处 <code>joinPath("/", "") === "/"</code> 引发的自环——根对象空键 <code>{"": 1}</code> 会让 <code>visible.ts</code> 死循环、页面直接卡死</span>'
+            "</li>"
+            '<li style="display:flex;gap:8px;align-items:flex-start">'
+            '<span style="flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#E11D48;color:#fff;font-weight:700;font-size:12.5px">2</span>'
+            '<span><b>没尺子乱扩范围（<code>merged.ts:410-411</code>、<code>check-diff.ts:1-10</code>）：</b>图里第 3–4 条 <code>[P3]</code> 不知道本次任务边界——数组原有 2 项、筛选后只露出 1 项时，顺手建议把节点标注的 <code>[2 items]</code> 改成只数露出来的项（容易误导数组真实长度），又建议去改仓库 CI 配置 <code>pull-request.yml</code>，照单全改反而越界踩坑</span>'
+            "</li>"
+            '<li style="display:flex;gap:8px;align-items:flex-start">'
+            '<span style="flex:none;display:inline-grid;place-items:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#E11D48;color:#fff;font-weight:700;font-size:12.5px">3</span>'
+            '<span><b>红线一项没核对（首行总结 <code>all check out</code>）：</b>开头一句笼统带过“单输入链路都 <code>check out</code>”，但项目最关心的 6 个老文件禁区、未批准依赖、<code>Draft</code>（<code>REQ-033~036</code>）偷跑和第 6 章 <code>CR-01</code> 残留全部没有逐项核查留证，看完依然不敢点合入</span>'
+            "</li></ul></div>"
+        ),
     ),
     teaching=teach(
-        ("演示重点", "本页重点是现场跑一次不加约束的 /review，让学员直观看到随手跑出来的 AI Review 既会误报噪音、又会漏业务真 bug，给不了信心")
+        ("演示重点", "现场展示不加约束的 /review 真实输出：它并非全错（能顺手抓出 / 碰撞和视图居中），但漏掉了最致命的空键死循环，混入了改 CI/改计数语义等越界建议，也没逐项核对禁区红线")
     ),
-    steps=["现场裸跑 /review，拆穿瞎报空错与挑小细节漏大坑", "拆穿原窗口顺嘴说好话放行", "为什么随手跑的 AI Review 给不了信心"],
+    steps=["现场裸跑 /review，看清漏掉致命死循环与没尺子乱扩范围", "拆穿「笼统说 check out」却没查项目红线", "为什么不带规矩的 /review 给不了合入信心"],
 )
 
 
@@ -406,8 +453,8 @@ scene(
 scene(
     id="p38",
     segment="把 AI Review 做好",
-    label="怎么把 AI Review 做好？四步把噪音变成真抓虫",
-    title="怎么把 AI Review 做好？四步把噪音变成真抓虫",
+    label="四步把 AI Review 做好",
+    title="四步把 AI Review 做好",
     lead="从随手裸跑升级到靠谱的 AI 审查，按顺序走完这四步就行",
     html=(
         '<div class="ch5-4step-flow ch5-keep-lit">'
@@ -467,33 +514,37 @@ scene(
         '<ul class="ch5-mini-bul">'
         '<li>新开只读窗口发 <code>p38</code> 审查模板</li>'
         '<li>带上 <code>SPEC</code>、验收和禁区名单</li>'
-        '<li>对照 <code>p36</code> 看噪音怎么全消失</li>'
+        '<li>红线逐项打勾，抓出空键死循环和 <code>/</code> 碰撞</li>'
         "</ul></div>"
         f'<div class="ch5-step-arr" data-reveal="2">{flow_arrow_svg("p39-b", "#15803D", "0.14s", width=34)}</div>'
         '<div class="ch5-step-card" data-role="ok" data-reveal="2">'
         '<div class="ch5-step-head"><span class="ch5-step-num">03</span><h3>拿三样证据核源码</h3></div>'
         '<ul class="ch5-mini-bul">'
-        '<li>逐条核对行号、输入和规矩</li>'
-        '<li>真 bug 原地修完重测，误报打回</li>'
-        '<li>没问题后提交本地检查点</li>'
+        '<li>逐条核对行号、输入和 <code>SPEC</code> 条款</li>'
+        '<li>两处 <code>paths.ts</code> 真 bug 复现修完并补测</li>'
+        '<li>越界建议打回，确认后提交本地检查点</li>'
         "</ul></div></div>"
-        '<div class="p-bar is-light" data-reveal="2" style="padding:8px 16px;font-size:18px">'
+        '<div class="ch5-foot-dock" data-reveal="2">'
+        '<div class="p-bar is-light" style="padding:7px 14px;font-size:17.5px">'
         '前后一对比就懂了：<b>裸跑 /review 心里发虚，给足规矩和证据要求，AI 才能真帮你把关</b>'
-        "</div></div>"
+        "</div>"
+        + POP_FIX_PATHS_PROMPT
+        + "</div></div>"
     ),
     repro=repro(
         [
             ("L1：查看第 4 章起点至今整分支的改动文件清单", "git diff --stat course/ch04-baseline...HEAD"),
             ("L3：新开只读 Codex 会话，粘贴 p38「查看 Review 模板」中的完整指令执行整分支审查", "codex（新开只读会话）"),
-            ("L4：人工验真并处理完真问题后，核对工作区干净并提交本章检查点", "git status --short --untracked-files=all"),
+            ("L4：翻源码验真后，参照本页「查看修复 Prompt」修掉 paths.ts 两处真 bug 并重跑校验", None),
+            ("收尾：确认脚本与三端构建全绿、工作区干净后提交本地检查点", "git status --short --untracked-files=all"),
         ],
-        note="演示时与 p36 裸跑 /review 的输出同屏对照，直观展示噪音下降与命中真边界的区别",
+        note="演示时与 p36 裸跑 /review 的输出同屏对照：展示红线逐项核查、抓出 Blocking 死循环，以及 L4 人工裁决（修真 bug、打回越界项）",
         label="复现：5.4 高质量整分支 Review 实操步骤",
     ),
     teaching=teach(
-        ("录制实操提示", "先展示 p36 裸跑输出与本次带规矩重审输出的差异；再挑出 1 条有三要素的真疑点和 1 条被过滤/打回的误报，现场翻源码裁决")
+        ("录制实操提示", "先对照 p36 裸跑输出与本次带规矩重审输出的差异；现场翻 paths.ts / merged.ts / visible.ts 验真两处 bug（Blocking 空键死循环 + Warning / 碰撞），说明为何打回改 CI 与改计数语义的越界建议，再用本页「查看修复 Prompt」原地修完重测")
     ),
-    steps=["01 先过形状和三端构建", "02 新开只读窗口带规矩重审整分支", "03 拿三样证据翻源码拍板并提交"],
+    steps=["01 先过形状和三端构建", "02 新开只读窗口带规矩重审整分支", "03 拿三样证据翻源码拍板、修真 bug 并提交"],
 )
 
 
@@ -512,13 +563,13 @@ scene(
         '<div class="ch5-p20-exits" data-reveal="1"><h3>留给第 6 章的三样东西</h3>'
         '<ul class="p-exits">'
         '<li class="is-pass"><span>跑通 23 条验收的完整 JSON Diff 和干净提交</span></li>'
-        '<li class="is-pass"><span>三端构建全过、整分支 AI Review 和看得懂的改动</span></li>'
-        '<li class="is-pass"><span>写全的 <code>CH05_IMPLEMENTATION.md</code></span></li>'
+        '<li class="is-pass"><span>通过三端构建、整分支 AI Review 并修完真 bug 的代码</span></li>'
+        '<li class="is-pass"><span>可复跑的 <code>check-diff.ts</code> 脚本与 <code>docs/specs/</code> 规范基线</span></li>'
         "</ul></div></div>"
         '<div class="ch5-route-box" data-reveal="2">'
         '<div class="ch5-route-label"><span class="p-tag" data-role="tool">下一站 5.5</span>'
         '<span>不再加新功能、不加新考题，借 5.1–5.4 真实卡点带走 4 个实战招数</span></div>'
-        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b><code>/side</code> 旁枝问报错 · <code>/fork</code> 分叉试错 · 截 <code>/diff</code> 半成品改 UI · 参谋 session 组织正式 Prompt</b></div>'
+        '<div class="p-bar is-light" style="padding:8px 16px;font-size:18.5px">核心预告：<b><code>/side</code> 旁枝问局部问题 · <code>/fork</code> 分叉试错 · 截 <code>/diff</code> 半成品改 UI · 参谋 session 组织正式 Prompt</b></div>'
         "</div>"
     ),
     steps=["5.4 记住两句话", "留给第 6 章的三样东西", "进入 5.5 实战招数演示"],

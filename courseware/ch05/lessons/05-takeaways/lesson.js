@@ -2,10 +2,10 @@ window.lesson = {
   "title": "做着做着卡住了，还有哪些招数可以带走",
   "chapter": "第 5 章 · SDD",
   "section": "05.05",
-  "summary": "前四节交卷后，只看不跟做：借 TASK-01～TASK-04 真实开发卡点，在独立副本上演示 /side（/btw）、/fork、截 /diff 半成品改 UI，以及如何用只读参谋 session 组织好正式 session 要用的 Prompt",
+  "summary": "前四节交卷后，只看不跟做：借 5.1–5.4 真实开发与 Review 卡点，在独立副本上演示 /side（/btw）、/fork、截 /diff 半成品改 UI，以及如何用只读参谋 session 组织好正式 session 要用的 Prompt",
   "prep": [
     "准备基于 5.1–5.4 节点的独立临时演示副本（绝不动 5.4 已验收的 JSON Diff 交付分支）",
-    "按录制版本的 Codex CLI / 可选 Codex App 提前核验 /side（或 /btw）与 /fork 的实际入口，并启动 pnpm dev:www 备好 localhost:3000/diff 页面",
+    "提前打开 5.4 整分支只读 AI Review 的已有会话（连续用于 p42 演示 /side 或 /btw 与 p43 演示 /fork），按录制版本核验入口，并启动 pnpm dev:www 备好 localhost:3000/diff 页面",
     "备好「参谋 session 组织正式 Prompt」演示：一条只读会话可读取 docs/specs/ 与 git status（不改代码），另备一条全新空白会话作为正式 session"
   ],
   "scenes": [
@@ -14,17 +14,17 @@ window.lesson = {
       "segment": "开篇",
       "label": "做着做着卡住了，还有哪些招数可以带走",
       "title": "卡住了，还有哪些招数？",
-      "lead": "前四节已交卷，只看不跟做：借 TASK-01～TASK-04 的真实卡点，带走 4 个实战招数",
-      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-done\"><b>5.3</b>双输入</li><li class=\"is-done\"><b>5.4</b>整体验收</li><li class=\"is-now\"><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-cover-grid\"><div class=\"p-box is-soft\" data-role=\"ctx\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.4 已交卷</span><h3>TASK-01～TASK-04 全部完成并验收</h3><p>差异模型、合并图、/diff 双输入与整体验收已留好检查点；CR-01 留给第 6 章，这一节不动交付分支、不再写新功能</p></div><div class=\"ch5-cover-arrow\" data-reveal=\"2\" aria-hidden=\"true\"><svg viewBox=\"0 0 46 22\" width=\"46\" height=\"22\"><defs><marker id=\"ch5-cov-arr-5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#243042\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 3 11 L 37 11\" fill=\"none\" stroke=\"#243042\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#ch5-cov-arr-5)\"/></svg></div><div class=\"p-box\" data-role=\"us\" data-reveal=\"2\"><span class=\"p-tag\" data-role=\"us\">5.5 只看不跟做（不设考题）</span><ul class=\"ch5-mini-list\"><li>借 TASK-01～TASK-04 卡点实演 3 招：<code>/side</code>（<code>/btw</code>）旁枝问报错、<code>/fork</code> 分叉试写法、截 <code>/diff</code> 半成品画面改 UI</li><li>再演 1 套双会话工作法：如何用只读「参谋 session」理清规范并组织好「正式 session」要用的 Prompt</li></ul></div></div>",
+      "lead": "前四节已交卷，只看不跟做：借 5.1–5.4 的真实开发与 Review 卡点，带走 4 个实战招数",
+      "html": "<ol class=\"p-map\"><li class=\"is-done\"><b>5.1</b>差异模型</li><li class=\"is-done\"><b>5.2</b>合并图</li><li class=\"is-done\"><b>5.3</b>双输入</li><li class=\"is-done\"><b>5.4</b>整体验收</li><li class=\"is-now\"><b>5.5</b>可带走的招数</li></ol><div class=\"ch5-cover-grid\"><div class=\"p-box is-soft\" data-role=\"ctx\" data-reveal=\"1\"><span class=\"p-tag\" data-role=\"ctx\">5.1–5.4 已交卷</span><h3>TASK-01～TASK-04 全部完成并验收</h3><p>差异模型、合并图、/diff 双输入与整体验收已留好检查点；CR-01 留给第 6 章，这一节不动交付分支、不再写新功能</p></div><div class=\"ch5-cover-arrow\" data-reveal=\"2\" aria-hidden=\"true\"><svg viewBox=\"0 0 46 22\" width=\"46\" height=\"22\"><defs><marker id=\"ch5-cov-arr-5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#243042\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.08s\" d=\"M 3 11 L 37 11\" fill=\"none\" stroke=\"#243042\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#ch5-cov-arr-5)\"/></svg></div><div class=\"p-box\" data-role=\"us\" data-reveal=\"2\"><span class=\"p-tag\" data-role=\"us\">5.5 只看不跟做（不设考题）</span><ul class=\"ch5-mini-list\"><li>借 5.1–5.4 真实卡点实演 3 招：<code>/side</code>（<code>/btw</code>）旁枝问局部问题、<code>/fork</code> 分叉试写法、截 <code>/diff</code> 半成品画面改 UI</li><li>再演 1 套双会话工作法：如何用只读「参谋 session」理清规范并组织好「正式 session」要用的 Prompt</li></ul></div></div>",
       "steps": [
         "本章位置",
         "5.1–5.4 留下的完整起点",
         "这节 4 个实战招数的定位"
       ],
       "script": [
-        "【操作提示｜停在 5.5 封面页，给出轻松收尾基调】\n\n前四节已经把 TASK-01 到 TASK-04 的开发、分层 Review 和整章验收全部走完了。\n\n最后一节 5.5 不动 5.4 的交付分支，也不再写新功能、不设任何考题。我们借前四节开发过程中的真实卡点，在独立演示副本上带你实操四个非常趁手的招数。",
-        "【操作提示｜聚焦左边「5.1–5.4 已交卷」卡】\n\n从 5.4 带过来的已经是一套检验完毕、留好本地检查点的完整成品。第 6 章要碰的产品变更 CR-01 留给下一章，这一节我们专心把工具手顺和提问方式练熟。",
-        "【操作提示｜展开右侧两条主线目标】\n\n一共两块演示：第一，借 TASK-01 到 TASK-04 的真实卡点演练三个日常救场动作——旁枝提问、分叉试错和半成品截图改界面；第二，单独演练怎么用只读的参谋 session，把正式 session 要用的 Prompt 组织干净。"
+        "【操作提示｜停在 5.5 封面页，给出轻松收尾基调】\n\n前四节我们已经把 JSON Diff 的四个任务写完、验收，也过完 Review 了。\n\n这最后一节轻松一点：不动做好的代码，不加新功能，也没有作业。我们直接借前四节遇到的几个卡点，带你练四个平时很好用的小招数。",
+        "【操作提示｜聚焦左边「5.1–5.4 已交卷」卡】\n\n5.4 留下的已经是一套验完、提好检查点的完整代码。第 6 章要做的需求变更 CR-01 留到下一章再碰，这一节咱们只看操作技巧，怎么让工具更顺手、怎么把话给 AI 说清楚。",
+        "【操作提示｜展开右侧两条主线目标】\n\n一共分两块。前三个招数解决日常卡点：中途顺手问局部问题、分头试写法、截图改界面；第四招专门看怎么先用只读的「参谋 session」把需求理清，再把干净的 Prompt 交给「正式 session」去写代码。"
       ],
       "teaching": [
         {
@@ -38,19 +38,19 @@ window.lesson = {
     {
       "id": "p42",
       "segment": "实战招数演示",
-      "label": "卡在局部小报错，怎么不把主会话搞乱",
-      "title": "卡在局部小报错，怎么不把主会话搞乱？",
-      "lead": "对比两条主会话历史：直接塞进去会冲乱开头约束，用 /side（/btw）隔开则主线零污染",
-      "html": "<div class=\"p-pair\" style=\"align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:11px 14px;display:flex;flex-direction:column;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">直接塞回主会话</h3><span class=\"p-tag\" data-role=\"gate\">上下文被冲乱</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div><div style=\"padding:7px 10px;border-radius:7px;background:#FCE6DD;border:1.5px dashed #D9481C;color:#8E2C0C\"><b>第 2–8 轮（插曲）：</b>问 TS 报错 → 试改 → 查 API → 再追问，7 轮排错塞满历史</div><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 9 轮：</b>接着写 <code>useDiff.ts</code> → <b style=\"color:#A8350F\">开头约束被挤远，AI 容易忘规矩</b></div></div></div><div class=\"p-join\" data-reveal=\"1\"><b>VS</b><span>同一卡点</span></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">用 /side（/btw）隔开</h3><span class=\"p-tag\" data-role=\"ok\">主线零污染</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b><code>TASK-03</code> 目标 + 6 文件禁区（开头规则）</div><div style=\"padding:6px 10px;border-radius:7px;background:#F2FBF4;border:1px solid #86EFAC\"><b>第 2 轮：</b>接着写 <code>useDiff.ts</code> → <b style=\"color:#11652F\">开头约束紧贴眼前</b></div></div><div style=\"padding:7px 10px;border-radius:8px;border:1.5px dashed #15803D;background:#F2FBF4;font-size:14.5px;line-height:1.4;color:#11652F\"><b>/side · /btw 临时旁枝：</b>把 TS 报错拿到旁边问明白，拿走答案直接关闭，一句话不写进主线历史</div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:7px 16px;font-size:18px\">核心不是背命令，而是<b>别让十轮零碎排错写进主会话历史，把开头约束挤出注意力</b></div>",
+      "label": "中途想问个局部问题，怎么不把主会话搞乱",
+      "title": "中途想问个局部问题，怎么不把主会话搞乱？",
+      "lead": "借 5.4 AI Review 对话对比：把局部追问塞回主会话会冲乱开头约束，用 /side（/btw）隔开则主线零污染",
+      "html": "<div class=\"p-pair\" style=\"align-items:stretch\"><div class=\"p-box\" data-role=\"gate\" data-reveal=\"0\" style=\"padding:11px 14px;display:flex;flex-direction:column;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">直接塞回主会话</h3><span class=\"p-tag\" data-role=\"gate\">上下文被冲乱</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b>5.4 只读 Review 规则 + <code>SPEC</code> / 6 文件禁区 + 审查报告</div><div style=\"padding:7px 10px;border-radius:7px;background:#FCE6DD;border:1.5px dashed #D9481C;color:#8E2C0C\"><b>第 2–8 轮（插曲）：</b>追问 <code>paths.ts</code> 自指映射 → 问 <code>useMemo</code> 卡死 → 要例子，7 轮追问塞满历史</div><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 9 轮：</b>回主线继续核对分支 → <b style=\"color:#A8350F\">开头只读与三要素约束被挤远，AI 容易忘规矩</b></div></div></div><div class=\"p-join\" data-reveal=\"1\"><b>VS</b><span>同一卡点</span></div><div class=\"p-box\" data-role=\"ok\" data-reveal=\"1\" style=\"padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px\"><div class=\"p-head\"><h3 style=\"font-size:20px\">用 /side（/btw）隔开</h3><span class=\"p-tag\" data-role=\"ok\">主线零污染</span></div><div style=\"display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.38\"><div style=\"padding:6px 10px;border-radius:7px;background:#F6F4EE;border:1px solid #CFCAC0\"><b>第 1 轮：</b>5.4 只读 Review 规则 + <code>SPEC</code> / 6 文件禁区 + 审查报告</div><div style=\"padding:6px 10px;border-radius:7px;background:#F2FBF4;border:1px solid #86EFAC\"><b>第 2 轮：</b>回主线继续核对分支 → <b style=\"color:#11652F\">开头约束与审查报告紧贴眼前</b></div></div><div style=\"padding:7px 10px;border-radius:8px;border:1.5px dashed #15803D;background:#F2FBF4;font-size:14.5px;line-height:1.4;color:#11652F\"><b>/side · /btw 临时旁枝：</b>基于当前上下文，在旁边问清 <code>paths.ts</code> 死循环和 <code>useMemo</code> 阻塞，拿走答案直接关闭，不写进主线历史</div></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"padding:7px 16px;font-size:18px\">核心不是背命令，而是<b>别让零碎追问或排错写进主会话历史，把开头约束挤出注意力</b></div>",
       "steps": [
-        "先看反面：把局部报错塞回主会话会怎么冲乱上下文",
-        "再看正面：切 Codex 演示 /side 或 /btw 旁枝问完即退",
-        "记住核心机制：不让零碎排错写进主线历史"
+        "先看反面：在 5.4 Review 对话里直接连追七八轮，会怎么冲乱开头约束",
+        "再看正面：切回 5.4 Review 会话，用 /side 或 /btw 在旁枝问清报告里的 bug 根因",
+        "记住核心机制：不让零碎追问写进主线历史"
       ],
       "script": [
-        "【操作提示｜先只展开左栏「直接塞回主会话」消息栈】\n\n第一招专治「主线正推着功能，突然被一个局部小报错打断」。比如在 5.3 做 TASK-03 时，主会话第 1 轮好不容易铺好了 useDiff 目标和 6 文件禁区。写到一半冒出一个局部 TypeScript 类型疑问，如果直接塞回主对话连追七轮，主会话历史立刻被大量排错塞满，第 9 轮接着写功能时，开头那些规矩就被挤得老远，AI 很容易忘。",
-        "【操作提示｜展开右栏「用 /side（/btw）隔开」，随即切演示副本实操】\n\n【切换｜Codex 演示副本】\n\n换成 /btw（或桌面端的 /side）：我们在演示副本里另开一句旁枝，把那个局部类型疑问直接问掉；拿到答案后收起旁枝，再看主会话历史。\n\n【切换｜课件】\n\n看右栏的结果：主会话里只有第 1 轮规则紧贴着第 2 轮实现，下面那张旁枝小纸条问完即关，一句话都不写进主线历史。",
-        "【操作提示｜落到底部总结条】\n\n记住这招最值钱的不是背命令拼写，而是别让十轮零碎排错写进主会话历史，护住你开头写死的范围与禁区。"
+        "【操作提示｜先只展开左栏「直接塞回主会话」消息栈】\n\n先看第一招。干活时经常碰到这种事：比如刚才 5.4 那条只读 AI Review 对话，开头已经定死了只读不改文件、对照 SPEC 和 6 个禁区文件、每条意见必须给齐三要素，AI 也刚交出一份很长的审查报告。\n\n我们在看到意见1 的时候，对代码不熟悉的同学，对里面冒出「paths.ts 自指映射」「visible.ts 死循环」「useMemo 在渲染阶段冻结主线程」这些词，一时没太看明白。要是直接在这个对话里连追七八轮让它科普、举例子、讲路径转义，聊天记录很快就被这堆插曲塞满了。等你再想让它接着按规矩复核下一项，开头定好的只读约束和三要素格式已经被挤到很前面，AI 很容易忘掉。",
+        "【操作提示｜展开右栏「用 /side（/btw）隔开」，随即切到 5.4 整分支 AI Review 的已有会话实操；输入 /btw（Codex App 用 /side）顺手追问意见 1，例如「/btw 用大白话解释一下报告里意见 1 说的自指映射、visible.ts 死循环和 useMemo 冻结主线程是怎么回事」，看完回答后关闭旁枝，确认主对话历史未新增这条问答，再切回课件】\n\n【切换｜Codex 5.4 AI Review 会话】\n\n这时候就可以用 /btw，在 Codex App 里是 /side。我们直接打开刚才 5.4 跑完审查的那条对话演示一下：输入 /btw，让它基于眼前的审查报告，用大白话解释一下意见 1 里的自指映射和主线程冻结到底是怎么回事。拿到答案后直接关掉旁枝，你看主对话里干干净净，刚才这轮追问压根没写进来。\n\n【切换｜课件】\n\n回到右边这张对比图就很清楚了：主对话里只有开头的审查规矩、审查报告和下一步继续复核，中间那段顺手追问被彻底隔在外面。",
+        "【操作提示｜落到底部总结条】\n\n命令本身不难记，关键是记住这个习惯：不管是看报告时顺手问原理，还是写代码时查个小报错，都别混进主对话，免得把开头定好的规矩冲散。"
       ],
       "refs": [
         {
@@ -69,7 +69,7 @@ window.lesson = {
       "teaching": [
         {
           "title": "录制核验提示",
-          "text": "按录制版本提前核对 /side（或 CLI 里 /btw）的实际入口与交互，只展示不写回主线历史这一核心现象，不在独立副本之外改动第 5 章分支"
+          "text": "打开 5.4 整分支只读 AI Review 的已有会话，按录制版本提前核对 /side（或 CLI 里 /btw）的实际入口与交互，只展示能看到当前上下文且不写回主线历史这一核心现象，不改动第 5 章分支"
         }
       ],
       "source": "index.html#p42",
@@ -80,17 +80,17 @@ window.lesson = {
       "segment": "实战招数演示",
       "label": "拿不准两种写法，怎么低成本平行试错",
       "title": "拿不准两种写法，怎么低成本平行试错？",
-      "lead": "借 TASK-02 / TASK-03 拿不准两种实现时，用 /fork 复制对话试写法 B，记住它只隔离对话历史",
-      "html": "<div class=\"ch5-fork-stage\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:14px 16px;display:flex;flex-direction:column;justify-content:center\"><span class=\"p-tag\" data-role=\"us\">主干上下文</span><h3 style=\"margin:8px 0 6px;font-size:21px\">TASK-02 / TASK-03 已铺十几轮背景</h3><p style=\"font-size:17px\">想试另一种实现写法，但不想在原对话里来回推翻、把前面铺好的上下文弄乱</p></div><div style=\"display:flex;align-items:center;justify-content:center\" data-reveal=\"1\" aria-hidden=\"true\"><svg width=\"64\" height=\"176\" viewBox=\"0 0 64 176\"><path class=\"ch5-draw-unit\" pathLength=\"1\" d=\"M2 88h22c14 0 14-46 30-46h4\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M53 36l9 6-9 6z\" fill=\"#6D28D9\"/><path class=\"ch5-draw-unit\" pathLength=\"1\" d=\"M2 88h22c14 0 14 46 30 46h4\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M53 128l9 6-9 6z\" fill=\"#15803D\"/></svg></div><div style=\"display:flex;flex-direction:column;justify-content:center;gap:12px\"><div class=\"p-box\" data-role=\"agent\" data-reveal=\"1\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">实验支线：/fork 复制对话试写法 B</h3><span class=\"p-tag\" data-role=\"agent\">/fork 复制</span></div><p style=\"font-size:16.5px\">继承当前上下文另开一条支线放手试；试歪了直接关掉对话，不污染原对话记录</p></div><div class=\"p-box is-soft\" data-role=\"ok\" data-reveal=\"2\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">原对话主干：对话历史留在原地</h3><span class=\"p-tag\" data-role=\"ok\">随时切回</span></div><p style=\"font-size:16.5px\">不采纳支线时随时切回原会话继续推进，前面铺好的规范与思路全都干净在场</p></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">划清两层隔离：<code>/fork</code> 只隔离<b>对话历史</b>；若支线改了本地代码，丢弃时仍需 Git 回退——多目录文件隔离的 <code>/worktree</code> 留到第 7 章细讲</div>",
+      "lead": "接着 5.4 AI Review 对话试两种修法：用 /fork 复制对话试方案 B，记住它只隔离对话历史",
+      "html": "<div class=\"ch5-fork-stage\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:14px 16px;display:flex;flex-direction:column;justify-content:center\"><span class=\"p-tag\" data-role=\"us\">主干上下文</span><h3 style=\"margin:8px 0 6px;font-size:21px\">5.4 Review 已读完规范与 28 文件</h3><p style=\"font-size:17px\">想对比 <code>paths.ts</code> 两种修法（改路径编码 vs 只加环检测），但不想在原审查对话里来回推翻</p></div><div style=\"display:flex;align-items:center;justify-content:center\" data-reveal=\"1\" aria-hidden=\"true\"><svg width=\"64\" height=\"176\" viewBox=\"0 0 64 176\"><path class=\"ch5-draw-unit\" pathLength=\"1\" d=\"M2 88h22c14 0 14-46 30-46h4\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M53 36l9 6-9 6z\" fill=\"#6D28D9\"/><path class=\"ch5-draw-unit\" pathLength=\"1\" d=\"M2 88h22c14 0 14 46 30 46h4\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M53 128l9 6-9 6z\" fill=\"#15803D\"/></svg></div><div style=\"display:flex;flex-direction:column;justify-content:center;gap:12px\"><div class=\"p-box\" data-role=\"agent\" data-reveal=\"1\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">实验支线：/fork 复制对话试方案 B</h3><span class=\"p-tag\" data-role=\"agent\">/fork 复制</span></div><p style=\"font-size:16.5px\">继承整份规范与审查上下文另开支线试推另一套修法；不满意直接关掉，不污染原审查记录</p></div><div class=\"p-box is-soft\" data-role=\"ok\" data-reveal=\"2\" style=\"padding:11px 16px\"><div class=\"p-head\"><h3 style=\"font-size:21px\">原 Review 对话：历史留在原地</h3><span class=\"p-tag\" data-role=\"ok\">随时切回</span></div><p style=\"font-size:16.5px\">不采纳支线时随时切回原会话继续推进，前面铺好的规范、diff 与审查报告全都干净在场</p></div></div></div><div class=\"p-bar is-light\" data-reveal=\"2\">划清两层隔离：<code>/fork</code> 只隔离<b>对话历史</b>；若支线改了本地代码，丢弃时仍需 Git 回退——多目录文件隔离的 <code>/worktree</code> 留到第 7 章细讲</div>",
       "steps": [
-        "借 TASK-02 / TASK-03 看拿不准两种写法的卡点",
-        "切 Codex 演示 /fork 复制对话支线试另一种写法",
+        "接着 5.4 AI Review 会话看拿不准两种修法的卡点",
+        "在 5.4 Review 会话里演示 /fork 复制支线对比另一种修法",
         "划清边界：/fork 隔离对话历史，代码回退靠 Git 或第 7 章 /worktree"
       ],
       "script": [
-        "【操作提示｜先看左边「主干上下文」框】\n\n第二招叫平行试错。比如在 TASK-02 做合并图或 TASK-03 接状态时，当前对话已经铺了十几轮背景，突然拿不准写法 A 还是写法 B 更合适。如果直接原地推翻试一轮，试歪之后整段干净的主对话就混了一堆废尝试。",
-        "【操作提示｜点亮中间分叉箭线和 /fork 支线，随后切到演示副本实操】\n\n【切换｜Codex 演示副本】\n\n这里我们在演示副本里输入 /fork，把当前铺好背景的对话复制出一条实验支线，在支线里放手试写法 B；同时可以看到原来的主干对话依然完整留在列表里，随时能切回去。\n\n【切换｜课件】\n\n这就是画面右边展示的「实验支线」和「原对话主干」两条线。",
-        "【操作提示｜点亮底部边界提示条，重点讲清两层隔离】\n\n一定要把边界划清：/fork 复制并隔离的是「对话历史」。如果支线只是讨论思路，不想用直接关掉就行；但如果支线已经在本地工作区改了文件，丢弃这条试错线时，代码改动不会自动消失，仍要靠 Git 检查点回退。至于连磁盘目录也一并隔开的 /worktree，留到第 7 章正课专门展开。"
+        "【操作提示｜先看左边「主干上下文」框】\n\n第二招适合拿不准方案的时候。接着刚才 5.4 这条 AI Review 对话往下看：它已经读完了整条分支 28 个文件、SPEC 和验收清单，还查出 paths.ts 的空键死循环和斜杠碰撞。\n\n现在摆在面前有两种修法：一种按报告主推的，在 paths.ts 路径编码层彻底做转义；另一种是省点事，只在 visible.ts 里加个防环检测先挡住死循环。要是在原对话里直接来回试、推翻重来，万一新思路不行，前面铺好的审查上下文就全乱了。",
+        "【操作提示｜点亮中间分叉箭线和 /fork 支线，随后切到 p42 打开的 5.4 AI Review 会话实操；输入 /fork 复制出新对话后，在新支线里发一段只读对比指令，例如「只输出方案对比，不要改文件：如果意见 1 只在 visible.ts 加 visited 防环、不动 paths.ts 路径编码，改动面和遗留风险是什么？」，展示原 Review 对话仍在会话列表且记录不变，再切回课件】\n\n【切换｜Codex 5.4 AI Review 会话】\n\n这时候直接输入 /fork，就能把当前这条 Review 对话完整复制出一条新分支。新对话天然带着刚才的规范、diff 和审查报告，不用从头铺背景；我们在新分支里放手让它对比第二种修法，原来的 Review 对话还完好留在列表里，随时能切回去。\n\n【切换｜课件】\n\n就像右边画的这样，两条对话互不打扰，新方案不满意直接关掉支线就行。",
+        "【操作提示｜点亮底部边界提示条，重点讲清两层隔离】\n\n这里一定注意一个坑：/fork 只隔离聊天记录，不隔离本地文件。\n\n如果新对话里只是聊思路，关掉就没事；要是它已经改了代码，你不要这个方案时，文件不会自己变回去，还得用 Git 回退到检查点。至于连文件夹一起隔开的 /worktree，我们第 7 章再细讲。"
       ],
       "refs": [
         {
@@ -103,7 +103,7 @@ window.lesson = {
       "teaching": [
         {
           "title": "工程事实与课程边界",
-          "text": "务必向学员说清：/fork 复制并隔离的是对话上下文，不等于自动隔离磁盘文件；同目录支线改坏代码时靠 Git 检查点回退，多目录隔离的 /worktree 留到第 7 章正课"
+          "text": "直接承接 p42 打开的 5.4 AI Review 会话执行 /fork，并在支线里做只读方案对比（不动 5.4 交付代码）；同时务必向学员说清：/fork 复制并隔离的是对话上下文，不等于自动隔离磁盘文件；同目录支线改坏代码时靠 Git 检查点回退，多目录隔离的 /worktree 留到第 7 章正课"
         }
       ],
       "source": "index.html#p43",
@@ -122,9 +122,9 @@ window.lesson = {
         "对照第 1 章参考图：这招专治做到一半的半成品微调"
       ],
       "script": [
-        "【操作提示｜停在 TASK-04 界面半成品卡片上】\n\n第三招专治调界面。在 TASK-04 补 /diff 顶栏时，经常会遇到「3 处差异」摘要条和「只看变化」开关挤在一起。如果靠嘴跟 AI 说「把右边那个开关往左挪一点、别压到摘要」，模型很容易猜错盒子，越调越歪。",
-        "【操作提示｜先切浏览器截半成品并框出问题，再切 Codex 贴图修改】\n\n【切换｜浏览器 localhost:3000/diff】\n\n像这样直接在浏览器里把眼前的半成品页面截张图，拿红框圈出挤压遮挡的那一块。\n\n【切换｜Codex 演示副本】\n\n把带红框的截图直接贴回正在推进 TASK-04 的对话里，配上一句人话：「按红框把摘要条和『只看变化』开关拆成两行对齐」。不需要背 CSS 类名，画面位置清清楚楚。\n\n【切换｜课件】\n\n回到页面可以看到，关键就是把问题区域直接指给它看。",
-        "【操作提示｜扫过下方两张小对比卡】\n\n和第 1 章的区别也要分清：第 1 章是开局拿别人的参考图照着做；这招则是功能做到一半时，截你自己刚跑起来的半成品画面现场微调。一张带框的真截图，往往比写三段位置描述准十倍。"
+        "【操作提示｜停在 TASK-04 界面半成品卡片上】\n\n第三招专门用来调界面。比如做 /diff 顶栏时，差异摘要和「只看变化」开关经常挤在一起。\n图中箭头所指的 \"1 difference\" , 我希望在 0 difference 的时候 \"difference\" 字体是黑色，在大于 0 的时候，变成黄色；请分析我的需求，使用通俗易懂且简短的大白话告诉我应该怎么改，改哪些代码\n\n你要是光打字跟 AI 说「把右边开关挪一下、别挡住文字」，它很容易改错地方，越调越歪。",
+        "【操作提示｜先切浏览器截半成品并框出问题，再切 Codex 贴图修改】\n\n【切换｜浏览器 localhost:3000/diff】\n\n省事的办法是直接截张图，拿红框把挤在一起的地方圈出来。\n\n【切换｜Codex 演示副本】\n\n把图直接贴进对话，配一句大白话：「按红框把摘要条和『只看变化』开关拆成两行对齐」。不用去翻 CSS 类名，AI 一眼就看懂改哪。\n\n【切换｜课件】\n\n说白了，就是别靠嘴描述位置，直接指给它看。",
+        "【操作提示｜扫过下方两张小对比卡】\n\n这跟第 1 章不太一样：第 1 章是开局拿别人的图照着画；这里是做到一半，截自己刚跑出来的页面做微调。圈一下贴过去，比写三段文字省事多了，也准得多。"
       ],
       "teaching": [
         {
@@ -148,9 +148,9 @@ window.lesson = {
         "复制定稿短 Prompt 发给全新正式 session（带看开场白弹窗）"
       ],
       "script": [
-        "【操作提示｜先点亮左栏「1. 参谋 session」，再切到参谋会话实演】\n\n第四招最省心，也最常被用到：到了 TASK-04 这种规范文件多、禁区长、还要对照验收清单的任务，人脑硬记很容易漏规则，直接写出的 Prompt 往往又长又乱。\n\n【切换｜Codex 参谋 session】\n\n我们把一件事拆给两个前后接力的会话。先新开一条只读的「参谋 session」，叮嘱它绝不改代码，把大白话想法发过去，让它通读 docs/specs 和当前 git status，先帮你列出 6 个单输入禁区和不做清单，把没写清的分歧整理成一两道选择题，再替你起草正式 Prompt。\n\n【切换｜课件】\n\n像左栏画的这样，所有翻文档、辨冲突的杂音全留在参谋 session 里。",
-        "【操作提示｜点亮中栏「2. 人花 30 秒拍板」】\n\n参谋交出草稿后，人不用从头自己写，只需要花 30 秒做三道把关：第一，允许范围和 6 个禁区文件漏没漏；第二，拿不准的未定项和不做清单有没有被 AI 擅自替你猜；第三，验收标准是不是具体可跑的命令或边界反例。",
-        "【操作提示｜点亮右栏「3. 正式 session」并切到正式会话发出定稿 Prompt，最后回到课件带看开场白弹窗】\n\n【切换｜Codex 正式 session】\n\n拍板定稿之后，把参谋帮我们组织好的那段干净短 Prompt 复制过来，发给一条全新打开的「正式 session」去写代码。正式 session 从第一句起就只有明确目标、禁区和验收命令，一点前半程翻文档的杂音都不带。\n\n【切换｜课件】\n\n点击左下角「查看参谋开场白」，里面就是这套参谋 session 的开场白模板，可以直接拿去套用。"
+        "【操作提示｜先点亮左栏「1. 参谋 session」，再切到参谋会话实演】\n\n第四招平时用得最多。碰到规则多、要求细的任务，靠人脑一条条抄进 Prompt，很容易写漏，写出来也又长又乱。\n\n【切换｜Codex 参谋 session】\n\n在这里我主要以刚才的 difference 颜色变化为例，所以我直接复用刚才的上下文，直接在这个对话当中拟 prompt\n\n把你的大白话想法发给它，让它自己去读 docs/specs 和 git status。它会帮你理出不能碰的文件、不做清单，有拿不准的地方出成一两道选择题问你，最后再帮你起草一段正式 Prompt。\n\n【切换｜课件】\n\n看左边这一栏：翻文档、对需求这些来回讨论的过程，全都留在这个参谋对话里。",
+        "【操作提示｜点亮中栏「2. 人花 30 秒拍板」】\n\n草稿出来后，不用自己重写，花 30 秒扫三件事就行：改动范围和 6 个禁区文件漏没漏；没定下来的事，AI 有没有偷偷替你猜；最后验收要跑什么命令、测什么反例，写清楚没有。",
+        "【操作提示｜点亮右栏「3. 正式 session」并切到正式会话发出定稿 Prompt，最后回到课件带看开场白弹窗】\n\n【切换｜Codex 正式 session】\n\n确认没问题后，新开一个干净的「正式 session」，把定好的这段短 Prompt 复制过去让它写代码。这样它一上来只看目标、禁区和验收命令，完全不受前面翻文档那些记录干扰。2\n\n【切换｜课件】\n\n左下角「查看参谋开场白」里放了现成的模板，平时直接复制改改就能用。"
       ],
       "teaching": [
         {
@@ -181,7 +181,7 @@ window.lesson = {
         "看 Anthropic 官方原话：先聊清楚定出 SPEC.md，再开全新干净会话去干活"
       ],
       "script": [
-        "【操作提示｜展示 Anthropic 官方最佳实践原文截图】\n\n这套把「理清再动手」拆进两个会话的做法，Anthropic 官方在 Claude Code 最佳实践里同样重点推荐过。\n\n原文讲的是先让 AI 用选择题追问你、直到写成 SPEC.md，再另开一个全新会话照着实现；和我们今天用参谋 session 组织好正式 Prompt、再另开正式 session 写代码，底层原则完全一致——把反复对齐的讨论留在前一个会话，让写代码的会话天生干干净净。"
+        "【操作提示｜展示 Anthropic 官方最佳实践原文截图】\n\n把「聊清楚」和「写代码」拆成两个对话，Anthropic 在 Claude Code 官方文档里也这么推荐。\n\n具体的做法就是把你的想法告诉 agent ，让 agent 通过向你提问的方式完善任务细节，聊完生成具体的 计划 或 SPEC.md，再新开一个对话照着写代码。跟咱们用参谋 session 写 Prompt、再换正式 session 写代码是一个道理：来回商量留给前一个对话，真正干活的对话保持干净。"
       ],
       "teaching": [],
       "source": "index.html#p45a",
@@ -193,16 +193,16 @@ window.lesson = {
       "label": "带着什么离开第 5 章",
       "title": "带着什么离开第 5 章？",
       "lead": "带走第 5 章的三条核心习惯与 4 个实战招数，拿着成品进第 6 章",
-      "html": "<div class=\"ch5-p20-top\"><div class=\"ch5-p20-pin\" data-reveal=\"0\"><div class=\"ch5-takeaway-card\" data-role=\"us\"><span class=\"ch5-takeaway-pin\">第 5 章 · 三条核心习惯</span><p>不做清单挡抽卡，连歪两次退回检查点，大改动用四层漏斗过一遍</p></div></div><div class=\"ch5-p20-exits\" data-reveal=\"1\"><h3>随身带走的 4 个实战招数</h3><ul class=\"p-exits\"><li class=\"is-pass\"><code>/side /btw</code> 旁枝问局部报错，护住主会话目标与禁区</li><li class=\"is-fix\"><code>/fork</code> 复制对话试替代写法，改了文件仍靠 Git 或 <code>/worktree</code> 隔离</li><li class=\"is-point\">截 <code>/diff</code> 半成品画框贴回对话，按眼前画面直接改界面</li><li class=\"is-pass\">参谋 session 只读翻规范组织 Prompt，再发给干净正式 session 执行</li></ul></div></div><div class=\"ch5-route-box\" data-reveal=\"2\"><div class=\"ch5-route-label\"><span class=\"p-tag\" data-role=\"ok\">交接出口 · 下一站</span><span>5.5 不加考题 · 直接拿 5.4 做完的完整成品进第 6 章</span></div><div class=\"ch5-route-flow\"><div class=\"ch5-route-node is-done\" data-role=\"ctx\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">5.4 成品</span><strong>JSON Diff + Review</strong></div><p>5.4 已经过完整套验收并提交了干净的本地检查点</p></div><div class=\"ch5-route-arrow\" aria-hidden=\"true\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 44 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p46-1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#9C8B66\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.10s\" d=\"M 2 11 L 36 11\" fill=\"none\" stroke=\"#9C8B66\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p46-1)\"/></svg></div><div class=\"ch5-route-node is-now\" data-role=\"tool\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">第 6 章</span><strong>框架 GSD 接管</strong></div><p>把过去靠人手盯规范、跑检验的繁琐动作交给框架自动管理</p></div><div class=\"ch5-route-arrow\" aria-hidden=\"true\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 44 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p46-2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#9C8B66\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.22s\" d=\"M 2 11 L 36 11\" fill=\"none\" stroke=\"#9C8B66\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p46-2)\"/></svg></div><div class=\"ch5-route-node is-done\" data-role=\"ok\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">首战练习</span><strong>产品规则变更 CR-01</strong></div><p>在一次真实的产品变更和二次验收里检验整套方法</p></div></div></div>",
+      "html": "<div class=\"ch5-p20-top\"><div class=\"ch5-p20-pin\" data-reveal=\"0\"><div class=\"ch5-takeaway-card\" data-role=\"us\"><span class=\"ch5-takeaway-pin\">第 5 章 · 三条核心习惯</span><p>不做清单挡抽卡，连歪两次退回检查点，大改动用四层漏斗过一遍</p></div></div><div class=\"ch5-p20-exits\" data-reveal=\"1\"><h3>随身带走的 4 个实战招数</h3><ul class=\"p-exits\"><li class=\"is-pass\"><code>/side /btw</code> 旁枝问局部问题，护住主会话目标与禁区</li><li class=\"is-fix\"><code>/fork</code> 复制对话试替代写法，改了文件仍靠 Git 或 <code>/worktree</code> 隔离</li><li class=\"is-point\">截 <code>/diff</code> 半成品画框贴回对话，按眼前画面直接改界面</li><li class=\"is-pass\">参谋 session 只读翻规范组织 Prompt，再发给干净正式 session 执行</li></ul></div></div><div class=\"ch5-route-box\" data-reveal=\"2\"><div class=\"ch5-route-label\"><span class=\"p-tag\" data-role=\"ok\">交接出口 · 下一站</span><span>5.5 不加考题 · 直接拿 5.4 做完的完整成品进第 6 章</span></div><div class=\"ch5-route-flow\"><div class=\"ch5-route-node is-done\" data-role=\"ctx\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">5.4 成品</span><strong>JSON Diff + Review</strong></div><p>5.4 已经过完整套验收并提交了干净的本地检查点</p></div><div class=\"ch5-route-arrow\" aria-hidden=\"true\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 44 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p46-1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#9C8B66\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.10s\" d=\"M 2 11 L 36 11\" fill=\"none\" stroke=\"#9C8B66\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p46-1)\"/></svg></div><div class=\"ch5-route-node is-now\" data-role=\"tool\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">第 6 章</span><strong>框架 GSD 接管</strong></div><p>把过去靠人手盯规范、跑检验的繁琐动作交给框架自动管理</p></div><div class=\"ch5-route-arrow\" aria-hidden=\"true\"><svg class=\"ch5-flow-svg\" viewBox=\"0 0 44 22\" aria-hidden=\"true\"><defs><marker id=\"ch5-farr-p46-2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 1 1 L 9 5 L 1 9 z\" fill=\"#9C8B66\"/></marker></defs><path class=\"ch5-flow-line\" pathLength=\"1\" style=\"--delay:0.22s\" d=\"M 2 11 L 36 11\" fill=\"none\" stroke=\"#9C8B66\" stroke-width=\"2.8\" stroke-linecap=\"round\" marker-end=\"url(#ch5-farr-p46-2)\"/></svg></div><div class=\"ch5-route-node is-done\" data-role=\"ok\"><div class=\"ch5-route-head\"><span class=\"ch5-route-num\">首战练习</span><strong>产品规则变更 CR-01</strong></div><p>在一次真实的产品变更和二次验收里检验整套方法</p></div></div></div>",
       "steps": [
         "第 5 章最核心的三条习惯",
         "随身带走的 4 个实战招数",
         "带着 5.4 成品进入第 6 章 GSD 框架"
       ],
       "script": [
-        "【操作提示｜聚焦左边心法便利贴】\n\n离开第 5 章之前，把这章最核心的三条习惯再念一遍：靠不做清单挡住模型乱加戏，连歪两次果断退回检查点，大改动用四层漏斗过一遍。",
-        "【操作提示｜扫过右侧 4 个实战招数清单】\n\n今天演示的四个实战招数也一起带走：用 /side 或 /btw 旁枝问报错护住主线，用 /fork 复制对话试替代写法并记住磁盘回退仍靠 Git 或 /worktree，截 /diff 半成品画框改界面，以及用只读参谋 session 组织好 Prompt 再交给正式 session 执行。最后顺嘴补一句：平时配合 /diff 跑一跑内置 /review 当初筛很顺手，但真假依然按 5.4 的三要素核实；/memories 只能做轻量备忘，永远代替不了仓库里的正文规范。",
-        "【操作提示｜沿着底下路线引出第 6 章】\n\n带上 5.4 验收完的整套 JSON Diff 成品和本地检查点，下一站第 6 章我们就把靠人手盯规范、跑检验的累活交给 GSD 框架来接管，直接上手第一场产品规则变更 CR-01。"
+        "【操作提示｜聚焦左边心法便利贴】\n\n第 5 章收尾前，记住左边这三条习惯：用明确的边界挡住 AI 乱加功能乱抽卡，改歪两次直接退回最近的 checkpoint，不要可惜代码，x-y problem 比错误的代码更可怕；最后，大改动按照我们的四层逻辑过一遍，能用脚本搞定的事情不要用 ai 去硬读",
+        "【操作提示｜扫过右侧 4 个实战招数清单】\n\n右边这四个招数也一起带走：中途顺手问细节或报错用 /side 或 /btw；想试另一种写法用 /fork，通过 git worktree 隔离修改，记得改坏文件还得用 Git 回退；调界面直接截图画框贴给 AI；任务复杂时，先用参谋 session 写好 Prompt，再换正式 session 动手。\n\n最后顺带提两句：平时用 /diff 配内置 /review 初筛很方便，但查出来的问题还得按 5.4 的三样证据去核实；/memories 只能记点零碎备忘，代替不了仓库里的正式规范。",
+        "【操作提示｜沿着底下路线引出第 6 章】\n\n5.4 验收完的代码和检查点都准备好了。下一章我们就上 GSD 框架，把靠肉眼盯着的边界、跑检查这些重复活交给框架来管，再拿真实的需求变更 CR-01 练一次手。"
       ],
       "teaching": [
         {

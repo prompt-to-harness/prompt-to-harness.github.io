@@ -47,10 +47,13 @@ def ref(text, url, group="", kind="live", quote=""):
     return {"kind": kind, "group": group, "text": text, "url": url}
 
 
-def repro(steps, note="", label="复现这个实验"):
+def repro(steps, note="", label="复现这个实验", html=""):
     """页面上的折叠按钮：点开才显示复现步骤，放进 scene(repro=…)。"""
     assert steps and all(len(s) == 2 and s[0] for s in steps), steps
-    return {"label": label, "steps": [{"text": t, "code": c or ""} for t, c in steps], "note": note}
+    out = {"label": label, "steps": [{"text": t, "code": c or ""} for t, c in steps], "note": note}
+    if html:
+        out["html"] = html
+    return out
 
 
 def code_lines(*rows):
