@@ -367,6 +367,68 @@ def mobile_remote_paths():
     return {'size': (1118, 336), 'items': items}
 
 
+def gsd_five_step_loop_wide():
+    """6.1 p03a：右侧跑道形五步循环图，呈现阶段内返修与跨阶段推进两层闭环。"""
+    items = [
+        ('text', 12, 24, 'GSD 五步阶段循环（每个 Phase 重复一轮）', {
+            'size': 21, 'font': 'title', 'color': INK, 'reveal': 1
+        }),
+
+        # 上排：1. Discuss -> 2. Plan -> 3. Execute
+        ('box', 12, 38, 204, 86, {'stroke': INK, 'fill': SOFT_US, 'width': 2, 'reveal': 1}),
+        ('text', 114, 67, '1. Discuss', {'size': 19.5, 'font': 'title', 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 114, 93, '先拍板实现决策', {'size': 15.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 114, 114, '定范围与边界，不靠猜', {'size': 14, 'color': MUTED, 'anchor': 'middle', 'reveal': 1}),
+
+        ('arrow', 220, 81, 258, 81, {'color': INK, 'reveal': 1}),
+
+        ('box', 264, 38, 204, 86, {'stroke': AGENT, 'fill': SOFT_AGENT, 'width': 2, 'reveal': 1}),
+        ('text', 366, 67, '2. Plan', {'size': 19.5, 'font': 'title', 'color': '#2A2380', 'anchor': 'middle', 'reveal': 1}),
+        ('text', 366, 93, '调研拆小并校验', {'size': 15.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 366, 114, '确认装得进新上下文', {'size': 14, 'color': MUTED, 'anchor': 'middle', 'reveal': 1}),
+
+        ('arrow', 472, 81, 510, 81, {'color': INK, 'reveal': 1}),
+
+        ('box', 516, 38, 204, 86, {'stroke': TOOL, 'fill': SOFT_TOOL, 'width': 2, 'reveal': 1}),
+        ('text', 618, 67, '3. Execute', {'size': 19.5, 'font': 'title', 'color': TOOL, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 618, 93, '独立 subagent 执行', {'size': 15.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 618, 114, '干净上下文按计划落地', {'size': 14, 'color': MUTED, 'anchor': 'middle', 'reveal': 1}),
+
+        # 环心：文档落盘接力防 context rot
+        ('box', 136, 142, 376, 62, {'stroke': CTX, 'fill': SOFT_CTX, 'dash': True, 'width': 2, 'reveal': 1}),
+        ('text', 324, 169, '文档落盘接力 · 步步新上下文', {'size': 16.5, 'weight': 700, 'color': CTX, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 324, 194, '产出写进文件，下一步新开 subagent 防 context rot', {'size': 14, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+
+        # 下排（右到左）：4. Verify -> 5. Ship
+        ('box', 424, 226, 236, 86, {'stroke': OK, 'fill': SOFT_OK, 'width': 2, 'reveal': 1}),
+        ('text', 542, 255, '4. Verify', {'size': 19.5, 'font': 'title', 'color': OK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 542, 281, '逐项核验 · 不过就查修', {'size': 15.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 542, 302, '通过前绝不宣称完成', {'size': 14, 'color': MUTED, 'anchor': 'middle', 'reveal': 1}),
+
+        ('arrow', 418, 269, 354, 269, {'color': OK, 'reveal': 1}),
+        ('text', 386, 258, '通过', {'size': 14, 'weight': 700, 'color': OK, 'anchor': 'middle', 'reveal': 1}),
+
+        ('box', 112, 226, 236, 86, {'stroke': CTX, 'fill': PAPER, 'width': 2, 'reveal': 1}),
+        ('text', 230, 255, '5. Ship', {'size': 19.5, 'font': 'title', 'color': CTX, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 230, 281, '交付产物并归档本阶段', {'size': 15.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 230, 302, '收口本 Phase，进入下一轮', {'size': 14, 'color': MUTED, 'anchor': 'middle', 'reveal': 1}),
+
+        # 外侧右弧：3. Execute -> 4. Verify
+        ('curve', 'M 692 126 Q 702 260 666 268', {'color': INK, 'reveal': 1}),
+
+        # 内侧返修小闭环：4. Verify -> 3. Execute
+        ('curve', 'M 556 222 C 538 190, 538 162, 556 128', {'color': RISK, 'reveal': 1}),
+        ('text', 568, 170, '未过返修', {'size': 14.5, 'weight': 700, 'color': RISK_TEXT, 'reveal': 1}),
+        ('text', 568, 190, '诊断修复再验', {'size': 13.5, 'color': RISK_TEXT, 'reveal': 1}),
+
+        # 外侧左弧大循环：5. Ship -> 1. Discuss
+        ('curve', 'M 108 269 L 42 269 Q 24 269 24 251 L 24 152 Q 24 134 52 128', {'color': INK, 'reveal': 1}),
+        ('text', 82, 173, '下一 Phase', {'size': 14.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+        ('text', 82, 194, '↻ 再循环', {'size': 14.5, 'weight': 700, 'color': INK, 'anchor': 'middle', 'reveal': 1}),
+    ]
+    return {'size': (732, 330), 'items': items}
+
+
 FIGURES = {
     'gsd-mapper-roles': gsd_mapper_roles(),
     'gsd-specs-handoff': gsd_specs_handoff(),
@@ -375,4 +437,5 @@ FIGURES = {
     'uat-recovery-chain': uat_recovery_chain(),
     'scheduled-task-wall': scheduled_task_wall(),
     'mobile-remote-paths': mobile_remote_paths(),
+    'gsd-five-step-loop-wide': gsd_five_step_loop_wide(),
 }

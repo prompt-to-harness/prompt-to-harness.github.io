@@ -1,15 +1,15 @@
 # 第 6 章：用 GSD 构建测试闭环并完成规则变更
 
-> 状态（2026-11-18）：章级故事线第二版与 6.1–6.5「本节内容」已确认，并同步内部大纲。讲师确认本章采用**零新增依赖验证方案**（Node.js 24+ 内置 `node:test` + `node:assert` 配合仓库既有 `lint` / `build` 与浏览器回归走查，不改写 JSON Crack 上游依赖锁文件）。6.1–6.5 全部非实操页已完成视觉重设计、公开一手资料截图（`p03a`、`p15a`、`p26a`、`p38a`、`p45a`）与七张课程手绘结构图接入（保持 `p01–p50` 稳定编号不重排）及口播打磨。实操页（6.1 的 p06、p07，6.2 的 p16、p17，6.4 的 p34、p35、p37）仍保持诚实占位，不预写运行结果或预选分支。尚未录制。
+> 状态（2026-11-18）：章级故事线第二版与 6.1–6.5「本节内容」已确认，并同步内部大纲。讲师确认本章采用**零新增依赖验证方案**（Node.js 24+ 内置 `node:test` + `node:assert` 配合仓库既有 `lint` / `build` 与浏览器回归走查，不改写 JSON Crack 上游依赖锁文件）。6.1–6.5 全部非实操页已完成视觉重设计、公开一手资料截图（`p03a`、`p15a`、`p45a`）与课程图示接入及口播打磨。实操页（6.1 的 p06、p07，6.2 的 p16、p17，6.3 的 p24，6.4 的 p34、p35、p37）仍保持诚实占位，不预写运行结果或预选分支。尚未录制。
 
 本目录保存小节备课稿。章级故事线见 [2026-11-14 第 6 章 Storyboard](../../docs/outline/proposals/2026-11-14-ch06-storyboard.md)。
 
 | 小节 | 内容入口 | 当前制作阶段 |
 | --- | --- | --- |
-| 6.1 已有规范，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 12 页（含 `p03a` 公开说明页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
-| 6.2 怎样在当前仓库把 GSD 工作流建起来 | [STORYBOARD](lessons/02-build-workflow/STORYBOARD.md) | 11 页（含 `p15` 规范接入图、`p15a` 零新增依赖 `node:test` 佐证页）；非实操页已完成视觉重设计与口播打磨；p16、p17 仍为实操占位 |
-| 6.3 怎样判断这条 GSD 流程符合预期 | [STORYBOARD](lessons/03-review-workflow/STORYBOARD.md) | 12 页（含三格漫画、`p26a` X-Y problem 公开佐证页、`p27` 四步排障图）；已完成视觉重设计与口播打磨；p24 只列检查点，不预写现场结果 |
-| 6.4 用核验过的流程完成 CR-01 与人工验收 | [STORYBOARD](lessons/04-cr01-and-uat/STORYBOARD.md) | 10 页（含 `p33` 红绿双检查点分流图、`p36` UAT 五步恢复链图、`p38a` Fowler 测试细网佐证页）；非实操页已完成视觉重设计与口播打磨；p34、p35、p37 仍为实操占位 |
+| 6.1 已有规范，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 14 页（含 `p01a` 第 4、5 章回顾页、`p03a` 公开说明与五步循环页、`p04a` 新项目使用取舍页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
+| 6.2 怎样在当前仓库把 GSD 工作流建起来 | [讲述页](lessons/02-build-workflow/speaker.html) · [课件](lessons/02-build-workflow/index.html) | 12 页。用旧图提示串起四个验收案例，先选检查方法，再讲工具和三个命令。原 p18 移到实操前；p16、p17 只留问题，等讲师实操后再填。最后用计划与需求冲突的例子引出 6.3 |
+| 6.3 怎样判断这条 GSD 流程符合预期 | [讲述页](lessons/03-review-workflow/speaker.html) · [课件](lessons/03-review-workflow/index.html) | 12 页。用旧图提示串起检查计划、发现遗漏、纠正提问和排查问题。第 6 页 `p24` 只留实操说明，结果与口播等实操后补。 |
+| 6.4 用核验过的流程完成 CR-01 与人工验收 | [课件](lessons/04-cr01-and-uat/index.html) · [讲稿](lessons/04-cr01-and-uat/speaker.html) | 12 页，先写测试、检查修改，再做人工验收。第 5、7、11 页（p34、p35、p37）为实操占位 |
 | 6.5 ChatGPT 应用有哪些实用技巧值得带走 | [STORYBOARD](lessons/05-chatgpt-tricks/STORYBOARD.md) | 11 页（含项目隔离对照、对话分支树、Chat Bar 示意、`p45a` 官方桌面工作台截图页、`p46` 定时任务隔离墙图、`p48` 手机 Remote 双通路图）；已完成视觉重设计与口播打磨，待录制前按版本核验可演示项 |
 
 ## 外部佐证与图表（6.1–6.5）
@@ -18,15 +18,15 @@
 
 | 讲透问题 | 材料或图元 | 形式 | 用在哪页 |
 | --- | --- | --- | --- |
-| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规范 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works） | 证据页：截图 + `live` 原文链接 | 6.1 `p03a` |
+| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规范 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works）与 `gsd-five-step-loop-wide` 五步循环图 | 证据页：截图 + 课程手绘 SVG + `live` 原文链接 | 6.1 `p03a` |
 | Q6.1：调查分工与主 Agent 核验边界 | `gsd-mapper-roles`（四角色七文档分区 + 主 Agent 抽查）配 OpenAI Codex Subagents 官方文档链接 | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.1 `p05a` |
-| Q6.2：已有规范单向接入工作流、不被覆盖 | `gsd-specs-handoff`（`docs/specs/` 权威需求 → GSD 建流三步 → `.planning/` 进度区） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.2 `p15` |
+| Q6.2：已有规范怎样交给 GSD | 五份文档分别补什么、三个命令按什么顺序用 | 文档对照与命令流程图 + GSD Core 源码链接 | 6.2 `p15`、`p18` |
 | Q6.2：零新增依赖下怎样选定自动验证方式 | Node.js 官方文档 `Test runner (node:test)` 说明与断言示例 | 证据页：截图 + `live` 原文链接 | 6.2 `p15a` |
-| Q6.3：验收流程并避开 X-Y problem 与硬推 | `xyproblem.info` 核心定义与六步过程 | 证据页：截图 + `live` 原文链接 | 6.3 `p26a` |
-| Q6.3：遇到问题时的正确排障顺序 | `troubleshoot-loop`（原地连续硬推死循环 vs 复现→缩小范围→对照规范→分流修改） | 课程手绘 SVG（三步揭示） | 6.3 `p27` |
-| Q6.4：失败测试先行与两条现场分流检查点 | `cr01-red-green-branches`（检查点 A 标准红绿闭环 vs 检查点 B 行为已有受控变异 + 人工三查） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.4 `p33` |
-| Q6.4：自动检查边界与真人 UAT 恢复路径 | `uat-recovery-chain`（自动检查汇总 → 五步连续恢复路径 → 首次非法空状态与现场观察项） | 课程手绘 SVG（三步揭示） | 6.4 `p36` |
-| Q6.4：为什么测试全绿不等于用户已经认可 | Martin Fowler *Exploratory Testing* 脚本测试「细网」局限性原文与配图（呼应 Dijkstra 论断） | 证据页：截图 + `live` 原文片段链接 | 6.4 `p38a` |
+| Q6.3：为什么只问办法会问偏 | `xyproblem.info` | 保留原文链接，不单设截图页 | 6.3 `p26` |
+| Q6.3：怎么排查提示过早消失 | 对照只修好一边的例子 | 四步流程和两种处理方式 | 6.3 `p27`、`p28` |
+| Q6.4：测试能发现漏掉的提示吗 | 原来没有提示与已有提示两种情况 | 双列对照 | 6.4 `p33` |
+| Q6.4：怎样人工验收 | 连续五步比较与首次输入错误 | 输入和结果变化图 | 6.4 `p36`、`p36a` |
+| Q6.4：测试通过后为什么还要人工验收 | Martin Fowler *Exploratory Testing* | 提示位置对比 + `live` 原文链接 | 6.4 `p38` |
 | Q6.5：分清 ChatGPT 桌面工作台与课程术语 | OpenAI 官方文档 `learn.chatgpt.com/codex/app` 桌面工作台合流界面 | 证据页：截图 + `live` 原文链接 | 6.5 `p45a` |
 | Q6.5：定时任务的项目文件隔离限制与手机通路 | `scheduled-task-wall`（触发源与同项目文件隔离墙）、`mobile-remote-paths`（桌面 Remote 与云端双通路） | 课程手绘 SVG（三步揭示）+ 官方说明 `live` 链接 | 6.5 `p46`、`p48` |
 
@@ -38,7 +38,7 @@
 
 ## 硬约束（各节共用）
 
-- GSD 固定为 `open-gsd/gsd-core v1.13.0`，commit `b5b9814f033b6d32810562fd4068e1f107da29ec`，MIT。未实测前，不能宣称实操已经走通。
+- GSD 固定为 `open-gsd/gsd-core v1.24.0`，commit `9302bb79b05978f2f061cbaf0cfe4e9929dac960`，MIT。未实测前，不能宣称实操已经走通。
 - 不能另起一套规划覆盖已有五层文档；权威需求仍留在课程副本的 `docs/specs/`。
 - **零新增依赖验证（2026-11-18 确认）**：衔接第 5 章不在 JSON Crack 上游仓库预装第三方测试框架的约定，自动验证优先采用 Node.js 24+ 内置 `node:test` 与 `node:assert` 搭配仓库既有 `lint` / `build` 与浏览器恢复路径回归，不改写上游 `package.json` 或 `pnpm-lock.yaml` 引入未批准依赖。
 - 本章指定目标仍是 CR-01：在「输入非法时保留上次有效结果」之上，给出可见提示「上次有效结果（当前输入无效）」。四个验收案例沿用内部大纲 `AC-CR01-1` 至 `AC-CR01-4`。

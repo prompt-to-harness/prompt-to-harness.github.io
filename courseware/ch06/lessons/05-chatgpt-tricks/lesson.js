@@ -2,56 +2,58 @@ window.lesson = {
   "title": "ChatGPT 应用有哪些实用技巧值得带走",
   "chapter": "第 6 章 · 社区 SDD",
   "section": "06.05",
-  "summary": "先和 Codex CLI 分清各自用途，再看网页、桌面和手机端 ChatGPT 的七个实用技巧，只看不跟做，课上只演示核验过的项。",
+  "summary": "用毕业设计聊项目、分支和临时对话，再看桌面提问、任务分工、定时任务和手机查看进度。",
   "prep": [
-    "录制前按当前账号套餐、所在地区与客户端版本逐项核验七条能力；不可用或与 5.5 预留演示重叠的项直接留官方说明，不临场改用未证实操作。",
-    "如需切真实应用窗口演示，先开启临时或演示专用空项目，遮盖个人历史对话标题、邮箱与私人文件。",
-    "全程严守术语表：终端主入口称 Codex CLI，可选编码图形界面称 Codex App，不用「ChatGPT App」泛指后者。"
+    "讲师演示，学员看懂即可。七处实操只列观察目标，操作、画面、结果和口播等实测后补。",
+    "准备虚构的自习室预约网站需求和脱敏报错。用演示账号，隐藏私人对话、通知和文件。",
+    "按套餐、地区和客户端核对入口，区分 Mac Classic 和新版。与 5.5 重复或未经核验的操作不录。",
+    "提前安排新闻任务并确认通知，另备支持 Remote 的桌面会话和手机；演示后取消测试任务。"
   ],
   "scenes": [
     {
       "id": "p41",
-      "segment": "开篇",
-      "layout": "lesson-cover",
-      "label": "ChatGPT 应用有哪些实用技巧值得带走",
-      "title": "ChatGPT 应用有哪些实用技巧值得带走？",
-      "lead": "6.4 已经完成 CR-01 与人工验收；这一节不改产品代码，轻松看一组 ChatGPT 日常使用技巧",
-      "html": "<div class=\"p-pair\" style=\"grid-template-columns:1fr auto 1fr;gap:18px\" data-reveal=\"0\"><div class=\"p-box\" data-role=\"ctx\" style=\"padding:12px 18px\"><div class=\"p-head\"><h3 style=\"font-size:24px\">5.5 已经讲过</h3><span class=\"p-tag\" data-role=\"ctx\">终端主入口</span></div><p style=\"font-size:19px\"><b>Codex CLI</b> 里的编码招数（<code>/side</code>、<code>/fork</code>、按截图改界面等）</p></div><div class=\"p-join\"><b style=\"font-size:34px\">⇄</b><span>职责<br>分开</span></div><div class=\"p-box\" data-role=\"tool\" style=\"padding:12px 18px\"><div class=\"p-head\"><h3 style=\"font-size:24px\">6.5 本节来看</h3><span class=\"p-tag\" data-role=\"tool\">只看不跟做</span></div><p style=\"font-size:19px\"><b>ChatGPT 应用</b>（网页 · 桌面 · 手机）；可选编码图形界面仍称 <b>Codex App</b></p></div></div><div class=\"p-bar\" data-reveal=\"1\" style=\"margin-top:16px;font-size:20px\">七条技巧按录制版本核验挑选：核验过的现场演示，未核验的只留官方说明，课上只看不跟做</div>",
+      "segment": "七个日常问题",
+      "title": "ChatGPT 有哪些值得学的实用技巧？",
+      "label": "ChatGPT 有哪些值得学的实用技巧？",
+      "lead": "聊天时少说重复的话，工作时选对工具，离开电脑也能看进度",
+      "html": "<div class=\"tips\"><div class=\"tip-path sequence\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g></svg><strong>怎么聊更省事？</strong>项目、对话分支、临时对话</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(12 -9) scale(0.9)\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></g>\n<path d=\"M106 123l-6 22h41l-7-22M82 146h76\" fill=\"#d2e4f0\" stroke-width=\"4\"/></svg><strong>电脑上怎么干活？</strong>快捷提问、选合适的入口</div><span data-reveal=\"2\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(8 120 84)\">\n <rect x=\"76\" y=\"9\" width=\"88\" height=\"151\" rx=\"14\" fill=\"#fff\"/>\n <path d=\"M104 20h32M109 149h22\" stroke-width=\"5\"/>\n <rect x=\"87\" y=\"40\" width=\"66\" height=\"41\" rx=\"5\" fill=\"#d9eaff\" stroke=\"#5284bd\"/>\n <path d=\"M97 54h36m-36 12h23\" stroke=\"#5284bd\" stroke-width=\"4\"/>\n <path d=\"M91 101h57\" stroke=\"#cbe5db\" stroke-width=\"9\"/>\n <path d=\"M91 101h33\" stroke=\"#218775\" stroke-width=\"9\"/>\n</g>\n<path d=\"M180 35q14 7 14 23m-9-38q24 10 25 39\" stroke=\"#bf651a\" stroke-width=\"5\"/></svg><strong>离开电脑怎么办？</strong>定时任务、手机看进度</div></div></div>",
       "steps": [
-        "与 5.5 及 Codex App 分清边界",
-        "只看不跟做的挑选用规"
+        "少重复介绍背景",
+        "从提问到动手",
+        "离开电脑后"
       ],
       "script": [
-        "【操作提示｜停留课件 p41 第 1 步，指向左右两张分工卡；不切窗口】\n\n上一节我们已经把 CR-01 落进代码，也走完了人工 UAT。到了本章最后一节 6.5，这一节不再改动任何产品文件，也不再拿刚才的测试记录做判断。先把边界和 5.5 分清楚：5.5 聊的是终端主入口 Codex CLI 里的招数；6.5 聊的是网页、桌面和手机上的 ChatGPT 应用本身。顺手再提醒一次课程术语：可选的编码图形界面统一叫 Codex App，不要用「ChatGPT App」去代指它。",
-        "【操作提示｜推进第 2 步，指向底部挑选用规条；讲完进入 p42】\n\n这一节全程只看不跟做。七条日常技巧先列在清单里，录制时按套餐、地区和实际版本核验：核验过的现场看一眼，没核验的只留官方说明，绝不临场瞎猜。先看第一招：怎么把一件事单独装起来。"
+        "【操作提示｜指左侧对话气泡】\n\n前面我们用 Codex 改代码、做验收。换到平时用的 ChatGPT，你有没有发现，一开新对话，就得把项目从头介绍一遍？",
+        "【操作提示｜展开电脑上的例子】\n\n还有时候，只想问一句报错是什么意思，问完才发现，得动手改代码。两件事该找谁？",
+        "【操作提示｜展开右侧手机】\n\n要是代码还没改完，人就得出门了呢？咱们从一份毕业设计说起。"
       ],
       "teaching": [],
       "source": "index.html#p41",
-      "seconds": 60
+      "seconds": 90
     },
     {
       "id": "p42",
-      "segment": "实用技巧",
-      "label": "怎样把一件事单独装好、不串掉",
-      "title": "怎样把一件事单独装好、不串掉？",
-      "lead": "把文件、指令和对话收进同一个「项目」里，需要隔离时再打开「仅项目记忆」",
-      "html": "<div class=\"p-pair\" style=\"grid-template-columns:1.28fr auto 1fr;gap:18px;align-items:stretch\"><div class=\"p-set is-solid\" data-role=\"tool\" data-reveal=\"0\" style=\"padding:12px 18px 14px\"><h3 style=\"font-size:23px;margin-bottom:8px\">项目（Project）独立空间 <span class=\"p-chip\" data-role=\"ok\" data-reveal=\"1\" style=\"margin-left:8px;font-size:16px\">开启：仅项目记忆</span></h3><div class=\"p-items\" style=\"gap:6px\"><div class=\"p-item\" style=\"font-size:18.5px;padding:5px 12px\"><b>专属指令</b> · 只对这一件事生效的口吻与输出约定</div><div class=\"p-item\" style=\"font-size:18.5px;padding:5px 12px\"><b>项目文件</b> · 背景文档、表格与参考资料集中存放</div><div class=\"p-item is-picked\" style=\"font-size:18.5px;padding:5px 12px\"><b>内部对话</b> · 同项目内多轮聊天可彼此引用上下文</div></div></div><div class=\"p-join\" data-reveal=\"1\"><b style=\"font-size:36px;color:#D9481C\">╫</b><span>记忆<br>隔离墙</span></div><div class=\"p-box is-dashed\" data-role=\"ctx\" data-reveal=\"1\" style=\"padding:14px 18px;display:flex;flex-direction:column;justify-content:center\"><span class=\"p-tag\" data-role=\"ctx\" style=\"align-self:flex-start\">项目外的其他聊天</span><h3 style=\"font-size:23px\">互不串味</h3><p style=\"font-size:18.5px\">外部日常闲聊习惯不带进来，项目内的阶段讨论也不外溢</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:8px;padding:7px 18px;font-size:19.5px\">这是<b>项目内的定向隔离</b>，不是把整个账号的记忆一刀切关掉</div><p class=\"source-note\">结构示意；课上只演示核验过的项，未核验的只留官方说明</p>",
+      "segment": "怎么聊更省事",
+      "title": "每次开新对话，都要重新介绍项目吗？",
+      "label": "每次开新对话，都要重新介绍项目吗？",
+      "lead": "不用。把常用资料和要求放进同一个项目，在里面分开聊",
+      "html": "<div class=\"tips\"><div class=\"tip-path pair\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g></svg><strong>每次都要说一遍</strong><em>自习室预约网站</em>，要做哪些功能？<br><em>自习室预约网站</em>，后端用什么？</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M30 139L23 46Q23 34 34 34H90L108 51H194L197 138Z\" fill=\"#f5c76b\" stroke=\"#a46722\"/>\n<g transform=\"translate(47 -4) scale(0.85)\">\n<g transform=\"rotate(-10 111 88)\" stroke=\"#4986bf\">\n <rect x=\"55\" y=\"25\" width=\"110\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\"/>\n <g transform=\"rotate(12 126 80)\">\n  <rect x=\"72\" y=\"13\" width=\"109\" height=\"135\" rx=\"7\" fill=\"white\"/>\n  <path d=\"M91 37h45\" stroke-width=\"8\"/>\n  <path d=\"M91 60h71m-71 18h52m-52 18h69m-69 18h46\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n </g>\n</g></g>\n<path d=\"M31 142L46 78Q47 70 58 70H213L195 143Q194 151 182 151H41Q30 151 31 142Z\" stroke=\"#a46722\" fill=\"#ffe4a3\"/>\n<path d=\"M71 95h55\" stroke=\"#be812e\" stroke-width=\"6\"/></svg><strong>把需求放进毕业设计项目</strong>老师的要求只放一份<br>分两次聊功能清单和后端框架</div></div><div class=\"tip-note\" data-reveal=\"2\">只想参考项目里的聊天？选「仅项目记忆」，不带入个人记忆和其他对话</div></div>",
       "steps": [
-        "把文件、指令与对话收进项目",
-        "打开「仅项目记忆」立起隔离墙",
-        "定向隔离不等于关掉全部记忆"
+        "找出重复的背景",
+        "让两次讨论共用资料",
+        "限定记忆范围"
       ],
       "script": [
-        "【操作提示｜停留课件 p42 第 1 步，指向左侧项目容器框；不切窗口】\n\n平时聊天一多，最烦的就是两件事的上下文互相串味。在 ChatGPT 应用里，可以把同一件事相关的指令、上传文件和多轮对话全都收进同一个「项目」空间里。",
-        "【操作提示｜推进第 2 步，指向中间隔离墙与右侧日常聊天框；不切窗口】\n\n如果这件事不想带入平时的闲聊习惯，创建或配置项目时打开「仅项目记忆」。立起这道墙之后，项目里面的多轮对话照样能互相引用，但项目外的偏好不会串进来，项目里的内容也不会往外漏。",
-        "【操作提示｜推进第 3 步，指向底部深色条与官方说明链接；讲完进入 p43】\n\n注意分寸：这是项目内的定向隔离，不是把整个账号的记忆全部关掉。如果录制环境尚未核验这一项，就只看官方说明，不预写项目文件清单。再看第二招：想试另一条路时，怎么保住主线？"
+        "【操作提示｜指两处重复的文字】\n\n假设你在做一个自习室预约网站。今天聊功能，明天选后端。每次都要把老师的要求再贴一遍，挺麻烦的。",
+        "【操作提示｜指项目下的两个对话】\n\n把需求和老师的要求放进一个项目。以后在里面开新对话，就能接着用这份资料。",
+        "【操作提示｜展开记忆设置】\n\n比如你以前做商城，用的是另一套框架。不想让那段讨论影响毕业设计，就选仅项目记忆。"
       ],
       "refs": [
         {
           "kind": "live",
           "group": "官方说明",
-          "text": "ChatGPT 中的项目（Projects）",
-          "url": "https://help.openai.com/zh-hans-cn/articles/10169521-projects-in-chatgpt"
+          "text": "项目与记忆",
+          "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
         }
       ],
       "teaching": [],
@@ -59,163 +61,90 @@ window.lesson = {
       "seconds": 90
     },
     {
-      "id": "p43",
-      "segment": "实用技巧",
-      "label": "想另试一条路时，怎样不把主线带跑",
-      "title": "想另试一条路时，怎样不把主线带跑？",
-      "lead": "从一条回复点「在新对话中分支」，主线继续留在原地，新对话用来试另一条思路",
-      "html": "<div class=\"p-flow\" style=\"--n:3;column-gap:36px;row-gap:6px\"><div class=\"p-node\" data-role=\"ink\" data-reveal=\"0\" style=\"grid-column:2;padding:10px 14px\"><span class=\"p-num\">分岔起点</span><h3 style=\"font-size:23px;margin:2px 0 4px\">主线第 3 轮回复</h3><p style=\"font-size:17.5px\">前文结论可用，想额外试另一种方案</p></div><div class=\"p-fork\" style=\"grid-column:1/4;--gap:36px;height:48px\"><div class=\"l\" data-reveal=\"1\"><span>原对话继续</span></div><div class=\"r\" data-reveal=\"1\"><span>在新对话中分支</span></div></div><div class=\"p-node is-row2\" data-role=\"ok\" data-reveal=\"1\" style=\"grid-column:1;padding:10px 14px\"><h3 style=\"font-size:22px;margin:0 0 4px\">主线稳在原地</h3><p style=\"font-size:17.5px\">不被试错指令污染，随时接着往下推</p></div><div class=\"p-node is-row2\" data-role=\"agent\" data-reveal=\"1\" style=\"grid-column:3;padding:10px 14px\"><h3 style=\"font-size:22px;margin:0 0 4px\">新对话独立试探</h3><p style=\"font-size:17.5px\">带齐前文另试一路，走不通直接关掉</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:10px;padding:7px 18px;font-size:19.5px\">呼应 6.3 避坑：与其在无效路径上连续加指令硬推，不如从干净节点分出新对话</div><p class=\"source-note\">只看主线保留与分支独立现象，不预写分出去之后的回答，也不重复讲 6.3 避坑定义</p>",
+      "id": "p42a",
+      "segment": "怎么聊更省事",
+      "title": "怎么给毕业设计创建一个项目？",
+      "label": "怎么给毕业设计创建一个项目？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M30 139L23 46Q23 34 34 34H90L108 51H194L197 138Z\" fill=\"#f5c76b\" stroke=\"#a46722\"/>\n<g transform=\"translate(47 -4) scale(0.85)\">\n<g transform=\"rotate(-10 111 88)\" stroke=\"#4986bf\">\n <rect x=\"55\" y=\"25\" width=\"110\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\"/>\n <g transform=\"rotate(12 126 80)\">\n  <rect x=\"72\" y=\"13\" width=\"109\" height=\"135\" rx=\"7\" fill=\"white\"/>\n  <path d=\"M91 37h45\" stroke-width=\"8\"/>\n  <path d=\"M91 60h71m-71 18h52m-52 18h69m-69 18h46\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n </g>\n</g></g>\n<path d=\"M31 142L46 78Q47 70 58 70H213L195 143Q194 151 182 151H41Q30 151 31 142Z\" stroke=\"#a46722\" fill=\"#ffe4a3\"/>\n<path d=\"M71 95h55\" stroke=\"#be812e\" stroke-width=\"6\"/></svg><div><strong>实操</strong>用自习室预约网站的需求建一个项目，分两次聊功能和后端，看看第二次还要补充哪些背景</div></div></div>",
       "steps": [
-        "选定主线里的一条关键回复",
-        "分出新对话：主线留稳、支线试错",
-        "呼应 6.3：用分支代替原地硬推"
+        "用自习室预约网站的需求建一个项目，分两次聊功能和后端，看看第二次还要补充哪些背景"
       ],
       "script": [
-        "【操作提示｜停留课件 p43 第 1 步，指向顶部第 3 轮主线节点；不切窗口】\n\n聊到第三四轮时，我们常会冒出一个念头：当前主线还算稳，但我想顺便试另一种问法或另一个方案，又怕一追问就把原本干净的上下文带偏了。",
-        "【操作提示｜推进第 2 步，指向左右两条分叉卡片；不切窗口】\n\n这时直接在刚才那条回复下点「在新对话中分支」。左边的原主线原封不动留着；右边拉出一条带好前文的新对话专门用来试错，试不通随手关掉就行。",
-        "【操作提示｜推进第 3 步，指向底部呼应条；讲完进入 p44】\n\n这跟我们在 6.3 讲的防止钻牛角尖是同一个工程直觉：与其在一条走偏的路里连续打补丁硬推，不如回到干净的分岔口另开一支。接下来看桌面端怎么省掉切窗口。"
+        "【操作提示｜停留在课件 p42a，实测后补录】\n\n实操：怎么给毕业设计创建一个项目？"
+      ],
+      "teaching": [],
+      "source": "index.html#p42a",
+      "seconds": 30
+    },
+    {
+      "id": "p43",
+      "segment": "怎么聊更省事",
+      "title": "想试另一种方案，又不想打乱原来的对话，怎么办？",
+      "label": "想试另一种方案，又不想打乱原来的对话，怎么办？",
+      "lead": "从选方案之前的那条回复开一个分支，原对话可以继续用",
+      "html": "<div class=\"tips\">\n     <div class=\"tip-branch\">\n       <div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-10 111 88)\" stroke=\"#4986bf\">\n <rect x=\"55\" y=\"25\" width=\"110\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\"/>\n <g transform=\"rotate(12 126 80)\">\n  <rect x=\"72\" y=\"13\" width=\"109\" height=\"135\" rx=\"7\" fill=\"white\"/>\n  <path d=\"M91 37h45\" stroke-width=\"8\"/>\n  <path d=\"M91 60h71m-71 18h52m-52 18h69m-69 18h46\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n </g>\n</g></svg><strong>先说清需求</strong>学生能约座，也能取消</div>\n       <svg viewBox=\"0 0 210 260\" aria-hidden=\"true\" fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\">\n         <path data-reveal=\"1\" stroke=\"#377ab7\" d=\"M6 130C109 130 64 50 197 56M174 41L199 56 176 69\"/>\n         <path data-reveal=\"2\" stroke=\"#af571a\" d=\"M6 130C107 130 66 216 197 204M174 190L199 204 178 220\"/>\n       </svg>\n       <div class=\"tip-options\">\n         <div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></svg><div><strong>原对话 · Spring Boot</strong>用 Java 写预约接口</div></div>\n         <div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M54 74l28 21-28 21m46 0h50\" stroke=\"#198874\" stroke-width=\"8\"/></svg><div><strong>新分支 · FastAPI</strong>换成 Python 怎么写？</div></div>\n       </div>\n     </div></div>",
+      "steps": [
+        "先确定需求",
+        "保留 Java 方案",
+        "从同一处试 Python"
+      ],
+      "script": [
+        "【操作提示｜指共同需求】\n\n需求定了，学生能约座，也能取消。接下来选后端。",
+        "【操作提示｜展开原对话】\n\n你跟 ChatGPT 聊了半天 Spring Boot，突然想知道，换成 Python 会不会更好写？",
+        "【操作提示｜展开右下方的 FastAPI 分支】\n\n回到刚定完需求的那条回复，在新对话里开个分支，试试 FastAPI。两边从同一份需求出发，原来的方案也留着。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "在新对话中分支",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
       ],
       "teaching": [],
       "source": "index.html#p43",
       "seconds": 90
     },
     {
-      "id": "p44",
-      "segment": "实用技巧",
-      "label": "不切完整窗口，怎样把眼前画面问出去",
-      "title": "不切完整窗口，怎样把眼前画面问出去？",
-      "lead": "桌面端按 Option+Space 打开 Chat Bar，就能直接框选屏幕截图提问",
-      "html": "<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style><div class=\"p-walk\" style=\"grid-template-columns:1.2fr 1fr;gap:24px;align-items:center\"><div class=\"p-page\" data-reveal=\"0\"><div class=\"p-page-bar\"><i></i><i></i><i></i>当前正在阅读的文档或报错窗口（交互示意）</div><div class=\"p-page-body\" style=\"padding:16px 18px;background:#F8F6F0;font-weight:400\"><div style=\"border:2px dashed #0F8A7A;background:#E0F3EF;border-radius:8px;padding:12px 14px;font-size:18.5px;color:#0B6B5F;font-weight:700\">┌ 框选眼前这一块局部画面 ┐<span style=\"display:block;font-size:16px;font-weight:400;margin-top:4px;color:#243042\">不必先切走当前工作窗口，也不用手动存图再上传</span></div><div data-reveal=\"1\" style=\"margin-top:12px;background:#243042;color:#fff;border-radius:999px;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;font-size:18px\"><span><code style=\"background:rgba(255,255,255,.16);padding:2px 8px;border-radius:6px;font-family:var(--p-mono)\">Option + Space</code> 呼出 Chat Bar · 附图直问</span><span style=\"background:#0F8A7A;padding:2px 10px;border-radius:999px;font-size:15px\">发送 ↑</span></div></div></div><ol class=\"p-notes\"><li data-reveal=\"0\"><div><b>快捷键随叫随到</b><small>macOS 默认 <code>Option+Space</code>，Windows 以录制版为准</small></div></li><li class=\"is-ok\" data-reveal=\"1\"><div><b>视线不离开当前屏幕</b><small>不必先切出完整主窗口，顺手把眼前画面问出去</small></div></li><li class=\"is-risk\" data-reveal=\"2\"><div><b>不可用时只留官方说明</b><small>绝不临场改用未证实的替代手势，也不预写回答</small></div></li></ol></div><p class=\"source-note\">桌面浮窗交互结构示意，不是某一次真实运行截图</p>",
+      "id": "p43a",
+      "segment": "怎么聊更省事",
+      "title": "怎么从已有对话中尝试另一种技术方案？",
+      "label": "怎么从已有对话中尝试另一种技术方案？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M48 86H94C139 86 111 38 158 38H191\" stroke=\"#4986bf\" stroke-width=\"5\"/>\n<path d=\"M94 86c45 0 17 48 64 48h33\" stroke=\"#208572\" stroke-width=\"5\"/>\n<circle cx=\"48\" cy=\"86\" r=\"17\" fill=\"#ffe4a3\"/>\n<circle cx=\"190\" cy=\"38\" r=\"16\" fill=\"#d9eaff\"/>\n<circle cx=\"190\" cy=\"134\" r=\"16\" fill=\"#ccefe4\"/></svg><div><strong>实操</strong>从确定预约需求的回复开分支，改聊 FastAPI，再回原对话检查 Spring Boot 方案是否还在</div></div></div>",
       "steps": [
-        "按快捷键呼出桌面 Chat Bar",
-        "直接框选眼前画面发问",
-        "守住核验边界：不可用只留官方说明"
+        "从确定预约需求的回复开分支，改聊 FastAPI，再回原对话检查 Spring Boot 方案是否还在"
       ],
       "script": [
-        "【操作提示｜停留课件 p44 第 1 步，指向左侧局部截图示意与右侧第 1 条；不切窗口】\n\n在电脑上看文档或盯报错时，来回切全屏窗口很容易打断思路。桌面版在 macOS 上默认按 Option 加 Space 就能呼出轻量的 Chat Bar；Windows 上的对应快捷键以录制版本为准。",
-        "【操作提示｜推进第 2 步，指向左侧底部浮窗条与右侧第 2 条；不切窗口】\n\n呼出浮窗后，直接框选眼前屏幕的一块区域就能截图发问，视线不用离开当前正在处理的工作画面。",
-        "【操作提示｜推进第 3 步，指向右侧第 3 条风险提示与底部官方说明；讲完进入 p45】\n\n同样守住诚实边界：如果录制机器没装桌面版或者入口随版本调整了，课上就只留官方说明，绝不临场编造没核验过的替代手势。再看应用里三个入口怎么选。"
-      ],
-      "refs": [
-        {
-          "kind": "live",
-          "group": "官方说明",
-          "text": "How to launch the Chat Bar",
-          "url": "https://help.openai.com/en/articles/9295241-how-to-launch-the-chat-bar"
-        }
+        "【操作提示｜停留在课件 p43a，实测后补录】\n\n实操：怎么从已有对话中尝试另一种技术方案？"
       ],
       "teaching": [],
-      "source": "index.html#p44",
-      "seconds": 90
-    },
-    {
-      "id": "p45",
-      "segment": "实用技巧",
-      "label": "Chat、Work 和 Codex，各适合干什么",
-      "title": "Chat、Work 和 Codex，各适合干什么？",
-      "lead": "问答用 Chat，长任务和成品用 Work，写代码用 Codex；注意把应用里的 Codex 和终端 Codex CLI、Codex App 分开",
-      "html": "<div class=\"p-grid\" style=\"--n:3;gap:16px\"><div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:25px\">Chat</h3><span class=\"p-tag\" data-role=\"us\">日常问答</span></div><p style=\"font-size:19px\">短平快检索、概念追问与头脑风暴</p></div><div class=\"p-box\" data-role=\"ctx\" data-reveal=\"1\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:25px\">Work</h3><span class=\"p-tag\" data-role=\"ctx\">长任务与成品</span></div><p style=\"font-size:19px\">打磨文档、表格与多步材料；<b>只有桌面版 Work 才能用本地文件</b></p></div><div class=\"p-box\" data-role=\"agent\" data-reveal=\"2\" style=\"padding:14px 18px\"><div class=\"p-head\"><h3 style=\"font-size:25px\">Codex</h3><span class=\"p-tag\" data-role=\"agent\">应用内编码</span></div><p style=\"font-size:19px\">ChatGPT 应用里的写代码入口，不是终端 <code>Codex CLI</code></p></div></div><div class=\"p-bar is-light\" data-reveal=\"2\" style=\"margin-top:10px;padding:7px 18px;font-size:19px\">云端与本机别选错；课程可选编码图形界面统一称 <b>Codex App</b>，与 5.5 重叠项不进本节正片</div><p class=\"source-note\">课上只演示核验过的项；不把名称混称为「ChatGPT App」</p>",
-      "steps": [
-        "日常问答用 Chat",
-        "长任务与本机文件认准桌面版 Work",
-        "写代码用 Codex，同时分清三套名字"
-      ],
-      "script": [
-        "【操作提示｜停留课件 p45 第 1 步，指向左侧 Chat 卡片；不切窗口】\n\n打开现在的 ChatGPT 应用，常见有 Chat、Work 和 Codex 三个入口。短平快的日常检索和问答，直接用 Chat。",
-        "【操作提示｜推进第 2 步，指向中间 Work 卡片；不切窗口】\n\n需要整理长文档、表格或打磨多步成品时切到 Work。这里有个很容易踩错的细节：只有桌面版 Work 才能直接处理本地文件，选云端还是选本机一定要看清。",
-        "【操作提示｜推进第 3 步，指向右侧 Codex 卡片与底部提示条；讲完进入 p45a】\n\n写代码则进应用里的 Codex 入口。把它和我们主线用的终端工具 Codex CLI 分清；和 5.5 预留内容有重叠的演示也不重复放进本节。"
-      ],
-      "refs": [
-        {
-          "kind": "live",
-          "group": "官方说明",
-          "text": "ChatGPT Work and Codex",
-          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
-        }
-      ],
-      "teaching": [],
-      "source": "index.html#p45",
-      "seconds": 90
-    },
-    {
-      "id": "p45a",
-      "segment": "实用技巧",
-      "layout": "evidence-scene",
-      "label": "为什么桌面端名字这么容易叫混",
-      "title": "为什么桌面端名字这么容易叫混？",
-      "lead": "打开 OpenAI 官方桌面工作台页面，看清 Projects、Codex 与文档成品怎样合进同一个桌面窗口",
-      "html": "<div class=\"p-shot\" style=\"--shot-h:332px\" data-reveal=\"0\"><div class=\"p-page\"><div class=\"p-page-bar\"><i></i><i></i><i></i>learn.chatgpt.com/codex/app · OpenAI — ChatGPT desktop app</div><a href=\"external/openai-chatgpt-desktop-workspace.png\"><img src=\"external/openai-chatgpt-desktop-workspace.png\" alt=\"OpenAI 官方文档展示 ChatGPT 桌面端在同一工作台整合 Projects、Codex 与文档成品的界面截图\"></a></div><p class=\"p-shot-note\" style=\"font-size:19px\" data-reveal=\"1\">官方桌面端合流了项目、文档与 Codex；课程主线用 Codex CLI，可选界面叫 Codex App</p></div>",
-      "steps": [
-        "看官方桌面工作台的合流界面",
-        "合并之后更要把课程术语叫准"
-      ],
-      "script": [
-        "【操作提示｜停留课件 p45a 第 1 步，指向 OpenAI 官方桌面工作台截图；可点开图片放大】\n\n为什么大家在社区里聊起来经常把名字叫混？看一眼 OpenAI 官方文档里的这张桌面端页面就明白了：现在的桌面工作台已经把左侧的 Projects、中间的 Codex 会话和右侧的文档成品合进了同一个窗口。",
-        "【操作提示｜推进第 2 步，指向图下批注与底部产品页面链接；讲完进入 p46】\n\n产品界面越融合，我们讨论工程问题时越要把名字叫准：课程主线操作和验收一律认终端里的 Codex CLI；提到可选编码图形界面时统一叫 Codex App，不用 ChatGPT App 笼统代指。接着看本节最有趣的一个「坑」。"
-      ],
-      "refs": [
-        {
-          "kind": "live",
-          "group": "产品页面",
-          "text": "OpenAI 官方文档：ChatGPT desktop app",
-          "url": "https://learn.chatgpt.com/codex/app"
-        }
-      ],
-      "teaching": [],
-      "source": "index.html#p45a",
-      "seconds": 60
-    },
-    {
-      "id": "p46",
-      "segment": "实用技巧",
-      "label": "定时任务建在项目里，能读项目文件吗",
-      "title": "定时任务建在项目里，能读项目文件吗？",
-      "lead": "定时任务可以按时间或外部事件触发，但建在项目里的任务访问不到该项目里的文件",
-      "html": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0\"><svg style=\"display:block;max-width:100%;height:auto;max-height:306px\" xmlns=\"http://www.w3.org/2000/svg\" class=\"lesson-diagram\" viewBox=\"0 0 1118 312\" width=\"1118\" height=\"312\"><defs><marker id=\"rd-arrow-scheduled-task-wall\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5B6573\"/></marker></defs><g data-reveal=\"0\"><rect x=\"8\" y=\"20\" width=\"294\" height=\"272\" rx=\"10\" fill=\"#E0F3EF\" stroke=\"#0B6B5F\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"26\" y=\"54\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"22\" font-weight=\"400\" fill=\"#0B6B5F\" text-anchor=\"start\">定时任务的两类触发</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"74\" width=\"258\" height=\"86\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#0B6B5F\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"42\" y=\"104\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">按时间运行</text></g><g data-reveal=\"0\"><text x=\"42\" y=\"134\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16.5\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">每日 / 每周定时自动触发</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"176\" width=\"258\" height=\"94\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#0B6B5F\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"42\" y=\"206\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">按外部事件运行</text></g><g data-reveal=\"0\"><text x=\"42\" y=\"234\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16.5\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">Gmail · Slack · GitHub 等</text></g><g data-reveal=\"0\"><text x=\"42\" y=\"256\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"15\" font-weight=\"400\" fill=\"#0B6B5F\" text-anchor=\"start\">事件源依套餐与版本而定</text></g><g data-reveal=\"1\"><path d=\"M306 152L352 152\" stroke=\"#0B6B5F\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-scheduled-task-wall)\"/></g><g data-reveal=\"1\"><rect x=\"356\" y=\"12\" width=\"754\" height=\"288\" rx=\"10\" fill=\"#F2EDE1\" stroke=\"#6E6043\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"378\" y=\"44\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">同一个「项目（Project）」内部 —— 课堂最容易忽略的限制</text></g><g data-reveal=\"1\"><rect x=\"378\" y=\"64\" width=\"272\" height=\"162\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"514\" y=\"102\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#2A2380\" text-anchor=\"middle\">在项目里建的定时任务</text></g><g data-reveal=\"1\"><text x=\"514\" y=\"138\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"middle\">入口看似挂在该项目下</text></g><g data-reveal=\"1\"><text x=\"514\" y=\"168\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16.5\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"middle\">到点自动启动新运行</text></g><g data-reveal=\"1\"><rect x=\"674\" y=\"58\" width=\"82\" height=\"174\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"715\" y=\"114\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">✕</text></g><g data-reveal=\"1\"><text x=\"715\" y=\"150\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">访问</text></g><g data-reveal=\"1\"><text x=\"715\" y=\"176\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">不到</text></g><g data-reveal=\"1\"><rect x=\"780\" y=\"64\" width=\"308\" height=\"162\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"934\" y=\"102\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"middle\">该项目里存放的文件</text></g><g data-reveal=\"1\"><text x=\"934\" y=\"138\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"17\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"middle\">上传文档 · 表格 · 参考资料</text></g><g data-reveal=\"1\"><text x=\"934\" y=\"170\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">普通项目对话可读，定时任务不可读</text></g><g data-reveal=\"2\"><rect x=\"378\" y=\"240\" width=\"710\" height=\"44\" rx=\"10\" fill=\"#E8EAEE\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"733\" y=\"269\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"middle\">提醒：看起来安排好了 ≠ 够得到材料；别把依赖项目文件的分析交给定时任务盲跑</text></g></svg><p class=\"source-note\">课程自绘：定时任务触发方式与同项目上传文件的访问隔离墙示意</p></div>",
-      "steps": [
-        "按时间或外部事件自动触发",
-        "课堂避坑：读不到同项目里的文件",
-        "安排好了不等于运行时够得到材料"
-      ],
-      "script": [
-        "【操作提示｜停留课件 p46 第 1 步，指向左侧两类触发源；不切窗口】\n\n第五招是定时任务。它可以按每天、每周的固定时间跑，也可以按 Gmail、Slack、GitHub 这类外部事件触发，具体事件源跟账号套餐和版本有关。",
-        "【操作提示｜推进第 2 步，指向右侧项目容器中间的红色隔离墙；不切窗口】\n\n但这里藏着一个特别典型的课堂「坑」：就算你是在某个项目里面新建了这条定时任务，等它到点自动跑起来的时候，它也访问不到这个项目里上传的文件。",
-        "【操作提示｜推进第 3 步，指向右下角提醒条与官方说明链接；讲完进入 p47】\n\n换句话说，入口看起来挂在项目底下，运行时却够不到你以为它能读的材料。凡是依赖项目文档的分析，别交给定时任务盲跑。再看第六招：只想问一句就走怎么办？"
-      ],
-      "refs": [
-        {
-          "kind": "live",
-          "group": "官方说明",
-          "text": "ChatGPT 中的定时任务",
-          "url": "https://help.openai.com/zh-hans-cn/articles/10291617-scheduled-tasks-in-chatgpt"
-        }
-      ],
-      "teaching": [],
-      "source": "index.html#p46",
-      "seconds": 90
+      "source": "index.html#p43a",
+      "seconds": 30
     },
     {
       "id": "p47",
-      "segment": "实用技巧",
-      "label": "只想问完就走，怎样不留痕也不串习惯",
-      "title": "只想问完就走，怎样不留痕也不串习惯？",
-      "lead": "打开临时对话（Temporary Chat）：默认不进历史记录、不用于训练模型，还可以选择不带个性化设置",
-      "html": "<style>@media(max-width:600px){body[data-mode=scroll] .p-walk,body[data-mode=scroll] .p-claim,body[data-mode=scroll] .p-aside{grid-template-columns:minmax(0,1fr)!important}body[data-mode=scroll] .p-walk .p-ln,body[data-mode=scroll] .p-walk .p-ln code{height:auto;min-height:var(--lh,38px);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}}</style><div class=\"p-claim\" style=\"gap:30px;align-items:center\"><div class=\"p-box\" data-role=\"ink\" data-reveal=\"0\" style=\"padding:18px 20px\"><span class=\"p-tag\" data-role=\"ink\">Temporary Chat</span><h3 style=\"font-size:26px;margin:8px 0 8px\">问完即走的单次空白对话</h3><p style=\"font-size:19px;color:var(--p-muted)\">适合做零散格式核对、独立小实验，或不想污染长期记忆的一次性发问</p></div><ul class=\"p-checks\" style=\"gap:9px\"><li data-reveal=\"0\" style=\"padding:9px 15px;font-size:20px\"><div><b>默认不进入历史列表</b><small>关掉即收尾，不混进日常项目会话记录</small></div></li><li data-reveal=\"1\" style=\"padding:9px 15px;font-size:20px\"><div><b>临时状态下不用于改进模型</b><small>适合边界清楚的单次排查与对照提问</small></div></li><li data-reveal=\"2\" style=\"padding:9px 15px;font-size:20px\"><div><b>开始前可选「不带个性化」</b><small>把平时积累的口吻偏好与习惯设定一并摘干净</small></div></li></ul></div><p class=\"source-note\">只看三层隐私与记忆边界，不预写本次临时对话内容</p>",
+      "segment": "怎么聊更省事",
+      "title": "不想让这次提问出现在聊天记录里，怎么办？",
+      "label": "不想让这次提问出现在聊天记录里，怎么办？",
+      "lead": "开一个临时对话，不把它另存为普通对话",
+      "html": "<div class=\"tips\"><div class=\"tip-path sequence\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g>\n<g stroke=\"#9a5e18\" transform=\"rotate(-8 67 122)\">\n <path d=\"M42 112V91a24 24 0 0 1 48 0v21\" stroke-width=\"6\"/>\n <rect x=\"29\" y=\"102\" width=\"73\" height=\"52\" rx=\"8\" fill=\"#ffe19c\"/>\n <path d=\"M66 124v9\" stroke-width=\"8\"/>\n</g></svg><strong>临时问一句</strong>答辩开场白怎么说？<br>用临时对话，不进聊天历史</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 120 85)\" stroke-width=\"6\">\n <path d=\"M49 44h142M49 85h142M49 126h142\" stroke=\"#9eb7cc\"/>\n <circle cx=\"92\" cy=\"44\" r=\"14\" fill=\"#d9eaff\" stroke=\"#4986bf\"/>\n <circle cx=\"160\" cy=\"85\" r=\"14\" fill=\"#ffdf9c\" stroke=\"#a55e24\"/>\n <circle cx=\"116\" cy=\"126\" r=\"14\" fill=\"#d2f5ec\" stroke=\"#238975\"/>\n</g></svg><strong>发送前选偏好</strong>不想沿用平时的设置？<br>有选项时选「不带个性化」</div><span data-reveal=\"2\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#a55e24\" transform=\"rotate(-7 120 83)\">\n <path d=\"M83 133l-12 18m84-18 12 18M119 15v13M110 14h18\" stroke-width=\"6\"/>\n <path d=\"M55 57Q43 11 90 21Zm130 0q12-46-35-36Z\" fill=\"#ffd582\"/>\n <circle cx=\"120\" cy=\"87\" r=\"59\" fill=\"#fff3d8\" stroke-width=\"4\"/>\n <path d=\"M120 39v6m0 84v6M72 87h6m84 0h6\" stroke-width=\"4\"/>\n <path d=\"M120 54v33H92\" stroke-width=\"6\"/>\n</g></svg><strong>历史里看不到</strong>不用于训练模型<br>为安全起见，最多保留 30 天</div></div></div>",
       "steps": [
-        "打开临时对话：默认不进历史",
-        "临时状态下不用于改进模型",
-        "开聊前可选不带个性化"
+        "临时问一次",
+        "选择是否沿用偏好",
+        "区分历史与保留时间"
       ],
       "script": [
-        "【操作提示｜停留课件 p47 第 1 步，指向左侧卡片与右侧第 1 条；不切窗口】\n\n有时候我们只想临时核对一段敏感格式，或者做个干净的单次小实验，不想让它留在左侧长长的历史列表里。这时直接打开 Temporary Chat 临时对话。",
-        "【操作提示｜推进第 2 步，指向右侧第 2 条；不切窗口】\n\n处于临时对话状态时，对话内容默认不进入历史记录，也不会被拿去改进模型。",
-        "【操作提示｜推进第 3 步，指向右侧第 3 条与底部官方说明链接；讲完进入 p48】\n\n开始提问前还可以顺手勾上「不带个性化」，把平时积累的口吻和背景设定也一并摘干净，真正做到问完即走、不留痕迹。最后看一眼手机端怎么看桌面任务。"
+        "【操作提示｜指开场白的例子】\n\n两个技术方案都值得留着。可要是只想临时问一句，答辩第一句话怎么说呢？开个临时对话就行，没另存的话，历史里就看不到它。",
+        "【操作提示｜展开个性化选项】\n\n要是平时习惯让它用英文回答，这一次不想带上这个偏好，可以在发第一条消息前选不带个性化。",
+        "【操作提示｜指出保留时间】\n\n历史里看不到，不代表马上删掉。出于安全考虑，系统仍可能保留副本，最长三十天。"
       ],
       "refs": [
         {
           "kind": "live",
           "group": "官方说明",
-          "text": "Temporary Chat 官方说明",
+          "text": "临时对话",
           "url": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
         }
       ],
@@ -224,42 +153,230 @@ window.lesson = {
       "seconds": 90
     },
     {
-      "id": "p48",
-      "segment": "实用技巧",
-      "label": "手机里接着看桌面任务，和云端同路吗",
-      "title": "手机里接着看桌面任务，和云端同路吗？",
-      "lead": "手机里的 Remote 页可以接着看桌面上的 Codex 任务，但它和云端任务不是同一条通路",
-      "html": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0\"><svg style=\"display:block;max-width:100%;height:auto;max-height:334px\" xmlns=\"http://www.w3.org/2000/svg\" class=\"lesson-diagram\" viewBox=\"0 0 1118 336\" width=\"1118\" height=\"336\"><defs><marker id=\"rd-arrow-mobile-remote-paths\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5B6573\"/></marker></defs><g data-reveal=\"0\"><rect x=\"8\" y=\"12\" width=\"1102\" height=\"128\" rx=\"10\" fill=\"#E3F2E6\" stroke=\"#15803D\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"28\" y=\"42\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#15803D\" text-anchor=\"start\">通路 A：手机 Remote 页 ── 接着看桌面上的 Codex 任务</text></g><g data-reveal=\"0\"><rect x=\"28\" y=\"56\" width=\"356\" height=\"68\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"206\" y=\"85\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"middle\">桌面端 Codex 任务</text></g><g data-reveal=\"0\"><text x=\"206\" y=\"110\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"middle\">正在桌面环境里运行的那条会话</text></g><g data-reveal=\"0\"><path d=\"M390 90L566 90\" stroke=\"#15803D\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-mobile-remote-paths)\"/></g><g data-reveal=\"0\"><text x=\"478\" y=\"78\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#15803D\" text-anchor=\"middle\">同一条通路 · 接着看</text></g><g data-reveal=\"0\"><rect x=\"572\" y=\"56\" width=\"516\" height=\"68\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#15803D\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"830\" y=\"85\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#15803D\" text-anchor=\"middle\">手机 ChatGPT 应用 · Remote 页</text></g><g data-reveal=\"0\"><text x=\"830\" y=\"110\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"middle\">离开电脑桌也能随时看进度，不必守在屏幕前</text></g><g data-reveal=\"1\"><rect x=\"8\" y=\"156\" width=\"1102\" height=\"112\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" stroke-dasharray=\"8 6\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"28\" y=\"185\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"20\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">通路 B：云端任务 ── 另一条独立执行通路（不要和桌面本机混为一谈）</text></g><g data-reveal=\"1\"><rect x=\"28\" y=\"198\" width=\"356\" height=\"54\" rx=\"10\" fill=\"#F2EDE1\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"206\" y=\"231\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#6E6043\" text-anchor=\"middle\">云端托管运行环境</text></g><g data-reveal=\"1\"><rect x=\"416\" y=\"198\" width=\"124\" height=\"54\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"478\" y=\"231\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">≠ 不同通路</text></g><g data-reveal=\"1\"><rect x=\"572\" y=\"198\" width=\"516\" height=\"54\" rx=\"10\" fill=\"#F2EDE1\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"830\" y=\"231\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"middle\">云端任务列表（与桌面本机任务分属两条路）</text></g><g data-reveal=\"2\"><rect x=\"8\" y=\"282\" width=\"1102\" height=\"44\" rx=\"10\" fill=\"#E8EAEE\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"559\" y=\"310\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"middle\">课堂边界：只点明「看的是哪一条任务通路」，不扩展成手机远程编码课；未核验时只留说明</text></g></svg><p class=\"source-note\">课程自绘：手机 Remote 页承接桌面本地任务与云端独立任务通路对照</p></div>",
+      "id": "p47a",
+      "segment": "怎么聊更省事",
+      "title": "怎么开启临时对话？",
+      "label": "怎么开启临时对话？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g>\n<g stroke=\"#9a5e18\" transform=\"rotate(-8 67 122)\">\n <path d=\"M42 112V91a24 24 0 0 1 48 0v21\" stroke-width=\"6\"/>\n <rect x=\"29\" y=\"102\" width=\"73\" height=\"52\" rx=\"8\" fill=\"#ffe19c\"/>\n <path d=\"M66 124v9\" stroke-width=\"8\"/>\n</g></svg><div><strong>实操</strong>临时问一句答辩开场白怎么写，留意发送前有哪些个性化选项，退出后再看聊天历史</div></div></div>",
       "steps": [
-        "通路 A：手机 Remote 页接着看桌面任务",
-        "通路 B：与云端任务分属两条不同通路",
-        "课堂边界：认清通路即可，不做成编码课"
+        "临时问一句答辩开场白怎么写，留意发送前有哪些个性化选项，退出后再看聊天历史"
       ],
       "script": [
-        "【操作提示｜停留课件 p48 第 1 步，指向上排绿色通路 A；不切窗口】\n\n第七招留给离开电脑桌的时候：桌面上正跑着一条 Codex 任务，人走到路上打开手机端 ChatGPT 的 Remote 页，就能顺着同一条通路接着看刚才那条桌面任务的进展。",
-        "【操作提示｜推进第 2 步，指向中排虚线通路 B；不切窗口】\n\n这里只要认准一件事：手机 Remote 页看的是你桌面上那条本机任务，它和云端托管环境里跑的异步任务分属两条完全不同的通路，别把两边混成一回事。",
-        "【操作提示｜推进第 3 步，指向底部课堂边界条；讲完进入 p49】\n\n这一页点到「能接着看哪条路」就够了，不把它展开成手机远程编码课；如果录制版本尚未核验，同样只留说明，不猜界面细节。来做最后一次边界自检。"
+        "【操作提示｜停留在课件 p47a，实测后补录】\n\n实操：怎么开启临时对话？"
+      ],
+      "teaching": [],
+      "source": "index.html#p47a",
+      "seconds": 30
+    },
+    {
+      "id": "p44",
+      "segment": "在电脑上怎么用",
+      "title": "看到报错，怎么快速让 ChatGPT 帮我看看？",
+      "label": "看到报错，怎么快速让 ChatGPT 帮我看看？",
+      "lead": "用桌面快捷输入框附上报错截图，再说清楚刚才做了什么",
+      "html": "<div class=\"tips\"><div class=\"tip-path sequence\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M48 73l13 11-13 11m25 1h29\" stroke-width=\"5\"/>\n<path d=\"M156 65q5-8 10 0l46 76q5 9-5 9h-92q-10 0-5-9Z\" stroke=\"#b45520\" fill=\"#ffdda2\"/>\n<path d=\"M161 94v23m0 16v1\" stroke=\"#ae461d\" stroke-width=\"7\"/></svg><strong>启动网站时报错</strong>Port 8080 is already in use</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(21 12) scale(0.8)\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M48 73l13 11-13 11m25 1h29\" stroke-width=\"5\"/>\n<path d=\"M156 65q5-8 10 0l46 76q5 9-5 9h-92q-10 0-5-9Z\" stroke=\"#b45520\" fill=\"#ffdda2\"/>\n<path d=\"M161 94v23m0 16v1\" stroke=\"#ae461d\" stroke-width=\"7\"/></g>\n<path d=\"M27 49V21h32m119 0h32v28M27 120v28h32m119 0h32v-28\" stroke=\"#138467\" stroke-width=\"6\"/></svg><strong>打开 Chat Bar，附上截图</strong>Mac 版 ChatGPT Classic<br>Option + Space</div><span data-reveal=\"2\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g></svg><strong>检查隐私，再提问</strong>我启动网站时报错，怎么查<br>谁占用了 8080 端口？</div></div></div>",
+      "steps": [
+        "定位报错",
+        "附上相关截图",
+        "补上出错前的动作"
+      ],
+      "script": [
+        "【操作提示｜指报错中的 8080】\n\n回到预约网站。启动时冒出这么一行英文，你想问问怎么回事，没必要把整段报错抄一遍。",
+        "【操作提示｜指截图框下的组合键】\n\n比如在 Mac 的 ChatGPT Classic 里，按住 Option 再按空格，就能调出输入框。附上截图，先看一眼，有没有把密码也截进去。",
+        "【操作提示｜展开示例问题】\n\n图里说的是端口被占了。再补一句你是在启动网站，想查哪个程序占了这个端口，它就知道你卡在哪儿了。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "Mac Classic 快捷提问",
+          "url": "https://help.openai.com/en/articles/9295241-how-to-launch-the-chat-bar"
+        }
+      ],
+      "teaching": [],
+      "source": "index.html#p44",
+      "seconds": 90
+    },
+    {
+      "id": "p44a",
+      "segment": "在电脑上怎么用",
+      "title": "怎么截取报错画面并直接提问？",
+      "label": "怎么截取报错画面并直接提问？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(21 12) scale(0.8)\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M48 73l13 11-13 11m25 1h29\" stroke-width=\"5\"/>\n<path d=\"M156 65q5-8 10 0l46 76q5 9-5 9h-92q-10 0-5-9Z\" stroke=\"#b45520\" fill=\"#ffdda2\"/>\n<path d=\"M161 94v23m0 16v1\" stroke=\"#ae461d\" stroke-width=\"7\"/></g>\n<path d=\"M27 49V21h32m119 0h32v28M27 120v28h32m119 0h32v-28\" stroke=\"#138467\" stroke-width=\"6\"/></svg><div><strong>实操</strong>用一条不含私人信息的启动报错，演示当前桌面版怎样附图提问，看看回答建议先查什么</div></div></div>",
+      "steps": [
+        "用一条不含私人信息的启动报错，演示当前桌面版怎样附图提问，看看回答建议先查什么"
+      ],
+      "script": [
+        "【操作提示｜停留在课件 p44a，实测后补录】\n\n实操：怎么截取报错画面并直接提问？"
+      ],
+      "teaching": [],
+      "source": "index.html#p44a",
+      "seconds": 30
+    },
+    {
+      "id": "p45",
+      "segment": "在电脑上怎么用",
+      "title": "Chat、Work 和 Codex，该用哪一个？",
+      "label": "Chat、Work 和 Codex，该用哪一个？",
+      "lead": "问原因用 Chat，做报告用 Work，要动项目代码就用 Codex",
+      "html": "<div class=\"tips\"><div class=\"tip-path choices\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g></svg><strong>Chat · 问原因</strong>为什么网站没启动？</div><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-10 111 88)\" stroke=\"#4986bf\">\n <rect x=\"55\" y=\"25\" width=\"110\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\"/>\n <g transform=\"rotate(12 126 80)\">\n  <rect x=\"72\" y=\"13\" width=\"109\" height=\"135\" rx=\"7\" fill=\"white\"/>\n  <path d=\"M91 37h45\" stroke-width=\"8\"/>\n  <path d=\"M91 60h71m-71 18h52m-52 18h69m-69 18h46\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n </g>\n</g>\n<g transform=\"rotate(8 160 110)\">\n <rect x=\"117\" y=\"73\" width=\"94\" height=\"78\" rx=\"6\" fill=\"#edfbf4\" stroke=\"#218775\"/>\n <path d=\"M139 132v-18m23 18V98m23 34V88\" stroke=\"#218775\" stroke-width=\"12\"/>\n</g></svg><strong>Work · 做报告</strong>把排查过程整理成答辩材料</div><div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></svg><strong>Codex · 改代码</strong>让网站启动时能指定端口</div></div><div class=\"tip-note\" data-reveal=\"1\">要让 Work 直接读电脑里的文件，需在支持本地操作的桌面版授权</div></div>",
+      "steps": [
+        "理解原因",
+        "整理成品",
+        "修改项目"
+      ],
+      "script": [
+        "【操作提示｜指左侧 Chat】\n\n同一个报错，你想要的结果不同，选的工具也不同。只想弄懂这行英文，用 Chat 就够了。",
+        "【操作提示｜展开报告和文件权限】\n\n要把排查过程写进答辩报告，可以交给 Work。要它直接读电脑里的材料，还得在支持这项功能的桌面版里授权。",
+        "【操作提示｜指右侧 Codex】\n\n要是希望下次启动时能自己选端口，这就得改代码了。把示例项目交给 Codex，改完再试一次。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "Chat、Work 和 Codex",
+          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        }
+      ],
+      "teaching": [],
+      "source": "index.html#p45",
+      "seconds": 90
+    },
+    {
+      "id": "p45b",
+      "segment": "在电脑上怎么用",
+      "title": "三个入口分别怎么用？",
+      "label": "三个入口分别怎么用？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></svg><div><strong>实操</strong>围绕同一个端口冲突，分别尝试解释原因、整理排查报告和修改示例项目，比较三次得到的内容</div></div></div>",
+      "steps": [
+        "围绕同一个端口冲突，分别尝试解释原因、整理排查报告和修改示例项目，比较三次得到的内容"
+      ],
+      "script": [
+        "【操作提示｜停留在课件 p45b，实测后补录】\n\n实操：三个入口分别怎么用？"
+      ],
+      "teaching": [],
+      "source": "index.html#p45b",
+      "seconds": 30
+    },
+    {
+      "id": "p46",
+      "segment": "离开电脑怎么办",
+      "title": "每天都要做的事，能让 ChatGPT 自动完成吗？",
+      "label": "每天都要做的事，能让 ChatGPT 自动完成吗？",
+      "lead": "可以。把要做的事和重复时间说清楚，设成定时任务",
+      "html": "<div class=\"tips\">\n     <div class=\"tip-schedule\">\n       <div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#a55e24\" transform=\"rotate(-7 120 83)\">\n <path d=\"M83 133l-12 18m84-18 12 18M119 15v13M110 14h18\" stroke-width=\"6\"/>\n <path d=\"M55 57Q43 11 90 21Zm130 0q12-46-35-36Z\" fill=\"#ffd582\"/>\n <circle cx=\"120\" cy=\"87\" r=\"59\" fill=\"#fff3d8\" stroke-width=\"4\"/>\n <path d=\"M120 39v6m0 84v6M72 87h6m84 0h6\" stroke-width=\"4\"/>\n <path d=\"M120 54v33H92\" stroke-width=\"6\"/>\n</g></svg><strong>每天早上 9 点</strong>整理昨天的 AI 编程新闻，附原文链接</div>\n       <div class=\"tip-days\" data-reveal=\"1\">\n         <div><strong>周一</strong>看周日新闻</div>\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg>\n         <div><strong>周二</strong>看周一新闻</div>\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg>\n         <div><strong>周三</strong>看周二新闻</div>\n       </div>\n     </div><div class=\"tip-note\" data-reveal=\"2\">换成每天总结毕业设计文档呢？即使任务建在项目里，也读不到项目里上传的文件</div></div>",
+      "steps": [
+        "说清时间和内容",
+        "看每天对应哪天的新闻",
+        "检查任务能否读到资料"
+      ],
+      "script": [
+        "【操作提示｜指时间和新闻范围】\n\n刚才的报告做一次就行。有件事我每天都想做，早上看看昨天出了哪些 AI 编程新闻。怎样才能不用天天问？",
+        "【操作提示｜沿时间轴指到周二】\n\n把它设成定时任务。比如周二早上九点，要整理的是周一的新闻。加上原文链接，方便自己核对。",
+        "【操作提示｜指毕业设计文档】\n\n那每天总结毕业设计文档行不行？这里有个限制。哪怕在项目里建任务，它也读不到你上传到这个项目的文件。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "定时任务",
+          "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+        }
+      ],
+      "teaching": [],
+      "source": "index.html#p46",
+      "seconds": 90
+    },
+    {
+      "id": "p46a",
+      "segment": "离开电脑怎么办",
+      "title": "怎么让 ChatGPT 每天早上帮我整理新闻？",
+      "label": "怎么让 ChatGPT 每天早上帮我整理新闻？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#a55e24\" transform=\"rotate(-7 120 83)\">\n <path d=\"M83 133l-12 18m84-18 12 18M119 15v13M110 14h18\" stroke-width=\"6\"/>\n <path d=\"M55 57Q43 11 90 21Zm130 0q12-46-35-36Z\" fill=\"#ffd582\"/>\n <circle cx=\"120\" cy=\"87\" r=\"59\" fill=\"#fff3d8\" stroke-width=\"4\"/>\n <path d=\"M120 39v6m0 84v6M72 87h6m84 0h6\" stroke-width=\"4\"/>\n <path d=\"M120 54v33H92\" stroke-width=\"6\"/>\n</g></svg><div><strong>实操</strong>安排每天早上 9 点整理前一天的 AI 编程新闻，核对重复时间，再检查收到的新闻日期和原文链接</div></div></div>",
+      "steps": [
+        "安排每天早上 9 点整理前一天的 AI 编程新闻，核对重复时间，再检查收到的新闻日期和原文链接"
+      ],
+      "script": [
+        "【操作提示｜停留在课件 p46a，实测后补录】\n\n实操：怎么让 ChatGPT 每天早上帮我整理新闻？"
+      ],
+      "teaching": [],
+      "source": "index.html#p46a",
+      "seconds": 30
+    },
+    {
+      "id": "p48",
+      "segment": "离开电脑怎么办",
+      "title": "电脑上的任务还没跑完，出门后怎么看进度？",
+      "label": "电脑上的任务还没跑完，出门后怎么看进度？",
+      "lead": "在手机 ChatGPT 的 Remote 里，查看支持远程访问的桌面 Codex 任务",
+      "html": "<div class=\"tips\"><div class=\"tip-path pair\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(12 -9) scale(0.9)\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></g>\n<path d=\"M106 123l-6 22h41l-7-22M82 146h76\" fill=\"#d2e4f0\" stroke-width=\"4\"/></svg><strong>任务在电脑上跑</strong>桌面 Codex 正在改预约网站</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(8 120 84)\">\n <rect x=\"76\" y=\"9\" width=\"88\" height=\"151\" rx=\"14\" fill=\"#fff\"/>\n <path d=\"M104 20h32M109 149h22\" stroke-width=\"5\"/>\n <rect x=\"87\" y=\"40\" width=\"66\" height=\"41\" rx=\"5\" fill=\"#d9eaff\" stroke=\"#5284bd\"/>\n <path d=\"M97 54h36m-36 12h23\" stroke=\"#5284bd\" stroke-width=\"4\"/>\n <path d=\"M91 101h57\" stroke=\"#cbe5db\" stroke-width=\"9\"/>\n <path d=\"M91 101h33\" stroke=\"#218775\" stroke-width=\"9\"/>\n</g>\n<path d=\"M180 35q14 7 14 23m-9-38q24 10 25 39\" stroke=\"#bf651a\" stroke-width=\"5\"/></svg><strong>进度在手机上看</strong>在 ChatGPT 的 Remote 里找同一条任务</div></div><div class=\"tip-note\" data-reveal=\"2\">只适用于支持远程访问的桌面任务。手机查看不会把任务搬到云端</div></div>",
+      "steps": [
+        "找到电脑上的任务",
+        "在手机上查看同一项",
+        "区分云端执行"
+      ],
+      "script": [
+        "【操作提示｜指电脑上的任务】\n\n定时任务可以到点再开始。还有一种情况，电脑上的 Codex 已经在改代码了，你却得出门。",
+        "【操作提示｜展开手机 Remote】\n\n如果这条桌面任务支持远程访问，连好以后，就能从手机 ChatGPT 的 Remote 里看它做到哪儿了。",
+        "【操作提示｜指图下方的云端说明】\n\n变的是你看进度的地方。活儿还在原来那台电脑上跑，云端任务才是在云端跑。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "手机上的 Remote",
+          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        }
       ],
       "teaching": [],
       "source": "index.html#p48",
       "seconds": 90
     },
     {
-      "id": "p49",
-      "segment": "小结与自检",
-      "label": "产品边界自检：下面哪种说法是对的",
-      "title": "产品边界自检：下面哪种说法是对的？",
-      "lead": "做一道产品与名称边界自检，分清 ChatGPT 应用和 Codex App",
-      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先比较两种说法，自己选定再往下看</span><div class=\"p-quiz\" style=\"margin-top:12px\"><div class=\"p-q\" data-role=\"gate\"><div class=\"p-say\">说法 A：ChatGPT 应用和课程里的 Codex App 是同一个东西，平时混着叫也没关系</div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 名称混用</span><div style=\"margin-top:8px;font-size:19px;color:#A8350F\" data-reveal=\"1\">不要用「ChatGPT App」代指 Codex App；未核验的能力也不能说成已经会用</div></div><div class=\"p-q\" data-role=\"ok\"><div class=\"p-say\">说法 B：ChatGPT 应用指网页、桌面和手机端产品；Codex App 指课程可选编码图形界面，名字与边界都要分开</div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 边界清楚</span><div style=\"margin-top:8px;font-size:19px;color:#11652F\" data-reveal=\"2\">分清终端主入口、可选编码图形界面与日常应用入口，选工具才不踩空</div></div></div><p class=\"source-note\">产品与名称边界自检</p>",
+      "id": "p48a",
+      "segment": "离开电脑怎么办",
+      "title": "怎么用手机查看电脑上的任务？",
+      "label": "怎么用手机查看电脑上的任务？",
+      "lead": "实操示例",
+      "html": "<div class=\"tips\"><div class=\"practice\" data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(8 120 84)\">\n <rect x=\"76\" y=\"9\" width=\"88\" height=\"151\" rx=\"14\" fill=\"#fff\"/>\n <path d=\"M104 20h32M109 149h22\" stroke-width=\"5\"/>\n <rect x=\"87\" y=\"40\" width=\"66\" height=\"41\" rx=\"5\" fill=\"#d9eaff\" stroke=\"#5284bd\"/>\n <path d=\"M97 54h36m-36 12h23\" stroke=\"#5284bd\" stroke-width=\"4\"/>\n <path d=\"M91 101h57\" stroke=\"#cbe5db\" stroke-width=\"9\"/>\n <path d=\"M91 101h33\" stroke=\"#218775\" stroke-width=\"9\"/>\n</g>\n<path d=\"M180 35q14 7 14 23m-9-38q24 10 25 39\" stroke=\"#bf651a\" stroke-width=\"5\"/></svg><div><strong>实操</strong>选一条支持远程访问的桌面 Codex 任务，在手机上找同一条，对照任务名称和最近一次进展</div></div></div>",
       "steps": [
-        "暂停比较两种说法",
-        "说法 A：名称混用",
-        "说法 B：边界清楚"
+        "选一条支持远程访问的桌面 Codex 任务，在手机上找同一条，对照任务名称和最近一次进展"
       ],
       "script": [
-        "【操作提示｜停留课件 p49 第 1 步，指向暂停徽章与两张说法卡；停顿数秒；不切窗口】\n\n离开本章前停下来判断一下：下面关于产品名称和能力边界的 A、B 两种说法，哪一种是对的？",
-        "【操作提示｜推进第 2 步，揭示说法 A 红色印章；不切窗口】\n\n说法 A 认为 ChatGPT 应用和课程里的 Codex App 是一码事，随便混着叫就行。这样不对：名字混掉之后，连到底是在网页提问、桌面改本地文件还是终端跑验收都说不清了；没核验过的能力更不能讲成已经会用。",
-        "【操作提示｜推进第 3 步，揭示说法 B 绿色印章；讲完进入 p50】\n\n说法 B 把网页、桌面和手机上的 ChatGPT 应用，与课程里可选的编码图形界面 Codex App 明确分开。名字清、边界清，用工具才不会踩空。"
+        "【操作提示｜停留在课件 p48a，实测后补录】\n\n实操：怎么用手机查看电脑上的任务？"
+      ],
+      "teaching": [],
+      "source": "index.html#p48a",
+      "seconds": 30
+    },
+    {
+      "id": "p49",
+      "segment": "回顾",
+      "title": "ChatGPT 和 Codex 到底有什么区别？",
+      "label": "ChatGPT 和 Codex 到底有什么区别？",
+      "lead": "ChatGPT 可以做很多事，Codex 专门帮你写代码，也能在 ChatGPT 里用",
+      "html": "<div class=\"tips\"><div class=\"tip-split\"><div class=\"p-shot\" style=\"--shot-h:270px\" data-reveal=\"0\"><div class=\"p-page\"><div class=\"p-page-bar\"><i></i><i></i><i></i>OpenAI · ChatGPT 桌面版</div><a href=\"external/openai-chatgpt-desktop-workspace.png\"><img src=\"external/openai-chatgpt-desktop-workspace.png\" alt=\"官方示例：ChatGPT 桌面窗口中的 Codex 会话\"></a></div></div>\n     <div class=\"tip-names\">\n       <div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-5 104 70)\" stroke=\"#4b80b9\">\n <path fill=\"#e0edff\" d=\"M41 22h111q13 0 13 13v48q0 13-13 13H84l-26 20 4-20H41q-13 0-13-13V35q0-13 13-13Z\"/>\n <path stroke-width=\"6\" d=\"M50 46h86M50 64h59\"/>\n</g>\n<g transform=\"rotate(5 165 110)\" stroke=\"#208572\">\n <path fill=\"#e5f8ef\" d=\"M114 72h85q13 0 13 13v38q0 12-13 12h-10l4 18-28-18h-51q-13 0-13-12V85q0-13 13-13Z\"/>\n <path stroke-width=\"10\" d=\"M132 105h1m22 0h1m22 0h1\"/>\n</g></svg><div><strong>ChatGPT</strong>问问题、整理资料，也能用 Codex</div></div>\n       <div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></svg><div><strong>Codex App</strong>课里说的 Codex 图形界面</div></div>\n       <div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M54 74l28 21-28 21m46 0h50\" stroke=\"#198874\" stroke-width=\"8\"/></svg><div><strong>Codex CLI</strong>前面几节在终端里用的工具</div></div>\n     </div></div>\n     </div>",
+      "steps": [
+        "看桌面窗口里的 Codex",
+        "区分图形界面",
+        "认出终端里的工具"
+      ],
+      "script": [
+        "【操作提示｜指官方截图中的 Codex】\n\n为什么打开的是 ChatGPT，看到的却是 Codex？看这张官方示例，ChatGPT 里也能用专门写代码的 Codex。",
+        "【操作提示｜指 Codex App】\n\n课里说的 Codex App，指的是用图形界面操作 Codex。说自己用了 ChatGPT，还听不出是在问问题，还是在改代码。",
+        "【操作提示｜揭示终端工具名】\n\n回想一下，前面几节我们是在哪儿给 Codex 下指令的？是在终端里，用的是 Codex CLI。"
+      ],
+      "refs": [
+        {
+          "kind": "live",
+          "group": "官方说明",
+          "text": "ChatGPT 与 Codex",
+          "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        }
       ],
       "teaching": [],
       "source": "index.html#p49",
@@ -267,20 +384,20 @@ window.lesson = {
     },
     {
       "id": "p50",
-      "segment": "小结与自检",
-      "label": "带着什么离开第 6 章",
-      "title": "带着什么离开第 6 章？",
-      "lead": "第 6 章的 JSON Diff 成果定格在 6.4 的 CR-01 与人工验收；第 7 章会从 dependency-cruiser 独立仓库重新开始",
-      "html": "<div class=\"p-sketch\"><div class=\"p-ribbon\" data-reveal=\"0\">第 6 章收官 · 社区 SDD 跑通闭环，应用招数看清边界</div><div data-reveal=\"0\"><h3 style=\"text-align:center\">6.5 带走的</h3><div class=\"p-star\" style=\"width:224px;font-size:21px\">看懂七招的<br>隔离墙与通路边界<br>不必今天全配齐</div></div><div data-reveal=\"1\"><h3>本章项目定格在 6.4</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\" style=\"font-size:21px\">完成 CR-01 的 JSON Diff</li><li class=\"is-pass\" style=\"font-size:21px\">失败与通过记录 + 真人 UAT</li><li class=\"is-pass\" style=\"font-size:21px\">不把 <code>.planning/</code> 带去第 7 章</li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一章</h3><div class=\"p-box\" data-role=\"us\"><h3>第 7 章 · 项目的 Harness</h3><p>从 dependency-cruiser 独立仓库冷启动，建立可复用的上下文与检查入口</p></div></div></div>",
+      "segment": "回顾",
+      "title": "第六章，我们学会了什么？",
+      "label": "第六章，我们学会了什么？",
+      "lead": "把写好的要求交给 Codex，按步骤改代码，再用测试和人工验收检查结果",
+      "html": "<div class=\"tips\"><div class=\"tip-path sequence\"><div data-reveal=\"0\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(-10 111 88)\" stroke=\"#4986bf\">\n <rect x=\"55\" y=\"25\" width=\"110\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\"/>\n <g transform=\"rotate(12 126 80)\">\n  <rect x=\"72\" y=\"13\" width=\"109\" height=\"135\" rx=\"7\" fill=\"white\"/>\n  <path d=\"M91 37h45\" stroke-width=\"8\"/>\n  <path d=\"M91 60h71m-71 18h52m-52 18h69m-69 18h46\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n </g>\n</g></svg><strong>先看要求</strong>找出 JSON Diff 的规则<br>这次要改哪一条？</div><span data-reveal=\"1\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"1\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g transform=\"rotate(7 120 88)\" stroke=\"#218775\">\n <rect x=\"62\" y=\"20\" width=\"116\" height=\"132\" rx=\"9\" fill=\"#effbf6\"/>\n <rect x=\"94\" y=\"12\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#218775\"/>\n <path d=\"M79 55l6 6 12-15M79 87l6 6 12-15M79 119l6 6 12-15\" stroke-width=\"5\"/>\n <path d=\"M111 55h46m-46 32h39m-39 32h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n</g></svg><strong>再看做法</strong>用 GSD 安排步骤<br>改之前先核对计划</div><span data-reveal=\"2\">\n<svg class=\"tip-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\" fill=\"none\"\n stroke=\"#af571a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n <path d=\"M5 32Q56 1 111 29M92 10L112 29 85 37\"/>\n</svg></span><div data-reveal=\"2\"><svg class=\"tip-art\" viewBox=\"0 0 240 170\" aria-hidden=\"true\" fill=\"none\" stroke=\"#354d67\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(12 -9) scale(0.9)\">\n<rect x=\"22\" y=\"22\" width=\"192\" height=\"124\" rx=\"9\" fill=\"white\"/>\n<path d=\"M23 48h190M40 35h.5m13 0h.5m13 0h.5\" stroke-width=\"5\"/>\n<path d=\"M46 71h28m-8 21h53m-73 22h21\" stroke=\"#9267b3\" stroke-width=\"7\"/>\n<path d=\"M88 71h69m-76 43h31\" stroke=\"#3587b7\" stroke-width=\"7\"/>\n<path d=\"M132 92h48m-53 22h33\" stroke=\"#198874\" stroke-width=\"7\"/></g>\n<path d=\"M106 123l-6 22h41l-7-22M82 146h76\" fill=\"#d2e4f0\" stroke-width=\"4\"/></svg><strong>最后看结果</strong>跑测试，再亲手试<br>新规则和老功能都要查</div></div><div class=\"tip-note\" data-reveal=\"2\">第七章 · 换个陌生的项目，怎么让 Codex 知道该看哪些文件、做哪些检查？</div></div>",
       "steps": [
-        "看清边界带走招数",
-        "本章项目定格在 6.4",
-        "第 7 章独立仓库冷启动"
+        "找到规则",
+        "检查计划",
+        "核对行为并引出下一章"
       ],
       "script": [
-        "【操作提示｜停留课件 p50 第 1 步，指向顶部缎带与左侧星标；不切窗口】\n\n到这里，第 6 章就全部讲完了。6.5 这些日常招数只要看懂各自的隔离墙和通路边界就能带走，完全不必今天把所有开关都配齐。",
-        "【操作提示｜推进第 2 步，指向中间本章项目定格清单；不切窗口】\n\n回顾整章主线：我们认清了 SDD 与社区框架 GSD 的关系，把已有五层规范单向接进工作流，先做人工流程验收，再用失败测试先行与真人 UAT 完成了 CR-01。JSON Crack JSON Diff 项目就在 6.4 圆满定格。",
-        "【操作提示｜推进第 3 步，指向右侧第 7 章预告卡】\n\n下一章我们将跨入课程第四层能力 Harness，从 dependency-cruiser 的独立仓库冷启动，亲手为项目搭建可复用的上下文与检查门禁。第 7 章见。"
+        "【操作提示｜指 JSON Diff】\n\n回到第六章的 JSON Diff。要改一条规则，先找出原来的要求，弄清哪些行为得跟着变，哪些得保留。",
+        "【操作提示｜展开 GSD】\n\n再让 GSD 把工作排出顺序。动手前先看计划，检查它有没有漏掉原来的要求。",
+        "【操作提示｜指测试和人工验收，再指下一章】\n\n改完跑测试，还要自己打开页面试一遍。可要是明天换个陌生的项目，Codex 怎么知道该读哪些文件、跑哪些检查？下一章，我们就从这里开始。"
       ],
       "teaching": [],
       "source": "index.html#p50",
@@ -289,15 +406,23 @@ window.lesson = {
   ],
   "segments": [
     {
-      "label": "开篇",
-      "seconds": 60
+      "label": "七个日常问题",
+      "seconds": 90
     },
     {
-      "label": "实用技巧",
-      "seconds": 690
+      "label": "怎么聊更省事",
+      "seconds": 360
     },
     {
-      "label": "小结与自检",
+      "label": "在电脑上怎么用",
+      "seconds": 240
+    },
+    {
+      "label": "离开电脑怎么办",
+      "seconds": 240
+    },
+    {
+      "label": "回顾",
       "seconds": 180
     }
   ]
