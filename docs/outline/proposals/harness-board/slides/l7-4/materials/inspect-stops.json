@@ -1,0 +1,12 @@
+[
+  {"id":"d12-question","label":"D12 · 原问题","sample":"D12"},
+  {"id":"d12-recall","label":"D12 · 召回结果","sample":"D12","stage":"recall","part":"output"},
+  {"id":"d12-judgments","label":"D12 · 第一批任务判断","sample":"D12","stage":"task_judgments","part":"output"},
+  {"id":"d12-query","label":"D12 · 排名结果","sample":"D12","stage":"query_sql","part":"output"},
+  {"id":"d33-question","label":"D33 · 原问题","sample":"D33"},
+  {"id":"d33-skip","label":"D33 · 跳过任务召回","sample":"D33","stage":"prepare_skipped","part":"output"},
+  {"id":"d33-query","label":"D33 · 排名结果","sample":"D33","stage":"query_sql","part":"output"},
+  {"id":"d32-question","label":"D32 · 原问题","sample":"D32"},
+  {"id":"d32-route","label":"D32 · 范围分流","sample":"D32","stage":"route_irrelevant","part":"output"},
+  {"id":"d32-answer","label":"D32 · 回答原文","sample":"D32","stage":"answer","part":"output"}
+]

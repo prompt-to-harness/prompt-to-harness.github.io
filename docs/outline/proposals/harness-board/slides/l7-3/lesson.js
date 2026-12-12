@@ -8,13 +8,13 @@ window.lesson = {
       "id": "ppreview",
       "segment": "成品预览",
       "title": "检索助手的回答和依据",
-      "lead": "先看一次真实检索。成品给出数据集名单和来源，并保留这次检索的任务原文与 SQL。",
-      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">运行记录保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\" data-r5-preview>打开本地成品网页 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">回放这次检索 ↗</a></div><p role=\"status\" data-r5-status hidden></p></div>",
+      "lead": "成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。",
+      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">运行记录保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\" data-r5-preview>打开本地成品网页 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">回放这次检索（旧快照）↗</a></div><p role=\"status\" data-r5-status hidden></p></div>",
       "steps": [
         "最终成品预览"
       ],
       "script": [
-        "【定位｜PPT 第 1 页：检索助手成品预览】\n\n上一节我们看完了需求和 SQLite 数据库，也分清了 Workflow 和 Agent 的差别。\n这一节我们正式动手把检索助手做出来。\n先看一眼成品。\n\n【定位｜产品页 · 叠毛巾回放（提问、结果表与右侧查询记录）｜materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output】\n\n比如我想训练一个叠毛巾的策略，还要求数据是 30 帧。\n我在这里问一句，就能看到符合这两个条件的数据集名单，可以点进去看来源，也可以按帧率、摄像头和许可证比较这些数据。\n右边还能看到这次用了哪条查询、找到了哪些任务原文。\n等会儿看架构的时候，我们就能对上这些步骤是从哪里来的。"
+        "【定位｜PPT 第 1 页：检索助手成品预览】\n\n上一节我们看完了需求和 SQLite 数据库，也分清了 Workflow 和 Agent 的差别。\n这一节我们正式动手把检索助手做出来。\n先看一眼成品。这是用旧快照保存的真实回放，跟做时用上一节刚自建的数据库。\n\n【定位｜产品页 · 叠毛巾回放（提问、结果表与右侧查询记录）｜materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output】\n\n比如我想训练一个叠毛巾的策略，还要求数据是 30 帧。\n我在这里问一句，就能看到符合这两个条件的数据集名单，可以点进去看来源，也可以按帧率、摄像头和许可证比较这些数据。\n右边还能看到这次用了哪条查询、找到了哪些任务原文。\n等会儿看架构的时候，我们就能对上这些步骤是从哪里来的。"
       ],
       "teaching": [],
       "source": "index.html#ppreview",
@@ -190,7 +190,7 @@ window.lesson = {
         "定方案与做第一版实操经验"
       ],
       "script": [
-        "【定位｜PPT 第 13 页：定方案与做第一版的实操经验】\n\n开头我们把做 Workflow 产品分成三步，这一节走完了前两步。\n这里总结几条可以直接用到自己项目里的实操经验。\n\n第一步是定方案，人审 SPEC 时重点看三件事。\n第一，先定产品边界：哪些问题能答、哪些拒答、数据不全怎么处理。\n比如用户问 LeRobot 怎么安装，理解阶段直接分流拒答；同时问排名和文件大小，先给查得到的名单，再说明缺少大小字段。\n\n第二，审分工与交接：代码和模型各做什么，每一步给模型的上下文够不够，输出格式能不能让下一步直接接。\n比如语义判断交给模型，去重和统计交给代码；上百万行任务表不能全塞给模型，要先缩小范围、召回相关原文再判断；下游要按 JSON 字段分流，字段名和取值范围就要定清楚。\n\n第三，审安全限制、失败处理和日志。\n模型写的 SQL 必须限制为只读，并加上超时和取数上限；纠错和重试提前设好次数上限，遇到超时或限流，要明确在哪一步停止、怎么告诉用户还有哪些没查完；每一步保留输入、输出和耗时日志，出问题才能定位。\n\n第二步是做第一版，并且快速做验证。。\n用本地单元测试把代码负责的规则测完，比如 SQL 只读校验和纠错次数上限。\n确认代码逻辑没问题后，再接真实模型，选几道覆盖不同分支和边界的典型题跑通。\n\n【定位｜产品页 · 下载量前三回放（跳过记录与末尾任务召回说明）｜materials/practice-replay.html#case=p3-20261104-rank&event=2&tab=output】\n\n不过，典型题跑通只说明主流程按方案实现了，单靠审文档和跑几道题，还是会漏掉一些实际运行中的问题。\n比如刚才“下载量前三”这道题，结果名单是对的，但回答结尾却带了一句任务召回的限制说明。\n看运行记录，这条请求明明跳过了任务准备，这句话就不该出现。\n类似的问题还有多少，又是从哪一步带进来的？\n下一节我们进入第三步「评测与迭代」，用批量评测跑一组题，顺着评测报告和运行记录，把问题逐个找出来、改完再测。"
+        "【定位｜PPT 第 13 页：定方案与做第一版的实操经验】\n\n开头我们把做 Workflow 产品分成三步，这一节走完了前两步。\n这里总结几条可以直接用到自己项目里的实操经验。\n\n第一步是定方案，审方案时重点看三件事。\n第一，先定产品边界：哪些问题能答、哪些拒答、数据不全怎么处理。\n比如用户问 LeRobot 怎么安装，理解阶段直接分流拒答；同时问排名和文件大小，先给查得到的名单，再说明缺少大小字段。\n\n第二，审分工与交接：代码和模型各做什么，每一步给模型的上下文够不够，输出格式能不能让下一步直接接。\n比如语义判断交给模型，去重和统计交给代码；上百万行任务表不能全塞给模型，要先缩小范围、召回相关原文再判断；下游要按 JSON 字段分流，字段名和取值范围就要定清楚。\n\n第三，审安全限制、失败处理和日志。\n模型写的 SQL 必须限制为只读，并加上超时和取数上限；纠错和重试提前设好次数上限，遇到超时或限流，要明确在哪一步停止、怎么告诉用户还有哪些没查完；每一步保留输入、输出和耗时日志，出问题才能定位。\n\n确定大的方案后，不需要等到方案。\n用本地单元测试把代码负责的规则测完，比如 SQL 只读校验和纠错次数上限。\n确认代码逻辑没问题后，再接真实模型，选几道覆盖不同分支和边界的典型题跑通。\n\n【定位｜产品页 · 下载量前三回放（跳过记录与末尾任务召回说明）｜materials/practice-replay.html#case=p3-20261104-rank&event=2&tab=output】\n\n不过，典型题跑通只说明主流程按方案实现了，单靠审文档和跑几道题，还是会漏掉一些实际运行中的问题。\n比如刚才“下载量前三”这道题，结果名单是对的，但回答结尾却带了一句任务召回的限制说明。\n看运行记录，这条请求明明跳过了任务准备，这句话就不该出现。\n类似的问题还有多少，又是从哪一步带进来的？\n下一节我们进入第三步「评测与迭代」，用批量评测跑一组题，顺着评测报告和运行记录，把问题逐个找出来、改完再测。"
       ],
       "teaching": [],
       "source": "index.html#psummary",

@@ -7,10 +7,13 @@ template supplies the view; no transcript is read from a generated speaker.html.
 import hashlib
 import json
 import re
+from collections import Counter
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
+
+from course_material_links import load_material_links, material_link
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARD = ROOT / 'docs/outline/proposals/harness-board'
@@ -64,10 +67,15 @@ def blocks_for_text(text):
     return re.split(r'\n\s*\n|\n(?=【)|(?<=】)\n', text)
 
 
-def make_data():
+def make_data(source_overrides=None):
     registry = read(BOARD / 'lesson-sources.json')
     data = {'title': '第七课 · 讲述页', 'parts': [], 'decks': {}, 'pptPlan': {'pages': []}}
     sources = {}; audit = {'sources': {}, 'parts': {}, 'ppt': {}}
+
+    def read_narration(path):
+        raw = source_overrides[path] if source_overrides and path in source_overrides else path.read_bytes()
+        audit['sources'][str(path.relative_to(ROOT))] = hashlib.sha256(raw).hexdigest()
+        return json.loads(raw)
 
     def script(text, file, pointer, ident, frozen=False):
         assert ident not in sources
@@ -80,12 +88,11 @@ def make_data():
     for entry in registry['lessons']:
         number = entry['number']; pid = entry['id']; directory = BOARD / entry['directory']
         frozen = bool(entry.get('frozen', False))
-        # P3 can also be opened directly from speaker.html via file://.
-        base = ('' if pid == 'P3' else BASE) + entry['directory'] + '/'
+        # Keep board-relative links portable across preview ports and file origins.
+        base = ('' if pid in {'P3', 'P4', 'P5'} else BASE) + entry['directory'] + '/'
         source = BOARD / entry['narration_source']
         part_sources = {str(source.relative_to(ROOT))}
-        lesson = deck_data(directory); scenes = lesson['scenes']; scripts = read(source)
-        audit['sources'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()
+        lesson = deck_data(directory); scenes = lesson['scenes']; scripts = read_narration(source)
         audit['ppt'][str((directory/'lesson.js').relative_to(ROOT))] = hashlib.sha256((directory/'lesson.js').read_bytes()).hexdigest()
         data['decks'][number] = {'section': number, 'url': base+'index.html', 'pages': [{'id': s['id'], 'steps': s.get('steps', [])} for s in scenes]}
         part = {'id': pid, 'number': number, 'title': entry['title'], 'groups': []}
@@ -101,7 +108,7 @@ def make_data():
             return {'type': 'preview', 'label': label, 'url': url}
 
         def cue_for(raw_label, url, is_external):
-            if is_external and 'workflow-spec-canvas.html' in url:
+            if is_external and ('workflow-spec-canvas.html' in url or 'harness-canvas.html' in url):
                 kind = 'spec' if 'spec=1' in url else 'canvas'
             elif is_external:
                 kind = 'browser'
@@ -117,51 +124,83 @@ def make_data():
             return base + f'index.html?mode=slides&step={step}#{scene}'
 
         if pid == 'P4':
+            data['decks'][number]['chapterNumbers'] = True
+            chapter = registry['lesson']
+            page_numbers = {scene['id']: index for index, scene in enumerate(scenes, 1)}
+
+            def page_name(page, step=None):
+                scene = scene_by_id[page]
+                code = f'P{chapter:02d}-{page_numbers[page]:02d}'
+                title = plain(scene['title'])
+                if step is not None:
+                    code += f'-{step + 1:02d}'
+                    if len(scene['steps']) > 1:
+                        title += f' · {plain(scene["steps"][step])}'
+                return f'{code} · {title}'
+
+            link_source, registered_links = load_material_links(BOARD, entry)
+            audit['sources'][str(link_source.relative_to(ROOT))] = hashlib.sha256(link_source.read_bytes()).hexdigest()
+
+            def material_item(reference):
+                label, url = material_link(link_source, registered_links, reference, BOARD)
+                return {'label': label, 'url': url}
+
             part['preparation'] = '\n\n'.join(scripts['preparation'])
+            ppt_steps = Counter()
             for item in scripts['items']:
                 group = {'id': item['id'], 'title': item['title'], 'segments': []}
                 part['groups'].append(group)
                 if item['kind'] == '跟做':
                     group['content'] = '\n\n'.join(item['text'])
                     continue
-                group['effect'] = item['content']
+                paired = item['id'] in {'P4-1', 'P4-2', 'P4-3', 'P4-4', 'P4-5'}
+                if not paired:
+                    group['effect'] = item['content']
                 if item.get('pending'): group['limits'] = item['pending']
                 for si, segment in enumerate(item['segments']):
                     view = segment['view']; page = view['page']; current = view['kind'] == 'ppt'
-                    page_number = next(i+1 for i,s in enumerate(scenes) if s['id'] == page)
-                    def replacement(m):
-                        index = next(i+1 for i,s in enumerate(scenes) if s['id'] == m[1])
-                        return f'PPT 第{index:02}页《{plain(scene_by_id[m[1]]["title"])}》'
-                    direction = re.sub(r'\{\{([a-z0-9]+)\}\}', replacement, segment['screen'])
-                    blocks = [location(page, 0, '当前画面：PPT' if current else f'当前画面：{view["label"]}；以下 PPT 是材料入口'),
-                              {'type': 'operation', 'text': f'【操作 {si+1}｜{segment["mode"]}】{direction}'}]
-                    materials = [{'label': m['label'], 'url': urljoin(base,m['href'])} for m in segment.get('materials', [])]
-                    exact = None
-                    if segment.get('snapshot_stop'):
-                        exact = '/ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261101/recording.html?stop='+segment['snapshot_stop']
-                    fixed = {'P4-1-4':'materials/evaluation.html#D01-raw','P4-1-verify':'materials/evaluation.html#D01-raw','P4-1-verify-sql':'materials/ranking.html#overview','P4-1-verify-result':'materials/ranking.html#comparison','P4-1-verify-partial':'materials/evaluation.html#D33-expected'}
-                    if segment['id'] in fixed: exact = base + fixed[segment['id']]
-                    if exact: materials.insert(0,{'label':view['label'], 'url':exact})
-                    if materials: blocks.append({'type':'materials','items':materials})
-                    if segment.get('note'): blocks.append({'type':'note','text':segment['note']})
+                    steps = scene_by_id[page]['steps']
+                    step = view.get('step', 0)
+                    if current and len(steps) > 1:
+                        step = ppt_steps[page]
+                        ppt_steps[page] += 1
+                    assert 0 <= step < len(steps), (segment['id'], 'PPT 讲述定位超出画面步骤')
+                    materials = [material_item(reference) for reference in segment.get('materials', [])]
+                    if paired:
+                        if current:
+                            blocks = [cue_for(page_name(page, step), ppt_url(page, step), False)]
+                        else:
+                            picture = material_item({'ref': view['ref']})
+                            blocks = [cue_for(view['label'], picture['url'], True)]
+                    else:
+                        direction = re.sub(r'\{\{([a-z0-9]+)\}\}', lambda match: page_name(match[1]), segment['screen'])
+                        label = '当前画面：PPT' if current else f'当前画面：{view["label"]}；以下 PPT 是材料入口'
+                        if current and len(steps) > 1:
+                            label += f' · {plain(steps[step])}'
+                        blocks = [location(page, step, label),
+                                  {'type': 'operation', 'text': f'【操作 {si+1}｜{segment["mode"]}】{direction}'}]
+                        if materials: blocks.append({'type':'materials','items':materials})
+                        if segment.get('note'): blocks.append({'type':'note','text':segment['note']})
                     if segment.get('prompt'):
-                        prompt = segment['prompt']; blocks.append({'type':'prompt','label':'拟用请求 · '+prompt['title'], 'purpose':'交给 AI，不作为口播；尚未执行的请求保持原状态', 'text':prompt['text']})
+                        prompt = segment['prompt']
+                        if not paired:
+                            blocks.append({'type':'prompt','label':'拟用请求 · '+prompt['title'], 'purpose':'交给 AI，不作为口播；尚未执行的请求保持原状态', 'text':prompt['text']})
                     for ti,text in enumerate(segment['text']):
                         blocks.append(script(text,source,['items',scripts['items'].index(item),'segments',si,'text',ti],segment['id']+f'-text-{ti}',frozen=frozen))
                     for vi,variant in enumerate(segment.get('variants',[])):
                         blocks.append({'type':'branch','condition':variant['when'],'label':'结果话术（按实际证据选读）','blocks':[script(variant['text'],source,['items',scripts['items'].index(item),'segments',si,'variants',vi,'text'],segment['id']+f'-variant-{vi}',frozen=frozen)]})
-                    if current: blocks.append(preview(ppt_url(page,0),'对照当前 PPT'))
-                    elif exact or materials:
-                        blocks.append(preview(exact or materials[0]['url'],'对照材料（现场操作仍在原窗口）'))
-                    else: blocks.append({'type':'note','text':'此处在实际 AI／工程窗口操作；录前绑定见本节准备说明，不以 PPT 或历史材料替代。'})
+                    if not paired:
+                        if current: blocks.append(preview(ppt_url(page, step),'对照当前 PPT'))
+                        elif materials:
+                            blocks.append(preview(materials[0]['url'],'对照材料（现场操作仍在原窗口）'))
+                        else: blocks.append({'type':'note','text':'此处在实际 AI／工程窗口操作；录前绑定见本节准备说明，不以 PPT 或历史材料替代。'})
                     group['segments'].append({'id':segment['id'],'blocks':blocks})
         else:
             if pid == 'P3':
                 sections = read(directory/'speaker-sections.json')
                 recording_source = BOARD / entry['narration_only_source']
-                recording = read(recording_source)
+                recording = read_narration(recording_source)
                 part_sources.add(str(recording_source.relative_to(ROOT)))
-                audit['sources'][str(recording_source.relative_to(ROOT))] = hashlib.sha256(recording_source.read_bytes()).hexdigest()
                 part['preparation'] = '\n\n'.join(recording['preparation'])
                 recording_used = set()
             else:
@@ -275,8 +314,15 @@ def make_data():
                             elif scene=='pinterfaces' and pi>0:
                                 actual_label='当前画面：参考 Spec → AI 实现窗口' if '参考 Spec' in op_text else '当前画面：实际产品及查询记录'
                                 actual_url=mats[0]['url'] if '参考 Spec' in op_text else None
+                        elif pid == 'P5':
+                            op_text = chunk['operation'] or ''
+                            loc_parts = op_text.removeprefix('【定位｜').removesuffix('】').split('｜') if op_text.startswith('【定位｜') else []
+                            if loc_parts:
+                                actual_label = '当前画面：' + loc_parts[0].strip()
+                                if len(loc_parts) > 1 and loc_parts[1].strip():
+                                    actual_url = urljoin(base, loc_parts[1].strip())
                         operation = chunk['operation']
-                        is_clean_loc = bool(pid == 'P3' and operation and operation.startswith('【定位｜'))
+                        is_clean_loc = bool(pid in {'P3', 'P5'} and operation and operation.startswith('【定位｜'))
                         if is_clean_loc:
                             cue_url = actual_url or ppt_url(actual_scene, actual_step)
                             blocks.append(cue_for(actual_label, cue_url, bool(actual_url)))
@@ -317,16 +363,17 @@ def make_data():
                     if sc.get('prompt'):group['segments'].append({'id':f'{pid}-{sid}-prompt','blocks':[{'type':'prompt','label':'原 PPT 请求','text':sc['prompt']}]})
                     for ci,c in enumerate(sc.get('commands',[])):
                         group['segments'].append({'id':f'{pid}-{sid}-command-{ci}','blocks':[{'type':'prompt','label':c['label'],'purpose':c.get('description',''),'text':c['command']}]})
-                if notes:group['preparation']='\n\n'.join(notes)
-                if materials:group['segments'].append({'id':section['id']+'-resources','blocks':[{'type':'materials','items':materials}]})
+                if pid != 'P5':
+                    if notes:group['preparation']='\n\n'.join(notes)
+                    if materials:group['segments'].append({'id':section['id']+'-resources','blocks':[{'type':'materials','items':materials}]})
             expected = {(s,i) for s,values in scripts.items() for i,t in enumerate(values) if t.strip()}
             assert used == expected, (pid, '讲述槽位与稿源不一致', sorted(used - expected), sorted(expected - used))
             if pid == 'P3':
                 assert recording_used == recording['segments'].keys()
-        # PPT-only references (including historical evidence) remain accessible without copying originals.
-        all_materials=[]
-        for scene in scenes:all_materials += material_links(scene,base)
-        part['groups'].append({'id':pid+'-materials','title':'材料与补充入口','segments':[{'id':pid+'-material-links','blocks':[{'type':'materials','items':all_materials}]}]})
+        # Keep existing supplemental PPT links for sections without a material registry.
+        if pid != 'P4':
+            all_materials = [item for scene in scenes for item in material_links(scene, base)]
+            part['groups'].append({'id':pid+'-materials','title':'材料与补充入口','segments':[{'id':pid+'-material-links','blocks':[{'type':'materials','items':all_materials}]}]})
         audit['parts'][pid]={'scripts':sum(value['file'] in part_sources for value in sources.values()), 'operations':sum(b['type']=='operation' for g in part['groups'] for s in g.get('segments',[]) for b in s['blocks'])}
         for group in part['groups']:
             for segment in group.get('segments', []):
@@ -364,10 +411,13 @@ def build():
     def js(value): return json.dumps(value,ensure_ascii=False).replace('</','<\\/')
     html='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第七课 · 讲述页</title><link rel="stylesheet" href="narration/viewer.css"><link rel="stylesheet" href="narration/ch07.css">
-<script src="narration/ppt-location.js" defer></script>
+<link rel="stylesheet" href="narration/ch07-script-box.css">
+<script src="../../../../courseware/shared/ppt-location.js" defer></script>
 <script>window.narrationData='''+js(data)+''';window.ch07Sources='''+js(sources)+''';</script>
-<script src="narration/adapter.js" defer></script><script src="narration/viewer.js" defer></script></head>
-<body><main><aside><h1></h1><p class="entry-links"><a href="/docs/outline/ch07-discussion.md">讨论稿 MD</a> · <a href="/courseware/#ch07">PPT 入口</a></p><nav aria-label="完整目录"></nav></aside><div class="panel" tabindex="-1" role="region" aria-label="全课讲述内容"><article class="content"></article></div></main></body></html>'''
+<script src="narration/adapter.js" defer></script>
+<script src="narration/viewer.js" defer></script>
+<script src="narration/scroll-position.js" defer></script></head>
+<body><main><aside><h1></h1><p class="entry-links"><a href="../../ch07-discussion.md">讨论稿 MD</a> · <a href="index.html">PPT 入口</a></p><nav aria-label="完整目录"></nav></aside><div class="panel" tabindex="-1" role="region" aria-label="全课讲述内容"><article class="content"></article></div></main></body></html>'''
     (BOARD/'speaker.html').write_text(html)
     for entry in read(BOARD / 'lesson-sources.json')['lessons']:
         target = '../../' + entry['narration_url']

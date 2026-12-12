@@ -1,0 +1,136 @@
+{
+  "git_commit": "d08f734cc45f52838ad0395fa7ea2c261a9fba5c",
+  "git_status": " M .gitignore\n M tests/test_web_trace.py\n?? artifacts/baseline/\n",
+  "python": "3.12.15",
+  "inspect_ai": "0.3.287",
+  "runtime_config": {
+    "environment": {
+      "LLM_MODEL": "MiniMax-M3.1-Flash-Preview",
+      "LLM_BASE_URL": "https://api.minimaxi.com/v1",
+      "LLM_REASONING_EFFORT": "medium",
+      "LLM_CALL_LIMIT": "48",
+      "REQUEST_TIMEOUT_SECONDS": "300",
+      "LLM_TIMEOUT_SECONDS": "180",
+      "VALUE_BATCH_SIZE": "80",
+      "EVIDENCE_BATCH_SIZE": "8",
+      "TASK_PARALLEL": "3",
+      "EXPAND_TABLE_SIZE": "30",
+      "AMPLIFY_RATIO": "0.5",
+      "AMPLIFY_TEXTS": "500",
+      "JUDGE_TAIL": "0",
+      "TASK_BATCH_SIZE": "24",
+      "RESERVED_CALLS": "8",
+      "RESERVED_SECONDS": "90"
+    },
+    "temperature": 0.1,
+    "epochs": 3,
+    "max_samples": 2
+  },
+  "files": [
+    {
+      "path": "SPEC.md",
+      "bytes": 31182,
+      "sha256": "deb68a1614b1e9171957f809d0087d5bfb8557f5fd771d5f7ca27e28973f85c0"
+    },
+    {
+      "path": "WORKFLOW-CONTRACT.md",
+      "bytes": 14903,
+      "sha256": "f904a4718fced031296454d6d5335412c8f3b05f057273484d591c325147954a"
+    },
+    {
+      "path": "artifacts/baseline/fingerprint.py",
+      "bytes": 1372,
+      "sha256": "5b569a2e5320181080ad4a9caa6465233e9ef814f884d5fe5009f96e348c6279"
+    },
+    {
+      "path": "artifacts/baseline/run_baseline.py",
+      "bytes": 2488,
+      "sha256": "b1b0910f12b4c0c93fd4206e5a263f470375962c84c1ac89e3b1863e3d6a12ce"
+    },
+    {
+      "path": "ask.py",
+      "bytes": 1118,
+      "sha256": "aac47dae7e825b98c82a16d97865d4d49d0bc9f8ac4eaadfc5d4b2c4c9586085"
+    },
+    {
+      "path": "data/lerobot.db",
+      "bytes": 146583552,
+      "sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966"
+    },
+    {
+      "path": "evals/lerobot_eval.py",
+      "bytes": 8874,
+      "sha256": "72f763edefbdfc1a31f9c397fe2d5b1686ea26338a80a640497116ae37f57460"
+    },
+    {
+      "path": "evals/queries.json",
+      "bytes": 17322,
+      "sha256": "6941c896dd7f2afde3e46e5ae310c057053190fc9ba90fe1b98e71c4d71ea8e7"
+    },
+    {
+      "path": "evals/report.py",
+      "bytes": 10394,
+      "sha256": "92ea40c064cf330ba36c0824f4ed162ec4fcaebfb4b32e9c00fab2590d98747b"
+    },
+    {
+      "path": "execution_trace.py",
+      "bytes": 702,
+      "sha256": "3c950ba065935d8de43c351aa979e727f5a7492576b404eb3e5102f9ae2f8ede"
+    },
+    {
+      "path": "model.py",
+      "bytes": 4043,
+      "sha256": "198881309fb5e4e078eef190f5b40520c23e2355e828ada54584c9d116204e08"
+    },
+    {
+      "path": "prompts.py",
+      "bytes": 24422,
+      "sha256": "ae973c55365e1a8eab012007534f8956c98bb50363017ab49912ee09edb41efc"
+    },
+    {
+      "path": "run_eval.py",
+      "bytes": 6361,
+      "sha256": "d88699ace579f4150a0d01b26983bcfe8f7102e2b16e9c618e179e27552fae5b"
+    },
+    {
+      "path": "runtime-config.json",
+      "bytes": 603,
+      "sha256": "006cecab45deed1f453fdc217bcbd6c8de7c95c18c8f292edf5becc506e2a705"
+    },
+    {
+      "path": "server.py",
+      "bytes": 7821,
+      "sha256": "aa530d706dd6f86b18f4732ce89047ed654587ec634f9f65379807ada0e37a39"
+    },
+    {
+      "path": "store.py",
+      "bytes": 13463,
+      "sha256": "6b929713180f9984d3add95ae2cf9162f8bf519a1907d8c1694dd0c64b02a34c"
+    },
+    {
+      "path": "taskindex.py",
+      "bytes": 10302,
+      "sha256": "ba1997bf99e8724e0ee46603996537c42721eeaa092e460fb88019bb6368120e"
+    },
+    {
+      "path": "tests/test_find_by_dataset.py",
+      "bytes": 9009,
+      "sha256": "1a393668bbb0d30c21f1e61e32c2df55dd773db823cf02ddb0dfd5f88b401198"
+    },
+    {
+      "path": "tests/test_web_trace.py",
+      "bytes": 3715,
+      "sha256": "bf57205f8f7b1ea50812b9c66b9862e430a73bb4c358ef7bc40a0ee8c4cf982d"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "bytes": 23108,
+      "sha256": "acf79ba53939811913f13944155bf12d574bac9445a066bef9dc3d2061fe8d38"
+    },
+    {
+      "path": "workflow.py",
+      "bytes": 57254,
+      "sha256": "0531725d42a63f5c95e569227e54bc1cca154a2af2f85669f23808009c8b05bd"
+    }
+  ]
+}

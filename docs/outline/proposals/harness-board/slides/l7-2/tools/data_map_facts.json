@@ -4,7 +4,7 @@
   "datasets": {
    "note": "入库数据集",
    "sql": "select count(*) from datasets",
-   "value": 370
+   "value": 350
   },
   "towel_row": {
    "note": "叠毛巾在 datasets 表里的一行",
@@ -58,7 +58,7 @@
    "value": 5243
   },
   "episodes_all": {
-   "note": "370 个数据集按操作次数排开（画分布用，0 次的是说明文件没填，画布上不画）",
+   "note": "快照里的数据集按操作次数排开（画分布用，0 次的是说明文件没填，画布上不画）",
    "sql": "select id, total_episodes from datasets order by total_episodes",
    "value": [
     [
@@ -67,18 +67,6 @@
     ],
     [
      "EPITECH-LILLE/eval_training",
-     0
-    ],
-    [
-     "Embodied-AI-6/eval_act",
-     0
-    ],
-    [
-     "Embodied-AI-6/eval_pi0.5",
-     0
-    ],
-    [
-     "robot-learning-group47/eval_1_full_prompt_smolvla_blue_v2",
      0
     ],
     [
@@ -128,10 +116,6 @@
     [
      "Voxel51/trex-dataset-23ep",
      23
-    ],
-    [
-     "Voxel51/rh20t-cfg1-28ep",
-     28
     ],
     [
      "jchandru08/so100_press_red_button",
@@ -250,10 +234,6 @@
      50
     ],
     [
-     "hungho77/so101_left_arm_pick_red_cube_into_pot",
-     50
-    ],
-    [
      "RoboCOIN/Galaxea_R1_Lite_mix_color",
      50
     ],
@@ -306,10 +286,6 @@
      94
     ],
     [
-     "shivakanthsujit/d3il_avoiding_vision_224",
-     96
-    ],
-    [
      "lerobot/droid_100",
      100
     ],
@@ -330,23 +306,11 @@
      100
     ],
     [
-     "aarontung/g1-carry-box",
-     100
-    ],
-    [
-     "aarontung/g1-load-clothes-washing-machine",
-     100
-    ],
-    [
      "lerobot/aloha_static_fork_pick_up",
      100
     ],
     [
      "RoboCOIN/Galaxea_R1_Lite_mix_red_yellow_left_large_test_tube",
-     100
-    ],
-    [
-     "aarontung/g1-fold-towel",
      100
     ],
     [
@@ -408,10 +372,6 @@
     [
      "Embodied-AI-6/dataset",
      160
-    ],
-    [
-     "NONHUMAN-RESEARCH/yellow-towel-clean",
-     165
     ],
     [
      "unitreerobotics/G1_Dex1_Install_Screw_Head",
@@ -1202,10 +1162,6 @@
      3100
     ],
     [
-     "adityx23/icl-dataset",
-     3149
-    ],
-    [
      "Hannibal52Barca/icl-dataset-end-effector-space",
      3149
     ],
@@ -1224,10 +1180,6 @@
     [
      "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
      3921
-    ],
-    [
-     "robot-lev/rh20t_cfg1",
-     4258
     ],
     [
      "IPEC-COMMUNITY/furniture_bench_dataset_lerobot",
@@ -1274,23 +1226,11 @@
      8612
     ],
     [
-     "AivexRoboticsGroup/robomind_agilex-processed",
-     8638
-    ],
-    [
      "ember-lab-berkeley/robocasa365-target-atomic",
      9126
     ],
     [
-     "k1000dai/behavior1k-only-rgb",
-     9998
-    ],
-    [
      "behavior-1k/2025-challenge-demos",
-     10000
-    ],
-    [
-     "Jordano/demogen-rgbd-fr3-cube-stacking",
      10000
     ],
     [
@@ -1350,10 +1290,6 @@
      24000
     ],
     [
-     "albagon/telearms_dr300_2looks",
-     24652
-    ],
-    [
      "ember-lab-berkeley/robocasa365-pretrain-composite",
      24687
     ],
@@ -1368,10 +1304,6 @@
     [
      "wanguu1/MolmoAct2-BimanualYAM-Dataset",
      32246
-    ],
-    [
-     "GT-111/agibotworld_alpha_v3_eef",
-     33609
     ],
     [
      "IPEC-COMMUNITY/bc_z_lerobot",
@@ -1420,10 +1352,6 @@
     [
      "jnogga/droid_success",
      53282
-    ],
-    [
-     "EgoSteer/EgoSteer-RealWorld",
-     54454
     ],
     [
      "mliu48/telearms-yam-cube-v4",
@@ -1506,10 +1434,6 @@
      129225
     ],
     [
-     "lance-format/agibotworld-beta-rgb-lance",
-     160454
-    ],
-    [
      "LehongWu/language_table_sim-lerobot",
      181020
     ],
@@ -1530,10 +1454,6 @@
      222845
     ],
     [
-     "allenai/fetchman-data",
-     352696
-    ],
-    [
      "IPEC-COMMUNITY/language_table_lerobot",
      442226
     ],
@@ -1546,7 +1466,7 @@
   "episodes_zero": {
    "note": "操作次数为 0 的数据集个数",
    "sql": "select count(*) from datasets where total_episodes = 0",
-   "value": 5
+   "value": 2
   },
   "fmt_pipe": {
    "note": "一条数据配几种说法、用 | 连成一串的数据集个数",
@@ -1566,7 +1486,7 @@
   "fmt_long": {
    "note": "有超过 200 个字符的描述的数据集个数",
    "sql": "select count(distinct dataset_id) from tasks where length(task) > 200",
-   "value": 64
+   "value": 61
   },
   "fmt_long_example": {
    "note": "最长的一条描述（droid 1.0.1）",
@@ -1620,19 +1540,15 @@
    "value": [
     [
      "one",
-     236
+     229
     ],
     [
      "batch",
-     109
+     100
     ],
     [
      "each",
      19
-    ],
-    [
-     "none",
-     1
     ]
    ]
   },
@@ -2237,9 +2153,6 @@
     ],
     [
      "youliangtan/so101-table-cleanup"
-    ],
-    [
-     "hungho77/so101_left_arm_pick_red_cube_into_pot"
     ],
     [
      "LightwheelAI/leisaac-pick-orange-mimic-v0"

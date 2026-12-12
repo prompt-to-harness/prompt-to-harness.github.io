@@ -1,0 +1,122 @@
+{
+  "label": "第四节当前版本：两题接入检查",
+  "source_log": "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/smoke/logs/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.eval",
+  "source_sha256": "b43052cf6f4cfe34acefccb231211206640ce388293d71b5534a86009a321e4d",
+  "status": "success",
+  "started": "2026-11-03T14:16:36+00:00",
+  "completed": "2026-11-03T14:17:24+00:00",
+  "config": {
+    "limit": null,
+    "sample_id": null,
+    "sample_shuffle": null,
+    "epochs": 1,
+    "epochs_reducer": null,
+    "approval": null,
+    "review": null,
+    "sentinel": null,
+    "notification": null,
+    "fail_on_error": true,
+    "continue_on_fail": false,
+    "retry_on_error": null,
+    "score_on_error": false,
+    "message_limit": null,
+    "token_limit": null,
+    "token_limit_type": null,
+    "turn_limit": null,
+    "time_limit": null,
+    "working_limit": null,
+    "cost_limit": null,
+    "max_samples": 2,
+    "max_dataset_memory": null,
+    "max_tasks": null,
+    "max_subprocesses": null,
+    "max_sandboxes": null,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_model_api": null,
+    "log_buffer": null,
+    "log_shared": 0,
+    "score_display": true,
+    "acp_server": null
+  },
+  "total": 2,
+  "passed": 2,
+  "errors": 0,
+  "questions": [
+    {
+      "id": "D01",
+      "passed": 1,
+      "runs": 1,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D01-1.html"
+        }
+      ]
+    },
+    {
+      "id": "D33",
+      "passed": 1,
+      "runs": 1,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D33-1.html"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "D01",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 31.49,
+      "usage": {
+        "total_tokens": 33277,
+        "total_characters": 0,
+        "prompt_tokens": 32014,
+        "completion_tokens": 1263
+      },
+      "stages": 10,
+      "page": "D01-1.html",
+      "raw": "D01-1.json"
+    },
+    {
+      "id": "D33",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集，每个有多少 GB？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 46.0,
+      "usage": {
+        "total_tokens": 46915,
+        "total_characters": 0,
+        "prompt_tokens": 43375,
+        "completion_tokens": 3540
+      },
+      "stages": 12,
+      "page": "D33-1.html",
+      "raw": "D33-1.json"
+    }
+  ],
+  "calls": 9,
+  "seconds": 77.49
+}

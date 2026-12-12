@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P4 · 操作请求</title><style>body{max-width:900px;margin:40px auto;padding:0 24px;background:#f5f4ed;color:#243042;font:18px/1.8 system-ui}section{margin:60px 0;scroll-margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:24px;font:16px/1.9 monospace}button{font:inherit;padding:8px 20px}h2{font-size:26px}</style><h1>P4 · 操作请求</h1><p>请求内容来自独立逐字稿。按本轮真实文件绑定输入；这些请求不是已执行记录。</p><section id="P4-3-3"><h2>只读分析第 3 轮全量结果并核对双口径计数</h2><p>拟用请求 · 返回同一工程提交</p><button type="button" onclick="copyRequest(this)">复制请求</button><pre>只读分析第 3 轮（2026-10-29T07-09-53）完整评测报告与对应 .eval 原始日志。
+
+1. 逐条列出全部 20 次失败记录：写清样本定位、报告行号、期望、实际可见偏差，以及初步观察到的阶段；未经局部验证的原因一律标为“待验证假设”。
+2. 按可见失败现象归类，并用 Python 脚本核对双口径计数：同时给出“受影响题数（按题去重）”与“失败记录数（按次）”，列出每类涉及题号，不把记录数当题数。
+3. 结合用户影响、稳定性和排查成本给出优先调查建议。
+4. 严禁修改产品代码、提示词、评测集或评分器，不重跑评测。</pre><p role="status"></p></section><script>async function copyRequest(b){try{await navigator.clipboard.writeText(b.parentNode.querySelector('pre').textContent);b.parentNode.querySelector('[role=status]').textContent='已复制'}catch(e){b.parentNode.querySelector('[role=status]').textContent='复制失败，请选中请求全文手动复制'}}</script></html>

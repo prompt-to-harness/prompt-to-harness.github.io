@@ -1,0 +1,208 @@
+[
+  {
+    "id": "pbase",
+    "section": 1,
+    "segment_label": "搭评测体系",
+    "title": "先搭评测体系，再让 AI 动手改",
+    "visual": "eval_base",
+    "closing": "批量运行留下两类记录。轨迹供人抽查、Agent 批量分析，逐题评分使用固定标准，汇总成绩和错题。两类记录一起支持单题回查和版本对照。"
+  },
+  {
+    "id": "ptools",
+    "section": 1,
+    "title": "常见评测工具选型",
+    "visual": "eval_tools",
+    "closing": "本地开源便于按业务定制，托管平台提供现成界面。本课用 Inspect AI 在本地跑评测，按题号和遍次回看运行结果。",
+    "primary_links": [
+      {
+        "ref": "inspect-docs"
+      },
+      {
+        "ref": "promptfoo-docs"
+      },
+      {
+        "ref": "langsmith-eval-docs"
+      }
+    ]
+  },
+  {
+    "id": "pdataset",
+    "section": 2,
+    "segment_label": "建题集与跑基线",
+    "title": "评测集的三种题目来源",
+    "visual": "dataset_paths",
+    "closing": "通用能力可以复用公开题集，业务场景可以与 Agent 分步起草，再把试用和线上失败补进题集。三种来源可以合用。",
+    "refs": [
+      {
+        "ref": "braintrust-eval",
+        "group": "方法参考"
+      },
+      {
+        "ref": "hamel-field-guide",
+        "group": "方法参考"
+      }
+    ]
+  },
+  {
+    "id": "p01",
+    "section": 2,
+    "title": "好评测集的三个标准",
+    "visual": "eval",
+    "closing": "题目要覆盖基础、组合与边界场景，问法要还原真实用户的口语表达、隐含条件和复杂逻辑，不要按库字段提前简化。标准答案要有依据，模糊口径由人确定，并提前拿明显对错的样例验证评分规则。",
+    "primary_links": [
+      {
+        "ref": "evaluation-set"
+      },
+      {
+        "ref": "ranking-sql"
+      },
+      {
+        "ref": "codex-replay-smoke"
+      }
+    ]
+  },
+  {
+    "id": "pevalbuild",
+    "section": 2,
+    "title": "34 题评测集的三方分工",
+    "visual": "eval_build",
+    "closing": "跟做使用本课学员快照和重新核对的 34 题",
+    "primary_links": [
+      {
+        "ref": "eval-build-replay"
+      },
+      {
+        "ref": "evaluation-set"
+      }
+    ]
+  },
+  {
+    "id": "pevalscore",
+    "section": 2,
+    "title": "34 题评测集的分类与评分",
+    "visual": "eval_scoring",
+    "steps": [
+      "类 1 · 基础查询与统计（示例 D01）",
+      "类 2 · 语义理解与容错（示例 D35）",
+      "类 3 · 边界与拒答（示例 D33）"
+    ],
+    "closing": "34 题按场景归为三组，按题型采用六种评分规则。逐步切换时，右侧直接显示并高亮对应的原题。D01 核对名单与顺序，D35 对照事先写好的接受与拒绝值，D33 分别核对前五名和缺字段说明。",
+    "primary_links": [
+      {
+        "ref": "evaluation-set-overview",
+        "label": "完整评测集"
+      },
+      {
+        "ref": "evalset-d01",
+        "label": "D01 排名"
+      },
+      {
+        "ref": "evalset-d35",
+        "label": "D35 容错"
+      },
+      {
+        "ref": "evalset-d33",
+        "label": "D33 部分能答"
+      },
+      {
+        "ref": "ranking-sql",
+        "label": "D01 SQL 核对"
+      }
+    ]
+  },
+  {
+    "id": "panalysis",
+    "section": 3,
+    "segment_label": "读结果",
+    "title": "从冒烟和基线到单题排查",
+    "visual": "analysis",
+    "steps": [
+      "两题冒烟 · 验评测管道",
+      "整批跑基线 · 控变量留全痕",
+      "归类失败 · 双口径选重点",
+      "追单题轨迹 · 锁第一处出错"
+    ],
+    "closing": "用旧快照的真实报告看流程；跟做用学员快照重跑同一套检查",
+    "primary_links": [
+      {
+        "ref": "batch-analysis-overview",
+        "label": "AI 整批分析实录"
+      },
+      {
+        "ref": "iteration-smoke-report",
+        "label": "Inspect 样本页（SAMPLES）"
+      },
+      {
+        "ref": "inspect-r3-d14-transcript",
+        "label": "Inspect D14 轨迹页"
+      }
+    ],
+    "links": [
+      {
+        "ref": "inspect-r3-d14-scoring"
+      },
+      {
+        "ref": "fts5-drawer"
+      }
+    ]
+  },
+  {
+    "id": "psolution",
+    "section": 3,
+    "segment_label": "迭代方法论",
+    "title": "按改动成本由低到高定方案",
+    "visual": "solution",
+    "closing": "按改动成本从低到高选方案：Prompt、代码防呆、流程架构、换模型。Prompt 劝不住或够不着时改代码锁死；Agent 给不出好方案时，由人从架构上定方向。"
+  },
+  {
+    "id": "pcompare",
+    "section": 3,
+    "title": "局部验证 → 全量复测，用数据定去留",
+    "visual": "compare",
+    "closing": "先明确改动范围按 TDD 跑通新旧单测，再用 Inspect 做单模块快测，随后放回全量同条件复测，按题号对照整体分数、目标题和新错误，效果好就保留，效果不好直接用 Git 撤回。",
+    "primary_links": [
+      {
+        "ref": "d14-implementation-result"
+      },
+      {
+        "ref": "stage-smoke-test"
+      },
+      {
+        "ref": "workflow-iter-overview",
+        "label": "进入 7.3 Workflow 迭代画布"
+      }
+    ],
+    "links": [
+      {
+        "ref": "d14-tdd"
+      },
+      {
+        "ref": "batch-report-c",
+        "label": "历史评测报告C · 阅读示范"
+      }
+    ]
+  },
+  {
+    "id": "psummary",
+    "section": 5,
+    "segment_label": "总结",
+    "title": "和 Coding Agent 协作迭代的三条原则",
+    "visual": "summary",
+    "closing": "做好 Git 版本管理让评测绑定版本；放手让 Codex 改，但用评测把控去留；简单局部改法放心放手，复杂逻辑和架构由人调研并一起定方案。",
+    "primary_links": [
+      {
+        "ref": "workflow-iter-overview",
+        "label": "7.3 Workflow 迭代画布"
+      }
+    ],
+    "links": [
+      {
+        "ref": "evaluation-set",
+        "label": "课程评测集 · 完整题目与预期"
+      },
+      {
+        "ref": "iteration-gaps"
+      }
+    ]
+  }
+]

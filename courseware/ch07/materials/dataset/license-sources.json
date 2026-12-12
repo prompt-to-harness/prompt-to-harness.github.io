@@ -1,0 +1,2105 @@
+{
+  "verified_on": "2026-12-12",
+  "dataset_cards": [
+    {
+      "id": "cadene/droid_1.0.1",
+      "revision": "56b622ac23335c2bb5909e1e3c72416033c65acf",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/cadene/droid_1.0.1/blob/56b622ac23335c2bb5909e1e3c72416033c65acf/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/language_table_lerobot",
+      "revision": "634ac1e50023777c21b299d95aaf2bfdc8514ae9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/language_table_lerobot/blob/634ac1e50023777c21b299d95aaf2bfdc8514ae9/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/droid_lerobot",
+      "revision": "96dd57f36d85a542a874e73aea5d9e0843caea58",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/droid_lerobot/blob/96dd57f36d85a542a874e73aea5d9e0843caea58/README.md"
+    },
+    {
+      "id": "behavior-1k/2025-challenge-demos",
+      "revision": "33639692425296185f245aaa648530178c7b3d2b",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/behavior-1k/2025-challenge-demos/blob/33639692425296185f245aaa648530178c7b3d2b/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/kuka_lerobot",
+      "revision": "e17b0de50bf8711222d957aac2b21245ef33af75",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/kuka_lerobot/blob/e17b0de50bf8711222d957aac2b21245ef33af75/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/bridge_orig_lerobot",
+      "revision": "0e9d76d07e9df3ea3eba257b2520d4913833fad2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/bridge_orig_lerobot/blob/0e9d76d07e9df3ea3eba257b2520d4913833fad2/README.md"
+    },
+    {
+      "id": "yaak-ai/L2D",
+      "revision": "1e7578b183c1cabd3b0f1061828b4cc76a323bd2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/yaak-ai/L2D/blob/1e7578b183c1cabd3b0f1061828b4cc76a323bd2/README.md"
+    },
+    {
+      "id": "cadene/agibot_alpha_v30",
+      "revision": "2aa4e5de3fc91421a7a8a76bef617f94d0e5be28",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/cadene/agibot_alpha_v30/blob/2aa4e5de3fc91421a7a8a76bef617f94d0e5be28/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/fractal20220817_data_lerobot",
+      "revision": "91bf7d7f7ce50770a1ba5c6db14b8d1c0815122e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/fractal20220817_data_lerobot/blob/91bf7d7f7ce50770a1ba5c6db14b8d1c0815122e/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_insertion_human",
+      "revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human/blob/cc571a3c661df81b566dbfde3d5c1e85fcdf7884/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_transfer_cube_human",
+      "revision": "6a43d500f101255823a9d2b9dc244eeb01a2cd31",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human/blob/6a43d500f101255823a9d2b9dc244eeb01a2cd31/README.md"
+    },
+    {
+      "id": "allenai/MolmoAct2-BimanualYAM-Dataset",
+      "revision": "e9f21ae15074330839f2ac25ed4b49d76dfa1f9c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset/blob/e9f21ae15074330839f2ac25ed4b49d76dfa1f9c/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_insertion_scripted",
+      "revision": "8ab660912970111cbb26738b11458e6fc4a4aed1",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_scripted/blob/8ab660912970111cbb26738b11458e6fc4a4aed1/README.md"
+    },
+    {
+      "id": "cadene/droid",
+      "revision": "c8fbc029c9786fd4377ea20d9535e86d88199c0f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/cadene/droid/blob/c8fbc029c9786fd4377ea20d9535e86d88199c0f/README.md"
+    },
+    {
+      "id": "physical-intelligence/libero",
+      "revision": "a4336d589d589045d1c56423ffdf3b88a0e19b1f",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/physical-intelligence/libero/blob/a4336d589d589045d1c56423ffdf3b88a0e19b1f/README.md"
+    },
+    {
+      "id": "zekaiwang/trex_dataset",
+      "revision": "8b478400a9167d59ede0fdbfea616cb5e9791885",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/zekaiwang/trex_dataset/blob/8b478400a9167d59ede0fdbfea616cb5e9791885/README.md"
+    },
+    {
+      "id": "lerobot/pusht",
+      "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/pusht/blob/7628202a2180972f291ba1bc6723834921e72c19/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_transfer_cube_scripted",
+      "revision": "c5467ba9059e4c65f27775ced212076980a173fb",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_scripted/blob/c5467ba9059e4c65f27775ced212076980a173fb/README.md"
+    },
+    {
+      "id": "BitRobot/HIW-500-LeRobot",
+      "revision": "2d32431d3be3b0621c462759b02f7b378e53c2cc",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot/blob/2d32431d3be3b0621c462759b02f7b378e53c2cc/README.md"
+    },
+    {
+      "id": "lerobot/libero",
+      "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/libero/blob/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4/README.md"
+    },
+    {
+      "id": "lerobot/abc_130k_v3_train",
+      "revision": "68651e4929d9fb00f798937b2d62617cab5c771d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/abc_130k_v3_train/blob/68651e4929d9fb00f798937b2d62617cab5c771d/README.md"
+    },
+    {
+      "id": "lerobot/droid_1.0.1",
+      "revision": "0eabc778f959c54b8c5aa3626cc1128d2d2e54d4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/droid_1.0.1/blob/0eabc778f959c54b8c5aa3626cc1128d2d2e54d4/README.md"
+    },
+    {
+      "id": "lerobot/svla_so100_pickplace",
+      "revision": "728583b5eaf9e739a7f119e2def466fa1d552402",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/svla_so100_pickplace/blob/728583b5eaf9e739a7f119e2def466fa1d552402/README.md"
+    },
+    {
+      "id": "lerobot/svla_so100_sorting",
+      "revision": "13870ca969084d8ce4d8a0391b06cead78e804ba",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/svla_so100_sorting/blob/13870ca969084d8ce4d8a0391b06cead78e804ba/README.md"
+    },
+    {
+      "id": "lerobot/svla_so100_stacking",
+      "revision": "933bcc61148b1b560d1a13753b47eac54a085561",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/svla_so100_stacking/blob/933bcc61148b1b560d1a13753b47eac54a085561/README.md"
+    },
+    {
+      "id": "albertwilcox/mesa-all-train-lerobot",
+      "revision": "3fb0095613c4b638e20b2278375491b5a45d2642",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/albertwilcox/mesa-all-train-lerobot/blob/3fb0095613c4b638e20b2278375491b5a45d2642/README.md"
+    },
+    {
+      "id": "lerobot/FineART",
+      "revision": "135d9b0377a629058541c37ad1503fd4c2597848",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/lerobot/FineART/blob/135d9b0377a629058541c37ad1503fd4c2597848/README.md"
+    },
+    {
+      "id": "Qu3tzal/bridgev2",
+      "revision": "9371b567e6427f5f59398e32d05ff0e2b5968b2b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Qu3tzal/bridgev2/blob/9371b567e6427f5f59398e32d05ff0e2b5968b2b/README.md"
+    },
+    {
+      "id": "saaduddinM/rbo_oxe_base_language_table_lerobot",
+      "revision": "65191b1538a6c2896376c4cc999cd7af0c469692",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/saaduddinM/rbo_oxe_base_language_table_lerobot/blob/65191b1538a6c2896376c4cc999cd7af0c469692/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-pretrain-mg",
+      "revision": "91e741f7b603d75cb17b3caae617a37927842b0c",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-pretrain-mg/blob/91e741f7b603d75cb17b3caae617a37927842b0c/README.md"
+    },
+    {
+      "id": "brandonyang/artem-pour-water",
+      "revision": "61037b3d93595eb8fa1dae2cf335cc13c735ea59",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/brandonyang/artem-pour-water/blob/61037b3d93595eb8fa1dae2cf335cc13c735ea59/README.md"
+    },
+    {
+      "id": "ryanqian1994/bridge_v2_lerobot",
+      "revision": "dfe3425bd07cde28da9db7d6e0316857eb7b28f7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ryanqian1994/bridge_v2_lerobot/blob/dfe3425bd07cde28da9db7d6e0316857eb7b28f7/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_insertion_human_image",
+      "revision": "d93d36acb3494629fcf890e7a359512446d0a7c1",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_human_image/blob/d93d36acb3494629fcf890e7a359512446d0a7c1/README.md"
+    },
+    {
+      "id": "lerobot/svla_so101_pickplace",
+      "revision": "f641879e22172be7e8161d5e6c1503c2d2feb657",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/svla_so101_pickplace/blob/f641879e22172be7e8161d5e6c1503c2d2feb657/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/bc_z_lerobot",
+      "revision": "ddc4da6f3baa0196e42d22a177d038274b0ba8ae",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/bc_z_lerobot/blob/ddc4da6f3baa0196e42d22a177d038274b0ba8ae/README.md"
+    },
+    {
+      "id": "lerobot/xarm_lift_medium",
+      "revision": "79efb0e3cef0e530ddec4b8569b190966ab45808",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_lift_medium/blob/79efb0e3cef0e530ddec4b8569b190966ab45808/README.md"
+    },
+    {
+      "id": "jesbu1/bridge_v2_lerobot",
+      "revision": "3899a5d24770fa593ad09f6f6e22cd417a227431",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/jesbu1/bridge_v2_lerobot/blob/3899a5d24770fa593ad09f6f6e22cd417a227431/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_insertion_scripted_image",
+      "revision": "04b78b6d1c7b1d27d3b1013bd639b6086e272cfd",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_insertion_scripted_image/blob/04b78b6d1c7b1d27d3b1013bd639b6086e272cfd/README.md"
+    },
+    {
+      "id": "HuggingFaceVLA/libero",
+      "revision": "86958911c0f959db2bbbdb107eb3e17c5f9c798e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/HuggingFaceVLA/libero/blob/86958911c0f959db2bbbdb107eb3e17c5f9c798e/README.md"
+    },
+    {
+      "id": "jchandru08/so100_press_red_button",
+      "revision": "b8544ee7cb9075efbf5f4d2c49f7a6aa93fe0e09",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/jchandru08/so100_press_red_button/blob/b8544ee7cb9075efbf5f4d2c49f7a6aa93fe0e09/README.md"
+    },
+    {
+      "id": "lerobot/pusht_image",
+      "revision": "1b84c4882e2ab57ccfa3135e4becec6448a32f22",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/pusht_image/blob/1b84c4882e2ab57ccfa3135e4becec6448a32f22/README.md"
+    },
+    {
+      "id": "lerobot/high_quality_folding",
+      "revision": "c9eb858d4b84e520edecbda84a3534c3c1e78436",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/high_quality_folding/blob/c9eb858d4b84e520edecbda84a3534c3c1e78436/README.md"
+    },
+    {
+      "id": "ryanqian1994/bridge_orig_lerobot",
+      "revision": "e8902d3130ab572e15a8f9dbd9ed844effac1875",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ryanqian1994/bridge_orig_lerobot/blob/e8902d3130ab572e15a8f9dbd9ed844effac1875/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_heat_burger",
+      "revision": "844e1a0d73c7a1ab2e59f7424f2ec7342533b249",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_heat_burger/blob/844e1a0d73c7a1ab2e59f7424f2ec7342533b249/README.md"
+    },
+    {
+      "id": "mliu48/telearms-yam-cube-v4",
+      "revision": "fa8f65ed59132b1ceb1ce9320ac9db1d38bb45e2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/mliu48/telearms-yam-cube-v4/blob/fa8f65ed59132b1ceb1ce9320ac9db1d38bb45e2/README.md"
+    },
+    {
+      "id": "lerobot/abc_130k_v3_smoke",
+      "revision": "b342a0ff262195d49bae3eece6e3f40c6e1dbe15",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/abc_130k_v3_smoke/blob/b342a0ff262195d49bae3eece6e3f40c6e1dbe15/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_transfer_cube_human_image",
+      "revision": "7f12409e382ffd5ffa0e8018d2ef76d0a43d8c67",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human_image/blob/7f12409e382ffd5ffa0e8018d2ef76d0a43d8c67/README.md"
+    },
+    {
+      "id": "robot-learning-group47/eval2_bgr_g",
+      "revision": "0608f329c3482f91e53db700d3e69a3a916201b9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/robot-learning-group47/eval2_bgr_g/blob/0608f329c3482f91e53db700d3e69a3a916201b9/README.md"
+    },
+    {
+      "id": "SO-101-robot-learning/so101_pick_place",
+      "revision": "c56fed5bc39d966c25120293b2f6dc3eb5ead5c7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/SO-101-robot-learning/so101_pick_place/blob/c56fed5bc39d966c25120293b2f6dc3eb5ead5c7/README.md"
+    },
+    {
+      "id": "azsdsadasdsadasd/droid_filter_lerobot",
+      "revision": "7415f67330af40953ea52aa61a74788c75e1a8d6",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/azsdsadasdsadasd/droid_filter_lerobot/blob/7415f67330af40953ea52aa61a74788c75e1a8d6/README.md"
+    },
+    {
+      "id": "recast-robotics/rollout_dagger_r1_s2_b0_20260915_121327",
+      "revision": "3f1b8f7fa8b7f342843df533a09a383d530fdf3a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/recast-robotics/rollout_dagger_r1_s2_b0_20260915_121327/blob/3f1b8f7fa8b7f342843df533a09a383d530fdf3a/README.md"
+    },
+    {
+      "id": "Embodied-AI-6/blue_so101_color_blocks_10ep_v1_20260526_175604",
+      "revision": "a2199ac31d513f8b65ae20430183cc5566829d39",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Embodied-AI-6/blue_so101_color_blocks_10ep_v1_20260526_175604/blob/a2199ac31d513f8b65ae20430183cc5566829d39/README.md"
+    },
+    {
+      "id": "lerobot/aloha_sim_transfer_cube_scripted_image",
+      "revision": "ac028b2d1a3f26275f4fc6b2d366646bac3c0491",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_scripted_image/blob/ac028b2d1a3f26275f4fc6b2d366646bac3c0491/README.md"
+    },
+    {
+      "id": "imstevenpmwork/omx_sentry_1",
+      "revision": "78fa3774ed70057809444195a68d31320cf125e5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/imstevenpmwork/omx_sentry_1/blob/78fa3774ed70057809444195a68d31320cf125e5/README.md"
+    },
+    {
+      "id": "EPITECH-LILLE/eval_training",
+      "revision": "aac018d6559add8fbb18aa60575d4420ac3c6d8d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/EPITECH-LILLE/eval_training/blob/aac018d6559add8fbb18aa60575d4420ac3c6d8d/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex3_ToastedBread_Dataset",
+      "revision": "02cb29161f5adb2981a072aa35b408d82a556d07",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_ToastedBread_Dataset/blob/02cb29161f5adb2981a072aa35b408d82a556d07/README.md"
+    },
+    {
+      "id": "lerobot/aloha_mobile_shrimp",
+      "revision": "6e828202059d2cc204b61ff968c232d202127a34",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_mobile_shrimp/blob/6e828202059d2cc204b61ff968c232d202127a34/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-pretrain-composite",
+      "revision": "4a5e4552f8823b8c92944e08bba1ff268c51bef9",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-pretrain-composite/blob/4a5e4552f8823b8c92944e08bba1ff268c51bef9/README.md"
+    },
+    {
+      "id": "lerobot/metaworld_mt50",
+      "revision": "b46a1c185a2368660650a82ac5a5083a56722f48",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/metaworld_mt50/blob/b46a1c185a2368660650a82ac5a5083a56722f48/README.md"
+    },
+    {
+      "id": "lerobot/droid_100",
+      "revision": "87301a2d2e99340e2010c9ef0f1d8e780b08aaf9",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/droid_100/blob/87301a2d2e99340e2010c9ef0f1d8e780b08aaf9/README.md"
+    },
+    {
+      "id": "jccj/test_multiview_3d_reconstruction",
+      "revision": "fa8e69989b2bb02cb12d5f7bcf4d14887810706f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/jccj/test_multiview_3d_reconstruction/blob/fa8e69989b2bb02cb12d5f7bcf4d14887810706f/README.md"
+    },
+    {
+      "id": "brandonyang/artem-fold-towel",
+      "revision": "cbe54b738f0cdc3fd09f346b8c2a4aa02e79ad8a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/brandonyang/artem-fold-towel/blob/cbe54b738f0cdc3fd09f346b8c2a4aa02e79ad8a/README.md"
+    },
+    {
+      "id": "typoverflow/abc_130k_train",
+      "revision": "c09e27957c0bd65484fa800561502c212f4499b9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/typoverflow/abc_130k_train/blob/c09e27957c0bd65484fa800561502c212f4499b9/README.md"
+    },
+    {
+      "id": "jnogga/droid_failure",
+      "revision": "4231e59ca9b9fa89b873cfd41d55924a300383ca",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/jnogga/droid_failure/blob/4231e59ca9b9fa89b873cfd41d55924a300383ca/README.md"
+    },
+    {
+      "id": "Joocjun/GR1-Tabletop-Merged-1000x24",
+      "revision": "cb1d53bc6dcf5bbff3fe05b95e824fa8f3c2af43",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Joocjun/GR1-Tabletop-Merged-1000x24/blob/cb1d53bc6dcf5bbff3fe05b95e824fa8f3c2af43/README.md"
+    },
+    {
+      "id": "saaduddinM/rbo_oxe_base_droid_lerobot",
+      "revision": "9c6ae519e63b7340c9680162881e298982f1fb24",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/saaduddinM/rbo_oxe_base_droid_lerobot/blob/9c6ae519e63b7340c9680162881e298982f1fb24/README.md"
+    },
+    {
+      "id": "lerobot/full_folding",
+      "revision": "6ae73269ee62c41534347d31ae2b91fc9aa57a4b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/full_folding/blob/6ae73269ee62c41534347d31ae2b91fc9aa57a4b/README.md"
+    },
+    {
+      "id": "jccj/test_multiview_3d_reconstruction_3cams",
+      "revision": "c3ee825be2da4e7443b1bc1e07742c746cfb28c9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/jccj/test_multiview_3d_reconstruction_3cams/blob/c3ee825be2da4e7443b1bc1e07742c746cfb28c9/README.md"
+    },
+    {
+      "id": "Hannibal52Barca/icl-dataset-end-effector-space",
+      "revision": "4160700b2c8fd9fa76a2482fe4bb5c9eaedb6ae9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Hannibal52Barca/icl-dataset-end-effector-space/blob/4160700b2c8fd9fa76a2482fe4bb5c9eaedb6ae9/README.md"
+    },
+    {
+      "id": "lerobot/aloha_mobile_cabinet",
+      "revision": "7a752b39f7e69de7e38aee485a6bab07528a061a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet/blob/7a752b39f7e69de7e38aee485a6bab07528a061a/README.md"
+    },
+    {
+      "id": "ankile/real01b-routing-d1-umirel-lineage-15arm-heldout-sobol50-s2026090701",
+      "revision": "cd30f60435846ae6ed3320077c8941cb15af4449",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ankile/real01b-routing-d1-umirel-lineage-15arm-heldout-sobol50-s2026090701/blob/cd30f60435846ae6ed3320077c8941cb15af4449/README.md"
+    },
+    {
+      "id": "kmg0620/so101_bomb_pick_place_v1",
+      "revision": "309fb9563024bbf6da9c86418f90016c60ebe865",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/kmg0620/so101_bomb_pick_place_v1/blob/309fb9563024bbf6da9c86418f90016c60ebe865/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Stack_Block",
+      "revision": "0b3905f83f5ef5fe64a44af3a1d829830192e7e5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Stack_Block/blob/0b3905f83f5ef5fe64a44af3a1d829830192e7e5/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
+      "revision": "70696aef03def70c17917f43c5e79276b7e5fbe7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/libero_90_no_noops_lerobot/blob/70696aef03def70c17917f43c5e79276b7e5fbe7/README.md"
+    },
+    {
+      "id": "LehongWu/language_table_sim-lerobot",
+      "revision": "07b214f89812fba1cfac9bb5e56feea4dfdf1c63",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LehongWu/language_table_sim-lerobot/blob/07b214f89812fba1cfac9bb5e56feea4dfdf1c63/README.md"
+    },
+    {
+      "id": "Embodied-AI-6/dataset",
+      "revision": "3d33e927df43b0e1d198130d61df5e93edc42b6b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Embodied-AI-6/dataset/blob/3d33e927df43b0e1d198130d61df5e93edc42b6b/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_place_towel_flat",
+      "revision": "b8678ffa3cab231a556bb79d3248eb14084997ba",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_place_towel_flat/blob/b8678ffa3cab231a556bb79d3248eb14084997ba/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Wipe_Table",
+      "revision": "c7b7c20a5c1b452868074e433f4e44dd36a4646a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Wipe_Table/blob/c7b7c20a5c1b452868074e433f4e44dd36a4646a/README.md"
+    },
+    {
+      "id": "sii-rhos-ai/vifailback-dataset-lerobot",
+      "revision": "619791b94f61667333fe179d471051e0bca0e06f",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/sii-rhos-ai/vifailback-dataset-lerobot/blob/619791b94f61667333fe179d471051e0bca0e06f/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/taco_play_lerobot",
+      "revision": "f46f2478738d33cbc67317d879aa091567f0db8e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/taco_play_lerobot/blob/f46f2478738d33cbc67317d879aa091567f0db8e/README.md"
+    },
+    {
+      "id": "periphanes/droid_filter_lerobot",
+      "revision": "f13a141433f62ada5d06217a1380ea792d4c145b",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/periphanes/droid_filter_lerobot/blob/f13a141433f62ada5d06217a1380ea792d4c145b/README.md"
+    },
+    {
+      "id": "lerobot/xarm_lift_medium_replay",
+      "revision": "1da06eafab3a2e6ad52e36edfba6583bd6378d19",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_lift_medium_replay/blob/1da06eafab3a2e6ad52e36edfba6583bd6378d19/README.md"
+    },
+    {
+      "id": "omkarmayekar555/robot-learning-tutorial-data",
+      "revision": "443a41ec28e5f44205df328e0594931b3dc06fb9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/omkarmayekar555/robot-learning-tutorial-data/blob/443a41ec28e5f44205df328e0594931b3dc06fb9/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Clothes_into_Washing_Machine",
+      "revision": "ff9d6b380b1191be3f90d96400f64c83d63e1a86",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Clothes_into_Washing_Machine/blob/ff9d6b380b1191be3f90d96400f64c83d63e1a86/README.md"
+    },
+    {
+      "id": "allenai/MolmoAct2-DROID-Dataset",
+      "revision": "e44d3138c64cfeb1c24fbbce087b475fb1233728",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/MolmoAct2-DROID-Dataset/blob/e44d3138c64cfeb1c24fbbce087b475fb1233728/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_heat_sandwich",
+      "revision": "f71cba34e53d959577756d43ea1d20ae17114832",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_heat_sandwich/blob/f71cba34e53d959577756d43ea1d20ae17114832/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher",
+      "revision": "fa3ebd465e861388ab5f0a8ea1435f38ff66c989",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Collect_Plates_Into_Dishwasher/blob/fa3ebd465e861388ab5f0a8ea1435f38ff66c989/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_connect_block",
+      "revision": "6816e76c5986fbeb2d78158622fb36b1de5c022c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_connect_block/blob/6816e76c5986fbeb2d78158622fb36b1de5c022c/README.md"
+    },
+    {
+      "id": "lerobot/xarm_push_medium",
+      "revision": "50352b1fd09fd7cb440a3f09c0c0f0b362e45876",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_push_medium/blob/50352b1fd09fd7cb440a3f09c0c0f0b362e45876/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_make_sandwiche",
+      "revision": "860cf7c3727af373f5fe32d3eece524df35a652f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_make_sandwiche/blob/860cf7c3727af373f5fe32d3eece524df35a652f/README.md"
+    },
+    {
+      "id": "Hannibal52Barca/icl-dataset-joint-space",
+      "revision": "e3c9c8016741fb8e70c198ee89148bf9c3346c32",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Hannibal52Barca/icl-dataset-joint-space/blob/e3c9c8016741fb8e70c198ee89148bf9c3346c32/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks_v0",
+      "revision": "d6481c07e91259d4a44b9df101c8b3a5ba476e49",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks_v0/blob/d6481c07e91259d4a44b9df101c8b3a5ba476e49/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/berkeley_cable_routing_lerobot",
+      "revision": "2ce23db5a4da14ce88d5678b8d384f5c376625b8",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/berkeley_cable_routing_lerobot/blob/2ce23db5a4da14ce88d5678b8d384f5c376625b8/README.md"
+    },
+    {
+      "id": "lerobot/stanford_kuka_multimodal_dataset",
+      "revision": "93927d10c07233ddbe3d6e3cec433af9430121c7",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/stanford_kuka_multimodal_dataset/blob/93927d10c07233ddbe3d6e3cec433af9430121c7/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket_v0",
+      "revision": "9ca7bc4afb1541ce95983960648cb40671ba9bcd",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket_v0/blob/9ca7bc4afb1541ce95983960648cb40671ba9bcd/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/fmb_dataset_lerobot",
+      "revision": "e2c90a49ee640a23d4f7440c7a5d000e62cf7192",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/fmb_dataset_lerobot/blob/e2c90a49ee640a23d4f7440c7a5d000e62cf7192/README.md"
+    },
+    {
+      "id": "ukachyuthan/imitation_learning_v2",
+      "revision": "0db0d227b69305042586a5898266b77b9e4b57dc",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ukachyuthan/imitation_learning_v2/blob/0db0d227b69305042586a5898266b77b9e4b57dc/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/furniture_bench_dataset_lerobot",
+      "revision": "00ce24057a680b7e8f10aab3e6203edf21499384",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/furniture_bench_dataset_lerobot/blob/00ce24057a680b7e8f10aab3e6203edf21499384/README.md"
+    },
+    {
+      "id": "OpenWAM/LIBERO",
+      "revision": "bcb2eaf1121ae4cbd324f8862807abce282500e8",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/OpenWAM/LIBERO/blob/bcb2eaf1121ae4cbd324f8862807abce282500e8/README.md"
+    },
+    {
+      "id": "lerobot/xarm_push_medium_replay",
+      "revision": "c58f218a4946c34c59ed27737d084f2592ce98e3",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_push_medium_replay/blob/c58f218a4946c34c59ed27737d084f2592ce98e3/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Pickup_Pillow",
+      "revision": "6849d285d713b57176fac8f717d073a8c3025290",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pickup_Pillow/blob/6849d285d713b57176fac8f717d073a8c3025290/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge_v0",
+      "revision": "97a06706b3bee845747592ab22ad8738de752627",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge_v0/blob/97a06706b3bee845747592ab22ad8738de752627/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Clothes_Into_Basket",
+      "revision": "99d48ef58c04b5d011f439d300136e2afbc37de5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Clothes_Into_Basket/blob/99d48ef58c04b5d011f439d300136e2afbc37de5/README.md"
+    },
+    {
+      "id": "meituan/LIBERO-X",
+      "revision": "73053111f932d4dbaee995e3f06c2f42b3ad4adc",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/meituan/LIBERO-X/blob/73053111f932d4dbaee995e3f06c2f42b3ad4adc/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/roboturk_lerobot",
+      "revision": "95cd7d6db09905e3850e215a349239d3c85e5123",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/roboturk_lerobot/blob/95cd7d6db09905e3850e215a349239d3c85e5123/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_coffee",
+      "revision": "b144896feb1f37398a862927b22cd3abdf005a6b",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_coffee/blob/b144896feb1f37398a862927b22cd3abdf005a6b/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-target-composite-unseen",
+      "revision": "33f25a67c1a3116477a6c06f20ef22db3c7797ae",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-target-composite-unseen/blob/33f25a67c1a3116477a6c06f20ef22db3c7797ae/README.md"
+    },
+    {
+      "id": "lerobot/taco_play",
+      "revision": "15f69c9346a10fa5e9a93f0460febd86d3450206",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/lerobot/taco_play/blob/15f69c9346a10fa5e9a93f0460febd86d3450206/README.md"
+    },
+    {
+      "id": "huzheyuan/abc130k_v3_train",
+      "revision": "9bdf4fbf6c8062bec8a41bf59af00ff2a2794be9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/huzheyuan/abc130k_v3_train/blob/9bdf4fbf6c8062bec8a41bf59af00ff2a2794be9/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_cups_open",
+      "revision": "d793c969cf716001dcca18a0842c3d7e9de9e41b",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_cups_open/blob/d793c969cf716001dcca18a0842c3d7e9de9e41b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Hang_Pants",
+      "revision": "84196bc20195be1dffb8060f96e779e5844ac62a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Hang_Pants/blob/84196bc20195be1dffb8060f96e779e5844ac62a/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_MountCameraRedGripper_Dataset",
+      "revision": "3f94cbcbbb63dde2440c4a3bebd2f827e41d52df",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_MountCameraRedGripper_Dataset/blob/3f94cbcbbb63dde2440c4a3bebd2f827e41d52df/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Dex1_Put_Clothes_into_Washing_Machine",
+      "revision": "9f160f07ff50a99793003242d25be6ba0877c22e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Dex1_Put_Clothes_into_Washing_Machine/blob/9f160f07ff50a99793003242d25be6ba0877c22e/README.md"
+    },
+    {
+      "id": "lerobot/berkeley_cable_routing",
+      "revision": "20a7774a714a5daf56b220e01635425f2cb9745b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/berkeley_cable_routing/blob/20a7774a714a5daf56b220e01635425f2cb9745b/README.md"
+    },
+    {
+      "id": "Dario-Shit4/behavior-1k_2025-challenge-demos",
+      "revision": "4dd85870f52172cf7b4a2b55eb76923cc89b94e2",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/Dario-Shit4/behavior-1k_2025-challenge-demos/blob/4dd85870f52172cf7b4a2b55eb76923cc89b94e2/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-target-composite-seen",
+      "revision": "d431cfc244ecfa55865ea3bf8681efa0fd2e54b5",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-target-composite-seen/blob/d431cfc244ecfa55865ea3bf8681efa0fd2e54b5/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Fold_Towel",
+      "revision": "e004cbddc8ba94110773dc9155eb77273a2c2ef8",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Fold_Towel/blob/e004cbddc8ba94110773dc9155eb77273a2c2ef8/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Clean_The_Living_Room",
+      "revision": "fc3c0b8e5dbe7fdd55911912443ebbb5551fba0f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Clean_The_Living_Room/blob/fc3c0b8e5dbe7fdd55911912443ebbb5551fba0f/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_classify_object_green_tablecloth",
+      "revision": "e99edefc3df9f0864d1cadc81af60e916b8dcf74",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_classify_object_green_tablecloth/blob/e99edefc3df9f0864d1cadc81af60e916b8dcf74/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0",
+      "revision": "ffe9da6482bf0b3527b2375766623aa6d91bfeba",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0/blob/ffe9da6482bf0b3527b2375766623aa6d91bfeba/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_move_object",
+      "revision": "f1a3d5b8af04e0bce7f93e5ceef1a608a951f7cf",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_move_object/blob/f1a3d5b8af04e0bce7f93e5ceef1a608a951f7cf/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Make_The_Bed",
+      "revision": "9c9056607553dc3d233e4bb1c60494404500486b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Make_The_Bed/blob/9c9056607553dc3d233e4bb1c60494404500486b/README.md"
+    },
+    {
+      "id": "mickeykang/dvla-place7obj-roll-250hz-events-250fps-delta-trim",
+      "revision": "8ded7c2eded1e3b68a3ea2de99999da55e468f14",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/mickeykang/dvla-place7obj-roll-250hz-events-250fps-delta-trim/blob/8ded7c2eded1e3b68a3ea2de99999da55e468f14/README.md"
+    },
+    {
+      "id": "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+      "revision": "4496a13b2816f992e18cce0d1573377bf212e182",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Woohi123/towel_halffold_gatefold_v1_20261012_113456/blob/4496a13b2816f992e18cce0d1573377bf212e182/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Plastic_Box_Parts",
+      "revision": "98199711c4fc2a0ebbb22d609e7b90703fa7b941",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Plastic_Box_Parts/blob/98199711c4fc2a0ebbb22d609e7b90703fa7b941/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Organize_Tools",
+      "revision": "8bea4e3416355dec156205ccf98165fe2f689e3a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Organize_Tools/blob/8bea4e3416355dec156205ccf98165fe2f689e3a/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Pour_Medicine",
+      "revision": "82bc056e52d104aae316f0063c654742bd37fe76",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pour_Medicine/blob/82bc056e52d104aae316f0063c654742bd37fe76/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/berkeley_autolab_ur5_lerobot",
+      "revision": "f464e31862b93a9d400ac7da379b8005e848458c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/berkeley_autolab_ur5_lerobot/blob/f464e31862b93a9d400ac7da379b8005e848458c/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts",
+      "revision": "6a5fe2adb86604dc5fe821c7c3b9a44e169119f4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts/blob/6a5fe2adb86604dc5fe821c7c3b9a44e169119f4/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "56e28880a4be491ec305d502cc6dc42489832ebb",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher/blob/56e28880a4be491ec305d502cc6dc42489832ebb/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_DualRobot_Clean_Table",
+      "revision": "e691c77caf79ecfc4a0c338573eb9f1c1dc10604",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_DualRobot_Clean_Table/blob/e691c77caf79ecfc4a0c338573eb9f1c1dc10604/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Prepare_Fruit",
+      "revision": "e3ed64dc8b9e0c667d698247f42b549f29783530",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Prepare_Fruit/blob/e3ed64dc8b9e0c667d698247f42b549f29783530/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/utaustin_mutex_lerobot",
+      "revision": "cced76715b3322c69b4096e3a6a16de1d862207f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/utaustin_mutex_lerobot/blob/cced76715b3322c69b4096e3a6a16de1d862207f/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Pack_PingPong",
+      "revision": "c3754f9a5fd4279506205415f61e9cc682fd8be5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pack_PingPong/blob/c3754f9a5fd4279506205415f61e9cc682fd8be5/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Erase_Board",
+      "revision": "bb0768c3e7f2f02eb91775bc00e9e0c030307102",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Erase_Board/blob/bb0768c3e7f2f02eb91775bc00e9e0c030307102/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Pack_PencilBox",
+      "revision": "a21ef18aeb4538be6190cbb3793c5a9e79213795",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pack_PencilBox/blob/a21ef18aeb4538be6190cbb3793c5a9e79213795/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Bag_Insert",
+      "revision": "ed1fd11a5f6b1e9df1e0cc0aaa319ceccedf6ab8",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Bag_Insert/blob/ed1fd11a5f6b1e9df1e0cc0aaa319ceccedf6ab8/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/toto_lerobot",
+      "revision": "58c36872aa7e7144abc5feb836b9a3eda0fd548d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/toto_lerobot/blob/58c36872aa7e7144abc5feb836b9a3eda0fd548d/README.md"
+    },
+    {
+      "id": "lerobot/libero_10_subtask",
+      "revision": "66a4f67dd88bde16c2d55395edf23617d04972dd",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/libero_10_subtask/blob/66a4f67dd88bde16c2d55395edf23617d04972dd/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+      "revision": "c39c1f754c5d1ab08d78c4c8363110914a32ca0c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_storage_towel/blob/c39c1f754c5d1ab08d78c4c8363110914a32ca0c/README.md"
+    },
+    {
+      "id": "lerobot/libero_10_image",
+      "revision": "7e324b526699f444044952c82ce3f438e8d300d0",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/libero_10_image/blob/7e324b526699f444044952c82ce3f438e8d300d0/README.md"
+    },
+    {
+      "id": "lerobot/berkeley_autolab_ur5",
+      "revision": "c4e26a697fc4c04776b0558f83e563d14be0109f",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/lerobot/berkeley_autolab_ur5/blob/c4e26a697fc4c04776b0558f83e563d14be0109f/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/berkeley_rpt_lerobot",
+      "revision": "c4b7ed4b4bc05ef9475629ca7cfae1145f95550c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/berkeley_rpt_lerobot/blob/c4b7ed4b4bc05ef9475629ca7cfae1145f95550c/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_MountCamera_Dataset",
+      "revision": "20c864f9554292194ec34030100ff48858959db6",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_MountCamera_Dataset/blob/20c864f9554292194ec34030100ff48858959db6/README.md"
+    },
+    {
+      "id": "RoboCOIN/Airbot_MMK2_organize_plate",
+      "revision": "8e4191e714eaf269557fdb54c431a1dae4a37fc4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Airbot_MMK2_organize_plate/blob/8e4191e714eaf269557fdb54c431a1dae4a37fc4/README.md"
+    },
+    {
+      "id": "LightwheelAI/leisaac-pick-orange",
+      "revision": "fa6e0625d814352b8e6ee1c6d2482194e4da8ed3",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/leisaac-pick-orange/blob/fa6e0625d814352b8e6ee1c6d2482194e4da8ed3/README.md"
+    },
+    {
+      "id": "ankile/real01b-routing-d1-r8-umirel-iql-vs-dp-testing-heldout-sobol50",
+      "revision": "b7a3998c87afd46aa18cd5f6e66d1130163123fc",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ankile/real01b-routing-d1-r8-umirel-iql-vs-dp-testing-heldout-sobol50/blob/b7a3998c87afd46aa18cd5f6e66d1130163123fc/README.md"
+    },
+    {
+      "id": "Joocjun/GR1-Tabletop-NextState-1000x24",
+      "revision": "a21356010fabebc06fdac647cd2b0b2284ae8540",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Joocjun/GR1-Tabletop-NextState-1000x24/blob/a21356010fabebc06fdac647cd2b0b2284ae8540/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Basket_And_Put_Vegetables_Into_Basket",
+      "revision": "8f23a8beb966408621a72c70e70600a74b8555c7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Basket_And_Put_Vegetables_Into_Basket/blob/8f23a8beb966408621a72c70e70600a74b8555c7/README.md"
+    },
+    {
+      "id": "cadene/droid_1.0.1_v30",
+      "revision": "421fe53b89b073df8c9231d03650afd71f53c79e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/cadene/droid_1.0.1_v30/blob/421fe53b89b073df8c9231d03650afd71f53c79e/README.md"
+    },
+    {
+      "id": "lerobot-data-collection/dagger_final_1_21",
+      "revision": "6af4f6031bac1af47c7fd8aca678ea60dcbe93d9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot-data-collection/dagger_final_1_21/blob/6af4f6031bac1af47c7fd8aca678ea60dcbe93d9/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Laundry_Basket_Washer",
+      "revision": "3ed1251211f6531ee44e1f3f10bab0d85e8bb2c9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Laundry_Basket_Washer/blob/3ed1251211f6531ee44e1f3f10bab0d85e8bb2c9/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Assembling_Motor",
+      "revision": "5a26857be90dfe45000851a6c924d33f58eac71e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Assembling_Motor/blob/5a26857be90dfe45000851a6c924d33f58eac71e/README.md"
+    },
+    {
+      "id": "JUNTAO123/something_something_v2_lerobot",
+      "revision": "f73d1b5cbb3600acfd2b73ae86ab0086be36faa8",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/JUNTAO123/something_something_v2_lerobot/blob/f73d1b5cbb3600acfd2b73ae86ab0086be36faa8/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_HangCup",
+      "revision": "8a1ba167900a5260e68c8c2a16ff7278fc428a92",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_HangCup/blob/8a1ba167900a5260e68c8c2a16ff7278fc428a92/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_SpellRobot",
+      "revision": "e6a3d4cb3d84883f1da7134a350edfbdf17e102d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_SpellRobot/blob/e6a3d4cb3d84883f1da7134a350edfbdf17e102d/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_classify_object_four",
+      "revision": "1b8fbd8d24b9ca70476b2945e8bd61b8a3ab2ad2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_classify_object_four/blob/1b8fbd8d24b9ca70476b2945e8bd61b8a3ab2ad2/README.md"
+    },
+    {
+      "id": "ygtxr1997/bc_z_lerobot",
+      "revision": "74bfebaba2e9362c5a77dae3a8a9cbf5072edaa9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ygtxr1997/bc_z_lerobot/blob/74bfebaba2e9362c5a77dae3a8a9cbf5072edaa9/README.md"
+    },
+    {
+      "id": "RoboCOIN/AI2_Alphabot_2_insert_hose_into_hole",
+      "revision": "0f30a41d087b06c8fed3d987a6d964fb7b46cd1a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/AI2_Alphabot_2_insert_hose_into_hole/blob/0f30a41d087b06c8fed3d987a6d964fb7b46cd1a/README.md"
+    },
+    {
+      "id": "yaak-ai/lerobot-driving-school",
+      "revision": "43aa63b67e804188ed18e7954b724249b1066899",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/yaak-ai/lerobot-driving-school/blob/43aa63b67e804188ed18e7954b724249b1066899/README.md"
+    },
+    {
+      "id": "physical-intelligence/aloha_pen_uncap_diverse",
+      "revision": "e82d8b40b8ac66c0b40273dd80a077dfc40b732e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/physical-intelligence/aloha_pen_uncap_diverse/blob/e82d8b40b8ac66c0b40273dd80a077dfc40b732e/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ToolboxStorage",
+      "revision": "24f7139204ad868ffa8e2faf1fc2861f8fb8b27b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ToolboxStorage/blob/24f7139204ad868ffa8e2faf1fc2861f8fb8b27b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_OrganizePencilCase",
+      "revision": "d106bf68ab998b80dd6b37ac7612cb1d0b5a1334",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizePencilCase/blob/d106bf68ab998b80dd6b37ac7612cb1d0b5a1334/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/austin_sirius_dataset_lerobot",
+      "revision": "cee538b2c31de07854181a881f04da1fc8cf5d0c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/austin_sirius_dataset_lerobot/blob/cee538b2c31de07854181a881f04da1fc8cf5d0c/README.md"
+    },
+    {
+      "id": "RoboCOIN/AI2_Alphabot_2_insert_water_pipe",
+      "revision": "1bfc5ebfc560014dfb97b235659e26ed6ef55696",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/AI2_Alphabot_2_insert_water_pipe/blob/1bfc5ebfc560014dfb97b235659e26ed6ef55696/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_classify_object_three",
+      "revision": "cd40bb70b6d943c644f643fbe9fabefedee24e69",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_classify_object_three/blob/cd40bb70b6d943c644f643fbe9fabefedee24e69/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_classify_objects_six",
+      "revision": "885f95c2e5b28d34d39c40e1224f8702a98eafb0",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_classify_objects_six/blob/885f95c2e5b28d34d39c40e1224f8702a98eafb0/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_FoldTowel",
+      "revision": "3fe8857f08abfff19bd06207d6b4f712c02eb783",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_FoldTowel/blob/3fe8857f08abfff19bd06207d6b4f712c02eb783/README.md"
+    },
+    {
+      "id": "Biscue5/egoscaler-v2",
+      "revision": "3ca4a84823757a3ac492796f28c6663db3d5677d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Biscue5/egoscaler-v2/blob/3ca4a84823757a3ac492796f28c6663db3d5677d/README.md"
+    },
+    {
+      "id": "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+      "revision": "6762be51c9c4d8ff6b9a89d7793e6f19a5c6d9c7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-G1-Controller/blob/6762be51c9c4d8ff6b9a89d7793e6f19a5c6d9c7/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Put_Sink_Towel",
+      "revision": "233b9ff995ba6131eec085b62e0022a4583e1962",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Sink_Towel/blob/233b9ff995ba6131eec085b62e0022a4583e1962/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_battery",
+      "revision": "06dc3da83c4fd3d1889b00f1dfd3780da8421f64",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_battery/blob/06dc3da83c4fd3d1889b00f1dfd3780da8421f64/README.md"
+    },
+    {
+      "id": "binhpham/reachy-mini-massive-motion-library",
+      "revision": "778ca87321fd812b186dd4a0c82d0ee8afd9f13b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/binhpham/reachy-mini-massive-motion-library/blob/778ca87321fd812b186dd4a0c82d0ee8afd9f13b/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-target-atomic",
+      "revision": "ee95cbe19134b1762b2d50fba87f5406d4d59143",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-target-atomic/blob/ee95cbe19134b1762b2d50fba87f5406d4d59143/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ConveyorSorting",
+      "revision": "6548be1f0243aa4d74d66a7778dd614e52004db1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ConveyorSorting/blob/6548be1f0243aa4d74d66a7778dd614e52004db1/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/stanford_hydra_dataset_lerobot",
+      "revision": "beaa981ca3d2ee7860b1acb837f29911c7eef725",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/stanford_hydra_dataset_lerobot/blob/beaa981ca3d2ee7860b1acb837f29911c7eef725/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box",
+      "revision": "e48e9661db35246df79e57e381e98897501b73cd",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box/blob/e48e9661db35246df79e57e381e98897501b73cd/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks",
+      "revision": "fb513a42db69cdd56d09d09e44ff3ea920ec991c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Drinks/blob/fb513a42db69cdd56d09d09e44ff3ea920ec991c/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_classify_object_five",
+      "revision": "6fac6994c26a7eb7244bb45981ac1b38da3cfc5b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_classify_object_five/blob/6fac6994c26a7eb7244bb45981ac1b38da3cfc5b/README.md"
+    },
+    {
+      "id": "lerobot/xarm_lift_medium_image",
+      "revision": "e09bcd486afc459a55b2e3e8a2248a3c4fad56ba",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_lift_medium_image/blob/e09bcd486afc459a55b2e3e8a2248a3c4fad56ba/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ColorArrangement",
+      "revision": "86f3c4b52765602b0859a3eafb1cb118f836df1d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ColorArrangement/blob/86f3c4b52765602b0859a3eafb1cb118f836df1d/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_towel",
+      "revision": "13ad96f5ed0e219e48c72471626a2e3d0eb5aeff",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_towel/blob/13ad96f5ed0e219e48c72471626a2e3d0eb5aeff/README.md"
+    },
+    {
+      "id": "kkipngenokoech/abc-molmoact2-yam-mix",
+      "revision": "dadfea01cd2b0304e4b46171132592393032667e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/kkipngenokoech/abc-molmoact2-yam-mix/blob/dadfea01cd2b0304e4b46171132592393032667e/README.md"
+    },
+    {
+      "id": "lerobot/libero_10",
+      "revision": "551d7d86f25edd0ffeda8b60053c15438cfd1d6a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/libero_10/blob/551d7d86f25edd0ffeda8b60053c15438cfd1d6a/README.md"
+    },
+    {
+      "id": "jnogga/droid_success",
+      "revision": "1fac60878954ad6f6e0652b9c11a50660660c220",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/jnogga/droid_success/blob/1fac60878954ad6f6e0652b9c11a50660660c220/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_classify_objects_eight",
+      "revision": "5885e2441e98386329b01039994e44ab8ecfc28f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_classify_objects_eight/blob/5885e2441e98386329b01039994e44ab8ecfc28f/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Sort_Fruit",
+      "revision": "1802ff1ec721e494296b14af77e2dc961a143a80",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Sort_Fruit/blob/1802ff1ec721e494296b14af77e2dc961a143a80/README.md"
+    },
+    {
+      "id": "elonelonelon/2025-challenge-demos",
+      "revision": "1e4d02472e74afb9ad54a3b61b5840118bcb3efc",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/elonelonelon/2025-challenge-demos/blob/1e4d02472e74afb9ad54a3b61b5840118bcb3efc/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Organize_Desk",
+      "revision": "7e6dc5ceacd34e07ba62fd0600a1c7bb13f13d42",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Organize_Desk/blob/7e6dc5ceacd34e07ba62fd0600a1c7bb13f13d42/README.md"
+    },
+    {
+      "id": "k1000dai/libero",
+      "revision": "18a3af760a66a11e2bb9c13c25b945c58960d09a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/k1000dai/libero/blob/18a3af760a66a11e2bb9c13c25b945c58960d09a/README.md"
+    },
+    {
+      "id": "allenai/eval_molmoact_cup_stacking_in-distribution",
+      "revision": "bb2699eb38716133671b88ad5ebd942335004000",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/eval_molmoact_cup_stacking_in-distribution/blob/bb2699eb38716133671b88ad5ebd942335004000/README.md"
+    },
+    {
+      "id": "YOLO2431/self-repair-gripper-v2",
+      "revision": "eb57a7156c5a0eeae5002f2b518e6030531191ec",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/YOLO2431/self-repair-gripper-v2/blob/eb57a7156c5a0eeae5002f2b518e6030531191ec/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_sweep_coffee_beans",
+      "revision": "9919aeaf8382663986591d6c2bfde072d06dd7e3",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_sweep_coffee_beans/blob/9919aeaf8382663986591d6c2bfde072d06dd7e3/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Empty_Folder_In_Cabinet",
+      "revision": "b72e7982338ae8711d3d68b67e7bca9d09a31235",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Empty_Folder_In_Cabinet/blob/b72e7982338ae8711d3d68b67e7bca9d09a31235/README.md"
+    },
+    {
+      "id": "BlackWhite123/fold_cloth",
+      "revision": "72d646df4d0f71aba255b10ad67b1044d2d5edad",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/BlackWhite123/fold_cloth/blob/72d646df4d0f71aba255b10ad67b1044d2d5edad/README.md"
+    },
+    {
+      "id": "lerobot/xarm_push_medium_image",
+      "revision": "2e78f5aee53cb0445651b2104a565b4cbf8d445c",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_push_medium_image/blob/2e78f5aee53cb0445651b2104a565b4cbf8d445c/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Tidy_Living_Room_Slippers",
+      "revision": "b3c68b9594cefb7baf64f886fa818b94752518c3",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Tidy_Living_Room_Slippers/blob/b3c68b9594cefb7baf64f886fa818b94752518c3/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_screw_driver",
+      "revision": "21eead16760a8d94d449cadf4bc438b322ab528d",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_screw_driver/blob/21eead16760a8d94d449cadf4bc438b322ab528d/README.md"
+    },
+    {
+      "id": "lerobot/jaco_play",
+      "revision": "265773f4d24610e89040a9e11e1e39cbf4c8a5db",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/lerobot/jaco_play/blob/265773f4d24610e89040a9e11e1e39cbf4c8a5db/README.md"
+    },
+    {
+      "id": "ygtxr1997/bridge_orig_lerobot",
+      "revision": "5e1c02c29f2190ee4cf15c5fd468c09c46486c45",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ygtxr1997/bridge_orig_lerobot/blob/5e1c02c29f2190ee4cf15c5fd468c09c46486c45/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "6255fb96f9d9de4a9ca7f4de5959773980b3e1af",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher/blob/6255fb96f9d9de4a9ca7f4de5959773980b3e1af/README.md"
+    },
+    {
+      "id": "CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi",
+      "revision": "7521f0819fc2a299071fb2f2abe3133a2f3a3b4f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi/blob/7521f0819fc2a299071fb2f2abe3133a2f3a3b4f/README.md"
+    },
+    {
+      "id": "lerobot/xarm_lift_medium_replay_image",
+      "revision": "d139df0acc86a5a82375bbc9b07737327f78776d",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_lift_medium_replay_image/blob/d139df0acc86a5a82375bbc9b07737327f78776d/README.md"
+    },
+    {
+      "id": "Voxel51/trex-dataset-23ep",
+      "revision": "3f1029e57857d87614abdea2e0cf0b69331b6341",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/Voxel51/trex-dataset-23ep/blob/3f1029e57857d87614abdea2e0cf0b69331b6341/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Multiple_Cushions",
+      "revision": "241c33e2a8394477a38eb557e2e4874bb7d83dce",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Multiple_Cushions/blob/241c33e2a8394477a38eb557e2e4874bb7d83dce/README.md"
+    },
+    {
+      "id": "aractingi/droid_1.0.1_test",
+      "revision": "15ec221d72e163d8679623334afab88c512c9944",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/aractingi/droid_1.0.1_test/blob/15ec221d72e163d8679623334afab88c512c9944/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_OrganizeTools",
+      "revision": "97e38d23260e2c992f5b1451e0e5bb97b1c366b2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeTools/blob/97e38d23260e2c992f5b1451e0e5bb97b1c366b2/README.md"
+    },
+    {
+      "id": "lerobot/xarm_push_medium_replay_image",
+      "revision": "66545a69ebf4e648ab7ce5ffbe39956e680f6dc8",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/xarm_push_medium_replay_image/blob/66545a69ebf4e648ab7ce5ffbe39956e680f6dc8/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_mix_color_small_test_tube",
+      "revision": "03649ca80d0349b7369f0ed2b3c225eb3959d35d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_mix_color_small_test_tube/blob/03649ca80d0349b7369f0ed2b3c225eb3959d35d/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Put_Clothes_Into_Washing_Machine",
+      "revision": "819e9c7c88b01dc6564c7d73ee35fbf6911673c6",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Clothes_Into_Washing_Machine/blob/819e9c7c88b01dc6564c7d73ee35fbf6911673c6/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+      "revision": "63618b9facde6b8c56d3b05685031c616acd423b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown/blob/63618b9facde6b8c56d3b05685031c616acd423b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ArrangePlates",
+      "revision": "a08b93f4a251908d60dbb90d0d24ce01272a2e57",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ArrangePlates/blob/a08b93f4a251908d60dbb90d0d24ce01272a2e57/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/iamlab_cmu_pickup_insert_lerobot",
+      "revision": "5eefec3e74101d955d7c1bc5d8fc0940d2ccdd67",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/iamlab_cmu_pickup_insert_lerobot/blob/5eefec3e74101d955d7c1bc5d8fc0940d2ccdd67/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_candy",
+      "revision": "6728831ef9674b74f3ce20bf517890e9ee20b0d9",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_candy/blob/6728831ef9674b74f3ce20bf517890e9ee20b0d9/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Plate_Into_Dishwasher",
+      "revision": "78988c8c82194f634f48fd9d3077e5aea9def737",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Plate_Into_Dishwasher/blob/78988c8c82194f634f48fd9d3077e5aea9def737/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Tidy_Living_Room_Slippers",
+      "revision": "b31b944251b36f25c4af3dba3a7e37cc37ea49ff",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Tidy_Living_Room_Slippers/blob/b31b944251b36f25c4af3dba3a7e37cc37ea49ff/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Fruit",
+      "revision": "7ca17dd2c8c74c1cd9d8fb0b0b32fc6c107dd2ce",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Fruit/blob/7ca17dd2c8c74c1cd9d8fb0b0b32fc6c107dd2ce/README.md"
+    },
+    {
+      "id": "lazycc/plug_and_unplug_task_raw_30hz",
+      "revision": "e18fe39d5488c4b7dcda58d2769d4be389596828",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lazycc/plug_and_unplug_task_raw_30hz/blob/e18fe39d5488c4b7dcda58d2769d4be389596828/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex3_BlockStacking_Dataset",
+      "revision": "57faa2cf516e008f96d91fe3b67ad53a74f012e6",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_BlockStacking_Dataset/blob/57faa2cf516e008f96d91fe3b67ad53a74f012e6/README.md"
+    },
+    {
+      "id": "lerobot/robocasa_target_human_unified",
+      "revision": "a1c7cba1a128f5dd8d3084012ba366d10ce174d9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/robocasa_target_human_unified/blob/a1c7cba1a128f5dd8d3084012ba366d10ce174d9/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_pour_drink_bottle_cup_cup",
+      "revision": "6df20caf7a058b990d0077f1053e414623b6c716",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_pour_drink_bottle_cup_cup/blob/6df20caf7a058b990d0077f1053e414623b6c716/README.md"
+    },
+    {
+      "id": "lerobot/aloha_mobile_wipe_wine",
+      "revision": "b57bde2a10c343cbc2be9a0052f126854c4bb091",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_mobile_wipe_wine/blob/b57bde2a10c343cbc2be9a0052f126854c4bb091/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Put_Plate_Into_Dishwasher",
+      "revision": "2393737ceb95b115c8f977c1140abcd3345f5325",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Plate_Into_Dishwasher/blob/2393737ceb95b115c8f977c1140abcd3345f5325/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Tidy_The_Bed_And_Pick_Cloth_On_Bed_And_Put_In_Laundry",
+      "revision": "86bdca6d4aab769f7734884f5b539f7c1d4e0389",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Tidy_The_Bed_And_Pick_Cloth_On_Bed_And_Put_In_Laundry/blob/86bdca6d4aab769f7734884f5b539f7c1d4e0389/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Supermarket_Shelf_Organizing",
+      "revision": "e950fe7d1ae5be06ad54e44ba57865acda23926c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Supermarket_Shelf_Organizing/blob/e950fe7d1ae5be06ad54e44ba57865acda23926c/README.md"
+    },
+    {
+      "id": "JensenYuan/DexTacWAM_488_diverse_episodes",
+      "revision": "c9142c56c9c15a7dbb1de9fb394d4af37a5cea94",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/JensenYuan/DexTacWAM_488_diverse_episodes/blob/c9142c56c9c15a7dbb1de9fb394d4af37a5cea94/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_seal_bag",
+      "revision": "47239278c64e391cd06606f2ef99f339f1b70fe7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_seal_bag/blob/47239278c64e391cd06606f2ef99f339f1b70fe7/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Clothes",
+      "revision": "5fbb0a7d6bb2950d7e23cb515a2afaad9edceac4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Clothes/blob/5fbb0a7d6bb2950d7e23cb515a2afaad9edceac4/README.md"
+    },
+    {
+      "id": "unitreerobotics/R1_Dex1_Fold_Towel",
+      "revision": "0611a1fc08ea3c2ad293988614c766c5b4418b60",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/R1_Dex1_Fold_Towel/blob/0611a1fc08ea3c2ad293988614c766c5b4418b60/README.md"
+    },
+    {
+      "id": "RoboCOIN/Realman_RMC_AIDA_L_storage_peach_box",
+      "revision": "e6704db78cfe3853aaa5d0e149fd708183ad2879",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Realman_RMC_AIDA_L_storage_peach_box/blob/e6704db78cfe3853aaa5d0e149fd708183ad2879/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Sort_Fruit",
+      "revision": "0786878ff299a291a441b6e9c71b47f133a3198f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Sort_Fruit/blob/0786878ff299a291a441b6e9c71b47f133a3198f/README.md"
+    },
+    {
+      "id": "zcyqyq/dgn2_2",
+      "revision": "b29fed32d5af3f83d981ff4cefc317ac26d3eed6",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/zcyqyq/dgn2_2/blob/b29fed32d5af3f83d981ff4cefc317ac26d3eed6/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Pour_Drink",
+      "revision": "0736fc299d4a4ada5b396ac4baf77530d4194cbd",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Pour_Drink/blob/0736fc299d4a4ada5b396ac4baf77530d4194cbd/README.md"
+    },
+    {
+      "id": "allenai/eval_molmoact_candy_sorting_in-distribution",
+      "revision": "b68b2df889134d23751ee09f3abc00b2cb94be71",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/eval_molmoact_candy_sorting_in-distribution/blob/b68b2df889134d23751ee09f3abc00b2cb94be71/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Supermarket_Shelf_Organizing",
+      "revision": "d694aed0b35319d1a97251b8986dbedd40568c8f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Supermarket_Shelf_Organizing/blob/d694aed0b35319d1a97251b8986dbedd40568c8f/README.md"
+    },
+    {
+      "id": "unitreerobotics/R1_Dex1_Put_Pens_Into_Drawer",
+      "revision": "38146c6546e6b04baca944170a7770d313cbb0cb",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/R1_Dex1_Put_Pens_Into_Drawer/blob/38146c6546e6b04baca944170a7770d313cbb0cb/README.md"
+    },
+    {
+      "id": "dunnolab/so-combined-eng",
+      "revision": "f37c4c06e9842d19b754a95986888d02cb0e13fe",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/dunnolab/so-combined-eng/blob/f37c4c06e9842d19b754a95986888d02cb0e13fe/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Pick_Up_Drinks",
+      "revision": "ffeb7a88693c4dfc5a9e68135647b022d5785b4b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Pick_Up_Drinks/blob/ffeb7a88693c4dfc5a9e68135647b022d5785b4b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right",
+      "revision": "8ab9c6e79474d260bdd465c9359b7ba51f5ba064",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right/blob/8ab9c6e79474d260bdd465c9359b7ba51f5ba064/README.md"
+    },
+    {
+      "id": "unitreerobotics/R1_Dex1_Set_Plates",
+      "revision": "c1517b1c0004b19ac5c7a5226159307bfe2037e1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/R1_Dex1_Set_Plates/blob/c1517b1c0004b19ac5c7a5226159307bfe2037e1/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Sink_Towel",
+      "revision": "dc6c87ac69e5922e464bf9e090733dcc23447599",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Sink_Towel/blob/dc6c87ac69e5922e464bf9e090733dcc23447599/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/jaco_play_lerobot",
+      "revision": "c5638a111bc03ad40884848d36fa4ee9235951d7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/jaco_play_lerobot/blob/c5638a111bc03ad40884848d36fa4ee9235951d7/README.md"
+    },
+    {
+      "id": "MinhDuk/final_dataset_annotated",
+      "revision": "7e2559e96cb72b443328f8986be9ebfdbb327f90",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/MinhDuk/final_dataset_annotated/blob/7e2559e96cb72b443328f8986be9ebfdbb327f90/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_fold_towel_tray_twice",
+      "revision": "769bf7e865ed2dbed99292fb0dd39226fcc1b792",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_towel_tray_twice/blob/769bf7e865ed2dbed99292fb0dd39226fcc1b792/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_organize_desk_fail",
+      "revision": "286715a7c74f1913b132af7e6ad2cff2de5493a1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_organize_desk_fail/blob/286715a7c74f1913b132af7e6ad2cff2de5493a1/README.md"
+    },
+    {
+      "id": "unitreerobotics/R1_Dex1_Pour_Popcorn_Between_Bowls",
+      "revision": "2d3305b9cca08ec65fa1fc0fe8722fd38b3a53a1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/R1_Dex1_Pour_Popcorn_Between_Bowls/blob/2d3305b9cca08ec65fa1fc0fe8722fd38b3a53a1/README.md"
+    },
+    {
+      "id": "VoicAndrei/so100_kitchen",
+      "revision": "838ad7bb6d118630c1c49cc2ee8ab9edef933c79",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/VoicAndrei/so100_kitchen/blob/838ad7bb6d118630c1c49cc2ee8ab9edef933c79/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/cmu_play_fusion_lerobot",
+      "revision": "076e8a3bdea88883914c16e32aed0db6cf932218",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/cmu_play_fusion_lerobot/blob/076e8a3bdea88883914c16e32aed0db6cf932218/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_pour_drink_bottle_cup",
+      "revision": "38b3cc711eb087696a80f6407819a87be098b732",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_pour_drink_bottle_cup/blob/38b3cc711eb087696a80f6407819a87be098b732/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_organize_test_tube",
+      "revision": "3176196306fd1d613c2873bd229480bc775e75f4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_organize_test_tube/blob/3176196306fd1d613c2873bd229480bc775e75f4/README.md"
+    },
+    {
+      "id": "jnogga/droid_success_high_quality",
+      "revision": "0d8a0c96c1e3b00ee96bed5bf74bb0f0480d20aa",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/jnogga/droid_success_high_quality/blob/0d8a0c96c1e3b00ee96bed5bf74bb0f0480d20aa/README.md"
+    },
+    {
+      "id": "unitreerobotics/Z1_StackBox_Dataset",
+      "revision": "2558486e33655599acda7f222abf87be5a627ffa",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/Z1_StackBox_Dataset/blob/2558486e33655599acda7f222abf87be5a627ffa/README.md"
+    },
+    {
+      "id": "ember-lab-berkeley/robocasa365-pretrain-atomic",
+      "revision": "d5eac857ee9b07ff089e89c594c64493b8df6e41",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/ember-lab-berkeley/robocasa365-pretrain-atomic/blob/d5eac857ee9b07ff089e89c594c64493b8df6e41/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_StorePaddle",
+      "revision": "31a01c90e6fee2724c705fa5345320d57ecd7f41",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StorePaddle/blob/31a01c90e6fee2724c705fa5345320d57ecd7f41/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Put_Vegetables_Into_Basket",
+      "revision": "7e6a32b29696f963661a9dd40c7b7c93afa79008",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Put_Vegetables_Into_Basket/blob/7e6a32b29696f963661a9dd40c7b7c93afa79008/README.md"
+    },
+    {
+      "id": "allenai/eval_molmoact_cup_storing_in-distribution",
+      "revision": "08a682af4cc3acfdc583894f8756a0cbb9018bad",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/eval_molmoact_cup_storing_in-distribution/blob/08a682af4cc3acfdc583894f8756a0cbb9018bad/README.md"
+    },
+    {
+      "id": "DAVIAN-Robotics/droid_v3",
+      "revision": "05664505935e7305cba4de57fa7cdd372f931bc4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/DAVIAN-Robotics/droid_v3/blob/05664505935e7305cba4de57fa7cdd372f931bc4/README.md"
+    },
+    {
+      "id": "BitRobot/berkeley-frodobots-lerobot-7k",
+      "revision": "096912cad3512e29d95dd809af7cb9fc020e4de7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/BitRobot/berkeley-frodobots-lerobot-7k/blob/096912cad3512e29d95dd809af7cb9fc020e4de7/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Wipe_Board",
+      "revision": "ab2fab16f5b370d4970b0702e01b52e39a925653",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Wipe_Board/blob/ab2fab16f5b370d4970b0702e01b52e39a925653/README.md"
+    },
+    {
+      "id": "wanguu1/MolmoAct2-BimanualYAM-Dataset",
+      "revision": "bff8df638c46a41fcbaad14625e92f710be552ba",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/wanguu1/MolmoAct2-BimanualYAM-Dataset/blob/bff8df638c46a41fcbaad14625e92f710be552ba/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_OrganizeStationery",
+      "revision": "e221530795d192c377af0c5afe4310c9bb860a83",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeStationery/blob/e221530795d192c377af0c5afe4310c9bb860a83/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Multiple_Cushions",
+      "revision": "e5bd1986d59a47d41a5ba1ae1d74ebd9e0c13e64",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Multiple_Cushions/blob/e5bd1986d59a47d41a5ba1ae1d74ebd9e0c13e64/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Empty_Folder_In_Cabinet",
+      "revision": "18a2bfeca047a14963245112be6e9ebf9122bb5f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Empty_Folder_In_Cabinet/blob/18a2bfeca047a14963245112be6e9ebf9122bb5f/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_mix_color_large_test_tube",
+      "revision": "0144934c9b92d77dabd6617287da74479815b215",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_mix_color_large_test_tube/blob/0144934c9b92d77dabd6617287da74479815b215/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_thread_velcro",
+      "revision": "0c821c87334087dc8d385f55f236e9f9e5565ebf",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_thread_velcro/blob/0c821c87334087dc8d385f55f236e9f9e5565ebf/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Open_Box",
+      "revision": "1784a30eba68907e378b8f3b696094c369368c74",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Open_Box/blob/1784a30eba68907e378b8f3b696094c369368c74/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ZipUp",
+      "revision": "7926dc4c5e412523a123308baef9669fc17f031f",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ZipUp/blob/7926dc4c5e412523a123308baef9669fc17f031f/README.md"
+    },
+    {
+      "id": "enactic/openarm-2-cell-pick_up_cube_mujoco-lerobot",
+      "revision": "c37b77992de5004bf0f6f582cbe2e369fc8f9fe4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/enactic/openarm-2-cell-pick_up_cube_mujoco-lerobot/blob/c37b77992de5004bf0f6f582cbe2e369fc8f9fe4/README.md"
+    },
+    {
+      "id": "yaak-ai/L2D-v3",
+      "revision": "c9a9d0713e251068c83e2c43df4c8a9d1344b748",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/yaak-ai/L2D-v3/blob/c9a9d0713e251068c83e2c43df4c8a9d1344b748/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Cloth_On_Bed_And_Put_In_Laundry",
+      "revision": "3f0ab18de0368dfd116a55d650af971dcddb5d0e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Cloth_On_Bed_And_Put_In_Laundry/blob/3f0ab18de0368dfd116a55d650af971dcddb5d0e/README.md"
+    },
+    {
+      "id": "mncai/G1_Dex3_Trash_LocoManipulation",
+      "revision": "353a0bfd9c375685de3076f60012db5425779005",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/mncai/G1_Dex3_Trash_LocoManipulation/blob/353a0bfd9c375685de3076f60012db5425779005/README.md"
+    },
+    {
+      "id": "lerobot/abc_130k_v3_val",
+      "revision": "46ca817c39d3df08115a75c31b3cd3867e3d875a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/abc_130k_v3_val/blob/46ca817c39d3df08115a75c31b3cd3867e3d875a/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left",
+      "revision": "62afdd9d72c3b3375d510084b54bbfc06bcfdb96",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left/blob/62afdd9d72c3b3375d510084b54bbfc06bcfdb96/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex3_ObjectPlacement_Dataset",
+      "revision": "2e1d63e5fd9587e1240b889c51c6553be6910027",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_ObjectPlacement_Dataset/blob/2e1d63e5fd9587e1240b889c51c6553be6910027/README.md"
+    },
+    {
+      "id": "RoboCOIN/Realman_RMC_AIDA_L_fold_towel",
+      "revision": "839389f8526ef21c5b34a6981b5efeca516d6578",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Realman_RMC_AIDA_L_fold_towel/blob/839389f8526ef21c5b34a6981b5efeca516d6578/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_PackDoll",
+      "revision": "130691169124d4475923e62c041d68b9784ab285",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PackDoll/blob/130691169124d4475923e62c041d68b9784ab285/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_RemovePinnedNote",
+      "revision": "5f076fa62befa792f120186cc41edce4f76c3782",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_RemovePinnedNote/blob/5f076fa62befa792f120186cc41edce4f76c3782/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Adjust_Sickbed",
+      "revision": "8075ab58574720543e812e07ac291dc1e5074925",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Adjust_Sickbed/blob/8075ab58574720543e812e07ac291dc1e5074925/README.md"
+    },
+    {
+      "id": "ygtxr1997/fractal20220817_data_lerobot",
+      "revision": "06e815de32dc0d6ee346a542410f8a23aec88adb",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/ygtxr1997/fractal20220817_data_lerobot/blob/06e815de32dc0d6ee346a542410f8a23aec88adb/README.md"
+    },
+    {
+      "id": "LightwheelAI/Lightwheel-Tasks-X7S",
+      "revision": "d277b5fe5477f7a941f5fdf6e61943d51ed7c2de",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-X7S/blob/d277b5fe5477f7a941f5fdf6e61943d51ed7c2de/README.md"
+    },
+    {
+      "id": "JensenYuan/DexTacWAM_cube_handover",
+      "revision": "00b652dd60b1f718e029ac9d235be60594c1a05b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/JensenYuan/DexTacWAM_cube_handover/blob/00b652dd60b1f718e029ac9d235be60594c1a05b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Put_Pens_In_Box",
+      "revision": "490ee5237d9705c1e506af2c56a512955011288a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Put_Pens_In_Box/blob/490ee5237d9705c1e506af2c56a512955011288a/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Push_Wheelchair",
+      "revision": "3d6babaebf9c156a20afe9ef36c4a1a77c6c346e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Push_Wheelchair/blob/3d6babaebf9c156a20afe9ef36c4a1a77c6c346e/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Clean_Living_Room",
+      "revision": "49790414be37bdb160681983c69a256d84484f14",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Clean_Living_Room/blob/49790414be37bdb160681983c69a256d84484f14/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_PackPhone",
+      "revision": "e465482005875596a1aca70b905df1bde196aa36",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PackPhone/blob/e465482005875596a1aca70b905df1bde196aa36/README.md"
+    },
+    {
+      "id": "youliangtan/so101-table-cleanup",
+      "revision": "f9b5e3f004d4dceee8bc8efbaf55cd013e46b707",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/youliangtan/so101-table-cleanup/blob/f9b5e3f004d4dceee8bc8efbaf55cd013e46b707/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/nyu_franka_play_dataset_lerobot",
+      "revision": "1e3b48c92d367dbca044c8fb5f1106d1f1be0542",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/nyu_franka_play_dataset_lerobot/blob/1e3b48c92d367dbca044c8fb5f1106d1f1be0542/README.md"
+    },
+    {
+      "id": "RoboCOIN/AI2_Alphabot_2_insert_straw",
+      "revision": "05654e4864803eb786d21f18dc80d04d65408330",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/AI2_Alphabot_2_insert_straw/blob/05654e4864803eb786d21f18dc80d04d65408330/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_OrganizeBookshelf",
+      "revision": "3a8c07bb504e51f6930d91333ad0c0fca80cbc39",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_OrganizeBookshelf/blob/3a8c07bb504e51f6930d91333ad0c0fca80cbc39/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Unlock",
+      "revision": "2d443e41f6d4d9895abb6f7e0647cdd28eacfb78",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Unlock/blob/2d443e41f6d4d9895abb6f7e0647cdd28eacfb78/README.md"
+    },
+    {
+      "id": "sriramsk/droid_lerobot",
+      "revision": "ef260ee3f0de9c88c585e0cb8686fc267f3d5f16",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/sriramsk/droid_lerobot/blob/ef260ee3f0de9c88c585e0cb8686fc267f3d5f16/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_tape",
+      "revision": "92955878beb0da15eee5d4d869841577f87e903e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_tape/blob/92955878beb0da15eee5d4d869841577f87e903e/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galbot_G1_pick_floor_trash",
+      "revision": "b607f23e28fbfacde04d1c566d35e2710b785fff",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galbot_G1_pick_floor_trash/blob/b607f23e28fbfacde04d1c566d35e2710b785fff/README.md"
+    },
+    {
+      "id": "cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11",
+      "revision": "3bd893e0b35cb69bfce3c93bd1efa8c00dc7dbe4",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11/blob/3bd893e0b35cb69bfce3c93bd1efa8c00dc7dbe4/README.md"
+    },
+    {
+      "id": "aractingi/droid_1.0.1",
+      "revision": "e1c01267f5d116a4adfa5e0a0c6eacfc6ba2a14d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/aractingi/droid_1.0.1/blob/e1c01267f5d116a4adfa5e0a0c6eacfc6ba2a14d/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Open_Bottle_Cap",
+      "revision": "2a00c5fb36d53fcf2ce60918396c87a84b7cb10c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Open_Bottle_Cap/blob/2a00c5fb36d53fcf2ce60918396c87a84b7cb10c/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Load_Shoes_On_Conveyor",
+      "revision": "073ac86024071cfa3b7a63c1951dcaa04f3eaedd",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Load_Shoes_On_Conveyor/blob/073ac86024071cfa3b7a63c1951dcaa04f3eaedd/README.md"
+    },
+    {
+      "id": "fracapuano/behavior1k",
+      "revision": "a53c948d9370b4b37c1c1461cbd9e9f5cff4bc47",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/fracapuano/behavior1k/blob/a53c948d9370b4b37c1c1461cbd9e9f5cff4bc47/README.md"
+    },
+    {
+      "id": "suz22/RoboTwin_clean",
+      "revision": "1a4227f2ccce3148adc786bd0d2d9d7d971a9086",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/suz22/RoboTwin_clean/blob/1a4227f2ccce3148adc786bd0d2d9d7d971a9086/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_mix_color",
+      "revision": "74b6a2a077a6f95c7863d1272d454073dc34c466",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_mix_color/blob/74b6a2a077a6f95c7863d1272d454073dc34c466/README.md"
+    },
+    {
+      "id": "iantc104/av_aloha_sim_thread_needle",
+      "revision": "3f025db251df9d849e4def56e54b92f086030cda",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/iantc104/av_aloha_sim_thread_needle/blob/3f025db251df9d849e4def56e54b92f086030cda/README.md"
+    },
+    {
+      "id": "Voxel51/tavis-head-gr1t2-800ep",
+      "revision": "90f055680b14f61f994ef977a7ec8e5ecf886ac9",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/Voxel51/tavis-head-gr1t2-800ep/blob/90f055680b14f61f994ef977a7ec8e5ecf886ac9/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_ArrangeTestTubes",
+      "revision": "212d202c00b50aa8106c40ee1e4838371fb5ab61",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_ArrangeTestTubes/blob/212d202c00b50aa8106c40ee1e4838371fb5ab61/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex3_GraspSquare_Dataset",
+      "revision": "c2b44ca4c5f6329d75143613f9f1eada0cf94c62",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_GraspSquare_Dataset/blob/c2b44ca4c5f6329d75143613f9f1eada0cf94c62/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Store_Hexagonal_Wrenches",
+      "revision": "68a7279e56d5fa46627add51c7b06204fc381bc7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Store_Hexagonal_Wrenches/blob/68a7279e56d5fa46627add51c7b06204fc381bc7/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_pour_water_bottle_cup_cup",
+      "revision": "b01897282f237a89f66155a8dce05e1b957552d1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_pour_water_bottle_cup_cup/blob/b01897282f237a89f66155a8dce05e1b957552d1/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_StackBowls",
+      "revision": "b82957eb98caf4979380ecedcd0e07ad626aa373",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StackBowls/blob/b82957eb98caf4979380ecedcd0e07ad626aa373/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_fork_pick_up",
+      "revision": "6fa573d72f1a2d7c42fcbba4c9dd039b716c0161",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_fork_pick_up/blob/6fa573d72f1a2d7c42fcbba4c9dd039b716c0161/README.md"
+    },
+    {
+      "id": "LightwheelAI/leisaac-pick-orange-mimic-v0",
+      "revision": "d755e876e71474a10b70ac178d54fdcf96e76fc7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/leisaac-pick-orange-mimic-v0/blob/d755e876e71474a10b70ac178d54fdcf96e76fc7/README.md"
+    },
+    {
+      "id": "lerobot/aloha_static_vinh_cup",
+      "revision": "1dcb5a15701f6a9f4f90f39ad054b4d525f7883b",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/aloha_static_vinh_cup/blob/1dcb5a15701f6a9f4f90f39ad054b4d525f7883b/README.md"
+    },
+    {
+      "id": "Voxel51/tavis-head-reachy2-800ep",
+      "revision": "cfccb0328027c9d1262a2063669dee1045e8413a",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/Voxel51/tavis-head-reachy2-800ep/blob/cfccb0328027c9d1262a2063669dee1045e8413a/README.md"
+    },
+    {
+      "id": "RoboCOIN/Realman_RMC_AIDA_L_storage_towel_basket",
+      "revision": "fbcf029f68a6145b1cec9f20445eb9bd452c3c01",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Realman_RMC_AIDA_L_storage_towel_basket/blob/fbcf029f68a6145b1cec9f20445eb9bd452c3c01/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_PickOutBatteries",
+      "revision": "7940bd3c67eba71f880af163028d1a0d66650c9e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_PickOutBatteries/blob/7940bd3c67eba71f880af163028d1a0d66650c9e/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_DisconnectEthernet",
+      "revision": "847f5f7f35cc895b99506864f907029bf34c9910",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_DisconnectEthernet/blob/847f5f7f35cc895b99506864f907029bf34c9910/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_SyringeWaterTransfer",
+      "revision": "57de44f5fa641557a1bb51dc539cffcb517a0326",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_SyringeWaterTransfer/blob/57de44f5fa641557a1bb51dc539cffcb517a0326/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/nyu_door_opening_surprising_effectiveness_lerobot",
+      "revision": "f5be91c13e6240402d4977480aec0440e32786aa",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/nyu_door_opening_surprising_effectiveness_lerobot/blob/f5be91c13e6240402d4977480aec0440e32786aa/README.md"
+    },
+    {
+      "id": "IlyaGusev/so101_pick_gum",
+      "revision": "82136b23ac2a6bbb9927baca8e79ae98da53db79",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IlyaGusev/so101_pick_gum/blob/82136b23ac2a6bbb9927baca8e79ae98da53db79/README.md"
+    },
+    {
+      "id": "iantc104/av_aloha_sim_cube_transfer",
+      "revision": "0e5399351d7b34bc422ec6d2511d12bee33a352a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/iantc104/av_aloha_sim_cube_transfer/blob/0e5399351d7b34bc422ec6d2511d12bee33a352a/README.md"
+    },
+    {
+      "id": "IPEC-COMMUNITY/dobbe_lerobot",
+      "revision": "538cbb8366c61164d89bfe5e2f4976f00f839103",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/IPEC-COMMUNITY/dobbe_lerobot/blob/538cbb8366c61164d89bfe5e2f4976f00f839103/README.md"
+    },
+    {
+      "id": "Voxel51/droid-3d-rgb-68ep",
+      "revision": "cd9d059978f3a286d10baab83c22bfb9bbd45f52",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/Voxel51/droid-3d-rgb-68ep/blob/cd9d059978f3a286d10baab83c22bfb9bbd45f52/README.md"
+    },
+    {
+      "id": "allenai/MolmoAct2-RT-1-Dataset",
+      "revision": "56f8834c03a6d92820a6d0a0731cf2f85b5689a7",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/allenai/MolmoAct2-RT-1-Dataset/blob/56f8834c03a6d92820a6d0a0731cf2f85b5689a7/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Clean_Tea_Table_Garbage",
+      "revision": "c33408d37ab65817bef6034c87594177db4060fe",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Clean_Tea_Table_Garbage/blob/c33408d37ab65817bef6034c87594177db4060fe/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Store_Camera",
+      "revision": "99d073a565138757893b3f3ef83f9fbd8ea178e1",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Store_Camera/blob/99d073a565138757893b3f3ef83f9fbd8ea178e1/README.md"
+    },
+    {
+      "id": "RoboCOIN/Agilex_Cobot_Magic_move_object_black_tablecloth",
+      "revision": "49aa444d38bde51e2415272647200e70e8230233",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_move_object_black_tablecloth/blob/49aa444d38bde51e2415272647200e70e8230233/README.md"
+    },
+    {
+      "id": "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+      "revision": "ee3f9a34902f57e2db63dbc9a2c06205428258f5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-G1-WBC/blob/ee3f9a34902f57e2db63dbc9a2c06205428258f5/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Hang_Keys",
+      "revision": "cd36b7e661094382534659e4dd8f136e3cbf85be",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Hang_Keys/blob/cd36b7e661094382534659e4dd8f136e3cbf85be/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galaxea_R1_Lite_mix_red_yellow_left_large_test_tube",
+      "revision": "f32383071e90569802df0ac52de690d4908c4e64",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galaxea_R1_Lite_mix_red_yellow_left_large_test_tube/blob/f32383071e90569802df0ac52de690d4908c4e64/README.md"
+    },
+    {
+      "id": "RoboCOIN/AI2_Alphabot_2_arrange_teaset",
+      "revision": "94651b9743803bd3426929169eff2f43f7cc711a",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/AI2_Alphabot_2_arrange_teaset/blob/94651b9743803bd3426929169eff2f43f7cc711a/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_StoreEarphones",
+      "revision": "26c06c11200dc1706036f98d1c1c2ff2c79db894",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_StoreEarphones/blob/26c06c11200dc1706036f98d1c1c2ff2c79db894/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Pick_Up_Clothes",
+      "revision": "86a78c15de590d52969238cba296d22c093c8149",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Pick_Up_Clothes/blob/86a78c15de590d52969238cba296d22c093c8149/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Collect_Eggs",
+      "revision": "5ecf12458cc190dd06cc20cada7e12fe979b6ad2",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Collect_Eggs/blob/5ecf12458cc190dd06cc20cada7e12fe979b6ad2/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex3_CameraPackaging_Dataset",
+      "revision": "c52f7483347c1901739c025a640982a22a44a70d",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex3_CameraPackaging_Dataset/blob/c52f7483347c1901739c025a640982a22a44a70d/README.md"
+    },
+    {
+      "id": "LightwheelAI/Lightwheel-Tasks-Double-Piper",
+      "revision": "35fe071fb4d0a66f9410513426607544e566bb8c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/LightwheelAI/Lightwheel-Tasks-Double-Piper/blob/35fe071fb4d0a66f9410513426607544e566bb8c/README.md"
+    },
+    {
+      "id": "Voxel51/fmb-multi-302ep",
+      "revision": "46d1655417eaa47601ee53a9d0a33379a2a14dd4",
+      "license": "cc-by-4.0",
+      "card": "https://huggingface.co/datasets/Voxel51/fmb-multi-302ep/blob/46d1655417eaa47601ee53a9d0a33379a2a14dd4/README.md"
+    },
+    {
+      "id": "RoboCOIN/Airbot_MMK2_storage_book",
+      "revision": "f6bdd6982fc46ce94c33698ec8a81e6364ba3b83",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Airbot_MMK2_storage_book/blob/f6bdd6982fc46ce94c33698ec8a81e6364ba3b83/README.md"
+    },
+    {
+      "id": "Voxel51/robocasa-MG_100",
+      "revision": "314700962a34e485731f9f82feee4618e788a60e",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Voxel51/robocasa-MG_100/blob/314700962a34e485731f9f82feee4618e788a60e/README.md"
+    },
+    {
+      "id": "lerobot/utokyo_xarm_pick_and_place",
+      "revision": "da56c23e1b6d32c101c300b85dc54288b53ea63c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/lerobot/utokyo_xarm_pick_and_place/blob/da56c23e1b6d32c101c300b85dc54288b53ea63c/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket",
+      "revision": "9390daf3d6894f29f5d0e2f4d549af8795d8cccf",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Vegetables_Into_Basket/blob/9390daf3d6894f29f5d0e2f4d549af8795d8cccf/README.md"
+    },
+    {
+      "id": "yinchenghust/libero_cot",
+      "revision": "1b0eb9f7687a887b223fd5f549f19503a91d9352",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/yinchenghust/libero_cot/blob/1b0eb9f7687a887b223fd5f549f19503a91d9352/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Take_Food_Out_Oven",
+      "revision": "a1defd1bfa74486849d04d62bd4946643b74d1d5",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Take_Food_Out_Oven/blob/a1defd1bfa74486849d04d62bd4946643b74d1d5/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge",
+      "revision": "6374c4e8ff1f36d8889293538004b73d86305322",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Inspire_Put_Drinks_Into_Fridge/blob/6374c4e8ff1f36d8889293538004b73d86305322/README.md"
+    },
+    {
+      "id": "lerobot/utaustin_mutex",
+      "revision": "a880eaeec88c6fcb6cd75e24ecf78f56fa96e559",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/lerobot/utaustin_mutex/blob/a880eaeec88c6fcb6cd75e24ecf78f56fa96e559/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_WBT_Brainco_Hang_Up_Clothes",
+      "revision": "306b6f2cabcd63d29f1ae213644418e0a2dfa45c",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Hang_Up_Clothes/blob/306b6f2cabcd63d29f1ae213644418e0a2dfa45c/README.md"
+    },
+    {
+      "id": "MarcelTorne/fold_pants_preferences",
+      "revision": "998564b4ea4b790ebf19ea95226266ee07ff3c60",
+      "license": "mit",
+      "card": "https://huggingface.co/datasets/MarcelTorne/fold_pants_preferences/blob/998564b4ea4b790ebf19ea95226266ee07ff3c60/README.md"
+    },
+    {
+      "id": "RoboCOIN/Realman_RMC_AIDA_L_storage_peach_drawer",
+      "revision": "b86c9f8cfc149a9586aa8710405eb5e363a3773b",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Realman_RMC_AIDA_L_storage_peach_drawer/blob/b86c9f8cfc149a9586aa8710405eb5e363a3773b/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Packaged_Bread",
+      "revision": "a5f409ccc29a9ec814cf442d78731437894bab73",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Packaged_Bread/blob/a5f409ccc29a9ec814cf442d78731437894bab73/README.md"
+    },
+    {
+      "id": "unitreerobotics/G1_Dex1_Install_Screw_Head",
+      "revision": "27f8eb82cae6b74fafdd6c0a804b41d08ef8b073",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Install_Screw_Head/blob/27f8eb82cae6b74fafdd6c0a804b41d08ef8b073/README.md"
+    },
+    {
+      "id": "JensenYuan/DexTacWAM_pick_place_cube",
+      "revision": "f6a08ab77e3b91494cee1cc872d04cc3dc1a2eb3",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/JensenYuan/DexTacWAM_pick_place_cube/blob/f6a08ab77e3b91494cee1cc872d04cc3dc1a2eb3/README.md"
+    },
+    {
+      "id": "RoboCOIN/Galbot_G1_load_floor_trash_3",
+      "revision": "26a38ab309e8302834973e2d7205b34f74596bd9",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/RoboCOIN/Galbot_G1_load_floor_trash_3/blob/26a38ab309e8302834973e2d7205b34f74596bd9/README.md"
+    },
+    {
+      "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+      "revision": "b04f54b130ea84f25ab711b6dece329b3eaa8245",
+      "license": "apache-2.0",
+      "card": "https://huggingface.co/datasets/Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full/blob/b04f54b130ea84f25ab711b6dece329b3eaa8245/README.md"
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+ "datasets": {
+  "used_in": "P44-3",
+  "what": "入库数据集",
+  "sql": "select count(*) from datasets",
+  "value": 350
+ },
+ "cameras": {
+  "used_in": "P44-3",
+  "what": "cameras 表行数",
+  "sql": "select count(*) from cameras",
+  "value": 1268
+ },
+ "tasks_stored": {
+  "used_in": "P44-3 P45-1",
+  "what": "tasks 表行数（每个数据集的任务描述全部保留）",
+  "sql": "select count(*) from tasks",
+  "value": 1099826
+ },
+ "tasks_real": {
+  "used_in": "P45-1",
+  "what": "上游任务记录条数（n_tasks 之和，等于 tasks 表行数）",
+  "sql": "select sum(n_tasks) from datasets",
+  "value": 1099826
+ },
+ "tasks_texts": {
+  "used_in": "P45-1",
+  "what": "不同任务描述条数（同一数据集里文字相同的记录算一条，n_task_texts 之和）",
+  "sql": "select sum(n_task_texts) from datasets",
+  "value": 1084239
+ },
+ "tasks_stored_chars": {
+  "used_in": "P45-1",
+  "what": "快照里任务描述的总字符数",
+  "sql": "select sum(length(task)) from tasks",
+  "value": 63097474
+ },
+ "g1_spellings": {
+  "used_in": "P44-4",
+  "what": "robot_type 含 g1 的写法和各自个数",
+  "sql": "select robot_type, count(*) from datasets where lower(robot_type) like '%g1%' group by 1 order by 2 desc",
+  "value": [
+   [
+    "unitree_g1",
+    44
+   ],
+   [
+    "unitree_g1_inspire",
+    24
+   ],
+   [
+    "unitree_g1_brainco",
+    22
+   ],
+   [
+    "G1_ALL",
+    9
+   ],
+   [
+    "Unitree_G1",
+    6
+   ],
+   [
+    "unitree_g1_dex3",
+    1
+   ],
+   [
+    "unitree_g1_dex1",
+    1
+   ],
+   [
+    "unitree_g1_8520",
+    1
+   ],
+   [
+    "g1_wbc",
+    1
+   ],
+   [
+    "g1_controller",
+    1
+   ],
+   [
+    "Unitree_G1_Gripper",
+    1
+   ]
+  ]
+ },
+ "franka_spellings": {
+  "used_in": "P44-4",
+  "what": "Franka 系列的写法和各自个数",
+  "sql": "select robot_type, count(*) from datasets where lower(robot_type) like '%franka%' or lower(robot_type) like '%panda%' or lower(robot_type) = 'fr3' group by 1 order by 2 desc",
+  "value": [
+   [
+    "franka",
+    19
+   ],
+   [
+    "panda",
+    12
+   ],
+   [
+    "Franka",
+    9
+   ],
+   [
+    "PandaOmron",
+    6
+   ],
+   [
+    "franka_emika_panda_robotiq_2F-85",
+    3
+   ],
+   [
+    "libero_panda",
+    1
+   ]
+  ]
+ },
+ "robot_type_unclear": {
+  "used_in": "P44-4",
+  "what": "robot_type 为空、空字符串或 unknown",
+  "sql": "select count(*) from datasets where robot_type is null or trim(robot_type) in ('', 'unknown')",
+  "value": 34
+ },
+ "wrist_spellings": {
+  "used_in": "P44-4",
+  "what": "摄像头名含 wrist 的写法（前 12 种）和出现次数",
+  "sql": "select camera, count(*) from cameras where lower(camera) like '%wrist%' group by 1 order by 2 desc, 1 limit 12",
+  "value": [
+   [
+    "wrist_left",
+    101
+   ],
+   [
+    "wrist_right",
+    94
+   ],
+   [
+    "cam_left_wrist_rgb",
+    39
+   ],
+   [
+    "cam_right_wrist_rgb",
+    39
+   ],
+   [
+    "cam_left_wrist",
+    37
+   ],
+   [
+    "cam_right_wrist",
+    37
+   ],
+   [
+    "wrist_left_ir",
+    37
+   ],
+   [
+    "wrist_right_ir",
+    37
+   ],
+   [
+    "left_wrist",
+    27
+   ],
+   [
+    "right_wrist",
+    27
+   ],
+   [
+    "wrist",
+    21
+   ],
+   [
+    "wrist_image",
+    14
+   ]
+  ]
+ },
+ "wrist_spelling_count": {
+  "used_in": "P44-4",
+  "what": "摄像头名含 wrist 的写法种数",
+  "sql": "select count(distinct camera) from cameras where lower(camera) like '%wrist%'",
+  "value": 29
+ },
+ "cup_hits_cupboard": {
+  "used_in": "P44-4",
+  "what": "任务含 cupboard 的数据集（搜 cup 会误中）",
+  "sql": "select count(distinct dataset_id) from tasks where lower(task) like '%cupboard%'",
+  "value": 22
+ },
+ "fold_hits_folder": {
+  "used_in": "P44-4",
+  "what": "任务含 folder 的数据集（搜 fold 会误中）",
+  "sql": "select count(distinct dataset_id) from tasks where lower(task) like '%folder%'",
+  "value": 26
+ },
+ "tasks_joined_by_at": {
+  "used_in": "P44-4",
+  "what": "用 @ 把几种说法连在一起的任务描述",
+  "sql": "select count(*) from tasks where task like '%@%'",
+  "value": 39
+ },
+ "row_g1": {
+  "used_in": "P44-3",
+  "what": "真实数据一行：宇树 G1",
+  "sql": "select id, author, license, downloads, robot_type, fps, total_episodes, n_cameras, n_tasks from datasets where id = 'unitreerobotics/G1_Dex1_Hang_Pants'",
+  "value": [
+   [
+    "unitreerobotics/G1_Dex1_Hang_Pants",
+    "unitreerobotics",
+    "apache-2.0",
+    3187,
+    "unitree_g1",
+    30.0,
+    1400,
+    8,
+    2
+   ]
+  ]
+ },
+ "row_g1_cameras": {
+  "used_in": "P44-3",
+  "what": "这一行的摄像头",
+  "sql": "select camera from cameras where dataset_id = 'unitreerobotics/G1_Dex1_Hang_Pants' order by camera",
+  "value": [
+   [
+    "head_stereo_left"
+   ],
+   [
+    "head_stereo_left_rec"
+   ],
+   [
+    "head_stereo_right"
+   ],
+   [
+    "head_stereo_right_rec"
+   ],
+   [
+    "wrist_left"
+   ],
+   [
+    "wrist_left_ir"
+   ],
+   [
+    "wrist_right"
+   ],
+   [
+    "wrist_right_ir"
+   ]
+  ]
+ },
+ "row_droid": {
+  "used_in": "P44-3",
+  "what": "对比一行：DROID",
+  "sql": "select id, author, license, downloads, robot_type, fps, total_episodes, n_cameras, n_tasks from datasets where id = 'cadene/droid_1.0.1'",
+  "value": [
+   [
+    "cadene/droid_1.0.1",
+    "cadene",
+    "apache-2.0",
+    179635,
+    "Franka",
+    15.0,
+    95600,
+    3,
+    49607
+   ]
+  ]
+ },
+ "demo_towel": {
+  "used_in": "P44-2",
+  "what": "任务同时含 fold 和 towel 的数据集数（开发集 D13 的候选；另有人工确认的参考名单）",
+  "sql": "select count(distinct dataset_id) from tasks where lower(task) like '%fold%' and lower(task) like '%towel%'",
+  "value": 43
+ },
+ "demo_so_30fps_wrist": {
+  "used_in": "P44-2",
+  "what": "成品演示：SO-100/101 系列、30 fps、带手腕摄像头",
+  "sql": "select count(*) from datasets d where (lower(robot_type) like 'so10%' or lower(robot_type) in ('so_follower','bi_so_follower')) and fps = 30 and exists (select 1 from cameras c where c.dataset_id = d.id and lower(c.camera) like '%wrist%')",
+  "value": 14
+ },
+ "demo_so_follower_literal": {
+  "used_in": "P3-3",
+  "what": "照字面查：robot_type 是 so_follower、30 fps、带手腕摄像头（与核对全部型号写法后的结果对照）",
+  "sql": "select count(*) from datasets d where robot_type = 'so_follower' and fps = 30 and exists (select 1 from cameras c where c.dataset_id = d.id and lower(c.camera) like '%wrist%')",
+  "value": 4
+ },
+ "demo_spot": {
+  "used_in": "P44-2",
+  "what": "成品演示：Spot（与开发集 D24 同口径），应为 0",
+  "sql": "select count(*) from datasets where lower(robot_type) like '%spot%' or lower(id) like '%spot%'",
+  "value": 0
+ },
+ "direct_count_30fps": {
+  "used_in": "P45-2",
+  "what": "直接问模型·计数：帧率 30 fps 的数据集有多少个",
+  "sql": "select count(*) from datasets where fps = 30",
+  "value": 214
+ },
+ "direct_count_unitree": {
+  "used_in": "P45-2",
+  "what": "直接问模型·计数：unitreerobotics 发布了多少个数据集",
+  "sql": "select count(*) from datasets where author = 'unitreerobotics'",
+  "value": 112
+ },
+ "direct_top_episodes": {
+  "used_in": "P45-2",
+  "what": "直接问模型·排序：episode 最多的 5 个（第 5、6 名不并列）",
+  "sql": "select id, total_episodes from datasets order by total_episodes desc limit 6",
+  "value": [
+   [
+    "ember-lab-berkeley/robocasa365-pretrain-mg",
+    536030
+   ],
+   [
+    "IPEC-COMMUNITY/language_table_lerobot",
+    442226
+   ],
+   [
+    "saaduddinM/rbo_oxe_base_language_table_lerobot",
+    222845
+   ],
+   [
+    "IPEC-COMMUNITY/kuka_lerobot",
+    209880
+   ],
+   [
+    "JUNTAO123/something_something_v2_lerobot",
+    193690
+   ],
+   [
+    "BitRobot/berkeley-frodobots-lerobot-7k",
+    185761
+   ]
+  ]
+ }
+}

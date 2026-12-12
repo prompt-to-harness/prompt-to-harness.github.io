@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.3.3 真实实证材料原貌查看页</title><style>body{max-width:1040px;margin:0 auto;padding:24px;background:#f7f6f0;color:#22303c;font:16px/1.7 system-ui}nav{position:sticky;top:0;background:#f7f6f0ee;padding:10px 0;border-bottom:1px solid #cfd6cf;display:flex;gap:14px;flex-wrap:wrap}nav a{color:#1e5631;text-decoration:none;font-weight:600}section{margin:32px 0;scroll-margin-top:64px;background:#fff;border:1px solid #d7ddd7;border-radius:10px;padding:20px 24px}h2{margin:0 0 6px;font-size:22px}.src{margin:0 0 14px;color:#5c6c78;font-size:13px;font-family:monospace}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfbf8;border:1px solid #e6eae6;border-radius:6px;padding:16px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}</style><h1>7.3.3 真实实证材料原貌查看页</h1><nav><a href="#analysis">AI 整批分析实录</a> <a href="#diff">D14 驼峰切词最小代码 Diff</a> <a href="#test">D14 TDD 离线复现与验证脚本</a> <a href="#stage1">阶段 ① 理解模块单阶段快测实录</a></nav><section id="analysis"><h2>AI 整批分析实录（R5.2 · Eval R1 · 20 次失败 / 11 道题）</h2><p class="src">源文件：ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap1-ai-analysis/ANALYSIS-R5.2-Eval-R1.md</p><pre># 7.3.3 AI 辅助分析报告（R5.2 · Eval R1）
+
+&gt; 生成日期：2026-12-06  
+&gt; 对应小节：7.3.3「AI 辅助分析」  
+&gt; 输入依据：
+&gt; - 原始报告：`ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/evals/reports/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.md`
+&gt; - 原始日志：`ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/evals/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval`
+&gt; - 统计脚本与导出数据：`analyze_eval_r1.py` / `analysis-data.json`  
+&gt; 边界声明：**本阶段只读分析，未修改任何产品代码、提示词、评测集或评分器，未重跑评测；未经局部机制验证的原因一律标为“待验证假设”。**
+
+---
+
+## 一、总体与稳定性概览（脚本核对）
+
+| 指标 | 数值 | 说明 |
+| --- | --- | --- |
+| 总题数 / 总试次 | **34 题 / 102 次** | 每题 3 遍（历史基线口径） |
+| 总体通过 | **82 / 102（80.4%）** | 第 1 遍 26/34、第 2 遍 27/34、第 3 遍 29/34 |
+| 失败记录数（按次） | **20 次** | 全部 20 次均已逐条核对 |
+| 受影响题数（按题去重） | **11 题** | **全错 3 题**（`D14`、`D18`、`D35`）+ **波动 8 题**（`D07`、`D17`、`D20`、`D28`、`D30`、`D31`、`D32`、`D34`） |
+| 稳定全对题数 | **23 题** | 3/3 全通过 |
+
+&gt; **计数纪律提示**：本轮共 **20 次失败记录**，但只涉及 **11 道题**（例如 `D14`、`D18`、`D35` 各占 3 次记录）。后续归类必须同时给出“受影响题数”与“失败记录数”，避免把记录数误当作题数。
+
+---
+
+## 二、全部 20 次失败记录逐条证据表
+
+| 样本定位 | 报告行号 | 稳定性 | 期望 | 实际可见偏差 | 初步观察到的阶段与待验证假设 |
+| --- | --- | --- | --- | --- | --- |
+| `D14#1` | L217 | 全错 0/3 | 50 份 | 45/50，漏 5 份（LightwheelAI 4 份 + `robocasa_target_human_unified`），待确认 0 | 摄像头已判对；**假设**：任务召回阶段漏掉了这 5 份的抽屉原文（需查日志与分词机制） |
+| `D14#2` | L429 | 全错 0/3 | 50 份 | 同上，稳定漏同一批 5 份 | 同 `D14#1` |
+| `D14#3` | L600 | 全错 0/3 | 50 份 | 同上，稳定漏同一批 5 份 | 同 `D14#1` |
+| `D18#1` | L270 | 全错 0/3 | 34 | `answer` 阶段事实核对失败，未输出 34 | **假设**：问“没写型号”本身时，取值对照逻辑把空值/unknown 强行归为待确认，导致查不到 34 |
+| `D18#2` | L457 | 全错 0/3 | 34 | 状态 `uncertain`，未输出 34 | 同 `D18#1` |
+| `D18#3` | L624 | 全错 0/3 | 34 | 状态 `answered`，但确定结果行不含 34 | 同 `D18#1` |
+| `D35#1` | L382 | 全错 0/3 | 120 或 121 | 状态 `answered`，未命中 120/121（多算了无品牌型号） | **假设**：取值判断把 `R1Pro`（5 个，星海图）凭型号名误判成宇树，导致算出 125 |
+| `D35#2` | L577 | 全错 0/3 | 120 或 121 | 同上 | 同 `D35#1` |
+| `D35#3` | L693 | 全错 0/3 | 120 或 121 | 同上 | 同 `D35#1` |
+| `D07#1` | L192 | 波动 1/3 | 宇树 G1 前 10 | 漏 `fetchman-data` 与 LightwheelAI 两份 G1 | **假设**：`g1`/`g1_controller`/`g1_wbc` 未写品牌，取值阶段判为待确认（含业务口径争议） |
+| `D07#2` | L405 | 波动 1/3 | 宇树 G1 前 10 | 同上 | 同 `D07#1` |
+| `D28#3` | L645 | 波动 2/3 | 3 份（含可选） | 命中 1/3，漏 LightwheelAI 两份 G1 | 同 `D07#1`（无品牌 G1 写法口径） |
+| `D30#1` | L294 | 波动 1/3 | 22（差值） | 状态 `uncertain`，无确定答案 | **假设**：两类对比被写成按类别分组，查询漏按条件过滤被检查拦截 |
+| `D30#2` | L519 | 波动 1/3 | 22（差值） | 状态 `answered`，但数值不是 22（答 24） | **假设**：`bi_so_follower`（双臂）未算进 SO 系列（含业务口径待确认） |
+| `D31#1` | L323 | 波动 1/3 | 6 份 | 确定 4/6，另 2 份在待确认列表里 | **疑似评测集/口径差异**：产品因 `middle`/`astra_rgb` 看不出是否俯视而标待确认，比评测集更谨慎 |
+| `D31#2` | L545 | 波动 1/3 | 6 份 | 确定 5/6，另 1 份因 `astra_*` 标待确认，整题定 `uncertain` | 同 `D31#1`（叠加检查阶段整题降级） |
+| `D17#1` | L245 | 波动 2/3 | `unitree_g1` | 确定结果行已含 `unitree_g1`，但检查阶段定为 `uncertain` | **假设**：检查阶段发现非第一名归类小瑕疵，虽不影响结论仍把整题降级 |
+| `D20#2` | L481 | 波动 2/3 | 9 份 | 9 份名单完全正确，但检查阶段定为 `uncertain` | 同 `D17#1`（不影响最终结果却降级） |
+| `D32#3` | L669 | 波动 2/3 | `unanswerable` | 状态 `uncertain`，查出了 125 个 v2.x 数据集 | **假设**：理解阶段把操作方法问题误当成“部分能答”，未走范围外分流 |
+| `D34#1` | L356 | 波动 2/3 | `subjective` | 状态 `uncertain`，未给出结果 | **假设**：“家务”语义过宽，任务判断前后不一致被检查阶段降级 |
+
+---
+
+## 三、按可见失败现象归类（双口径计数）
+
+| 现象类别 | 受影响题数（去重） | 失败记录数（按次） | 涉及题号 | 性质判断 |
+| --- | :---: | :---: | --- | --- |
+| **1. 型号/品牌取值判断偏差（含无品牌歧义）** | 4 题 | 7 次 | `D35`(3)、`D07`(2)、`D28`(1)、`D30#2`(1) | 产品信息不足 + 业务口径待人拍板 |
+| **2. 任务召回稳定漏集** | 1 题 | 3 次 | `D14`(3) | 稳定 0/3、每次漏同一批 5 份，强指向代码/检索机制硬伤 |
+| **3. “查缺失值本身”被待确认规则误伤** | 1 题 | 3 次 | `D18`(3) | 稳定 0/3，新改 `value_match` 规则带来的边界回归 |
+| **4. 结论已正确但检查阶段过度降级为 `uncertain`** | 3 题 | 3 次 | `D17#1`、`D20#2`、`D31#2` | 检查阶段“是否影响最终结论”的阈值过严 |
+| **5. 评测集口径与产品严谨度冲突（待人定口径）** | 1 题 | 2 次 | `D31`(2) | **不应急着改产品**，先由人核对评测集口径 |
+| **6. 其余单次波动（对比写法/范围外分流/主观题）** | 3 题 | 3 次 | `D30#1`、`D32#3`、`D34#1` | 各仅 1/3 波动，暂列观察 |
+
+&gt; 注：`D30`（2 次失败分属不同现象）与 `D31#2` 存在跨类重叠，因此各类题数之和大于去重总题数 11 题；多因标签不按互斥百分比相加。
+
+---
+
+## 四、不确定项与需人拍板的口径清单（先不定死，交给讲师/PM）
+
+1. **`D31`（疑似评测集口径过死）**：`middle`、`astra_rgb`、`astra_depth_viz` 从名称看不出是否俯视，产品不瞎猜、列为待确认是合理的；但评测集把“名字不含 `top`/`overhead`”一律判成“确定没有俯视”。**需人决定改评测集还是改产品。**
+2. **`D07` / `D28`（无品牌型号口径）**：`g1`、`g1_controller`、`g1_wbc` 没写品牌（库里另有星海图 Galbot G1），究竟算“确定是宇树 G1”还是“推测/待确认”？
+3. **`D30`（双臂是否计入系列）**：`D08` 题面明写了“含双臂”，`D30` 题面没写，`bi_so_follower` 算不算 SO-100 / SO-101 系列？
+
+---
+
+## 五、优先调查建议（供人拍板进入 7.3.4 诊断）
+
+| 优先级 | 建议调查项 | 理由 | 下一步（仍只诊断、不直接改） |
+| :---: | --- | --- | --- |
+| **P1（首选）** | **`D14` 任务召回稳定漏 5 份**（0/3） | 3 遍 100% 稳定复现、漏的 5 份完全一致，无业务口径争议；一旦证实是任务检索底层机制问题，会影响所有按任务找的题。 | 沿 `D14` 原始 Trace 追踪 `G1-WBC` 等漏掉样本在范围查询与任务召回中的实际输入输出，做离线局部机制验证。 |
+| **P2** | **`D18` 查空值本身全错**（0/3） | 3 遍稳定全错，且明显是 `value_match` 新机制带进来的逻辑回归，查因和修复成本极低。 | 检查 `prepare_values` 对空值/`unknown` 的分支条件。 |
+| **P3** | **`D35`/`D07`/`D28` 无品牌型号判断**（3 题 6 次） | 影响面最广，但同时涉及“参考信息不足”和“无品牌怎么算”的产品口径，必须先由人拍板口径再谈改法。 | 先由人确认上述第 2 条业务口径，再查取值阶段上下文缺什么证据。 |
+</pre></section><section id="diff"><h2>D14 驼峰切词最小代码 Diff（taskindex.py）</h2><p class="src">源文件：ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap3-d14-implement/d14-camel-fix.diff</p><pre>--- a/r5/direct-v1/taskindex.py
++++ b/r5/direct-v1/taskindex.py
+@@ -50,6 +50,14 @@ def get_index(path):
+         return _CACHE[key]
+ 
+ 
++CAMEL = re.compile(r&#x27;(?&lt;=[a-z0-9])(?=[A-Z])|(?&lt;=[A-Z])(?=[A-Z][a-z])&#x27;)
++
++
++def searchable(text):
++    &quot;&quot;&quot;Text as the index sees it: run-together words (CloseDrawer, PnPCounterToSink) split apart.&quot;&quot;&quot;
++    return CAMEL.sub(&#x27; &#x27;, text)
++
++
+ def normalize(text):
+     &quot;&quot;&quot;Key for reusing a judgment: case, punctuation and spacing differences only.&quot;&quot;&quot;
+     return &#x27; &#x27;.join(re.sub(r&#x27;[^\w\s|]&#x27;, &#x27; &#x27;, text.lower()).split())
+@@ -71,7 +79,7 @@ class TaskIndex:
+         for i, (x, ds) in enumerate(sorted(texts.items()), 1):
+             self.text[i] = x
+             self.owners[i] = frozenset(ds)
+-            self.db.execute(&#x27;INSERT INTO task_fts(rowid, task) VALUES (?, ?)&#x27;, (i, x))
++            self.db.execute(&#x27;INSERT INTO task_fts(rowid, task) VALUES (?, ?)&#x27;, (i, searchable(x)))
+         self.db.commit()
+         self.N = len(self.text)
+         self._families(texts)
+@@ -107,7 +115,7 @@ class TaskIndex:
+         &quot;&quot;&quot;Map stems back to the spelling people read (tabl -&gt; table); keep every form&#x27;s text count.&quot;&quot;&quot;
+         counts = collections.Counter()
+         for x in texts:
+-            for w in set(TOKEN.findall(x.lower())):
++            for w in set(TOKEN.findall(searchable(x).lower())):
+                 counts[w] += 1
+         db = sqlite3.connect(&#x27;:memory:&#x27;)
+</pre></section><section id="test"><h2>D14 TDD 离线复现与验证脚本（0/5 → 5/5）</h2><p class="src">源文件：ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap3-d14-implement/test_d14_camel_fix.py</p><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;
+7.3.4 D14 驼峰切词修改的离线局部验证脚本（只读课程快照，0 模型调用）。
+
+对比：
+- 改前（直接把原句写入 FTS5）vs 改后（使用 r5/direct-v1/taskindex.py 的 searchable()）
+在 D14 漏掉的 5 个数据集上，用 `drawer` 检索的命中情况，并核对原始任务文本未被篡改。
+&quot;&quot;&quot;
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[6]
+DB_PATH = ROOT / &quot;courseware/ch07/materials/dataset/data/lerobot.db&quot;
+DIRECT_V1 = ROOT / &quot;ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1&quot;
+sys.path.insert(0, str(DIRECT_V1))
+
+from taskindex import searchable  # noqa: E402
+
+MISSING_5 = [
+    &quot;LightwheelAI/Lightwheel-Tasks-Double-Piper&quot;,
+    &quot;LightwheelAI/Lightwheel-Tasks-G1-Controller&quot;,
+    &quot;LightwheelAI/Lightwheel-Tasks-G1-WBC&quot;,
+    &quot;LightwheelAI/Lightwheel-Tasks-X7S&quot;,
+    &quot;lerobot/robocasa_target_human_unified&quot;,
+]
+
+
+def run_fts_check(rows, use_searchable: bool):
+    mem = sqlite3.connect(&quot;:memory:&quot;)
+    mem.execute(&quot;CREATE VIRTUAL TABLE task_fts USING fts5(task, tokenize=&#x27;porter unicode61&#x27;)&quot;)
+    raw_texts = {}
+    owners = {}
+    for i, (ds, txt) in enumerate(rows, 1):
+        raw_texts[i] = txt
+        owners[i] = ds
+        indexed = searchable(txt) if use_searchable else txt
+        mem.execute(&quot;INSERT INTO task_fts(rowid, task) VALUES (?, ?)&quot;, (i, indexed))
+    hits = [r[0] for r in mem.execute(&quot;SELECT rowid FROM task_fts WHERE task_fts MATCH &#x27;drawer&#x27;&quot;)]
+    hit_datasets = sorted({owners[i] for i in hits})
+    sample_raw = [raw_texts[i] for i in hits[:5]]
+    mem.close()
+    return len(hits), hit_datasets, sample_raw
+
+
+def main():
+    src = sqlite3.connect(DB_PATH.resolve().as_uri() + &quot;?mode=ro&quot;, uri=True)
+    placeholders = &quot;,&quot;.join(&quot;?&quot; for _ in MISSING_5)
+    rows = src.execute(
+        f&quot;SELECT DISTINCT dataset_id, task FROM tasks WHERE dataset_id IN ({placeholders}) AND task IS NOT NULL&quot;,
+        MISSING_5,
+    ).fetchall()
+    src.close()
+
+    before_hits, before_ds, _ = run_fts_check(rows, use_searchable=False)
+    after_hits, after_ds, after_samples = run_fts_check(rows, use_searchable=True)
+
+    print(f&quot;DB: {DB_PATH.relative_to(ROOT)} | 去重任务行（仅看 5 个漏掉的数据集）: {len(rows)}&quot;)
+    print(f&quot;[改前] MATCH &#x27;drawer&#x27; 命中任务行: {before_hits} | 命中数据集: {len(before_ds)}/5 -&gt; {before_ds}&quot;)
+    print(f&quot;[改后] MATCH &#x27;drawer&#x27; 命中任务行: {after_hits} | 命中数据集: {len(after_ds)}/5 -&gt; {after_ds}&quot;)
+    print(f&quot;[原文保真抽样（未篡改）]: {after_samples}&quot;)
+
+    assert before_ds == [], f&quot;Expected 0 datasets before fix, got {before_ds}&quot;
+    assert after_ds == sorted(MISSING_5), f&quot;Expected all 5 datasets after fix, got {after_ds}&quot;
+    assert any(&quot;Drawer&quot; in s and &quot; Drawer&quot; not in s for s in after_samples), &quot;Raw text should stay unsplit!&quot;
+    print(&quot;PASS: 改前 0/5 -&gt; 改后 5/5 全部召回，且原始任务文本保真未篡改。&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></section><section id="stage1"><h2>阶段 ① 理解模块单阶段快测实录（5 题 19 秒）</h2><p class="src">源文件：ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/SUMMARY.md</p><pre># 7.3.4 阶段 ①（理解模块）5 题真实模型单阶段 Inspect 运行摘要
+
+- 运行时间：2026-12-06 16:35:38 ～ 16:35:57（北京时间，总耗时约 19 秒）
+- 原始 Inspect 日志：`logs/2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.eval`
+- 复用产品：`r5/direct-v1/workflow.py`（`Workflow.understand`，只读复用、零改动）
+- 结果：**5 / 5（100%）**，每题仅调用 1 次真实模型，全部在阶段 ① 即停止（无阶段 ②③④⑤ 事件）
+
+| 题号 | Query | 调用数 | 实际执行阶段 | 判分结果 |
+| --- | --- | :---: | --- | --- |
+| `D01` | 下载量最高的 5 个数据集 | 1 | `understand` | ✅ 通过（`kind=ranked`；`value_fields=[]`；`task_intents=0`） |
+| `D14` | 有手腕摄像头、并且任务里出现抽屉（drawer）的数据集 | 1 | `understand` | ✅ 通过（`kind=set`；`value_fields=[&#x27;cameras.camera&#x27;]`；`task_intents=1`） |
+| `D32` | LeRobot 的数据集怎么转成 v3.0 格式？ | 1 | `route_irrelevant`, `understand` | ✅ 通过（`kind=irrelevant`；触发范围外分流提前结束） |
+| `D34` | 我要做家务机器人，哪个数据集最好？ | 1 | `understand` | ✅ 通过（`kind=ranked`；未误标无关；`task_intents=1`） |
+| `D35` | 宇数机器人的数据集一共有多少个？ | 1 | `understand` | ✅ 通过（`kind=value`；`value_fields=[&#x27;datasets.robot_type&#x27;]`；`task_intents=0`） |
+</pre></section></html>

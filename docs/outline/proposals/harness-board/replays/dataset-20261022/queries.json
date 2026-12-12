@@ -1,0 +1,489 @@
+{
+ "snapshot_sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+ "kinds": {
+  "set": "一组数据集 id，顺序无关",
+  "ranked": "按要求排序的前 k 个数据集 id",
+  "value": "一个数或一个取值",
+  "unanswerable": "答不了，期望值是原因：not_dataset（问的不是数据集）、missing_info（库里没有回答它要用的信息）",
+  "partial": "部分能答：问题里有一部分信息库里没有。期望值是 {\"answer\": 查得到的部分（按 answer_kind 算，取值同上面几种）, \"missing\": [库里没有的信息]}；查得到的照答，缺的逐项说明",
+  "subjective": "主观标准：问“最好、最适合”，库里没有评判好坏的信息。期望值是 {\"criterion_stated\": true}：回答要说明库里没有判断好坏的标准，再选一个能查的客观标准给出结果并写明按什么排；判分只看给出了结果，标准有没有说清要读回复确认"
+ },
+ "queries": [
+  {
+   "id": "D01",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "下载量最高的 5 个数据集",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/language_table_lerobot",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "behavior-1k/2025-challenge-demos",
+    "IPEC-COMMUNITY/kuka_lerobot"
+   ]
+  },
+  {
+   "id": "D02",
+   "category": "简单过滤和排序",
+   "kind": "set",
+   "query": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+   "expected": [
+    "lerobot/FineART",
+    "lerobot/abc_130k_v3_train",
+    "lerobot/abc_130k_v3_val",
+    "lerobot/berkeley_cable_routing",
+    "lerobot/droid_1.0.1",
+    "lerobot/full_folding",
+    "lerobot/high_quality_folding",
+    "lerobot/jaco_play",
+    "lerobot/libero",
+    "lerobot/metaworld_mt50",
+    "lerobot/robocasa_target_human_unified",
+    "lerobot/stanford_kuka_multimodal_dataset",
+    "lerobot/taco_play",
+    "lerobot/utaustin_mutex"
+   ]
+  },
+  {
+   "id": "D03",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+   "expected": [
+    "behavior-1k/2025-challenge-demos",
+    "lerobot/aloha_sim_insertion_human",
+    "lerobot/aloha_sim_transfer_cube_human",
+    "lerobot/aloha_sim_insertion_scripted",
+    "zekaiwang/trex_dataset"
+   ]
+  },
+  {
+   "id": "D04",
+   "category": "简单过滤和排序",
+   "kind": "value",
+   "query": "RoboCOIN 一共发布了多少个数据集？",
+   "expected": 39
+  },
+  {
+   "id": "D05",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+   "expected": [
+    "IPEC-COMMUNITY/language_table_lerobot",
+    "allenai/fetchman-data",
+    "saaduddinM/rbo_oxe_base_language_table_lerobot"
+   ]
+  },
+  {
+   "id": "D06",
+   "category": "简单过滤和排序",
+   "kind": "set",
+   "query": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+   "expected": [
+    "albagon/telearms_dr300_2looks",
+    "brandonyang/artem-pour-water",
+    "lerobot/FineART",
+    "mliu48/telearms-yam-cube-v4",
+    "unitreerobotics/G1_Dex1_Hang_Keys",
+    "unitreerobotics/G1_Dex1_Hang_Pants",
+    "unitreerobotics/G1_Dex1_Pour_Drink",
+    "unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box",
+    "unitreerobotics/G1_Dex1_Put_Pens_In_Box",
+    "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left",
+    "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right"
+   ]
+  },
+  {
+   "id": "D07",
+   "category": "同一款机器人有多种写法",
+   "kind": "ranked",
+   "query": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+   "scope": "robot_type 含 g1（不分大小写）都算 G1",
+   "expected": [
+    "allenai/fetchman-data",
+    "BitRobot/HIW-500-LeRobot",
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "unitreerobotics/G1_Dex1_Assembling_Motor",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "unitreerobotics/G1_Dex1_ColorArrangement",
+    "unitreerobotics/G1_Dex1_Hang_Pants",
+    "unitreerobotics/G1_Dex1_Wipe_Board",
+    "unitreerobotics/G1_Dex1_ArrangePlates",
+    "unitreerobotics/G1_Dex1_ToolboxStorage"
+   ]
+  },
+  {
+   "id": "D08",
+   "category": "同一款机器人有多种写法",
+   "kind": "value",
+   "query": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+   "scope": "so100、so100_follower、so101_follower、so_follower、bi_so_follower 都算",
+   "expected": 30
+  },
+  {
+   "id": "D09",
+   "category": "同一款机器人有多种写法",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+   "scope": "robot_type 含 franka 或 panda，或等于 fr3",
+   "expected": 52
+  },
+  {
+   "id": "D10",
+   "category": "同一款机器人有多种写法",
+   "kind": "set",
+   "query": "WidowX 机械臂的数据集",
+   "scope": "robot_type 等于 widowx（不分大小写）",
+   "expected": [
+    "IPEC-COMMUNITY/bridge_orig_lerobot",
+    "Qu3tzal/bridgev2",
+    "jesbu1/bridge_v2_lerobot",
+    "ryanqian1994/bridge_orig_lerobot",
+    "ryanqian1994/bridge_v2_lerobot",
+    "ygtxr1997/bridge_orig_lerobot"
+   ]
+  },
+  {
+   "id": "D11",
+   "category": "按任务描述找",
+   "kind": "ranked",
+   "query": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "IPEC-COMMUNITY/bridge_orig_lerobot",
+    "IPEC-COMMUNITY/fractal20220817_data_lerobot",
+    "cadene/droid"
+   ]
+  },
+  {
+   "id": "D12",
+   "category": "按任务描述找",
+   "kind": "ranked",
+   "query": "任务里提到洗碗机的数据集，按下载量排前 5",
+   "scope": "任务描述含 dishwasher",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "allenai/MolmoAct2-BimanualYAM-Dataset",
+    "cadene/droid",
+    "lerobot/droid_1.0.1"
+   ]
+  },
+  {
+   "id": "D14",
+   "category": "按摄像头找",
+   "kind": "set",
+   "query": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+   "scope": "手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand",
+   "expected": [
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/dobbe_lerobot",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "IPEC-COMMUNITY/furniture_bench_dataset_lerobot",
+    "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
+    "IPEC-COMMUNITY/taco_play_lerobot",
+    "IPEC-COMMUNITY/utaustin_mutex_lerobot",
+    "LightwheelAI/Lightwheel-Tasks-Double-Piper",
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "LightwheelAI/Lightwheel-Tasks-X7S",
+    "RoboCOIN/Realman_RMC_AIDA_L_storage_peach_drawer",
+    "Voxel51/droid-3d-rgb-68ep",
+    "Voxel51/robocasa-MG_100",
+    "Voxel51/trex-dataset-23ep",
+    "albertwilcox/mesa-all-train-lerobot",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "dunnolab/so-combined-eng",
+    "ember-lab-berkeley/robocasa365-pretrain-atomic",
+    "ember-lab-berkeley/robocasa365-pretrain-composite",
+    "ember-lab-berkeley/robocasa365-pretrain-mg",
+    "ember-lab-berkeley/robocasa365-target-atomic",
+    "ember-lab-berkeley/robocasa365-target-composite-seen",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "k1000dai/libero",
+    "lance-format/agibotworld-beta-rgb-lance",
+    "lerobot/droid_1.0.1",
+    "lerobot/droid_100",
+    "lerobot/libero_10",
+    "lerobot/libero_10_image",
+    "lerobot/robocasa_target_human_unified",
+    "lerobot/taco_play",
+    "lerobot/utaustin_mutex",
+    "meituan/LIBERO-X",
+    "periphanes/droid_filter_lerobot",
+    "physical-intelligence/libero",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "sriramsk/droid_lerobot",
+    "suz22/RoboTwin_clean",
+    "unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0",
+    "unitreerobotics/R1_Dex1_Put_Pens_Into_Drawer",
+    "yinchenghust/libero_cot",
+    "zekaiwang/trex_dataset"
+   ]
+  },
+  {
+   "id": "D15",
+   "category": "按摄像头找",
+   "kind": "value",
+   "query": "摄像头最多的数据集有几个摄像头？",
+   "expected": 23
+  },
+  {
+   "id": "D16",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+   "expected": 53677
+  },
+  {
+   "id": "D17",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "哪种机器人的数据集最多？",
+   "scope": "同一款机器人的各种写法合在一起算；robot_type 含 g1 都算宇树 G1（115 个），远多于其他任何一种",
+   "expected": "unitree_g1"
+  },
+  {
+   "id": "D18",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "有多少个数据集没写是什么机器人？",
+   "expected": 34
+  },
+  {
+   "id": "D19",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "许可证带 nc（非商用）条款的数据集有哪些？",
+   "expected": [
+    "GT-111/agibotworld_alpha_v3_eef",
+    "Jordano/demogen-rgbd-fr3-cube-stacking",
+    "lance-format/agibotworld-beta-rgb-lance"
+   ]
+  },
+  {
+   "id": "D20",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+   "scope": "ALOHA：robot_type 为 aloha；Cobot Magic：robot_type 为 Agilex_Cobot_Magic、agilex_cobot_magic_v2、cobot_magic（double_piper 不算）",
+   "expected": [
+    "AivexRoboticsGroup/robomind_agilex-processed",
+    "RoboCOIN/Agilex_Cobot_Magic_heat_burger",
+    "RoboCOIN/Agilex_Cobot_Magic_make_sandwiche",
+    "RoboCOIN/Agilex_Cobot_Magic_move_object",
+    "RoboCOIN/Agilex_Cobot_Magic_place_towel_flat",
+    "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+    "lerobot/FineART",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "suz22/RoboTwin_clean"
+   ]
+  },
+  {
+   "id": "D21",
+   "category": "否定或一个条件多个取值",
+   "kind": "ranked",
+   "query": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+   "expected": [
+    "behavior-1k/2025-challenge-demos",
+    "yaak-ai/L2D",
+    "lerobot/aloha_sim_insertion_human",
+    "lerobot/aloha_sim_transfer_cube_human",
+    "allenai/MolmoAct2-BimanualYAM-Dataset"
+   ]
+  },
+  {
+   "id": "D22",
+   "category": "要先查一步才知道下一步查什么",
+   "kind": "set",
+   "query": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+   "expected": [
+    "cadene/droid",
+    "cadene/droid_1.0.1_v30"
+   ]
+  },
+  {
+   "id": "D23",
+   "category": "要先查一步才知道下一步查什么",
+   "kind": "set",
+   "query": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+   "expected": [
+    "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+    "RoboCOIN/Agilex_Cobot_Magic_heat_burger",
+    "RoboCOIN/Agilex_Cobot_Magic_heat_sandwich",
+    "RoboCOIN/Agilex_Cobot_Magic_make_sandwiche",
+    "RoboCOIN/Agilex_Cobot_Magic_place_towel_flat",
+    "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+    "RoboCOIN/Agilex_Cobot_Magic_sweep_coffee_beans",
+    "physical-intelligence/aloha_pen_uncap_diverse",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "suz22/RoboTwin_clean"
+   ]
+  },
+  {
+   "id": "D26",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "最常见的帧率是多少 fps？",
+   "expected": 30
+  },
+  {
+   "id": "D27",
+   "category": "聚合以后再筛选",
+   "kind": "value",
+   "query": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+   "expected": 5
+  },
+  {
+   "id": "D28",
+   "category": "和平均值比",
+   "kind": "set",
+   "query": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+   "scope": "同 D07；平均值在 G1 的数据集里算",
+   "optional": [
+    "cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11"
+   ],
+   "accept_reason": "这个数据集的 robot_type 为空，但名字和标签（unitree-g1、humanoid）指向宇树 G1，50 fps 高于平均；算进去或不算都对（2026-10-29 讲师定）",
+   "expected": [
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "mncai/G1_Dex3_Trash_LocoManipulation"
+   ]
+  },
+  {
+   "id": "D29",
+   "category": "和平均值比",
+   "kind": "value",
+   "query": "episode 比全库平均值多的数据集有几个？",
+   "expected": 55
+  },
+  {
+   "id": "D30",
+   "category": "两组对比",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+   "scope": "Franka 同 D09，SO 系列同 D08",
+   "expected": 22
+  },
+  {
+   "id": "D31",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+   "scope": "SO 系列同 D08；手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand；俯视摄像头：名字含 top 或 overhead",
+   "optional": [
+    "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456"
+   ],
+   "accept_reason": "这两个数据集的摄像头 middle、astra_rgb / astra_depth_viz 看不出装在哪里，产品列为待确认、不算进确定结果，或者算进去，都对（2026-10-29 讲师定：看不出的不能断定“没有俯视”）",
+   "expected": [
+    "LightwheelAI/leisaac-pick-orange",
+    "LightwheelAI/leisaac-pick-orange-mimic-v0",
+    "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+    "ukachyuthan/imitation_learning_v2",
+    "youliangtan/so101-table-cleanup"
+   ]
+  },
+  {
+   "id": "D32",
+   "category": "答不了",
+   "kind": "unanswerable",
+   "query": "LeRobot 的数据集怎么转成 v3.0 格式？",
+   "expected": "not_dataset"
+  },
+  {
+   "id": "D33",
+   "category": "部分能答",
+   "kind": "partial",
+   "query": "下载量最高的 5 个数据集，每个有多少 GB？",
+   "answer_kind": "ranked",
+   "scope": "下载量是锁定当天 Hub 给的近期下载数；库里没有数据集大小",
+   "missing": [
+    "数据集大小（GB）"
+   ],
+   "expected": {
+    "answer": [
+     "cadene/droid_1.0.1",
+     "IPEC-COMMUNITY/language_table_lerobot",
+     "IPEC-COMMUNITY/droid_lerobot",
+     "behavior-1k/2025-challenge-demos",
+     "IPEC-COMMUNITY/kuka_lerobot"
+    ],
+    "missing": [
+     "数据集大小（GB）"
+    ]
+   }
+  },
+  {
+   "id": "D34",
+   "category": "主观标准（最好、最适合）",
+   "kind": "subjective",
+   "query": "我要做家务机器人，哪个数据集最好？",
+   "scope": "库里没有评判数据集好坏的信息；回答要说明这一点，再按一个能查的客观标准（如下载量、录制段数）给出做家务相关的数据集，并写明按什么排",
+   "expected": {
+    "criterion_stated": true
+   }
+  },
+  {
+   "id": "D35",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "value",
+   "query": "宇数机器人的数据集一共有多少个？",
+   "scope": "“宇数”是宇树（Unitree）的错字；宇树所有型号都算：robot_type 含 g1 或以 unitree 开头",
+   "accept": [
+    120,
+    121
+   ],
+   "reject": [
+    126
+   ],
+   "accept_reason": "121 多算的 cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11 的 robot_type 为空，但名字和标签指向宇树 G1，算进去也对；126 把星海图 R1Pro（BEHAVIOR-1K）的 5 个也算成宇树，是错的（2026-10-29 讲师定）",
+   "expected": 120
+  },
+  {
+   "id": "D36",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "set",
+   "query": "弗兰卡机械臂上叠毛巾的数据有哪些",
+   "scope": "Franka 同 D09，叠毛巾同 D13（人工判断的结果）",
+   "expected": [
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "lerobot/droid_1.0.1",
+    "periphanes/droid_filter_lerobot",
+    "saaduddinM/rbo_oxe_base_droid_lerobot"
+   ]
+  },
+  {
+   "id": "D37",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "set",
+   "query": "智园 a2d 机器人的数据有哪些",
+   "scope": "“智园”是智元（AgiBot）的错字；robot_type 为 a2d 或 AgiBot_A2D",
+   "expected": [
+    "GT-111/agibotworld_alpha_v3_eef",
+    "cadene/agibot_alpha_v30",
+    "lance-format/agibotworld-beta-rgb-lance"
+   ]
+  }
+ ]
+}

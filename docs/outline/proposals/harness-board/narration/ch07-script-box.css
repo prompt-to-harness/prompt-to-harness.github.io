@@ -1,0 +1,113 @@
+/* 一个录制停留点只为主讲逐字稿绘制一个外框。自然段保留独立的编辑位置。 */
+.segment > .script {
+  border: 1px solid #c9d2cc;
+  border-radius: 6px;
+}
+
+.segment > .script:has(p.narration[data-frozen="true"]) {
+  background: #f4f5f6;
+}
+
+.script-editable .script p.narration:not([data-frozen="true"]),
+.script p.narration[data-frozen="true"] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.script-editable .script p.narration:not([data-frozen="true"]):focus {
+  outline: 0;
+  background: transparent;
+  text-decoration: underline dotted #789589;
+  text-underline-offset: .2em;
+}
+
+.script-editable .segment > .script:has(p.narration:not([data-frozen="true"])):hover {
+  border-color: #2b6a5b;
+}
+
+.script-editable .segment > .script:focus-within {
+  outline: 2px solid #2b6a5b;
+  outline-offset: 1px;
+}
+
+.segment > .script:has(.ch07-block-input:focus) {
+  outline: 2px solid #2b6a5b;
+  outline-offset: 1px;
+}
+
+.ch07-block-input {
+  display: block;
+  field-sizing: content;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1lh;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+.ch07-script-anchor {
+  display: block;
+}
+
+.ch07-edit-history {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: #f4f2eb;
+  font: 14px system-ui;
+}
+
+.script-editable .script p.narration[data-state="saved"] {
+  box-shadow: none;
+}
+
+.script-editable .script p.narration[data-state="error"] {
+  outline: 0;
+  text-decoration: underline dotted #b84a39;
+}
+
+.script-editable .segment > .script:has(p.narration[data-state="error"]) {
+  border: 1px dashed #b84a39;
+}
+
+.script > div:has(> .source-paragraph > p[data-source-ref^="P4-"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.source-paragraph:has(> p[data-source-ref^="P4-"]) {
+  margin: 0;
+}
+
+/* 已保存的空段落不占行。恢复的空草稿仍可点选后重试保存。 */
+.source-paragraph:has(> p[data-source-ref^="P4-"]:empty:is([data-state="saved"], :not([data-state]))) {
+  display: none;
+}
+
+.script-editable p.narration[data-source-ref^="P4-"]:empty:is([data-state="error"], :focus) {
+  min-height: 1lh;
+}
+
+.branch .script {
+  padding-block: 0;
+  border: 0;
+  background: transparent;
+}

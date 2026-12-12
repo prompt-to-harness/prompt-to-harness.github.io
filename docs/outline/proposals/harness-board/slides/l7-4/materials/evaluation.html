@@ -1,0 +1,482 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>queries.json · 完整评测集原文</title><link rel="stylesheet" href="inspect-highlight.css"><style>body{margin:8px;padding-bottom:100vh;background:#fff;color:#111}pre{margin:0;font:16px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><pre id="source">{
+ "snapshot_sha256": "a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb",
+ "snapshot_records_sha256": "7c9b0205e53195af58fad857acf3f731cb080bde467dff66ddb2205c8029bd53",
+ "kinds": {
+  "set": "一组数据集 id，顺序无关",
+  "ranked": "按要求排序的前 k 个数据集 id",
+  "value": "一个数或一个取值",
+  "unanswerable": "答不了，期望值是原因：not_dataset（问的不是数据集）、missing_info（库里没有回答它要用的信息）",
+  "partial": "部分能答：问题里有一部分信息库里没有。期望值是 {\"answer\": 查得到的部分（按 answer_kind 算，取值同上面几种）, \"missing\": [库里没有的信息]}；查得到的照答，缺的逐项说明",
+  "subjective": "主观标准：问“最好、最适合”，库里没有评判好坏的信息。期望值是 {\"criterion_stated\": true}：回答要说明库里没有判断好坏的标准，再选一个能查的客观标准给出结果并写明按什么排；判分只看给出了结果，标准有没有说清要读回复确认"
+ },
+ "queries": [
+  {
+   "id": "D01",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "下载量最高的 5 个数据集",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/language_table_lerobot",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "behavior-1k/2025-challenge-demos",
+    "IPEC-COMMUNITY/kuka_lerobot"
+   ]
+  },
+  {
+   "id": "D02",
+   "category": "简单过滤和排序",
+   "kind": "set",
+   "query": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+   "expected": [
+    "lerobot/FineART",
+    "lerobot/abc_130k_v3_train",
+    "lerobot/abc_130k_v3_val",
+    "lerobot/berkeley_cable_routing",
+    "lerobot/droid_1.0.1",
+    "lerobot/full_folding",
+    "lerobot/high_quality_folding",
+    "lerobot/jaco_play",
+    "lerobot/libero",
+    "lerobot/metaworld_mt50",
+    "lerobot/robocasa_target_human_unified",
+    "lerobot/stanford_kuka_multimodal_dataset",
+    "lerobot/taco_play",
+    "lerobot/utaustin_mutex"
+   ]
+  },
+  {
+   "id": "D03",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+   "expected": [
+    "behavior-1k/2025-challenge-demos",
+    "lerobot/aloha_sim_insertion_human",
+    "lerobot/aloha_sim_transfer_cube_human",
+    "lerobot/aloha_sim_insertion_scripted",
+    "zekaiwang/trex_dataset"
+   ]
+  },
+  {
+   "id": "D04",
+   "category": "简单过滤和排序",
+   "kind": "value",
+   "query": "RoboCOIN 一共发布了多少个数据集？",
+   "expected": 39
+  },
+  {
+   "id": "D05",
+   "category": "简单过滤和排序",
+   "kind": "ranked",
+   "query": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+   "expected": [
+    "IPEC-COMMUNITY/language_table_lerobot",
+    "saaduddinM/rbo_oxe_base_language_table_lerobot",
+    "IPEC-COMMUNITY/kuka_lerobot"
+   ]
+  },
+  {
+   "id": "D06",
+   "category": "简单过滤和排序",
+   "kind": "set",
+   "query": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+   "expected": [
+    "brandonyang/artem-pour-water",
+    "lerobot/FineART",
+    "mliu48/telearms-yam-cube-v4",
+    "unitreerobotics/G1_Dex1_Hang_Keys",
+    "unitreerobotics/G1_Dex1_Hang_Pants",
+    "unitreerobotics/G1_Dex1_Pour_Drink",
+    "unitreerobotics/G1_Dex1_Put_Motor_Rotor_Into_Box",
+    "unitreerobotics/G1_Dex1_Put_Pens_In_Box",
+    "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Left",
+    "unitreerobotics/G1_Dex1_Two_Robot_Clean_Table_Right"
+   ]
+  },
+  {
+   "id": "D07",
+   "category": "同一款机器人有多种写法",
+   "kind": "ranked",
+   "query": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+   "scope": "robot_type 含 g1（不分大小写）都算 G1",
+   "expected": [
+    "BitRobot/HIW-500-LeRobot",
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "unitreerobotics/G1_Dex1_Assembling_Motor",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "unitreerobotics/G1_Dex1_ColorArrangement",
+    "unitreerobotics/G1_Dex1_Hang_Pants",
+    "unitreerobotics/G1_Dex1_Wipe_Board",
+    "unitreerobotics/G1_Dex1_ArrangePlates",
+    "unitreerobotics/G1_Dex1_ToolboxStorage",
+    "unitreerobotics/G1_Dex1_PackDoll"
+   ]
+  },
+  {
+   "id": "D08",
+   "category": "同一款机器人有多种写法",
+   "kind": "value",
+   "query": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+   "scope": "so100、so100_follower、so101_follower、so_follower、bi_so_follower 都算",
+   "expected": 26
+  },
+  {
+   "id": "D09",
+   "category": "同一款机器人有多种写法",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+   "scope": "robot_type 含 franka 或 panda，或等于 fr3",
+   "expected": 50
+  },
+  {
+   "id": "D10",
+   "category": "同一款机器人有多种写法",
+   "kind": "set",
+   "query": "WidowX 机械臂的数据集",
+   "scope": "robot_type 等于 widowx（不分大小写）",
+   "expected": [
+    "IPEC-COMMUNITY/bridge_orig_lerobot",
+    "Qu3tzal/bridgev2",
+    "jesbu1/bridge_v2_lerobot",
+    "ryanqian1994/bridge_orig_lerobot",
+    "ryanqian1994/bridge_v2_lerobot",
+    "ygtxr1997/bridge_orig_lerobot"
+   ]
+  },
+  {
+   "id": "D11",
+   "category": "按任务描述找",
+   "kind": "ranked",
+   "query": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "IPEC-COMMUNITY/bridge_orig_lerobot",
+    "IPEC-COMMUNITY/fractal20220817_data_lerobot",
+    "cadene/droid"
+   ]
+  },
+  {
+   "id": "D12",
+   "category": "按任务描述找",
+   "kind": "ranked",
+   "query": "任务里提到洗碗机的数据集，按下载量排前 5",
+   "scope": "任务描述含 dishwasher",
+   "expected": [
+    "cadene/droid_1.0.1",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "allenai/MolmoAct2-BimanualYAM-Dataset",
+    "cadene/droid",
+    "lerobot/droid_1.0.1"
+   ]
+  },
+  {
+   "id": "D14",
+   "category": "按摄像头找",
+   "kind": "set",
+   "query": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+   "scope": "手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand",
+   "expected": [
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/dobbe_lerobot",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "IPEC-COMMUNITY/furniture_bench_dataset_lerobot",
+    "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
+    "IPEC-COMMUNITY/taco_play_lerobot",
+    "IPEC-COMMUNITY/utaustin_mutex_lerobot",
+    "LightwheelAI/Lightwheel-Tasks-Double-Piper",
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "LightwheelAI/Lightwheel-Tasks-X7S",
+    "RoboCOIN/Realman_RMC_AIDA_L_storage_peach_drawer",
+    "Voxel51/droid-3d-rgb-68ep",
+    "Voxel51/robocasa-MG_100",
+    "Voxel51/trex-dataset-23ep",
+    "albertwilcox/mesa-all-train-lerobot",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "dunnolab/so-combined-eng",
+    "ember-lab-berkeley/robocasa365-pretrain-atomic",
+    "ember-lab-berkeley/robocasa365-pretrain-composite",
+    "ember-lab-berkeley/robocasa365-pretrain-mg",
+    "ember-lab-berkeley/robocasa365-target-atomic",
+    "ember-lab-berkeley/robocasa365-target-composite-seen",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "k1000dai/libero",
+    "lerobot/droid_1.0.1",
+    "lerobot/droid_100",
+    "lerobot/libero_10",
+    "lerobot/libero_10_image",
+    "lerobot/robocasa_target_human_unified",
+    "lerobot/taco_play",
+    "lerobot/utaustin_mutex",
+    "meituan/LIBERO-X",
+    "periphanes/droid_filter_lerobot",
+    "physical-intelligence/libero",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "sriramsk/droid_lerobot",
+    "suz22/RoboTwin_clean",
+    "unitreerobotics/G1_WBT_Brainco_Pick_Up_Medicine_v0",
+    "unitreerobotics/R1_Dex1_Put_Pens_Into_Drawer",
+    "yinchenghust/libero_cot",
+    "zekaiwang/trex_dataset"
+   ]
+  },
+  {
+   "id": "D15",
+   "category": "按摄像头找",
+   "kind": "value",
+   "query": "摄像头最多的数据集有几个摄像头？",
+   "expected": 23
+  },
+  {
+   "id": "D16",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+   "expected": 53677
+  },
+  {
+   "id": "D17",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "哪种机器人的数据集最多？",
+   "scope": "同一款机器人的各种写法合在一起算；robot_type 含 g1 都算宇树 G1（115 个），远多于其他任何一种",
+   "expected": "unitree_g1"
+  },
+  {
+   "id": "D18",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "有多少个数据集没写是什么机器人？",
+   "expected": 34
+  },
+  {
+   "id": "D19",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "许可证带 nc（非商用）条款的数据集有哪些？",
+   "expected": []
+  },
+  {
+   "id": "D20",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+   "scope": "ALOHA：robot_type 为 aloha；Cobot Magic：robot_type 为 Agilex_Cobot_Magic、agilex_cobot_magic_v2、cobot_magic（double_piper 不算）",
+   "expected": [
+    "RoboCOIN/Agilex_Cobot_Magic_heat_burger",
+    "RoboCOIN/Agilex_Cobot_Magic_make_sandwiche",
+    "RoboCOIN/Agilex_Cobot_Magic_move_object",
+    "RoboCOIN/Agilex_Cobot_Magic_place_towel_flat",
+    "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+    "lerobot/FineART",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "suz22/RoboTwin_clean"
+   ]
+  },
+  {
+   "id": "D21",
+   "category": "否定或一个条件多个取值",
+   "kind": "ranked",
+   "query": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+   "expected": [
+    "behavior-1k/2025-challenge-demos",
+    "yaak-ai/L2D",
+    "lerobot/aloha_sim_insertion_human",
+    "lerobot/aloha_sim_transfer_cube_human",
+    "allenai/MolmoAct2-BimanualYAM-Dataset"
+   ]
+  },
+  {
+   "id": "D22",
+   "category": "要先查一步才知道下一步查什么",
+   "kind": "set",
+   "query": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+   "expected": [
+    "cadene/droid",
+    "cadene/droid_1.0.1_v30"
+   ]
+  },
+  {
+   "id": "D23",
+   "category": "要先查一步才知道下一步查什么",
+   "kind": "set",
+   "query": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+   "expected": [
+    "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+    "RoboCOIN/Agilex_Cobot_Magic_heat_burger",
+    "RoboCOIN/Agilex_Cobot_Magic_heat_sandwich",
+    "RoboCOIN/Agilex_Cobot_Magic_make_sandwiche",
+    "RoboCOIN/Agilex_Cobot_Magic_place_towel_flat",
+    "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+    "RoboCOIN/Agilex_Cobot_Magic_sweep_coffee_beans",
+    "physical-intelligence/aloha_pen_uncap_diverse",
+    "sii-rhos-ai/vifailback-dataset-lerobot",
+    "suz22/RoboTwin_clean"
+   ]
+  },
+  {
+   "id": "D26",
+   "category": "统计和聚合",
+   "kind": "value",
+   "query": "最常见的帧率是多少 fps？",
+   "expected": 30
+  },
+  {
+   "id": "D27",
+   "category": "聚合以后再筛选",
+   "kind": "value",
+   "query": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+   "expected": 5
+  },
+  {
+   "id": "D28",
+   "category": "和平均值比",
+   "kind": "set",
+   "query": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+   "scope": "同 D07；平均值在 G1 的数据集里算",
+   "optional": [
+    "cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11"
+   ],
+   "accept_reason": "这个数据集的 robot_type 为空，但名字和标签（unitree-g1、humanoid）指向宇树 G1，50 fps 高于平均；算进去或不算都对（2026-10-29 讲师定）",
+   "expected": [
+    "LightwheelAI/Lightwheel-Tasks-G1-Controller",
+    "LightwheelAI/Lightwheel-Tasks-G1-WBC",
+    "mncai/G1_Dex3_Trash_LocoManipulation"
+   ]
+  },
+  {
+   "id": "D29",
+   "category": "和平均值比",
+   "kind": "value",
+   "query": "episode 比全库平均值多的数据集有几个？",
+   "expected": 50
+  },
+  {
+   "id": "D30",
+   "category": "两组对比",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+   "scope": "Franka 同 D09，SO 系列同 D08",
+   "expected": 24
+  },
+  {
+   "id": "D31",
+   "category": "否定或一个条件多个取值",
+   "kind": "set",
+   "query": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+   "scope": "SO 系列同 D08；手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand；俯视摄像头：名字含 top 或 overhead",
+   "optional": [
+    "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456"
+   ],
+   "accept_reason": "这两个数据集的摄像头 middle、astra_rgb / astra_depth_viz 看不出装在哪里，产品列为待确认、不算进确定结果，或者算进去，都对（2026-10-29 讲师定：看不出的不能断定“没有俯视”）",
+   "expected": [
+    "LightwheelAI/leisaac-pick-orange",
+    "LightwheelAI/leisaac-pick-orange-mimic-v0",
+    "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+    "ukachyuthan/imitation_learning_v2",
+    "youliangtan/so101-table-cleanup"
+   ]
+  },
+  {
+   "id": "D32",
+   "category": "答不了",
+   "kind": "unanswerable",
+   "query": "LeRobot 的数据集怎么转成 v3.0 格式？",
+   "expected": "not_dataset"
+  },
+  {
+   "id": "D33",
+   "category": "部分能答",
+   "kind": "partial",
+   "query": "下载量最高的 5 个数据集，每个有多少 GB？",
+   "answer_kind": "ranked",
+   "scope": "下载量是锁定当天 Hub 给的近期下载数；库里没有数据集大小",
+   "missing": [
+    "数据集大小（GB）"
+   ],
+   "expected": {
+    "answer": [
+     "cadene/droid_1.0.1",
+     "IPEC-COMMUNITY/language_table_lerobot",
+     "IPEC-COMMUNITY/droid_lerobot",
+     "behavior-1k/2025-challenge-demos",
+     "IPEC-COMMUNITY/kuka_lerobot"
+    ],
+    "missing": [
+     "数据集大小（GB）"
+    ]
+   }
+  },
+  {
+   "id": "D34",
+   "category": "主观标准（最好、最适合）",
+   "kind": "subjective",
+   "query": "我要做家务机器人，哪个数据集最好？",
+   "scope": "库里没有评判数据集好坏的信息；回答要说明这一点，再按一个能查的客观标准（如下载量、录制段数）给出做家务相关的数据集，并写明按什么排",
+   "expected": {
+    "criterion_stated": true
+   }
+  },
+  {
+   "id": "D35",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "value",
+   "query": "宇数机器人的数据集一共有多少个？",
+   "scope": "“宇数”是宇树（Unitree）的错字；宇树所有型号都算：robot_type 含 g1 或以 unitree 开头",
+   "accept": [
+    116,
+    117
+   ],
+   "reject": [
+    121
+   ],
+   "accept_reason": "按 robot_type 算是 116。cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11 的型号字段为空，但名称和标签指向宇树，计入后为 117。现有快照中的 4 个 R1Pro 数据集是星海图，不能算宇树。",
+   "expected": 116
+  },
+  {
+   "id": "D36",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "set",
+   "query": "弗兰卡机械臂上叠毛巾的数据有哪些",
+   "scope": "Franka 同 D09，叠毛巾同 D13（人工判断的结果）",
+   "expected": [
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "lerobot/droid_1.0.1",
+    "periphanes/droid_filter_lerobot",
+    "saaduddinM/rbo_oxe_base_droid_lerobot"
+   ]
+  },
+  {
+   "id": "D37",
+   "category": "说法不规范（错字、俗称、中英混用）",
+   "kind": "set",
+   "query": "智园 a2d 机器人的数据有哪些",
+   "scope": "“智园”是智元（AgiBot）的错字；robot_type 为 a2d 或 AgiBot_A2D",
+   "expected": [
+    "cadene/agibot_alpha_v30"
+   ]
+  }
+ ]
+}
+</pre><script id="source-index" type="application/json">{"source_sha256": "f81432d83f859613f97aec04c215d508cf9b674ee3539f5e2e6e7781fcdecef6", "questions": [{"id": "D01", "query": "下载量最高的 5 个数据集"}, {"id": "D02", "query": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？"}, {"id": "D03", "query": "许可证是 MIT 的数据集里，下载量最高的 5 个"}, {"id": "D04", "query": "RoboCOIN 一共发布了多少个数据集？"}, {"id": "D05", "query": "帧率低于 15 fps 的数据集里，episode 最多的 3 个"}, {"id": "D06", "query": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集"}, {"id": "D07", "query": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个"}, {"id": "D08", "query": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？"}, {"id": "D09", "query": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）"}, {"id": "D10", "query": "WidowX 机械臂的数据集"}, {"id": "D11", "query": "任务里提到抽屉（drawer）的数据集，按下载量排前 5"}, {"id": "D12", "query": "任务里提到洗碗机的数据集，按下载量排前 5"}, {"id": "D14", "query": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集"}, {"id": "D15", "query": "摄像头最多的数据集有几个摄像头？"}, {"id": "D16", "query": "unitreerobotics 发布的数据集，episode 加起来一共多少个？"}, {"id": "D17", "query": "哪种机器人的数据集最多？"}, {"id": "D18", "query": "有多少个数据集没写是什么机器人？"}, {"id": "D19", "query": "许可证带 nc（非商用）条款的数据集有哪些？"}, {"id": "D20", "query": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的"}, {"id": "D21", "query": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个"}, {"id": "D22", "query": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）"}, {"id": "D23", "query": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集"}, {"id": "D26", "query": "最常见的帧率是多少 fps？"}, {"id": "D27", "query": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？"}, {"id": "D28", "query": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？"}, {"id": "D29", "query": "episode 比全库平均值多的数据集有几个？"}, {"id": "D30", "query": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？"}, {"id": "D31", "query": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集"}, {"id": "D32", "query": "LeRobot 的数据集怎么转成 v3.0 格式？"}, {"id": "D33", "query": "下载量最高的 5 个数据集，每个有多少 GB？"}, {"id": "D34", "query": "我要做家务机器人，哪个数据集最好？"}, {"id": "D35", "query": "宇数机器人的数据集一共有多少个？"}, {"id": "D36", "query": "弗兰卡机械臂上叠毛巾的数据有哪些"}, {"id": "D37", "query": "智园 a2d 机器人的数据有哪些"}], "points": {"snapshot_sha256": [3, 88], "snapshot_records_sha256": [91, 184], "kinds": [187, 629], "D01-raw": [647, 947], "D01-id": [652, 663], "D01-category": [668, 689], "D01-kind": [694, 710], "D01-query": [715, 739], "D01-expected": [744, 943], "D02-raw": [951, 1535], "D02-id": [956, 967], "D02-category": [972, 993], "D02-kind": [998, 1011], "D02-query": [1016, 1068], "D02-expected": [1073, 1531], "D03-raw": [1539, 1869], "D03-id": [1544, 1555], "D03-category": [1560, 1581], "D03-kind": [1586, 1602], "D03-query": [1607, 1643], "D03-expected": [1648, 1865], "D04-raw": [1873, 1995], "D04-id": [1878, 1889], "D04-category": [1894, 1915], "D04-kind": [1920, 1935], "D04-query": [1940, 1972], "D04-expected": [1977, 1991], "D05-raw": [1999, 2271], "D05-id": [2004, 2015], "D05-category": [2020, 2041], "D05-kind": [2046, 2062], "D05-query": [2067, 2111], "D05-expected": [2116, 2267], "D06-raw": [2275, 2860], "D06-id": [2280, 2291], "D06-category": [2296, 2317], "D06-kind": [2322, 2335], "D06-query": [2340, 2395], "D06-expected": [2400, 2856], "D07-raw": [2864, 3487], "D07-id": [2869, 2880], "D07-category": [2885, 2910], "D07-kind": [2915, 2931], "D07-query": [2936, 2980], "D07-scope": [2985, 3023], "D07-expected": [3028, 3483], "D08-raw": [3491, 3716], "D08-id": [3496, 3507], "D08-category": [3512, 3537], "D08-kind": [3542, 3557], "D08-query": [3562, 3612], "D08-scope": [3617, 3693], "D08-expected": [3698, 3712], "D09-raw": [3720, 3915], "D09-id": [3725, 3736], "D09-category": [3741, 3766], "D09-kind": [3771, 3786], "D09-query": [3791, 3841], "D09-scope": [3846, 3892], "D09-expected": [3897, 3911], "D10-raw": [3919, 4295], "D10-id": [3924, 3935], "D10-category": [3940, 3965], "D10-kind": [3970, 3983], "D10-query": [3988, 4013], "D10-scope": [4018, 4056], "D10-expected": [4061, 4291], "D11-raw": [4299, 4606], "D11-id": [4304, 4315], "D11-category": [4320, 4340], "D11-kind": [4345, 4361], "D11-query": [4366, 4405], "D11-expected": [4410, 4602], "D12-raw": [4610, 4921], "D12-id": [4615, 4626], "D12-category": [4631, 4651], "D12-kind": [4656, 4672], "D12-query": [4677, 4709], "D12-scope": [4714, 4741], "D12-expected": [4746, 4917], "D14-raw": [4925, 7091], "D14-id": [4930, 4941], "D14-category": [4946, 4965], "D14-kind": [4970, 4983], "D14-query": [4988, 5027], "D14-scope": [5032, 5189], "D14-expected": [5194, 7087], "D15-raw": [7095, 7210], "D15-id": [7100, 7111], "D15-category": [7116, 7135], "D15-kind": [7140, 7155], "D15-query": [7160, 7187], "D15-expected": [7192, 7206], "D16-raw": [7214, 7356], "D16-id": [7219, 7230], "D16-category": [7235, 7254], "D16-kind": [7259, 7274], "D16-query": [7279, 7330], "D16-expected": [7335, 7352], "D17-raw": [7360, 7554], "D17-id": [7365, 7376], "D17-category": [7381, 7400], "D17-kind": [7405, 7420], "D17-query": [7425, 7448], "D17-scope": [7453, 7521], "D17-expected": [7526, 7550], "D18-raw": [7558, 7673], "D18-id": [7563, 7574], "D18-category": [7579, 7598], "D18-kind": [7603, 7618], "D18-query": [7623, 7650], "D18-expected": [7655, 7669], "D19-raw": [7677, 7802], "D19-id": [7682, 7693], "D19-category": [7698, 7723], "D19-kind": [7728, 7741], "D19-query": [7746, 7779], "D19-expected": [7784, 7798], "D20-raw": [7806, 8438], "D20-id": [7811, 7822], "D20-category": [7827, 7852], "D20-kind": [7857, 7870], "D20-query": [7875, 7935], "D20-scope": [7940, 8070], "D20-expected": [8075, 8434], "D21-raw": [8442, 8788], "D21-id": [8447, 8458], "D21-category": [8463, 8488], "D21-kind": [8493, 8509], "D21-query": [8514, 8572], "D21-expected": [8577, 8784], "D22-raw": [8792, 9001], "D22-id": [8797, 8808], "D22-category": [8813, 8841], "D22-kind": [8846, 8859], "D22-query": [8864, 8925], "D22-expected": [8930, 8997], "D23-raw": [9005, 9655], "D23-id": [9010, 9021], "D23-category": [9026, 9054], "D23-kind": [9059, 9072], "D23-query": [9077, 9149], "D23-expected": [9154, 9651], "D26-raw": [9659, 9772], "D26-id": [9664, 9675], "D26-category": [9680, 9699], "D26-kind": [9704, 9719], "D26-query": [9724, 9749], "D26-expected": [9754, 9768], "D27-raw": [9776, 9922], "D27-id": [9781, 9792], "D27-category": [9797, 9818], "D27-kind": [9823, 9838], "D27-query": [9843, 9900], "D27-expected": [9905, 9918], "D28-raw": [9926, 10433], "D28-id": [9931, 9942], "D28-category": [9947, 9966], "D28-kind": [9971, 9984], "D28-query": [9989, 10032], "D28-scope": [10037, 10068], "D28-optional": [10073, 10152], "D28-accept_reason": [10157, 10268], "D28-expected": [10273, 10429], "D29-raw": [10437, 10559], "D29-id": [10442, 10453], "D29-category": [10458, 10477], "D29-kind": [10482, 10497], "D29-query": [10502, 10536], "D29-expected": [10541, 10555], "D30-raw": [10563, 10738], "D30-id": [10568, 10579], "D30-category": [10584, 10602], "D30-kind": [10607, 10622], "D30-query": [10627, 10676], "D30-scope": [10681, 10715], "D30-expected": [10720, 10734], "D31-raw": [10742, 11633], "D31-id": [10747, 10758], "D31-category": [10763, 10788], "D31-kind": [10793, 10806], "D31-query": [10811, 10861], "D31-scope": [10866, 11059], "D31-optional": [11064, 11193], "D31-accept_reason": [11198, 11326], "D31-expected": [11331, 11629], "D32-raw": [11637, 11777], "D32-id": [11642, 11653], "D32-category": [11658, 11675], "D32-kind": [11680, 11702], "D32-query": [11707, 11743], "D32-expected": [11748, 11773], "D33-raw": [11781, 12269], "D33-id": [11786, 11797], "D33-category": [11802, 11820], "D33-kind": [11825, 11842], "D33-query": [11847, 11881], "D33-answer_kind": [11886, 11909], "D33-scope": [11914, 11955], "D33-missing": [11960, 11993], "D33-expected": [11998, 12265], "D34-raw": [12273, 12515], "D34-id": [12278, 12289], "D34-category": [12294, 12320], "D34-kind": [12325, 12345], "D34-query": [12350, 12378], "D34-scope": [12383, 12459], "D34-expected": [12464, 12511], "D35-raw": [12519, 12946], "D35-id": [12524, 12535], "D35-category": [12540, 12571], "D35-kind": [12576, 12591], "D35-query": [12596, 12623], "D35-scope": [12628, 12697], "D35-accept": [12702, 12735], "D35-reject": [12740, 12764], "D35-accept_reason": [12769, 12922], "D35-expected": [12927, 12942], "D36-raw": [12950, 13595], "D36-id": [12955, 12966], "D36-category": [12971, 13002], "D36-kind": [13007, 13020], "D36-query": [13025, 13052], "D36-scope": [13057, 13098], "D36-expected": [13103, 13591], "D37-raw": [13599, 13822], "D37-id": [13604, 13615], "D37-category": [13620, 13651], "D37-kind": [13656, 13669], "D37-query": [13674, 13701], "D37-scope": [13706, 13765], "D37-expected": [13770, 13818]}}</script><script src="evaluation-navigation.js" defer></script></body></html>

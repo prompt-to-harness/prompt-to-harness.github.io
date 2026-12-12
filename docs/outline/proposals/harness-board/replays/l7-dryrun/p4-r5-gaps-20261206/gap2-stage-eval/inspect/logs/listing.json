@@ -1,0 +1,20 @@
+{
+  "2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.json": {
+    "eval_id": "KsmkcBjfcCBpjsrp5Tn2qF",
+    "run_id": "7a5Du8Bq2Ea85zcTJwKjAp",
+    "task": "r5-stage1-understand-5q",
+    "task_id": "VouH4nur5CoAQAbp3BhDBZ",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "none/none",
+    "started_at": "2026-12-06T08:35:38+00:00",
+    "completed_at": "2026-12-06T08:35:57+00:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 1.0,
+      "params": {}
+    }
+  }
+}

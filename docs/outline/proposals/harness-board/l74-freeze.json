@@ -1,0 +1,20 @@
+{
+  "frozen_on": "2026-12-11",
+  "narration_sha256": "670fed96f6273a97ea205025ee3a3b95a1255096b79374c86990028997377ed3",
+  "files": {
+    "docs/outline/proposals/harness-board/slides/l7-5/STORYBOARD.md": "8ef02138238bfa3e55aadb5cb0ea2f4167d05a36a24cd4c728f8ea5a098d2280",
+    "docs/outline/proposals/harness-board/slides/l7-5/assets/anthropic-workflow-vs-agent.png": "180c13dad8936a64e005219ee762c654bafab0d5e69850bd964071f0bde5afc8",
+    "docs/outline/proposals/harness-board/slides/l7-5/assets/langchain-harness.png": "1adcb3fea0eed70d923d092a014bf72fdf8bf3858cb9040aec9fa8b61d226768",
+    "docs/outline/proposals/harness-board/slides/l7-5/index.html": "4d82a6c3ad2eedb8b3887f206fb76cf4cc6cfa1a6df4dcd0cb3494d95c00d33a",
+    "docs/outline/proposals/harness-board/slides/l7-5/lesson.js": "73ec6c605d86970b8464d3921f2094bdebcba55ef1ff5bded5f3abbd9e66ec45",
+    "docs/outline/proposals/harness-board/slides/l7-5/material-checks.json": "b8cf6f67f5a1dcaaed78bbf07129c16492bd369412e96094bd386f85bd422cd9",
+    "docs/outline/proposals/harness-board/slides/l7-5/materials/harness-canvas.html": "a9bfd262cd4fd947490bb269e2052d43492eab2f4fa5b7af79a0e8df74ce3bc4",
+    "docs/outline/proposals/harness-board/slides/l7-5/merged-speaker.html": "d72d8d18b0b6c6b2a0924457a113646f6de337203601a16a15a6e03250eb4b12",
+    "docs/outline/proposals/harness-board/slides/l7-5/merged.html": "2e4358f36efbc4f3f808c0f572d46a1e0e19b6b644cbd9c916c4bf03feaa26a2",
+    "docs/outline/proposals/harness-board/slides/l7-5/narration-view.json": "908475636d8a643de79476ea15fea24432fc72ee4281976002cbcd5d7233ea14",
+    "docs/outline/proposals/harness-board/slides/l7-5/reading.js": "5955ea2bf3f86400f33d09b4eace72c9e9e41cb2cc841354c90963fccb202bd3",
+    "docs/outline/proposals/harness-board/slides/l7-5/script.json": "631b255b392e94dfb326a6c504e943d35cd493099b74e0c91c4f5e2f6dc27910",
+    "docs/outline/proposals/harness-board/slides/l7-5/speaker.html": "1e2608c2f6bf276699999182b76de66f48df8c4ee24ff9e6714660c31fd04527",
+    "docs/outline/proposals/harness-board/slides/l7-5/tools/build-lesson.py": "8052392e3962e2f7dc22bb61e03efb50d9e11fce03cb08dd87788ce267989c03"
+  }
+}

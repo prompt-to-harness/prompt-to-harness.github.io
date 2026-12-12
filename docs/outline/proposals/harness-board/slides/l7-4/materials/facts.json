@@ -1,0 +1,64 @@
+{
+  "A": {
+    "passed": 24,
+    "total": 34,
+    "questions": 34,
+    "epochs": [
+      24
+    ],
+    "percent": 70.6,
+    "log": "2026-10-28T08-20-25-00-00_lerobot-dev_YYieUW8bo3mUJiRfvLbX3u.eval"
+  },
+  "B": {
+    "passed": 25,
+    "total": 34,
+    "questions": 34,
+    "epochs": [
+      25
+    ],
+    "percent": 73.5,
+    "log": "2026-10-28T13-04-15-00-00_lerobot-dev_Z66RhGc6ca3ZdKyd8NLTTy.eval"
+  },
+  "C": {
+    "passed": 82,
+    "total": 102,
+    "questions": 34,
+    "epochs": [
+      26,
+      27,
+      29
+    ],
+    "percent": 80.4,
+    "log": "2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval"
+  },
+  "D": {
+    "passed": 42,
+    "total": 102,
+    "questions": 34,
+    "epochs": [
+      28,
+      14,
+      0
+    ],
+    "percent": 41.2,
+    "log": "2026-10-29T09-53-43-00-00_lerobot-dev_RoWVjuga9Y8qtfhqpYeF3E.eval"
+  },
+  "E": {
+    "passed": 78,
+    "total": 102,
+    "questions": 34,
+    "epochs": [
+      25,
+      30,
+      23
+    ],
+    "percent": 76.5,
+    "log": "2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.eval"
+  },
+  "final": {
+    "total": 18,
+    "passed": 13,
+    "date": "2026-11-02",
+    "source_sha256": "e75c5455c04b8723d665b67ce471b39260e4cee90d8c3ac97b287e5d5639c566"
+  }
+}

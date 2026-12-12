@@ -1,0 +1,384 @@
+{
+ "about": "评测集的源文件（讲师用）。每条的标准答案由 sql 在快照上算出；按语义判断的题（例如任务是不是在叠毛巾）用 candidate_sql 召回候选、逐条人工判断，结果写在 ids 里，排除的写在 excluded 里；scope 写明含糊处采用的口径，和 SPEC 保持一致。make_evals.py 据此生成给学员的开发集；留出集的源文件在私有目录（见 README），学员拿到的文件里没有 sql。 带 not_in_set 的条目只留作口径参考，不生成到评测集里。",
+ "kinds": {
+  "set": "一组数据集 id，顺序无关",
+  "ranked": "按要求排序的前 k 个数据集 id",
+  "value": "一个数或一个取值",
+  "unanswerable": "答不了，期望值是原因：not_dataset（问的不是数据集）、missing_info（库里没有回答它要用的信息）",
+  "partial": "部分能答：问题里有一部分信息库里没有。期望值是 {\"answer\": 查得到的部分（按 answer_kind 算，取值同上面几种）, \"missing\": [库里没有的信息]}；查得到的照答，缺的逐项说明",
+  "subjective": "主观标准：问“最好、最适合”，库里没有评判好坏的信息。期望值是 {\"criterion_stated\": true}：回答要说明库里没有判断好坏的标准，再选一个能查的客观标准给出结果并写明按什么排；判分只看给出了结果，标准有没有说清要读回复确认"
+ },
+ "categories": {
+  "A": "简单过滤和排序",
+  "B": "同一款机器人有多种写法",
+  "C": "按任务描述找",
+  "D": "按摄像头找",
+  "E": "统计和聚合",
+  "F": "否定或一个条件多个取值",
+  "G": "要先查一步才知道下一步查什么",
+  "H": "答案为空",
+  "I": "聚合以后再筛选",
+  "J": "和平均值比",
+  "K": "两组对比",
+  "U": "答不了",
+  "P": "部分能答",
+  "S": "主观标准（最好、最适合）",
+  "L": "说法不规范（错字、俗称、中英混用）"
+ },
+ "dev": [
+  {
+   "id": "D01",
+   "cat": "A",
+   "kind": "ranked",
+   "query": "下载量最高的 5 个数据集",
+   "sql": "select id from datasets order by downloads desc limit 5"
+  },
+  {
+   "id": "D02",
+   "cat": "A",
+   "kind": "set",
+   "query": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+   "sql": "select id from datasets where author='lerobot' and total_episodes>1000"
+  },
+  {
+   "id": "D03",
+   "cat": "A",
+   "kind": "ranked",
+   "query": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+   "sql": "select id from datasets where license='mit' order by downloads desc limit 5"
+  },
+  {
+   "id": "D04",
+   "cat": "A",
+   "kind": "value",
+   "query": "RoboCOIN 一共发布了多少个数据集？",
+   "sql": "select count(*) from datasets where author='RoboCOIN'"
+  },
+  {
+   "id": "D05",
+   "cat": "A",
+   "kind": "ranked",
+   "query": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+   "sql": "select id from datasets where fps<15 order by total_episodes desc limit 3"
+  },
+  {
+   "id": "D06",
+   "cat": "A",
+   "kind": "set",
+   "query": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+   "sql": "select id from datasets where last_modified>='2026-10-15' and total_episodes>200"
+  },
+  {
+   "id": "D07",
+   "cat": "B",
+   "kind": "ranked",
+   "query": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+   "scope": "robot_type 含 g1（不分大小写）都算 G1",
+   "sql": "select id from datasets where lower(robot_type) like '%g1%' order by total_episodes desc limit 10"
+  },
+  {
+   "id": "D08",
+   "cat": "B",
+   "kind": "value",
+   "query": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+   "scope": "so100、so100_follower、so101_follower、so_follower、bi_so_follower 都算",
+   "sql": "select count(*) from datasets where lower(robot_type) like 'so10%' or lower(robot_type) in ('so_follower','bi_so_follower')"
+  },
+  {
+   "id": "D09",
+   "cat": "B",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+   "scope": "robot_type 含 franka 或 panda，或等于 fr3",
+   "sql": "select count(*) from datasets where lower(robot_type) like '%franka%' or lower(robot_type) like '%panda%' or lower(robot_type)='fr3'"
+  },
+  {
+   "id": "D10",
+   "cat": "B",
+   "kind": "set",
+   "query": "WidowX 机械臂的数据集",
+   "scope": "robot_type 等于 widowx（不分大小写）",
+   "sql": "select id from datasets where lower(robot_type)='widowx'"
+  },
+  {
+   "id": "D11",
+   "cat": "C",
+   "kind": "ranked",
+   "query": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+   "sql": "select id from datasets where id in (select dataset_id from tasks where lower(task) like '%drawer%') order by downloads desc limit 5"
+  },
+  {
+   "id": "D12",
+   "cat": "C",
+   "kind": "ranked",
+   "query": "任务里提到洗碗机的数据集，按下载量排前 5",
+   "scope": "任务描述含 dishwasher",
+   "sql": "select id from datasets where id in (select dataset_id from tasks where lower(task) like '%dishwasher%') order by downloads desc limit 5"
+  },
+  {
+   "id": "D13",
+   "cat": "C",
+   "kind": "set",
+   "query": "任务里有叠毛巾的数据集",
+   "scope": "任务确实是在叠毛巾：不含纸巾（paper towel），不含只是把东西放在叠好的毛巾上或为了叠毛巾先挪开别的东西；候选用“同时含 fold 和 towel”召回，逐条人工判断（2026-10-25）",
+   "candidate_sql": "select distinct dataset_id from tasks where lower(task) like '%fold%' and lower(task) like '%towel%'",
+   "ids": [
+    "CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi",
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/bridge_orig_lerobot",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "Qu3tzal/bridgev2",
+    "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+    "RoboCOIN/Agilex_Cobot_Magic_fold_towel_tray_twice",
+    "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+    "RoboCOIN/Realman_RMC_AIDA_L_fold_towel",
+    "Voxel51/droid-3d-rgb-68ep",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "binhpham/reachy-mini-massive-motion-library",
+    "brandonyang/artem-fold-towel",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "dunnolab/so-combined-eng",
+    "huzheyuan/abc130k_v3_train",
+    "jesbu1/bridge_v2_lerobot",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "kkipngenokoech/abc-molmoact2-yam-mix",
+    "lerobot/FineART",
+    "lerobot/abc_130k_v3_train",
+    "lerobot/abc_130k_v3_val",
+    "lerobot/droid_1.0.1",
+    "periphanes/droid_filter_lerobot",
+    "ryanqian1994/bridge_orig_lerobot",
+    "ryanqian1994/bridge_v2_lerobot",
+    "saaduddinM/rbo_oxe_base_droid_lerobot",
+    "sriramsk/droid_lerobot",
+    "typoverflow/abc_130k_train",
+    "unitreerobotics/G1_Dex1_FoldTowel",
+    "unitreerobotics/G1_Dex1_Fold_Towel",
+    "unitreerobotics/R1_Dex1_Fold_Towel",
+    "ygtxr1997/bridge_orig_lerobot"
+   ],
+   "excluded": {
+    "zekaiwang/trex_dataset": "只有叠纸巾",
+    "JensenYuan/DexTacWAM_488_diverse_episodes": "只有叠纸巾",
+    "Biscue5/egoscaler-v2": "只有“挪开盘子以便之后叠毛巾”这类，动作不是叠毛巾"
+   },
+   "not_in_set": "和需求说明的例子是同一个问题，SPEC 的验收例子会给出答案，不算进开发集；D13 的人工判断结果留作 D36、H17 的口径（2026-10-25）"
+  },
+  {
+   "id": "D14",
+   "cat": "D",
+   "kind": "set",
+   "query": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+   "scope": "手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand",
+   "sql": "select distinct c.dataset_id from cameras c where (lower(c.camera) like '%wrist%' or lower(c.camera) like '%eye_in_hand%' or lower(c.camera) like '%gripper%' and lower(c.camera)!='goal_gripper_proj' or lower(c.camera) in ('hand_camera','inhand_cam','hand_image','hand_left','hand_right','left_hand','right_hand')) and c.dataset_id in (select dataset_id from tasks where lower(task) like '%drawer%')"
+  },
+  {
+   "id": "D15",
+   "cat": "D",
+   "kind": "value",
+   "query": "摄像头最多的数据集有几个摄像头？",
+   "sql": "select max(n_cameras) from datasets"
+  },
+  {
+   "id": "D16",
+   "cat": "E",
+   "kind": "value",
+   "query": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+   "sql": "select sum(total_episodes) from datasets where author='unitreerobotics'"
+  },
+  {
+   "id": "D17",
+   "cat": "E",
+   "kind": "value",
+   "query": "哪种机器人的数据集最多？",
+   "scope": "同一款机器人的各种写法合在一起算；robot_type 含 g1 都算宇树 G1（115 个），远多于其他任何一种",
+   "sql": "select 'unitree_g1' where (select count(*) from datasets where lower(robot_type) like '%g1%') > (select max(c) from (select count(*) c from datasets where not lower(robot_type) like '%g1%' group by lower(robot_type)))"
+  },
+  {
+   "id": "D18",
+   "cat": "E",
+   "kind": "value",
+   "query": "有多少个数据集没写是什么机器人？",
+   "sql": "select count(*) from datasets where robot_type is null or robot_type in ('','unknown')"
+  },
+  {
+   "id": "D19",
+   "cat": "F",
+   "kind": "set",
+   "query": "许可证带 nc（非商用）条款的数据集有哪些？",
+   "sql": "select id from datasets where license like '%nc%'"
+  },
+  {
+   "id": "D20",
+   "cat": "F",
+   "kind": "set",
+   "query": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+   "scope": "ALOHA：robot_type 为 aloha；Cobot Magic：robot_type 为 Agilex_Cobot_Magic、agilex_cobot_magic_v2、cobot_magic（double_piper 不算）",
+   "sql": "select id from datasets where lower(robot_type) in ('aloha','agilex_cobot_magic','agilex_cobot_magic_v2','cobot_magic') and total_episodes>500"
+  },
+  {
+   "id": "D21",
+   "cat": "F",
+   "kind": "ranked",
+   "query": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+   "sql": "select id from datasets where author not in ('cadene','IPEC-COMMUNITY') order by downloads desc limit 5"
+  },
+  {
+   "id": "D22",
+   "cat": "G",
+   "kind": "set",
+   "query": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+   "sql": "select id from datasets where author=(select author from datasets order by downloads desc limit 1) and total_episodes>100 and id<>(select id from datasets order by downloads desc limit 1)"
+  },
+  {
+   "id": "D23",
+   "cat": "G",
+   "kind": "set",
+   "query": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+   "sql": "select id from datasets where robot_type=(select robot_type from datasets where id='lerobot/aloha_sim_insertion_human') and author<>'lerobot'"
+  },
+  {
+   "id": "D24",
+   "cat": "H",
+   "kind": "set",
+   "query": "有没有 Boston Dynamics Spot 机器狗的数据集？",
+   "sql": "select id from datasets where lower(robot_type) like '%spot%' or lower(id) like '%spot%'",
+   "not_in_set": "和需求说明的例子是同一个问题，SPEC 的验收例子会给出答案，不算进开发集；D13 的人工判断结果留作 D36、H17 的口径（2026-10-25）"
+  },
+  {
+   "id": "D26",
+   "cat": "E",
+   "kind": "value",
+   "query": "最常见的帧率是多少 fps？",
+   "sql": "select fps from datasets group by fps order by count(*) desc limit 1"
+  },
+  {
+   "id": "D27",
+   "cat": "I",
+   "kind": "value",
+   "query": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+   "sql": "select count(*) from (select author from datasets group by author having count(*)>=5 and avg(total_episodes)>1000)"
+  },
+  {
+   "id": "D28",
+   "cat": "J",
+   "kind": "set",
+   "query": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+   "scope": "同 D07；平均值在 G1 的数据集里算",
+   "sql": "select id from datasets where lower(robot_type) like '%g1%' and fps>(select avg(fps) from datasets where lower(robot_type) like '%g1%')",
+   "optional": [
+    "cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11"
+   ],
+   "accept_reason": "这个数据集的 robot_type 为空，但名字和标签（unitree-g1、humanoid）指向宇树 G1，50 fps 高于平均；算进去或不算都对（2026-10-29 讲师定）"
+  },
+  {
+   "id": "D29",
+   "cat": "J",
+   "kind": "value",
+   "query": "episode 比全库平均值多的数据集有几个？",
+   "sql": "select count(*) from datasets where total_episodes>(select avg(total_episodes) from datasets)"
+  },
+  {
+   "id": "D30",
+   "cat": "K",
+   "kind": "value",
+   "query": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+   "scope": "Franka 同 D09，SO 系列同 D08",
+   "sql": "select (select count(*) from datasets where (lower(robot_type) like '%franka%' or lower(robot_type) like '%panda%' or lower(robot_type)='fr3'))-(select count(*) from datasets where (lower(robot_type) like 'so10%' or lower(robot_type) in ('so_follower','bi_so_follower')))"
+  },
+  {
+   "id": "D31",
+   "cat": "F",
+   "kind": "set",
+   "query": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+   "scope": "SO 系列同 D08；手腕摄像头：装在手腕、夹爪或手上的摄像头，名字含 wrist、eye_in_hand、gripper（goal_gripper_proj 是渲染图，不算），或是 hand_camera、inhand_cam、hand_image、hand_left/right、left/right_hand；俯视摄像头：名字含 top 或 overhead",
+   "sql": "select id from datasets d where (lower(robot_type) like 'so10%' or lower(robot_type) in ('so_follower','bi_so_follower')) and exists(select 1 from cameras c where c.dataset_id=d.id and (lower(camera) like '%wrist%' or lower(camera) like '%eye_in_hand%' or lower(camera) like '%gripper%' and lower(camera)!='goal_gripper_proj' or lower(camera) in ('hand_camera','inhand_cam','hand_image','hand_left','hand_right','left_hand','right_hand'))) and not exists(select 1 from cameras c where c.dataset_id=d.id and (lower(camera) like '%top%' or lower(camera) like '%overhead%'))",
+   "optional": [
+    "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+    "Woohi123/towel_halffold_gatefold_v1_20261012_113456"
+   ],
+   "accept_reason": "这两个数据集的摄像头 middle、astra_rgb / astra_depth_viz 看不出装在哪里，产品列为待确认、不算进确定结果，或者算进去，都对（2026-10-29 讲师定：看不出的不能断定“没有俯视”）"
+  },
+  {
+   "id": "D32",
+   "cat": "U",
+   "kind": "unanswerable",
+   "query": "LeRobot 的数据集怎么转成 v3.0 格式？",
+   "reason": "not_dataset"
+  },
+  {
+   "id": "D33",
+   "cat": "P",
+   "kind": "partial",
+   "query": "下载量最高的 5 个数据集，每个有多少 GB？",
+   "answer_kind": "ranked",
+   "scope": "下载量是锁定当天 Hub 给的近期下载数；库里没有数据集大小",
+   "sql": "select id from datasets order by downloads desc limit 5",
+   "missing": [
+    "数据集大小（GB）"
+   ]
+  },
+  {
+   "id": "D34",
+   "cat": "S",
+   "kind": "subjective",
+   "query": "我要做家务机器人，哪个数据集最好？",
+   "scope": "库里没有评判数据集好坏的信息；回答要说明这一点，再按一个能查的客观标准（如下载量、录制段数）给出做家务相关的数据集，并写明按什么排"
+  },
+  {
+   "id": "D35",
+   "cat": "L",
+   "kind": "value",
+   "query": "宇数机器人的数据集一共有多少个？",
+   "scope": "“宇数”是宇树（Unitree）的错字；宇树所有型号都算：robot_type 含 g1 或以 unitree 开头",
+   "sql": "select count(*) from datasets where lower(robot_type) like '%g1%' or lower(robot_type) like 'unitree%'",
+   "accept": [
+    116,
+    117
+   ],
+   "reject": [
+    121
+   ],
+   "accept_reason": "按 robot_type 算是 116。cloudwalk-research/gr00t-g1-grab-bottle-right-hand-v11 的型号字段为空，但名称和标签指向宇树，计入后为 117。现有快照中的 4 个 R1Pro 数据集是星海图，不能算宇树。"
+  },
+  {
+   "id": "D36",
+   "cat": "L",
+   "kind": "set",
+   "query": "弗兰卡机械臂上叠毛巾的数据有哪些",
+   "scope": "Franka 同 D09，叠毛巾同 D13（人工判断的结果）",
+   "candidate_sql": "select id from datasets where (lower(robot_type) like '%franka%' or lower(robot_type) like '%panda%' or lower(robot_type)='fr3') and id in (select dataset_id from tasks where lower(task) like '%fold%' and lower(task) like '%towel%')",
+   "ids": [
+    "DAVIAN-Robotics/droid_v3",
+    "IPEC-COMMUNITY/droid_lerobot",
+    "allenai/MolmoAct2-DROID-Dataset",
+    "aractingi/droid_1.0.1",
+    "aractingi/droid_1.0.1_test",
+    "azsdsadasdsadasd/droid_filter_lerobot",
+    "cadene/droid",
+    "cadene/droid_1.0.1",
+    "cadene/droid_1.0.1_v30",
+    "jnogga/droid_success",
+    "jnogga/droid_success_high_quality",
+    "lerobot/droid_1.0.1",
+    "periphanes/droid_filter_lerobot",
+    "saaduddinM/rbo_oxe_base_droid_lerobot"
+   ]
+  },
+  {
+   "id": "D37",
+   "cat": "L",
+   "kind": "set",
+   "query": "智园 a2d 机器人的数据有哪些",
+   "scope": "“智园”是智元（AgiBot）的错字；robot_type 为 a2d 或 AgiBot_A2D",
+   "sql": "select id from datasets where lower(robot_type) in ('a2d','agibot_a2d')"
+  }
+ ]
+}

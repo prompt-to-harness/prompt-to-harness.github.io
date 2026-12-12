@@ -1,0 +1,26 @@
+{
+  "inputs": [
+    "docs/outline/proposals/harness-board/slides/kit.py",
+    "docs/outline/proposals/harness-board/slides/flow.py",
+    "docs/outline/proposals/harness-board/slides/canvas.js",
+    "docs/outline/proposals/harness-board/slides/flow.js",
+    "courseware/ch03/tools/lessonkit.py",
+    "tools/check-ch7-merged-materials.py",
+    "courseware/shared/parts/*",
+    "docs/outline/proposals/harness-board/slides/l7-4/tools/visuals.py",
+    "docs/outline/proposals/harness-board/slides/l7-5/materials/harness-canvas.html",
+    "docs/outline/proposals/harness-board/slides/l7-5/assets/*.png",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/tests/test_workflow.py"
+  ],
+  "checks": [
+    {
+      "purpose": "核对 r5/direct-v1 的权限、证据、局部重写、共用纠错与停止单测，以及 7.4 无限画布与第三方截图素材",
+      "argv": [
+        ".venv/bin/python",
+        "tools/check-ch7-merged-materials.py",
+        "closing"
+      ]
+    }
+  ]
+}

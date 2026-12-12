@@ -1,0 +1,20 @@
+{
+  "2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json": {
+    "eval_id": "W4zf7ayVkNnXX6Ro6btP6q",
+    "run_id": "QKkESo5NxKQ9V9Aq4nKhXc",
+    "task": "lerobot_dev",
+    "task_id": "5R5CzeLduR86UwtyA3ZMLg",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "none/none",
+    "started_at": "2026-11-01T07:58:08+00:00",
+    "completed_at": "2026-11-01T08:59:42+00:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 0.7647058823529411,
+      "params": {}
+    }
+  }
+}

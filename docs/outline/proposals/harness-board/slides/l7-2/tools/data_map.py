@@ -1,6 +1,6 @@
 """第 7 课第 2 节“机器人数据长什么样”（pdata）：一块白板，从上往下讲。
 
-370 个数据集（分布图）→ 其中一个数据集（Hugging Face 数据集页的截图，标注一条条数据）
+快照里的数据集（分布图）→ 其中一个数据集（Hugging Face 数据集页的截图，标注一条条数据）
 → 一条数据（时间条：几百个时刻）→ 一个时刻里（三路画面、状态、动作）→ 数据集的说明 info.json（机器人型号在这一层）
 → 任务描述（叠毛巾共用一句；分支：每条一句的、一句对应一批的、没写的）→ 拉远连起来看，两样说明标亮。
 顺序照讲师 2026-10-29 口述的逐字稿。说明里写法各不相同、产品要做到什么，放在第 3 节设计时讲（2026-10-27 讲师评论）。
@@ -57,7 +57,7 @@ def ring(x, y, w, h, role="gate"):
     return f'<g data-role="{role}"><rect class="ring" x="{x - 4}" y="{y - 4}" width="{w + 8}" height="{h + 8}" rx="8" style="stroke-dasharray:none;stroke-width:4"/></g>'
 
 
-# 第一块：370 个数据集按里面有多少条数据排开（对数刻度），每个点一个数据集
+# 第一块：快照里的数据集按里面有多少条数据排开（对数刻度），每个点一个数据集
 PX0, PXW, PBASE = 40, 1088, 270
 def px(n):
     return PX0 + PXW * math.log10(n) / 6
@@ -111,7 +111,7 @@ note_task = (
     f'<text class="s" x="{CX}" y="{SY + 290}" style="font-size:20px">{n_ep} 条数据做的都是这件事，共用这一句</text>'
 )
 
-# 第二块旁边：也有每条数据各写一句描述的（RoboTwin_clean），再看 370 个数据集里各种情况有多少
+# 第二块旁边：也有每条数据各写一句描述的（RoboTwin_clean），再看 快照里的数据集里各种情况有多少
 WX, WY = 1700, 430
 t_robot, t_ep, t_tasks = F["twin_row"][0]
 PAT = dict(F["task_patterns"])

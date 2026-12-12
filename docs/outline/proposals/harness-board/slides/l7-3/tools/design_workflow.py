@@ -21,7 +21,7 @@ def product_preview():
         '</div>'
         '<div class="dw-controls">'
         '<a class="dw-link" href="http://127.0.0.1:8863/" target="_blank" rel="noopener" data-r5-preview>打开本地成品网页 ↗</a>'
-        '<a class="dw-link" href="materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">回放这次检索 ↗</a>'
+        '<a class="dw-link" href="materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">回放这次检索（旧快照）↗</a>'
         '</div>'
         '<p role="status" data-r5-status hidden></p>'
         '</div>'
@@ -145,7 +145,7 @@ def build():
     lesson.scene(
         id='ppreview', segment='成品预览',
         title='检索助手的回答和依据',
-        lead='先看一次真实检索。成品给出数据集名单和来源，并保留这次检索的任务原文与 SQL。',
+        lead='成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。',
         html=product_preview(),
         steps=['最终成品预览'])
 

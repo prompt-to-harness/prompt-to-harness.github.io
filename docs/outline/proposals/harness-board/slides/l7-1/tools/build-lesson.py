@@ -168,10 +168,10 @@ scene(
           ref("叠毛巾 · info.json", TW + "meta/info.json", "整包说明"),
           ref("叠毛巾 · episodes.jsonl", TW + "meta/episodes.jsonl", "每条数据的目录")],
     teaching=teach(
-        ("收录范围", "Hugging Face 上带 LeRobot 标签、按下载量排前 400 的数据集（2026-10-22 锁定），能读到说明的 370 个入库。"),
-        ("底子", "第二块用 Hugging Face 叠毛巾数据集页上的 Episodes Preview 截图做标注：左边是一条条数据（每条写了时长和帧数），中间是三路摄像头和播放条，下面是状态和动作的曲线，正好是要讲的几层。层级关系和 LeRobot 数据格式说明一致（数据集 → episode → frame，每帧有 observation 和 action）。每块按要表达的关系选图：数量差异用分布图，“由多少个时刻组成”用时间条，“里面有什么”用拆解图。例子用 RoboCOIN 叠毛巾：数据条数、摄像头、任务描述条数都在 370 个数据集的中位数附近。"),
+        ("收录范围", "从 2026-10-22 的 Hugging Face LeRobot 候选中重新锁定 350 个。来源许可明确，固定版本的说明和任务文件均可匿名获取。"),
+        ("底子", "第二块用 Hugging Face 叠毛巾数据集页上的 Episodes Preview 截图做标注：左边是一条条数据（每条写了时长和帧数），中间是三路摄像头和播放条，下面是状态和动作的曲线，正好是要讲的几层。层级关系和 LeRobot 数据格式说明一致（数据集 → episode → frame，每帧有 observation 和 action）。每块按要表达的关系选图：数量差异用分布图，“由多少个时刻组成”用时间条，“里面有什么”用拆解图。例子用 RoboCOIN 叠毛巾：数据条数、摄像头、任务描述条数都取自当前课程快照。"),
         ("顺序", "照讲师 2026-10-29 口述的逐字稿：数据集 → 一条数据 → 一个时刻 → 说明（info.json）→ 任务描述。描述的各种写法放到第 2 节“数据是什么样”。"),
-        ("数字来源", "全部来自 tools/data_map_facts.json，由 tools/make_data_map_facts.py 从快照 lerobot.db 和叠毛巾固定版本的 info.json、episodes.jsonl 算出。分布图和描述情况的比例条都不含数据条数为 0 的 5 个数据集（说明文件没填），比例条的分母是 365。说明节选里的值取自叠毛巾固定版本的 info.json。"),
+        ("数字来源", "全部来自 tools/data_map_facts.json，由 tools/make_data_map_facts.py 从快照 lerobot.db 和叠毛巾固定版本的 info.json、episodes.jsonl 算出。分布图和描述情况的比例条都不含录制条数为 0 的 2 个数据集，比例条的分母是 348。说明节选里的值取自叠毛巾固定版本的 info.json。"),
         ("截图", "白板使用 Hugging Face 公开数据集页的 Episodes Preview 局部截图，保留原页链接。三路画面来自 BAAI RoboCOIN 数据集，数据集许可为 Apache 2.0。"),
         ("全屏", "白板右上角的“全屏”按钮把白板铺满屏幕，底部的上一步、下一步照常可用，按 Esc 或再点一次退出。"),
     ),
@@ -243,19 +243,19 @@ body[data-mode='slides'] #pdatabase .scene-content{top:178px;height:460px}
 snapshot_html = (
     snapshot_style + '<div class="snapshot-tables">'
     + snapshot_table(
-        "datasets", "数据集主表（370 行 · 20 列）", ("id", "robot_type", "fps", "total_episodes"),
+        "datasets", f"数据集主表（{data_map.N:,} 行 · 20 列）", ("id", "robot_type", "fps", "total_episodes"),
         [(towel_id, towel_robot, format(towel_fps, "g"), towel_episodes)],
         "materials/snapshot-tables.html#datasets", "打开主表 ↗",
     )
     + '<p class="snapshot-meta">另含：Hub 平台信息（下载 / 点赞 / 许可 / 标签 / 论文）· 录制与信号参数（总帧数 / 版本 / 动作状态维度）· 摄像头与任务计数</p>'
     + '<div class="snapshot-children" data-reveal="1">'
     + snapshot_table(
-        "cameras", "摄像头（1,339 行）", ("dataset_id", "camera"),
+        "cameras", "摄像头（1,268 行）", ("dataset_id", "camera"),
         [(short_towel_id, camera) for (camera,) in data_map.F["towel_cameras"]],
         "materials/snapshot-tables.html#cameras", "打开摄像头表 ↗",
     )
     + snapshot_table(
-        "tasks", "任务原文（110 万行）", ("dataset_id", "task"),
+        "tasks", "任务原文（1,099,826 行）", ("dataset_id", "task"),
         [(short_towel_id, data_map.F["towel_tasks"])],
         "materials/snapshot-tables.html#tasks", "打开任务表 ↗",
     )
@@ -356,7 +356,7 @@ find = (
 scene(
     id="pfind", segment="认识数据",
     label="把用户条件对应到数据库", title="开场的检索需求对应库里的三个条件",
-    lead="把 SO 系列、30 fps 和手腕摄像头分别对应到库里的型号、帧率和摄像头名称。按已核对的取值执行固定查询，得到 15 份参考结果。",
+    lead="把 SO 系列、30 fps 和手腕摄像头分别对应到库里的型号、帧率和摄像头名称。按已核对的取值执行固定查询，得到 14 份参考结果。",
     html=svg(340, find, f"回到开场产品图：左侧用户提问拆出 SO-100 / SO-101、30 fps 和手腕摄像头三个条件；中间依次对应 robot_type、fps 和 cameras.camera；右侧是按核对过的条件查库得到的 {len(SO_IDS)} 份参考结果"),
     steps=["回到开场的需求", "把三个条件对应到库里的字段", f"查库参考结果：{len(SO_IDS)} 份"],
     teaching=teach(
