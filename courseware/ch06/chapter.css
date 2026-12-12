@@ -799,6 +799,12 @@ body[data-mode="slides"] #p03a .p03a-loop {
   display: block;
   color: #566474;
   font-size: 17px;
+  margin-top: 5px;
+}
+
+.gsd-action b {
+  display: block;
+  line-height: 1.35;
 }
 
 .gsd-action + .gsd-action::before {
