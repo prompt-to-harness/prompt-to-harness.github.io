@@ -4,17 +4,6 @@ for (const row of document.querySelectorAll('.chapter-p4 .p-refs[data-reveal]'))
   row.classList.remove('step-hidden', 'step-past');
 }
 
-// 底部进度条用短名，页首和讲述页仍用完整段名。
-const segmentLabels = new Map(window.lesson.scenes
-  .filter(scene => scene.segmentLabel)
-  .map(scene => [scene.segment, scene.segmentLabel]));
-for (const label of document.querySelectorAll('.segment-bar .segment > span')) {
-  const fullName = label.textContent;
-  if (!segmentLabels.has(fullName)) continue;
-  label.title = fullName;
-  label.textContent = segmentLabels.get(fullName);
-}
-
 /* 阅读模式保留各步画面；演示仍使用唯一的原画布和连续镜头。 */
 (() => {
   for (const [index, section] of [...document.querySelectorAll('.scene')].entries()) {

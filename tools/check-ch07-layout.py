@@ -119,7 +119,14 @@ LAYOUT = r"""() => {
       issues.add('材料链接被遮挡 · ' + label);
     }
   }
-  return {id: slide.id, issues: [...issues]};
+  const topics = [...slide.querySelectorAll('.section-topic')].map(topic => {
+    const name = topic.querySelector('span');
+    if (name.scrollWidth > name.clientWidth + 1) issues.add('进度条段名裁切 · ' + name.textContent);
+    const track = topic.querySelector('[role="progressbar"]');
+    return [track.getAttribute('aria-label'), name.textContent, Number(track.getAttribute('aria-valuenow')),
+      topic.hasAttribute('aria-current')];
+  });
+  return {id: slide.id, issues: [...issues], topics};
 }"""
 
 
@@ -134,6 +141,25 @@ class StaticFiles(SimpleHTTPRequestHandler):
             pass
 
 
+def expected_states(sections):
+    for section, deck in sections:
+        short_labels = {scene['segment']: scene['segmentLabel'] for scene in deck['scenes']
+                        if scene.get('segmentLabel')}
+        elapsed = dict.fromkeys((segment['label'] for segment in deck['segments']), 0)
+        for scene in deck['scenes']:
+            count = max(1, len(scene['steps']))
+            for step in range(count):
+                topics = []
+                for segment in deck['segments']:
+                    label = segment['label']
+                    active = label == scene['segment']
+                    seconds = elapsed[label] + (scene['seconds'] * (step + 1) / count if active else 0)
+                    percent = min(100, int(100 * seconds / segment['seconds'] + 0.5))
+                    topics.append([label, short_labels.get(label, label), percent, active])
+                yield scene_id(section, scene['id']), step, topics
+            elapsed[scene['segment']] += scene['seconds']
+
+
 def check(browser, base, states, screenshots, viewports):
     issues = []
     evidence = None
@@ -141,11 +167,13 @@ def check(browser, base, states, screenshots, viewports):
         page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
         page.goto(base, wait_until='domcontentloaded')
         page.locator('.scene:not([hidden])').wait_for()
-        for number, (ident, step) in enumerate(states, 1):
+        for number, (ident, step, topics) in enumerate(states, 1):
             page.evaluate(SETTLE)
             actual = page.evaluate(LAYOUT)
             assert actual['id'] == ident, (viewport_name, number, ident, actual['id'])
             assert page.locator('#page-badge').inner_text().endswith(f'-{step+1:02}'), page.url
+            if actual['topics'] != topics:
+                actual['issues'].append(f'节内进度不符 · {actual["topics"]} ≠ {topics}')
             if actual['issues'] and evidence is None:
                 evidence = Path(mkdtemp(prefix='ch07-layout-failures-'))
             output = screenshots or (evidence if actual['issues'] else None)
@@ -168,9 +196,7 @@ def main():
     parser.add_argument('--viewport', choices=VIEWPORTS, action='append')
     options = parser.parse_args()
     registry, sections = load_chapter()
-    states = [(scene_id(section, scene['id']), step)
-              for section, deck in sections for scene in deck['scenes']
-              for step in range(max(1, len(scene['steps'])))]
+    states = list(expected_states(sections))
     viewports = {name: VIEWPORTS[name] for name in options.viewport or VIEWPORTS}
 
     def verify(origin):
@@ -189,7 +215,7 @@ def main():
                 verify(f'http://127.0.0.1:{server.server_port}')
             finally:
                 server.shutdown()
-    print(f'第 7 课版面通过 · {options.browser} · {len(states)} 个演示状态 × {len(viewports)} 个窗口尺寸')
+    print(f'第 7 课版面与节内进度通过 · {options.browser} · {len(states)} 个演示状态 × {len(viewports)} 个窗口尺寸')
 
 
 if __name__ == '__main__':

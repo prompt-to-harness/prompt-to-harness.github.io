@@ -95,24 +95,30 @@ def namespace_ids(markup, prefix):
 def merge(registry, sections):
     destination = posixpath.dirname(registry['presentation_url'])
     entries = section_links(sections)
+    # The chapter player renders section progress in the shared player's empty bars.
     deck = {'title': '第 7 课 · Workflow', 'chapter': '第 7 课 · Workflow',
-            'section': '7', 'scenes': [], 'segments': []}
+            'section': '7', 'scenes': [], 'segments': [], 'sectionSegments': {}}
     for section, source in sections:
         def translate(value):
             return resolve(value, section['directory'], destination, registry, entries)
 
-        # Keep the original subtopic in the page kicker. Group the deck progress
-        # and side navigation by the four section names.
+        # The kicker and sidebar identify the section; progress uses its topics.
         name = section['number'] + ' ' + section['title']
-        deck['segments'].append({'label': name,
-                                 'seconds': sum(s['seconds'] for s in source['segments'])})
+        short_labels = {scene['segment']: scene['segmentLabel'] for scene in source['scenes']
+                        if scene.get('segmentLabel')}
+        deck['sectionSegments'][name] = [
+            dict(segment, shortLabel=short_labels[segment['label']])
+            if segment['label'] in short_labels else segment
+            for segment in source['segments']
+        ]
         narration = (json.loads((BOARD / section['narration_source']).read_text())
                      if section['id'] == 'P4' else None)
         for source_scene in source['scenes']:
             scene = dict(source_scene)
             scene['id'] = scene_id(section, source_scene['id'])
             scene['segment'] = name
-            scene['segmentLabel'] = section['number'] + ' ' + section['presentation_short_title']
+            scene['topic'] = source_scene['segment']
+            scene.pop('segmentLabel', None)
             scene['layout'] = (scene.get('layout', '') + ' chapter-' + section['id'].lower()).strip()
             if section['id'] == 'P3':
                 scene['scriptTarget'] = [f'{scene["id"]}-{step}-0' for step in range(len(scene['steps']))]

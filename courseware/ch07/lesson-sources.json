@@ -14,8 +14,7 @@
       "presentation_url": "slides/l7-1/index.html",
       "presentation_source": "slides/l7-1/tools/build-lesson.py",
       "presentation_script": "slides/l7-1/script.json",
-      "legacy_narration_url": "slides/l7-1/speaker.html",
-      "presentation_short_title": "产品与数据"
+      "legacy_narration_url": "slides/l7-1/speaker.html"
     },
     {
       "id": "P3",
@@ -41,8 +40,7 @@
         "pinterfaces": "psummary",
         "p01": "pc01",
         "ptask": "ppreview"
-      },
-      "presentation_short_title": "初步 Workflow"
+      }
     },
     {
       "id": "P4",
@@ -57,8 +55,7 @@
       "presentation_source": "slides/l7-4/tools/build-lesson.py",
       "presentation_script": "slides/l7-4/script.json",
       "material_links_source": "slides/l7-4/material-links.json",
-      "legacy_narration_url": "slides/l7-4/speaker.html",
-      "presentation_short_title": "评测与迭代"
+      "legacy_narration_url": "slides/l7-4/speaker.html"
     },
     {
       "id": "P5",
@@ -73,8 +70,7 @@
       "presentation_url": "slides/l7-5/index.html",
       "presentation_source": "slides/l7-5/tools/build-lesson.py",
       "presentation_script": "slides/l7-5/script.json",
-      "legacy_narration_url": "slides/l7-5/speaker.html",
-      "presentation_short_title": "理解 Harness"
+      "legacy_narration_url": "slides/l7-5/speaker.html"
     }
   ],
   "discussion_source": "../../docs/outline/ch07-discussion.md",

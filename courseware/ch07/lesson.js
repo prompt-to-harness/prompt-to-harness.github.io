@@ -37,7 +37,7 @@ window.lesson = {
       ],
       "source": "index.html#p01",
       "seconds": 120,
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "认识 Harness",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-p01"
@@ -75,7 +75,7 @@ window.lesson = {
       ],
       "source": "index.html#p03",
       "seconds": 90,
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "要做的产品",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-p03"
@@ -117,7 +117,7 @@ window.lesson = {
       ],
       "source": "index.html#p02",
       "seconds": 60,
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "三课关系",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-p02"
@@ -197,7 +197,7 @@ window.lesson = {
       ],
       "source": "index.html#pdata",
       "seconds": 240,
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "认识数据",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-pdata"
@@ -225,7 +225,7 @@ window.lesson = {
       "source": "index.html#pdatabase",
       "seconds": 60,
       "lead": "",
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "认识数据",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-pdatabase"
@@ -260,7 +260,7 @@ window.lesson = {
       ],
       "source": "index.html#pfind",
       "seconds": 90,
-      "segmentLabel": "7.1 产品与数据",
+      "topic": "认识数据",
       "layout": "chapter-p1",
       "scriptTarget": [
         "P1-pfind"
@@ -282,7 +282,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#ppreview",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "成品预览",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-ppreview-0-0"
@@ -304,7 +304,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pmethod",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "三步流程",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pmethod-0-0"
@@ -326,7 +326,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc01",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc01-0-0"
@@ -348,7 +348,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc01a",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc01a-0-0"
@@ -370,7 +370,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc02",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc02-0-0"
@@ -392,7 +392,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc03",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc03-0-0"
@@ -414,7 +414,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc04",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc04-0-0"
@@ -436,7 +436,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc07",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc07-0-0"
@@ -458,7 +458,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc08",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc08-0-0"
@@ -480,7 +480,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc09",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc09-0-0"
@@ -502,7 +502,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pc10",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "SPEC 拆解",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-pc10-0-0"
@@ -524,7 +524,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#psummary",
       "seconds": 30,
-      "segmentLabel": "7.2 初步 Workflow",
+      "topic": "方法小结",
       "layout": "chapter-p3",
       "scriptTarget": [
         "P3-psummary-0-0"
@@ -544,10 +544,10 @@ window.lesson = {
         "上一节我们跑通了检索助手的第一版。这一节，我们在这版上做迭代。\n动手之前先搭一套评测体系\n先定评测集和评分器。评测集提供题目和答对的标准，评分器用这些标准打分。有些答案没有唯一写法，也可以分级打分。\n接下来是批量运行。Coding Agent 可以从命令行跑整批评测，也能只跑一个模块，或者控制变量做对照。\n一轮评测留下两种记录。上边是轨迹日志，人可以抽查每一步的输入和输出，Coding Agent 也可以直接读日志整理整批失败。下边的评分要用最开始定好的标准逐题核对，汇总成成绩和错题清单。\n最右边是可视化对比，方便我们回看每道题的结果和经过，比较同一套题在不同版本里的表现。"
       ],
       "layout": "chapter-p4",
-      "segmentLabel": "7.3 评测与迭代",
       "teaching": [],
       "source": "index.html#pbase",
       "seconds": 30,
+      "topic": "7.3.1 搭评测体系与工具选型",
       "scriptTarget": [
         "P4-1-1"
       ],
@@ -569,7 +569,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#ptools",
       "seconds": 30,
-      "segmentLabel": "7.3 评测与迭代",
+      "topic": "7.3.1 搭评测体系与工具选型",
       "scriptTarget": [
         "P4-1-2"
       ],
@@ -602,10 +602,10 @@ window.lesson = {
         "搭好评测体系之后，下一步是建评测集。\n构建评测集通常有三种方式：\n从社区现成的公开评测集筛选。让 Agent 结合实际的库表起草，再由人把问法和答案核一遍。\n产品跑起来之后，把真实试用和线上踩过的坑持续补进题集里。\n这三种方式可以一起用。"
       ],
       "layout": "chapter-p4",
-      "segmentLabel": "7.3 评测与迭代",
       "teaching": [],
       "source": "index.html#pdataset",
       "seconds": 30,
+      "topic": "7.3.2 建评测集与跑初版基线",
       "scriptTarget": [
         "P4-2-1"
       ]
@@ -626,7 +626,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#p01",
       "seconds": 30,
-      "segmentLabel": "7.3 评测与迭代",
+      "topic": "7.3.2 建评测集与跑初版基线",
       "scriptTarget": [
         "P4-2-verify-page"
       ],
@@ -648,7 +648,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pevalbuild",
       "seconds": 30,
-      "segmentLabel": "7.3 评测与迭代",
+      "topic": "7.3.2 建评测集与跑初版基线",
       "scriptTarget": [
         "P4-2-evalbuild"
       ],
@@ -674,7 +674,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pevalscore",
       "seconds": 90,
-      "segmentLabel": "7.3 评测与迭代",
+      "topic": "7.3.2 建评测集与跑初版基线",
       "scriptTarget": [
         "P4-2-score-1",
         "P4-2-score-2",
@@ -701,10 +701,10 @@ window.lesson = {
         "确定重点题之后， 让 Codex 写脚本去查、把对应证据交回来。\n我们也可以让 CodeX 来帮我出方案，这里如果问题比较复杂，或者设计到评测集或者一些产品规则相关的是需要人接入的，有时候我们需要注意哪些是可以让 Agent 去做，哪些是需要人来做决策。"
       ],
       "layout": "chapter-p4",
-      "segmentLabel": "7.3 评测与迭代",
       "teaching": [],
       "source": "index.html#panalysis",
       "seconds": 120,
+      "topic": "7.3.3 迭代方法论：从读结果到判去留",
       "scriptTarget": [
         "P4-3-1",
         "P4-3-1-baseline",
@@ -726,10 +726,10 @@ window.lesson = {
         "如何判断问题要在那一层解决，这里分享一个简单的判断方式，\n如果 Prompt 反复强调模型还是不听，直接用代码锁死，如果你尝试了很多的手段还是不够用，那可能是架构和流程的问题。\n你也可以用这个方式来判断 codex 给你的建议是否靠谱。"
       ],
       "layout": "chapter-p4",
-      "segmentLabel": "7.3 评测与迭代",
       "teaching": [],
       "source": "index.html#psolution",
       "seconds": 30,
+      "topic": "7.3.3 迭代方法论：从读结果到判去留",
       "scriptTarget": [
         "P4-3-solution"
       ],
@@ -751,7 +751,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pcompare",
       "seconds": 30,
-      "segmentLabel": "7.3 评测与迭代",
+      "topic": "7.3.3 迭代方法论：从读结果到判去留",
       "scriptTarget": [
         "P4-3-compare-cond"
       ],
@@ -770,10 +770,10 @@ window.lesson = {
         "最后，我们把这一节和 Coding Agent 协作迭代的经验收成三条原则。\n每次修改一定要做好 Git 版本管理。一轮评测只能说明某一个确定版本的表现，只有把代码版本、改动范围和评测结果绑定起来，新旧数据才能真正对比。\n一旦改完效果回退，也能第一时间回退到上一个干净的检查点，不在坏状态上越补越乱。\n第二，可以放手让 Codex 去改代码，但必须用评测来把控结果。\n第三，按改动复杂度来分工。\n像刚才 D14 驼峰切词那种边界清楚、几行代码就能解决的局部问题，配好离线测试，交给 Codex 直接改通常都很稳。\n但一旦涉及复杂业务逻辑、检索流程或者架构取舍，就像刚才叠毛巾的案例，Codex 自己给的删换词方案反而让召回回退了。\n这时就需要人回到业务目标做调研，和它多轮讨论一起定出方案，再交给它落地。\n下一节 7.4，我们跳出来看这些流程、校验和纠错回线，把 Harness 的设计原则看透。"
       ],
       "layout": "chapter-p4",
-      "segmentLabel": "7.3 评测与迭代",
       "teaching": [],
       "source": "index.html#psummary",
       "seconds": 30,
+      "topic": "7.3.5 总结：协作迭代三条原则",
       "scriptTarget": [
         "P4-5-summary"
       ],
@@ -806,7 +806,7 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#pharness",
       "seconds": 210,
-      "segmentLabel": "7.4 理解 Harness",
+      "topic": "运行机制",
       "layout": "chapter-p5",
       "scriptTarget": [
         "P5-pharness"
@@ -842,29 +842,82 @@ window.lesson = {
       "teaching": [],
       "source": "index.html#paxis",
       "seconds": 30,
-      "segmentLabel": "7.4 理解 Harness",
+      "topic": "决定权",
       "layout": "chapter-p5",
       "scriptTarget": [
         "P5-paxis"
       ]
     }
   ],
-  "segments": [
-    {
-      "label": "7.1 三课关系、产品与数据",
-      "seconds": 660
-    },
-    {
-      "label": "7.2 拿到产品需求，怎样设计初步 workflow",
-      "seconds": 360
-    },
-    {
-      "label": "7.3 产品有第一版后，怎样有依据地迭代",
-      "seconds": 450
-    },
-    {
-      "label": "7.4 从产品运行理解 Harness",
-      "seconds": 240
-    }
-  ]
+  "segments": [],
+  "sectionSegments": {
+    "7.1 三课关系、产品与数据": [
+      {
+        "label": "认识 Harness",
+        "seconds": 120
+      },
+      {
+        "label": "要做的产品",
+        "seconds": 90
+      },
+      {
+        "label": "三课关系",
+        "seconds": 60
+      },
+      {
+        "label": "认识数据",
+        "seconds": 390
+      }
+    ],
+    "7.2 拿到产品需求，怎样设计初步 workflow": [
+      {
+        "label": "成品预览",
+        "seconds": 30
+      },
+      {
+        "label": "三步流程",
+        "seconds": 30
+      },
+      {
+        "label": "SPEC 拆解",
+        "seconds": 270
+      },
+      {
+        "label": "方法小结",
+        "seconds": 30
+      }
+    ],
+    "7.3 产品有第一版后，怎样有依据地迭代": [
+      {
+        "label": "7.3.1 搭评测体系与工具选型",
+        "seconds": 60,
+        "shortLabel": "搭评测体系"
+      },
+      {
+        "label": "7.3.2 建评测集与跑初版基线",
+        "seconds": 180,
+        "shortLabel": "建题集与跑基线"
+      },
+      {
+        "label": "7.3.3 迭代方法论：从读结果到判去留",
+        "seconds": 180,
+        "shortLabel": "迭代方法论"
+      },
+      {
+        "label": "7.3.5 总结：协作迭代三条原则",
+        "seconds": 30,
+        "shortLabel": "总结"
+      }
+    ],
+    "7.4 从产品运行理解 Harness": [
+      {
+        "label": "运行机制",
+        "seconds": 210
+      },
+      {
+        "label": "决定权",
+        "seconds": 30
+      }
+    ]
+  }
 };
