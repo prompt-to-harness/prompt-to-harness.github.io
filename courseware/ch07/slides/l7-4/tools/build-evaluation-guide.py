@@ -27,7 +27,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 
 JS = '''
 (async () => {
-const {attachController}=await import('recording-link.js');
+const {attachController}=await import('./recording-link.js');
 const host=document.createElement('aside');host.id='material-navigation';
 const shadow=host.attachShadow({mode:'open'});
 shadow.innerHTML='<link rel="stylesheet" href="material-navigation.css"><div class="panel"><div class="row"><strong>核验定位</strong><button id="toggle" aria-expanded="true">收起</button></div><div id="controls">'+document.getElementById('navigation-template').innerHTML+'</div></div>';

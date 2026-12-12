@@ -1,4 +1,7 @@
 """P4关系画面：复用7.1原话/材料对应与现有纸张零件；演示内容留在原材料。"""
+import json
+from pathlib import Path
+
 from visuals import text, lines, paper, speech, person, state, canvas
 from kit import svg, node
 STYLE='''<style>.p4-art{width:100%;height:auto;display:block}.p4-art text{font-family:var(--p-body)}.p4-art .head{font-family:var(--p-title)}.p4-art .strong{font-weight:700}.p4-art .quiet{fill:var(--p-muted)}.p4-art .dw-paper{fill:#fffdf7;stroke:#243042;stroke-width:2}.p4-art .dw-rule{stroke:#c7c2b5;fill:none}.p4-art .mono{font-family:'Course Mono',monospace}</style>'''
@@ -193,6 +196,11 @@ def eval_build():
 
 
 def eval_scoring():
+    queries_file = Path(__file__).resolve().parents[3] / 'materials/dataset/evals/queries.json'
+    queries = json.loads(queries_file.read_text(encoding='utf-8'))['queries']
+    unitree = next(query for query in queries if query['id'] == 'D35')
+    accepted = ' / '.join(map(str, unitree['accept']))
+    rejected = ' / '.join(map(str, unitree['reject']))
     groups = (
         ('基础查询与统计', 'D01', 'ranked', '前两组共 31 道客观题', (
             'ranked 7 题 · 名单与顺序',
@@ -201,8 +209,8 @@ def eval_scoring():
         )),
         ('语义理解与容错', 'D35', 'value', '同样由代码评分，提前写清口径', (
             '原问把“宇树”写成“宇数”',
-            'accept  120 / 121',
-            'reject  126',
+            f'accept  {accepted}',
+            f'reject  {rejected}',
         )),
         ('边界与拒答', 'D33', 'partial', '共 3 道题 · 代码与人工分工', (
             '超范围 · 代码查拒答状态',
