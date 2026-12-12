@@ -245,7 +245,7 @@ body[data-mode="slides"] #p28 .p-rec .p-why {
   }
 }
 
-/* 6.1 p03a：L 型错落，左原文截图 + 右下人像框下方五步循环结构图 */
+/* 6.1 p03a：左侧原文，右侧人像下方逐步展开示例 */
 body[data-mode="slides"] #p03a.evidence-scene .scene-content {
   top: 160px;
   left: 56px;
@@ -276,8 +276,141 @@ body[data-mode="slides"] #p03a .p03a-loop {
   padding-top: 90px;
 }
 
-#p03a .p03a-shot .step-past {
+#p03a .step-past {
   opacity: 1;
+}
+
+.p03a-loop {
+  container-type: inline-size;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.gsd-lines {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 12px;
+}
+
+.gsd-lines span {
+  grid-area: 1 / 1;
+  padding: 6px 16px;
+  background: #ffedb7;
+  border-radius: 16px 16px 16px 2px;
+  font: 700 22px/1.25 var(--p-body);
+}
+
+/* 最后一步播放器会清除 step-past，始终只显示最新一句。 */
+.gsd-lines span:has(~ span:not(.step-hidden)) {
+  display: none;
+}
+
+.gsd-actions, .gsd-records {
+  display: flex;
+  align-items: center;
+}
+
+.gsd-action {
+  width: 20%;
+  position: relative;
+  font-size: 23px;
+}
+
+.gsd-action svg {
+  fill: none;
+  display: block;
+  width: 68px;
+  max-width: 65%;
+  margin: 0 auto 4px;
+  stroke: #243548;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gsd-action small {
+  display: block;
+  color: #566474;
+  font-size: 17px;
+}
+
+.gsd-action + .gsd-action::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  font: bold 34px/1 sans-serif;
+  color: #087967;
+}
+
+.gsd-back {
+  position: relative;
+  width: 20%;
+  margin: 5px 0 32px 50%;
+  height: 13px;
+  line-height: 52px;
+  white-space: nowrap;
+  border: solid currentColor;
+  border-width: 0 2px 2px;
+  border-radius: 0 0 10px 10px;
+  color: #ae4517;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.gsd-back::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 1px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  width: 8px;
+  height: 8px;
+  transform: rotate(-45deg);
+}
+
+.gsd-records {
+  justify-content: space-around;
+  padding-right: 20%;
+}
+
+.gsd-records span {
+  background: #fffdf7;
+  border: 1px solid #ac9d7f;
+  box-shadow: 2px 3px #ddd6c4;
+  padding: 4px 10px;
+  transform: rotate(-2deg);
+  font-size: 18px;
+}
+
+.gsd-records span:nth-child(even) { transform: rotate(2deg); }
+
+.gsd-takeaway {
+  margin-top: 13px;
+  color: #086955;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@container (max-width: 640px) {
+  .gsd-action, .gsd-lines span, .gsd-takeaway { font-size: 17px; }
+  .gsd-action small, .gsd-records span, .gsd-back { font-size: 14px; }
+  .gsd-action + .gsd-action::before { font-size: 22px; }
+}
+
+@container (max-width: 520px) {
+  .gsd-action { font-size: 15px; }
+  .gsd-action small { font-size: 12px; }
+  .gsd-records span { padding: 4px 2px; font-size: 13px; }
+  .gsd-back { text-indent: calc(10cqi - 3.5em); }
+}
+
+@container (max-width: 335px) {
+  .gsd-records { padding-right: 0; }
+  .gsd-action { font-size: 13px; }
+  .gsd-action small { font-size: 10px; }
 }
 
 body[data-mode="slides"] #p03a .p-bar {

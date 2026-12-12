@@ -296,11 +296,56 @@ scene(
     ],
 )
 
+P03A_STEPS = [
+    ("商量好", "Discuss", "时间戳不同，算不算差异？",
+     '<path fill="#a8dcd6" d="M7 8L49 6Q54 6 54 12V34H25L13 44V34H6Z"/>'
+     '<path d="M15 18H42M16 25H30"/><path fill="#ffdf91" d="M34 25L68 26V49H62L63 57L51 49H33Z"/><path d="M41 37H59"/>'),
+    ("拆任务", "Plan", "先读配置，再改比较逻辑，最后补测试",
+     '<path fill="#fffdf7" d="M14 8L59 6L61 55L16 57Z"/><path fill="#ffda80" d="M26 4H47V14H26Z"/>'
+     '<path d="M35 23H51M35 34H52M35 45H48"/><path stroke="#087967" d="M21 22l3 3 6-7M21 33l3 3 6-7M22 44l3 3 6-7"/>'),
+    ("写代码", "Execute", "只跳过时间戳，其他字段照常比",
+     '<path fill="#bcdafa" d="M9 45L10 9L62 8L63 45Z"/><path fill="#fffdf7" d="M3 45H69L63 53H10Z"/>'
+     '<path d="M26 20L18 27L26 34M46 20L54 27L46 34M39 17L33 37"/>'),
+    ("做检查", "Verify", "时间戳忽略了，价格变了还能查出来吗？",
+     '<path fill="#ffc78d" d="M42 39L48 33L66 51Q67 58 59 58Z"/><circle cx="30" cy="25" r="21" fill="#fffdf7"/>'
+     '<path stroke="#087967" stroke-width="4" d="M19 25L27 33L41 17"/>'),
+    ("交付", "Ship", "两项都通过了，再提交改动",
+     '<path fill="#ffda91" d="M9 16L35 4L62 15V44L36 57L9 44Z"/><path d="M9 16L36 28L62 15M36 28V57M22 10L49 22V32"/>'
+     '<circle cx="56" cy="44" r="13" fill="#087967"/><path stroke="white" d="M49 44L54 49L63 39"/>'),
+]
+
+
+def p03a_flow():
+    actions = "".join(
+        f'<div class="gsd-action" data-reveal="{i}">'
+        f'<svg aria-hidden="true" viewBox="0 0 72 62">{icon}</svg>'
+        f'<b>{i} {name}</b><small>{term}</small></div>'
+        for i, (name, term, _, icon) in enumerate(P03A_STEPS, 1)
+    )
+    lines = "".join(
+        f'<span data-reveal="{i}">{line}</span>'
+        for i, (_, _, line, _) in enumerate(P03A_STEPS, 1)
+    )
+    records = "".join(
+        f'<span data-reveal="{i}">{name}</span>'
+        for i, name in enumerate(("讨论记录", "任务清单", "完成记录", "检查结果"), 1)
+    )
+    return (
+        '<div class="p03a-loop">'
+        f'<div class="gsd-lines">{lines}<span data-reveal="6">下一个功能，再从商量开始</span></div>'
+        f'<div class="gsd-actions">{actions}</div>'
+        '<div class="gsd-back" data-reveal="4">没过，改了再查</div>'
+        f'<div class="gsd-records">{records}</div>'
+        '<div class="gsd-takeaway" data-reveal="6">每一步都写下来，换个 AI 也能接着干</div>'
+        '</div>'
+    )
+
+
 scene(
     id="p03a", segment="认清 SDD 与 GSD", layout="evidence-scene",
     label="官方仓库怎么定位 GSD Core",
     title="官方仓库怎么定位 GSD Core？",
-    lead="左看官方 README 要解决什么毛病，右看五步循环怎么靠文档接力给主窗口减负",
+    lead="假如要让 JSON Diff 忽略时间戳，GSD 会怎么做？",
     html=(
         '<div class="p03a-grid">'
         '<div class="p03a-shot">'
@@ -312,19 +357,11 @@ scene(
             reveal=0,
         )
         + '</div>'
-        '<div class="p03a-loop">'
-        + redrawn(
-            "gsd-workflow",
-            "gsd-five-step-loop-wide",
-            style="course",
-            max_height=308,
-            source="课程自绘：将 GSD Core 五步阶段循环拆解为两层闭环与文档接力防 context rot 机制",
-        )
+        + p03a_flow()
         + '</div>'
-        '</div>'
-        '<div class="p-bar is-light" data-reveal="2">课程锁死 <b>v1.24.0</b> 固定版本，不追 <code>@latest</code>；本章只借这套流程走一轮小改动</div>'
+        '<div class="p-bar is-light" data-reveal="6">本章用 <b>v1.24.0</b>，只走一轮，做一次小改动</div>'
     ),
-    steps=["看官方 README 定位与痛点", "看右图：五步循环与文档接力", "锁固定版本 v1.24.0，不追 latest"],
+    steps=["看官方 README"] + [step[0] for step in P03A_STEPS] + ["换个 AI 怎么接着做"],
     refs=[
         ref("GSD Core 官方 README", f"{GSD_REPO}/tree/{GSD_SHA}#what-is-gsd-core", "官方说明"),
     ],
