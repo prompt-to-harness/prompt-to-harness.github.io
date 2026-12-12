@@ -67,7 +67,8 @@ with sync_playwright() as pw:
                 assert page.locator('#script, [data-script-edit]').count() == 0
             else:
                 page.wait_for_selector('[contenteditable="plaintext-only"]', state='attached')
-                assert page.locator('p.narration:not([contenteditable]), [data-script-edit]:not([contenteditable])').count() == 0, path
+                assert page.locator('p.narration:not([contenteditable]):not([data-frozen="true"]), [data-script-edit]:not([contenteditable])').count() == 0, path
+                assert page.locator('[data-frozen="true"][contenteditable]').count() == 0, path
                 assert page.locator('.operation[contenteditable], .stage-direction[contenteditable], .switch-cue[contenteditable]').count() == 0
             page.close()
         print('All speaker entries: editable source nodes; Discussion-only placeholder unchanged', flush=True)
@@ -76,7 +77,8 @@ with sync_playwright() as pw:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'tools').mkdir(); (root / 'courseware/tools').mkdir(parents=True)
-        for name in ('serve-courseware.py', 'script_comments.py', 'course_install_demo.py'):
+        for name in ('serve-courseware.py', 'script_comments.py', 'course_install_demo.py',
+                     'build-ch07-narration.py', 'ch07_presentation.py', 'course_material_links.py'):
             shutil.copy(ROOT / 'tools' / name, root / 'tools' / name)
         shutil.copy(ROOT / 'courseware/tools/rebuild-lesson.py', root / 'courseware/tools/rebuild-lesson.py')
         (root / 'courseware/shared').symlink_to(ROOT / 'courseware/shared', target_is_directory=True)
@@ -84,8 +86,23 @@ with sync_playwright() as pw:
         # chapter so no generated files or source edits can reach the lecturer's copy.
         shutil.copytree(ROOT / 'courseware/ch03', root / 'courseware/ch03')
         shutil.copytree(ROOT / 'tools/ch03-showcase', root / 'tools/ch03-showcase')
+        shutil.copytree(ROOT / 'courseware/ch07', root / 'courseware/ch07', ignore=shutil.ignore_patterns('replays'))
         server, base = start(root)
         try:
+            page = browser.new_page()
+            page.goto(base + '/courseware/ch07/speaker.html')
+            block = page.locator('p[data-source-ref="P4-1-1-text-0"][contenteditable="plaintext-only"]')
+            original = block.text_content()
+            edited = original + '编辑验证'
+            block.fill(edited)
+            block.press('Enter')
+            expect(block).to_have_attribute('data-state', 'saved')
+            page.reload()
+            expect(block).to_have_text(edited)
+            chapter_source = root / 'courseware/ch07/slides/l7-4/narration.json'
+            assert json.dumps(edited, ensure_ascii=False)[1:-1] in chapter_source.read_text()
+            page.close()
+            print('Chapter 7 speaker: edit saves to the registered section source and reloads', flush=True)
             for folder, selector, source in [('02-rules', '[data-scene="p07a"][data-part]', 'script.json'), ('03-debug', '[data-script-edit][data-screen]', 'screen-plan.js'), ('04-plugin', '[data-script-edit][data-scene]', 'script.json')]:
                 print('Checking', folder, source, flush=True)
                 url = base + '/courseware/ch03/lessons/' + folder + '/speaker.html'
