@@ -15,7 +15,7 @@ import shutil
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY_LESSON = Path('ch03/lessons/01-memory-game')
@@ -32,6 +32,25 @@ MEMORY_PAGES = {'index.html', 'lesson.js', 'memory-slides.css', 'memory-slides.j
                 'ppt-location.js', 'cases.html', 'game-only.html', 'case-map.json'}
 MEMORY_EVIDENCE = Path('evidence/minimax-20261106/screenshot-initial.png')
 SHOWCASE = ROOT / 'tools/ch03-showcase'
+CH07 = Path('ch07')
+GITHUB_SOURCE = 'https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/'
+CH07_STUDENT_EVALS = CH07 / 'materials/dataset/evals/queries.json'
+CH07_REPLAY_EXHIBITS = (
+    'dataset-20261022', 'case-audit-20261102',
+    'l7-dryrun/p3-practice-20261104/replay',
+    'l7-dryrun/p4-iteration-20261103/recording',
+    'l7-dryrun/p4-r5-gaps-20261206',
+)
+CH07_MATERIAL_SUFFIXES = {'.html', '.css', '.js', '.json', '.png', '.svg', '.sql',
+                          '.ttf', '.woff', '.woff2'}
+CH07_PLAYER_FILES = {
+    'index.html', 'lesson.js', 'slides/canvas.js', 'slides/flow.js',
+    'slides/chapter-player.js', 'slides/chapter.css', 'slides/redirect-ppt.js',
+    'slides/l7-3/lesson.css', 'slides/l7-4/chapter-layout.css', 'slides/l7-4/reading.js',
+    'slides/l7-4/material-links.json',
+    'case-snapshots/product-replay.css', 'case-snapshots/product-replay.js',
+}
+CH07_LOCAL_ONLY = {'a02-product-replay.html', 'product-replay.html'}
 
 # Set to True to also publish speaker.html pages (full-text narration views).
 PUBLISH_SPEAKER_PAGES = False
@@ -62,6 +81,8 @@ ROOT_INDEX = """<!doctype html>
 
 
 def wanted(path: Path, rel: Path) -> bool:
+    if rel.parts[0] == 'ch07':
+        return ch07_in_release(rel)
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
         return False
     if path.suffix in SKIP_SUFFIXES or path.name.endswith(SKIP_ENDINGS) or path.name in SKIP_NAMES or path.name.startswith('.comments-'):
@@ -69,6 +90,66 @@ def wanted(path: Path, rel: Path) -> bool:
     if path.name in {SPEAKER_NAME, 'speaker-data.js'} and not PUBLISH_SPEAKER_PAGES:
         return False
     return True
+
+
+def ch07_in_release(rel: Path) -> bool:
+    local = rel.relative_to(CH07)
+    if rel == CH07_STUDENT_EVALS or local.as_posix() in CH07_PLAYER_FILES:
+        return True
+    parts = local.parts
+    if parts[:1] == ('slides',) and len(parts) >= 3 and parts[1].startswith('l7-'):
+        if parts[2:] == ('index.html',):
+            return True
+        return ((parts[2] == 'materials' and local.name not in CH07_LOCAL_ONLY)
+                or (parts[1] == 'l7-5' and parts[2] == 'assets')) and local.suffix in CH07_MATERIAL_SUFFIXES
+    if parts[:1] == ('replays',):
+        replay = local.relative_to('replays')
+        return (local.suffix in CH07_MATERIAL_SUFFIXES
+                and any(replay.is_relative_to(exhibit) for exhibit in CH07_REPLAY_EXHIBITS))
+    return PUBLISH_SPEAKER_PAGES and (
+        local.name == SPEAKER_NAME or local.is_relative_to('narration')
+    )
+
+
+def prepare_ch07_release(out: Path):
+    chapter = out / 'courseware' / CH07
+    if not PUBLISH_SPEAKER_PAGES:
+        data = chapter / 'lesson.js'
+        lesson = read_lesson(data)
+        for scene in lesson['scenes']:
+            for key in ('script', 'scriptTarget', 'notes'):
+                scene.pop(key, None)
+        data.write_text('window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n',
+                        encoding='utf-8')
+    for page in chapter.rglob('*.html'):
+        original = page.read_text(encoding='utf-8')
+
+        def source_link(match):
+            href = match[2]
+            parsed = urlsplit(href)
+            if parsed.hostname in {'localhost', '127.0.0.1'} or 'ai-coding-resources' in parsed.path.split('/'):
+                return match[1] + match[3] if match[1] else ''
+            if not is_local(href):
+                return match[0]
+            target = resolve(page, href, out)
+            if not target or target.exists() or not target.is_relative_to(out):
+                return match[0]
+            source = target.relative_to(out)
+            if not (ROOT / source).is_file() or target.name == SPEAKER_NAME:
+                return match[0]
+            # Link to supporting source in the public repository without duplicating it in Pages.
+            url = GITHUB_SOURCE + quote(source.as_posix())
+            url += urlunsplit(('', '', '', parsed.query, parsed.fragment))
+            return match[0].replace('href="' + href + '"', 'href="' + url + '"', 1)
+
+        revised = ANCHORS.sub(source_link, original)
+        if revised != original:
+            page.write_text(revised, encoding='utf-8')
+
+
+def read_lesson(path: Path):
+    return json.loads(path.read_text(encoding='utf-8').strip()
+                      .removeprefix('window.lesson = ').removesuffix(';'))
 
 
 # 旧七节结构留下的目录，不是当前 3.1–3.5。
@@ -225,10 +306,12 @@ def check_links(out: Path):
     for page in sorted(out.rglob('*.html')):
         parser = Refs()
         parser.feed(page.read_text(encoding='utf-8'))
-        if page == out / 'courseware' / MEMORY_LESSON / 'index.html':
-            data = page.with_name('lesson.js').read_text(encoding='utf-8')
-            for scene in json.loads(data.strip().removeprefix('window.lesson = ').removesuffix(';'))['scenes']:
+        if page.parent in {out / 'courseware' / folder for folder in (MEMORY_LESSON, CH07)} and page.name == 'index.html':
+            for scene in read_lesson(page.with_name('lesson.js'))['scenes']:
                 parser.feed(scene['html'])
+                parser.refs.extend(ref['url'] for ref in scene.get('refs', []))
+                parser.refs.extend(link['url'] for step in scene.get('repro', {}).get('steps', [])
+                                   for link in step.get('links', []))
         for ref in parser.refs:
             if not is_local(ref):
                 continue
@@ -256,6 +339,7 @@ def main():
 
     copied = copy_sources(out)
     prepare_memory_release(out)
+    prepare_ch07_release(out)
     stripped = strip_speaker_links(out)
     strip_local_inspect_routes(out)
     strip_unreleased_courseware_links(out)

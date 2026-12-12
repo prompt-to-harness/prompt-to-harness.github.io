@@ -1,6 +1,6 @@
 # 第 7 课开篇素材（第 1–2 节和第 3 节的流程图）
 
-备课材料，待确认。内容以[讨论板](../../../../docs/outline/proposals/harness-board/README.md)的 P46、P44 和 P45-4 为准。
+备课材料，待确认。内容以[讨论板](../../../../courseware/ch07/README.md)的 P46、P44 和 P45-4 为准。
 
 ## 数据和评测集
 

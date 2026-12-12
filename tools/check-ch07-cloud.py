@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check chapter 7's branch preview from a plain HTTP server."""
+"""Check chapter 7 from the course index in a source or Pages preview."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from ch07_presentation import load_chapter, scene_id
 
-BOARD = "docs/outline/proposals/harness-board/"
+BOARD = "courseware/ch07/"
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / BOARD / "slides/l7-4/material-links.json"
 
@@ -44,7 +44,7 @@ def inspect_target(page, url):
             expect(page.get_by_text("Scoring", exact=True).first).to_be_visible()
 
 
-def play_chapter(context, page, board):
+def play_chapter(context, page, board, published):
     registry, sections = load_chapter()
     chapter = urljoin(board, registry['presentation_url'])
     page.goto(chapter + '?mode=slides')
@@ -109,10 +109,13 @@ def play_chapter(context, page, board):
     for identifier in ('P1-pdatabase', 'P3-psummary', 'P4-panalysis', 'P5-pharness'):
         open_page(page, chapter + '?mode=slides#' + identifier)
         expect(page.locator('#' + identifier)).to_be_visible()
+        if published:
+            expect(page.locator('.script-link')).to_have_count(0)
+            continue
         raw = page.locator('.script-link').get_attribute('href')
         open_page(page, urljoin(page.url, raw))
         expect(page.locator('[id=' + json.dumps(urlsplit(raw).fragment) + ']')).to_be_attached()
-        links = page.locator('article a[href*="slides/index.html?mode=slides"]')
+        links = page.locator('article a[href*="/ch07/index.html?mode=slides"]')
         assert links.count() >= 30
         assert all(href.startswith(chapter) for href in links.evaluate_all("els => els.map(a => a.href)"))
     for legacy, identifier, step in (
@@ -142,9 +145,42 @@ def play_chapter(context, page, board):
     opened.value.close()
     print(f'{len(pairs)} pages, {count} reveal states and {len(targets)} distinct PPT material routes passed.')
 
+
+def check_course_index(page, board, published):
+    index = urljoin(board, "../index.html#ch07-title")
+    chapter = page.locator('section[aria-labelledby="ch07-title"]')
+    stops = ('P1-p01', 'P3-ppreview', 'P4-pbase', 'P5-pharness')
+    for link, stop in enumerate(stops):
+        open_page(page, index)
+        expect(chapter.get_by_role("link", name="全课 PPT")).to_have_count(1)
+        expect(chapter.get_by_role("link", name="讲解全文")).to_have_count(0 if published else 1)
+        expect(chapter.get_by_role("link", name="学员数据与评测集")).to_have_attribute(
+            "href", "https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/"
+                    "courseware/ch07/materials/dataset/README.md")
+        chapter.locator(".section-card a").nth(link).click()
+        expect(page.locator('.scene:not([hidden])')).to_have_id(stop)
+    open_page(page, index)
+    chapter.get_by_role("link", name="全课 PPT").click()
+    expect(page.locator('.scene:not([hidden])')).to_have_id(stops[0])
+    if not published:
+        open_page(page, index)
+        chapter.get_by_role("link", name="讲解全文").click()
+        expect(page.locator('article #P5')).to_be_attached()
+        old = urljoin(board, "../../docs/outline/proposals/harness-board/")
+        for route in ("slides/index.html?mode=slides&step=2#P4-panalysis",
+                      "slides/l7-4/index.html?mode=slides&step=2#panalysis"):
+            page.goto(urljoin(old, route))
+            page.wait_for_url(board + "index.html?mode=slides&step=2#P4-panalysis")
+            expect(page.locator("#page-badge")).to_have_text("P07-22-03")
+        page.goto(urljoin(old, "speaker.html#P5"))
+        page.wait_for_url(board + "speaker.html#P5")
+        expect(page.locator("article #P5")).to_be_attached()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("origin", help="Static HTTP server at the root of a branch checkout")
+    parser.add_argument("origin", help="Static HTTP server at the root of a checkout or site build")
+    parser.add_argument("--published", action="store_true", help="Check the public Pages output")
     args = parser.parse_args()
     board = urljoin(args.origin.rstrip("/") + "/", BOARD)
     registry = json.loads(REGISTRY.read_text())["links"]
@@ -155,13 +191,8 @@ def main():
         context = browser.new_context(viewport={"width": 1440, "height": 900})
         page = context.new_page()
         page.set_default_timeout(10000)
-        open_page(page, urljoin(board, "index.html"))
-        expect(page.get_by_role("heading", name="第 7 课 · Workflow")).to_be_visible()
-        discussion = page.get_by_role("link", name="课程讨论稿").get_attribute("href")
-        response = context.request.get(urljoin(page.url, discussion))
-        assert response.ok and "7.3" in response.text()
-        expect(page.get_by_role("link", name="全课 PPT")).to_have_count(1)
-        play_chapter(context, page, board)
+        check_course_index(page, board, args.published)
+        play_chapter(context, page, board, args.published)
         open_page(page, urljoin(board, "slides/l7-3/materials/practice-replay.html" + case))
         page.wait_for_url(lambda url: "/replays/" in url)
         expect(page.locator("#course-case")).to_have_value("p3-20261104-task")
@@ -207,7 +238,7 @@ def main():
             page.wait_for_function("(expected) => location.hash.slice(1) === expected", arg=expected)
         browser.close()
     assert resolved, "The branch projection has no registered replay routes"
-    print(f"Four branch entry points, {len(resolved)} replay routes and seven canvas destinations passed.")
+    print(f"Course index entries, {len(resolved)} replay routes and seven canvas destinations passed.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+{
+  "frozen_on": "2026-12-11",
+  "narration_sha256": "2eafc089fe4313dea62d27a365c75533ec2235a79c59dcbfb6f44a9706669de0",
+  "files": {
+    "courseware/ch07/slides/l7-5/STORYBOARD.md": "b564e1b9b5448bd4cdac68b9a09ca52f66af1910226aa6e57d4e6a6b64d9743b",
+    "courseware/ch07/slides/l7-5/assets/anthropic-workflow-vs-agent.png": "180c13dad8936a64e005219ee762c654bafab0d5e69850bd964071f0bde5afc8",
+    "courseware/ch07/slides/l7-5/assets/langchain-harness.png": "1adcb3fea0eed70d923d092a014bf72fdf8bf3858cb9040aec9fa8b61d226768",
+    "courseware/ch07/slides/l7-5/index.html": "cc97d9557ee6ff8fd79dcd2e6af024acae8703615d2cf7680dd05753f006ad40",
+    "courseware/ch07/slides/l7-5/lesson.js": "73ec6c605d86970b8464d3921f2094bdebcba55ef1ff5bded5f3abbd9e66ec45",
+    "courseware/ch07/slides/l7-5/material-checks.json": "a061e9e63f8d602c73453af951f778333983ec257ffb0bdb89ccd40bed863a92",
+    "courseware/ch07/slides/l7-5/materials/harness-canvas.html": "a9bfd262cd4fd947490bb269e2052d43492eab2f4fa5b7af79a0e8df74ce3bc4",
+    "courseware/ch07/slides/l7-5/merged-speaker.html": "d72d8d18b0b6c6b2a0924457a113646f6de337203601a16a15a6e03250eb4b12",
+    "courseware/ch07/slides/l7-5/merged.html": "2e4358f36efbc4f3f808c0f572d46a1e0e19b6b644cbd9c916c4bf03feaa26a2",
+    "courseware/ch07/slides/l7-5/narration-view.json": "908475636d8a643de79476ea15fea24432fc72ee4281976002cbcd5d7233ea14",
+    "courseware/ch07/slides/l7-5/reading.js": "5955ea2bf3f86400f33d09b4eace72c9e9e41cb2cc841354c90963fccb202bd3",
+    "courseware/ch07/slides/l7-5/script.json": "631b255b392e94dfb326a6c504e943d35cd493099b74e0c91c4f5e2f6dc27910",
+    "courseware/ch07/slides/l7-5/speaker.html": "1e2608c2f6bf276699999182b76de66f48df8c4ee24ff9e6714660c31fd04527",
+    "courseware/ch07/slides/l7-5/tools/build-lesson.py": "8052392e3962e2f7dc22bb61e03efb50d9e11fce03cb08dd87788ce267989c03"
+  }
+}

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BOARD = ROOT / 'docs/outline/proposals/harness-board'
+BOARD = ROOT / 'courseware/ch07'
 DECK = BOARD / 'slides/l7-5'
 BASELINE = BOARD / 'l74-freeze.json'
 GENERATED = BOARD / 'speaker.html'

@@ -1,1 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>第七课讲述页</title><p><a href="../../speaker.html#P4">进入第七课讲述页 · 7.3</a></p><script>location.replace('../../speaker.html'+(location.hash||'#P4'));</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>第 7 课 · 课程入口已迁移</title>
+<p><a id="course-entry" href="../../../../../../courseware/ch07/slides/l7-4/speaker.html">打开正式课程入口</a></p>
+<script>
+  const target = new URL(document.querySelector('#course-entry').href);
+  target.search = location.search;
+  if (location.hash) target.hash = location.hash;
+  location.replace(target.href);
+</script>
+</html>

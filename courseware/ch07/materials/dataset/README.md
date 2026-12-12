@@ -41,6 +41,6 @@ uv run --no-project --python 3.12 --with pyarrow==26.0.0 python /path/to/prepare
 - `datasets.lock.json` 锁定版本与 Hub 指标。更新版本时重核数据卡及匿名下载，接着重跑 `make_evals.py` 并核对标准答案与回放标签。
 - `manifest.json` 保存完整构建的状态、行数、源文件哈希与讲师文件 SHA-256。`snapshot.records.sha256` 保存三张表按稳定顺序读取的记录哈希。
 - `verify_snapshot.py` 从抓取缓存独立逐行核对任务记录。显式传递 `--cache` 时用绝对路径，或直接从构建脚本目录使用默认的 `data/raw`。构建脚本的相对路径以自身目录为准。
-- 7.1 表格页用 `uv run python docs/outline/proposals/harness-board/slides/l7-1/tools/build-snapshot-tables.py` 重新生成。需要本机完整 CSV 时加 `--export-csv`；这些文件留在本地。
+- 7.1 表格页用 `uv run python courseware/ch07/slides/l7-1/tools/build-snapshot-tables.py` 重新生成。需要本机完整 CSV 时加 `--export-csv`；这些文件留在本地。
 
 2026-12-12 空缓存实测得到上述行数。旧版少三项的空缓存结果会被学员入口明确拒绝；相同行数但字段值有差异的文件也会被拒绝。

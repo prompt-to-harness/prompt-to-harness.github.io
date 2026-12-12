@@ -1,71 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-ppt-numbering="chapter">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ed">
-  <title>第 7 课 · Workflow</title>
-  <link rel="icon" type="image/png" href="../../../../../courseware/shared/assets/ph_logo.png">
-  <link rel="stylesheet" href="../../../../../courseware/shared/tokens.css">
-  <link rel="stylesheet" href="../../../../../courseware/shared/styles.css">
-  <link rel="stylesheet" href="../../../../../courseware/shared/presentation.css">
-  <link rel="stylesheet" href="../../../../../courseware/shared/evidence.css">
-  <link rel="stylesheet" href="../../../../../courseware/shared/parts/parts.css">
-  <script src="../../../../../courseware/shared/ppt-location.js" defer></script>
-  <link rel="stylesheet" href="l7-3/lesson.css">
-  <link rel="stylesheet" href="l7-4/chapter-layout.css">
-  <link rel="stylesheet" href="chapter.css">
-  <script src="lesson.js" defer></script>
-  <script src="chapter-player.js" defer></script>
-  <script src="../../../../../courseware/shared/app.js" defer></script>
-  <script src="../../../../../courseware/shared/presentation.js" defer></script>
-  <script src="../../../../../courseware/shared/parts/parts.js" defer></script>
-  <script src="canvas.js" defer></script>
-  <script src="flow.js" defer></script>
-  <script src="l7-4/reading.js" defer></script>
-  <style>
-    .recording #page-badge { top: 24px; bottom: auto; left: 24px; }
-  </style>
-</head>
-<body data-mode="scroll" class="ch07 camera-hidden">
-  <a class="skip-link" href="#lesson">跳到课程内容</a>
-  <aside class="sidebar" aria-label="课程目录">
-    <a class="wordmark" href="../index.html" aria-label="回到课程首页"><img class="brand-mark" src="../../../../../courseware/shared/assets/ph_logo.png" alt="" width="400" height="400"><span>从 Prompt<br>到 Harness</span></a>
-    <h1 class="sidebar-title">第 7 课 · Workflow</h1>
-    <nav id="scene-nav" aria-label="本课目录"></nav>
-    <div class="sidebar-bottom"><span class="edition">深蓝学院 · Vibe Coding</span></div>
-  </aside>
-
-  <div class="workspace">
-    <header class="toolbar">
-      <div class="mode-switch" role="group" aria-label="展示方式">
-        <button type="button" data-mode-button="scroll" aria-pressed="true">阅读</button>
-        <button type="button" data-mode-button="slides" aria-pressed="false">演示</button>
-      </div>
-      <nav class="crumbs" aria-label="当前位置"><a class="home-link" href="../index.html">第 7 课</a></nav><a class="script-link" href="../speaker.html">讲解全文</a>
-      <details class="presentation-tools">
-        <summary>演示设置</summary>
-        <div class="view-tools" aria-label="演示设置">
-          <button type="button" id="camera-toggle" aria-pressed="false">显示人像辅助框</button>
-          <button type="button" id="record-toggle" aria-pressed="false" title="按 R 进入或退出专注演示">专注演示</button>
-          <button type="button" id="fullscreen">全屏</button>
-        </div>
-      </details>
-    </header>
-    <main id="lesson" tabindex="-1" aria-label="第 7 课课程内容"></main>
-    <footer class="lesson-footer">
-      <span id="position" aria-live="polite"></span>
-      <div class="page-buttons"><button type="button" id="previous" aria-label="上一部分">← 上一段</button><button type="button" id="next" aria-label="下一部分">下一段 →</button></div>
-      <span class="keyboard-hint">T 切换展示方式</span>
-    </footer>
-  </div>
-
-  <aside class="camera-guide" aria-label="讲师小窗预留区域">
-    <span class="camera-symbol" aria-hidden="true">＋</span>
-    <strong>人像区域</strong><span>画面位置参考</span>
-  </aside>
-  <button type="button" id="exit-recording" hidden>退出专注演示 · R</button>
-  <p id="feedback" role="status" aria-live="polite"></p>
-  <noscript>请启用 JavaScript 查看本节内容</noscript>
-</body>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>第 7 课 · 课程入口已迁移</title>
+<p><a id="course-entry" href="../../../../../courseware/ch07/index.html">打开正式课程入口</a></p>
+<script>
+  const target = new URL(document.querySelector('#course-entry').href);
+  target.search = location.search;
+  if (location.hash) target.hash = location.hash;
+  location.replace(target.href);
+</script>
 </html>

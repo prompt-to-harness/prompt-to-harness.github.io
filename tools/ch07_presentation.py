@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-BOARD = ROOT / 'docs/outline/proposals/harness-board'
+BOARD = ROOT / 'courseware/ch07'
 BASE = '/' + BOARD.relative_to(ROOT).as_posix() + '/'
 REGISTRY = BOARD / 'lesson-sources.json'
 LINKS = re.compile(r"""(\b(?:href|src|poster|data-src)\s*=\s*)(['"])(.*?)\2""", re.S)

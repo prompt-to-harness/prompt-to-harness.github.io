@@ -1,0 +1,23 @@
+# 第 7 课 · Workflow
+
+[正式课程目录](../index.html#ch07-title) · [学员数据与评测](materials/dataset/README.md) · [全课 PPT](index.html?mode=slides) · [全课逐字稿](speaker.html) · [课程讨论稿](../../docs/outline/ch07-discussion.md) · [回放说明](replays/README.md)
+
+从仓库根目录启动静态预览，然后从课程目录打开课件。7.2 的回答和查询记录打开同一次运行的回放。
+
+```sh
+uv run --locked python -m http.server 8842 --bind 127.0.0.1
+# 另一个终端
+uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
+```
+
+[课件源索引](lesson-sources.json)登记全课 PPT、各段画面源、画面深链和配套材料入口。调整画面源后依次运行 `uv run --locked python tools/ch07_presentation.py` 与 `uv run --locked python tools/build-ch07-narration.py`。改动 7.3 素材时，在[素材源表](slides/l7-4/material-links.json)记录新旧地址和原因并重建对应页。GitHub Pages 按课程现有发布设置提供 PPT 和学员材料。完整逐字稿可在仓库的静态预览打开。
+
+## 推送前验收
+
+`make check` 会从静态服务打开全课 PPT，逐步检查各页的标题和正文重叠、正文与进度条相交、素材越界和链接遮挡。检查失败会列出场景和步数，并保存失败画面。
+
+涉及课件版面时，交付前用下面的命令保存各状态的截图。等待字体和画面稳定后检查，再从干净检出复点跳转。
+
+```sh
+uv run --locked python tools/check-ch07-layout.py --screenshots /tmp/ch07-ppt
+```
