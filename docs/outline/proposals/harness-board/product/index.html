@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 7 课 · 检索助手演示</title>
+  <style>
+    body { margin: 0; background: #f8f6ef; color: #20372f; font: 1.05rem/1.65 system-ui, sans-serif; }
+    main { max-width: 52rem; margin: 3rem auto; padding: 0 1.25rem; }
+    a { color: #0a6148; text-underline-offset: .18em; }
+    pre { padding: .9rem 1rem; background: #eaece4; overflow: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="课件"><a href="../slides/index.html?mode=slides&amp;step=0#P3-ppreview">回到 PPT P07-07-01</a> · <a href="../speaker.html#P3-ppreview-0-0">本段逐字稿</a></nav>
+    <h1>检索助手演示</h1>
+    <p>找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</p>
+    <ul>
+      <li><a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=28&amp;tab=output" target="_blank" rel="noopener">打开叠毛巾案例的历史回答</a> · <a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">打开同一次运行的查询结果</a>。正式录制按逐字稿使用这份 370 项快照的回放，直接从静态课件打开。</li>
+      <li><a href="http://127.0.0.1:8863/" target="_blank" rel="noopener">打开本机 R5 检索助手</a>，提问后展示匹配名单、数据来源和运行记录。需要提前启动服务。</li>
+    </ul>
+    <h2>录前启动 R5</h2>
+    <p>将备课冻结版 <code>lerobot.db</code> 放进产品目录，或使用<a href="../../../../../courseware/ch07/materials/dataset/README.md">学员自建快照</a>，把启动命令的 <code>--db</code> 指向本机生成的库。学员版有 350 个数据集，实时运行的结果可能和历史回放不同。需要重现 PPT 中的历史结果时，直接打开回放。</p>
+    <p>将模型服务的 <code>LLM_BASE_URL</code>、<code>LLM_API_KEY</code> 和 <code>LLM_MODEL</code> 配在录制机的本地环境文件里。用 Python 3.12 从仓库根目录启动，把 <code>--env-file</code> 换成本机配置路径。</p>
+    <pre><code>cd docs/outline/proposals/harness-board/product
+shasum -a 256 -c SHA256SUMS
+python3 backend/server.py --port 8863 --site site --db lerobot.db \
+  --env-file /path/to/local-model.env</code></pre>
+    <p>打开本机 R5 页面后，核对顶部的快照数量和连接状态，再用课堂问题试跑一次。遇到限流或超时，切到同题历史回答与查询结果。分支里的 <code>backend/</code> 与 <code>site/</code> 对应 2026-12-06 冻结版源文件，现场产生的记录保存在本机 <code>site/.requests/</code>。</p>
+  </main>
+</body>
+</html>

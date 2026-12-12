@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeRobot 数据集检索</title>
+<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="workflow-panel.css">
+<link rel="stylesheet" href="integration.css">
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h8"/><path d="M9 20v-5l5-5"/><circle cx="9" cy="15" r="1.6"/><circle cx="14" cy="10" r="1.6"/><path d="M14 10l3-4"/><path d="M17 6l2 1M17 6l-.5 2.2"/></svg></div>
+  <div class="brand">LeRobot 数据集检索</div>
+  <div class="sp"></div>
+  <span class="pill" id="snap"></span>
+  <span class="pill" id="connection">正在连接后端</span>
+</div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>找到能训练的机器人数据</h1>
+    <p>用一句话说出你要的机器人、任务和摄像头。结果来自当前数据库快照，保留筛选口径与原文证据；可打开 Hugging Face 当前页面继续核对。</p>
+    <form class="ask" id="ask">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" aria-label="问题" required maxlength="4000" placeholder="例如：想把几份 SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？">
+      <button>查询</button>
+    </form>
+    <div class="examples" id="examples"></div>
+  </section>
+  <p id="request-status" role="status" aria-live="polite"></p>
+  <div id="out" aria-live="polite"></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="数据集详情"></aside>
+
+<aside id="workflow-panel" aria-label="完整工作流与执行记录"></aside>
+<script src="workflow-panel.js" defer></script>
+<script src="live.js" defer></script>
+</body></html>

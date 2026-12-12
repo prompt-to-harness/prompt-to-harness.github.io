@@ -82,6 +82,7 @@
   "narration_build": "python3 tools/build-ch07-narration.py",
   "presentation_url": "slides/index.html",
   "presentation_build": "uv run tools/ch07_presentation.py",
+  "product_recording_url": "product/index.html",
   "presentation_material_routes": {
     "http://127.0.0.1:8863/": "replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output",
     "slides/l7-3/materials/practice-replay.html": "replays/l7-dryrun/p3-practice-20261104/replay/index.html"

@@ -142,6 +142,32 @@ def play_chapter(context, page, board):
     opened.value.close()
     print(f'{len(pairs)} pages, {count} reveal states and {len(targets)} distinct PPT material routes passed.')
 
+def check_product_recording(page, board):
+    registry, _ = load_chapter()
+    guide_url = urljoin(board, registry['product_recording_url'])
+    preview = urljoin(board, registry['presentation_url'] + '?mode=slides&step=0#P3-ppreview')
+    open_page(page, preview)
+    active = page.locator('.scene:not([hidden])')
+    with page.expect_popup() as opened:
+        active.get_by_role('link', name='检索助手演示').click()
+    guide = opened.value
+    assert guide.url == guide_url and page.url == preview
+    expect(guide.get_by_role('heading', name='检索助手演示')).to_be_visible()
+    for label, event in (('打开叠毛巾案例的历史回答', 28), ('打开同一次运行的查询结果', 24)):
+        with guide.expect_popup() as opened:
+            guide.get_by_role('link', name=label).click()
+        replay = opened.value
+        expect(replay.locator('#course-case')).to_have_value('p3-20261104-task')
+        route = parse_qs(urlsplit(replay.url).fragment)
+        assert route['event'] == [str(event)] and route['tab'] == ['output'], replay.url
+        if event == 24:
+            assert replay.evaluate('workflowPanel.events.get(workflowPanel.focusEvent).output.row_count') == 21
+        replay.close()
+    guide.get_by_role('link', name='本段逐字稿').click()
+    expect(guide.locator('#P3-ppreview-0-0')).to_be_attached()
+    guide.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("origin", help="Static HTTP server at the root of a branch checkout")
@@ -162,6 +188,7 @@ def main():
         assert response.ok and "7.3" in response.text()
         expect(page.get_by_role("link", name="全课 PPT")).to_have_count(1)
         play_chapter(context, page, board)
+        check_product_recording(page, board)
         open_page(page, urljoin(board, "slides/l7-3/materials/practice-replay.html" + case))
         page.wait_for_url(lambda url: "/replays/" in url)
         expect(page.locator("#course-case")).to_have_value("p3-20261104-task")
@@ -207,7 +234,7 @@ def main():
             page.wait_for_function("(expected) => location.hash.slice(1) === expected", arg=expected)
         browser.close()
     assert resolved, "The branch projection has no registered replay routes"
-    print(f"Four branch entry points, {len(resolved)} replay routes and seven canvas destinations passed.")
+    print(f"Four branch entry points, {len(resolved)} replay routes, seven canvas destinations and the product recording links passed.")
 
 
 if __name__ == "__main__":
