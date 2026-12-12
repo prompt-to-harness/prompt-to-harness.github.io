@@ -138,6 +138,11 @@ for source, url in references:
     if resolved.scheme != 'file':
         continue
     target = Path(unquote(resolved.path)).resolve()
+    if source == ch07 / 'product/site/index.html' and target in {
+        source.parent / 'workflow-panel.css', source.parent / 'workflow-panel.js',
+    }:
+        # The R5 server serves these two shared frontend assets from backend/static.
+        target = ch07 / 'product/backend/static' / target.name
     checked += 1
     if not target.exists():
         errors.append(f'{source.relative_to(resources)}: missing {url}')

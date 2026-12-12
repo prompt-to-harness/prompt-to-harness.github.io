@@ -53,6 +53,7 @@ screen_files = [
     if trial_outputs not in path.parents
     and debug_evidence not in path.parents
     and ch07 / 'replays' not in path.parents
+    and ch07 / 'product/backend/static' not in path.parents
 ]
 element_period = re.compile(r'>([^<>。]*)。</')
 field_period = re.compile(r'"(?:title|label|kicker)":\s*"([^"。]*)。"')

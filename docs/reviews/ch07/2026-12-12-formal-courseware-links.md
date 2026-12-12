@@ -4,7 +4,7 @@
 
 [正式课程目录](../../../courseware/index.html#ch07-title) · [全课 PPT](../../../courseware/ch07/index.html?mode=slides) · [逐字稿](../../../courseware/ch07/speaker.html) · [学员数据与评测集](../../../courseware/ch07/materials/dataset/README.md)
 
-## PPT 材料（61 项）
+## PPT 材料（62 项）
 
 - `P1-p01` 第 1 步 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents#building-blocks-workflows-and-agents)
 - `P1-p03` 第 1 步 · [Hugging Face · LeRobot 数据集](https://huggingface.co/datasets?other=LeRobot)
@@ -19,6 +19,7 @@
 - `P1-pdatabase` 第 1 步 · [对照 HF 原始数据 ↗](../../../courseware/ch07/slides/l7-1/materials/snapshot-tables.html#boundary)
 - `P3-ppreview` 第 1 步 · [打开成品回放 ↗](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output)
 - `P3-ppreview` 第 1 步 · [查看这次检索的查询记录（旧快照）↗](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=24&tab=output)
+- `P3-ppreview` 第 1 步 · [检索助手演示 ↗](../../../courseware/ch07/product/index.html)
 - `P3-pc01` 第 1 步 · [进入连续画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=1&spec=0)
 - `P3-pc02` 第 1 步 · [打开完整画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=5&spec=0)
 - `P3-pc03` 第 1 步 · [打开完整画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=6&spec=0)
@@ -168,3 +169,9 @@
 - `P5-material-links` · [打开完整画布 ↗](../../../courseware/ch07/slides/l7-5/materials/harness-canvas.html?shot=autonomy-axis)
 - `P5-material-links` · [Anthropic · Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
 - `P5-material-links` · [LangChain · The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness)
+
+## 7.2 产品演示页的后续入口
+
+- [同次运行的历史回答](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output)
+- [同次运行的 SQL 查询结果](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=24&tab=output)
+- [返回 PPT 的 7.2 开篇](../../../courseware/ch07/index.html?mode=slides&step=0#P3-ppreview) · [本段逐字稿](../../../courseware/ch07/speaker.html#P3-ppreview-0-0) · [学员数据与评测](../../../courseware/ch07/materials/dataset/README.md)

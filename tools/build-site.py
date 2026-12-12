@@ -44,7 +44,7 @@ CH07_REPLAY_EXHIBITS = (
 CH07_MATERIAL_SUFFIXES = {'.html', '.css', '.js', '.json', '.png', '.svg', '.sql',
                           '.ttf', '.woff', '.woff2'}
 CH07_PLAYER_FILES = {
-    'index.html', 'lesson.js', 'slides/canvas.js', 'slides/flow.js',
+    'index.html', 'lesson.js', 'product/index.html', 'slides/canvas.js', 'slides/flow.js',
     'slides/chapter-player.js', 'slides/chapter.css', 'slides/redirect-ppt.js',
     'slides/l7-3/lesson.css', 'slides/l7-4/chapter-layout.css', 'slides/l7-4/reading.js',
     'case-snapshots/product-replay.css', 'case-snapshots/product-replay.js',
@@ -111,6 +111,9 @@ def ch07_in_release(rel: Path) -> bool:
 
 def prepare_ch07_release(out: Path):
     chapter = out / 'courseware' / CH07
+    guide = chapter / 'product/index.html'
+    guide.write_text(re.sub(r'\s*<section data-local-recording>.*?</section>', '',
+                            guide.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
     if not PUBLISH_SPEAKER_PAGES:
         data = chapter / 'lesson.js'
         lesson = read_lesson(data)

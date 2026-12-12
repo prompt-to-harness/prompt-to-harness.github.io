@@ -128,6 +128,13 @@ def merge(registry, sections):
                 markup = (markup.replace(' data-r5-preview', '')
                           .replace('打开本地成品网页', '打开成品回放')
                           .replace('回放这次检索', '查看这次检索的查询记录'))
+                product_url = html.escape(BASE + registry['product_recording_url'], quote=True)
+                product_link = (
+                    f'<a class="dw-link" href="{product_url}" target="_blank" rel="noopener">'
+                    '检索助手演示 ↗</a>'
+                )
+                markup = markup.replace('</a></div><p role="status" data-r5-status',
+                                        '</a>' + product_link + '</div><p role="status" data-r5-status')
             markup = rewrite_html(markup, translate)
             markup = re.sub(r'<style>.*?</style>', lambda match: re.sub(
                 rf'#{re.escape(source_scene["id"])}(?![\w-])', '#' + scene['id'], match[0]
