@@ -1,0 +1,35 @@
+.merged-reading { display: none; }
+body[data-mode="scroll"] .merged-reading { display: block; font-size: 20px; line-height: 1.9; }
+
+body[data-mode="slides"] .chapter-p5 .dw > svg { height: 360px; }
+body[data-mode="slides"] .chapter-p5 :is(.dw-read, .p-refs) { display: none !important; }
+.chapter-p5 .dw-canvas { width: 100%; max-width: 1160px; margin-inline: auto; }
+.chapter-p5 .dw-embed-box { padding: 4px; }
+.chapter-p5 .dw-embed-box::before { background: #f7f5ee; border-color: #c0b6a5; }
+.chapter-p5 .dw-embed-box iframe {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  height: 52vh;
+  max-height: 540px;
+  border: 0;
+  border-radius: 7px 11px 8px 10px;
+  background: #f7f5ee;
+}
+.chapter-p5 .dw-embed-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 0;
+  font-size: 15px;
+  color: #5b6573;
+}
+.chapter-p5 .dw-embed-footer .dw-link { color: #0b6b5f; font-weight: 700; text-decoration: none; }
+.chapter-p5 .dw-embed-footer .dw-link:hover { text-decoration: underline; }
+
+/* The chapter player owns the section transitions and the material button shelf. */
+#previous-lesson, #next-lesson { display: none; }
+body[data-mode="slides"] .chapter-p5 .dw-embed-box iframe {
+  height: 330px;
+  min-height: 0;
+}

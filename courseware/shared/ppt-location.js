@@ -1,13 +1,17 @@
 /* Stable scene IDs remain link targets; visible numbers follow the actual deck order. */
-window.createPptLocator = function ({section, pages, url = 'index.html'}) {
+window.createPptLocator = function ({
+  section, pages, url = 'index.html',
+  chapterNumbers = document.documentElement.dataset.pptNumbering === 'chapter',
+}) {
   const normalized = section.split('.').map(n => /^\d+$/.test(n) ? Number(n) : n).join('.');
   const pad = n => String(n).padStart(2, '0');
+  const prefix = 'P' + (chapterNumbers ? pad(normalized.split('.')[0]) : normalized);
   const entries = new Map(pages.map((page, index) => [page.id, {...page, page: index + 1}]));
   function label(id, step) {
     const page = entries.get(id);
     if (!page) return null;
     if (step !== undefined && (!Number.isInteger(step) || step < 0 || step >= Math.max(1, page.steps?.length || 0))) return null;
-    return `P${normalized}-${pad(page.page)}` + (step === undefined ? '' : `-${pad(step + 1)}`);
+    return `${prefix}-${pad(page.page)}` + (step === undefined ? '' : `-${pad(step + 1)}`);
   }
   function href(id, step = 0) {
     if (!label(id, step)) return null;

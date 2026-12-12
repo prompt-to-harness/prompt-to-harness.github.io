@@ -1,5 +1,5 @@
 // 这些链接在讲述中途使用，不能等本页末步才出现。
-for (const row of document.querySelectorAll('.p-refs[data-reveal]')) {
+for (const row of document.querySelectorAll('.chapter-p4 .p-refs[data-reveal]')) {
   row.removeAttribute('data-reveal');
   row.classList.remove('step-hidden', 'step-past');
 }

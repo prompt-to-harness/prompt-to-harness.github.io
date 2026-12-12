@@ -112,7 +112,7 @@
 
 **当前画面与材料：**六页连续 PPT：Codex 与 Harness、产品需求、两种做法、真实数据白板、SQLite 三张表、条件与可查字段。（原第9课关系页已迁至第9课第1节 l9-1 开场。）
 
-[完整讲述页](proposals/harness-board/speaker.html#P1) · [原 PPT](proposals/harness-board/slides/l7-1/index.html?mode=slides)
+[完整讲述页](proposals/harness-board/speaker.html#P1) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P1-p01)
 
 材料沿用请求带、产品输入输出图、决定权轴和真实数据白板。叠毛巾的三路摄像头与二十六维仅限该实例。`pdata` 第 8 步交代课程将元数据、摄像头信息和任务描述整理为现成的 SQLite，保留作者原写法。下一页 `pdatabase` 接着读同一例子的真实行，按 `datasets.id` 与 `cameras.dataset_id`、`tasks.dataset_id` 对应。最后 `pfind` 用开场请求说明字段怎么用，十四份为学员快照上固定 SQL 的参考结果。7.2 从这份数据库起步，讲运行时怎样选择与传递资料。
 
@@ -141,7 +141,7 @@
 | 实现与初版验收 | 连续画布第 12–15 镜（回到主架构图看单测闭环，并分镜点亮三道典型题各自路径） | 用 SQL 权限与共用纠错次数的确定性单测验证单模块闭环，再接真实模型在主架构图上依次点亮下载量前三、叠毛巾与 30 fps、下载量前五与缺失大小字段各自涉及的环节（未涉及环节置灰），确认第一版与 SPEC 及理解一致。 |
 | 定方案与做第一版的实操经验 | `psummary` | 归纳审 SPEC 时要查的产品边界、分工、上下文、交接和失败出口，以及做到什么程度可开始实现。回看排名回放中值得核查的解释，接到 7.3 的批量评测。 |
 
-[完整讲述页](proposals/harness-board/speaker.html#P3) · [PPT](proposals/harness-board/slides/l7-3/index.html?mode=slides) · [录制画面定位](proposals/harness-board/slides/l7-3/PPT-LOCATIONS.md)
+[完整讲述页](proposals/harness-board/speaker.html#P3) · [PPT](proposals/harness-board/slides/index.html?mode=slides#P3-ppreview) · [录制画面定位](proposals/harness-board/slides/l7-3/PPT-LOCATIONS.md)
 
 <details>
 <summary>12 月 3 日的讲解方案、Inspect 停留点与证据备查</summary>
@@ -258,13 +258,13 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 **当前画面与材料状态（2026-12-11）**
 
 - 7.3.1–7.3.3 的逐字稿按实际停留点呈现。7.3.1 对应两页 PPT。7.3.2 在 `P07-06` 随分类逐步展开三道原题，接着在 `P07-07-01` 和 `P07-07-02` 讲冒烟和基线，每一步紧接 11 月 3 日的相应 Inspect 报告。7.3.3 从 `P07-07-03` 切到 10 月 29 日的 Codex 分析实录，再回 `P07-07-04` 接 D14 的 Inspect 样本和单题轨迹。原题、SQL 和两次评测请求仍可从材料入口打开。
-- 本节流程页参考 [P7.1-01 的原位展开](proposals/harness-board/slides/l7-1/index.html?mode=slides#p01)、[P7.1-06 的逐项对应](proposals/harness-board/slides/l7-1/index.html?mode=slides#pfind)和 [7.2 的主线与局部展开](proposals/harness-board/slides/l7-3/materials/workflow-spec-canvas.html)。先固定主线和上下游，再就近显示当前讲到的关系。评测集分工用素线框保留交付与回写，排查页上屏放路径，具体证据在对应材料里打开讲。
+- 本节流程页参考 [P7.1-01 的原位展开](proposals/harness-board/slides/index.html?mode=slides#P1-p01)、[P7.1-06 的逐项对应](proposals/harness-board/slides/index.html?mode=slides#P1-pfind)和 [7.2 的主线与局部展开](proposals/harness-board/slides/l7-3/materials/workflow-spec-canvas.html)。先固定主线和上下游，再就近显示当前讲到的关系。评测集分工用素线框保留交付与回写，排查页上屏放路径，具体证据在对应材料里打开讲。
 - 7.3 的迭代画布按讲述顺序并排展示 D14 和叠毛巾两个案例。聚焦时保留相关 Workflow 节点。两个案例共用横向步骤、逐列证据和下方材料窗，分别展示发现问题、查因、改动和验证或去留。[迭代画布](proposals/harness-board/slides/l7-4/materials/workflow-iteration-canvas.html?shot=overview)
 - 10 月 27 日的叠毛巾案例沿同一道题讲四步。初版串行判断超时。先按数据集提前停止后，Codex 建议再根据命中量调整检索词，其中两次只找齐人工名单的 32/43 和 33/43。以题目的数据集级证据要求重新定流程，按动作和对象分组，扩词保留原词，优先判断两组都命中的原文，沿用一条合格证据即停。最后对照 T1a、T1b、T1c，三次均找齐 43 份人工确认的参考名单，额外的 1–2 份均为边界项。[画布](proposals/harness-board/slides/l7-4/materials/workflow-iteration-canvas.html?shot=recall-arch) · [复测明细](proposals/harness-board/slides/l7-4/materials/iteration-evidence.html#recall-retest)
 - `P07-09` 按改动类型分两步：先看 D14 代码改动的 TDD 和漏项命中，再看另一场理解阶段快测。用浅色证据条和清楚的计量单位区分两份记录。
 - `P07-10` 分三步讲清复测条件、逐题比较和版本去留。两版使用同条件、每题各运行一次。按题号对照总体、目标题和新错误，再用这三项决定采用候选版、保留上一版或补查。画面和逐字稿已对齐，本轮成对复测报告和去留仍待绑定实际结果。7.3.5 的 PPT 与逐字稿待同步改写。
 
-[完整讲述页](proposals/harness-board/speaker.html#P4) · [本节 PPT](proposals/harness-board/slides/l7-4/index.html?mode=slides) · [完整题集](proposals/harness-board/slides/l7-4/materials/evaluation.html) · [SQL 与预期核对](proposals/harness-board/slides/l7-4/materials/ranking.html)
+[完整讲述页](proposals/harness-board/speaker.html#P4) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P4-pbase) · [完整题集](proposals/harness-board/slides/l7-4/materials/evaluation.html) · [SQL 与预期核对](proposals/harness-board/slides/l7-4/materials/ranking.html)
 
 ### 范围边界
 
@@ -313,7 +313,7 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 **当前画面与材料：**三页连续PPT：完整流程与有限纠错回线、决定权轴、四项agent设计题。
 
-[完整讲述页](proposals/harness-board/speaker.html#P5) · [原 PPT](proposals/harness-board/slides/l7-5/index.html?mode=slides)
+[完整讲述页](proposals/harness-board/speaker.html#P5) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P5-pharness)
 
 沿完整流程、有限纠错回线与决定权轴解释运行机制。图中回线与当前实现的具体路径仍按原口播逐步说明；四项 agent 设计思考承接控制权、复用机制、风险验证和比较依据。
 
@@ -335,7 +335,7 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 ## 维护与历史取材
 
-本文维护当前知识与安排。四节 PPT 与[全课讲述页](proposals/harness-board/speaker.html)的正文源、入口和构建命令见[第七课源文件清单](proposals/harness-board/lesson-sources.json)。7.2 的 `script.json` 对应 PPT，`narration-only.json` 保存现场材料的讲述，`speaker-sections.json` 组织讲述顺序。修改口播后运行 `python3 tools/build-ch07-narration.py`。
+本文维护当前知识与安排。[全课 PPT](proposals/harness-board/slides/index.html?mode=slides)与[全课讲述页](proposals/harness-board/speaker.html)的正文源、入口和构建命令见[第七课源文件清单](proposals/harness-board/lesson-sources.json)。7.2 的 `script.json` 对应 PPT，`narration-only.json` 保存现场材料的讲述，`speaker-sections.json` 组织讲述顺序。修改口播后运行 `python3 tools/build-ch07-narration.py`。
 
 <details><summary>历史依据、旧入口与本次整理边界</summary>
 

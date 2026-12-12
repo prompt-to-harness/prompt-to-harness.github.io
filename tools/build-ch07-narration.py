@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from course_material_links import load_material_links, material_link
+from ch07_presentation import BASE as PRESENTATION_BASE, load_chapter, scene_id, section_links
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARD = ROOT / 'docs/outline/proposals/harness-board'
@@ -408,16 +409,24 @@ def build():
     freeze = BOARD / 'l72-freeze.json'
     if freeze.exists() and narration_hash(data, sources) != read(freeze)['narration_sha256']:
         raise ValueError('7.2 的讲述内容或画面映射偏离冻结版本')
+    registry, sections = load_chapter()
+    presentation = {
+        'links': section_links(sections), 'url': registry['presentation_url'], 'boardPath': PRESENTATION_BASE,
+        'coursePath': '../../../../', 'materials': registry['presentation_material_routes'],
+        'pages': [{'id': scene_id(section, scene['id']), 'title': plain(scene['title']),
+                   'steps': [plain(step) for step in scene['steps']]}
+                  for section, deck in sections for scene in deck['scenes']],
+    }
     def js(value): return json.dumps(value,ensure_ascii=False).replace('</','<\\/')
     html='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第七课 · 讲述页</title><link rel="stylesheet" href="narration/viewer.css"><link rel="stylesheet" href="narration/ch07.css">
 <link rel="stylesheet" href="narration/ch07-script-box.css">
 <script src="../../../../courseware/shared/ppt-location.js" defer></script>
-<script>window.narrationData='''+js(data)+''';window.ch07Sources='''+js(sources)+''';</script>
-<script src="narration/adapter.js" defer></script>
+<script>window.narrationData='''+js(data)+''';window.ch07Sources='''+js(sources)+''';window.chapter7Presentation='''+js(presentation)+''';</script>
+<script src="narration/adapter.js" defer></script><script src="narration/presentation-links.js" defer></script>
 <script src="narration/viewer.js" defer></script>
 <script src="narration/scroll-position.js" defer></script></head>
-<body><main><aside><h1></h1><p class="entry-links"><a href="../../ch07-discussion.md">讨论稿 MD</a> · <a href="index.html">PPT 入口</a></p><nav aria-label="完整目录"></nav></aside><div class="panel" tabindex="-1" role="region" aria-label="全课讲述内容"><article class="content"></article></div></main></body></html>'''
+<body><main><aside><h1></h1><p class="entry-links"><a href="../../ch07-discussion.md">讨论稿 MD</a> · <a href="slides/index.html?mode=slides">全课 PPT</a></p><nav aria-label="完整目录"></nav></aside><div class="panel" tabindex="-1" role="region" aria-label="全课讲述内容"><article class="content"></article></div></main></body></html>'''
     (BOARD/'speaker.html').write_text(html)
     for entry in read(BOARD / 'lesson-sources.json')['lessons']:
         target = '../../' + entry['narration_url']

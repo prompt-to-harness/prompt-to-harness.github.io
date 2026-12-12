@@ -14,7 +14,8 @@
       "presentation_url": "slides/l7-1/index.html",
       "presentation_source": "slides/l7-1/tools/build-lesson.py",
       "presentation_script": "slides/l7-1/script.json",
-      "legacy_narration_url": "slides/l7-1/speaker.html"
+      "legacy_narration_url": "slides/l7-1/speaker.html",
+      "presentation_short_title": "产品与数据"
     },
     {
       "id": "P3",
@@ -30,7 +31,18 @@
       "presentation_url": "slides/l7-3/index.html",
       "presentation_source": "slides/l7-3/tools/build-lesson.py",
       "presentation_script": "slides/l7-3/script.json",
-      "legacy_narration_url": "slides/l7-3/speaker.html"
+      "legacy_narration_url": "slides/l7-3/speaker.html",
+      "presentation_aliases": {
+        "p03": "psummary",
+        "ppatterns": "psummary",
+        "pc11": "psummary",
+        "pcheck": "pc08",
+        "pbuild": "psummary",
+        "pinterfaces": "psummary",
+        "p01": "pc01",
+        "ptask": "ppreview"
+      },
+      "presentation_short_title": "初步 Workflow"
     },
     {
       "id": "P4",
@@ -45,7 +57,8 @@
       "presentation_source": "slides/l7-4/tools/build-lesson.py",
       "presentation_script": "slides/l7-4/script.json",
       "material_links_source": "slides/l7-4/material-links.json",
-      "legacy_narration_url": "slides/l7-4/speaker.html"
+      "legacy_narration_url": "slides/l7-4/speaker.html",
+      "presentation_short_title": "评测与迭代"
     },
     {
       "id": "P5",
@@ -60,10 +73,17 @@
       "presentation_url": "slides/l7-5/index.html",
       "presentation_source": "slides/l7-5/tools/build-lesson.py",
       "presentation_script": "slides/l7-5/script.json",
-      "legacy_narration_url": "slides/l7-5/speaker.html"
+      "legacy_narration_url": "slides/l7-5/speaker.html",
+      "presentation_short_title": "理解 Harness"
     }
   ],
   "discussion_source": "../../ch07-discussion.md",
   "narration_url": "speaker.html",
-  "narration_build": "python3 tools/build-ch07-narration.py"
+  "narration_build": "python3 tools/build-ch07-narration.py",
+  "presentation_url": "slides/index.html",
+  "presentation_build": "uv run tools/ch07_presentation.py",
+  "presentation_material_routes": {
+    "http://127.0.0.1:8863/": "replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output",
+    "slides/l7-3/materials/practice-replay.html": "replays/l7-dryrun/p3-practice-20261104/replay/index.html"
+  }
 }

@@ -7,6 +7,8 @@ from urllib.parse import parse_qs, urldefrag, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from ch07_presentation import load_chapter, scene_id
+
 BOARD = "docs/outline/proposals/harness-board/"
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / BOARD / "slides/l7-4/material-links.json"
@@ -42,6 +44,104 @@ def inspect_target(page, url):
             expect(page.get_by_text("Scoring", exact=True).first).to_be_visible()
 
 
+def play_chapter(context, page, board):
+    registry, sections = load_chapter()
+    chapter = urljoin(board, registry['presentation_url'])
+    page.goto(chapter + '?mode=slides')
+    pairs = [(scene_id(section, scene['id']), scene)
+             for section, deck in sections for scene in deck['scenes']]
+    targets = {}
+    expected_local = urlsplit(board).netloc
+    count = 0
+    for number, (identifier, source) in enumerate(pairs, 1):
+        active = page.locator('.scene:not([hidden])')
+        expect(active).to_have_id(identifier)
+        # The final Harness overlay updates its own full-size link on every reveal.
+        for step in range(max(1, len(source['steps']))):
+            expect(page.locator('#page-badge')).to_have_text(f'P07-{number:02d}-{step+1:02d}')
+            found = active.locator('a[href]').evaluate_all("""anchors => anchors
+              .filter(a => !a.getAttribute('href').startsWith('#'))
+              .map(a => new URL(a.getAttribute('href'), location.href).href)""")
+            for url in found:
+                targets.setdefault(url, page.url)
+            page.keyboard.press('ArrowRight')
+            count += 1
+    assert urlsplit(page.url).fragment == pairs[-1][0]
+    assert len(targets) >= 50
+
+    # External servers get a separate reachability check. Here verify popup
+    # behavior without having those servers block or redirect the browser test.
+    def isolate_remote(route):
+        if route.request.is_navigation_request() and urlsplit(route.request.url).netloc != expected_local:
+            route.fulfill(body='<!doctype html><title>External material</title>', content_type='text/html')
+        else:
+            route.continue_()
+    context.route('**/*', isolate_remote)
+    for url, stop in targets.items():
+        target = urlsplit(url)
+        assert target.scheme in {'http', 'https'} and target.port != 8863, url
+        open_page(page, stop)
+        with page.expect_popup() as opened:
+            page.locator('.scene:not([hidden])').evaluate("""(scene, url) => {
+              const a = [...scene.querySelectorAll('a[href]')].find(anchor =>
+                new URL(anchor.getAttribute('href'), location.href).href === url);
+              a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
+            }""", url)
+        popup = opened.value
+        popup.wait_for_url(lambda address: urlsplit(address).path == target.path)
+        if target.netloc == expected_local:
+            response = context.request.get(urldefrag(url).url)
+            assert response.ok, (url, response.status)
+            fragment = urlsplit(popup.url).fragment
+            if target.fragment.startswith(('case=', '/')):
+                assert target.fragment == fragment or fragment.startswith(target.fragment + '&'), (url, popup.url)
+            elif target.path.endswith('/snapshot-tables.html'):
+                expect(popup.locator(f'#panel-{target.fragment}')).to_have_class('panel active')
+            elif target.path.endswith('/slides/l7-4/materials/evaluation.html') and target.fragment:
+                text = '文件开头' if target.fragment == 'overview' else target.fragment.split('-', 1)[0]
+                expect(popup.locator('#material-navigation #status')).to_contain_text(text)
+            elif target.fragment:
+                expect(popup.locator('[id=' + json.dumps(target.fragment) + ']').first).to_be_attached()
+        assert page.url == stop, (url, page.url)
+        popup.close()
+    context.unroute('**/*', isolate_remote)
+
+    for identifier in ('P1-pdatabase', 'P3-psummary', 'P4-panalysis', 'P5-pharness'):
+        open_page(page, chapter + '?mode=slides#' + identifier)
+        expect(page.locator('#' + identifier)).to_be_visible()
+        raw = page.locator('.script-link').get_attribute('href')
+        open_page(page, urljoin(page.url, raw))
+        expect(page.locator('[id=' + json.dumps(urlsplit(raw).fragment) + ']')).to_be_attached()
+        links = page.locator('article a[href*="slides/index.html?mode=slides"]')
+        assert links.count() >= 30
+        assert all(href.startswith(chapter) for href in links.evaluate_all("els => els.map(a => a.href)"))
+    for legacy, identifier, step in (
+        ('l7-1/index.html?mode=slides&step=3#pdata', 'P1-pdata', 3),
+        ('l7-3/index.html?mode=slides&step=2#p03', 'P3-psummary', 0),
+        ('l7-4/index.html?mode=slides&step=2#panalysis', 'P4-panalysis', 2),
+        ('l7-5/index.html?mode=slides&step=6#pharness', 'P5-pharness', 6),
+    ):
+        open_page(page, urljoin(board, 'slides/' + legacy))
+        page.wait_for_url(lambda address: address.startswith(chapter) and urlsplit(address).fragment == identifier)
+        expect(page.locator('.scene:not([hidden])')).to_have_id(identifier)
+        assert int(parse_qs(urlsplit(page.url).query)['step'][0]) == step
+
+    # Exercise the controls whose placement previously obscured a link.
+    open_page(page, chapter + '?mode=slides#P4-panalysis')
+    active = page.locator('.scene:not([hidden])')
+    toggle = active.locator('.p4-links summary')
+    toggle.click()
+    with page.expect_popup() as opened:
+        active.locator('.p4-link-list a').first.click()
+    opened.value.close()
+    open_page(page, chapter + '?mode=slides&step=6#P5-pharness')
+    with page.expect_popup() as opened:
+        page.locator('.scene:not([hidden]) .dw-link').click()
+    opened.value.wait_for_url('**/harness-canvas.html?shot=eval-loop')
+    expect(opened.value.locator('#stage')).to_have_attribute('data-step-id', 'eval-loop')
+    opened.value.close()
+    print(f'{len(pairs)} pages, {count} reveal states and {len(targets)} distinct PPT material routes passed.')
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("origin", help="Static HTTP server at the root of a branch checkout")
@@ -60,8 +160,8 @@ def main():
         discussion = page.get_by_role("link", name="课程讨论稿").get_attribute("href")
         response = context.request.get(urljoin(page.url, discussion))
         assert response.ok and "7.3" in response.text()
-        open_page(page, urljoin(board, "slides/l7-4/index.html?mode=slides#pbase"))
-        expect(page.locator("#pbase")).to_be_visible()
+        expect(page.get_by_role("link", name="全课 PPT")).to_have_count(1)
+        play_chapter(context, page, board)
         open_page(page, urljoin(board, "slides/l7-3/materials/practice-replay.html" + case))
         page.wait_for_url(lambda url: "/replays/" in url)
         expect(page.locator("#course-case")).to_have_value("p3-20261104-task")

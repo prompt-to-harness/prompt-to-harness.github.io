@@ -1,13 +1,13 @@
 # 第 7 课备课分支
 
-[课件入口](index.html) · [课程讨论稿](../../ch07-discussion.md) · [全课逐字稿](speaker.html) · [回放说明](replays/README.md)
+[全课 PPT](slides/index.html?mode=slides) · [全课逐字稿](speaker.html) · [课程讨论稿](../../ch07-discussion.md) · [回放说明](replays/README.md)
 
-用静态 HTTP 服务打开检出目录，起点为 `/docs/outline/proposals/harness-board/`。以检出目录为服务根，PPT、逐字稿和回放的相对路径与服务器一致。教师现场使用的 7.2 成品预览需要本地运行环境，课程回放可以独立打开。
+从仓库根目录启动静态预览，然后打开本页或上方的课件入口。7.2 的回答和查询记录打开同一次运行的回放。
 
 ```sh
-python3 -m http.server 8842 --bind 127.0.0.1
+uv run --locked python -m http.server 8842 --bind 127.0.0.1
 # 另一个终端
 uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
 ```
 
-[课件源索引](lesson-sources.json)登记四节的现行入口。改动 7.3 素材时，在 [素材源表](slides/l7-4/material-links.json)更新目标并记下旧地址和原因，再同步 PPT 和逐字稿。7.2 的产品回放续用原案例、事件、页步和原跳转包装页。
+[课件源索引](lesson-sources.json)登记全课 PPT、各段画面源、旧深链和分支材料入口。调整画面源后依次运行 `uv run --locked python tools/ch07_presentation.py` 与 `uv run --locked python tools/build-ch07-narration.py`。改动 7.3 素材时，在[素材源表](slides/l7-4/material-links.json)记录新旧地址和原因并重建对应页。后续并入正式课程目录时接入全课 PPT 与逐字稿两个入口。
