@@ -185,7 +185,7 @@ def check_course_index(page, board, published):
         expect(page.locator('article #P5')).to_be_attached()
         old = urljoin(board, "../../docs/outline/proposals/harness-board/")
         page.goto(old + "index.html#P3")
-        page.wait_for_url(board + "index.html?mode=slides#P3-ppreview")
+        page.wait_for_url(board + "index.html?mode=slides&step=0#P3-ppreview")
         expect(page.locator(".scene:not([hidden])")).to_have_id("P3-ppreview")
         for route in ("slides/index.html?mode=slides&step=2#P4-panalysis",
                       "slides/l7-4/index.html?mode=slides&step=2#panalysis"):
