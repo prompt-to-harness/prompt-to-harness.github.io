@@ -158,17 +158,6 @@ def outputs():
     path = BOARD / registry['presentation_url']
     deck = merge(registry, sections)
     yield path.with_name('lesson.js'), 'window.lesson = ' + json.dumps(deck, ensure_ascii=False, indent=2) + ';\n'
-    css = (BOARD / 'slides/l7-3/lesson.css').read_text().replace('#pc01a', '#P3-pc01a')
-    camera_rule = 'body[data-mode="slides"]:has(#P3-pc01a:not([hidden])) .camera-guide { display: none; }'
-    css = '\n'.join(line for line in css.splitlines() if '.camera-guide { display: none; }' not in line)
-    def scoped(css, section):
-        # Scoped descendants match implicitly. Rules on the slide itself need :scope.
-        css = re.sub(r'\.scene(?![\w-])', ':scope.scene', css)
-        return f'@scope (.chapter-{section}) {{\n{css}\n}}\n'
-
-    iteration_css = (BOARD / 'slides/l7-4/chapter-layout.css').read_text()
-    section_css = scoped(css, 'p3') + camera_rule + '\n' + scoped(iteration_css, 'p4')
-    yield path.with_name('section-layouts.css'), section_css
     for section, data in sections:
         legacy_path = BOARD / section['presentation_url']
         destination = posixpath.relpath(path, legacy_path.parent)

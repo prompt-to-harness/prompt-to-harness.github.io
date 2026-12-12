@@ -1,38 +1,39 @@
 /* Chapter 7 centers the content box between the title and the bottom controls. */
-body.ch07[data-mode='slides'] #lesson > .scene {
+body.ch07[data-mode='slides'] #lesson > .chapter-p4 {
   --slide-progress-top: 682px;
   --slide-materials-top: 628px;
   --slide-content-end: var(--slide-progress-top);
   --slide-inline-padding: 56px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   padding: 40px var(--slide-inline-padding) calc(720px - var(--slide-content-end));
 }
-body.ch07[data-mode='slides'] #lesson > .scene:has(> .scene-content > :is(.p4-primary, .p4-links, .p-refs:not(.source-note))) {
+body.ch07[data-mode='slides'] #lesson > .chapter-p4:has(> .scene-content > :is(.p4-primary, .p4-links, .p-refs:not(.source-note))) {
   --slide-content-end: var(--slide-materials-top);
 }
-body.ch07[data-mode='slides'] .scene > :is(.scene-kicker, h2, .lede) {
+body.ch07[data-mode='slides'] .chapter-p4 > :is(.scene-kicker, h2, .lede) {
   position: static;
   flex: none;
 }
-body.ch07[data-mode='slides'] .scene-kicker { margin-bottom: 10px; }
-body.ch07[data-mode='slides'] .scene > .scene-content {
+body.ch07[data-mode='slides'] .chapter-p4 > .scene-kicker { margin-bottom: 10px; }
+body.ch07[data-mode='slides'] .chapter-p4 > .scene-content {
   position: static;
   flex: none;
   width: 100%;
   height: auto;
   margin-block: auto;
 }
-body.ch07[data-mode='slides']:not(.camera-hidden) .scene > .scene-content {
+body.ch07[data-mode='slides']:not(.camera-hidden) .chapter-p4 > .scene-content {
   max-width: 880px;
 }
-body.ch07[data-mode='slides'] .scene > .segment-bar { top: var(--slide-progress-top); }
-body.ch07[data-mode='slides'] .scene-content > .p-refs:not(.source-note) {
+body.ch07[data-mode='slides'] .chapter-p4 > .segment-bar { top: var(--slide-progress-top); }
+body.ch07[data-mode='slides'] .chapter-p4 .scene-content > .p-refs:not(.source-note) {
   position: absolute;
   top: var(--slide-materials-top);
   inset-inline: var(--slide-inline-padding);
   margin: 0;
 }
-body.ch07[data-mode='slides'] .scene-content .p-pop-body {
+body.ch07[data-mode='slides'] .chapter-p4 .scene-content .p-pop-body {
   inset: 166px var(--slide-inline-padding) auto;
 }

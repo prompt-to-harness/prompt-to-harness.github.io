@@ -37,6 +37,10 @@ jobs:
         run: uv run --locked courseware/tools/check-courseware.py
       - name: Install browser for lesson checks
         run: uv run --locked playwright install --with-deps chromium
+      - name: Check every chapter 7 presentation state
+        run: |
+          uv run --locked python tools/ch07_presentation.py --check
+          uv run --locked python tools/check-ch07-layout.py
       - name: Check chapter 1 lessons in a browser
         run: uv run --locked courseware/ch01/tools/check-progressive.py
       - name: Check the shared presentation shell in every chapter

@@ -11,3 +11,13 @@ uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
 ```
 
 [课件源索引](lesson-sources.json)登记全课 PPT、各段画面源、旧深链和分支材料入口。调整画面源后依次运行 `uv run --locked python tools/ch07_presentation.py` 与 `uv run --locked python tools/build-ch07-narration.py`。改动 7.3 素材时，在[素材源表](slides/l7-4/material-links.json)记录新旧地址和原因并重建对应页。后续并入正式课程目录时接入全课 PPT 与逐字稿两个入口。
+
+## 推送前验收
+
+`make check` 会从静态服务打开全课 PPT，逐步检查各页的标题和正文重叠、正文与进度条相交、素材越界和链接遮挡。检查失败会列出场景和步数，并保存失败画面。
+
+涉及课件版面时，交付前用下面的命令保存各状态的截图。等待字体和画面稳定后检查，再从干净检出复点跳转。
+
+```sh
+uv run --locked python tools/check-ch07-layout.py --screenshots /tmp/ch07-ppt
+```

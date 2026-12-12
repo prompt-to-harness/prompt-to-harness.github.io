@@ -11,6 +11,8 @@ viewers:
 	uv run courseware/tools/tracekit.py courseware/ch02/lessons/01-request/trace/evidence.json courseware/ch02/lessons/02-iteration/trace/evidence.json courseware/ch02/lessons/03-review/trace/evidence.json courseware/ch02/lessons/04-publish/trace/evidence.json
 
 check: viewers
+	uv run --locked python tools/ch07_presentation.py --check
+	uv run --locked python tools/check-ch07-layout.py
 	uv run courseware/tools/check-courseware.py
 	uv run python tools/test_script_comments.py
 	uv run tools/build-site.py
