@@ -1,3 +1,128 @@
+/* 6.2 至 6.4：阅读时先给答案，演示时由各步带出答案。 */
+body[data-mode="scroll"] .scene:has(.wf62) .lede {
+  color: #126958;
+  font-weight: 700;
+}
+body[data-mode="slides"] .scene:has(.wf62 .step-hidden) .lede {
+  visibility: hidden;
+}
+.wf62 {
+  container-type: inline-size;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  --accent: #126958;
+}
+.wf62 strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.15em;
+}
+.wf62 b { color: var(--accent); }
+.wf-tests > div + div > div { padding: 14px 0; border-bottom: 1px solid #c7ceca; }
+body[data-mode="scroll"] .wf62 { margin-top: 18px; }
+.wf62 code { font-size: .94em; }
+.wf-route, .wf-cases, .wf-pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+}
+.wf-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wf-route > div, .wf-cases > div {
+  position: relative;
+  border-top: 4px solid var(--accent);
+  padding: 12px 0;
+}
+.wf-route > div + div::before, .wf-cases > div + div::before {
+  content: "→";
+  position: absolute;
+  left: -38px;
+  top: 38%;
+  font-size: 28px;
+}
+.wf-route b { display: block; font: 46px 'Course Cover'; }
+.wf-cases b { display: block; margin-top: 18px; }
+.wf-note, .wf-banner { margin-top: 20px; text-align: center; }
+.wf-banner { background: #fae9bc; padding: 12px; border-radius: 6px; }
+.wf-editor, .wf-tree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  font-size: .91em;
+}
+.wf-editor { justify-content: space-between; border-bottom: 1px solid #ccd6d4; }
+.wf-tree {
+  min-height: 84px;
+  background: radial-gradient(#d5ddd9 1px, transparent 1px) 0 0 / 13px 13px, #fff;
+}
+.wf-tree span, .wf-tree code {
+  padding: 4px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: #e2f4ea;
+}
+.wf-tree span { margin-left: 22px; position: relative; margin-right: auto; }
+.wf-tree span::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  left: -36px;
+  top: 50%;
+  border-top: 2px solid var(--accent);
+}
+.wf62 .wf-error, .wf-tree del { color: #ae3527; }
+.wf-empty { justify-content: center; color: #646874; }
+.wf-row {
+  display: grid;
+  grid-template-columns: 33% auto 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #c7ceca;
+}
+.wf-row b { grid-column: 3; grid-row: 1; }
+.wf-row::after { content: "→"; grid-area: 1 / 2; }
+.review63 .wf-route:has(> :nth-child(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.review63 .decision {
+  border-left: 5px solid var(--accent);
+  padding: 10px 18px;
+  background: #e2f4ea;
+}
+.review63 .decision:first-child { background: #fae9bc; border-color: #be791c; }
+.review63 .wf-cases > div:last-child .wf-tree b { font-size: 1.38em; }
+.review63 .wf-row { padding: 12px 0; }
+body[data-mode="slides"] .scene:has(.review63, .cr64) .lede:not(:empty) {
+  display: block;
+  color: #126958;
+  font-weight: 700;
+}
+.cr-notice { background: #fae9bc; color: #793c08; padding: 6px 14px; font-weight: bold; }
+.cr-fold { border-top: 2px dashed #707a83; color: #555c65; text-align: center; font-size: .85em; }
+.cr-branch { border-left: 5px solid #be791c; padding-left: 18px; }
+.cr-branch + .cr-branch { border-color: var(--accent); }
+.cr64 .wf-note:first-child { margin: 0 0 14px; }
+.cr-sequence { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; font-size: .9em; }
+.cr-sequence > div { border-top: 4px solid var(--accent); padding: 12px 6px; }
+.cr-sequence > div:nth-child(4) { background: #fae9bc; border-color: #be791c; }
+.cr-output { margin-top: 12px; padding-top: 10px; border-top: 1px solid #b4bcb8; }
+@container (max-width: 840px) {
+  .cr-sequence { grid-template-columns: 1fr; }
+  .cr-sequence > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .cr-sequence strong { grid-column: 1/-1; }
+  .cr-output { grid-area: 2 / 2 / 4; margin: 0; padding: 0; border: none; }
+  .cr-sequence > div > div:not(.cr-output) { grid-column: 1; }
+  .review63 .wf-route:has(> :nth-child(4)) { grid-template-columns: 1fr; }
+}
+@container (max-width: 840px) {
+  .wf-pair, .wf-route, .wf-cases, .wf-row { grid-template-columns: 1fr; gap: 14px; }
+  .wf-row b { grid-area: auto; }
+  .wf-route > div + div::before, .wf-cases > div + div::before, .wf-row::after { display: none; }
+  .wf-tree { font-size: 16px; }
+}
+
 /* 第 6 章的长标题、示意图、验收表和分段进度条在演示画布内保持舒适留白与可读性。
  * 普通页统一沿用 .scene-content { top: 262px; height: 370px }（避开右上角 y=24..249 人像区域，底边不越过 y=632）。
  * 证据页沿用 presentation.css 的 .evidence-scene .scene-content { top: 160px; width: 900px; height: 510px }。 */
