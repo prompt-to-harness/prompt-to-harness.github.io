@@ -6,7 +6,7 @@
 
 | 小节 | 内容入口 | 当前制作阶段 |
 | --- | --- | --- |
-| 6.1 已有规范，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 12 页（含 `p03a` 公开说明页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
+| 6.1 已有规范，为什么还要再接一套框架 | [STORYBOARD](lessons/01-sdd-and-gsd/STORYBOARD.md) | 14 页（含 `p01a` 第 4、5 章回顾页、`p03a` 公开说明与五步循环页、`p04a` 新项目使用取舍页、`p05a` mapper 分工图）；非实操页已完成视觉重设计与口播打磨；p06、p07 仍为实操占位 |
 | 6.2 怎样在当前仓库把 GSD 工作流建起来 | [STORYBOARD](lessons/02-build-workflow/STORYBOARD.md) | 11 页（含 `p15` 规范接入图、`p15a` 零新增依赖 `node:test` 佐证页）；非实操页已完成视觉重设计与口播打磨；p16、p17 仍为实操占位 |
 | 6.3 怎样判断这条 GSD 流程符合预期 | [STORYBOARD](lessons/03-review-workflow/STORYBOARD.md) | 12 页（含三格漫画、`p26a` X-Y problem 公开佐证页、`p27` 四步排障图）；已完成视觉重设计与口播打磨；p24 只列检查点，不预写现场结果 |
 | 6.4 用核验过的流程完成 CR-01 与人工验收 | [STORYBOARD](lessons/04-cr01-and-uat/STORYBOARD.md) | 10 页（含 `p33` 红绿双检查点分流图、`p36` UAT 五步恢复链图、`p38a` Fowler 测试细网佐证页）；非实操页已完成视觉重设计与口播打磨；p34、p35、p37 仍为实操占位 |
@@ -18,7 +18,7 @@
 
 | 讲透问题 | 材料或图元 | 形式 | 用在哪页 |
 | --- | --- | --- | --- |
-| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规范 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works） | 证据页：截图 + `live` 原文链接 | 6.1 `p03a` |
+| Q6.1：SDD 与 GSD 是什么关系，怎样接手已有规范 | `open-gsd/gsd-core` 固定提交 README（What is GSD Core & How it works）与 `gsd-five-step-loop-wide` 五步循环图 | 证据页：截图 + 课程手绘 SVG + `live` 原文链接 | 6.1 `p03a` |
 | Q6.1：调查分工与主 Agent 核验边界 | `gsd-mapper-roles`（四角色七文档分区 + 主 Agent 抽查）配 OpenAI Codex Subagents 官方文档链接 | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.1 `p05a` |
 | Q6.2：已有规范单向接入工作流、不被覆盖 | `gsd-specs-handoff`（`docs/specs/` 权威需求 → GSD 建流三步 → `.planning/` 进度区） | 课程手绘 SVG（三步揭示）+ `live` 链接 | 6.2 `p15` |
 | Q6.2：零新增依赖下怎样选定自动验证方式 | Node.js 官方文档 `Test runner (node:test)` 说明与断言示例 | 证据页：截图 + `live` 原文链接 | 6.2 `p15a` |
@@ -38,7 +38,7 @@
 
 ## 硬约束（各节共用）
 
-- GSD 固定为 `open-gsd/gsd-core v1.13.0`，commit `b5b9814f033b6d32810562fd4068e1f107da29ec`，MIT。未实测前，不能宣称实操已经走通。
+- GSD 固定为 `open-gsd/gsd-core v1.24.0`，commit `9302bb79b05978f2f061cbaf0cfe4e9929dac960`，MIT。未实测前，不能宣称实操已经走通。
 - 不能另起一套规划覆盖已有五层文档；权威需求仍留在课程副本的 `docs/specs/`。
 - **零新增依赖验证（2026-11-18 确认）**：衔接第 5 章不在 JSON Crack 上游仓库预装第三方测试框架的约定，自动验证优先采用 Node.js 24+ 内置 `node:test` 与 `node:assert` 搭配仓库既有 `lint` / `build` 与浏览器恢复路径回归，不改写上游 `package.json` 或 `pnpm-lock.yaml` 引入未批准依赖。
 - 本章指定目标仍是 CR-01：在「输入非法时保留上次有效结果」之上，给出可见提示「上次有效结果（当前输入无效）」。四个验收案例沿用内部大纲 `AC-CR01-1` 至 `AC-CR01-4`。

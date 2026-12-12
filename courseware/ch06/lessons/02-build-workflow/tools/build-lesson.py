@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from lessonkit import Lesson, redrawn, ref, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
-GSD_SHA = "b5b9814f033b6d32810562fd4068e1f107da29ec"
+GSD_SHA = "9302bb79b05978f2f061cbaf0cfe4e9929dac960"
 
 lesson = Lesson(
     __file__, "6.2", "怎样在当前仓库把 GSD 工作流建起来",
@@ -140,7 +140,7 @@ scene(
     ),
     steps=["左：权威规范只追加", "中：GSD 建流三步与禁令", "右：进度区与三个串行任务"],
     refs=[
-        ref("GSD Core v1.13.0 固定源码", f"{GSD_REPO}/tree/{GSD_SHA}", "框架源码"),
+        ref("GSD Core v1.24.0 固定源码", f"{GSD_REPO}/tree/{GSD_SHA}", "框架源码"),
     ],
 )
 

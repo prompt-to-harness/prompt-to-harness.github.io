@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from lessonkit import Lesson, anchor, code_lines, redrawn, ref, repro, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
-GSD_TAG = "v1.13.0"
-GSD_SHA = "b5b9814f033b6d32810562fd4068e1f107da29ec"
+GSD_TAG = "v1.24.0"
+GSD_SHA = "9302bb79b05978f2f061cbaf0cfe4e9929dac960"
 ALL_LAYERS = ("Brief", "Spec", "Acceptance", "Plan", "Tasks")
 
 lesson = Lesson(
@@ -21,8 +21,8 @@ lesson = Lesson(
     summary="先用一页回顾第 4、5 章已经是规范驱动，再认清 GSD 是用来接手已有规范的社区实现，立住不能另起规划覆盖已有文档的边界。",
     prep=[
         "在通过第 5 章验收的 JSON Crack 课程副本上确认 git status --short 无未提交改动，docs/specs/ 五份规范齐全。",
-        "确认本机 node --version 为 v24+、npm --version 为 10+，满足 @opengsd/gsd-core@1.13.0 的运行门槛。",
-        "开录前单独检查 npx @opengsd/gsd-core@1.13.0 --codex --local 的写入目录与权限声明，不在上屏命令中改用 @latest。",
+        "确认本机 node --version 为 v24+、npm --version 为 10+，满足 @opengsd/gsd-core@1.24.0 的运行门槛。",
+        "开录前单独检查 npx @opengsd/gsd-core@1.24.0 --codex --local 的写入目录与权限声明，不在上屏命令中改用 @latest。",
         "若当前录制环境 Sub-agent 派发受限，提前备好标明来源的回放记录，并在口播中如实区分实际派发与降级观察。",
     ],
 )
@@ -59,55 +59,237 @@ scene(
     steps=["第 4、5 章交出什么", "本节问题"],
 )
 
+P01A_SVG_CH4 = (
+    '<svg viewBox="0 0 300 84" role="img" aria-label="把模糊想法整理成五层规范和二十组标准例子">'
+    "<defs>"
+    '<marker id="ch6-p01a-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#9C8B66"/></marker>'
+    "</defs>"
+    '<rect x="6" y="21" width="66" height="42" rx="7" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.5" stroke-dasharray="3 2"/>'
+    '<text x="39" y="46" text-anchor="middle" style="font-family:var(--p-body)" font-size="12" font-weight="700" fill="#6E6043">模糊想法</text>'
+    '<path d="M 76 42 L 96 42" fill="none" stroke="#9C8B66" stroke-width="2" stroke-linecap="round" marker-end="url(#ch6-p01a-m1)"/>'
+    '<rect x="102" y="6" width="110" height="72" rx="8" fill="#FFFDF7" stroke="#9C8B66" stroke-width="1.6"/>'
+    '<text x="157" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#6E6043">五层规范</text>'
+    '<rect x="112" y="45" width="14" height="14" rx="2.5" fill="#E8EAEE" stroke="#9C8B66" stroke-width="1.1"/>'
+    '<rect x="130" y="41" width="14" height="18" rx="2.5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.1"/>'
+    '<rect x="148" y="37" width="14" height="22" rx="2.5" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.1"/>'
+    '<rect x="166" y="33" width="14" height="26" rx="2.5" fill="#E3F2E6" stroke="#15803D" stroke-width="1.1"/>'
+    '<rect x="184" y="29" width="14" height="30" rx="2.5" fill="#E3F2E6" stroke="#15803D" stroke-width="1.3"/>'
+    '<text x="157" y="72" text-anchor="middle" style="font-family:var(--p-mono)" font-size="9.5" font-weight="700" fill="#6E6043">Brief → Tasks</text>'
+    '<rect x="220" y="16" width="74" height="52" rx="8" fill="#E3F2E6" stroke="#15803D" stroke-width="1.6"/>'
+    '<text x="257" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="13" font-weight="700" fill="#11652F">20 组</text>'
+    '<text x="257" y="56" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#11652F">标准例子</text>'
+    "</svg>"
+)
+
+P01A_SVG_CH5 = (
+    '<svg viewBox="0 0 300 84" role="img" aria-label="按四个任务顺序做出 JSON Diff 且老页面一行没碰">'
+    "<defs>"
+    '<marker id="ch6-p01a-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F8A7A"/></marker>'
+    "</defs>"
+    '<rect x="6" y="10" width="60" height="36" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.5"/>'
+    '<text x="36" y="32" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#0B6B5F">1 算差异</text>'
+    '<path d="M 68 28 L 76 28" fill="none" stroke="#0F8A7A" stroke-width="1.8" marker-end="url(#ch6-p01a-m2)"/>'
+    '<rect x="80" y="10" width="60" height="36" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.5"/>'
+    '<text x="110" y="32" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#0B6B5F">2 画成图</text>'
+    '<path d="M 142 28 L 150 28" fill="none" stroke="#0F8A7A" stroke-width="1.8" marker-end="url(#ch6-p01a-m2)"/>'
+    '<rect x="154" y="10" width="64" height="36" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.5"/>'
+    '<text x="186" y="32" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11" font-weight="700" fill="#0B6B5F">3 /diff</text>'
+    '<path d="M 220 28 L 228 28" fill="none" stroke="#0F8A7A" stroke-width="1.8" marker-end="url(#ch6-p01a-m2)"/>'
+    '<rect x="232" y="10" width="62" height="36" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.6"/>'
+    '<text x="263" y="32" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#11652F">4 验过关</text>'
+    '<rect x="6" y="54" width="288" height="22" rx="6" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.4" stroke-dasharray="3 2"/>'
+    '<text x="150" y="69" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#6E6043">原有单份 JSON 老页面 · 一行没碰 ✓</text>'
+    "</svg>"
+)
+
+P01A_SVG_NOW = (
+    '<svg viewBox="0 0 300 84" role="img" aria-label="已有五层规范、JSON Diff 和干净提交，还缺固定流程">'
+    '<rect x="6" y="10" width="52" height="28" rx="6" fill="#15803D"/>'
+    '<text x="32" y="28" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#fff">已有 ✓</text>'
+    '<rect x="64" y="10" width="72" height="28" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="100" y="28" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#11652F">五层规范</text>'
+    '<rect x="142" y="10" width="76" height="28" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="180" y="28" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11" font-weight="700" fill="#11652F">JSON Diff</text>'
+    '<rect x="224" y="10" width="70" height="28" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="259" y="28" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#11652F">干净提交</text>'
+    '<rect x="6" y="46" width="52" height="28" rx="6" fill="#D9481C"/>'
+    '<text x="32" y="64" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#fff">还缺 !</text>'
+    '<rect x="64" y="46" width="230" height="28" rx="6" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.5" stroke-dasharray="4 2"/>'
+    '<text x="179" y="64" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#AC3615">后续改规则、补测试的固定流程</text>'
+    "</svg>"
+)
+
+
+def p01a_arrow(uid, color="#243042"):
+    return (
+        f'<svg viewBox="0 0 44 20" aria-hidden="true">'
+        "<defs>"
+        f'<marker id="ch6-p01a-arr-{uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
+        f'<path d="M 1 1 L 9 5 L 1 9 z" fill="{color}"/></marker>'
+        "</defs>"
+        f'<path d="M 3 10 L 34 10" fill="none" stroke="{color}" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ch6-p01a-arr-{uid})"/>'
+        "</svg>"
+    )
+
+
+scene(
+    id="p01a", segment="开篇",
+    label="先盘一下：第 4、5 章做完了什么",
+    title="先盘一下：第 4、5 章做完了什么？",
+    lead="按先后顺序理清：第 4 章把规矩定死，第 5 章把功能做完，现在手里已经有现成工程",
+    html=(
+        '<div class="ch6-keep-lit ch6-p01a-wrap">'
+        '<div class="ch6-p01a-flow">'
+        '<div class="ch6-p01a-card" data-role="ctx" data-reveal="0">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 1 步</span><span class="ch6-p01a-chap">第 4 章</span></div>'
+        f'<div class="ch6-p01a-viz">{P01A_SVG_CH4}</div>'
+        '<h3>先定好规矩和例子</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip"><code>docs/specs/</code> 五层规范</div>'
+        '<div class="ch6-p01a-chip"><code>fixtures/</code> 20 组标准例子</div>'
+        '<div class="ch6-p01a-chip">此时还没改业务代码</div>'
+        '</div></div>'
+        '<div class="ch6-p01a-conn" data-reveal="1"><span>照着做</span>' + p01a_arrow("a1", "#9C8B66") + '</div>'
+        '<div class="ch6-p01a-card" data-role="tool" data-reveal="1">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 2 步</span><span class="ch6-p01a-chap">第 5 章</span></div>'
+        f'<div class="ch6-p01a-viz">{P01A_SVG_CH5}</div>'
+        '<h3>按 4 个任务做出 /diff</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip">功能跑通，老页面没碰</div>'
+        '<div class="ch6-p01a-chip">过了自查脚本和三端构建</div>'
+        '<div class="ch6-p01a-chip">做完 AI Review，留干净提交</div>'
+        '</div></div>'
+        '<div class="ch6-p01a-conn" data-reveal="2"><span>现在手里</span>' + p01a_arrow("a2", "#15803D") + '</div>'
+        '<div class="ch6-p01a-card is-now" data-role="ok" data-reveal="2">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">现在起点</span><span class="ch6-p01a-chap">进第 6 章</span></div>'
+        f'<div class="ch6-p01a-viz">{P01A_SVG_NOW}</div>'
+        '<h3>家底全齐，差套续跑流程</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-ok">五层规范和标准例子都在</div>'
+        '<div class="ch6-p01a-chip is-ok">/diff 功能和干净提交也在</div>'
+        '<div class="ch6-p01a-chip is-gap">改规则补测试，缺固定流程</div>'
+        '</div></div></div>'
+        '<div class="p-bar ch6-p01a-bar" data-reveal="2"><b>不推倒重来：</b>拿着手里现成的规矩和代码接着干 —— 先给前两章这套做法起个正式名字</div>'
+        '</div>'
+    ),
+    steps=["第 1 步 · 第 4 章定规矩", "第 2 步 · 第 5 章做完功能", "现在手里有什么、还缺什么"],
+)
+
 
 # ---------- 认清 SDD 与 GSD ----------
 scene(
     id="p02", segment="认清 SDD 与 GSD",
     label="前面两章在做的，为什么叫 SDD",
     title="前面两章在做的，为什么叫 SDD？",
-    lead="用三句话回顾前两章已经做过的规范驱动开发，然后直接来看 GSD",
+    lead="先写清规矩再改代码，这套先后顺序本身就叫规范驱动开发（SDD）",
     html=(
         anchor(style="stairs", mini=True, done=ALL_LAYERS, reveal=0)
-        + '<div class="p-grid" style="--n:3;margin-top:8px">'
-        '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="us" style="margin-bottom:6px">1 · 名字定位</span>'
-        '<h3 style="font-size:23px;margin-bottom:4px">前面两章已是 SDD</h3>'
-        '<p style="font-size:18px">不依赖特定框架，照样是规范驱动开发</p></div>'
-        '<div class="p-box" data-role="ctx" data-reveal="1" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="ctx" style="margin-bottom:6px">2 · 工作顺序</span>'
-        '<h3 style="font-size:23px;margin-bottom:4px">先写清行为再改码</h3>'
-        '<p style="font-size:18px">由人批准可观察规则与案例，再分步实现</p></div>'
-        '<div class="p-box" data-role="ok" data-reveal="2" style="padding:10px 14px">'
-        '<span class="p-tag" data-role="ok" style="margin-bottom:6px">3 · 权威位置</span>'
-        '<h3 style="font-size:23px;margin-bottom:4px">规范留在 docs/specs/</h3>'
-        '<p style="font-size:18px">换工具或接框架，都不重写已批准的文档</p></div></div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:8px;padding:7px 18px;font-size:20px">前面两章已经在做工具无关的 SDD；接下来看社区实现 <b>GSD</b> 管什么</div>'
+        + '<div class="ch6-keep-lit ch6-p01a-wrap" style="margin-top:8px">'
+        '<div class="ch6-p01a-flow">'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="ctx" data-reveal="0">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 1 步</span><span class="ch6-p01a-chap">先定规矩</span></div>'
+        '<h3>先把做成什么样写清楚</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip">规矩和 20 组例子写进 <code>docs/specs/</code></div>'
+        '<div class="ch6-p01a-chip">人看过拍板了，再去碰业务代码</div>'
+        '</div></div>'
+        '<div class="ch6-p01a-conn" data-reveal="1"><span>再动手</span>' + p01a_arrow("p02a1", "#9C8B66") + '</div>'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="tool" data-reveal="1">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 2 步</span><span class="ch6-p01a-chap">照单写码</span></div>'
+        '<h3>按拆好的任务一步步做</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip">第 5 章按 4 个任务做出 <code>/diff</code></div>'
+        '<div class="ch6-p01a-chip is-ok">不绑特定框架，这套顺序就叫 SDD</div>'
+        '</div></div>'
+        '<div class="ch6-p01a-conn" data-reveal="2"><span>换工具</span>' + p01a_arrow("p02a2", "#15803D") + '</div>'
+        '<div class="ch6-p01a-card ch6-compact-card is-now" data-role="ok" data-reveal="2">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 3 步</span><span class="ch6-p01a-chap">规矩继续用</span></div>'
+        '<h3>写好的文档不推翻重写</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-ok"><code>docs/specs/</code> 里的规矩一直算数</div>'
+        '<div class="ch6-p01a-chip">接新工具只是换跑法，不是重定需求</div>'
+        '</div></div></div>'
+        '<div class="p-bar is-light ch6-p01a-bar" data-reveal="2"><b>一句话记住 SDD：</b>核心是“先定规矩、人拍板后再写代码”的先后顺序 —— 那接下来要接的 <b>GSD</b> 是干什么的</div>'
+        '</div>'
     ),
-    steps=["前面两章已是 SDD", "先写清行为再改码", "规范不随工具重写"],
+    steps=["第 1 步：先定清规矩", "第 2 步：照单写代码就是 SDD", "第 3 步：接新工具也不重写规范"],
+)
+
+P03_SVG_PAIN = (
+    '<svg viewBox="0 0 320 56" style="max-height:70px;width:auto" role="img" aria-label="同一个长窗口连聊十几轮容易忘掉老规矩和漏掉检查项">'
+    "<defs>"
+    '<marker id="ch6-p03-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#D9481C"/></marker>'
+    "</defs>"
+    '<rect x="4" y="4" width="122" height="48" rx="7" fill="#FFFDF7" stroke="#D9481C" stroke-width="1.5"/>'
+    '<text x="65" y="22" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#A8350F">同一个长窗口</text>'
+    '<text x="65" y="42" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" fill="#5B6573">连聊十几轮…</text>'
+    '<path d="M 131 28 L 151 28" fill="none" stroke="#D9481C" stroke-width="2" stroke-linecap="round" marker-end="url(#ch6-p03-m1)"/>'
+    '<rect x="157" y="4" width="159" height="22" rx="5" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.3" stroke-dasharray="3 2"/>'
+    '<text x="236" y="19" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#A8350F">聊长了忘掉老规矩</text>'
+    '<rect x="157" y="30" width="159" height="22" rx="5" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.3" stroke-dasharray="3 2"/>'
+    '<text x="236" y="45" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#A8350F">改完容易漏掉检查项</text>'
+    "</svg>"
+)
+
+P03_SVG_GSD = (
+    '<svg viewBox="0 0 320 56" style="max-height:70px;width:auto" role="img" aria-label="GSD 把摸底、拆计划、新窗口写码和逐项核对串成固定步骤">'
+    "<defs>"
+    '<marker id="ch6-p03-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F8A7A"/></marker>'
+    "</defs>"
+    '<rect x="4" y="4" width="66" height="24" rx="5" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.3"/>'
+    '<text x="37" y="20" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" font-weight="700" fill="#0B6B5F">1 摸底</text>'
+    '<path d="M 72 16 L 82 16" fill="none" stroke="#0F8A7A" stroke-width="1.5" marker-end="url(#ch6-p03-m2)"/>'
+    '<rect x="86" y="4" width="68" height="24" rx="5" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.3"/>'
+    '<text x="120" y="20" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" font-weight="700" fill="#0B6B5F">2 拆计划</text>'
+    '<path d="M 156 16 L 166 16" fill="none" stroke="#0F8A7A" stroke-width="1.5" marker-end="url(#ch6-p03-m2)"/>'
+    '<rect x="170" y="4" width="72" height="24" rx="5" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.3"/>'
+    '<text x="206" y="20" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" font-weight="700" fill="#0B6B5F">3 新窗写码</text>'
+    '<path d="M 244 16 L 252 16" fill="none" stroke="#0F8A7A" stroke-width="1.5" marker-end="url(#ch6-p03-m2)"/>'
+    '<rect x="256" y="4" width="60" height="24" rx="5" fill="#E3F2E6" stroke="#15803D" stroke-width="1.4"/>'
+    '<text x="286" y="20" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" font-weight="700" fill="#11652F">4 核对</text>'
+    '<rect x="4" y="33" width="312" height="19" rx="5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.2"/>'
+    '<text x="160" y="46" text-anchor="middle" style="font-family:var(--p-body)" font-size="10.5" font-weight="700" fill="#6E6043">靠文档接力记进度 · 不把主窗口聊糊涂</text>'
+    "</svg>"
 )
 
 scene(
     id="p03", segment="认清 SDD 与 GSD",
     label="那么 GSD 是什么", title="那么 GSD 是什么？",
-    lead="GSD 是一套开源的 SDD 工作流实现，用来接手已有规范，把调查、规划、执行和验证串起来",
+    lead="把摸底代码、拆计划、写代码和验结果串成固定步骤的开源工作流工具",
     html=(
-        '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px">'
-        '<div class="p-box is-dashed" data-role="gate" data-reveal="0" style="padding:14px 18px">'
-        '<div class="p-head"><h3>它不是什么</h3><span class="p-tag" data-role="gate">别混淆</span></div>'
-        '<p>不是另一份产品需求，也不是用来替代 <code>docs/specs/</code> 的新规范</p></div>'
-        '<div class="p-join" data-reveal="1"><b>≠</b><span>角色边界</span></div>'
-        '<div class="p-box" data-role="tool" data-reveal="1" style="padding:14px 18px">'
-        '<div class="p-head"><h3>它是什么</h3><span class="p-tag" data-role="tool">社区实现</span></div>'
-        '<p>接手已有项目与规范，把调查、规划、执行和验证组织成固定阶段</p></div></div>'
-        '<div class="p-code" data-reveal="2" style="margin-top:12px">'
-        '<div class="p-code-head"><span>课程锁定版本（先审查再安装，不追 @latest）</span><span>MIT · Node.js &gt;= 24</span></div>'
-        f'<pre>{code_lines(("", f"repo:   open-gsd/gsd-core ({GSD_TAG})"), ("hl", f"commit: {GSD_SHA}"), ("", "note:   录制前须实机核验安装与派发，未实测前不宣称已走通"))}</pre></div>'
+        '<div class="ch6-keep-lit ch6-p01a-wrap" style="gap:5px">'
+        '<div class="ch6-two-flow">'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="gate" data-reveal="0" style="padding:6px 10px;gap:4px">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 1 步 · 先看痛点</span><span class="ch6-p01a-chap">纯靠人工盯</span></div>'
+        f'<div class="ch6-p01a-viz" style="display:flex;justify-content:center">{P03_SVG_PAIN}</div>'
+        '<h3>一个长窗口聊到底容易乱</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip">后面改规则、补测试，每次都要人从头盯</div>'
+        '<div class="ch6-p01a-chip is-gap">对话越积越长，AI 容易顾头不顾尾</div>'
+        '</div></div>'
+        '<div class="ch6-p01a-conn" data-reveal="1"><span>接套工具</span>' + p01a_arrow("p03a1", "#0F8A7A") + '</div>'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="tool" data-reveal="1" style="padding:6px 10px;gap:4px">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 2 步 · 再看 GSD</span><span class="ch6-p01a-chap">开源流水线</span></div>'
+        f'<div class="ch6-p01a-viz" style="display:flex;justify-content:center">{P03_SVG_GSD}</div>'
+        '<h3>把 SDD 做成现成的固定步骤</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-ok">开源社区的工作流工具，不是另一份新需求</div>'
+        '<div class="ch6-p01a-chip">按固定步骤拆活派单，帮主窗口减负</div>'
+        '</div></div></div>'
+        '<div class="p-code" data-reveal="2" style="font-size:16px;line-height:1.32">'
+        '<div class="p-code-head" style="padding:3px 12px;font-size:15px"><span>课程统一用固定版本（先看清权限再装，不追 @latest）</span><span>MIT · Node.js &gt;= 24</span></div>'
+        f'<pre style="padding:4px 12px">{code_lines(("", f"repo:   open-gsd/gsd-core ({GSD_TAG})   commit: {GSD_SHA}"), ("hl", "底线:   录制前须实机跑通安装与派发，未实测前不宣称已走通"))}</pre></div>'
+        '</div>'
     ),
-    steps=["它不是新需求", "它是社区工作流实现", "锁定版本，先看再装"],
+    steps=["先看纯靠人工盯长窗口的痛点", "再看 GSD 怎样串成固定步骤", "锁死固定版本 v1.24.0"],
     repro=repro([
-        ("在安装前先核对本机 Node.js 与 npm 版本（GSD 1.13.0 发布包要求 Node.js 24+、npm 10+）。", "node --version\nnpm --version"),
-        ("查看固定版本包信息与许可证声明，不使用浮动的 @latest。", "npm view @opengsd/gsd-core@1.13.0 version license engines"),
-        ("在 JSON Crack 课程副本根目录做本地安装示例；安装后需新开 Codex CLI 会话。正式实操留在 p06 演练。", "npx @opengsd/gsd-core@1.13.0 --codex --local"),
+        ("在安装前先核对本机 Node.js 与 npm 版本（GSD 1.24.0 发布包要求 Node.js 24+、npm 10+）。", "node --version\nnpm --version"),
+        ("查看固定版本包信息与许可证声明，不使用浮动的 @latest。", "npm view @opengsd/gsd-core@1.24.0 version license engines"),
+        ("在 JSON Crack 课程副本根目录做本地安装示例；安装后需新开 Codex CLI 会话。正式实操留在 p06 演练。", "npx @opengsd/gsd-core@1.24.0 --codex --local"),
     ], note="本折叠框仅供核对固定版本与环境门槛；本页只做概念定位，尚不执行安装。", label="参考命令：版本核对与本地安装"),
     refs=[
         ref(f"GSD Core {GSD_TAG} Release", f"{GSD_REPO}/releases/tag/{GSD_TAG}", "版本依据"),
@@ -118,46 +300,176 @@ scene(
     id="p03a", segment="认清 SDD 与 GSD", layout="evidence-scene",
     label="官方仓库怎么定位 GSD Core",
     title="官方仓库怎么定位 GSD Core？",
-    lead="打开固定提交下的官方 README，看它怎样定位自己、为什么拆给独立 subagent，以及每个阶段重复哪五步",
-    html=shot(
-        "external/github-gsd-core-overview.png",
-        "github.com · open-gsd/gsd-core · v1.13.0 README",
-        "GSD Core 官方 README 中 What is GSD Core 与 How it works 截图",
-        height=340,
-        note="五步循环 Discuss → Plan → Execute → Verify → Ship；课程固定锁在 v1.13.0，不追 @latest",
-        reveal=0,
-        note_reveal=1,
+    lead="左看官方 README 要解决什么毛病，右看五步循环怎么靠文档接力给主窗口减负",
+    html=(
+        '<div class="p03a-grid">'
+        '<div class="p03a-shot">'
+        + shot(
+            "external/github-gsd-core-overview.png",
+            "github.com · open-gsd/gsd-core · v1.24.0",
+            "GSD Core 官方 README 中 What is GSD Core 与 How it works 截图",
+            height=356,
+            reveal=0,
+        )
+        + '</div>'
+        '<div class="p03a-loop">'
+        + redrawn(
+            "gsd-workflow",
+            "gsd-five-step-loop-wide",
+            style="course",
+            max_height=308,
+            source="课程自绘：将 GSD Core 五步阶段循环拆解为两层闭环与文档接力防 context rot 机制",
+        )
+        + '</div>'
+        '</div>'
+        '<div class="p-bar is-light" data-reveal="2">课程锁死 <b>v1.24.0</b> 固定版本，不追 <code>@latest</code>；本章只借这套流程走一轮小改动</div>'
     ),
-    steps=["看官方定位与五步循环", "锁固定版本，不追 latest"],
+    steps=["看官方 README 定位与痛点", "看右图：五步循环与文档接力", "锁固定版本 v1.24.0，不追 latest"],
     refs=[
-        ref("GSD Core 固定提交 README", f"{GSD_REPO}/tree/{GSD_SHA}#what-is-gsd-core", "官方说明"),
+        ref("GSD Core 官方 README", f"{GSD_REPO}/tree/{GSD_SHA}#what-is-gsd-core", "官方说明"),
     ],
+)
+
+P04_SVG_SPECS = (
+    '<svg viewBox="0 0 300 62" role="img" aria-label="docs/specs 五份文档是当家宪法，连同已验过的 diff 功能一起接手">'
+    '<rect x="4" y="6" width="182" height="50" rx="7" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="95" y="25" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11.5" font-weight="700" fill="#11652F">docs/specs/ 五份文档</text>'
+    '<text x="95" y="46" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" fill="#11652F">当家“宪法” · 唯一需求依据</text>'
+    '<rect x="194" y="6" width="102" height="50" rx="7" fill="#FFFDF7" stroke="#15803D" stroke-width="1.4"/>'
+    '<text x="245" y="25" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11.5" font-weight="700" fill="#11652F">/diff 功能</text>'
+    '<text x="245" y="46" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" fill="#5B6573">第 5 章已验过</text>'
+    "</svg>"
+)
+
+P04_SVG_PLANNING = (
+    '<svg viewBox="0 0 300 62" role="img" aria-label=".planning 目录只记施工进度和步骤，不准越界替换原规范">'
+    '<rect x="4" y="5" width="292" height="27" rx="6" fill="#FFFDF7" stroke="#243042" stroke-width="1.4"/>'
+    '<text x="150" y="23" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#243042">.planning/ 只记施工进度和步骤</text>'
+    '<rect x="4" y="36" width="292" height="22" rx="6" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.4" stroke-dasharray="4 2"/>'
+    '<text x="150" y="51" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#A8350F">红线：不替代、不新增需求、不重拆旧功能</text>'
+    "</svg>"
 )
 
 scene(
     id="p04", segment="认清 SDD 与 GSD",
-    label="GSD 能接手什么，不能推翻什么",
-    title="GSD 能接手什么，不能推翻什么？",
-    lead="进场前先立住一条红线：框架用来接手已有规范和代码，不能另起一套规划覆盖已批准的文档",
+    label="GSD 是来代替，还是接收原有规范",
+    title="GSD 是来代替，还是接收原有规范？",
+    lead="先说清 SDD 与 GSD 冲不冲突，再定死原规范当家、工具跑腿的规矩",
     html=(
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch">'
-        '<div class="p-set is-solid" data-role="ok" data-reveal="0">'
-        '<h3>能接手的既有资产</h3>'
-        '<div class="p-items">'
-        '<div class="p-item is-picked"><code>docs/specs/</code> 已批准的五层规范<span class="p-mark">需求依据</span></div>'
-        '<div class="p-item">第 5 章已通过验收的 JSON Diff 实现</div>'
-        '<div class="p-item">本地可定位、可回看的提交检查点</div>'
+        '<div class="ch6-keep-lit ch6-p01a-wrap" style="gap:9px">'
+        '<div class="ch6-top-strip" data-reveal="0">'
+        '<div class="ch6-strip-left">'
+        '<span class="ch6-p01a-step">第 1 步 · 冲不冲突</span>'
+        '<span class="ch6-pill is-ctx">SDD：先定规矩的做法</span>'
+        '<span style="font-weight:700;color:#243042">+</span>'
+        '<span class="ch6-pill is-tool">GSD：拆活派单的工具</span>'
+        '<span class="ch6-pill is-ok">✓ 方向一致不冲突</span>'
+        '</div>'
+        '<div class="ch6-strip-right">'
+        '<span class="ch6-pill is-warn">! 但不立规矩直接进场会“抢活”</span>'
         '</div></div>'
-        '<div class="p-set" data-role="gate" data-reveal="1">'
-        '<h3>不能推翻的三条红线</h3>'
-        '<div class="p-items">'
-        '<div class="p-item is-wrong">另起一套规划，覆盖 <code>docs/specs/</code></div>'
-        '<div class="p-item is-wrong">把框架生成的流程文件当成新产品需求</div>'
-        '<div class="p-item is-wrong">把已完成的 JSON Diff 重列成全套新任务</div>'
-        '</div></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:12px">权威需求始终留在 <code>docs/specs/</code>；GSD 负责组织后续工作，无权改写既有依据</div>'
+        '<div class="ch6-handoff-grid">'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="ok" data-reveal="1">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 2 步 · 谁当家</span><span class="ch6-p01a-chap">唯一需求依据</span></div>'
+        f'<div class="ch6-p01a-viz">{P04_SVG_SPECS}</div>'
+        '<h3>原规范和已做完的代码继续算数</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-ok"><code>docs/specs/</code> 五份文档仍是唯一需求依据</div>'
+        '<div class="ch6-p01a-chip is-ok">改规则只往原文档追加，不推倒重写</div>'
+        '<div class="ch6-p01a-chip">连同已验过的 JSON Diff 与提交检查点一起接手</div>'
+        '</div></div>'
+        '<div class="ch6-gate-mid">'
+        '<div class="ch6-gate-badge is-allow" data-reveal="1"><b>单向接收 →</b><span>读入原规范</span></div>'
+        '<div class="ch6-gate-badge is-block" data-reveal="2"><b>✕ 严禁代替</b><span>不准反向覆盖</span></div>'
+        '</div>'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="gate" data-reveal="2">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 3 步 · 谁跑腿</span><span class="ch6-p01a-chap">三条红线</span></div>'
+        f'<div class="ch6-p01a-viz">{P04_SVG_PLANNING}</div>'
+        '<h3>工具目录只记进度，三条红线不碰</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-stop">不准另编一套规划，替掉 <code>docs/specs/</code></div>'
+        '<div class="ch6-p01a-chip is-stop">不准把工具生成的流程文件当成新需求</div>'
+        '<div class="ch6-p01a-chip is-stop">不准把已做完的 JSON Diff 重列成新任务</div>'
+        '</div></div></div></div>'
     ),
-    steps=["能接手的既有资产", "不能推翻的三条红线", "权威需求留在 docs/specs/"],
+    steps=["第 1 步：底层不冲突，但半途进场要防抢活", "第 2 步：单向接收 docs/specs/ 与现有代码", "第 3 步：.planning/ 只记进度，严守三条红线"],
+)
+
+P04A_SVG_LABOR = (
+    '<svg viewBox="0 0 300 50" role="img" aria-label="GSD 替你派子窗口摸底、自动建档排版、换新窗口执行">'
+    "<defs>"
+    '<marker id="ch6-p04a-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F8A7A"/></marker>'
+    "</defs>"
+    '<rect x="4" y="4" width="84" height="42" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.4"/>'
+    '<text x="46" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#0B6B5F">1 子窗口</text>'
+    '<text x="46" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#0B6B5F">摸底老代码</text>'
+    '<path d="M 90 25 L 103 25" fill="none" stroke="#0F8A7A" stroke-width="1.7" marker-end="url(#ch6-p04a-m1)"/>'
+    '<rect x="107" y="4" width="84" height="42" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.4"/>'
+    '<text x="149" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#0B6B5F">2 自动建</text>'
+    '<text x="149" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#0B6B5F">排版与目录</text>'
+    '<path d="M 193 25 L 206 25" fill="none" stroke="#0F8A7A" stroke-width="1.7" marker-end="url(#ch6-p04a-m1)"/>'
+    '<rect x="210" y="4" width="86" height="42" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="253" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#11652F">3 换新窗</text>'
+    '<text x="253" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#11652F">防聊糊涂</text>'
+    "</svg>"
+)
+
+P04A_SVG_BRAIN = (
+    '<svg viewBox="0 0 300 50" role="img" aria-label="人必须亲自聊死边界、划定禁区和定反例验收">'
+    '<rect x="4" y="4" width="90" height="42" rx="6" fill="#E8EAEE" stroke="#243042" stroke-width="1.5"/>'
+    '<text x="49" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#243042">1 聊边界</text>'
+    '<text x="49" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#5B6573">报错怎么弹</text>'
+    '<rect x="105" y="4" width="90" height="42" rx="6" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.5" stroke-dasharray="3 2"/>'
+    '<text x="150" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#A8350F">2 划禁区</text>'
+    '<text x="150" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#A8350F">哪些不准改</text>'
+    '<rect x="206" y="4" width="90" height="42" rx="6" fill="#E8EAEE" stroke="#243042" stroke-width="1.5"/>'
+    '<text x="251" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#243042">3 定反例</text>'
+    '<text x="251" y="39" text-anchor="middle" style="font-family:var(--p-body)" font-size="10" fill="#5B6573">亲自来验收</text>'
+    "</svg>"
+)
+
+scene(
+    id="p04a", segment="认清 SDD 与 GSD",
+    label="新项目直接上 GSD，还用聊规范吗",
+    title="新项目直接上 GSD，还用聊规范吗？",
+    lead="大项目可以直接用 GSD 省掉建档体力活，但一步步聊清边界的脑力活省不掉",
+    html=(
+        '<div class="ch6-keep-lit ch6-p01a-wrap" style="gap:6px">'
+        '<div class="ch6-top-strip" data-reveal="0" style="padding:5px 12px">'
+        '<div class="ch6-strip-left">'
+        '<span class="ch6-p01a-step">第 1 步 · 看活大小</span>'
+        '<span class="ch6-pill is-ok">✓ 中大型新项目 / 陌生老仓库：可直接用 GSD 起手</span>'
+        '</div>'
+        '<div class="ch6-strip-right">'
+        '<span class="ch6-pill is-ctx">○ 改几行的小活：直接说清要求更快</span>'
+        '</div></div>'
+        '<div class="ch6-handoff-grid">'
+        '<div class="ch6-p01a-card ch6-compact-card" data-role="tool" data-reveal="1" style="padding:7px 11px;gap:5px">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 2 步 · 能省掉的</span><span class="ch6-p01a-chap">机器干体力活</span></div>'
+        f'<div class="ch6-p01a-viz">{P04A_SVG_LABOR}</div>'
+        '<h3>摸底、排版、切窗口交给 GSD</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-ok">派子窗口把陌生代码库先摸个底</div>'
+        '<div class="ch6-p01a-chip is-ok">按现成目录排版建档，不用手建五个文件</div>'
+        '<div class="ch6-p01a-chip is-ok">每步换干净窗口派活，防长对话变糊涂</div>'
+        '</div></div>'
+        '<div class="ch6-gate-mid" data-reveal="2">'
+        '<div class="ch6-gate-badge is-neq"><span>省体力</span><strong>≠</strong><span>省拍板</span></div>'
+        '</div>'
+        '<div class="ch6-p01a-card ch6-compact-card is-now" data-role="us" data-reveal="2" style="padding:7px 11px;gap:5px">'
+        '<div class="ch6-p01a-top"><span class="ch6-p01a-step">第 3 步 · 省不掉的</span><span class="ch6-p01a-chap">人干脑力活</span></div>'
+        f'<div class="ch6-p01a-viz">{P04A_SVG_BRAIN}</div>'
+        '<h3>一步步聊透规矩、亲自拍板省不掉</h3>'
+        '<div class="ch6-p01a-chips">'
+        '<div class="ch6-p01a-chip is-gap">一步步聊死业务边界（比如报错怎么提示）</div>'
+        '<div class="ch6-p01a-chip is-gap">拍板什么不做、哪些老文件一行不准碰</div>'
+        '<div class="ch6-p01a-chip is-gap">亲自定验收例子，守住每道人工检查关</div>'
+        '</div></div></div>'
+        '<div class="p-bar ch6-p01a-bar" data-reveal="2" style="padding:6px 14px;font-size:18px">第 4 章练的本事就是方向盘：<b>不聊透规矩就一路回车</b>，GSD 只会更快地写出工整却跑偏的代码</div>'
+        '</div>'
+    ),
+    steps=["第 1 步：看项目大小决定上不上 GSD", "第 2 步：GSD 能替你省掉哪些体力活", "第 3 步：聊透边界的脑力活半步省不掉"],
 )
 
 
@@ -168,7 +480,7 @@ scene(
     title="第一次上手，先看什么、不做什么？",
     lead="动手前先核对四项前置条件，这节只做只读摸底，不改规范也不改生产代码",
     html=(
-        '<div class="p-bar is-light" data-reveal="0" style="font-size:20px">上手前四项检查点：<b>v1.13.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div>'
+        '<div class="p-bar is-light" data-reveal="0" style="font-size:20px">上手前四项检查点：<b>v1.24.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div>'
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px">'
         '<div class="p-box" data-role="tool" data-reveal="1" style="padding:16px 20px">'
         '<div class="p-head"><h3>本节只做（只读摸底）</h3><span class="p-tag" data-role="tool">6.1 范围</span></div>'
@@ -196,7 +508,7 @@ scene(
         "gsd-mapper-roles",
         style="course",
         max_height=306,
-        source="据 open-gsd/gsd-core v1.13.0 固定提交 codebase mapper 分区设计与 OpenAI Codex Subagents 文档绘制；Brooks/Conway 为协作成本类比",
+        source="据 open-gsd/gsd-core v1.24.0 固定提交 codebase mapper 分区设计与 OpenAI Codex Subagents 文档绘制；Brooks/Conway 为协作成本类比",
     ),
     steps=["左侧源码只读与规范禁改", "四个角色分区写七份文档", "主 Agent 与人抽查把关"],
     refs=[

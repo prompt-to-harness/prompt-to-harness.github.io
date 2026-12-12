@@ -113,8 +113,8 @@ window.lesson = {
         {
           "kind": "live",
           "group": "框架源码",
-          "text": "GSD Core v1.13.0 固定源码",
-          "url": "https://github.com/open-gsd/gsd-core/tree/b5b9814f033b6d32810562fd4068e1f107da29ec"
+          "text": "GSD Core v1.24.0 固定源码",
+          "url": "https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960"
         }
       ],
       "teaching": [],

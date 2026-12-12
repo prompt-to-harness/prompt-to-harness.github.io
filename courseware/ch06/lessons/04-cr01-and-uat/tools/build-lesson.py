@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from lessonkit import NARROW, Lesson, redrawn, ref, shot  # noqa: E402
 
-GSD_COMMIT = "b5b9814f033b6d32810562fd4068e1f107da29ec"
+GSD_COMMIT = "9302bb79b05978f2f061cbaf0cfe4e9929dac960"
 
 lesson = Lesson(
     __file__, "6.4", "用核验过的流程完成 CR-01 与人工验收",

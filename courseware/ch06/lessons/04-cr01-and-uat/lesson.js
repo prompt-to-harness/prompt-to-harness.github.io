@@ -51,7 +51,7 @@ window.lesson = {
           "kind": "live",
           "group": "框架参考",
           "text": "GSD Core 固定提交：仓库与阶段执行说明",
-          "url": "https://github.com/open-gsd/gsd-core/tree/b5b9814f033b6d32810562fd4068e1f107da29ec"
+          "url": "https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960"
         }
       ],
       "teaching": [],
