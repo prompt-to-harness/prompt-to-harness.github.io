@@ -9,7 +9,7 @@ window.lesson = {
       "segment": "成品预览",
       "title": "检索助手的回答和依据",
       "lead": "成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。",
-      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">运行记录保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\" data-r5-preview>打开本地成品网页 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">回放这次检索（旧快照）↗</a></div><p role=\"status\" data-r5-status hidden></p></div>",
+      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote data-quote=\"录制时的原始请求\" class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">运行记录保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\" data-r5-preview>打开本地成品网页 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">回放这次检索（旧快照）↗</a></div><p role=\"status\" data-r5-status hidden></p></div>",
       "steps": [
         "最终成品预览"
       ],

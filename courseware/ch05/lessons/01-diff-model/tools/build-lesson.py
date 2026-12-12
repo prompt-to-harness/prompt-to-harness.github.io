@@ -136,14 +136,149 @@ scene(
         "第 4 章已交卷",
         "写好的五层规范和 20 组例子",
         "<code>docs/specs/</code> 和 <code>fixtures/</code> 都进了仓库，业务代码还没动",
-        "5.1 做完留下",
+        "第 5 章要做什么",
         [
-            "纯算数据的差异函数，外加一个不带 React 的入口",
-            "零依赖脚本 <code>check-diff.ts</code> 跑通 <b>13 组</b>标准答案",
-            "共享包 <code>lint / build</code> 全绿和改动记录",
+            "按第 4 章拆好的 4 个任务，从算差异一路做到网页版 <b>JSON Diff</b> 能用",
+            "顺手练会几件核心本事：划清范围、防 AI 跑偏、跑偏救场和做准 <b>AI Review</b>",
+            "把全部验收案例和老页面测过关，最后带走几个写代码卡住时的顺手招数",
         ],
     ),
-    steps=["本章位置", "第 4 章已交卷", "本节要留下"],
+    steps=["本章位置", "第 4 章已交卷", "第 5 章要做什么"],
+)
+
+P01A_VIZ_1 = (
+    '<svg viewBox="0 0 216 64" role="img" aria-label="两份 JSON 经过比较算出新增、删除和改动数量">'
+    "<defs>"
+    '<marker id="ch5-p01a-v1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#243042"/></marker>'
+    "</defs>"
+    '<rect x="6" y="7" width="48" height="22" rx="5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.5"/>'
+    '<text x="30" y="22" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11.5" font-weight="700" fill="#243042">{A}</text>'
+    '<rect x="6" y="35" width="48" height="22" rx="5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.5"/>'
+    '<text x="30" y="50" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11.5" font-weight="700" fill="#243042">{B}</text>'
+    '<path d="M 59 32 L 84 32" fill="none" stroke="#243042" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ch5-p01a-v1)"/>'
+    '<rect x="92" y="16" width="36" height="32" rx="7" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="110" y="37" text-anchor="middle" style="font-family:var(--p-mono)" font-size="12.5" font-weight="700" fill="#11652F">+1</text>'
+    '<rect x="133" y="16" width="36" height="32" rx="7" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.5"/>'
+    '<text x="151" y="37" text-anchor="middle" style="font-family:var(--p-mono)" font-size="12.5" font-weight="700" fill="#A8350F">−1</text>'
+    '<rect x="174" y="16" width="36" height="32" rx="7" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.5"/>'
+    '<text x="192" y="37" text-anchor="middle" style="font-family:var(--p-mono)" font-size="12.5" font-weight="700" fill="#0B6B5F">~1</text>'
+    "</svg>"
+)
+
+P01A_VIZ_2 = (
+    '<svg viewBox="0 0 216 64" role="img" aria-label="合并树保留新增、改动和删掉的节点">'
+    '<line x1="108" y1="25" x2="38" y2="37" stroke="#15803D" stroke-width="1.6"/>'
+    '<line x1="108" y1="25" x2="108" y2="37" stroke="#0F8A7A" stroke-width="1.6"/>'
+    '<line x1="108" y1="25" x2="178" y2="37" stroke="#D9481C" stroke-width="1.6" stroke-dasharray="3 2"/>'
+    '<rect x="76" y="5" width="64" height="20" rx="5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.5"/>'
+    '<text x="108" y="19" text-anchor="middle" style="font-family:var(--p-mono)" font-size="11.5" font-weight="700" fill="#243042">user</text>'
+    '<rect x="10" y="37" width="56" height="22" rx="6" fill="#E3F2E6" stroke="#15803D" stroke-width="1.5"/>'
+    '<text x="38" y="52" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#11652F">+ 新增</text>'
+    '<rect x="80" y="37" width="56" height="22" rx="6" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.5"/>'
+    '<text x="108" y="52" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#0B6B5F">~ 改动</text>'
+    '<rect x="150" y="37" width="56" height="22" rx="6" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.5" stroke-dasharray="4 2"/>'
+    '<text x="178" y="52" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#A8350F">− 删掉</text>'
+    "</svg>"
+)
+
+P01A_VIZ_3 = (
+    '<svg viewBox="0 0 216 64" role="img" aria-label="双输入页面带出错侧提示与合并图展示区">'
+    "<defs>"
+    '<marker id="ch5-p01a-v3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+    '<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F8A7A"/></marker>'
+    "</defs>"
+    '<rect x="6" y="4" width="204" height="56" rx="7" fill="#FFFDF7" stroke="#0F8A7A" stroke-width="1.6"/>'
+    '<rect x="6" y="4" width="204" height="16" rx="6" fill="#E0F3EF"/>'
+    '<text x="26" y="15" text-anchor="middle" style="font-family:var(--p-mono)" font-size="10.5" font-weight="700" fill="#0B6B5F">/diff</text>'
+    '<rect x="12" y="25" width="54" height="29" rx="5" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.4"/>'
+    '<text x="39" y="43" text-anchor="middle" style="font-family:var(--p-mono)" font-size="10.5" font-weight="700" fill="#243042">Before</text>'
+    '<rect x="72" y="25" width="54" height="29" rx="5" fill="#FCE6DD" stroke="#D9481C" stroke-width="1.4"/>'
+    '<text x="99" y="43" text-anchor="middle" style="font-family:var(--p-mono)" font-size="10.5" font-weight="700" fill="#A8350F">After</text>'
+    '<circle cx="125" cy="25" r="7" fill="#D9481C"/>'
+    '<text x="125" y="28.5" text-anchor="middle" style="font-family:var(--p-mono)" font-size="10" font-weight="700" fill="#fff">!</text>'
+    '<path d="M 134 39 L 154 39" fill="none" stroke="#0F8A7A" stroke-width="2" stroke-linecap="round" marker-end="url(#ch5-p01a-v3)"/>'
+    '<rect x="160" y="25" width="44" height="29" rx="5" fill="#E0F3EF" stroke="#0F8A7A" stroke-width="1.4"/>'
+    '<text x="182" y="43" text-anchor="middle" style="font-family:var(--p-body)" font-size="11.5" font-weight="700" fill="#0B6B5F">结果图</text>'
+    "</svg>"
+)
+
+P01A_VIZ_4 = (
+    '<svg viewBox="0 0 216 64" role="img" aria-label="差异总数、只看变化开关与全套验收通过">'
+    '<rect x="8" y="5" width="200" height="24" rx="6" fill="#F2EDE1" stroke="#9C8B66" stroke-width="1.4"/>'
+    '<text x="42" y="21" text-anchor="middle" style="font-family:var(--p-body)" font-size="12" font-weight="700" fill="#243042">3 处</text>'
+    '<rect x="98" y="8" width="102" height="18" rx="9" fill="#FFFDF7" stroke="#15803D" stroke-width="1.4"/>'
+    '<text x="149" y="20.5" text-anchor="middle" style="font-family:var(--p-body)" font-size="11" font-weight="700" fill="#11652F">只看变化</text>'
+    '<rect x="28" y="35" width="160" height="24" rx="12" fill="#E3F2E6" stroke="#15803D" stroke-width="1.6"/>'
+    '<text x="108" y="51" text-anchor="middle" style="font-family:var(--p-body)" font-size="12.5" font-weight="700" fill="#11652F">✓ 全套验过</text>'
+    "</svg>"
+)
+
+scene(
+    id="p01a",
+    segment="开篇",
+    label="先回顾一下：第 4 章留下的 4 个任务",
+    title="先回顾一下：第 4 章留下的 4 个任务",
+    lead="第 4 章把 JSON Diff 拆成了 4 步，5.1 到 5.4 就照着这个顺序一步步做完",
+    html=(
+        '<div class="ch5-keep-lit ch5-p01a-wrap">'
+        '<div class="ch5-p01a-phases">'
+        '<div class="ch5-p01a-phase" data-role="us" data-reveal="0">'
+        '<span class="ch5-p01a-phase-dot">前半段</span>'
+        "<span>先打好底层 · 只动共享包</span>"
+        "</div>"
+        '<div class="ch5-p01a-conn" data-reveal="1" aria-hidden="true">'
+        + flow_arrow_svg("p01a-top", "#0F8A7A", "0.08s", width=28)
+        + "</div>"
+        '<div class="ch5-p01a-phase" data-role="tool" data-reveal="1">'
+        '<span class="ch5-p01a-phase-dot">后半段</span>'
+        "<span>再接上网页 · 做出能用的页面</span>"
+        "</div></div>"
+        '<div class="ch5-p01a-flow">'
+        '<div class="ch5-p01a-card is-now" data-role="us" data-reveal="0">'
+        '<div class="ch5-p01a-top"><span class="ch5-p01a-sec">5.1</span><span class="ch5-p01a-task">TASK-01</span></div>'
+        f'<div class="ch5-p01a-viz">{P01A_VIZ_1}</div>'
+        "<h3>先把区别算清楚</h3>"
+        "<p>不碰页面，先把两份 JSON 哪里加、删、改了算准确</p>"
+        '<div class="ch5-p01a-out">本节先做 · 跑脚本验对</div>'
+        "</div>"
+        '<div class="ch5-p01a-conn" data-reveal="0">'
+        "<span>算对了</span>"
+        + flow_arrow_svg("p01a-a1", "#243042", "0.12s", width=30)
+        + "</div>"
+        '<div class="ch5-p01a-card" data-role="ctx" data-reveal="0">'
+        '<div class="ch5-p01a-top"><span class="ch5-p01a-sec">5.2</span><span class="ch5-p01a-task">TASK-02</span></div>'
+        f'<div class="ch5-p01a-viz">{P01A_VIZ_2}</div>'
+        "<h3>再画进一张图里</h3>"
+        "<p>拿算好的结果画合并图，删掉的也留着，太大就不画</p>"
+        '<div class="ch5-p01a-out">接第 1 步 · 画图组件</div>'
+        "</div>"
+        '<div class="ch5-p01a-conn" data-reveal="1">'
+        "<span>画通了</span>"
+        + flow_arrow_svg("p01a-a2", "#0F8A7A", "0.08s", width=30)
+        + "</div>"
+        '<div class="ch5-p01a-card" data-role="tool" data-reveal="1">'
+        '<div class="ch5-p01a-top"><span class="ch5-p01a-sec">5.3</span><span class="ch5-p01a-task">TASK-03</span></div>'
+        f'<div class="ch5-p01a-viz">{P01A_VIZ_3}</div>'
+        "<h3>做双输入新页面</h3>"
+        "<p>新开 <code>/diff</code> 贴两份 JSON，写错指明哪边错，旧图不丢</p>"
+        '<div class="ch5-p01a-out">接前 2 步 · 网页能用</div>'
+        "</div>"
+        '<div class="ch5-p01a-conn" data-reveal="1">'
+        "<span>接稳了</span>"
+        + flow_arrow_svg("p01a-a3", "#15803D", "0.22s", width=30)
+        + "</div>"
+        '<div class="ch5-p01a-card" data-role="ok" data-reveal="1">'
+        '<div class="ch5-p01a-top"><span class="ch5-p01a-sec">5.4</span><span class="ch5-p01a-task">TASK-04</span></div>'
+        f'<div class="ch5-p01a-viz">{P01A_VIZ_4}</div>'
+        "<h3>补细节再整体验收</h3>"
+        "<p>补齐总数、只看变化和文字标记，全套案例和老页面过一遍</p>"
+        '<div class="ch5-p01a-out">最后收尾 · 整体验收</div>'
+        "</div></div>"
+        '<div class="p-bar ch5-p01a-bar" data-reveal="2"><b>按顺序来：</b>前一步做完验过，下一步直接接着用；原有单份 JSON 老页面全程不动，<b>5.1 先从 TASK-01 动手</b></div>'
+        "</div>"
+    ),
+    steps=["先打底层：5.1 算清楚、5.2 画成图", "再接网页：5.3 双输入、5.4 补细节验收", "按顺序推进，5.1 先做 TASK-01"],
 )
 
 

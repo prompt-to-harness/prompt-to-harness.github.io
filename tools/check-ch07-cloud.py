@@ -2,7 +2,11 @@
 """Check chapter 7 from the course index in a source or Pages preview."""
 import argparse
 import json
+import re
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from urllib.parse import parse_qs, urldefrag, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -12,6 +16,11 @@ from ch07_presentation import load_chapter, scene_id
 BOARD = "courseware/ch07/"
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / BOARD / "slides/l7-4/material-links.json"
+
+
+class StaticFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
 
 
 def open_page(page, url):
@@ -59,11 +68,12 @@ def play_chapter(context, page, board, published):
         # The final Harness overlay updates its own full-size link on every reveal.
         for step in range(max(1, len(source['steps']))):
             expect(page.locator('#page-badge')).to_have_text(f'P07-{number:02d}-{step+1:02d}')
-            found = active.locator('a[href]').evaluate_all("""anchors => anchors
+            found = active.locator('a[href]').evaluate_all(r"""anchors => anchors
               .filter(a => !a.getAttribute('href').startsWith('#'))
-              .map(a => new URL(a.getAttribute('href'), location.href).href)""")
-            for url in found:
-                targets.setdefault(url, page.url)
+              .map(a => [new URL(a.getAttribute('href'), location.href).href,
+                         a.textContent.trim().replace(/\s+/g, ' ')])""")
+            for url, label in found:
+                targets.setdefault(url, (page.url, label))
             page.keyboard.press('ArrowRight')
             count += 1
     assert urlsplit(page.url).fragment == pairs[-1][0]
@@ -77,7 +87,7 @@ def play_chapter(context, page, board, published):
         else:
             route.continue_()
     context.route('**/*', isolate_remote)
-    for url, stop in targets.items():
+    for url, (stop, _) in targets.items():
         target = urlsplit(url)
         assert target.scheme in {'http', 'https'} and target.port != 8863, url
         open_page(page, stop)
@@ -144,6 +154,7 @@ def play_chapter(context, page, board, published):
     expect(opened.value.locator('#stage')).to_have_attribute('data-step-id', 'eval-loop')
     opened.value.close()
     print(f'{len(pairs)} pages, {count} reveal states and {len(targets)} distinct PPT material routes passed.')
+    return targets
 
 
 def check_course_index(page, board, published):
@@ -171,18 +182,39 @@ def check_course_index(page, board, published):
                       "slides/l7-4/index.html?mode=slides&step=2#panalysis"):
             page.goto(urljoin(old, route))
             page.wait_for_url(board + "index.html?mode=slides&step=2#P4-panalysis")
-            expect(page.locator("#page-badge")).to_have_text("P07-22-03")
+            expect(page.locator("#page-badge")).to_have_text("P07-25-03")
         page.goto(urljoin(old, "speaker.html#P5"))
         page.wait_for_url(board + "speaker.html#P5")
         expect(page.locator("article #P5")).to_be_attached()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("origin", help="Static HTTP server at the root of a checkout or site build")
-    parser.add_argument("--published", action="store_true", help="Check the public Pages output")
-    args = parser.parse_args()
-    board = urljoin(args.origin.rstrip("/") + "/", BOARD)
+def check_narration(context, page, board):
+    open_page(page, urljoin(board, 'speaker.html'))
+    expect(page.locator('article #P5')).to_be_attached()
+    anchors = page.locator('article a[href]').evaluate_all(r"""anchors => anchors.map(a => ({
+        url: new URL(a.getAttribute('href'), location.href).href,
+        label: a.textContent.trim().replace(/\s+/g, ' '),
+        stop: a.closest('[id]')?.id || ''
+    }))""")
+    targets = {a['url']: a for a in anchors}
+    local = {urldefrag(a['url']).url for a in anchors
+             if urlsplit(a['url']).netloc == urlsplit(board).netloc}
+    for url in sorted(local):
+        response = context.request.get(url)
+        assert response.ok, (url, response.status)
+    for url in sorted(targets):
+        if not url.startswith(board + 'index.html?mode=slides'):
+            continue
+        open_page(page, url)
+        expect(page.locator('.scene:not([hidden])')).to_have_id(urlsplit(url).fragment)
+        step = int(parse_qs(urlsplit(url).query).get('step', ['0'])[0])
+        expect(page.locator('#page-badge')).to_have_text(re.compile(rf'^P07-\d{{2}}-{step+1:02d}$'))
+    print(f'{len(targets)} distinct narration routes, {len(local)} local documents checked.')
+    return targets
+
+
+def check(origin, published):
+    board = urljoin(origin.rstrip("/") + "/", BOARD)
     registry = json.loads(REGISTRY.read_text())["links"]
     case = "#case=p3-20261104-task&event=24&tab=output"
     resolved = set()
@@ -191,8 +223,9 @@ def main():
         context = browser.new_context(viewport={"width": 1440, "height": 900})
         page = context.new_page()
         page.set_default_timeout(10000)
-        check_course_index(page, board, args.published)
-        play_chapter(context, page, board, args.published)
+        check_course_index(page, board, published)
+        ppt = play_chapter(context, page, board, published)
+        narration = {} if published else check_narration(context, page, board)
         open_page(page, urljoin(board, "slides/l7-3/materials/practice-replay.html" + case))
         page.wait_for_url(lambda url: "/replays/" in url)
         expect(page.locator("#course-case")).to_have_value("p3-20261104-task")
@@ -239,6 +272,27 @@ def main():
         browser.close()
     assert resolved, "The branch projection has no registered replay routes"
     print(f"Course index entries, {len(resolved)} replay routes and seven canvas destinations passed.")
+    return ppt, narration
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("origin", nargs="?", help="Static HTTP server at the root of a checkout or site build")
+    parser.add_argument("--published", action="store_true", help="Check the public Pages output")
+    parser.add_argument("--inventory", type=Path, help="Write the observed PPT and narration link list as JSON")
+    args = parser.parse_args()
+    if args.origin:
+        ppt, narration = check(args.origin, args.published)
+    else:
+        root = ROOT / '_site' if args.published else ROOT
+        with ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticFiles, directory=str(root))) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                ppt, narration = check(f'http://127.0.0.1:{server.server_port}', args.published)
+            finally:
+                server.shutdown()
+    if args.inventory:
+        args.inventory.write_text(json.dumps({'ppt': ppt, 'narration': narration}, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == "__main__":

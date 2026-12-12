@@ -1,6 +1,6 @@
 # 第七课讨论稿：Workflow，用固定流程让模型答得更准
 
-> 2026-12-09 重构 7.3 规划（人与 Coding Agent 合作迭代 5 模块）；2026-12-07 更新 7.2 讲述顺序。本文是第七课的内容设计稿，逐段操作、口播及材料见[讲述页](proposals/harness-board/speaker.html)。
+> 2026-12-09 重构 7.3 规划（人与 Coding Agent 合作迭代 5 模块）；2026-12-07 更新 7.2 讲述顺序。本文是第七课的内容设计稿，逐段操作、口播及材料见[讲述页](../../courseware/ch07/speaker.html)。
 
 ## 当前主线与范围
 
@@ -103,16 +103,16 @@
 
 | 序号与环节 | 画面与动作 | 具体讲清楚什么 | 任务取段与讲解重点 |
 | --- | --- | --- | --- |
-| P1-1 这三课讲 Harness | [本段讲述及操作](proposals/harness-board/speaker.html#P1-1) | 用前课Codex请求建立三课共同主题。 |  |
-| P1-2 什么是 Harness | [本段讲述及操作](proposals/harness-board/speaker.html#P1-2) | 解释Harness及信息、能力、检查和停止四个设计问题。 |  |
-| P2-1 我们要做什么产品 | [本段讲述及操作](proposals/harness-board/speaker.html#P2-1) | 明确用户需求、检索输入与应交付的结果。 |  |
-| P1-3 第 7、8 课：同一个产品，两种做法 | [本段讲述及操作](proposals/harness-board/speaker.html#P1-3) | 区分代码与模型的决定权，用同一产品比较workflow与agent。 |  |
-| P2-2 真实的机器人数据长什么样 | [本段讲述及操作](proposals/harness-board/speaker.html#P2-2) | 阅读真实数据，理解数据集、录制、时刻、元数据与任务描述。 |  |
-| P2-3 检索库收的是说明，产品就在说明里找 | [SQLite 表格讲述](proposals/harness-board/speaker.html#P1-pdatabase) · [检索条件讲述](proposals/harness-board/speaker.html#P2-3) | 用刚才的叠毛巾数据集读三张表。同一个数据集 ID 对应一行说明、三行摄像头记录和一行任务原文。回到开场请求，把型号、帧率和手腕摄像头对应到可查字段。 | 表格用课程 SQLite 的真实列和记录节选。理解每张表的一行代表什么、怎样按 ID 对上即可。 |
+| P1-1 这三课讲 Harness | [本段讲述及操作](../../courseware/ch07/speaker.html#P1-1) | 用前课Codex请求建立三课共同主题。 |  |
+| P1-2 什么是 Harness | [本段讲述及操作](../../courseware/ch07/speaker.html#P1-2) | 解释Harness及信息、能力、检查和停止四个设计问题。 |  |
+| P2-1 我们要做什么产品 | [本段讲述及操作](../../courseware/ch07/speaker.html#P2-1) | 明确用户需求、检索输入与应交付的结果。 |  |
+| P1-3 第 7、8 课：同一个产品，两种做法 | [本段讲述及操作](../../courseware/ch07/speaker.html#P1-3) | 区分代码与模型的决定权，用同一产品比较workflow与agent。 |  |
+| P2-2 真实的机器人数据长什么样 | [本段讲述及操作](../../courseware/ch07/speaker.html#P2-2) | 阅读真实数据，理解数据集、录制、时刻、元数据与任务描述。 |  |
+| P2-3 检索库收的是说明，产品就在说明里找 | [SQLite 表格讲述](../../courseware/ch07/speaker.html#P1-pdatabase) · [检索条件讲述](../../courseware/ch07/speaker.html#P2-3) | 用刚才的叠毛巾数据集读三张表。同一个数据集 ID 对应一行说明、三行摄像头记录和一行任务原文。回到开场请求，把型号、帧率和手腕摄像头对应到可查字段。 | 表格用课程 SQLite 的真实列和记录节选。理解每张表的一行代表什么、怎样按 ID 对上即可。 |
 
 **当前画面与材料：**六页连续 PPT：Codex 与 Harness、产品需求、两种做法、真实数据白板、SQLite 三张表、条件与可查字段。（原第9课关系页已迁至第9课第1节 l9-1 开场。）
 
-[完整讲述页](proposals/harness-board/speaker.html#P1) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P1-p01)
+[完整讲述页](../../courseware/ch07/speaker.html#P1) · [本段首张 PPT](../../courseware/ch07/index.html?mode=slides#P1-p01)
 
 材料沿用请求带、产品输入输出图、决定权轴和真实数据白板。叠毛巾的三路摄像头与二十六维仅限该实例。`pdata` 第 8 步交代课程将元数据、摄像头信息和任务描述整理为现成的 SQLite，保留作者原写法。下一页 `pdatabase` 接着读同一例子的真实行，按 `datasets.id` 与 `cameras.dataset_id`、`tasks.dataset_id` 对应。最后 `pfind` 用开场请求说明字段怎么用，十四份为学员快照上固定 SQL 的参考结果。7.2 从这份数据库起步，讲运行时怎样选择与传递资料。
 
@@ -141,7 +141,7 @@
 | 实现与初版验收 | 连续画布第 12–15 镜（回到主架构图看单测闭环，并分镜点亮三道典型题各自路径） | 用 SQL 权限与共用纠错次数的确定性单测验证单模块闭环，再接真实模型在主架构图上依次点亮下载量前三、叠毛巾与 30 fps、下载量前五与缺失大小字段各自涉及的环节（未涉及环节置灰），确认第一版与 SPEC 及理解一致。 |
 | 定方案与做第一版的实操经验 | `psummary` | 归纳审 SPEC 时要查的产品边界、分工、上下文、交接和失败出口，以及做到什么程度可开始实现。回看排名回放中值得核查的解释，接到 7.3 的批量评测。 |
 
-[完整讲述页](proposals/harness-board/speaker.html#P3) · [PPT](proposals/harness-board/slides/index.html?mode=slides#P3-ppreview) · [录制画面定位](proposals/harness-board/slides/l7-3/PPT-LOCATIONS.md)
+[完整讲述页](../../courseware/ch07/speaker.html#P3) · [PPT](../../courseware/ch07/index.html?mode=slides#P3-ppreview) · [录制画面定位](../../courseware/ch07/slides/l7-3/PPT-LOCATIONS.md)
 
 <details>
 <summary>12 月 3 日的讲解方案、Inspect 停留点与证据备查</summary>
@@ -159,7 +159,7 @@
 
 **输出约定的讲法。** 先用典型请求检查结果能否表达下游要用的信息，再定字段、取值范围和无法提取时的表示，由代码校验。把格式合法、用户条件完整、字段值有真实依据分开检查。现有完整工程仍校验输出形状，排名细节保留在 `interpretation`，在 SQL 上核对。 本课程相关调研 · [结构化输出的输入边界与常见错误](https://developers.openai.com/api/docs/guides/structured-outputs#tips-and-best-practices)
 
-[早期课堂设计稿](proposals/harness-board/slides/l7-3/materials/spec.html)
+[早期课堂设计稿](../../courseware/ch07/slides/l7-3/materials/spec.html)
 
 ### 典型 Query 的已核验材料与讲解取舍（2026-12-03）
 
@@ -179,7 +179,7 @@
 | 下载量前三（完整版补充材料） | 11 月 4 日演练的 `rank`。从排名目标切到 `prepare_skipped`，再看只读排序的三条结果。独立 SQL 已逐条核对。 |
 | 叠毛巾、30 fps | 同次演练的 `task`。从任务意图看到实际召回、优先判断、编号对应和进入查询的证据。召回池 592 条，进入优先判断的 25 条，返回的 21 份均核对为 30 fps。主讲使用同一次 `task` 的 `t13`、`t10` 作正反判断，接着看同次 SQL。独立 `local` 和 D36 保留备查。 |
 
-**收尾与录前准备。** 三个并列案例停在查询输入。之后回到第三份完整 Workflow 快照，用预期已知、经过准备证据阶段的请求打通理解到回答，并以同一工程衔接 7.3 首轮评测。私有取证记录已索引原始日志、样本和事件，并保存 Inspect 原生 HTML 快照。下一轮绑定 PPT 与逐字稿的取段，以及录制基线的真实运行。 评测 SQL 的历史核验 · [排名与叠毛巾演练材料](proposals/harness-board/slides/l7-3/materials/README.md)
+**收尾与录前准备。** 三个并列案例停在查询输入。之后回到第三份完整 Workflow 快照，用预期已知、经过准备证据阶段的请求打通理解到回答，并以同一工程衔接 7.3 首轮评测。私有取证记录已索引原始日志、样本和事件，并保存 Inspect 原生 HTML 快照。下一轮绑定 PPT 与逐字稿的取段，以及录制基线的真实运行。 评测 SQL 的历史核验 · [排名与叠毛巾演练材料](../../courseware/ch07/slides/l7-3/materials/README.md)
 
 ### 三份教学快照与调试日志（2026-12-03）
 
@@ -189,7 +189,7 @@
 | --- | --- | --- |
 | 1. G1 最小 Workflow | `p01`，P3-1 | `01-g1-minimal` 基于 `g1-answer`，每次运行显式传入 `--question`。改写、只读 SQL 和组织回答可连跑或分开调试。实查 115 条，录前成功日志的模型节点使用固定响应，真实请求返回 HTTP 402。 |
 | 2. SO 复杂 Query 的局部优化 | `pconditions`，P3-2 | `02-so-catalog` 保留原探针与日志，可现场重新查 SQLite。固定手腕摄像头和 30 fps。同题原词、直接补词、给模型候选实查分别为 5、5、9 份。PPT 的 15 份来自另一道历史题的五种型号判断，再配合目前的固定条件查询。 |
-| 3. 完整检索助手 Workflow | `pwork` 展开设计，`pinterfaces`／P3-5 实现并试跑 | `03-full-workflow` 采用 11 月 4 日实际演练的冻结工程，保留原产品界面和真实运行记录，可导入排名与任务检索的记录，或配置模型后现场提问。以这份完整版承接 7.3 的评测示范，实际评分绑定当次版本与日志。[既有操作卡与真实记录](proposals/harness-board/slides/l7-3/materials/practice.html#recordings) |
+| 3. 完整检索助手 Workflow | `pwork` 展开设计，`pinterfaces`／P3-5 实现并试跑 | `03-full-workflow` 采用 11 月 4 日实际演练的冻结工程，保留原产品界面和真实运行记录，可导入排名与任务检索的记录，或配置模型后现场提问。以这份完整版承接 7.3 的评测示范，实际评分绑定当次版本与日志。[既有操作卡与真实记录](../../courseware/ch07/slides/l7-3/materials/practice.html#recordings) |
 
 G1 的改写、查询和回答是第一份快照内的调试停点。第二份是 SO 局部优化工程。排名与叠毛巾都有独立日志入口，共用第三份完整工程。
 
@@ -217,7 +217,7 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 ### 知识依据与取材入口
 
-既有决定及重开条件 · [本节历史制作记录](proposals/harness-board/slides/l7-3/STORYBOARD.md)
+既有决定及重开条件 · [本节历史制作记录](../../courseware/ch07/slides/l7-3/STORYBOARD.md)
 
 <a id="P4"></a>
 
@@ -249,22 +249,22 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 | 序号与环节 | 讲述页入口 | 具体讲清楚什么（务实经验点，不喊口号） | 本课真实切片 / 第三方资源 |
 | --- | --- | --- | --- |
-| 7.3.1 搭评测与日志底座 | [P4-1](proposals/harness-board/speaker.html#P4-1) | 从 7.2 初版进入迭代，第一步不是急着改代码，而是先搭可观测与评测底座。说明日志要同时服务两个消费者：人用可视化界面快速抽查，Coding Agent 读本地结构化文件写脚本统计。对比手写脚本与 Inspect AI / Promptfoo / Braintrust，讲清第三方框架替你省掉的 4 件脏活（并发重试、标准 Trace、`inspect score` 重判不重跑、分组统计）。 | `r5/direct-v1/evals/` 真实 Inspect 接入与 `inspect view`；4 工具选型简表。 |
-| 7.3.2 建评测集与跑初版基线 | [P4-2](proposals/harness-board/speaker.html#P4-2) | 坦诚建评测集最耗时间（核标准答案），必须提前攒且首版 20–40 题够用。讲清社区 4 条获取路径：通用场景找公开集；专属业务先定维度（基础回归 / 核心组合 / 边界拒答）用强模型或 Agent 分步合成（拒一句“出 100 题”）；上线/试用后从失败日志持续捞真题；人负责把假题改真实、核 SQL、拍板边缘口径，并用明显对/错极端例先测评分器。接进底座跑出基线。 | 34 题评测集（`evaluation.html`、`ranking.html`）；第 2 轮 `D26`（产品答对却被评分器判错）与 `D31` 口径拍板；Braintrust 拓展链接。 |
-| 7.3.3 读结果、追根因、定方案并修改 | [P4-3](proposals/harness-board/speaker.html#P4-3) · [P4-4](proposals/harness-board/speaker.html#P4-4) | PPT 先接上 11 月 3 日的冒烟与整批基线，说明逐次记录从哪里来。沿同一条主线把注意力移到排查，切换到 10 月 29 日的另一批实录。详细数值和分词对照跟着真实材料讲。用 Codex 已完成的只读分析区分 20 次失败、11 道题和待人确认的口径。用 Inspect 样本区分执行异常与答错，再核实 `D14` 第一次运行在预期 50 份数据集中命中 45 份。从同一条轨迹依次核对理解、摄像头范围和任务判断输入。<br><br>锁定 `D14` 后往深里追因（日志 + `CloseDrawer` 分词对照），讲清“一起定方案”：AI 会给方案，但人也要按“Prompt → 代码防呆 → 架构 → 换模型”成本顺序独立判断（Prompt 劝不住就直接改代码锁死，如 10-27 删词案例）。落地修改时，代码走 TDD（让 Agent 先写改前必失败的 `fail_to_pass` 离线测试，改完新测与旧单测全绿），改 Prompt 必防过度泛化并用十秒级单阶段评测快测。 | 第 3 轮 `82/102` `.eval` 日志；`gap1-ai-analysis`（20 次失败 / 11 题）；`gap3-d14-implement`（真实实现 Prompt + 6 行 Diff + `test_d14_camel_fix.py` 0/5→5/5）；`gap2-stage-eval`（阶段 ① 5 题 19 秒）；10-27 删词案例；Hamel & Shreya / OpenAI EDD / Anthropic 依据。 |
-| 7.3.4 管住 Agent 做复测与判断去留 | [P4-4](proposals/harness-board/speaker.html#P4-4) | 重点讲**人怎样控制 Coding Agent 规范做测试**：用 `AGENTS.md` / 项目规则固化测试纪律（禁改题集与评分器防 Reward Hacking、一次只验一个改法、每个独立修复开新会话 + Git 检查点、留出集对 Agent 物理隔离）。复测后不只看总分和目标题，要 Agent 用脚本出“错→对 / 对→错（回归）”和调用/429 变化表；用真实负例讲透数据不好就果断撤回，并把每轮成败与撤回原因记入**迭代台账（Running Log）**防原地打转。 | 第 4 轮（`D14` 过但同期加全量档案引发 `D35/D37` 错字回归 + 429）；第 5 轮（按需补证据多 100 次调用且 -3.9% → 不采用）；11-02 18 题留出集；StockPilot `CLAUDE.md` / Arize Lab 5 / OpenAI Running Log。 |
-| 7.3.5 方法总结 | [P4-5](proposals/harness-board/speaker.html#P4-5) | 回扣前 4 步真实产出物，收口为人机分工 4 条不可外包原则（定标准与口径、亲看真实日志建体感、独立参与定方案并设护栏、管住测试纪律并用数据拍板留/撤），交代评测集“单轮锁死、轮间随新坑演化”，自然过渡到 7.4。 | 1 张人机分工总表，不新增实验。 |
+| 7.3.1 搭评测与日志底座 | [P4-1](../../courseware/ch07/speaker.html#P4-1) | 从 7.2 初版进入迭代，第一步不是急着改代码，而是先搭可观测与评测底座。说明日志要同时服务两个消费者：人用可视化界面快速抽查，Coding Agent 读本地结构化文件写脚本统计。对比手写脚本与 Inspect AI / Promptfoo / Braintrust，讲清第三方框架替你省掉的 4 件脏活（并发重试、标准 Trace、`inspect score` 重判不重跑、分组统计）。 | `r5/direct-v1/evals/` 真实 Inspect 接入与 `inspect view`；4 工具选型简表。 |
+| 7.3.2 建评测集与跑初版基线 | [P4-2](../../courseware/ch07/speaker.html#P4-2) | 坦诚建评测集最耗时间（核标准答案），必须提前攒且首版 20–40 题够用。讲清社区 4 条获取路径：通用场景找公开集；专属业务先定维度（基础回归 / 核心组合 / 边界拒答）用强模型或 Agent 分步合成（拒一句“出 100 题”）；上线/试用后从失败日志持续捞真题；人负责把假题改真实、核 SQL、拍板边缘口径，并用明显对/错极端例先测评分器。接进底座跑出基线。 | 34 题评测集（`evaluation.html`、`ranking.html`）；第 2 轮 `D26`（产品答对却被评分器判错）与 `D31` 口径拍板；Braintrust 拓展链接。 |
+| 7.3.3 读结果、追根因、定方案并修改 | [P4-3](../../courseware/ch07/speaker.html#P4-3) · [P4-4](../../courseware/ch07/speaker.html#P4-4) | PPT 先接上 11 月 3 日的冒烟与整批基线，说明逐次记录从哪里来。沿同一条主线把注意力移到排查，切换到 10 月 29 日的另一批实录。详细数值和分词对照跟着真实材料讲。用 Codex 已完成的只读分析区分 20 次失败、11 道题和待人确认的口径。用 Inspect 样本区分执行异常与答错，再核实 `D14` 第一次运行在预期 50 份数据集中命中 45 份。从同一条轨迹依次核对理解、摄像头范围和任务判断输入。<br><br>锁定 `D14` 后往深里追因（日志 + `CloseDrawer` 分词对照），讲清“一起定方案”：AI 会给方案，但人也要按“Prompt → 代码防呆 → 架构 → 换模型”成本顺序独立判断（Prompt 劝不住就直接改代码锁死，如 10-27 删词案例）。落地修改时，代码走 TDD（让 Agent 先写改前必失败的 `fail_to_pass` 离线测试，改完新测与旧单测全绿），改 Prompt 必防过度泛化并用十秒级单阶段评测快测。 | 第 3 轮 `82/102` `.eval` 日志；`gap1-ai-analysis`（20 次失败 / 11 题）；`gap3-d14-implement`（真实实现 Prompt + 6 行 Diff + `test_d14_camel_fix.py` 0/5→5/5）；`gap2-stage-eval`（阶段 ① 5 题 19 秒）；10-27 删词案例；Hamel & Shreya / OpenAI EDD / Anthropic 依据。 |
+| 7.3.4 管住 Agent 做复测与判断去留 | [P4-4](../../courseware/ch07/speaker.html#P4-4) | 重点讲**人怎样控制 Coding Agent 规范做测试**：用 `AGENTS.md` / 项目规则固化测试纪律（禁改题集与评分器防 Reward Hacking、一次只验一个改法、每个独立修复开新会话 + Git 检查点、留出集对 Agent 物理隔离）。复测后不只看总分和目标题，要 Agent 用脚本出“错→对 / 对→错（回归）”和调用/429 变化表；用真实负例讲透数据不好就果断撤回，并把每轮成败与撤回原因记入**迭代台账（Running Log）**防原地打转。 | 第 4 轮（`D14` 过但同期加全量档案引发 `D35/D37` 错字回归 + 429）；第 5 轮（按需补证据多 100 次调用且 -3.9% → 不采用）；11-02 18 题留出集；StockPilot `CLAUDE.md` / Arize Lab 5 / OpenAI Running Log。 |
+| 7.3.5 方法总结 | [P4-5](../../courseware/ch07/speaker.html#P4-5) | 回扣前 4 步真实产出物，收口为人机分工 4 条不可外包原则（定标准与口径、亲看真实日志建体感、独立参与定方案并设护栏、管住测试纪律并用数据拍板留/撤），交代评测集“单轮锁死、轮间随新坑演化”，自然过渡到 7.4。 | 1 张人机分工总表，不新增实验。 |
 
 **当前画面与材料状态（2026-12-11）**
 
 - 7.3.1–7.3.3 的逐字稿按实际停留点呈现。7.3.1 对应两页 PPT。7.3.2 在 `P07-06` 随分类逐步展开三道原题，接着在 `P07-07-01` 和 `P07-07-02` 讲冒烟和基线，每一步紧接 11 月 3 日的相应 Inspect 报告。7.3.3 从 `P07-07-03` 切到 10 月 29 日的 Codex 分析实录，再回 `P07-07-04` 接 D14 的 Inspect 样本和单题轨迹。原题、SQL 和两次评测请求仍可从材料入口打开。
-- 本节流程页参考 [P7.1-01 的原位展开](proposals/harness-board/slides/index.html?mode=slides#P1-p01)、[P7.1-06 的逐项对应](proposals/harness-board/slides/index.html?mode=slides#P1-pfind)和 [7.2 的主线与局部展开](proposals/harness-board/slides/l7-3/materials/workflow-spec-canvas.html)。先固定主线和上下游，再就近显示当前讲到的关系。评测集分工用素线框保留交付与回写，排查页上屏放路径，具体证据在对应材料里打开讲。
-- 7.3 的迭代画布按讲述顺序并排展示 D14 和叠毛巾两个案例。聚焦时保留相关 Workflow 节点。两个案例共用横向步骤、逐列证据和下方材料窗，分别展示发现问题、查因、改动和验证或去留。[迭代画布](proposals/harness-board/slides/l7-4/materials/workflow-iteration-canvas.html?shot=overview)
-- 10 月 27 日的叠毛巾案例沿同一道题讲四步。初版串行判断超时。先按数据集提前停止后，Codex 建议再根据命中量调整检索词，其中两次只找齐人工名单的 32/43 和 33/43。以题目的数据集级证据要求重新定流程，按动作和对象分组，扩词保留原词，优先判断两组都命中的原文，沿用一条合格证据即停。最后对照 T1a、T1b、T1c，三次均找齐 43 份人工确认的参考名单，额外的 1–2 份均为边界项。[画布](proposals/harness-board/slides/l7-4/materials/workflow-iteration-canvas.html?shot=recall-arch) · [复测明细](proposals/harness-board/slides/l7-4/materials/iteration-evidence.html#recall-retest)
+- 本节流程页参考 [P7.1-01 的原位展开](../../courseware/ch07/index.html?mode=slides#P1-p01)、[P7.1-06 的逐项对应](../../courseware/ch07/index.html?mode=slides#P1-pfind)和 [7.2 的主线与局部展开](../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html)。先固定主线和上下游，再就近显示当前讲到的关系。评测集分工用素线框保留交付与回写，排查页上屏放路径，具体证据在对应材料里打开讲。
+- 7.3 的迭代画布按讲述顺序并排展示 D14 和叠毛巾两个案例。聚焦时保留相关 Workflow 节点。两个案例共用横向步骤、逐列证据和下方材料窗，分别展示发现问题、查因、改动和验证或去留。[迭代画布](../../courseware/ch07/slides/l7-4/materials/workflow-iteration-canvas.html?shot=overview)
+- 10 月 27 日的叠毛巾案例沿同一道题讲四步。初版串行判断超时。先按数据集提前停止后，Codex 建议再根据命中量调整检索词，其中两次只找齐人工名单的 32/43 和 33/43。以题目的数据集级证据要求重新定流程，按动作和对象分组，扩词保留原词，优先判断两组都命中的原文，沿用一条合格证据即停。最后对照 T1a、T1b、T1c，三次均找齐 43 份人工确认的参考名单，额外的 1–2 份均为边界项。[画布](../../courseware/ch07/slides/l7-4/materials/workflow-iteration-canvas.html?shot=recall-arch) · [复测明细](../../courseware/ch07/slides/l7-4/materials/iteration-evidence.html#recall-retest)
 - `P07-09` 按改动类型分两步：先看 D14 代码改动的 TDD 和漏项命中，再看另一场理解阶段快测。用浅色证据条和清楚的计量单位区分两份记录。
 - `P07-10` 分三步讲清复测条件、逐题比较和版本去留。两版使用同条件、每题各运行一次。按题号对照总体、目标题和新错误，再用这三项决定采用候选版、保留上一版或补查。画面和逐字稿已对齐，本轮成对复测报告和去留仍待绑定实际结果。7.3.5 的 PPT 与逐字稿待同步改写。
 
-[完整讲述页](proposals/harness-board/speaker.html#P4) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P4-pbase) · [完整题集](proposals/harness-board/slides/l7-4/materials/evaluation.html) · [SQL 与预期核对](proposals/harness-board/slides/l7-4/materials/ranking.html)
+[完整讲述页](../../courseware/ch07/speaker.html#P4) · [本段首张 PPT](../../courseware/ch07/index.html?mode=slides#P4-pbase) · [完整题集](../../courseware/ch07/slides/l7-4/materials/evaluation.html) · [SQL 与预期核对](../../courseware/ch07/slides/l7-4/materials/ranking.html)
 
 ### 范围边界
 
@@ -274,7 +274,7 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 ### 知识依据与取材入口
 
-既有决定及重开条件 · [本节历史制作记录](proposals/harness-board/slides/l7-4/STORYBOARD.md) · 迭代方法与实操调研 · 带做产品类课程调研 · 第四节评测教学参考
+既有决定及重开条件 · [本节历史制作记录](../../courseware/ch07/slides/l7-4/STORYBOARD.md) · 迭代方法与实操调研 · 带做产品类课程调研 · 第四节评测教学参考
 
 <a id="P5"></a>
 
@@ -306,20 +306,20 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 | 序号与环节 | 画面与动作 | 具体讲清楚什么 | 任务取段与讲解重点 |
 | --- | --- | --- | --- |
-| P5-1 迭代改的，都是模型外面那一圈 | [本段讲述及操作](proposals/harness-board/speaker.html#P5-1) | 回看信息、执行、检查、纠错与停止机制，指认模型和代码的分工。 |  |
-| P5-2 模型提出纠错，代码限制次数：从回线理解 Harness | [本段讲述及操作](proposals/harness-board/speaker.html#P5-2) | 模型影响纠错判断，代码检查意见、规定允许的修正及最多一次整体纠错。 |  |
-| P5-3 下一步交给模型决定得越多，外面的约束越要跟上 | [本段讲述及操作](proposals/harness-board/speaker.html#P5-3) | 说明交给模型的决定越多，外部约束怎样跟上。 |  |
-| P6-1 为同一个产品写一份 agent 设计草案 | [本段讲述及操作](proposals/harness-board/speaker.html#P5-paxis) | 写明决定权、复用机制、风险与评测、比较依据，保留预测供实现后对照。 |  |
+| P5-1 迭代改的，都是模型外面那一圈 | [本段讲述及操作](../../courseware/ch07/speaker.html#P5-1) | 回看信息、执行、检查、纠错与停止机制，指认模型和代码的分工。 |  |
+| P5-2 模型提出纠错，代码限制次数：从回线理解 Harness | [本段讲述及操作](../../courseware/ch07/speaker.html#P5-2) | 模型影响纠错判断，代码检查意见、规定允许的修正及最多一次整体纠错。 |  |
+| P5-3 下一步交给模型决定得越多，外面的约束越要跟上 | [本段讲述及操作](../../courseware/ch07/speaker.html#P5-3) | 说明交给模型的决定越多，外部约束怎样跟上。 |  |
+| P6-1 为同一个产品写一份 agent 设计草案 | [本段讲述及操作](../../courseware/ch07/speaker.html#P5-paxis) | 写明决定权、复用机制、风险与评测、比较依据，保留预测供实现后对照。 |  |
 
 **当前画面与材料：**三页连续PPT：完整流程与有限纠错回线、决定权轴、四项agent设计题。
 
-[完整讲述页](proposals/harness-board/speaker.html#P5) · [本段首张 PPT](proposals/harness-board/slides/index.html?mode=slides#P5-pharness)
+[完整讲述页](../../courseware/ch07/speaker.html#P5) · [本段首张 PPT](../../courseware/ch07/index.html?mode=slides#P5-pharness)
 
 沿完整流程、有限纠错回线与决定权轴解释运行机制。图中回线与当前实现的具体路径仍按原口播逐步说明；四项 agent 设计思考承接控制权、复用机制、风险验证和比较依据。
 
 ### 知识依据与取材入口
 
-既有决定及重开条件 · [本节历史制作记录](proposals/harness-board/slides/l7-5/STORYBOARD.md)
+既有决定及重开条件 · [本节历史制作记录](../../courseware/ch07/slides/l7-5/STORYBOARD.md)
 
 ## 全章待办与接续顺序
 
@@ -335,7 +335,7 @@ G1 的改写、查询和回答是第一份快照内的调试停点。第二份�
 
 ## 维护与历史取材
 
-本文维护当前知识与安排。[全课 PPT](proposals/harness-board/slides/index.html?mode=slides)与[全课讲述页](proposals/harness-board/speaker.html)的正文源、入口和构建命令见[第七课源文件清单](proposals/harness-board/lesson-sources.json)。7.2 的 `script.json` 对应 PPT，`narration-only.json` 保存现场材料的讲述，`speaker-sections.json` 组织讲述顺序。修改口播后运行 `python3 tools/build-ch07-narration.py`。
+本文维护当前知识与安排。[全课 PPT](../../courseware/ch07/index.html?mode=slides)与[全课讲述页](../../courseware/ch07/speaker.html)的正文源、入口和构建命令见[第七课源文件清单](../../courseware/ch07/lesson-sources.json)。7.2 的 `script.json` 对应 PPT，`narration-only.json` 保存现场材料的讲述，`speaker-sections.json` 组织讲述顺序。修改口播后运行 `python3 tools/build-ch07-narration.py`。
 
 <details><summary>历史依据、旧入口与本次整理边界</summary>
 

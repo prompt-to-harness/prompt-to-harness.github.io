@@ -9,6 +9,7 @@
 | 第 0 章：开场访谈 | [打开课件](ch00/index.html) | [讲解全文与维护](ch00/README.md) |
 | 第 1 章：做出个人主页 | [从课程首页进入](index.html#ch01-title) | [文件组织、导出与验证](ch01/README.md) |
 | 第 2 章：迭代并发布个人主页（制作中） | [从课程首页进入](index.html#ch02-title) | [章文件与分镜](ch02/README.md) |
+| 第 7 章 · 数据集检索助手 | [从课程首页进入](index.html#ch07-title) | [PPT、逐字稿与材料源](ch07/README.md) |
 
 可直接打开 HTML，或在仓库根目录运行：
 

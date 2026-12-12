@@ -75,7 +75,7 @@
     const jumps = repro.steps.filter(step => renderJump(step));
     const steps = repro.steps.filter(step => !renderJump(step));
     const jumpRow = jumps.length ? `<p class="p-jumps">${jumps.map(renderJump).join('')}</p>` : '';
-    return `<details class="p-repro"><summary>${escape(repro.label)}</summary><div class="p-repro-body">${jumpRow}<ol>${steps.map(step => `<li><span>${renderStepText(step)}</span>${step.code ? `<pre><code>${escape(step.code)}</code></pre>` : ''}</li>`).join('')}</ol>${repro.note ? `<p>${escape(repro.note)}</p>` : ''}</div></details>`;
+    return `<details class="p-repro"><summary>${escape(repro.label)}</summary><div class="p-repro-body">${jumpRow}<ol>${steps.map(step => `<li><span>${renderStepText(step)}</span>${step.code ? `<pre><code>${escape(step.code)}</code></pre>` : ''}</li>`).join('')}</ol>${repro.note ? `<p>${escape(repro.note)}</p>` : ''}${repro.html || ''}</div></details>`;
   };
   const renderCommands = (commands = []) => commands.length ? `<dl class="command-list">${commands.map(item => `<div><dt>${escape(item.label)}</dt><dd><code>${escape(item.command)}</code>${escape(item.description)}</dd></div>`).join('')}</dl>` : '';
   let mode = new URLSearchParams(location.search).get('mode') === 'slides' ? 'slides' : 'scroll';

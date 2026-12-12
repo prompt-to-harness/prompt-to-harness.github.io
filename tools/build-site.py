@@ -47,10 +47,8 @@ CH07_PLAYER_FILES = {
     'index.html', 'lesson.js', 'slides/canvas.js', 'slides/flow.js',
     'slides/chapter-player.js', 'slides/chapter.css', 'slides/redirect-ppt.js',
     'slides/l7-3/lesson.css', 'slides/l7-4/chapter-layout.css', 'slides/l7-4/reading.js',
-    'slides/l7-4/material-links.json',
     'case-snapshots/product-replay.css', 'case-snapshots/product-replay.js',
 }
-CH07_LOCAL_ONLY = {'a02-product-replay.html', 'product-replay.html'}
 
 # Set to True to also publish speaker.html pages (full-text narration views).
 PUBLISH_SPEAKER_PAGES = False
@@ -100,7 +98,7 @@ def ch07_in_release(rel: Path) -> bool:
     if parts[:1] == ('slides',) and len(parts) >= 3 and parts[1].startswith('l7-'):
         if parts[2:] == ('index.html',):
             return True
-        return ((parts[2] == 'materials' and local.name not in CH07_LOCAL_ONLY)
+        return ((parts[2] == 'materials')
                 or (parts[1] == 'l7-5' and parts[2] == 'assets')) and local.suffix in CH07_MATERIAL_SUFFIXES
     if parts[:1] == ('replays',):
         replay = local.relative_to('replays')

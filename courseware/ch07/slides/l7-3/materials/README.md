@@ -4,9 +4,9 @@
 
 下面保留 11 月的产品回放和累积式 SPEC，供备查。
 
-**录制入口：[产品体验页中的课程案例回放](product-replay.html#case=literal)。** 沿用产品页面的问题、结果、运行链路与输入输出面板，增加课程案例选择和深链接；三种局部方案、完整产品及历史运行各自绑定原记录。私有生成目录为 product-replay-20261103，重建见讨论板 case-snapshots/README.md。
+**录制入口：产品体验页中的课程案例回放。** 沿用产品页面的问题、结果、运行链路与输入输出面板，增加课程案例选择和深链接；三种局部方案、完整产品及历史运行各自绑定原记录。私有生成目录为 product-replay-20261103，重建见讨论板 case-snapshots/README.md。
 
-2026-11-03 同步：从 P3-1 打开[同一份 SPEC](spec.html?back=p01&step=0#requirements)，之后随设计累积补充。它是按本节讲述整理的课堂设计文档，不冒充历史文件或完整工程规格。P3-6 的任务判断已接入 [T1b 输入](product-replay.html#case=t1b&event=10&tab=input)与[同一次调用的输出](product-replay.html#case=t1b&event=10&tab=output)。逐字稿的操作提示均有精确入口及返回位置。
+2026-11-03 同步：从 P3-1 打开[同一份 SPEC](spec.html?back=p01&step=0#requirements)，之后随设计累积补充。它是按本节讲述整理的课堂设计文档，不冒充历史文件或完整工程规格。P3-6 的任务判断已接入 T1b 输入与同一次调用的输出。逐字稿的操作提示均有精确入口及返回位置。
 
 下列三份独立 HTML 是核对摘录，不再称作产品快照或作为录制主入口。它们保留 SQL、结果和原文，用于辅助核验。
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- |
 | 同一份 SPEC 的累积阶段 | 需求→G1→真实写法→拆工作→分工→连接→检查出口 | 1 页、7 阶段 + Markdown | 已制作，课堂设计稿 | [打开](spec.html?back=p01&step=0#requirements) |
 | 数据字段说明 | 对照型号、帧率、摄像头、下载量与任务原文 | 1 页、5 行源文档摘录 | 已生成并点击检查 | [打开](data-overview.html) |
-| T1b 任务判断 | 先读口径和原文，再核对 t523 / t865 的 yes / no | 1 份完整历史记录，观察 event=10 | 已接入原产品 UI；2026-10-27 历史运行 | [输入](product-replay.html#case=t1b&event=10&tab=input) · [输出](product-replay.html#case=t1b&event=10&tab=output) |
+| T1b 任务判断 | 先读口径和原文，再核对 t523 / t865 的 yes / no | 1 份完整历史记录，观察 event=10 | 已接入原产品 UI；2026-10-27 历史运行 | 输入 · 输出 |
 | ① 原词查询 | 核对原话提词、实际 SQL 和 5 份名单 | 8.3 KiB，1 页 | 已保存 | [打开](query-20261103/01-literal.html#input) |
 | ② 模型补写法 | 核对模型实际输入输出、5 份名单及补出值不存在 | 17.0 KiB，1 页 | 已保存 | [打开](query-20261103/02-keywords.html#input) |
 | ③ 给真实候选 | 核对完整候选输入、三种被选写法、9 份名单及遗漏 | 21.0 KiB，1 页 | 已保存 | [打开](query-20261103/03-catalog.html#input) |

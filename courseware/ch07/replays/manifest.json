@@ -2,7 +2,7 @@
   {
     "file": "case-audit-20261102/inspect-view-20261029/index.html",
     "source_sha256": "8df22fd26a24fc18af3369262faa145b896e1eaaab6e983a8ced120d4b53d221",
-    "sha256": "7fbfc5aab085ce508f8ca54d14a7166ce2b1b42bcda91828e43187ad15409331"
+    "sha256": "139ef24452bc373f6f5951fac3e4a1916e7a141891db2f633e0ba572c7b58ff6"
   },
   {
     "file": "case-audit-20261102/inspect-view-20261029/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
@@ -192,7 +192,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/D09-1.html",
     "source_sha256": "6590cf9ebb0d336cfc122383cc5c2ac43dbfcbf2e3640c05f0a5c352bdccc9c4",
-    "sha256": "f4c63f25534c7a9a356046dad3e373f0b96127cb51db130e6c6bb73e134a6ce4"
+    "sha256": "a94b19fbfd74724682761c5b3e116f4c67d3227b6a9857cf5d4c22290bf6b03d"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/D09-1.json",
@@ -202,7 +202,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/D14-1.html",
     "source_sha256": "87a17c1902cd3108b70558f7116c093fe90cf0361e1a0cd1a37ac4eb3d4d8b68",
-    "sha256": "063a10bdf8deb6937a34c94994966a0da96865d7a1a5d9a1c4b45a81eb8a6bd5"
+    "sha256": "286b4efa77e4e96ca705ff0a8389079419a55c1f6b2e4eec358423eedbbbf1bd"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/D14-1.json",
@@ -212,7 +212,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/index.html",
     "source_sha256": "ff18858c8ff2300598cdb3ae26ae613c2f723baa76e5813143ca897cf1bd5380",
-    "sha256": "5252a9077d3148fd7e84c788095e5b84ff8d0c9dbae53bcfd20f1f0a6c4e8283"
+    "sha256": "2e11d0013f360df95203a5ad5f4da9097d3e4371fcd9b5170731111fb3a92bd0"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/baseline/summary.json",
@@ -222,7 +222,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/index.html",
     "source_sha256": "000d713bda89dfcfc4f98fe0580830423908e7f5267cfbaaf1d0017252a9f076",
-    "sha256": "415522fdc3fdcd12dabb6a1af49586fff3bbd9d55922228d036e92e8bdf95b63"
+    "sha256": "04d787296ddedc38774005dc6bec905a009404155dfff063cecec14a7ec8177d"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/inspect/index.html",
@@ -292,7 +292,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/D01-1.html",
     "source_sha256": "c766799f1d6d592a2db8637bcfea44c40ca32421cff9a20b87f1566339f16821",
-    "sha256": "6c81a4f76cdab11ba4297245b5f1234c7ff51a8ad54affde20b459727f7aa98a"
+    "sha256": "2f77f8f125cdf7458b1defcca08b1f4b548ec30a542abec12d14366306856115"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/D01-1.json",
@@ -302,7 +302,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/D33-1.html",
     "source_sha256": "547463f474354a23968b9ce490aa6f16b01df63630c0b56e080c3a654bb7aae7",
-    "sha256": "eccd43b0a5d0244a868eb69d2ff4acc8c8acad0577978418749216bacb703980"
+    "sha256": "0dba95ddb711d85c47719f5361bd352c7564b7d4f6a6b50d2d08d7b87b9adbe2"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/D33-1.json",
@@ -312,7 +312,7 @@
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/index.html",
     "source_sha256": "27f072560f19b469813d50931ff5da90ad0f82d59910e1a1f41a588ed2d77ea0",
-    "sha256": "5025f8755601816d8ec4ed17fd1a9f97cfca3ec889ce83488f3a1e1737f16494"
+    "sha256": "c47082dc54b0418463702d3b656d752cae14261f33970e68479af49af8bc9b27"
   },
   {
     "file": "l7-dryrun/p4-iteration-20261103/recording/smoke/summary.json",
@@ -382,7 +382,7 @@
   {
     "file": "l7-dryrun/p4-r5-gaps-20261206/codex-replay.html",
     "source_sha256": "cfc0f068af2d8a9e8ae99d760d79c47fc6252176628dae151cd859b12ee2a695",
-    "sha256": "2a809815a0fd419400fc885bb515013a541d210d5d40891020739176ec641ec0"
+    "sha256": "6dd9f98290a2bc945b69cff0ccae5283032098b4a425b38610008fa6e50dc4b1"
   },
   {
     "file": "l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/index.html",
@@ -412,12 +412,12 @@
   {
     "file": "l7-dryrun/r5/DATABASE-V2-ACCEPTANCE-2026-10-27.md",
     "source_sha256": "1a758482e04c1f2ab4f5f09def5f323e095c58b57875fa8664163a83165ace40",
-    "sha256": "5bfe175475a5100e1447889b5141780d5a90dabdbd8a6d6d3537de1916147e06"
+    "sha256": "0dcc9a8e6609726d4238e3e5637f1bcd5dbcaf162f746e6f6d1f172ec6e5ea1f"
   },
   {
     "file": "l7-dryrun/r5/DATABASE-V2-HANDOFF-2026-10-27.md",
     "source_sha256": "45c785a8e34847af49f79518ae5e656ba6e0d7e2e690e87c96c47cdbf7d23c49",
-    "sha256": "175cb7591104279266654e2d6a7e4f898d94d1e4adc3caf9bfc3f1e4db8bd91f"
+    "sha256": "2880436b075d5a0d017b8155f36d35fffe20852aa354310f3141071b05082248"
   },
   {
     "file": "l7-dryrun/r5/direct-v1/store.py",

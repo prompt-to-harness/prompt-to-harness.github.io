@@ -12,10 +12,14 @@ viewers:
 
 check: viewers
 	uv run --locked python tools/ch07_presentation.py --check
+	uv run --locked python tools/check-ch07-l72-freeze.py
+	uv run --locked python tools/check-ch07-l74-freeze.py
 	uv run --locked python tools/check-ch07-layout.py
 	uv run courseware/tools/check-courseware.py
 	uv run python tools/test_script_comments.py
 	uv run tools/build-site.py
+	uv run --locked python tools/check-ch07-cloud.py
+	uv run --locked python tools/check-ch07-cloud.py --published
 	uv run courseware/ch01/tools/check-progressive.py
 	uv run courseware/tools/check-presentation.py
 	uv run courseware/tools/check-narration.py

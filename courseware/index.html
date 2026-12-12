@@ -76,14 +76,14 @@
 </section>
 
 <section class="course-chapter" aria-labelledby="ch05-title">
-<div class="chapter-section-heading"><div class="home-route-intro"><div class="p-box" data-role="us"><h3>第 5 章 · SDD</h3></div></div><h2 id="ch05-title">一步步做出 JSON Diff</h2></div>
-<p class="chapter-lede">按已经提交的规范，把 JSON Diff 分成可检查的任务，一块一块实现并核对</p>
+<div class="chapter-section-heading"><div class="home-route-intro"><div class="p-box" data-role="us"><h3>第 5 章 · SDD</h3></div></div><h2 id="ch05-title">逐步为 JSON Crack 添加 Diff 对比功能</h2></div>
+<p class="chapter-lede">按照 SDD 规范文档，把 JSON Diff 拆成可检查的小任务，一步步实现并核对</p>
 <div class="section-grid">
-<article class="section-card"><span class="section-number">5.1</span><strong><a href="ch05/lessons/01-diff-model/index.html">规范写好了，怎么知道第一个任务做对了</a></strong><p>先用 13 组固定素材完成并核对差异模型，再倒带复盘单任务三招基本功：发短指令指文件、建报错回路让 AI 自修、人定答案加故意改坏验真</p><span class="card-links"><a href="ch05/lessons/01-diff-model/index.html">阅读与演示</a><a href="ch05/lessons/01-diff-model/speaker.html">讲解全文</a></span></article>
-<article class="section-card"><span class="section-number">5.2</span><strong><a href="ch05/lessons/02-merge-graph/index.html">字段删掉了，结果图上怎样看见它</a></strong><p>弄懂只拿新数据画图为什么看不到被删字段，把新旧两边拼成独立合并图，不动老画布</p><span class="card-links"><a href="ch05/lessons/02-merge-graph/index.html">阅读与演示</a><a href="ch05/lessons/02-merge-graph/speaker.html">讲解全文</a></span></article>
-<article class="section-card"><span class="section-number">5.3</span><strong><a href="ch05/lessons/03-dual-input/index.html">不设边界会怎么翻车？双输入与跑偏救场</a></strong><p>用 /diff 双输入做「放手抽卡 vs 守边界」对照，提炼反抽卡三件套与识破 XY 绕弯、果断回检查点救场，同时落地独立路由与报错保留</p><span class="card-links"><a href="ch05/lessons/03-dual-input/index.html">阅读与演示</a><a href="ch05/lessons/03-dual-input/speaker.html">讲解全文</a></span></article>
-<article class="section-card"><span class="section-number">5.4</span><strong><a href="ch05/lessons/04-acceptance/index.html">改了一大堆怎么敢用？分层 Review 与整体验收</a></strong><p>补齐摘要、筛选与状态符号并跑通全量验收；重点掌握大改动四层漏斗 Review、抓 /review 幻觉三要素与防过度验证</p><span class="card-links"><a href="ch05/lessons/04-acceptance/index.html">阅读与演示</a><a href="ch05/lessons/04-acceptance/speaker.html">讲解全文</a></span></article>
-<article class="section-card"><span class="section-number">5.5</span><strong><a href="ch05/lessons/05-takeaways/index.html">做着做着卡住了，还有哪些招数可以带走</a></strong><p>前四节把功能做完之后，只看不跟做：带走侧聊、分叉试错、半成品截图、只读参谋理思路写 Prompt 4 个卡点招数，并校准大项目中场能力坐标</p><span class="card-links"><a href="ch05/lessons/05-takeaways/index.html">阅读与演示</a><a href="ch05/lessons/05-takeaways/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">5.1</span><strong><a href="ch05/lessons/01-diff-model/index.html">规范写好了，怎么知道第一个任务做对了</a></strong><p>做出差异计算模型，三招稳定推进单任务开发</p><span class="card-links"><a href="ch05/lessons/01-diff-model/index.html">阅读与演示</a><a href="ch05/lessons/01-diff-model/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">5.2</span><strong><a href="ch05/lessons/02-merge-graph/index.html">字段删掉了，结果图上怎样看见它</a></strong><p>增量开发，在「TASK-01 差异计算模型」的基础上完成「TASK-02 拼接合并图」任务</p><span class="card-links"><a href="ch05/lessons/02-merge-graph/index.html">阅读与演示</a><a href="ch05/lessons/02-merge-graph/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">5.3</span><strong><a href="ch05/lessons/03-dual-input/index.html">不设边界会怎么翻车？双输入与跑偏救场</a></strong><p>「奔放派 vs 严谨派」，识破跑偏并学会救场</p><span class="card-links"><a href="ch05/lessons/03-dual-input/index.html">阅读与演示</a><a href="ch05/lessons/03-dual-input/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">5.4</span><strong><a href="ch05/lessons/04-acceptance/index.html">功能做完了怎么敢合？整体验收与 AI Review</a></strong><p>完成收尾任务，四步做好 AI 审查</p><span class="card-links"><a href="ch05/lessons/04-acceptance/index.html">阅读与演示</a><a href="ch05/lessons/04-acceptance/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">5.5</span><strong><a href="ch05/lessons/05-takeaways/index.html">做着做着卡住了，还有哪些招数可以带走</a></strong><p>借真实问题演练 /btw 追问、/fork 分叉试错、截图描述问题和让 Agent 帮忙拟写 Prompt</p><span class="card-links"><a href="ch05/lessons/05-takeaways/index.html">阅读与演示</a><a href="ch05/lessons/05-takeaways/speaker.html">讲解全文</a></span></article>
 </div>
 </section>
 
@@ -94,13 +94,13 @@
 <article class="section-card"><span class="section-number">6.1</span><strong><a href="ch06/lessons/01-sdd-and-gsd/index.html">已有规范，为什么还要再接一套框架</a></strong><p>认清前两章已经在做规范驱动开发，理解 GSD 用来接手已有工程与文档，明确不能覆盖原有规范的边界</p><span class="card-links"><a href="ch06/lessons/01-sdd-and-gsd/index.html">阅读与演示</a><a href="ch06/lessons/01-sdd-and-gsd/speaker.html">讲解全文</a></span></article>
 <article class="section-card"><span class="section-number">6.2</span><strong><a href="ch06/lessons/02-build-workflow/index.html">怎样在当前仓库把 GSD 工作流建起来</a></strong><p>先讲清规则变更 CR-01 改什么、不改什么与四个验收案例，再把已有规范单向接进工作流；本节不改生产代码</p><span class="card-links"><a href="ch06/lessons/02-build-workflow/index.html">阅读与演示</a><a href="ch06/lessons/02-build-workflow/speaker.html">讲解全文</a></span></article>
 <article class="section-card"><span class="section-number">6.3</span><strong><a href="ch06/lessons/03-review-workflow/index.html">怎样判断这条 GSD 流程符合预期</a></strong><p>先立住四项流程验收标准，再认出钻牛角尖与 X-Y problem 陷阱，然后对照建好的计划做现场核对；本节不改生产代码</p><span class="card-links"><a href="ch06/lessons/03-review-workflow/index.html">阅读与演示</a><a href="ch06/lessons/03-review-workflow/speaker.html">讲解全文</a></span></article>
-<article class="section-card"><span class="section-number">6.4</span><strong><a href="ch06/lessons/04-cr01-and-uat/index.html">用核验过的流程完成 CR-01 与人工验收</a></strong><p>按失败测试先行做最小修改和回归测试，再由人沿恢复路径亲自走查界面；自动测试全绿不等于用户已经认可</p><span class="card-links"><a href="ch06/lessons/04-cr01-and-uat/index.html">阅读与演示</a><a href="ch06/lessons/04-cr01-and-uat/speaker.html">讲解全文</a></span></article>
+<article class="section-card"><span class="section-number">6.4</span><strong><a href="ch06/lessons/04-cr01-and-uat/index.html">用核验过的流程完成 CR-01 与人工验收</a></strong><p>给旧图加一句提示，先看测试能否发现漏掉的提示，再亲手试试会不会看错</p><span class="card-links"><a href="ch06/lessons/04-cr01-and-uat/index.html">阅读与演示</a><a href="ch06/lessons/04-cr01-and-uat/speaker.html">讲解全文</a></span></article>
 <article class="section-card"><span class="section-number">6.5</span><strong><a href="ch06/lessons/05-chatgpt-tricks/index.html">ChatGPT 应用有哪些实用技巧值得带走</a></strong><p>先和 Codex CLI 分清各自用途，再看网页、桌面和手机端 ChatGPT 的七个实用技巧，只看不跟做</p><span class="card-links"><a href="ch06/lessons/05-chatgpt-tricks/index.html">阅读与演示</a><a href="ch06/lessons/05-chatgpt-tricks/speaker.html">讲解全文</a></span></article>
 </div>
 </section>
 <section class="course-chapter" aria-labelledby="ch07-title">
 <div class="chapter-section-heading"><div class="home-route-intro"><div class="p-box" data-role="us"><h3>第 7 章 · Harness</h3></div></div><h2 id="ch07-title">用 Workflow 做出数据集检索助手</h2></div>
-<p class="chapter-lede">确定产品和数据范围，设计并验证第一版 Workflow，用评测推动迭代，再从运行过程理解 Harness。</p>
+<p class="chapter-lede">确定产品和数据范围，设计并验证第一版 Workflow，用评测推动迭代，再从运行过程理解 Harness</p>
 <p><a href="ch07/index.html?mode=slides">全课 PPT</a> · <a href="ch07/speaker.html">讲解全文</a> · <a href="https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/courseware/ch07/materials/dataset/README.md">学员数据与评测集</a></p>
 <div class="section-grid">
 <article class="section-card"><span class="section-number">7.1</span><strong><a href="ch07/index.html?mode=slides#P1-p01">三课关系、产品与数据</a></strong></article>

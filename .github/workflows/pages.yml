@@ -40,6 +40,8 @@ jobs:
       - name: Check every chapter 7 presentation state
         run: |
           uv run --locked python tools/ch07_presentation.py --check
+          uv run --locked python tools/check-ch07-l72-freeze.py
+          uv run --locked python tools/check-ch07-l74-freeze.py
           uv run --locked python tools/check-ch07-layout.py
       - name: Check chapter 1 lessons in a browser
         run: uv run --locked courseware/ch01/tools/check-progressive.py
@@ -47,6 +49,10 @@ jobs:
         run: uv run --locked courseware/tools/check-presentation.py
       - name: Build site
         run: uv run --locked tools/build-site.py
+      - name: Open the chapter 7 entries and material links in Chromium
+        run: |
+          uv run --locked python tools/check-ch07-cloud.py
+          uv run --locked python tools/check-ch07-cloud.py --published
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

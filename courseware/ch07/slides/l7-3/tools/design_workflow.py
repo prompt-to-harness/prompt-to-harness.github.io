@@ -11,7 +11,7 @@ def product_preview():
     return (
         '<div class="dw">'
         '<div class="dw-preview">'
-        '<blockquote class="p-box dw-preview-question">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote>'
+        '<blockquote data-quote="录制时的原始请求" class="p-box dw-preview-question">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote>'
         '<div class="p-join dw-m-arrow" aria-hidden="true"><span class="p-arrow"></span></div>'
         '<section class="p-box dw-preview-outcomes">'
         '<h3>查到 <strong>21</strong> 份数据集</h3>'

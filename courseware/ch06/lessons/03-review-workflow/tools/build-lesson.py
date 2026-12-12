@@ -1,288 +1,264 @@
 #!/usr/bin/env python3
-"""6.3 怎样判断这条 GSD 流程符合预期：页面源，生成 lesson.js；连贯内容以分镜为准。
-
-分镜见 ../STORYBOARD.md；页面登记、章节地图、外部截图与重画图内联见 courseware/ch06/tools/lessonkit.py。
-口播在 script.json；生成前先修改这些源文件。
-已完成整节视觉重设计（含 .p-claim、.p-quad、.p-comic、p26a 外部截图佐证页与 p27 四步排障手绘图）；p24 不预写现场结果。
-"""
+"""6.3 页面源。每次展开对应 script.json 中的一段讲述。"""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import NARROW, Lesson, redrawn, ref, shot  # noqa: E402
+from lessonkit import Lesson, ref  # noqa: E402
 
 lesson = Lesson(
     __file__, "6.3", "怎样判断这条 GSD 流程符合预期",
-    summary="先立住验收标准，再讲钻牛角尖、X-Y problem 与四步排障；对照 6.2 留下的计划列出现场检查表，不预写结果，不改生产代码。",
+    summary="对照原需求检查 GSD 的计划，用旧图提示的例子判断该补计划，还是该查代码。",
     prep=[
-        "保持 6.2 建流后的工作区状态，准备好 .planning/ 与 docs/specs/ 供 p24 现场对照；开录前确认生产源码无改动。",
-        "本节不发起新的代码修改请求，聚焦工作流人工验收标准与排障判断。",
-    ],
-)
-scene = lesson.scene
-
-
-scene(
-    id="p21", segment="开篇", layout="lesson-cover",
-    label="怎样判断这条 GSD 流程符合预期",
-    title="怎样判断这条 GSD 流程符合预期？",
-    lead="6.2 已生成工作流与计划；动手改代码前先停一下，立一道人工验收闸门",
-    html=(
-        '<div class="p-flow" style="--n:3;column-gap:38px" data-reveal="0">'
-        '<div class="p-node" data-role="ctx"><span class="p-num">6.2 已交出</span><h3>工作流与计划</h3><p>映射、验证矩阵与任务草稿</p></div>'
-        '<div class="p-node" data-role="gate"><span class="p-num">6.3 · 当前闸门</span><h3>先验收流程本身</h3><p>不重做建流，也不急着改代码</p></div>'
-        '<div class="p-node" data-role="us" style="opacity:.72"><span class="p-num">6.4 合格后再进</span><h3>红绿实现与 UAT</h3><p>用验过的流程改产品</p></div></div>'
-        + '<div class="p-bar" data-reveal="1" style="margin-top:16px">本节问题：怎样判断这条 GSD 流程符合预期？先验流程，再去实施</div>'
-    ),
-    steps=["建流与实施之间的人工闸门", "本节问题"],
-)
-
-scene(
-    id="p22", segment="验收标准",
-    label="框架标了完成，就等于流程通过吗",
-    title="框架标了完成，就等于流程通过吗？",
-    lead="框架打出的完成标记只说明命令步骤走完了，不能代替人对规范依据、验证去向和停止条件的核对",
-    html=(
-        NARROW
-        + '<div class="p-claim" style="gap:32px">'
-        '<div class="p-box" data-role="agent" data-reveal="0" style="padding:12px 16px">'
-        '<span class="p-tag" data-role="agent" style="margin-bottom:6px">框架状态输出</span>'
-        '<q style="font-size:24px;margin-top:6px">Phase 1 planning complete ✓<br><em>ready to execute</em></q>'
-        '<p style="margin-top:8px;font-size:18px;color:var(--p-muted)">只证明命令步骤跑完了，不证明计划内容没跑偏</p></div>'
-        '<ul class="p-checks">'
-        '<li data-reveal="0"><div><b>命令步骤已跑完</b><small>工作区里生成了阶段计划文件</small></div></li>'
-        '<li class="is-no" data-reveal="1"><div><b>原规范还是不是依据？</b><small>有没有偷偷另起一套需求，待人打开核对</small></div></li>'
-        '<li class="is-no" data-reveal="1"><div><b>四个案例都有验证去向吗？</b><small>断言落在可见行为还是私有细节，待人核对</small></div></li>'
-        '<li class="is-no" data-reveal="1"><div><b>停止条件与介入点清楚吗？</b><small>越界时能否当场停下，待人核对</small></div></li>'
-        '</ul></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:4px;padding:7px 18px;font-size:20px">框架完成状态 ≠ 人工验收通过；不能拿一句绿字直接放行进入实施</div>'
-    ),
-    steps=["看框架的完成提示", "三件框架替不了的核对", "完成标记不等于放行"],
-    refs=[
-        ref("Codex 官方文档：Best practices（验证与审查）", "https://learn.chatgpt.com/guides/best-practices", "官方依据"),
+        "保留 6.2 的工作区，打开 docs/specs/ 和 .planning/。对照原验收、REQ-CR01 和 AC-CR01-1 到 4，找出各自的任务和检查方法。",
+        "查看阶段计划是否在三个任务以内、是否逐项修改、何时停下让人检查。用 git status 和差异核对源码及锁文件，不在本节改产品代码。",
+        "实操后补 p24 的画面、结论和口播。记录能否开始开发、理由、待补项，以及一处需要人看界面的地方。",
     ],
 )
 
-scene(
-    id="p23", segment="验收标准",
-    label="验收工作流时，盯紧哪四件事",
-    title="验收工作流时，盯紧哪四件事？",
-    lead="把流程验收收成四个关键检查项，缺了任何一项都不能进入 6.4 写代码",
-    html=(
-        '<div class="p-quad" style="--h:158px">'
-        '<div class="p-box" data-role="ctx" data-reveal="0"><h3>01</h3>'
-        '<div class="p-quote">规范依据未变</div>'
-        '<div class="p-then"><code>docs/specs/</code> 仍是唯一源，CR-01 是追加而非替换</div></div>'
-        '<div class="p-box" data-role="ok" data-reveal="1"><h3>02</h3>'
-        '<div class="p-quote">验证去向齐全</div>'
-        '<div class="p-then">原验收与四新案例全有落点，视觉体验明确归人工</div></div>'
-        '<div class="p-box" data-role="tool" data-reveal="2"><h3>03</h3>'
-        '<div class="p-quote">范围与停止条件</div>'
-        '<div class="p-then">标明来源、允许文件与断言，生产代码修改保持串行</div></div>'
-        '<div class="p-box" data-role="us" data-reveal="3"><h3>04</h3>'
-        '<div class="p-quote">人工检查点可介入</div>'
-        '<div class="p-then">任务间可停下抽查，绝不用「文档变长」冒充已核验</div></div>'
-        '</div>'
-    ),
-    steps=["01 规范依据未变", "02 验证去向齐全", "03 范围与停止条件", "04 人工检查点可介入"],
-)
 
-scene(
-    id="p24", segment="验收标准",
-    label="对照 6.2 产物，现场逐项怎么查",
-    title="对照 6.2 产物，现场逐项怎么查？",
-    lead="打开 6.2 留下的映射、验证矩阵和阶段计划，按下面四行检查点逐项核对",
-    html=(
-        '<div class="p-rec" style="--rf:18px">'
-        '<div class="is-head"><span>打开哪份产物</span><span>现场核对什么具体对象</span><span>出现什么信号就拦下</span></div>'
-        '<div class="is-fail" data-reveal="0">'
-        '<div class="p-cell"><code>.planning/</code> 映射与阶段文档</div>'
-        '<div class="p-cell"><code>REQ-CR01</code> 与原编号能否逐条指回 <code>docs/specs/</code></div>'
-        '<div class="p-why">脱离原规范另编一套新需求</div></div>'
-        '<div class="is-fail" data-reveal="0">'
-        '<div class="p-cell">验证去向矩阵</div>'
-        '<div class="p-cell"><code>AC-CR01-1~4</code> 与原验收是否落到 <code>node:test</code> / 浏览器 / 人工</div>'
-        '<div class="p-why">漏掉案例，或只靠覆盖率充数</div></div>'
-        '<div class="is-fail" data-reveal="1">'
-        '<div class="p-cell">Phase 1 任务计划</div>'
-        '<div class="p-cell">是否 ≤ 3 个串行任务，允许文件与停止条件是否明确</div>'
-        '<div class="p-why">夹带未批准依赖或跨端重构</div></div>'
-        '<div class="is-fail" data-reveal="1">'
-        '<div class="p-cell">工作区 <code>git status</code></div>'
-        '<div class="p-cell">6.2 建流阶段是否守住了零生产代码改动</div>'
-        '<div class="p-why">还没验流程就提前改了源码</div></div>'
-        '</div>'
-        '<div class="p-bar is-light" data-reveal="2" style="margin-top:10px;font-size:19px">只列通用核对单，不预写现场表格结果；全部过关后才放行到 6.4</div>'
-    ),
-    steps=["查规范映射与验证矩阵", "查任务边界与工作区状态", "过关后才放行到 6.4"],
-)
+def page(pid, segment, question, answer, body, steps, **options):
+    lesson.scene(id=pid, segment=segment, label=question.rstrip("？"), title=question,
+                 lead=answer, html=f'<div class="wf62 review63 ch6-keep-lit">{body}</div>',
+                 steps=steps, **options)
 
-scene(
-    id="p25", segment="使用中的坑",
-    label="什么是钻牛角尖，怎么当场认出它",
-    title="什么是钻牛角尖，怎么当场认出它？",
-    lead="第一种常见陷阱：方向一开始就偏了，却在同一条错路上连续追加指令硬推，让上下文越滚越长、问题还在原地",
-    html=(
-        '<div class="p-comic" style="height:292px">'
-        '<div class="p-panel" data-reveal="0" style="padding:48px 16px 14px"><span class="p-cap">1 · 起点走偏</span>'
-        '<div class="p-bubble is-ai" style="font-size:19px">我已帮你重新规划了一套 12 步的新产品需求！</div>'
-        '<div class="p-avatar is-ai" style="width:62px;height:62px">AI</div></div>'
-        '<div class="p-panel" data-reveal="1" style="padding:48px 16px 14px"><span class="p-cap">2 · 连续打补丁硬推</span>'
-        '<div class="p-bubble" style="font-size:19px">别改第 3 条，再补两条限制重试一次！</div>'
-        '<div class="p-row"><div class="p-avatar" style="width:62px;height:62px">我们</div><div class="p-bubble is-ai" style="font-size:17px">收到，又加了 4 个新文件…</div></div></div>'
-        '<div class="p-panel" data-reveal="2" style="padding:48px 16px 14px"><span class="p-cap">3 · 第 6 轮仍在原地</span>'
-        '<div class="p-term" style="font-size:15.5px;margin-bottom:4px;padding:6px 12px">context: 78%<br><span class="bad">规范被冲乱 · 原问题未解</span></div>'
-        '<div class="p-row"><div class="p-avatar" style="width:62px;height:62px">我们</div><div class="p-bubble" style="font-size:18px">路错了！停下换问题！</div></div></div>'
-        '</div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:6px;padding:7px 18px;font-size:19.5px">识别信号：上下文越来越长、补丁越打越多、核心偏离没变 → <b>立刻喊停，回原规范重开</b></div>'
-    ),
-    steps=["第 1 格：起点已经偏离原规范", "第 2 格：顺着错路连续补指令", "第 3 格：上下文膨胀，果断喊停"],
-)
 
-scene(
-    id="p26", segment="使用中的坑",
-    label="什么是 X-Y problem，和 CR-01 有何关系",
-    title="什么是 X-Y problem，和 CR-01 有何关系？",
-    lead="第二种常见陷阱：把临时猜想的实现手段 Y 当成需求去追问 AI，忘了真正要交付给用户的行为 X",
-    html=(
-        '<div class="p-pair" style="grid-template-columns:1fr auto 1fr;gap:18px">'
-        '<div class="p-box" data-role="ok" data-reveal="0" style="padding:16px 20px">'
-        '<div class="p-head"><h3>真正要解决的问题 X</h3><span class="p-tag" data-role="ok">产品目标</span></div>'
-        '<p class="p-big" style="font-size:23px">输入变非法时，用户一眼认出当前图是「上次有效结果」</p>'
-        '<p class="p-sub" style="margin-top:8px">属于可观察行为，由 <code>AC-CR01-1~4</code> 直接验收</p></div>'
-        '<div class="p-join" data-reveal="1"><b>≠</b><span>别拿手段<br>代替目标</span></div>'
-        '<div class="p-box is-dashed" data-role="agent" data-reveal="1" style="padding:16px 20px">'
-        '<div class="p-head"><h3>预先想好的手段 Y</h3><span class="p-tag" data-role="agent">局部猜想</span></div>'
-        '<p class="p-big" style="font-size:23px">追问「怎么在 store 里加 <code>isStaleBanner</code> 字段或新类名」</p>'
-        '<p class="p-sub" style="margin-top:8px">手段也许有用，但写成需求就会绑死实现、漏测真实体验</p></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:12px">验收计划时重点看：断言在测<b>用户看得见的行为 X</b>，还是在测某个<b>预设手段 Y</b></div>'
-    ),
-    steps=["真正要解决的产品问题 X", "预先想好的实现手段 Y", "验收断言必须锚定 X"],
-)
+def art(content):
+    return ('<svg class="r-art" viewBox="0 0 240 160" fill="none" stroke="#344a65" '
+            'stroke-width="3" stroke-linejoin="round" stroke-linecap="round" '
+            f'aria-hidden="true">{content}</svg>')
 
-scene(
-    id="p26a", segment="使用中的坑", layout="evidence-scene",
-    label="X-Y problem：为什么别拿手段代替问题",
-    title="X-Y problem：为什么别拿手段代替问题？",
-    lead="对照 xyproblem.info 的经典定义：只拿着预设手段 Y 去提问时，AI 会顺着把 Y 越写越复杂，却没人替你守住真正的目标 X",
-    html=shot(
-        "external/xyproblem-definition.png",
-        "xyproblem.info · The XY Problem — What is it?",
-        "xyproblem.info 网站对 The XY Problem 的定义与六步过程截图",
-        height=340,
-        note="向 AI 提问或审计划时先把最终可观察目标 X 摆在最前面，别让 AI 顺着预设手段 Y 盲目写到底",
-        reveal=0,
-        note_reveal=1,
-    ),
-    steps=["看 xyproblem.info 六步拆解", "对 AI 更要先亮明目标 X"],
-    refs=[
-        ref("The XY Problem 原文说明", "https://xyproblem.info/", "社区共识"),
-    ],
-)
 
-scene(
-    id="p27", segment="使用中的坑",
-    label="遇到问题时，硬推和排障差在哪",
-    title="遇到问题时，硬推和排障差在哪？",
-    lead="出问题时不要连续加指令硬推，也不要先改代码再倒改规范凑数，而是先复现、缩范围，再对照已有规范分流修改",
-    html=redrawn(
-        "gsd-workflow",
-        "troubleshoot-loop",
-        style="course",
-        max_height=336,
-        source="课程自绘：对照原地连续硬推死循环与先复现、缩小范围、对照规范再分流修改的四步法",
-    ),
-    steps=["上排：连续硬推的死循环", "下排：复现、缩范围、对规范", "右侧分流：修工作流还是修实现"],
-)
+ARROW = """<svg class="r-arrow" viewBox="0 0 100 40" fill="none" stroke="#90521d"
+ stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M5 30Q44 -5 94 23M76 6L94 23 68 28"/></svg>"""
+DOC = """
+<g transform="rotate(-7 116 80)" stroke="#5081bf">
+ <rect x="53" y="19" width="104" height="130" rx="7" fill="#d5e8ff" transform="rotate(-8 105 84)"/>
+ <rect x="68" y="10" width="108" height="131" rx="6" fill="white"/>
+ <path d="M84 31h40" stroke-width="8"/>
+ <path d="M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59" stroke="#abc9ec" stroke-width="5"/>
+</g>"""
+PEN = """<g stroke="#8e511c" transform="rotate(34 167 89)">
+ <path d="M156 28h21v100l-11 22-10-22Z" fill="#ffd470"/>
+ <path d="M156 128h21l-11 22Z" fill="#ffecd0"/>
+ <path d="M156 28h21v15h-21Z" fill="#ff9783"/><path d="M166 53v65"/>
+</g>"""
+LENS = """<g stroke="#805027"><path d="M181 109l39 35" stroke-width="14"/>
+ <circle cx="155" cy="83" r="38" fill="#ffdc74" fill-opacity=".54" stroke-width="6"/>
+ <path d="M134 76q3-12 17-15" stroke="white" stroke-width="6"/></g>"""
+CHECK = """<g transform="rotate(7 120 80)" stroke="#16816f">
+ <rect x="68" y="15" width="108" height="135" rx="8" fill="#e4faf1"/>
+ <rect x="100" y="8" width="44" height="16" rx="4" fill="#238976"/>
+ <path d="M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17" stroke-width="5"/>
+ <path d="M115 50h44M115 82h39M115 114h42" stroke="#86bdad" stroke-width="6"/>
+</g>"""
+STOP = """<g transform="rotate(5 120 80)">
+ <path d="M53 24h87q12 0 12 12v44q0 10-12 10H94l-28 20 4-20H53q-12 0-12-10V36q0-12 12-12Z" fill="#e0edff"/>
+ <path d="M62 47h65M62 66h40" stroke="#7398ce" stroke-width="6"/>
+ <circle cx="160" cy="100" r="42" fill="#fff1c7" stroke="#a96422"/>
+ <path d="M149 83v34M171 83v34" stroke="#a96422" stroke-width="10"/>
+</g>"""
+WINDOW = """<rect x="13" y="17" width="214" height="126" rx="9" fill="white"/>
+ <path d="M14 43h212M29 30h1m12 0h1m12 0h1" stroke-width="5"/>"""
+CODE = WINDOW + """<path d="M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26"
+ stroke="#5385c0" stroke-width="7"/><path d="M87 64h51M78 84h79" stroke="#22957e" stroke-width="7"/>"""
+MISSING = CHECK + """<circle cx="170" cy="116" r="35" fill="#fff0d0" stroke="#ae5221"/>
+ <path d="M158 107c0-22 34-16 24 0-4 6-12 5-12 15m0 11v1" stroke="#ae5221" stroke-width="6"/>"""
+GRAPH = """<path d="M84 96h32v-13h26m-26 13v15h26"/>
+ <rect x="51" y="84" width="33" height="24" rx="5" fill="#dfebff"/>
+ <rect x="142" y="72" width="43" height="21" rx="5" fill="#ffddbd"/>
+ <rect x="142" y="101" width="43" height="21" rx="5" fill="#c2eddf"/>"""
 
-scene(
-    id="p28", segment="使用中的坑",
-    label="哪些做法看似有进展，实则已走偏",
-    title="哪些做法看似有进展，实则已走偏？",
-    lead="下面这四类做法表面上都在往前跑，实际上会掏空后续验证的可靠性",
-    html=(
-        '<div class="p-rec" style="--rf:18px">'
-        '<div class="is-head"><span>表面看起来像进展</span><span>背后漏掉了什么</span><span>在 6.3 怎么拦住</span></div>'
-        '<div class="is-fail" data-reveal="0">'
-        '<div class="p-cell">还没核对映射就往下派发</div>'
-        '<div class="p-cell">输入依据可能已偏离原五层规范</div>'
-        '<div class="p-why">先逐条核完编号映射再放行</div></div>'
-        '<div class="is-fail" data-reveal="1">'
-        '<div class="p-cell">先改实现，再补必过的测试</div>'
-        '<div class="p-cell">断言没见过失败，测不出真差距</div>'
-        '<div class="p-why">强制 6.4 失败测试先行</div></div>'
-        '<div class="is-fail" data-reveal="2">'
-        '<div class="p-cell">把「流程跑完」当成「结果对了」</div>'
-        '<div class="p-cell">命令退出码为 0 不代表提示可读</div>'
-        '<div class="p-why">保留任务间检查与人工 UAT</div></div>'
-        '<div class="is-fail" data-reveal="3">'
-        '<div class="p-cell">拿测试个数或覆盖率当证据</div>'
-        '<div class="p-cell">数字好看仍可能漏掉双错恢复边界</div>'
-        '<div class="p-why">只认四个固定案例与原验收</div></div>'
-        '</div>'
-    ),
-    steps=["没核映射就派发", "先改代码再补测试", "把跑完当成结果对", "拿数量或覆盖率充数"],
-)
 
-scene(
-    id="p29", segment="判断与自检",
-    label="计划核完了、状态也绿了，能直接发布吗",
-    title="计划核完了、状态也绿了，能直接发布吗？",
-    lead="对比已经拿到的计划核对结果和 6.4 才要做的真实交付，先判断现在能不能直接发布",
-    html=(
-        '<div class="p-box" data-role="us" data-reveal="0" style="padding:10px 18px">'
-        '<div class="p-head"><h3 style="font-size:23px">学员判断：计划核对通过、框架状态也显示完成，现在能直接发布吗？</h3><span class="p-tag" data-role="us">先想一步</span></div></div>'
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px" data-reveal="1">'
-        '<div class="p-box" data-role="ok" style="padding:14px 18px">'
-        '<div class="p-head"><h3 style="font-size:23px">6.3 已经拿到的</h3><span class="p-tag" data-role="ok">施工通行证</span></div>'
-        '<p style="font-size:19px">确认工作流仍以 <code>docs/specs/</code> 为依据、验证去向齐全、排障顺序清楚</p></div>'
-        '<div class="p-box is-dashed" data-role="gate" style="padding:14px 18px">'
-        '<div class="p-head"><h3 style="font-size:23px">6.4 还没发生的</h3><span class="p-tag" data-role="gate">交付硬证据</span></div>'
-        '<p style="font-size:19px">失败测试尚未报红、最小实现尚未落盘、人工 UAT 尚未走过真实界面</p></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:10px"><b>不可以发布</b>：本节发出的是进入 6.4 实施的通行证，尚未实施的计划不等于 CR-01 已完成</div>'
-    ),
-    steps=["先做判断", "对比施工通行证与交付硬证据", "不可直接发布"],
-)
+def screen(errors, notice=True, graph=True):
+    content = WINDOW
+    for x, wrong in zip((67, 173), errors):
+        color = "#bd4833" if wrong else "#14836c"
+        mark = "M-6 -6l12 12m0 -12l-12 12" if wrong else "M-8 0l6 5 11-12"
+        content += (f'<g transform="translate({x} 56)" stroke="{color}">'
+                    f'<path d="M-36 0h18M18 0h18"/><path d="{mark}"/></g>')
+    if graph:
+        content += GRAPH
+    if notice:
+        content += '<path d="M68 132h104" stroke="#edab31" stroke-width="8"/>'
+    return content
 
-scene(
-    id="p30", segment="判断与自检",
-    label="工作流跑到一半报错了，怎么应对",
-    title="工作流跑到一半报错了，怎么应对？",
-    lead="工作流执行中途遇到报错或跑偏时，先暂停比较下面两种应对方式",
-    html=(
-        '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
-        '<div class="p-quiz" style="margin-top:12px">'
-        '<div class="p-q" data-role="gate">'
-        '<div class="p-say">做法 A：留在原长对话里继续追加更细的指令，硬逼它给出一个完成标记</div>'
-        '<span class="p-stamp" data-role="gate" data-reveal="1">✗ 钻牛角尖</span>'
-        '<div style="margin-top:8px;font-size:19px;color:#A8350F" data-reveal="1">在错误路径上连续打补丁只会污染上下文，拿到的完成标记也不可信</div></div>'
-        '<div class="p-q" data-role="ok">'
-        '<div class="p-say">做法 B：先复现并缩小范围，打开 <code>docs/specs/</code> 对清差距，再决定修流程还是修代码</div>'
-        '<span class="p-stamp" data-role="ok" data-reveal="2">✓ 四步排障</span>'
-        '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">先锚定已批准规范看清真差距，改哪一层都有明确依据</div></div></div>'
-    ),
-    steps=["暂停比较两种做法", "做法 A：钻牛角尖", "做法 B：四步排障"],
-)
 
-scene(
-    id="p31", segment="小结",
-    label="带着什么进入 6.4", title="带着什么进入 6.4？",
-    lead="这一节不改生产代码；带上核验好的工作流和排障共识，下一节用失败测试和人工走查完成 CR-01",
-    html=(
-        '<div class="p-sketch">'
-        '<div class="p-ribbon" data-reveal="0">6.3 小结 · 流程先过人工关，排障不往死胡同推</div>'
-        '<div data-reveal="0"><h3 style="text-align:center">一个核心判断</h3>'
-        '<div class="p-star" style="width:220px;font-size:22px">框架显示完成<br>只是走完步骤<br>不能代替观察</div></div>'
-        '<div data-reveal="1"><h3>本节留下的</h3><ul class="p-exits" style="gap:10px">'
-        '<li class="is-pass" style="font-size:21px">经四象限核对的工作流</li>'
-        '<li class="is-pass" style="font-size:21px">钻牛角尖与 X-Y 避坑判断</li>'
-        '<li class="is-pass" style="font-size:21px">复现→缩范围→对规范排障法</li></ul></div>'
-        '<div class="p-next" data-reveal="2"><h3>下一节</h3><div class="p-box" data-role="us">'
-        '<h3>6.4 完成 CR-01</h3>'
-        '<p>先写失败测试，再做最小实现与回归，最后走一遍人工 UAT</p></div></div>'
-        '</div>'
-    ),
-    steps=["一个核心判断", "本节留下的", "下一节 6.4"],
-)
+def path(pictures, *items):
+    parts = []
+    assert len(pictures) == len(items)
+    for i, (picture, (number, title, detail)) in enumerate(zip(pictures, items)):
+        parts.append(f'<div data-reveal="{i}">{ARROW if i else ""}{art(picture)}'
+                     f'<strong><i>{number}</i>{title}</strong>{detail}</div>')
+    return '<div class="r-route">' + ''.join(parts) + '</div>'
+
+
+def compare(pictures, *pairs, quiz=False):
+    assert len(pictures) == len(pairs)
+    return ''.join(
+        f'<div class="r-row" data-reveal="{0 if quiz else i}">{art(picture)}<span>{left}</span>'
+        f'<b data-reveal="{i + 1 if quiz else i}">{ARROW}{right}</b></div>'
+        for i, (picture, (left, right)) in enumerate(zip(pictures, pairs))
+    )
+
+
+page("p21", "为什么要检查", "怎样判断这条 GSD 流程符合预期？",
+     "拿原需求对照计划，看每条要求有没有人做、有没有办法检查",
+     path([DOC + PEN, CHECK + LENS, CODE],
+          ("6.2", "制订计划", "给旧图加一句提示"),
+          ("6.3", "检查计划", "四种情况都安排了吗？"),
+          ("6.4", "按计划开发", "检查通过后，先写测试")),
+     ["回到旧图提示", "核对四种情况", "何时开始写测试"], layout="lesson-cover")
+
+page("p22", "为什么要检查", "AI 说计划做好了，为什么还要检查？",
+     "计划写完了，也可能漏掉一条需求",
+     f"""
+     <div class="r-duo">
+       <div data-reveal="0">{art(CHECK)}<strong>示例 · AI 的回复</strong>“计划已经写好了。”</div>
+       <div data-reveal="1">{ARROW}{art(MISSING)}<strong>计划里列了三种情况</strong>
+         ① 一边输错<br>② 两边都错，只修好一边<br>③ 两边都修好，重新比较</div>
+     </div>
+     <div class="wf-banner" data-reveal="2"><b class="wf-error">漏了第 ④ 种</b>　新开页面，第一次就输错</div>""",
+     ["示例回复", "三种情况的共同点", "从来没有旧图"])
+
+page("p23", "怎么检查", "检查一份计划，主要看什么？",
+     "看需求有没有变、检查有没有漏、能改哪里、什么时候要停",
+     path([DOC, MISSING, CODE + LENS, STOP],
+          ("01", "需求对吗？", "要保留旧图，还是清空？"),
+          ("02", "检查全吗？", "第一次就输错，测了吗？"),
+          ("03", "能改哪里？", "要动比较算法吗？"),
+          ("04", "何时停下？", "哪一步得等人确认？")),
+     ["需求", "检查", "范围", "停下确认"])
+
+def result_strip():
+    cases = [
+        ("一边输错", (0, 1), "保留旧图和摘要", "提示：上次有效结果"),
+        ("两边都错，只修好一边", (1, 0), "旧图和摘要还在", "提示：上次有效结果"),
+        ("两边改成相同的值", (0, 0), "重新比较，结果相同", "旧图提示消失"),
+        ("新开页面，首次就输错", (0, 1), "只报错，没有旧图和提示", "示例计划漏了这条"),
+    ]
+    frames = []
+    for i, (action, errors, outcome, note) in enumerate(cases):
+        drawing = screen(errors, notice=False, graph=i < 2)
+        if i == 2:
+            drawing += """<text x="120" y="110" text-anchor="middle" font-size="24"
+                          fill="#157864" stroke="none">0 处差异</text>"""
+        elif i == 3:
+            drawing += """<path d="M120 75l26 44H94Z" fill="#ffded2" stroke="#b23926"/>
+                          <path d="M120 89v12m0 8v1" stroke="#b23926" stroke-width="5"/>"""
+        frames.append(f'<div data-reveal="{i}"><strong>{i+1}. {action}</strong>'
+                      f'{art(drawing)}<b>{outcome}</b><span>{note}</span></div>')
+    return '<div class="r-film">' + ''.join(frames) + '</div>'
+
+
+def folder(allowed):
+    ink, paper = ("#157864", "#d2f3e6") if allowed else ("#ae4130", "#ffe0d7")
+    mark = "M159 109l15 13 28-33" if allowed else "M165 93l31 29m-1-30-30 31"
+    return art(f"""
+      <g stroke="{ink}" transform="rotate(-4 114 82)">
+        <path d="M30 124V34q0-8 9-8h51l17 17h81q9 0 9 9v75Z" fill="{paper}"/>
+        <path d="M52 110V49h113v61" fill="white" transform="rotate(-9 110 70)"/>
+        <path d="M68 97V38h107v59" fill="white" transform="rotate(6 110 70)"/>
+        <path d="M84 52l64 6" stroke-width="5"/>
+        <path d="M30 72q0-7 8-7h158l-7 66H39q-7 0-7-7Z" fill="{paper}"/>
+        <path d="M52 90h55m-55 15h40" stroke-width="6"/>
+      </g>
+      <circle cx="181" cy="108" r="35" fill="white" stroke="{ink}"/>
+      <path d="{mark}" stroke="{ink}" stroke-width="7"/>""")
+
+
+page("p23a", "怎么检查", "怎么知道 AI 有没有误解或漏掉需求？",
+     "从原需求出发，逐条找出计划里要检查的结果",
+     result_strip()
+     + '<div class="wf-note" data-reveal="4">程序查：提示出现了吗？　人看：能一眼认出这是旧图吗？</div>',
+     ["旧图还在", "只修好一边", "重新比较", "补上第四条", "人看什么"])
+
+page("p23b", "怎么检查", "怎么防止 AI 改了不该改的地方？",
+     "写清楚允许改的文件，超出范围就停下来问人",
+     f"""<div class="r-scope">
+       <div data-reveal="0"><q>完善提示功能</q>{folder(True)}
+         <strong>只改这两处</strong>结果区的提示和对应测试</div>
+       <div data-reveal="1"><q>顺便优化一下</q>{folder(False)}
+         <strong>这次不动</strong>比较算法和项目依赖</div>
+       <div data-reveal="2"><q>还要改其他文件呢？</q>{art(STOP)}
+         <strong>先停下来</strong>说清原因，等我确认再改</div>
+     </div>""",
+     ["允许改什么", "不改什么", "何时等人确认"])
+
+page("p24", "怎么检查", "上一节生成的计划，符合这些要求吗？", "",
+     '<div class="wf-banner" data-reveal="0">实操占位：对照原需求检查 6.2 的计划，找出需要人看的地方，判断能否开始开发</div>',
+     ["现场核对计划"])
+
+page("p25", "发现问题怎么办", "AI 做偏了，继续加要求有用吗？",
+     "方向错了，先停下来纠正目标。顺着错路反复改，就是钻牛角尖",
+     path([WINDOW + f'<text x="120" y="102" text-anchor="middle" stroke="none" fill="#ad4230" '
+                    f'font-size="{size}">{label}</text>'
+           for size, label in [(18, "没有结果"), (18, "结果已清空"), (34, "结果已清空")]],
+          ("1", "AI 的提议", "“输入出错就清空旧图。”"),
+          ("2", "我接着说", "“那就加一句说明。”"),
+          ("3", "我又说", "“再把字放大。”"))
+     + """<div class="wf-banner" data-reveal="3">回到原需求：<b>保留旧图</b>，告诉用户这是上次的结果</div>""",
+     ["假设清空旧图", "补一句话", "放大文字", "纠正目标"])
+
+page("p26", "发现问题怎么办", "为什么 AI 照我说的做了，问题还在？",
+     "只说想用的办法，没说想解决的问题，AI 就可能帮错忙",
+     f"""
+     <div class="r-duo">
+       <div data-reveal="0">{art(WINDOW + '<text x="120" y="108" text-anchor="middle" stroke="none" fill="#5385c0" font-size="52">A → A⁺</text>')}<strong>我问的是办法 Y</strong>“怎么把提示字调大？”</div>
+       <div data-reveal="1">{ARROW}{art(screen((1, 0), False) + LENS)}<strong>我想解决的问题 X</strong>“用户把旧图当成了这次的结果。”</div>
+     </div>
+     <div class="wf-banner" data-reveal="2">换个问法：输入错了，图还在。<b>怎么让用户知道这是上次的结果？</b></div>
+     <div class="wf-note" data-reveal="3">只问 Y，没说 X，这就叫 X-Y problem</div>""",
+     ["字号", "误认旧图", "换个问法", "给现象起名"],
+     refs=[ref("The XY Problem", "https://xyproblem.info/")])
+
+page("p27", "发现问题怎么办", "发现结果不对，先做什么？",
+     "用同样的输入再试一次，找出从哪一步开始不对，再对照原需求",
+     '<strong data-reveal="0">假设：只修好一边，旧图提示就消失了</strong>'
+     + path([screen((1, 1)), screen((1, 0), False), DOC + LENS, MISSING],
+          ("01", "再试一次", "先比较成功，再把两边都改错"),
+            ("02", "找到出错那一步", "只修好 After，提示消失"),
+            ("03", "对照原需求", "Before 还错着，提示应该保留"),
+            ("04", "查计划", "有没有安排这一步检查？")),
+     ["重现问题", "只修好 After", "对照规则", "找任务"])
+
+EXTRA_FIX = """<path d="M85 48C56 34 31 53 49 68S107 61 82 46"
+ stroke="#bb422c" stroke-width="3.5"/>"""
+MISSING_NOTICE = """<path d="M65 132Q120 130 175 132" stroke="#bf4129"
+ stroke-width="6" stroke-dasharray="7 7"/>
+ <path d="M185 127l10 10m0-10-10 10" stroke="#bf4129"/>"""
+
+page("p28", "发现问题怎么办", "该补计划、改测试，还是查代码？",
+     "计划漏了就补，测试做错了就改。两项都对，提示却消失了，再查代码",
+     f"""
+     <strong data-reveal="0">两边都错，只修好右边，旧图提示应该还在</strong>
+     <div class="r-diagnose">
+       <div data-reveal="1">① 计划只写了“两边都修好”
+         {art(MISSING)}<strong>补计划</strong>加上“只修好右边”这一项</div>
+       <div data-reveal="2">② 计划写了，测试却修了两边
+         {art(screen((0, 0), False, False) + EXTRA_FIX)}
+         <strong>改测试</strong>保留左边的错误，再检查提示</div>
+       <div data-reveal="3">③ 测试只修了右边，提示却没了
+         {art(screen((1, 0), False) + MISSING_NOTICE)}
+         <strong>查代码</strong>到 6.4 查提示为什么提前消失</div>
+     </div>""",
+     ["对照原需求", "漏了这一步", "测试多修了一边", "提示提前消失"])
+
+page("p30", "发现问题怎么办", "这份开发计划，哪三处需要改？",
+     "先核对需求，再按需求写测试，最后还要让人看实际页面",
+     compare([CODE, CHECK, WINDOW + GRAPH + LENS],
+             ("① 直接改提示", "先核对四种情况，别漏掉第一次就输错"),
+             ("② 照着改好的代码补测试", "先按需求写测试，检查只修好一边时的提示"),
+             ("③ 测试全过就算完成", "打开页面，看看能不能一眼认出旧图"), quiz=True),
+     ["先看三行计划", "先检查", "测试按什么写", "人还要看什么"])
+
+page("p31", "何时开始开发", "什么时候可以让 AI 开始改代码？",
+     "需求对得上、检查没遗漏、改动范围清楚、知道何时停下来问人，就可以开始",
+     path([DOC + PEN, CHECK, CODE + LENS],
+          ("6.2", "制订计划", "原来的要求和新增的四种情况"),
+          ("6.3", "写下检查结果", "能否开工？还缺什么？哪一步要人看？"),
+          ("6.4", "通过后再开发", "先写测试，再改代码，最后看页面")),
+     ["原需求和新要求", "记录判断理由", "从测试开始"])
 
 lesson.write()

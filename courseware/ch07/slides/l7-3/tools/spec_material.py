@@ -1,5 +1,4 @@
 """同一份课堂 SPEC 的累积展示；依据已确认讲述整理，不冒充历史文件。"""
-import re
 from html import escape
 from pathlib import Path
 
@@ -64,17 +63,7 @@ function render(){let i=sections.findIndex(s=>'#'+s.id===location.hash);if(i<0)i
 select.onchange=()=>{const url=new URL(location.href);url.searchParams.set('through',select.value);url.hash=select.value;history.replaceState(null,'',url);render();};addEventListener('hashchange',render);render();
 </script></body></html>'''
     (OUT / 'spec.html').write_text(html)
-    # 本地服务会下载 .md；录制时用源文档的 HTML 摘录，而不是直链 README。
-    root = OUT.parents[4]
-    source = (root / 'courseware/ch07/materials/dataset/README.md').read_text()
-    names = ['机器人','帧率','摄像头','下载量','任务描述']
-    rows = {cells[0]:cells for line in source.splitlines() if line.startswith('| ')
-            if len(cells := [c.strip() for c in line.strip('|').split('|')]) == 4 and cells[0] in names}
-    assert len(rows)==5
-    def inline(value):
-        return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',re.sub(r'`([^`]+)`',r'<code>\1</code>',escape(value)))
-    table=''.join('<tr id="'+anchor+'">'+''.join('<td>'+inline(c)+'</td>' for c in rows[name])+'</tr>' for name,anchor in zip(names,['robot','fps','cameras','downloads','tasks']))
-    (OUT / 'data-overview.html').write_text('''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>检索库里的信息</title><style>body{font:20px/1.7 system-ui;margin:32px;color:#243042;background:#f4f2eb}main{max-width:1180px;margin:auto}table{border-collapse:collapse;width:100%}td,th{padding:16px;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}td:nth-child(1){white-space:nowrap;font-weight:700}td:nth-child(2){min-width:125px;white-space:nowrap}code{font-size:17px}tr{scroll-margin-top:65px}nav{position:sticky;top:0;background:#f4f2eb;padding:10px 0;z-index:1}nav a{margin-right:20px}a{color:#195a46}td{overflow-wrap:anywhere}@media(max-width:700px){body{margin:16px}table,tbody,tr,td,th{display:block}thead{display:none}td{padding:8px}tr{border-bottom:2px solid #aaa}}</style></head><body><main><nav><a href="../index.html?mode=slides&step=0#pwork">← 回到产品任务</a><a href="#robot">型号与数值字段</a><a href="#downloads">下载量与任务原文</a></nav><h1>检索库里的信息</h1><p>来自课程数据 README 的字段清单；下载量固定在快照日期</p><table><thead><tr><th>信息</th><th>字段</th><th>含义和单位</th><th>要注意的</th></tr></thead><tbody>'''+table+'</tbody></table></main></body></html>')
+    # data-overview.html 保留旧快照的字段说明，独立于当前学员数据 README。
 
 if __name__ == '__main__':
     build()

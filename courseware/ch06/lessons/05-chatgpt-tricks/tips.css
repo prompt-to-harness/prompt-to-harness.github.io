@@ -1,0 +1,61 @@
+.tips {
+  container-type: inline-size;
+  line-height: 1.5;
+  text-align: center;
+  color: #243448;
+}
+.tips strong {
+  display: block;
+  margin: .25em 0;
+  color: #087463;
+  font-size: 1.16em;
+}
+.tips em { font-style: normal; background: linear-gradient(transparent 68%, #ffdc99 68%); }
+.tips .tip-art { display: block; width: 100%; height: 155px; margin: auto; }
+.tip-path, .tip-branch, .tip-schedule, .tip-split, .tip-days, .practice {
+  display: grid;
+  align-items: center;
+}
+.tip-path { align-items: start; }
+.tip-path.sequence { grid-template-columns: 28% 8% 28% 8% 28%; }
+.tip-path.choices { grid-template-columns: repeat(3, 1fr); }
+.tip-path.pair { grid-template-columns: 44% 12% 44%; }
+.tip-arrow { width: 100%; max-width: 108px; }
+.tip-path .tip-arrow { margin-top: 60px; }
+.tip-note { margin: .85em auto 0; color: #8a461b; font-weight: 600; }
+.tip-branch { grid-template-columns: 32% 19% 49%; }
+.tip-branch > svg { width: 100%; }
+.tip-options > div, .tip-names > div {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  text-align: left;
+  align-items: center;
+}
+.tip-options > div + div strong { color: #a14b15; }
+.tip-options .tip-art { height: 140px; width: 85%; }
+.tip-schedule { grid-template-columns: 42% 58%; }
+.tip-days { grid-template-columns: 24% 14% 24% 14% 24%; }
+.tip-days strong {
+  width: fit-content;
+  margin: 0 auto .5em;
+  padding: .15em .6em;
+  border-bottom: 4px solid #e0a545;
+  transform: rotate(-3deg);
+}
+.tip-split { grid-template-columns: 46% 54%; }
+.tip-names .tip-art { height: 95px; }
+.tip-names strong { margin: 0; }
+.practice { grid-template-columns: 32% 1fr; gap: 3%; max-width: 930px; margin: 1.4em auto; text-align: left; line-height: 1.75; }
+.practice .tip-art { height: 200px; }
+.tips .step-past { opacity: 1; }
+@container (max-width: 920px) {
+  .tips .tip-path, .tip-schedule, .tip-branch, .tip-split, .practice { grid-template-columns: 1fr; gap: 16px; }
+  .tip-path .tip-arrow { margin: 6px auto; width: 52px; transform: rotate(90deg); }
+  .tip-branch > svg { display: none; }
+  .tip-options > div { grid-template-columns: 28% 72%; }
+  .tip-options .tip-art { height: 110px; }
+  .tip-days { grid-template-columns: 28% 8% 28% 8% 28%; font-size: .9em; }
+  .tip-days strong { padding: 0 .2em; }
+  .practice { text-align: center; margin: 0 auto; }
+  .practice .tip-art { height: 135px; }
+}

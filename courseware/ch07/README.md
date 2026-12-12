@@ -10,11 +10,11 @@ uv run --locked python -m http.server 8842 --bind 127.0.0.1
 uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
 ```
 
-[课件源索引](lesson-sources.json)登记全课 PPT、各段画面源、画面深链和配套材料入口。调整画面源后依次运行 `uv run --locked python tools/ch07_presentation.py` 与 `uv run --locked python tools/build-ch07-narration.py`。改动 7.3 素材时，在[素材源表](slides/l7-4/material-links.json)记录新旧地址和原因并重建对应页。GitHub Pages 按课程现有发布设置提供 PPT 和学员材料。完整逐字稿可在仓库的静态预览打开。
+[课件源索引](lesson-sources.json)登记全课 PPT、各段画面源、画面深链和配套材料入口。[PPT 和逐字稿跳转清单](../../docs/reviews/ch07/2026-12-12-formal-courseware-links.md)可用于清点发放内容。调整画面源后依次运行 `uv run --locked python tools/ch07_presentation.py` 与 `uv run --locked python tools/build-ch07-narration.py`。改动 7.3 素材时，在[素材源表](slides/l7-4/material-links.json)记录新旧地址和原因并重建对应页。GitHub Pages 按课程现有发布设置提供 PPT 和学员材料。完整逐字稿可在仓库的静态预览打开。
 
 ## 推送前验收
 
-`make check` 会从静态服务打开全课 PPT，逐步检查各页的标题和正文重叠、正文与进度条相交、素材越界和链接遮挡。检查失败会列出场景和步数，并保存失败画面。
+`make check` 会从静态服务打开全课 PPT，逐步检查标题和正文重叠、正文与进度条相交、素材越界和链接遮挡。随后从课程目录核对仓库预览与实际 Pages 产物的跳转。版面检查失败会列出场景和步数，并保存失败画面。
 
 涉及课件版面时，交付前用下面的命令保存各状态的截图。等待字体和画面稳定后检查，再从干净检出复点跳转。
 

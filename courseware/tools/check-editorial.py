@@ -17,6 +17,9 @@ from courseware_files import source_files
 courseware = Path(__file__).resolve().parents[1]
 repo = courseware.parent
 errors, hints = [], []
+ch07 = courseware / 'ch07'
+ch07_registry = json.loads((ch07 / 'lesson-sources.json').read_text())
+ch07_sections = {ch07 / section['directory'] for section in ch07_registry['lessons']}
 
 
 def source_hints(scene):
@@ -49,6 +52,7 @@ screen_files = [
     path for path in screen_files
     if trial_outputs not in path.parents
     and debug_evidence not in path.parents
+    and ch07 / 'replays' not in path.parents
 ]
 element_period = re.compile(r'>([^<>。]*)。</')
 field_period = re.compile(r'"(?:title|label|kicker)":\s*"([^"。]*)。"')
@@ -56,8 +60,11 @@ field_period = re.compile(r'"(?:title|label|kicker)":\s*"([^"。]*)。"')
 reading_section = re.compile(r'<section data-ev-reading=\\"[^"\\]*\\"[^>]*>.*?</section>', re.S)
 # 页面里逐字展示的外部或课程原文（如 4.2 的需求笔记）用 <blockquote data-quote="出处"> 包住，按原文保留标点（ED-001 引用例外）
 quote_block = re.compile(r'<blockquote data-quote=\\"[^"\\]*\\"[^>]*>.*?</blockquote>', re.S)
+ch07_reading = re.compile(r'<div class=\\"(?:merged-reading|dw-read)\\">.*?</div>', re.S)
 for path in sorted(screen_files):
     text = path.read_text()
+    if ch07 in path.parents and path.name == 'lesson.js':
+        text = ch07_reading.sub(lambda m: '\n' * m[0].count('\n'), text)
     text = reading_section.sub(lambda m: '\n' * m[0].count('\n'), text)
     text = quote_block.sub(lambda m: '\n' * m[0].count('\n'), text)
     for pattern in (element_period, field_period):
@@ -94,6 +101,9 @@ for builder in sorted(builders):
 
 # ED-011: narration lives in each lesson's script.json; hand-written lesson.js must carry the same text
 for lesson_js in sorted(source_files(courseware, 'lesson.js')):
+    # The chapter deck is a projection of the registered section sources.
+    if lesson_js == ch07 / 'lesson.js':
+        continue
     if 'archive' not in lesson_js.parts and not (lesson_js.parent / 'script.json').exists():
         errors.append(f'ED-011 {lesson_js.parent.relative_to(repo)} 缺少 script.json：口播的唯一来源，用 tools/rebuild-lesson.py 的说明补建')
 result = subprocess.run([sys.executable, str(courseware / 'tools' / 'rebuild-lesson.py'), '--check'], capture_output=True, text=True)
@@ -106,6 +116,10 @@ stage = re.compile(r'【操作提示｜[^\n]+】')
 cue = re.compile(r'【切换｜[^】\n]+】')
 for path in sorted(source_files(courseware, 'script.json')):
     if 'archive' in path.parts:
+        continue
+    # Chapter 7 separates operation cues and spoken text in its narration projection.
+    # build-ch07-narration.py validates the source-to-slide and source-to-cue bindings.
+    if path.parent in ch07_sections:
         continue
     lesson_path = path.parent / 'lesson.js'
     scenes = {}

@@ -42,7 +42,7 @@ uv run python courseware/ch07/slides/l7-4/tools/build-iteration.py --work ai-cod
 | 最后检查汇总 | 展示 13/18 与检查条件，不公开整套题 | 1 页 | 从已有报告提取结果；问题说明沿用 BASELINE | 本地导航“固定版本最后检查” |
 | 原始实现闭环 | 连接SPEC、原始请求、实现和去留 | 已接入历史前半程 | 原接入与完整基线已有；分析到去留仍缺，见本文顶部清单 | [缺口与分镜](../STORYBOARD.md) |
 
-在仓库根目录先按[共用快照说明](../../../case-snapshots/README.md)重建已有记录，再运行：
+在仓库根目录先按[共用快照说明](../../../replays/README.md)重建已有记录，再运行：
 
 ```sh
 uv run python courseware/ch07/slides/l7-4/tools/build-materials.py
