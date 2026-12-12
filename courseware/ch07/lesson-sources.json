@@ -84,7 +84,17 @@
   "presentation_build": "uv run tools/ch07_presentation.py",
   "product_recording_url": "product/index.html",
   "presentation_material_routes": {
-    "http://127.0.0.1:8863/": "replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output",
     "slides/l7-3/materials/practice-replay.html": "replays/l7-dryrun/p3-practice-20261104/replay/index.html"
-  }
+  },
+  "product_live_url": "http://127.0.0.1:8863/",
+  "product_public_url": "product/live.html",
+  "presentation_material_changes": [
+    {
+      "page": "P3-ppreview",
+      "previous": "replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output",
+      "local": "http://127.0.0.1:8863/",
+      "public": "product/live.html",
+      "reason": "展示 R5 产品界面；旧快照 SQL 入口保留原运行定位"
+    }
+  ]
 }

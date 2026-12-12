@@ -9,12 +9,12 @@ window.lesson = {
       "segment": "成品预览",
       "title": "检索助手的回答和依据",
       "lead": "成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。",
-      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote data-quote=\"录制时的原始请求\" class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">运行记录保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\" data-r5-preview>打开本地成品网页 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">回放这次检索（旧快照）↗</a></div><p role=\"status\" data-r5-status hidden></p></div>",
+      "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote data-quote=\"录制时的原始请求\" class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>旧快照查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">旧快照回放保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\">打开 R5 产品 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">查看旧快照的 SQL 记录↗</a></div></div>",
       "steps": [
         "最终成品预览"
       ],
       "script": [
-        "【定位｜PPT 第 1 页：检索助手成品预览】\n\n上一节我们看完了需求和 SQLite 数据库，也分清了 Workflow 和 Agent 的差别。\n这一节我们正式动手把检索助手做出来。\n先看一眼成品。这是用旧快照保存的真实回放，跟做时用上一节刚自建的数据库。\n\n【定位｜产品页 · 叠毛巾回放（提问、结果表与右侧查询记录）｜materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output】\n\n比如我想训练一个叠毛巾的策略，还要求数据是 30 帧。\n我在这里问一句，就能看到符合这两个条件的数据集名单，可以点进去看来源，也可以按帧率、摄像头和许可证比较这些数据。\n右边还能看到这次用了哪条查询、找到了哪些任务原文。\n等会儿看架构的时候，我们就能对上这些步骤是从哪里来的。"
+        "【定位｜PPT 第 1 页：检索助手成品预览】\n\n上一节我们看完了需求和 SQLite 数据库，也分清了 Workflow 和 Agent 的差别。这一节我们正式动手把检索助手做出来。先看一眼成品。\n\n【定位｜R5 产品页 · 提问入口｜product_live_url】\n\n比如我想训练一个叠毛巾的策略，还要求数据是 30 帧。我可以在这里输入这两个条件，提交后再看系统找到哪些数据集。\n\n【定位｜旧快照叠毛巾回放 · 同一次运行的 SQL 结果｜materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output】\n\n这次保存的运行找到了 21 份数据集。右边还能看到用了哪条查询、找到了哪些任务原文。跟做时用上一节自己构建的数据库，查到的结果可能不同。等会儿看架构的时候，我们就能对上这些步骤是从哪里来的。"
       ],
       "teaching": [],
       "source": "index.html#ppreview",

@@ -294,7 +294,8 @@ def make_data(source_overrides=None):
                             elif loc_parts:
                                 actual_label = '当前画面：' + loc_parts[0].strip()
                                 if len(loc_parts) > 1 and loc_parts[1].strip():
-                                    actual_url = urljoin(base, loc_parts[1].strip())
+                                    target = loc_parts[1].strip()
+                                    actual_url = registry[target] if target == 'product_live_url' else urljoin(base, target)
                             elif scene == 'ppreview' and pi > 0:
                                 actual_label = '当前画面：产品页叠毛巾回放'
                                 actual_url = base+'materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output'

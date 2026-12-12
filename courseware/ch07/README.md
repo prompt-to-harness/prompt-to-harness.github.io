@@ -2,7 +2,7 @@
 
 [正式课程目录](../index.html#ch07-title) · [学员数据与评测](materials/dataset/README.md) · [全课 PPT](index.html?mode=slides) · [全课逐字稿](speaker.html) · [检索助手录制入口](product/index.html) · [课程讨论稿](../../docs/outline/ch07-discussion.md) · [回放说明](replays/README.md)
 
-从仓库根目录启动静态预览，然后从课程目录打开课件。7.2 的回答和查询记录打开同一次运行的回放。录制机可按[产品入口](product/index.html)的说明用随课提供的 R5 源码接入本地数据库与模型。
+从仓库根目录启动静态预览，然后从课程目录打开课件。7.2 的「打开 R5 产品」在仓库预览直连本机 R5；Pages 打开同一产品的界面，提供本机入口与启动说明。「查看旧快照的 SQL 记录」定位到历史运行。录制机可按[产品入口](product/index.html)的说明用随课提供的 R5 源码接入本地数据库与模型。
 
 ```sh
 uv run --locked python -m http.server 8842 --bind 127.0.0.1

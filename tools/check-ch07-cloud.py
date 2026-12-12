@@ -95,7 +95,9 @@ def play_chapter(context, page, board, published):
     context.route('**/*', isolate_remote)
     for url, (stop, _) in targets.items():
         target = urlsplit(url)
-        assert target.scheme in {'http', 'https'} and target.port != 8863, url
+        assert target.scheme in {'http', 'https'}
+        if url == registry['product_live_url']:
+            assert not published and urlsplit(stop).fragment == 'P3-ppreview'
         open_page(page, stop)
         with page.expect_popup() as opened:
             page.locator('.scene:not([hidden])').evaluate("""(scene, url) => {
@@ -174,7 +176,13 @@ def check_course_index(page, board, published):
         expect(chapter.get_by_role("link", name="学员数据与评测集")).to_have_attribute(
             "href", "https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/"
                     "courseware/ch07/materials/dataset/README.md")
-        chapter.locator(".section-card a").nth(link).click()
+        card = chapter.locator(".section-card").nth(link)
+        expect(card.locator("p")).not_to_be_empty()
+        card.get_by_role("link", name="阅读与演示").click()
+        expect(page.locator('#' + stop)).to_be_visible()
+        expect(page.locator('body')).to_have_attribute('data-mode', 'scroll')
+        open_page(page, index)
+        card.locator('strong a').click()
         expect(page.locator('.scene:not([hidden])')).to_have_id(stop)
     open_page(page, index)
     chapter.get_by_role("link", name="全课 PPT").click()
@@ -227,27 +235,73 @@ def check_product_recording(page, board, published):
     preview = urljoin(board, registry['presentation_url'] + '?mode=slides&step=0#P3-ppreview')
     open_page(page, preview)
     active = page.locator('.scene:not([hidden])')
+    product = active.get_by_role('link', name='打开 R5 产品')
+    sql = active.get_by_role('link', name='查看旧快照的 SQL 记录')
+    expect(active.locator('.dw-controls a')).to_have_count(2)
+    if published:
+        with page.expect_popup() as opened:
+            product.click()
+        app = opened.value
+        app.wait_for_url(urljoin(board, registry['product_public_url']))
+        expect(app.get_by_role('heading', name='找到能训练的机器人数据')).to_be_visible()
+        expect(app.get_by_role('textbox', name='问题')).to_be_visible()
+        expect(app.get_by_role('button', name='查询', exact=True)).to_be_disabled()
+        expect(app.get_by_role('link', name='打开本机 R5 产品')).to_have_attribute('href', registry['product_live_url'])
+        app.get_by_role('link', name='启动说明').click()
+        expect(app.locator('#r5-start')).to_be_visible()
+        app.close()
+    else:
+        expect(product).to_have_attribute('href', registry['product_live_url'])
     with page.expect_popup() as opened:
-        active.get_by_role('link', name='检索助手演示').click()
-    guide = opened.value
-    guide.wait_for_url(urljoin(board, registry['product_recording_url']))
+        sql.click()
+    replay = opened.value
+    expect(replay.locator('#course-case')).to_have_value('p3-20261104-task')
+    route = parse_qs(urlsplit(replay.url).fragment)
+    assert route['event'] == ['24'] and route['tab'] == ['output'], replay.url
+    assert replay.evaluate('workflowPanel.events.get(workflowPanel.focusEvent).output.row_count') == 21
     assert page.url == preview
-    expect(guide.get_by_role('heading', name='检索助手演示')).to_be_visible()
-    expect(guide.locator('[data-local-recording]')).to_have_count(0 if published else 1)
-    for label, event in (('打开叠毛巾案例的历史回答', 28), ('打开同一次运行的查询结果', 24)):
-        with guide.expect_popup() as opened:
-            guide.get_by_role('link', name=label).click()
-        replay = opened.value
-        expect(replay.locator('#course-case')).to_have_value('p3-20261104-task')
-        route = parse_qs(urlsplit(replay.url).fragment)
-        assert route['event'] == [str(event)] and route['tab'] == ['output'], replay.url
-        if event == 24:
-            assert replay.evaluate('workflowPanel.events.get(workflowPanel.focusEvent).output.row_count') == 21
-        replay.close()
-    if not published:
-        guide.get_by_role('link', name='本段逐字稿').click()
-        expect(guide.locator('#P3-ppreview-0-0')).to_be_attached()
-    guide.close()
+    replay.close()
+
+
+def check_spec_sidebar(page, board):
+    route = urljoin(board, 'slides/l7-3/materials/workflow-spec-canvas.html')
+    open_page(page, route + '?spec=1')
+    sidebar = page.locator('#specWin')
+    canvas = page.locator('#canvasViewport')
+    toggle = page.locator('#specToggleBtn')
+    expect(toggle).to_have_attribute('aria-expanded', 'true')
+    initial = sidebar.bounding_box()
+    assert initial and abs(canvas.bounding_box()['x'] + canvas.bounding_box()['width'] - initial['x']) <= 1
+    page.locator('#zoomInBtn').click()
+    expect(sidebar).to_be_visible()
+    assert sidebar.bounding_box() == initial
+    page.keyboard.press('ArrowRight')
+    expect(sidebar).to_be_hidden()
+    page.locator('#stepsNav').get_by_role('button', name=re.compile(r'\. 输入$')).click()
+    expect(sidebar).to_be_visible()
+    page.keyboard.press('ArrowRight')
+    expect(sidebar).to_be_visible()
+    assert sidebar.bounding_box() == initial
+    toggle.click()
+    expect(sidebar).to_be_hidden()
+    assert canvas.bounding_box()['width'] > initial['x']
+    page.locator('#restoreSpecBtn').click()
+    expect(sidebar).to_be_visible()
+    assert sidebar.bounding_box() == initial
+    open_page(page, route + '?compare=current&spec=1')
+    expect(sidebar).to_be_hidden()
+    open_page(page, route + '?embed=1&spec=0')
+    expect(sidebar).to_be_hidden()
+    expect(page.locator('#restoreSpecBtn')).to_be_hidden()
+    viewport = page.viewport_size
+    page.set_viewport_size({'width': 390, 'height': 760})
+    open_page(page, route + '?spec=1')
+    expect(sidebar).to_be_visible()
+    assert page.locator('.topbar-left').bounding_box()['y'] < toggle.bounding_box()['y']
+    for selector in ('#fullBtn', '#nextBtn'):
+        button = page.locator(selector).bounding_box()
+        assert button['x'] + button['width'] <= 391, selector
+    page.set_viewport_size(viewport)
 
 
 def check(origin, published):
@@ -263,6 +317,7 @@ def check(origin, published):
         check_course_index(page, board, published)
         ppt = play_chapter(context, page, board, published)
         check_product_recording(page, board, published)
+        check_spec_sidebar(page, board)
         narration = {} if published else check_narration(context, page, board)
         open_page(page, urljoin(board, "slides/l7-3/materials/practice-replay.html" + case))
         page.wait_for_url(lambda url: "/replays/" in url)

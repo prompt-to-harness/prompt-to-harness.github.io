@@ -191,8 +191,9 @@
   .btn.icon-btn { padding: 5px 9px; font-weight: 700; }
   .btn:disabled { opacity: .38; cursor: default; }
 
-  /* 全幅无限画布工作区（SPEC 窗口浮动在其上方） */
+  /* 画布与固定文档栏 */
   .stage {
+    display: flex;
     position: relative;
     min-height: 0;
     height: 100%;
@@ -204,8 +205,9 @@
   }
 
   .canvas-viewport {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -473,62 +475,25 @@
     font-weight: 700;
   }
 
-  /* =========================================================
-     浮动可拖拽、可调整大小的 SPEC 窗口
-     ========================================================= */
   .spec-window {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    width: 455px;
-    height: calc(100% - 32px);
-    min-width: 320px;
-    min-height: 260px;
-    max-width: calc(100% - 32px);
-    max-height: calc(100% - 28px);
+    box-sizing: border-box;
+    flex: 0 0 clamp(220px, 34%, 455px);
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    background: rgba(255, 255, 255, .97);
-    backdrop-filter: blur(8px);
-    border: 1px solid #cbd7e6;
-    border-radius: 12px;
-    box-shadow: 0 14px 36px rgba(16, 33, 54, .14), 0 2px 8px rgba(16, 33, 54, .06);
-    z-index: 30;
-    resize: both;
+    background: #fffdf7;
+    border-left: 1px solid var(--line);
     overflow: hidden;
-    transition: opacity .22s ease, transform .22s ease;
   }
-  .spec-window.hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(10px) scale(.98);
-  }
-  .spec-resize-edge {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 10px;
-    cursor: ew-resize;
-    z-index: 35;
-  }
-  .spec-resize-edge.left { left: 0; }
-  .spec-resize-edge.right { right: 0; }
-  .spec-resize-edge::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 44px;
-    border-radius: 999px;
-    background: transparent;
-    transition: background .15s ease;
-  }
-  .spec-resize-edge.left::after { left: 2px; }
-  .spec-resize-edge.right::after { right: 2px; }
-  .spec-resize-edge:hover::after,
-  .spec-resize-edge.resizing::after {
-    background: rgba(37, 88, 184, .45);
+  .spec-window.hidden { display: none; }
+  @media (max-width: 600px) {
+    .app { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .topbar { display: grid; gap: 6px; padding: 8px; }
+    .topbar-right { flex-wrap: wrap; }
+    .topbar-right .legend { display: none; }
+    .bottombar { padding: 6px 8px; }
+    .bottombar .shortcut-hint { display: none; }
+    .spec-window { flex-basis: 44%; }
   }
   .spec-win-header {
     display: flex;
@@ -537,7 +502,6 @@
     padding: 9px 12px;
     background: #f8fafd;
     border-bottom: 1px solid var(--line);
-    cursor: move;
     user-select: none;
     gap: 8px;
     flex-shrink: 0;
@@ -581,7 +545,7 @@
     font-size: 13.5px;
     font-weight: 700;
     color: var(--ink);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .win-btn {
     border: 1px solid #d2dce7;
@@ -2238,7 +2202,7 @@
         <span><i class="dot model"></i>模型</span>
       </div>
       <button class="btn" id="specDocBtn" hidden aria-controls="specBody">接口契约</button>
-      <button class="btn active-toggle" id="specToggleBtn" title="打开/隐藏 SPEC 窗口 (S)">SPEC</button>
+      <button class="btn active-toggle" id="specToggleBtn" aria-controls="specWin" title="打开或收起 SPEC 侧栏 (S)">SPEC</button>
       <button class="btn" id="resetViewBtn" title="适应当前镜头">适应画布</button>
       <button class="btn icon-btn" id="zoomOutBtn" title="缩小">−</button>
       <button class="btn icon-btn" id="zoomInBtn" title="放大">+</button>
@@ -2742,11 +2706,8 @@
       <div id="workflowComparison" class="workflow-comparison" hidden></div>
     </div>
 
-    <!-- 浮动 SPEC 原文窗口 -->
-    <aside class="spec-window" id="specWin" aria-label="SPEC 原文窗口">
-      <div class="spec-resize-edge left" id="specResizeLeft" title="左右拖动调整窗口宽度"></div>
-      <div class="spec-resize-edge right" id="specResizeRight" title="左右拖动调整窗口宽度"></div>
-      <div class="spec-win-header" id="specDragHandle" title="按住此处可拖动窗口">
+    <aside class="spec-window hidden" id="specWin" aria-label="SPEC 原文侧栏">
+      <div class="spec-win-header">
         <div class="spec-win-title" id="specWinTitle">SPEC 原始文档</div>
         <button type="button" class="win-btn" id="minimizeSpecBtn" aria-label="最小化 SPEC 原始文档" title="最小化 SPEC 原始文档">−</button>
       </div>
@@ -2767,7 +2728,7 @@
       <div class="steps-dots" id="stepsNav"></div>
       <button class="btn primary" id="nextBtn">下一步 →</button>
     </div>
-    <div class="shortcut-hint">← / → 切换 · S 打开 / 最小化 SPEC · 拖标题栏移动窗口 · 滚轮缩放画布</div>
+    <div class="shortcut-hint">← / → 切换 · S 打开 / 最小化 SPEC · 滚轮缩放画布</div>
   </footer>
 </div>
 
@@ -3405,9 +3366,9 @@ const COMPARED_FLOWS = [
 
 let current = 0;
 let currentStop = null;
-let returnToOverviewWithSpec = false;
 let activeTab = "spec";
-let specMinimized = false;
+let specRequested = false;
+let specCollapsed = false;
 let manualOffset = { x: 0, y: 0, scaleMul: 1 };
 
 const stage = document.getElementById("stage");
@@ -3739,15 +3700,13 @@ function focusedFrame(step) {
 function applyCamera() {
   const s = current < STEPS.length ? STEPS[current] : presentationStops[current];
   const base = computeBaseScale();
-  const specVisible = !specWin.classList.contains("hidden");
   const frame = focusedFrame(s);
-  const availW = specVisible ? Math.max(40, stage.clientWidth - specWin.offsetWidth - 86) : (stage.clientWidth - 44);
+  const availW = Math.max(24, canvasViewport.clientWidth - 44);
   const availH = canvasViewport.clientHeight - 34;
   const fitScale = Math.min(availW / frame.fitBox.w, availH / frame.fitBox.h, 1.32);
   const scale = fitScale * manualOffset.scaleMul;
-  const shiftX = specVisible ? -(specWin.offsetWidth + 18) * 0.5 : 0;
   const { x, y } = frame.boardCenter;
-  const dx = -(x - 715) * scale + shiftX + manualOffset.x * base;
+  const dx = -(x - 715) * scale + manualOffset.x * base;
   const dy = -(y - 392.5) * scale + manualOffset.y * base;
   board.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
 }
@@ -3762,7 +3721,6 @@ function stepBy(amount) {
 }
 
 function go(stop) {
-  const previousStop = currentStop;
   currentStop = stop;
   const comparing = isCompareStop(stop);
   current = comparing ? 0 : stop;
@@ -3832,17 +3790,7 @@ function go(stop) {
   }
 
   const { focusAll, focus } = s;
-  if (comparing) {
-    if (previousStop === 0) returnToOverviewWithSpec = !specWin.classList.contains('hidden');
-    setSpecVisible(false);
-  }
-  if (current === 0 && !comparing && previousStop !== null) {
-    const wasVisible = isCompareStop(previousStop)
-      ? returnToOverviewWithSpec
-      : !specWin.classList.contains('hidden');
-    setSpecVisible(!embedded && wasVisible);
-  }
-  if (current > 0) setSpecVisible(false);
+  setSpecVisible(!comparing && specRequested);
   board.classList.add('measuring-layout');
 
   const activeBoards = s.activeSideBoards || (s.sideBoard ? [s.sideBoard] : []);
@@ -3924,20 +3872,21 @@ function go(stop) {
 }
 
 function setSpecVisible(requested) {
-  const visible = requested && !specMinimized;
+  const visible = requested;
   const hasDocument = !isCompareStop(currentStop) && current < STEPS.length;
   specWin.classList.toggle('hidden', !visible);
   specWin.toggleAttribute('inert', !visible);
   specToggleBtn.classList.toggle('active-toggle', visible);
-  restoreSpecBtn.hidden = visible || !specMinimized || !hasDocument;
+  specToggleBtn.setAttribute('aria-expanded', String(visible));
+  restoreSpecBtn.hidden = visible || !hasDocument || !specCollapsed;
   specDocBtn.hidden = !visible || current !== STEPS.length - 1;
 }
 
 function toggleSpecWin() {
   if (isCompareStop(currentStop) || current >= STEPS.length) return;
-  const visible = !specWin.classList.contains('hidden');
-  specMinimized = visible;
-  setSpecVisible(!visible);
+  specRequested = !specRequested;
+  specCollapsed = !specRequested;
+  setSpecVisible(specRequested);
   applyCamera();
 }
 
@@ -3949,85 +3898,6 @@ minimizeSpecBtn.addEventListener("click", () => {
 restoreSpecBtn.addEventListener("click", () => {
   toggleSpecWin();
   minimizeSpecBtn.focus({ preventScroll: true });
-});
-
-let winDragging = false, winStartX = 0, winStartY = 0, winOrigLeft = 0, winOrigTop = 0;
-document.getElementById("specDragHandle").addEventListener("mousedown", (e) => {
-  if (e.target.closest("button")) return;
-  winDragging = true;
-  const stageRect = stage.getBoundingClientRect();
-  const winRect = specWin.getBoundingClientRect();
-  winStartX = e.clientX;
-  winStartY = e.clientY;
-  winOrigLeft = winRect.left - stageRect.left;
-  winOrigTop = winRect.top - stageRect.top;
-  specWin.style.right = "auto";
-  specWin.style.left = `${winOrigLeft}px`;
-  specWin.style.top = `${winOrigTop}px`;
-  specWin.style.transition = "none";
-  e.preventDefault();
-});
-window.addEventListener("mousemove", (e) => {
-  if (!winDragging) return;
-  const stageRect = stage.getBoundingClientRect();
-  const maxLeft = Math.max(0, stageRect.width - specWin.offsetWidth);
-  const maxTop = Math.max(0, stageRect.height - 60);
-  specWin.style.left = `${Math.max(0, Math.min(maxLeft, winOrigLeft + (e.clientX - winStartX)))}px`;
-  specWin.style.top = `${Math.max(0, Math.min(maxTop, winOrigTop + (e.clientY - winStartY)))}px`;
-});
-window.addEventListener("mouseup", () => {
-  if (!winDragging) return;
-  winDragging = false;
-  specWin.style.transition = "";
-});
-
-let winResizingSide = null, resStartX = 0, resOrigW = 0, resAnchorLeft = 0, resAnchorRight = 0;
-function startWinResize(side, e) {
-  e.preventDefault();
-  e.stopPropagation();
-  const rect = specWin.getBoundingClientRect();
-  const stageRect = stage.getBoundingClientRect();
-  winResizingSide = side;
-  resStartX = e.clientX;
-  resOrigW = rect.width;
-  resAnchorLeft = rect.left - stageRect.left;
-  resAnchorRight = stageRect.right - rect.right;
-  if (side === "left") {
-    specWin.style.left = "auto";
-    specWin.style.right = `${Math.max(0, resAnchorRight)}px`;
-  } else {
-    specWin.style.right = "auto";
-    specWin.style.left = `${Math.max(0, resAnchorLeft)}px`;
-  }
-  specWin.style.transition = "none";
-  document.body.style.userSelect = "none";
-  document.body.style.cursor = "ew-resize";
-  document.getElementById(side === "left" ? "specResizeLeft" : "specResizeRight").classList.add("resizing");
-}
-document.getElementById("specResizeLeft").addEventListener("mousedown", (e) => startWinResize("left", e));
-document.getElementById("specResizeRight").addEventListener("mousedown", (e) => startWinResize("right", e));
-window.addEventListener("mousemove", (e) => {
-  if (!winResizingSide) return;
-  const stageRect = stage.getBoundingClientRect();
-  const dx = e.clientX - resStartX;
-  const minW = 320;
-  if (winResizingSide === "left") {
-    const maxW = Math.max(minW, stageRect.width - Math.max(0, resAnchorRight) - 16);
-    const nextW = Math.max(minW, Math.min(maxW, resOrigW - dx));
-    specWin.style.width = `${nextW}px`;
-  } else {
-    const maxW = Math.max(minW, stageRect.width - Math.max(0, resAnchorLeft) - 16);
-    const nextW = Math.max(minW, Math.min(maxW, resOrigW + dx));
-    specWin.style.width = `${nextW}px`;
-  }
-});
-window.addEventListener("mouseup", () => {
-  if (!winResizingSide) return;
-  document.getElementById(winResizingSide === "left" ? "specResizeLeft" : "specResizeRight").classList.remove("resizing");
-  winResizingSide = null;
-  specWin.style.transition = "";
-  document.body.style.userSelect = "";
-  document.body.style.cursor = "";
 });
 
 document.getElementById("prevBtn").addEventListener("click", () => stepBy(-1));
@@ -4096,9 +3966,6 @@ window.addEventListener("resize", applyCamera);
   if (embedded) {
     document.body.classList.add("embed-mode");
   }
-  if (params.get("spec") === "0") {
-    setSpecVisible(false);
-  }
   const stepParam = parseInt(params.get("step") || "", 10);
   const cmpParam = params.get('compare');
   let startStop = NAV_STOPS[0];
@@ -4108,10 +3975,9 @@ window.addEventListener("resize", applyCamera);
     const navIdx = Math.max(0, Math.min(NAV_STOPS.length - 1, stepParam - 1));
     startStop = NAV_STOPS[navIdx];
   }
+  const spec = params.get("spec");
+  specRequested = !embedded && (spec === "1" || (spec !== "0" && startStop === 0));
   go(startStop);
-  if (!embedded && params.get("spec") === "1") {
-    setSpecVisible(true);
-  }
   window.addEventListener("hashchange", () => {
     selectDocJump(location.hash.slice(1));
   });

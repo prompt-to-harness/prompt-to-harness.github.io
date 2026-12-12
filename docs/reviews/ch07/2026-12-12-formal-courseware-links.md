@@ -4,7 +4,7 @@
 
 [正式课程目录](../../../courseware/index.html#ch07-title) · [全课 PPT](../../../courseware/ch07/index.html?mode=slides) · [逐字稿](../../../courseware/ch07/speaker.html) · [学员数据与评测集](../../../courseware/ch07/materials/dataset/README.md)
 
-## PPT 材料（62 项）
+## PPT 材料（61 项）
 
 - `P1-p01` 第 1 步 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents#building-blocks-workflows-and-agents)
 - `P1-p03` 第 1 步 · [Hugging Face · LeRobot 数据集](https://huggingface.co/datasets?other=LeRobot)
@@ -17,9 +17,8 @@
 - `P1-pdatabase` 第 1 步 · [打开摄像头表 ↗](../../../courseware/ch07/slides/l7-1/materials/snapshot-tables.html#cameras)
 - `P1-pdatabase` 第 1 步 · [打开任务表 ↗](../../../courseware/ch07/slides/l7-1/materials/snapshot-tables.html#tasks)
 - `P1-pdatabase` 第 1 步 · [对照 HF 原始数据 ↗](../../../courseware/ch07/slides/l7-1/materials/snapshot-tables.html#boundary)
-- `P3-ppreview` 第 1 步 · [打开成品回放 ↗](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=28&tab=output)
-- `P3-ppreview` 第 1 步 · [查看这次检索的查询记录（旧快照）↗](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=24&tab=output)
-- `P3-ppreview` 第 1 步 · [检索助手演示 ↗](../../../courseware/ch07/product/index.html)
+- `P3-ppreview` 第 1 步 · [打开 R5 产品界面](https://prompt-to-harness.github.io/courseware/ch07/product/live.html) · 仓库预览直连本机 R5（`http://127.0.0.1:8863/`）
+- `P3-ppreview` 第 1 步 · [查看旧快照的 SQL 记录 ↗](../../../courseware/ch07/replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&event=24&tab=output)
 - `P3-pc01` 第 1 步 · [进入连续画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=1&spec=0)
 - `P3-pc02` 第 1 步 · [打开完整画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=5&spec=0)
 - `P3-pc03` 第 1 步 · [打开完整画布 ↗](../../../courseware/ch07/slides/l7-3/materials/workflow-spec-canvas.html?step=6&spec=0)
@@ -78,6 +77,7 @@
 - `P1-pdatabase-0-0` · [打开原画面](../../../courseware/ch07/index.html?mode=slides&step=0#P1-pdatabase)
 - `P1-pfind-0-0` · [打开原画面](../../../courseware/ch07/index.html?mode=slides&step=0#P1-pfind)
 - `P3-ppreview-0-0` · [P07-07-01 · 检索助手的回答和依据 ↗](../../../courseware/ch07/index.html?mode=slides&step=0#P3-ppreview)
+- `P3-ppreview-0-2` · R5 产品提问入口（本机服务 `http://127.0.0.1:8863/`）
 - `P3-pmethod-0-0` · [P07-08-01 · 用 AI 做 Workflow 产品的三步流程 ↗](../../../courseware/ch07/index.html?mode=slides&step=0#P3-pmethod)
 - `ppt-plan` · [P07-09](../../../courseware/ch07/index.html?mode=slides&step=0#P3-pc01)
 - `ppt-plan` · [P07-10](../../../courseware/ch07/index.html?mode=slides&step=0#P3-pc01a)

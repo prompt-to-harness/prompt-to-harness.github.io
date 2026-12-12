@@ -48,6 +48,8 @@ CH07_PLAYER_FILES = {
     'slides/chapter-player.js', 'slides/chapter.css', 'slides/redirect-ppt.js',
     'slides/l7-3/lesson.css', 'slides/l7-4/chapter-layout.css', 'slides/l7-4/reading.js',
     'case-snapshots/product-replay.css', 'case-snapshots/product-replay.js',
+    'product/site/product.css', 'product/site/integration.css',
+    'product/backend/static/workflow-panel.css', 'product/backend/static/workflow-panel.js',
 }
 
 # Set to True to also publish speaker.html pages (full-text narration views).
@@ -111,22 +113,42 @@ def ch07_in_release(rel: Path) -> bool:
 
 def prepare_ch07_release(out: Path):
     chapter = out / 'courseware' / CH07
+    source = ROOT / 'courseware' / CH07
+    registry = json.loads((source / 'lesson-sources.json').read_text(encoding='utf-8'))
+    live = registry['product_live_url']
+    public = registry['product_public_url']
+    preview = (source / 'product/site/index.html').read_text(encoding='utf-8')
+    preview = (preview.replace('href="product.css"', 'href="site/product.css"')
+               .replace('href="integration.css"', 'href="site/integration.css"')
+               .replace('href="workflow-panel.css"', 'href="backend/static/workflow-panel.css"')
+               .replace('src="workflow-panel.js"', 'src="backend/static/workflow-panel.js"')
+               .replace('正在连接后端', '实时查询使用本机服务')
+               .replace('<button>查询</button>', '<button disabled>查询</button>')
+               .replace('<div class="examples" id="examples"></div>',
+                        f'<p><a href="{live}">打开本机 R5 产品</a> · <a href="index.html#r5-start">启动说明</a></p>')
+               .replace('<script src="live.js" defer></script>',
+                        "<script>addEventListener('DOMContentLoaded', () => "
+                        "new WorkflowPanel(document.querySelector('#workflow-panel')));</script>"))
+    (chapter / public).write_text(preview, encoding='utf-8')
     guide = chapter / 'product/index.html'
-    guide.write_text(re.sub(r'\s*<section data-local-recording>.*?</section>', '',
+    guide.write_text(re.sub(r'\s*<p data-local-recording>.*?</p>', '',
                             guide.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
-    if not PUBLISH_SPEAKER_PAGES:
-        data = chapter / 'lesson.js'
-        lesson = read_lesson(data)
-        for scene in lesson['scenes']:
+    data = chapter / 'lesson.js'
+    lesson = read_lesson(data)
+    for scene in lesson['scenes']:
+        scene['html'] = scene['html'].replace(f'href="{live}"', f'href="{public}"')
+        if not PUBLISH_SPEAKER_PAGES:
             for key in ('script', 'scriptTarget', 'notes'):
                 scene.pop(key, None)
-        data.write_text('window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n',
-                        encoding='utf-8')
+    data.write_text('window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n',
+                    encoding='utf-8')
     for page in chapter.rglob('*.html'):
         original = page.read_text(encoding='utf-8')
 
         def source_link(match):
             href = match[2]
+            if page == chapter / public and href == live:
+                return match[0]
             parsed = urlsplit(href)
             if parsed.hostname in {'localhost', '127.0.0.1'} or 'ai-coding-resources' in parsed.path.split('/'):
                 return match[1] + match[3] if match[1] else ''
