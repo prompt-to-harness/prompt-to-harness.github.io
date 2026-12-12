@@ -141,6 +141,7 @@ def prepare_ch07_release(out: Path):
     registry = json.loads((source / 'lesson-sources.json').read_text(encoding='utf-8'))
     live = registry['product_live_url']
     public = registry['product_public_url']
+    guide_url = registry['product_recording_url']
     download = Path(registry['product_download_url']).name
     package_ch07_product(source, chapter / registry['product_download_url'])
     preview = (source / 'product/site/index.html').read_text(encoding='utf-8')
@@ -159,7 +160,7 @@ def prepare_ch07_release(out: Path):
                         "<script>addEventListener('DOMContentLoaded', () => "
                         "new WorkflowPanel(document.querySelector('#workflow-panel')));</script>"))
     (chapter / public).write_text(preview, encoding='utf-8')
-    guide = chapter / 'product/index.html'
+    guide = chapter / guide_url
     guide_html = re.sub(r'\s*<details data-local-recording>.*?</details>', '',
                         guide.read_text(encoding='utf-8'), flags=re.S)
     guide.write_text(guide_html.replace('<!-- student-download -->',
@@ -167,7 +168,15 @@ def prepare_ch07_release(out: Path):
     data = chapter / 'lesson.js'
     lesson = read_lesson(data)
     for scene in lesson['scenes']:
+        opens_product = f'href="{live}"' in scene['html']
         scene['html'] = scene['html'].replace(f'href="{live}"', f'href="{public}"')
+        if opens_product:
+            # Reading can collapse the slide body. Link to the guide so the
+            # course player opens a page and the guide handles the download.
+            scene['lead'] += (
+                f'<br><a href="{public}" target="_blank" rel="noopener">打开 R5 产品 ↗</a> · '
+                f'<a href="{guide_url}#r5-start" target="_blank" rel="noopener">下载与启动说明 ↗</a>'
+            )
         if not PUBLISH_SPEAKER_PAGES:
             for key in ('script', 'scriptTarget', 'notes'):
                 scene.pop(key, None)

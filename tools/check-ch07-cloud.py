@@ -270,6 +270,18 @@ def check_product_recording(page, board, published):
     assert replay.evaluate('workflowPanel.events.get(workflowPanel.focusEvent).output.row_count') == 21
     assert page.url == preview
     replay.close()
+    if published:
+        open_page(page, preview.replace('mode=slides', 'mode=scroll'))
+        lead = page.locator('#P3-ppreview .lede')
+        product_link = lead.get_by_role('link', name='打开 R5 产品')
+        guide_link = lead.get_by_role('link', name='下载与启动说明')
+        expect(product_link).to_be_visible()
+        expect(product_link).to_have_attribute('href', registry['product_public_url'])
+        with page.expect_popup() as opened:
+            guide_link.click()
+        guide = opened.value
+        expect(guide.get_by_role('link', name='下载本地版（ZIP）')).to_be_visible()
+        guide.close()
 
 
 def check_spec_sidebar(page, board):
