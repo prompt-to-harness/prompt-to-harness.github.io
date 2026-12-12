@@ -15,6 +15,9 @@
   <div class="sp"></div>
   <span class="pill" id="snap"></span>
   <span class="pill" id="connection">正在连接后端</span>
+  <!-- local-model-config -->
+  <button type="button" class="pill" id="configure-model" hidden>配置 API Key</button>
+  <!-- /local-model-config -->
 </div></div>
 
 <div class="wrap">
@@ -24,7 +27,7 @@
     <form class="ask" id="ask">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" aria-label="问题" required maxlength="4000" placeholder="例如：想把几份 SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？">
-      <button>查询</button>
+      <button disabled>查询</button>
     </form>
     <div class="examples" id="examples"></div>
   </section>
@@ -35,6 +38,29 @@
 <aside class="drawer" id="drawer" aria-label="数据集详情"></aside>
 
 <aside id="workflow-panel" aria-label="完整工作流与执行记录"></aside>
+<!-- local-model-config -->
+<dialog id="model-dialog" aria-labelledby="model-dialog-title">
+  <form id="model-form" method="dialog" autocomplete="off">
+    <h2 id="model-dialog-title">配置模型 API Key</h2>
+    <p>本机服务用你的 Key 调用模型。停止服务后需要重新输入。</p>
+    <label for="model-key">API Key</label>
+    <input id="model-key" type="password" autocomplete="new-password" maxlength="4096" required autofocus>
+    <p class="model-provider">默认使用 MiniMax 中国站。其他兼容服务请修改接口地址和模型。</p>
+    <details id="model-options">
+      <summary>接口地址和模型</summary>
+      <label for="model-base">Base URL</label>
+      <input id="model-base" type="url" maxlength="2048" spellcheck="false">
+      <label for="model-name">模型名称</label>
+      <input id="model-name" maxlength="256" spellcheck="false">
+    </details>
+    <p id="model-error" role="alert" hidden></p>
+    <div class="model-actions">
+      <button type="button" id="cancel-model">稍后</button>
+      <button type="submit" id="save-model">保存并开始</button>
+    </div>
+  </form>
+</dialog>
+<!-- /local-model-config -->
 <script src="workflow-panel.js" defer></script>
 <script src="live.js" defer></script>
 </body></html>

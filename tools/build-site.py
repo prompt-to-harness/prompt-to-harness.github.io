@@ -2,13 +2,15 @@
 """Build the public GitHub Pages site into _site/.
 
 The site carries public courseware and its interactive examples, plus the
-offline setup-check page that lesson 1.1 embeds. Markdown notes, speaker/script
-pages, production files and archives stay out of the site.
+offline setup-check page that lesson 1.1 embeds. The chapter 7 local runner is
+packaged separately. Markdown notes, speaker/script pages and production files
+stay out of the site.
 
-Usage: python3 tools/build-site.py [--out DIR]
+Usage: make viewers, then run python3 tools/build-site.py [--out DIR].
 Exits non-zero if a published page links to a file that is not in the site.
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -16,6 +18,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY_LESSON = Path('ch03/lessons/01-memory-game')
@@ -111,28 +114,56 @@ def ch07_in_release(rel: Path) -> bool:
     )
 
 
+def package_ch07_product(source: Path, target: Path):
+    product = source / 'product'
+    dataset = source / 'materials/dataset'
+    dataset_files = (
+        'prepare_student_snapshot.py', 'build_snapshot.py', 'verify_snapshot.py',
+        'datasets.lock.json', 'manifest.json', 'snapshot.records.sha256', 'license-sources.json',
+    )
+    with ZipFile(target, 'w', compression=ZIP_DEFLATED) as archive:
+        for line in (product / 'SHA256SUMS').read_text(encoding='utf-8').splitlines():
+            digest, name = line.split(maxsplit=1)
+            path = product / name
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(f'Chapter 7 product checksum mismatch: {name}')
+            archive.write(path, f'ch07-r5-local/{name}')
+        for name in ('README.md', 'SHA256SUMS'):
+            archive.write(product / name, f'ch07-r5-local/{name}')
+        archive.write(ROOT / 'LICENSE', 'ch07-r5-local/LICENSE')
+        for name in dataset_files:
+            archive.write(dataset / name, f'ch07-r5-local/dataset/{name}')
+
+
 def prepare_ch07_release(out: Path):
     chapter = out / 'courseware' / CH07
     source = ROOT / 'courseware' / CH07
     registry = json.loads((source / 'lesson-sources.json').read_text(encoding='utf-8'))
     live = registry['product_live_url']
     public = registry['product_public_url']
+    download = Path(registry['product_download_url']).name
+    package_ch07_product(source, chapter / registry['product_download_url'])
     preview = (source / 'product/site/index.html').read_text(encoding='utf-8')
+    preview = re.sub(r'\s*<!-- local-model-config -->.*?<!-- /local-model-config -->',
+                     '', preview, flags=re.S)
     preview = (preview.replace('href="product.css"', 'href="site/product.css"')
                .replace('href="integration.css"', 'href="site/integration.css"')
                .replace('href="workflow-panel.css"', 'href="backend/static/workflow-panel.css"')
                .replace('src="workflow-panel.js"', 'src="backend/static/workflow-panel.js"')
                .replace('正在连接后端', '实时查询使用本机服务')
-               .replace('<button>查询</button>', '<button disabled>查询</button>')
                .replace('<div class="examples" id="examples"></div>',
-                        f'<p><a href="{live}">打开本机 R5 产品</a> · <a href="index.html#r5-start">启动说明</a></p>')
+                        f'<p><a href="{download}" download>下载本地版（ZIP）</a> · '
+                        f'<a href="index.html#r5-start">启动说明</a> · '
+                        f'<a href="{live}">打开本机 R5 产品</a></p>')
                .replace('<script src="live.js" defer></script>',
                         "<script>addEventListener('DOMContentLoaded', () => "
                         "new WorkflowPanel(document.querySelector('#workflow-panel')));</script>"))
     (chapter / public).write_text(preview, encoding='utf-8')
     guide = chapter / 'product/index.html'
-    guide.write_text(re.sub(r'\s*<p data-local-recording>.*?</p>', '',
-                            guide.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
+    guide_html = re.sub(r'\s*<details data-local-recording>.*?</details>', '',
+                        guide.read_text(encoding='utf-8'), flags=re.S)
+    guide.write_text(guide_html.replace('<!-- student-download -->',
+                     f'<p><a href="{download}" download>下载本地版（ZIP）</a></p>'), encoding='utf-8')
     data = chapter / 'lesson.js'
     lesson = read_lesson(data)
     for scene in lesson['scenes']:

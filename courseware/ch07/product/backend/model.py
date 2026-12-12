@@ -12,7 +12,8 @@ class RateLimited(Halt): pass
 
 class Model:
  parallel_safe = True
- def __init__(self, call_limit=None, total_seconds=None):
+ def __init__(self, call_limit=None, total_seconds=None, settings=None):
+  self.settings = settings
   self.limit = int(call_limit if call_limit is not None else os.getenv('LLM_CALL_LIMIT','48'))
   self.deadline = time.monotonic()+float(total_seconds if total_seconds is not None else os.getenv('REQUEST_TIMEOUT_SECONDS','300'))
   self.calls = 0
@@ -24,7 +25,7 @@ class Model:
  def available(self):
   return not self.locked and self.calls<self.limit and time.monotonic()<self.deadline
  def call(self, stage, instruction, payload):
-  base, key, model = (os.getenv(n,'') for n in ('LLM_BASE_URL','LLM_API_KEY','LLM_MODEL'))
+  base, key, model = self.settings or (os.getenv(n,'') for n in ('LLM_BASE_URL','LLM_API_KEY','LLM_MODEL'))
   if not all((base,key,model)): raise Halt('请设置 LLM_BASE_URL、LLM_API_KEY、LLM_MODEL')
   messages = [{'role':'system','content':instruction}, {'role':'user','content':json.dumps(payload,ensure_ascii=False)}]
   with self.lock:
@@ -40,7 +41,8 @@ class Model:
    effort=os.getenv('LLM_REASONING_EFFORT') or ('medium' if model.lower().startswith('minimax-m3') else None)
    if effort: body['reasoning_effort']=effort
    record['request_parameters']={k:v for k,v in body.items() if k!='messages'}
-   request = urllib.request.Request(base.rstrip('/')+'/chat/completions', data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+   request = urllib.request.Request(base.rstrip('/')+'/chat/completions', data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})
+   request.add_unredirected_header('Authorization', 'Bearer '+key)
    timeout = min(float(os.getenv('LLM_TIMEOUT_SECONDS','180')),self.deadline-start)
    with urllib.request.urlopen(request,timeout=max(.01,timeout)) as response:
     chunks=[];size=0

@@ -17,7 +17,7 @@ from execution_trace import Trace
 
 ROOT = Path(__file__).resolve().parent
 # The one course snapshot (2026-10-30): queries and second-round evidence read the same file.
-DEFAULT_DB = ROOT.parents[5]/'courseware/ch07/materials/dataset/data/lerobot.db'
+DEFAULT_DB = ROOT.parents[1]/'materials/dataset/data/lerobot.db'
 VARIANTS = {'双臂','换了不同的手','仿真'}
 KINDS = {'set','ranked','value','irrelevant'}
 # irrelevant: obviously not about these datasets; decided at ①, skips ②③④ (D8).

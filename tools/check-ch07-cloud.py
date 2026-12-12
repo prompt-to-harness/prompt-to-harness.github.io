@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from urllib.parse import parse_qs, urldefrag, urljoin, urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -246,6 +247,14 @@ def check_product_recording(page, board, published):
         expect(app.get_by_role('heading', name='找到能训练的机器人数据')).to_be_visible()
         expect(app.get_by_role('textbox', name='问题')).to_be_visible()
         expect(app.get_by_role('button', name='查询', exact=True)).to_be_disabled()
+        expect(app.locator('#model-dialog')).to_have_count(0)
+        with app.expect_download() as downloaded:
+            app.get_by_role('link', name='下载本地版（ZIP）').click()
+        with ZipFile(downloaded.value.path()) as bundle:
+            files = bundle.namelist()
+            assert 'ch07-r5-local/start.py' in files and 'ch07-r5-local/site/live.js' in files
+            assert 'ch07-r5-local/dataset/prepare_student_snapshot.py' in files
+            assert not any(name.endswith(('.env', '.db')) or '/.requests/' in name for name in files)
         expect(app.get_by_role('link', name='打开本机 R5 产品')).to_have_attribute('href', registry['product_live_url'])
         app.get_by_role('link', name='启动说明').click()
         expect(app.locator('#r5-start')).to_be_visible()

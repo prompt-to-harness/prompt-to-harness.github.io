@@ -27,6 +27,52 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(-
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 button { font: inherit; color: inherit; }
+
+#configure-model {
+  padding: 4px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line2);
+}
+#model-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  box-shadow: 0 16px 60px #0004;
+}
+#model-dialog::backdrop { background: #101b19a6; }
+#model-dialog h2 { margin: 0; }
+#model-dialog p { margin: .65rem 0 1rem; }
+#model-dialog label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+#model-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .6rem .75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--raised);
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+}
+#model-dialog .model-provider { color: var(--muted); font-size: .9rem; }
+#model-dialog summary { cursor: pointer; }
+#model-error { color: var(--bad); font-weight: 600; }
+.model-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; margin-top: 1.25rem; }
+.model-actions button {
+  padding: .5rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.model-actions button:disabled { opacity: .55; cursor: wait; }
+#cancel-model { border-color: var(--line2); background: var(--raised); color: var(--ink); }
 .mono { font-family: var(--mono); font-size: .86em; }
 .muted { color: var(--muted); }
 

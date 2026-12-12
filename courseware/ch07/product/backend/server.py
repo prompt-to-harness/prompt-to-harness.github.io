@@ -11,23 +11,54 @@ import secrets
 import threading
 import time
 import urllib.parse
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from model import Model
 from workflow import ask, DEFAULT_DB
 
 STATIC=Path(__file__).parent/'static'
+MODEL_ENV = ('LLM_BASE_URL', 'LLM_API_KEY', 'LLM_MODEL')
+DEFAULT_BASE_URL = 'https://api.minimaxi.com/v1'
+DEFAULT_MODEL = 'MiniMax-M3.1-Flash'
+
+
+def parse_model_settings(payload):
+    base, key, model = [
+        value.strip() if isinstance(value, str) else ''
+        for value in (payload.get('base_url'), payload.get('api_key'), payload.get('model'))
+    ]
+    if not re.fullmatch(r'[!-~]{1,4096}', key):
+        raise ValueError('请输入有效的 API Key')
+    if not model or len(model) > 256 or any(character.isspace() for character in model):
+        raise ValueError('请输入服务商提供的模型名称')
+    try:
+        address = urllib.parse.urlsplit(base)
+        address.port  # Reject invalid port numbers before accepting the address.
+    except ValueError:
+        raise ValueError('请输入有效的 Base URL') from None
+    local_model = address.scheme == 'http' and address.hostname in {'127.0.0.1', 'localhost', '::1'}
+    if (not address.hostname or (address.scheme != 'https' and not local_model)
+            or not re.fullmatch(r'[!-~]{1,2048}', base)
+            or address.username is not None or '?' in base or '#' in base
+            or address.path.rstrip('/').endswith('/chat/completions')):
+        raise ValueError('请输入服务商的 HTTPS Base URL，末尾无需填写 /chat/completions')
+    return base.rstrip('/'), key, model
+
+
 class Server(ThreadingHTTPServer):
  def __init__(self,address,db,site=None):
   super().__init__(address,Handler)
   self.static=Path(site).resolve() if site else STATIC
   self.db=db; self.jobs={}; self.lock=threading.Lock(); self.busy=False
+  self.model_settings = tuple(os.environ.get(name, '') for name in MODEL_ENV)
   self.token=secrets.token_urlsafe(32)
   self.records_dir=self.static/'.requests'
   self.records_dir.mkdir(exist_ok=True)
  def snapshot_count(self):
   with sqlite3.connect(Path(self.db).resolve().as_uri()+'?mode=ro',uri=True) as db:
    return db.execute('SELECT COUNT(*) FROM datasets').fetchone()[0]
- def launch(self,job,question):
+ def launch(self,job,question,settings):
   journal=self.records_dir/(job+'.jsonl')
   journal.write_text(json.dumps({'question':question,'started_at':time.time()},ensure_ascii=False)+'\n')
   def observe(record):
@@ -36,7 +67,7 @@ class Server(ThreadingHTTPServer):
    try:
     with journal.open('a') as out: out.write(json.dumps(record,ensure_ascii=False)+'\n')
    except OSError: pass
-  try: result=ask(question,self.db,observer=observe)
+  try: result=ask(question,self.db,model=Model(settings=settings),observer=observe)
   except Exception as exc: result={'error':str(exc),'items':[]}
   with self.lock:
    self.jobs[job].update(status='done',result=result)
@@ -59,7 +90,13 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   if not self.trusted(): return self.send(403,{'error':'仅允许本地访问'})
   path=urllib.parse.urlsplit(self.path).path
-  if path=='/api/config': return self.send(200,{'configured':all(os.getenv(n) for n in ['LLM_BASE_URL','LLM_API_KEY','LLM_MODEL']),'model':os.getenv('LLM_MODEL'),'workflow':'direct-v1','snapshot_datasets':self.server.snapshot_count()})
+  if path=='/api/config':
+   base, key, model = self.server.model_settings
+   return self.send(200, {
+    'configured': bool(base and key and model), 'base_url': base or DEFAULT_BASE_URL,
+    'model': model or DEFAULT_MODEL, 'workflow': 'direct-v1',
+    'snapshot_datasets': self.server.snapshot_count(),
+   })
   if path=='/api/session': return self.send(200,{'token':self.server.token})
   if path.startswith('/api/jobs/'):
    if self.headers.get('X-Session-Token')!=self.server.token: return self.send(403,{'error':'会话校验失败'})
@@ -84,22 +121,39 @@ class Handler(BaseHTTPRequestHandler):
   if not (root/name).is_file(): return self.send(404,{'error':'资源不存在'})
   return self.send(200,(root/name).read_bytes(),typ)
  def do_POST(self):
-  if not self.trusted() or self.headers.get('X-Session-Token')!=self.server.token: return self.send(403,{'error':'会话校验失败'})
-  if self.path!='/api/ask': return self.send(404,{'error':'不存在'})
+  origin = self.headers.get('Origin')
+  if (not self.trusted() or self.headers.get('X-Session-Token') != self.server.token
+      or (origin is not None and origin != 'http://' + self.headers['Host'])):
+   return self.send(403, {'error': '会话校验失败'})
+  if self.path not in {'/api/ask', '/api/config'}: return self.send(404,{'error':'不存在'})
   try:
    size=int(self.headers.get('Content-Length','0'))
-   if not 0<size<=16000: return self.send(413,{'error':'问题过长或缺少内容'})
-   question=json.loads(self.rfile.read(size)).get('question')
-   if not isinstance(question,str) or not question.strip() or len(question)>4000: return self.send(400,{'error':'请输入 1–4000 字的问题'})
-  except (ValueError,TypeError,AttributeError): return self.send(400,{'error':'JSON 不合法'})
+   if not 0<size<=16000: return self.send(413,{'error':'请求过长或缺少内容'})
+   payload = json.loads(self.rfile.read(size))
+   if not isinstance(payload, dict):
+    raise ValueError
+  except ValueError: return self.send(400,{'error':'JSON 不合法'})
+  if self.path == '/api/config':
+   try:
+    settings = parse_model_settings(payload)
+   except ValueError as exc:
+    return self.send(400, {'error': str(exc)})
+   with self.server.lock:
+    self.server.model_settings = settings
+   return self.send(200, {'configured': True, 'base_url': settings[0], 'model': settings[2]})
+  question = payload.get('question')
+  if not isinstance(question,str) or not question.strip() or len(question)>4000:
+   return self.send(400,{'error':'请输入 1–4000 字的问题'})
   with self.server.lock:
+   settings = self.server.model_settings
+   if not all(settings): return self.send(409, {'error': '请先配置模型 API Key'})
    if self.server.busy: return self.send(409,{'error':'正在处理一个问题，请等待完成'})
    # Retain at most eight results, in local process memory only.
    while len(self.server.jobs)>=8: self.server.jobs.pop(next(iter(self.server.jobs)))
    self.server.busy=True
    job=secrets.token_urlsafe(18)
    self.server.jobs[job]={'status':'processing','created':time.monotonic(),'events':[]}
-  threading.Thread(target=self.server.launch,args=(job,question.strip()),daemon=True).start()
+  threading.Thread(target=self.server.launch,args=(job,question.strip(),settings),daemon=True).start()
   return self.send(202,{'job_id':job})
 def load_environment(path):
  allowed={'LLM_BASE_URL','LLM_API_KEY','LLM_MODEL','MINIMAX_API_KEY','LLM_TIMEOUT_SECONDS','REQUEST_TIMEOUT_SECONDS','LLM_CALL_LIMIT','TASK_BATCH_SIZE','SUMMARY_TEXT_LIMIT','LLM_REASONING_EFFORT'}
@@ -117,10 +171,19 @@ def load_environment(path):
   os.environ.setdefault('LLM_MODEL','MiniMax-M3.1-Flash-Preview')
 
 if __name__=='__main__':
- parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8767); parser.add_argument('--db',default=str(DEFAULT_DB)); parser.add_argument('--site',help='指定已有产品前端目录'); parser.add_argument('--env-file',help='显式读取本地环境文件，密钥仅存进程环境'); args=parser.parse_args()
+ parser = argparse.ArgumentParser()
+ parser.add_argument('--port', type=int, default=8767)
+ parser.add_argument('--db', default=str(DEFAULT_DB))
+ parser.add_argument('--site', help='指定已有产品前端目录')
+ parser.add_argument('--env-file', help='显式读取本地环境文件，密钥仅存进程环境')
+ parser.add_argument('--open', action='store_true', help='启动后打开本机网页')
+ args = parser.parse_args()
  if args.env_file: load_environment(args.env_file)
  server=Server(('127.0.0.1',args.port),args.db,args.site)
- print(f'打开 http://127.0.0.1:{args.port}（Ctrl+C 停止）',flush=True)
+ url = f'http://127.0.0.1:{server.server_port}/'
+ print(f'打开 {url} （Ctrl+C 停止）', flush=True)
+ if args.open:
+  threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
  try: server.serve_forever()
  except KeyboardInterrupt: pass
  finally: server.server_close()

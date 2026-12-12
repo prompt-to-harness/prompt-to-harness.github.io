@@ -5,6 +5,7 @@ const fields={robot_type:'机器人',fps:'帧率',cameras:'摄像头',codebase_v
 const format=v=>v===null||v===undefined?'未知':Array.isArray(v)?v.join(' / '):typeof v==='number'?v.toLocaleString('zh-CN'):String(v);
 const panel=new WorkflowPanel($('#workflow-panel'));
 let latest=null;
+let modelConfigured = false;
 async function requestJSON(url,options={},timeout=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{...options,signal:controller.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'HTTP '+response.status);return data}catch(e){if(e.name==='AbortError')throw Error('本地服务响应超时，当前请求可在刷新后恢复查看');throw e}finally{clearTimeout(timer)}}
 function progressText(started){const records=panel.records(),running=records.filter(r=>r.state==='running').at(-1),last=records.at(-1);const stage=running?.stage||last?.stage;const name=WF_NAMES[stage]||stage||'正在建立请求';const calls=records.filter(r=>r.type==='model').length;const progress=records.filter(r=>r.stage==='task_progress').at(-1)?.output;const batch=progress?` · 已判断 ${progress.completed} / ${progress.total} 条任务原文`:'';return `已用 ${Math.floor((Date.now()-started)/1000)} 秒 · ${name} · ${calls} 次模型调用${batch}${running?'（等待模型返回）':''}。`}
 function section(title){const c=node('section',undefined,'card');if(title)c.append(node('div',title,'label'));return c}
@@ -63,13 +64,77 @@ async function observeJob(jobId,headers,started=Date.now()){
 async function ask(question){
  if(!question.trim())return;const button=$('#ask button');button.disabled=true;$('#q').value=question;document.body.classList.remove('open');$('#out').replaceChildren();$('#request-status').textContent='正在提交问题…';panel.reset(question);
  try{const session=await requestJSON('api/session'),headers={'Content-Type':'application/json','X-Session-Token':session.token};const job=await requestJSON('api/ask',{method:'POST',headers,body:JSON.stringify({question})});const started=Date.now();sessionStorage.setItem('lerobot-current-job',JSON.stringify({jobId:job.job_id,question,started}));await observeJob(job.job_id,headers,started)}
- catch(e){$('#request-status').textContent='请求失败：'+e.message;panel.fail(e.message)}finally{button.disabled=false}
+ catch(e){$('#request-status').textContent='请求失败：'+e.message;panel.fail(e.message)}finally{button.disabled=!modelConfigured}
 }
 async function resumeJob(){const saved=sessionStorage.getItem('lerobot-current-job');if(!saved)return;try{const job=JSON.parse(saved);$('#q').value=job.question;$('#ask button').disabled=true;panel.reset(job.question);const session=await requestJSON('api/session');await observeJob(job.jobId,{'X-Session-Token':session.token},job.started)}catch(e){$('#request-status').textContent='上次请求无法恢复：'+e.message;sessionStorage.removeItem('lerobot-current-job');panel.fail(e.message)}finally{$('#ask button').disabled=false}}
 $('#ask').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value.trim())});$('#scrim').onclick=()=>document.body.classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
 // Prompt suggestions are input shortcuts only. No precomputed answers are loaded.
 for(const text of ['我要训练一个叠毛巾的策略，有哪些数据集能用？','想把几份 SO-100 / SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？']){const b=node('button',text,'chip');b.type='button';b.onclick=()=>{$('#q').value=text;$('#q').focus()};$('#examples').append(b)}
 window.addEventListener('workflow-record-loaded',event=>{render(event.detail);$('#request-status').textContent='已导入保存记录；没有重新调用模型。'});
-fetch('api/config').then(async r=>{if(!r.ok)throw Error('未连接');return r.json()}).then(config=>{$('#snap').textContent=`当前快照 · ${config.snapshot_datasets} 个数据集`;$('#connection').textContent=config.configured?'已接入 workflow 后端':'后端已接入 · 模型待配置';$('#connection').title=config.model?'模型配置：'+config.model:''}).catch(()=>{$('#connection').textContent='后端未连接';$('#request-status').textContent='请使用产品服务启动本页面，静态 http.server 不提供查询接口。'});
+const modelDialog = $('#model-dialog');
+const modelKey = $('#model-key');
+const modelError = $('#model-error');
 
-resumeJob();
+function showModelDialog() {
+  modelError.hidden = true;
+  if (!modelDialog.open) modelDialog.showModal();
+}
+
+function showModelSettings(config) {
+  const previouslyConfigured = modelConfigured;
+  modelConfigured = config.configured;
+  $('#model-base').value = config.base_url;
+  $('#model-name').value = config.model;
+  $('#connection').textContent = modelConfigured ? '已配置模型' : '模型待配置';
+  $('#connection').title = modelConfigured ? config.model : '';
+  $('#configure-model').textContent = modelConfigured ? '更换 API Key' : '配置 API Key';
+  $('#configure-model').hidden = false;
+  if (!previouslyConfigured) $('#ask button').disabled = !modelConfigured;
+}
+
+$('#configure-model').addEventListener('click', showModelDialog);
+$('#cancel-model').addEventListener('click', () => modelDialog.close());
+modelDialog.addEventListener('close', () => { modelKey.value = ''; });
+$('#model-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const save = $('#save-model');
+  save.disabled = true;
+  modelError.hidden = true;
+  try {
+    const session = await requestJSON('api/session');
+    if (!modelDialog.open) return;
+    const config = await requestJSON('api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Session-Token': session.token },
+      body: JSON.stringify({
+        base_url: $('#model-base').value,
+        api_key: modelKey.value,
+        model: $('#model-name').value,
+      }),
+    });
+    showModelSettings(config);
+    if (modelDialog.open) modelDialog.close();
+    $('#q').focus();
+  } catch (error) {
+    $('#model-options').open = true;
+    modelError.textContent = error.message;
+    modelError.hidden = false;
+  } finally {
+    save.disabled = false;
+  }
+});
+
+async function initializeModel() {
+  try {
+    const config = await requestJSON('api/config');
+    $('#snap').textContent = `当前快照 · ${config.snapshot_datasets} 个数据集`;
+    showModelSettings(config);
+    if (modelConfigured) await resumeJob();
+    else showModelDialog();
+  } catch {
+    $('#connection').textContent = '后端未连接';
+    $('#request-status').textContent = '请用启动命令打开本机产品页。';
+  }
+}
+
+initializeModel();

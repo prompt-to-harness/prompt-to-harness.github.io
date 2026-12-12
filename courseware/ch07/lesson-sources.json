@@ -88,6 +88,7 @@
   },
   "product_live_url": "http://127.0.0.1:8863/",
   "product_public_url": "product/live.html",
+  "product_download_url": "product/ch07-r5-local.zip",
   "presentation_material_changes": [
     {
       "page": "P3-ppreview",
