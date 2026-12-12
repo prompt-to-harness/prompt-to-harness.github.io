@@ -52,7 +52,7 @@ strip = (
 
 scene(
     id="p01", segment="认识 Harness",
-    label="外面那一圈", title="Codex 能读文件、跑命令，靠的是模型外面那一圈：Harness",
+    title="Codex 的 Harness 职责",
     lead="模型本身只读进一段输入、写出一段输出。第 2 课拆开过 Codex 发给模型的一次请求：我们写的话只占最后一小格，其余都是外面那一层组装进来的；模型决定要读哪个文件，也是它去执行。Harness 在做的就是四件事。",
     html=svg(362, strip, "请求按大小排开：系统指令、工具定义、Skills 列表占了几乎全部，我们写的话只有最右一小格；模型决定调用什么，Harness 执行，结果放进下一次请求；Harness 在做的四件事：组装 Context、提供并执行工具、执行前检查权限、决定何时结束"),
     steps=["请求按大小排开", "Harness 组装进来的", "下一步由模型决定", "Harness 做的四件事"],
@@ -95,7 +95,7 @@ page2 = on(0) + two + on(1) + agent_row + "</g>"
 
 scene(
     id="p02", segment="三课关系",
-    label="两种做法", title="同一个检索助手做两遍：第 7 课用 workflow，第 8 课用 agent",
+    title="Workflow 与 Agent 方案对比",
     lead="同一个检索助手做两遍：第 7 课先用固定流程的 workflow，第 8 课再把下一步决定权放给模型做成 agent。先从每一步都看得见的 workflow 入手更好理解，第 8 课再过渡到完整的 agent 与 Harness。",
     html=canvas(335, page2, "上排：第 7 课的 workflow，取真实写法、理解问题、写查询、校验查库、写回答，校验不过由代码让模型重写一次；下排：第 8 课的 agent，模型和工具来回调用，模型判断够了才停"),
     steps=["第 7 课：workflow", "第 8 课：agent"],
@@ -143,7 +143,7 @@ product = (
 
 scene(
     id="p03", segment="要做的产品",
-    label="要做的产品", title="第 7、8 课做一个帮人找训练数据的产品",
+    title="训练数据检索助手的需求",
     lead="做机器人训练的人，手上有一个训练任务，要从 Hugging Face 上公开的一大批数据集里挑出能用的那几份。第 7、8 课要做的同一个产品，从他的一句话开始。",
     html=svg(280, product, "一个做机器人训练的人说出一句需求，交给还没打开的检索助手，从一大批数据集里挑出符合条件的几份，每份都能点回原页面"),
     steps=["一个人，一句话", "交给检索助手", "挑出的那几份"],
@@ -160,7 +160,7 @@ TW_VIDEO = ("https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_to
 
 scene(
     id="pdata", segment="认识数据",
-    label="看懂数据", title="看懂数据，才知道这个产品要找的是什么",
+    title="机器人训练数据集的结构",
     lead="先看清一个数据集里装着什么：一条条数据，每条几百个时刻，每个时刻是画面、状态和动作。机器人型号、帧率、摄像头写在数据集的说明 info.json 里，每条数据还配了任务描述，写法各不相同。",
     html=data_map.html(),
     steps=data_map.STEPS,
@@ -267,7 +267,7 @@ snapshot_html = (
 
 scene(
     id="pdatabase", segment="认识数据",
-    label="SQLite 里的三张表", title="检索库用三张表保存数据集说明",
+    title="SQLite 检索库的三张表",
     html=snapshot_html,
     steps=["数据集主表中的一行与字段范围", "按数据集 ID 关联摄像头表、任务表与数据边界"],
     teaching=teach(
@@ -355,7 +355,7 @@ find = (
 
 scene(
     id="pfind", segment="认识数据",
-    label="把用户条件对应到数据库", title="开场的检索需求对应库里的三个条件",
+    title="检索条件与数据库字段",
     lead="把 SO 系列、30 fps 和手腕摄像头分别对应到库里的型号、帧率和摄像头名称。按已核对的取值执行固定查询，得到 14 份参考结果。",
     html=svg(340, find, f"回到开场产品图：左侧用户提问拆出 SO-100 / SO-101、30 fps 和手腕摄像头三个条件；中间依次对应 robot_type、fps 和 cameras.camera；右侧是按核对过的条件查库得到的 {len(SO_IDS)} 份参考结果"),
     steps=["回到开场的需求", "把三个条件对应到库里的字段", f"查库参考结果：{len(SO_IDS)} 份"],

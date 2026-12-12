@@ -7,7 +7,7 @@ window.lesson = {
     {
       "id": "ppreview",
       "segment": "成品预览",
-      "title": "检索助手的回答和依据",
+      "title": "检索结果与查询依据",
       "lead": "成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。",
       "html": "<div class=\"dw\"><div class=\"dw-preview\"><blockquote data-quote=\"录制时的原始请求\" class=\"p-box dw-preview-question\">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><section class=\"p-box dw-preview-outcomes\"><h3>旧快照查到 <strong>21</strong> 份数据集</h3><p>返回名单和来源</p><p class=\"dw-preview-source\">旧快照回放保留任务原文与 SQL</p></section></div><div class=\"dw-controls\"><a class=\"dw-link\" href=\"http://127.0.0.1:8863/\" target=\"_blank\" rel=\"noopener\">打开 R5 产品 ↗</a><a class=\"dw-link\" href=\"materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output\" target=\"_blank\" rel=\"noopener\">查看旧快照的 SQL 记录↗</a></div></div>",
       "steps": [
@@ -23,7 +23,7 @@ window.lesson = {
     {
       "id": "pmethod",
       "segment": "三步流程",
-      "title": "用 AI 做 Workflow 产品的三步流程",
+      "title": "Workflow 开发的三个阶段",
       "lead": "7.2 完成定方案与做出第一版，7.3 专门做批量评测与数据驱动迭代。",
       "html": "<div class=\"dw dw-method\"><div class=\"dw-m-scopes\"><div class=\"dw-m-scope s72\">7.2 本节完成（前两步）</div><div class=\"dw-m-scope s73\">7.3 下一节（第三步）</div></div><div class=\"dw-m-flow\"><div class=\"p-box dw-m-card is-hi\"><div class=\"dw-m-top\"><span class=\"dw-m-num\">01</span><span class=\"dw-m-badge\">人审 SPEC</span></div><h3>定方案</h3><p>把需求边界和 Workflow 架构写进 SPEC，审查 AI 起草的方案</p></div><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><div class=\"p-box dw-m-card\"><div class=\"dw-m-top\"><span class=\"dw-m-num\">02</span><span class=\"dw-m-badge\">典型题过关</span></div><h3>做第一版</h3><p>按审过的 SPEC 做出第一版，用几道典型题跑通</p></div><div class=\"p-join dw-m-arrow\" aria-hidden=\"true\"><span class=\"p-arrow\"></span></div><div class=\"p-box dw-m-card is-next\"><div class=\"dw-m-top\"><span class=\"dw-m-num\">03</span><span class=\"dw-m-badge\">同题复测</span></div><h3>评测与迭代</h3><p>做批量评测，顺着运行记录找问题，改完再测</p></div></div></div><div class=\"dw-read\"><p>7.2 先审查 AI 起草的 SPEC，再按审过的方案做出第一版，用几道典型题跑通。7.3 接入批量评测，顺着运行记录找问题，改完同题复测。</p></div>",
       "steps": [
@@ -39,9 +39,9 @@ window.lesson = {
     {
       "id": "pc01",
       "segment": "SPEC 拆解",
-      "title": "用原文判断任务，查完再核对",
+      "title": "检索 Workflow 的五阶段架构",
       "lead": "用手腕摄像头与抽屉任务的请求走一遍五阶段流程。代码控制分流与纠错，模型负责理解和判断。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"五阶段固定流程\" src=\"materials/workflow-spec-canvas.html?step=1&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 1 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=1&amp;spec=0\" target=\"_blank\" rel=\"noopener\">进入连续画布 ↗</a></div></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"检索 Workflow 的五阶段架构\" src=\"materials/workflow-spec-canvas.html?step=1&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 1 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=1&amp;spec=0\" target=\"_blank\" rel=\"noopener\">进入连续画布 ↗</a></div></div>",
       "steps": [
         "画布镜 1"
       ],
@@ -55,9 +55,9 @@ window.lesson = {
     {
       "id": "pc01a",
       "segment": "SPEC 拆解",
-      "title": "同一道题：原文判断 vs 词语规则",
+      "title": "两种任务匹配方案",
       "lead": "在现有工作流画布上分叉对照早期词语规则方案。当前方案逐条判断召回的任务原文，早期方案依据样本生成匹配规则。",
-      "html": "<div class=\"dw dw-canvas dw-canvas-compare\"><div class=\"p-box dw-embed-box\"><iframe title=\"同题对照：原文判断 vs 词语规则\" src=\"materials/workflow-spec-canvas.html?step=4&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div></div>",
+      "html": "<div class=\"dw dw-canvas dw-canvas-compare\"><div class=\"p-box dw-embed-box\"><iframe title=\"两种任务匹配方案\" src=\"materials/workflow-spec-canvas.html?step=4&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div></div>",
       "steps": [
         "画布镜 4"
       ],
@@ -71,9 +71,9 @@ window.lesson = {
     {
       "id": "pc02",
       "segment": "SPEC 拆解",
-      "title": "理解问题的输入",
+      "title": "检索请求理解的输入",
       "lead": "在画布上查看用户原话与库内取值怎样交给模型。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"理解问题的输入\" src=\"materials/workflow-spec-canvas.html?step=5&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 5 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=5&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看用户原话与库内取值怎样交给模型。</p><p><a href=\"materials/workflow-spec-canvas.html?step=5&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"检索请求理解的输入\" src=\"materials/workflow-spec-canvas.html?step=5&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 5 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=5&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看用户原话与库内取值怎样交给模型。</p><p><a href=\"materials/workflow-spec-canvas.html?step=5&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 5"
       ],
@@ -87,9 +87,9 @@ window.lesson = {
     {
       "id": "pc03",
       "segment": "SPEC 拆解",
-      "title": "理解问题的输出",
+      "title": "检索意图的结构化输出",
       "lead": "在画布与 D14 输出 JSON 标注截图上查看 kind 四选一、task_intents 与 interpretation。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"理解问题的输出\" src=\"materials/workflow-spec-canvas.html?step=6&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 6 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=6&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与 D14 输出 JSON 标注截图上查看 kind 四选一、task_intents 与 interpretation。</p><p><a href=\"materials/workflow-spec-canvas.html?step=6&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"检索意图的结构化输出\" src=\"materials/workflow-spec-canvas.html?step=6&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 6 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=6&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与 D14 输出 JSON 标注截图上查看 kind 四选一、task_intents 与 interpretation。</p><p><a href=\"materials/workflow-spec-canvas.html?step=6&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 6"
       ],
@@ -103,9 +103,9 @@ window.lesson = {
     {
       "id": "pc04",
       "segment": "SPEC 拆解",
-      "title": "准备抽屉任务证据与原文交接",
+      "title": "任务原文召回与证据表",
       "lead": "在画布与 t1 临时表标注截图上查看缩小范围、召回原文、语义判断与三张只读临时表。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"准备抽屉任务证据与原文交接\" src=\"materials/workflow-spec-canvas.html?step=7&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 7 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=7&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与 t1 临时表标注截图上查看缩小范围、召回原文、语义判断与三张只读临时表。</p><p><a href=\"materials/workflow-spec-canvas.html?step=7&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"任务原文召回与证据表\" src=\"materials/workflow-spec-canvas.html?step=7&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 7 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=7&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与 t1 临时表标注截图上查看缩小范围、召回原文、语义判断与三张只读临时表。</p><p><a href=\"materials/workflow-spec-canvas.html?step=7&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 7"
       ],
@@ -119,9 +119,9 @@ window.lesson = {
     {
       "id": "pc07",
       "segment": "SPEC 拆解",
-      "title": "查询两个条件并校验 SQL",
+      "title": "多条件检索与 SQL 校验",
       "lead": "在画布上查看怎么查两个条件的交集，以及代码怎样限制 SQL 执行。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"查询两个条件并校验 SQL\" src=\"materials/workflow-spec-canvas.html?step=8&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 8 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=8&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看怎么查两个条件的交集，以及代码怎样限制 SQL 执行。</p><p><a href=\"materials/workflow-spec-canvas.html?step=8&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"多条件检索与 SQL 校验\" src=\"materials/workflow-spec-canvas.html?step=8&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 8 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=8&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看怎么查两个条件的交集，以及代码怎样限制 SQL 执行。</p><p><a href=\"materials/workflow-spec-canvas.html?step=8&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 8"
       ],
@@ -135,9 +135,9 @@ window.lesson = {
     {
       "id": "pc08",
       "segment": "SPEC 拆解",
-      "title": "核对结果，再决定是否纠错",
+      "title": "检索结果核查与纠错",
       "lead": "在画布上查看代码如何根据核查结果选择回到理解或查询。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"核对结果，再决定是否纠错\" src=\"materials/workflow-spec-canvas.html?step=9&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 9 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=9&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看代码如何根据核查结果选择回到理解或查询。</p><p><a href=\"materials/workflow-spec-canvas.html?step=9&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"检索结果核查与纠错\" src=\"materials/workflow-spec-canvas.html?step=9&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 9 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=9&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看代码如何根据核查结果选择回到理解或查询。</p><p><a href=\"materials/workflow-spec-canvas.html?step=9&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 9"
       ],
@@ -151,9 +151,9 @@ window.lesson = {
     {
       "id": "pc09",
       "segment": "SPEC 拆解",
-      "title": "结果、解释与来源核对",
+      "title": "检索回答生成与事实核查",
       "lead": "在画布上查看代码生成结果表、模型解释以及代码核对来源与事实。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"结果、解释与来源核对\" src=\"materials/workflow-spec-canvas.html?step=10&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 10 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=10&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看代码生成结果表、模型解释以及代码核对来源与事实。</p><p><a href=\"materials/workflow-spec-canvas.html?step=10&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"检索回答生成与事实核查\" src=\"materials/workflow-spec-canvas.html?step=10&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 10 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=10&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布上查看代码生成结果表、模型解释以及代码核对来源与事实。</p><p><a href=\"materials/workflow-spec-canvas.html?step=10&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 10"
       ],
@@ -167,9 +167,9 @@ window.lesson = {
     {
       "id": "pc10",
       "segment": "SPEC 拆解",
-      "title": "请求的停止条件与日志",
+      "title": "请求停止条件与运行日志",
       "lead": "在画布与停机边界标注截图上查看单次超时、429 / 预算耗尽停止与调用日志。",
-      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"请求的停止条件与日志\" src=\"materials/workflow-spec-canvas.html?step=11&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 11 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=11&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与停机边界标注截图上查看单次超时、429 / 预算耗尽停止与调用日志。</p><p><a href=\"materials/workflow-spec-canvas.html?step=11&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
+      "html": "<div class=\"dw dw-canvas\"><div class=\"p-box dw-embed-box\"><iframe title=\"请求停止条件与运行日志\" src=\"materials/workflow-spec-canvas.html?step=11&amp;embed=1&amp;spec=0\" loading=\"lazy\"></iframe></div><div class=\"dw-embed-footer\"><span>Workflow 无限画布 · 第 11 / 15 镜</span><a class=\"dw-link\" href=\"materials/workflow-spec-canvas.html?step=11&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></div></div><div class=\"dw-read\"><p>在画布与停机边界标注截图上查看单次超时、429 / 预算耗尽停止与调用日志。</p><p><a href=\"materials/workflow-spec-canvas.html?step=11&amp;spec=0\" target=\"_blank\" rel=\"noopener\">打开完整画布 ↗</a></p></div>",
       "steps": [
         "画布镜 11"
       ],
@@ -183,7 +183,7 @@ window.lesson = {
     {
       "id": "psummary",
       "segment": "方法小结",
-      "title": "定方案与做第一版的实操经验",
+      "title": "Workflow 设计审查与验收",
       "lead": "定方案审产品边界、分工交接与安全日志，做第一版分单测和典型题两层验证。",
       "html": "<div class=\"dw dw-summary\"><div class=\"dw-sum-grid\"><section class=\"p-box dw-sum-col is-spec\"><div class=\"dw-sum-head\"><span class=\"dw-m-num\">01</span><h3>定方案</h3><span class=\"dw-m-badge\">人审 SPEC</span></div><dl class=\"dw-sum-checks\"><div><dt>产品边界</dt><dd>能答什么、哪些拒答、缺数据时怎么回答</dd></div><div><dt>分工与交接</dt><dd>代码与模型职责、上下文范围、下游输出格式</dd></div><div><dt>安全、失败与日志</dt><dd>SQL 只读限流、纠错上限、停止说明与步骤日志</dd></div></dl><p class=\"dw-sum-outcome\">三项核对清楚就开始实现</p></section><section class=\"p-box dw-sum-col\"><div class=\"dw-sum-head\"><span class=\"dw-m-num\">02</span><h3>做第一版</h3><span class=\"dw-m-badge\">分开验证</span></div><dl class=\"dw-sum-checks\"><div><dt>先测代码层</dt><dd>固定模型返回，用本地单测验证 SQL 限制与纠错上限</dd></div><div><dt>再测真实链路</dt><dd>接真实模型跑排名、任务判断、部分可答三类典型题</dd></div></dl><p class=\"dw-sum-outcome\">典型题跑通，说明第一版实现了方案要求</p></section></div><div class=\"dw-sum-next\"><span class=\"dw-m-num\">03</span><strong>7.3 评测与迭代</strong><span>批量评测 · 查运行记录 · 同题复测</span></div><div class=\"dw-sum-refs\"><span>延伸阅读</span><a class=\"dw-link\" href=\"https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api\" target=\"_blank\" rel=\"noopener\">LangGraph · Thinking in the Graph API ↗</a></div></div><div class=\"dw-read\"><p>第一步定方案（人审 SPEC），重点核对三件事：一是产品边界，明确能答什么、哪些拒答以及缺数据时怎么回答；二是分工与交接，定清代码和模型各做什么、每步给模型的上下文是否够用、下游依赖的输出格式是否明确；三是安全限制、失败处理与日志，落实 SQL 只读与超时限流、纠错次数上限、未完成说明及每步日志。三项核对清楚即可开工，召回词数量等细节留待第一版跑起来后用数据测。</p><p>第二步做第一版，把代码验证和模型验证分开：先固定模型返回跑本地单元测试，把 SQL 只读校验、纠错上限等代码规则测完；再接真实模型跑跳过任务表的排名题、完整任务题和缺字段的部分可答题。7.3 用批量评测和运行记录找问题，改完同题复测。</p></div>",
       "steps": [

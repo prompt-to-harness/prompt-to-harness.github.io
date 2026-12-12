@@ -2194,7 +2194,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <span class="step-pill" id="stepBadge">1 / 10</span>
-      <h1 class="step-title" id="stepTitle">五阶段 Workflow 总览</h1>
+      <h1 class="step-title" id="stepTitle">检索 Workflow 的五阶段架构</h1>
     </div>
     <div class="topbar-right">
       <div class="legend">
@@ -2738,7 +2738,7 @@ const SPEC_DOCS = {"spec": ["# SPEC：LeRobot 数据集检索助手（workflow �
 const STEPS = [
   {
     "short": "全景",
-    "title": "五阶段 Workflow 总览",
+    "title": "检索 Workflow 的五阶段架构",
     "specLine": 47,
     "contractLine": 7,
     "specHighlights": [
@@ -2773,7 +2773,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s1",
     "sideWire": "sw-s1",
-    "title": "理解问题的输入",
+    "title": "检索请求理解的输入",
     "specLine": 86,
     "contractLine": 13,
     "specHighlights": [
@@ -2823,7 +2823,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s1",
     "sideWire": "sw-s1",
-    "title": "理解问题的输出",
+    "title": "检索意图的结构化输出",
     "specLine": 90,
     "contractLine": 36,
     "specHighlights": [
@@ -2986,7 +2986,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s2",
     "sideWire": "sw-s2",
-    "title": "准备抽屉任务证据与原文交接",
+    "title": "任务原文召回与证据表",
     "specLine": 106,
     "contractLine": 66,
     "specHighlights": [
@@ -3088,7 +3088,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s3",
     "sideWire": "sw-s3",
-    "title": "查询两个条件并校验 SQL",
+    "title": "多条件检索与 SQL 校验",
     "specLine": 134,
     "contractLine": 70,
     "specHighlights": [
@@ -3137,7 +3137,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s4",
     "sideWire": "sw-s4",
-    "title": "核对结果，再决定是否纠错",
+    "title": "检索结果核查与纠错",
     "specLine": 147,
     "contractLine": 78,
     "specHighlights": [
@@ -3205,7 +3205,7 @@ const STEPS = [
     "hasSide": true,
     "sideBoard": "sb-s5",
     "sideWire": "sw-s5",
-    "title": "结果、解释与来源核对",
+    "title": "检索回答生成与事实核查",
     "specLine": 163,
     "contractLine": 91,
     "specHighlights": [
@@ -3264,7 +3264,7 @@ const STEPS = [
   },
   {
     "short": "停止",
-    "title": "请求的停止条件与日志",
+    "title": "请求停止条件与运行日志",
     "specLine": 167,
     "contractLine": 116,
     "specHighlights": [
@@ -3334,7 +3334,7 @@ const STEPS = [
 const CMP_STOPS = {
   'cmp-query': { short: '同题 · 提问', title: '用一道抽屉题走两套架构' },
   'cmp-current': { short: '同题 · 架构一', title: '同一问题 → 当前架构（原文逐条判断）' },
-  'cmp-legacy': { short: '同题 · 架构二', title: '同一问题 → 早期做法（词语规则匹配）' }
+  'cmp-legacy': { short: '同题 · 架构二', title: '两种任务匹配方案' }
 };
 const isCompareStop = stop => Object.prototype.hasOwnProperty.call(CMP_STOPS, stop);
 const params = new URLSearchParams(window.location.search);

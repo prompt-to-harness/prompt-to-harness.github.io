@@ -50,7 +50,7 @@ def canvas_frame(shot_ids):
 specs = [
     (
         'pharness',
-        '从 R5 运行机制引出 Harness',
+        'Workflow 的运行控制与纠错',
         canvas_frame([
             'overview-harness',
             'context-supply',
@@ -74,7 +74,7 @@ specs = [
     ),
     (
         'paxis',
-        '模型的决定权扩大，约束也要跟上',
+        'Agent 的决定权与运行约束',
         canvas_frame(['autonomy-axis']),
         ['下一步决定权轴：从 Workflow 编排走向 Agent Harness'],
         '决定权',
