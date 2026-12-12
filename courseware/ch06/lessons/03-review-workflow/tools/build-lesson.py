@@ -131,22 +131,59 @@ page("p23", "怎么检查", "检查一份计划，主要看什么？",
           ("04", "何时停下？", "哪一步得等人确认？")),
      ["需求", "检查", "范围", "停下确认"])
 
+def result_strip():
+    cases = [
+        ("一边输错", (0, 1), "保留旧图和摘要", "提示：上次有效结果"),
+        ("两边都错，只修好一边", (1, 0), "旧图和摘要还在", "提示：上次有效结果"),
+        ("两边改成相同的值", (0, 0), "重新比较，结果相同", "旧图提示消失"),
+        ("新开页面，首次就输错", (0, 1), "只报错，没有旧图和提示", "示例计划漏了这条"),
+    ]
+    frames = []
+    for i, (action, errors, outcome, note) in enumerate(cases):
+        drawing = screen(errors, notice=False, graph=i < 2)
+        if i == 2:
+            drawing += """<text x="120" y="110" text-anchor="middle" font-size="24"
+                          fill="#157864" stroke="none">0 处差异</text>"""
+        elif i == 3:
+            drawing += """<path d="M120 75l26 44H94Z" fill="#ffded2" stroke="#b23926"/>
+                          <path d="M120 89v12m0 8v1" stroke="#b23926" stroke-width="5"/>"""
+        frames.append(f'<div data-reveal="{i}"><strong>{i+1}. {action}</strong>'
+                      f'{art(drawing)}<b>{outcome}</b><span>{note}</span></div>')
+    return '<div class="r-film">' + ''.join(frames) + '</div>'
+
+
+def folder(allowed):
+    ink, paper = ("#157864", "#d2f3e6") if allowed else ("#ae4130", "#ffe0d7")
+    mark = "M159 109l15 13 28-33" if allowed else "M165 93l31 29m-1-30-30 31"
+    return art(f"""
+      <g stroke="{ink}" transform="rotate(-4 114 82)">
+        <path d="M30 124V34q0-8 9-8h51l17 17h81q9 0 9 9v75Z" fill="{paper}"/>
+        <path d="M52 110V49h113v61" fill="white" transform="rotate(-9 110 70)"/>
+        <path d="M68 97V38h107v59" fill="white" transform="rotate(6 110 70)"/>
+        <path d="M84 52l64 6" stroke-width="5"/>
+        <path d="M30 72q0-7 8-7h158l-7 66H39q-7 0-7-7Z" fill="{paper}"/>
+        <path d="M52 90h55m-55 15h40" stroke-width="6"/>
+      </g>
+      <circle cx="181" cy="108" r="35" fill="white" stroke="{ink}"/>
+      <path d="{mark}" stroke="{ink}" stroke-width="7"/>""")
+
+
 page("p23a", "怎么检查", "怎么知道 AI 有没有误解或漏掉需求？",
      "从原需求出发，逐条找出计划里要检查的结果",
-     compare([screen((0, 1)), screen((1, 0)), screen((0, 0), False), screen((0, 1), False, False)],
-             ("① 一边输错", "保留旧图和摘要，提示这是上次的结果"),
-             ("② 两边都错，只修好一边", "还有一边错，旧图和提示都要留着"),
-             ("③ 两边都修好，重新比较", "显示新结果，旧图提示消失"),
-             ("④ 第一次就输错", '<span class="wf-error">示例计划漏了这条</span>　应当只报错，没有旧图和提示'))
-     + '<div class="wf-note" data-reveal="4">程序查提示有没有出现　·　人看提示和图放在一起会不会看错</div>',
+     result_strip()
+     + '<div class="wf-note" data-reveal="4">程序查：提示出现了吗？　人看：能一眼认出这是旧图吗？</div>',
      ["旧图还在", "只修好一边", "重新比较", "补上第四条", "人看什么"])
 
 page("p23b", "怎么检查", "怎么防止 AI 改了不该改的地方？",
      "写清楚允许改的文件，超出范围就停下来问人",
-     compare([CODE + PEN, CODE + LENS, STOP],
-             ("“完善提示功能”", "只改结果区的提示和对应测试"),
-             ("“顺便优化一下”", "不改比较算法，不换依赖"),
-             ("“做完告诉我”", "需要动其他文件时，先说明原因，等我确认")),
+     f"""<div class="r-scope">
+       <div data-reveal="0"><q>完善提示功能</q>{folder(True)}
+         <strong>只改这两处</strong>结果区的提示和对应测试</div>
+       <div data-reveal="1"><q>顺便优化一下</q>{folder(False)}
+         <strong>这次不动</strong>比较算法和项目依赖</div>
+       <div data-reveal="2"><q>还要改其他文件呢？</q>{art(STOP)}
+         <strong>先停下来</strong>说清原因，等我确认再改</div>
+     </div>""",
      ["允许改什么", "不改什么", "何时等人确认"])
 
 page("p24", "怎么检查", "上一节生成的计划，符合这些要求吗？", "",
@@ -186,16 +223,27 @@ page("p27", "发现问题怎么办", "发现结果不对，先做什么？",
             ("04", "查计划", "有没有安排这一步检查？")),
      ["重现问题", "只修好 After", "对照规则", "找任务"])
 
-page("p28", "发现问题怎么办", "该补计划，还是查代码？",
-     "计划没写清就先补计划。检查方法正确、结果仍不对，再查代码",
+EXTRA_FIX = """<path d="M85 48C56 34 31 53 49 68S107 61 82 46"
+ stroke="#bb422c" stroke-width="3.5"/>"""
+MISSING_NOTICE = """<path d="M65 132Q120 130 175 132" stroke="#bf4129"
+ stroke-width="6" stroke-dasharray="7 7"/>
+ <path d="M185 127l10 10m0-10-10 10" stroke="#bf4129"/>"""
+
+page("p28", "发现问题怎么办", "该补计划、改测试，还是查代码？",
+     "计划漏了就补，测试做错了就改。两项都对，提示却消失了，再查代码",
      f"""
-     <strong data-reveal="0">计划里写了“只修好一边，提示还在”吗？</strong>
-     <div class="r-fork">
-       <div class="decision" data-reveal="1">{ARROW}{art(DOC + PEN)}<strong>没写 → 补计划</strong>补上这一步，写清要检查什么</div>
-       <div class="decision" data-reveal="2">{ARROW}{art(CHECK + LENS)}<strong>写了 → 核对测试</strong>确认只修了一边，测试也检查了提示</div>
-     </div>
-     <div class="wf-banner r-next" data-reveal="3">测试没错，提示却消失了 → <b>到 6.4 再查代码</b></div>""",
-     ["找这一步", "漏了怎么办", "核对测试", "何时查实现"])
+     <strong data-reveal="0">两边都错，只修好右边，旧图提示应该还在</strong>
+     <div class="r-diagnose">
+       <div data-reveal="1">① 计划只写了“两边都修好”
+         {art(MISSING)}<strong>补计划</strong>加上“只修好右边”这一项</div>
+       <div data-reveal="2">② 计划写了，测试却修了两边
+         {art(screen((0, 0), False, False) + EXTRA_FIX)}
+         <strong>改测试</strong>保留左边的错误，再检查提示</div>
+       <div data-reveal="3">③ 测试只修了右边，提示却没了
+         {art(screen((1, 0), False) + MISSING_NOTICE)}
+         <strong>查代码</strong>到 6.4 查提示为什么提前消失</div>
+     </div>""",
+     ["对照原需求", "漏了这一步", "测试多修了一边", "提示提前消失"])
 
 page("p30", "发现问题怎么办", "这份开发计划，哪三处需要改？",
      "先核对需求，再按需求写测试，最后还要让人看实际页面",

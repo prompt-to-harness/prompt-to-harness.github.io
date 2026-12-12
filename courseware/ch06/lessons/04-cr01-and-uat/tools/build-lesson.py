@@ -111,12 +111,36 @@ def route(*items):
     ) + '</div>'
 
 
-def tracks(*paths):
-    return '<div class="cr-tracks">' + ''.join(
-        f'<div data-reveal="{i}">{sketch(art)}<strong>{start}</strong>{ARROW}'
-        f'<span>{action}</span>{ARROW}<b>{outcome}</b></div>'
-        for i, (art, start, action, outcome) in enumerate(paths)
-    ) + '</div>'
+def checklist(step, title, checks_notice):
+    second = '<b class="wf-error">× 没找到</b>' if checks_notice else '<span>没检查</span>'
+    verdict = '<b class="cr-stamp wf-error">失败</b>' if checks_notice else '<b class="cr-stamp">通过</b>'
+    return f"""
+    <div data-reveal="{step}">
+      <strong>{title}</strong>
+      <div class="cr-paper">
+        <svg viewBox="0 0 360 124" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#30465c" stroke-width="2.5" stroke-linejoin="round">
+            <path fill="#bbdbef" d="M6 19Q140 11 350 18L354 116 8 121Z"/>
+            <path fill="#fffefa" d="M14 23L346 25 345 110 17 114Z"/>
+            <path fill="#a5daca" d="M140 31V11h28q12-18 25 0h26v21Z"/>
+          </g>
+        </svg>
+        <span>旧图</span><b>✓ 还在</b>
+        <span>提示</span>{second}{verdict}
+      </div>
+    </div>"""
+
+
+def retest(step, heading, before, after):
+    return f"""
+    <div data-reveal="{step}">
+      <strong>{heading}</strong>
+      <div class="cr-frames">
+        <div>{sketch(screen(1, None, False))}{before}<b class="wf-error">缺提示，测试应失败</b></div>
+        {ARROW}
+        <div>{sketch(screen(1, None, True))}{after}<b>重测应通过</b></div>
+      </div>
+    </div>"""
 
 
 def practice(pid, segment, question, task):
@@ -152,17 +176,18 @@ page("p32a", "先写测试", "这次到底要改什么？",
      ["右边只剩一个左花括号", "标明结果来自上次比较"])
 
 page("p32b", "先写测试", "为什么不直接让 AI 改代码？",
-     "先试出测试能抓住什么错，改完再跑，结果才有说服力",
-     tracks((CODE, "直接改代码", "只检查旧图还在不在", "漏了提示也能通过"),
-            (BOARD + PENCIL, "先写测试", "旧图和提示都查", "少一个就报错"))
-     + '<div class="cr-summary" data-reveal="2">用同一条测试，对比修改前后的结果</div>',
+     "改之前先跑一次测试，看看漏了提示它能不能发现",
+     '<div class="cr-example" data-reveal="0">同一个页面：旧图还在，提示却没了</div>'
+     + '<div class="wf-pair">' + checklist(0, "直接改，只查旧图", False)
+     + checklist(1, "先写测试，旧图和提示都查", True) + '</div>'
+     + '<div class="cr-summary" data-reveal="2">改前改后，跑同一条测试</div>',
      ["只查图会漏掉什么", "补上提示检查", "前后用同一条测试"])
 
 page("p33", "先写测试", "怎么知道测试真的有用？",
      "该有提示却没有时，测试得因为缺这句话而失败",
-     tracks((screen(1, None, False), "原来没有提示", "确认测试因缺提示而失败", "补上提示，重新测"),
-            (screen(1, None, True), "原来已有提示", "临时副本去掉提示，确认测试失败", "恢复提示，重新测"))
-     + '<div class="wf-note" data-reveal="2">测试没跑起来，不算发现了问题</div>',
+     '<div class="wf-pair">' + retest(0, "原来没有提示", "先测原版", "补上提示")
+     + retest(1, "原来已有提示，只动临时副本", "拿掉提示", "恢复提示") + '</div>'
+     + '<div class="cr-summary" data-reveal="2">找不到测试文件？测试还没跑，不能算发现了问题</div>',
      ["原来没有", "原来已有", "核对失败原因"])
 
 practice("p34", "先写测试", "实操：测试能发现这个问题吗？",
