@@ -176,19 +176,19 @@ window.lesson = {
     {
       "id": "p05",
       "segment": "第一次上手",
-      "label": "第一次上手，先看什么、不做什么",
-      "title": "第一次上手，先看什么、不做什么？",
-      "lead": "动手前先核对四项前置条件，这节只做只读摸底，不改规范也不改生产代码",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\" style=\"font-size:20px\">上手前四项检查点：<b>v1.24.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px\"><div class=\"p-box\" data-role=\"tool\" data-reveal=\"1\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>本节只做（只读摸底）</h3><span class=\"p-tag\" data-role=\"tool\">6.1 范围</span></div><ul class=\"p-exits\" style=\"margin-top:10px;gap:8px\"><li class=\"is-pass\" style=\"font-size:20px\">运行 <code>$gsd-onboard</code> 认识现有仓库</li><li class=\"is-pass\" style=\"font-size:20px\">发起一次实际 mapper 调查，生产代码只读</li><li class=\"is-pass\" style=\"font-size:20px\">主 Agent 抽查源码出处与跨文档结论</li></ul></div><div class=\"p-box\" data-role=\"gate\" data-reveal=\"2\" style=\"padding:16px 20px\"><div class=\"p-head\"><h3>本节不做（留给后续）</h3><span class=\"p-tag\" data-role=\"gate\">严守边界</span></div><ul class=\"p-exits\" style=\"margin-top:10px;gap:8px\"><li class=\"is-stop\" style=\"font-size:20px\">不执行完整规范导入，不提前批准 CR-01</li><li class=\"is-stop\" style=\"font-size:20px\">不修改任何生产代码或已有五层规范</li><li class=\"is-stop\" style=\"font-size:20px\">不把已验收功能重拆成全套待开发任务</li></ul></div></div>",
+      "label": "让 GSD 接手已有项目，第一步做什么？",
+      "title": "让 GSD 接手已有项目，第一步做什么？",
+      "lead": "先检查手里的项目，再让 GSD 了解现状。原来的规范和代码都不改",
+      "html": "<div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</svg><strong>先检查</strong>GSD 版本和权限对吗？<br>是第 5 章的项目吗？<br>5 份规范还在吗？<br>有未提交的改动吗？</div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>再调查</strong>哪些功能已经做好了？<br>代码放在哪儿？</div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(-125 -54) scale(1.28)\">\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</g></svg><strong>最后核对</strong>调查结果和代码对得上吗？<br>原来的规范和代码改过吗？</div></div></div>",
       "steps": [
-        "上手前四项检查点",
-        "本节只做只读摸底",
-        "本节不越界改代码"
+        "核对版本、权限和项目",
+        "了解已有功能",
+        "对照代码检查"
       ],
       "script": [
-        "【操作提示｜停留课件 p05 第 1 步，指向顶部四项上手前检查点；不切窗口】\n\n切进终端之前，先核对四项起点：固定版本号与许可证权限看过没有、第 5 章留下的本地检查点能不能定位、docs/specs/ 五份文件是不是完好、当前工作区干不干净。",
-        "【操作提示｜推进第 2 步，指向左下“本节只做”卡片；不切窗口】\n\n这一节的第一次接触只做两件事：跑一次 onboard 认识现有工程，再发起一次实际的 mapper 委派，而且全程保持生产代码只读，由主 Agent 抽查源码出处。",
-        "【操作提示｜推进第 3 步，指向右下“本节不做”卡片；讲完进入 p05a】\n\n凡是越过摸底边界的事，这一节都不碰：不导入并改写规范，不提前批准 CR-01，也不改一行生产代码。那刚才提到的四个 mapper 到底怎么分工，调查出来的结果又由谁负责核对？我们看一张结构图。"
+        "【操作提示｜指左边的规范和清单】\n\n咱们用的是 GSD 1.24.0，先看清许可证和安装权限。再确认一下，打开的是第五章验收过的项目吗？五份规范都在吗？有没有还没提交的改动？",
+        "【操作提示｜指中间的放大镜】\n\n这次只让 GSD 查一查，JSON Diff 已经能做什么，代码在哪儿。原来的规范和代码都别动。",
+        "【操作提示｜指右边的清单】\n\n光在对话里说一声“别改”，可不等于限制了写入权限。做完还得看哪些文件变了，再抽几条结论对照代码。那这么多代码，GSD 怎么看呢？"
       ],
       "teaching": [],
       "source": "index.html#p05",
@@ -197,19 +197,27 @@ window.lesson = {
     {
       "id": "p05a",
       "segment": "第一次上手",
-      "label": "四个 mapper 怎么分工，谁来核对",
-      "title": "四个 mapper 怎么分工，谁来核对？",
-      "lead": "GSD 把代码调查拆给四个独立角色写入七份文档，但主 Agent 和人仍要抽查源码依据",
-      "html": "<div style=\"display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0\"><svg style=\"display:block;max-width:100%;height:auto;max-height:306px\" xmlns=\"http://www.w3.org/2000/svg\" class=\"lesson-diagram\" viewBox=\"0 0 1118 336\" width=\"1118\" height=\"336\"><defs><marker id=\"rd-arrow-gsd-mapper-roles\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5B6573\"/></marker></defs><g data-reveal=\"0\"><rect x=\"8\" y=\"18\" width=\"252\" height=\"142\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"26\" y=\"52\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"23\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"start\">JSON Crack 源码</text></g><g data-reveal=\"0\"><text x=\"26\" y=\"84\" style=\"font-family:'Course Mono',monospace\" font-size=\"18\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">apps/www · packages/</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"102\" width=\"214\" height=\"40\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"133\" y=\"129\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"middle\">生产代码只读 · 禁改</text></g><g data-reveal=\"0\"><rect x=\"8\" y=\"178\" width=\"252\" height=\"142\" rx=\"10\" fill=\"#F2EDE1\" stroke=\"#6E6043\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"26\" y=\"212\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"23\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">已有五层规范</text></g><g data-reveal=\"0\"><text x=\"26\" y=\"244\" style=\"font-family:'Course Mono',monospace\" font-size=\"18\" font-weight=\"400\" fill=\"#6E6043\" text-anchor=\"start\">docs/specs/*.md</text></g><g data-reveal=\"0\"><rect x=\"26\" y=\"262\" width=\"214\" height=\"40\" rx=\"10\" fill=\"#E3F2E6\" stroke=\"#15803D\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"0\"><text x=\"133\" y=\"289\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#15803D\" text-anchor=\"middle\">权威需求 · 禁止覆盖</text></g><g data-reveal=\"1\"><rect x=\"312\" y=\"10\" width=\"482\" height=\"316\" rx=\"10\" fill=\"none\" stroke=\"#5A51D1\" stroke-width=\"2\" stroke-dasharray=\"8 6\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"330\" y=\"38\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"19\" font-weight=\"700\" fill=\"#5A51D1\" text-anchor=\"start\">四个 mapper 独立上下文 → 分区写入 .planning/codebase/</text></g><g data-reveal=\"1\"><path d=\"M264 92L322 92\" stroke=\"#5B6573\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><path d=\"M264 246L322 246\" stroke=\"#5B6573\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"328\" y=\"54\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"87\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">tech</text></g><g data-reveal=\"1\"><path d=\"M444 80L474 80\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"54\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"78\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">STACK.md · INTEGRATIONS.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"98\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">技术栈与外部集成</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"120\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"153\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">arch</text></g><g data-reveal=\"1\"><path d=\"M444 146L474 146\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"120\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"144\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">ARCHITECTURE.md · STRUCTURE.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"164\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">模块边界与目录入口</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"186\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"219\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">quality</text></g><g data-reveal=\"1\"><path d=\"M444 212L474 212\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"186\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"210\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">CONVENTIONS.md · TESTING.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"230\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">编码规范与测试现状</text></g><g data-reveal=\"1\"><rect x=\"328\" y=\"252\" width=\"112\" height=\"52\" rx=\"10\" fill=\"#EDEBFB\" stroke=\"#5A51D1\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"384\" y=\"285\" style=\"font-family:'Course Mono',monospace\" font-size=\"21\" font-weight=\"700\" fill=\"#2A2380\" text-anchor=\"middle\">concerns</text></g><g data-reveal=\"1\"><path d=\"M444 278L474 278\" stroke=\"#5A51D1\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"1\"><rect x=\"478\" y=\"252\" width=\"300\" height=\"52\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#6E6043\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"1\"><text x=\"492\" y=\"276\" style=\"font-family:'Course Mono',monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">CONCERNS.md</text></g><g data-reveal=\"1\"><text x=\"492\" y=\"296\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">潜在风险与遗留问题</text></g><g data-reveal=\"2\"><path d=\"M798 168L842 168\" stroke=\"#243042\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#rd-arrow-gsd-mapper-roles)\"/></g><g data-reveal=\"2\"><rect x=\"846\" y=\"18\" width=\"264\" height=\"302\" rx=\"10\" fill=\"#E8EAEE\" stroke=\"#243042\" stroke-width=\"2.5\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"866\" y=\"54\" style=\"font-family:'Course Title','Course Sans',sans-serif\" font-size=\"24\" font-weight=\"400\" fill=\"#243042\" text-anchor=\"start\">主 Agent + 我们</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"74\" width=\"228\" height=\"58\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"99\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">1. 抽查源码出处</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"122\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">不拿文档行数当事实</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"144\" width=\"228\" height=\"58\" rx=\"10\" fill=\"#FFFDF7\" stroke=\"#243042\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"169\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#243042\" text-anchor=\"start\">2. 裁决跨文档冲突</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"192\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#5B6573\" text-anchor=\"start\">未证实项明确标待核对</text></g><g data-reveal=\"2\"><rect x=\"864\" y=\"214\" width=\"228\" height=\"88\" rx=\"10\" fill=\"#FCE6DD\" stroke=\"#D9481C\" stroke-width=\"2\" filter=\"url(#p-rough)\"/></g><g data-reveal=\"2\"><text x=\"878\" y=\"241\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#AC3615\" text-anchor=\"start\">3. 守住已完成边界</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"265\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#AC3615\" text-anchor=\"start\">不把已验收的 JSON Diff</text></g><g data-reveal=\"2\"><text x=\"878\" y=\"287\" style=\"font-family:'Course Sans',sans-serif\" font-size=\"16\" font-weight=\"400\" fill=\"#AC3615\" text-anchor=\"start\">重新拆成全套待开发任务</text></g></svg><p class=\"source-note\">据 open-gsd/gsd-core v1.24.0 固定提交 codebase mapper 分区设计与 OpenAI Codex Subagents 文档绘制；Brooks/Conway 为协作成本类比</p></div>",
+      "label": "GSD 是怎么了解一个项目的？",
+      "title": "GSD 是怎么了解一个项目的？",
+      "lead": "四个 AI 分头调查，我们和主 Agent 对照代码核对结果",
+      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-jobs\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg>JSON Crack</div>\n        <div class=\"ch6-roles\"><div data-reveal=\"0\"><b>AI 1</b>用了哪些技术？</div><small data-reveal=\"4\">tech</small><small data-reveal=\"5\">STACK.md、INTEGRATIONS.md</small><div data-reveal=\"1\"><b>AI 2</b>代码是怎么组织的？</div><small data-reveal=\"4\">arch</small><small data-reveal=\"5\">ARCHITECTURE.md、STRUCTURE.md</small><div data-reveal=\"2\"><b>AI 3</b>代码怎么写、怎么测？</div><small data-reveal=\"4\">quality</small><small data-reveal=\"5\">CONVENTIONS.md、TESTING.md</small><div data-reveal=\"3\"><b>AI 4</b>哪里容易出问题？</div><small data-reveal=\"4\">concerns</small><small data-reveal=\"5\">CONCERNS.md</small></div>\n      </div>\n      <div data-reveal=\"4\">GSD 把负责调查项目、整理结果的 AI 叫作 <b>mapper</b></div>\n      <strong data-reveal=\"6\">拿到 7 份文档后，我们和主 Agent 一起抽查：结论来自哪段代码？</strong>\n    </div>",
       "steps": [
-        "左侧源码只读与规范禁改",
-        "四个角色分区写七份文档",
-        "主 Agent 与人抽查把关"
+        "看技术",
+        "找代码",
+        "查测试",
+        "找风险",
+        "认识 mapper",
+        "整理成七份文档",
+        "抽查代码"
       ],
       "script": [
-        "【操作提示｜停留课件 p05a 第 1 步，指向示意图左侧源码框与五层规范框；不切窗口】\n\n先看图的最左边。调查面对的是两份输入：上面是 JSON Crack 的生产源码，标着只读禁改；下面是 docs/specs/ 五层规范，标着权威需求、禁止覆盖。",
-        "【操作提示｜推进第 2 步，指向中间虚线框内的四个 mapper 角色及右侧对应的七份文档；不切窗口】\n\n再看中间。GSD 的 map-codebase 会按四个职责派发 subagent：tech 负责摸清技术栈与外部集成，写进 STACK.md 和 INTEGRATIONS.md；arch 梳理架构与目录入口，写进 ARCHITECTURE.md 和 STRUCTURE.md；quality 检查编码规范与测试现状，写进 CONVENTIONS.md 和 TESTING.md；concerns 专门找遗留包袱与风险点，写进 CONCERNS.md。四个角色各自用独立上下文读取代码，写不同的文件，互不覆盖。",
-        "【操作提示｜推进第 3 步，指向右侧“主 Agent + 我们”把关框及底部官方链接；讲完进入 p06】\n\n但分工能隔离上下文，却省不掉协作与核对成本——这就像软件工程里 Brooks 和 Conway 提醒过的组织沟通成本。而且 OpenAI 官方 Subagents 文档也专门提醒：嘴上叫智能体别改文件，不等于真正的只读沙箱边界。所以看最右边：主 Agent 和我们必须亲自抽查源码行号出处、裁决跨文档冲突，拦住任何把已验收功能重列为新任务的倾向。准备好了，下一步切去现场核对起点并发出请求。"
+        "【操作提示｜指第一行】\n\nGSD 把活儿分给四个 AI。第一个先看项目用了哪些技术，还接了哪些外部服务。",
+        "【操作提示｜展开第二行】\n\n第二个找代码。比如，要看两份 JSON 是怎么比较的，该从哪个文件读起？",
+        "【操作提示｜展开第三行】\n\n第三个看大家平时怎么写代码，有没有给比较功能写测试。",
+        "【操作提示｜展开第四行】\n\n第四个专找容易出问题的地方。比如，输入特别大时，页面会不会卡住？",
+        "【操作提示｜指下方的 mapper】\n\n在 GSD 里，负责调查项目、整理结果的 AI，就叫 mapper。",
+        "【操作提示｜展开右侧文件名】\n\n四个 AI 各写各的，一共七份文档。比如想知道项目有哪些测试，就看第三行的 TESTING.md。",
+        "【操作提示｜指最后一行，转到 p06】\n\n假如文档说年龄变化已经有测试了，咱们就让主 Agent 找到那条测试，一起看看它到底检查了什么。现在拿咱们的项目试试。"
       ],
       "refs": [
         {
@@ -227,20 +235,20 @@ window.lesson = {
       ],
       "teaching": [],
       "source": "index.html#p05a",
-      "seconds": 90
+      "seconds": 210
     },
     {
       "id": "p06",
       "segment": "第一次上手",
-      "label": "当前副本对得上起点吗？第一次接触该怎么发出",
-      "title": "当前副本对得上起点吗？第一次接触该怎么发出？",
-      "lead": "待演练后补入本次真实请求与运行记录",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">待备课实跑后再写；不预写 Agent 回答或运行结果</div>",
+      "label": "怎么让 GSD 开始了解我们的项目",
+      "title": "怎么让 GSD 开始了解我们的项目？",
+      "lead": "",
+      "html": "<div data-reveal=\"0\"></div>",
       "steps": [
-        "待演练后制作"
+        "实操"
       ],
       "script": [
-        "【操作提示｜停留课件 p06 第 1 步】\n\n本页待演练后再写。"
+        "【操作提示｜本页暂不录制】\n\n待实操后补写。"
       ],
       "repro": {
         "label": "参考命令：版本核对与本地安装",
@@ -267,15 +275,15 @@ window.lesson = {
     {
       "id": "p07",
       "segment": "第一次上手",
-      "label": "怎样判断这次上手没有把已有规范覆盖掉",
-      "title": "怎样判断这次上手没有把已有规范覆盖掉？",
-      "lead": "待演练后补入本次真实请求与运行记录",
-      "html": "<div class=\"p-bar is-light\" data-reveal=\"0\">待备课实跑后再写；不预写 Agent 回答或运行结果</div>",
+      "label": "怎么知道 GSD 调查得对不对",
+      "title": "怎么知道 GSD 调查得对不对？",
+      "lead": "",
+      "html": "<div data-reveal=\"0\"></div>",
       "steps": [
-        "待演练后制作"
+        "实操"
       ],
       "script": [
-        "【操作提示｜停留课件 p07 第 1 步】\n\n本页待演练后再写。"
+        "【操作提示｜本页暂不录制】\n\n待实操后补写。"
       ],
       "teaching": [],
       "source": "index.html#p07",
@@ -284,19 +292,19 @@ window.lesson = {
     {
       "id": "p08",
       "segment": "判断与自检",
-      "label": "摸底做完了，现在就能改规则吗",
-      "title": "摸底做完了，现在就能改规则吗？",
-      "lead": "先看清我们现在处在第 6 章四步路线里的哪一步，再判断能不能直接动手改代码",
-      "html": "<div class=\"p-box\" data-role=\"us\" data-reveal=\"0\" style=\"padding:12px 18px\"><div class=\"p-head\"><h3 style=\"font-size:24px\">学员判断：摸底文档生成好了，现在就能直接改规则和代码吗？</h3><span class=\"p-tag\" data-role=\"us\">先想一步</span></div></div><div class=\"p-flow\" style=\"--n:4;column-gap:32px;margin-top:12px\" data-reveal=\"1\"><div class=\"p-node\" data-role=\"ok\"><span class=\"p-num\">6.1 · 当前停在这</span><h3>认清边界与摸底</h3><p>规范未丢，完成只读抽查</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.2 · 下一步</span><h3>明确 CR-01 并建流</h3><p>导入规范，排验证矩阵</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.3 · 再下一步</span><h3>验收工作流</h3><p>核对去向，拦住跑偏</p></div><div class=\"p-node\" data-role=\"ctx\" style=\"opacity:.65\"><span class=\"p-num\">6.4 · 最后实施</span><h3>红绿测试与 UAT</h3><p>最小修改并人工验收</p></div></div><div class=\"p-bar\" data-reveal=\"2\" style=\"margin-top:12px\"><b>还不可以</b>：本节只完成定位与只读摸底；指向 CR-01 的工作流要到 6.2 才建立</div>",
+      "label": "了解完项目，就可以直接改代码了吗？",
+      "title": "了解完项目，就可以直接改代码了吗？",
+      "lead": "还不行。代码能告诉我们现在怎么算，接下来要改什么得由我们定",
+      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>看代码能知道</strong>年龄从 20 变成 21，现在算差异</div>\n        <b data-reveal=\"1\">≠</b>\n        <div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>还得由我们决定</strong>以后还算不算？怎么验收？</div>\n      </div>\n      <div class=\"ch6-road\" data-reveal=\"2\">\n        <b>6.1 了解项目</b><span>→</span>6.2 定要求、排任务<span>→</span>6.3 检查计划<span>→</span>6.4 改代码、验结果\n      </div>\n    </div>",
       "steps": [
-        "先做判断",
-        "看清四步路线位置",
-        "本节还不改规则"
+        "现在怎么算",
+        "以后怎么算",
+        "先定要求，再检查计划"
       ],
       "script": [
-        "【操作提示｜停留课件 p08 第 1 步，指向本节判断问题；停顿数秒；不切窗口】\n\n从操作记录退回来，先做一个判断：第一次接触做完了，调查文档也写出来了，现在是不是就可以直接动手改规则、改代码了？",
-        "【操作提示｜推进第 2 步，指向四步工作流图中的第 1 步当前位置与后续三步；不切窗口】\n\n看这条四步路线就清楚了：还不可以。我们现在刚走完第一节的定位与只读摸底，后面还有三道关没过——6.2 才亮出变更目标 CR-01 并建立工作流，6.3 要先验收这条流程有没有跑偏，到 6.4 才会写失败测试和改代码。",
-        "【操作提示｜推进第 3 步，指向底部结论条；讲完进入 p09】\n\n所以这一节只证明两件事：已有规范没被冲掉，我们也真正做过一次经抽查的只读委派。接下来暂停一下，用一道自检题检验刚才那条硬边界。"
+        "【操作提示｜指左侧代码】\n\n拿年龄举个例子。读完代码，我们能知道，年龄从二十变到二十一，现在算一处差异。",
+        "【操作提示｜展开右边的规范】\n\n那以后还要不要报这处差异？这得咱们定。光看现在的代码，猜不出新要求。",
+        "【操作提示｜沿下方路线从左向右指】\n\n所以还不能直接改代码。先定要求，让 GSD 排好任务，咱们检查过计划再动手。检查什么呢？来看个例子。"
       ],
       "teaching": [],
       "source": "index.html#p08",
@@ -305,19 +313,19 @@ window.lesson = {
     {
       "id": "p09",
       "segment": "判断与自检",
-      "label": "初始化多出一套规划文档，怎么处理",
-      "title": "初始化多出一套规划文档，怎么处理？",
-      "lead": "如果框架初始化时生成了新的规划文档，先暂停比较下面两种做法哪一种守住了原有规范",
-      "html": "<span class=\"p-pause\" data-reveal=\"0\">暂停 · 先比较两种做法，自己选定再往下看</span><div class=\"p-quiz\" style=\"margin-top:12px\"><div class=\"p-q\" data-role=\"gate\"><div class=\"p-say\">做法 A：用框架新生成的规划覆盖原来的五层规范，后面全按新的走</div><span class=\"p-stamp\" data-role=\"gate\" data-reveal=\"1\">✗ 越界覆盖</span><div style=\"margin-top:8px;font-size:19px;color:#A8350F\" data-reveal=\"1\">已批准的 <code>docs/specs/</code> 是需求依据，覆盖后会丢失前面锁定的产品边界</div></div><div class=\"p-q\" data-role=\"ok\"><div class=\"p-say\">做法 B：保留已有规范作为需求依据，把新生成的材料当成待核对的工作资产</div><span class=\"p-stamp\" data-role=\"ok\" data-reveal=\"2\">✓ 守住依据</span><div style=\"margin-top:8px;font-size:19px;color:#11652F\" data-reveal=\"2\">框架产物只管辅助调查与执行进度，每一条都须对回既有规范核对</div></div></div>",
+      "label": "GSD 把做好的功能当成新任务，怎么办？",
+      "title": "GSD 把做好的功能当成新任务，怎么办？",
+      "lead": "先对照原来的规范和实际结果，确认功能已经做好，就从计划里划掉重复的任务",
+      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>第 4 章的要求</strong>显示哪个字段变了，原来和现在各是多少</div>\n        <b data-reveal=\"0\">→</b>\n        <div data-reveal=\"0\">\n          <svg class=\"ch6-sketch\" viewBox=\"0 0 220 180\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2.6\">\n<path fill=\"#fffef9\" d=\"M18 23Q100 21 203 23q8 0 8 9l-1 112q0 8-9 8L18 151q-9 0-9-9L8 32q0-9 10-9Z\"/>\n<path fill=\"currentColor\" opacity=\".12\" d=\"M9 24h201v28H9Z\"/>\n<path d=\"M9 52q102-2 201 0M22 38h1m10 0h1m10 0h1\" stroke-width=\"4\"/>\n<path fill=\"#ffe1db\" stroke=\"none\" d=\"M23 66h173v30H23Z\"/>\n<path fill=\"#d9f1df\" stroke=\"none\" d=\"M23 102h173v30H23Z\"/>\n<g stroke=\"none\" font-weight=\"600\">\n  <text x=\"63\" y=\"44\" fill=\"currentColor\" font-size=\"18\">JSON Diff</text>\n  <g font-family=\"monospace\" font-size=\"21\">\n    <text x=\"33\" y=\"88\" fill=\"#a43d36\">− age: 20</text>\n    <text x=\"33\" y=\"124\" fill=\"#176543\">+ age: 21</text>\n  </g>\n</g>\n</svg>\n          <strong>第 5 章的功能示例</strong>age：20 → 21</div>\n      </div>\n      <div class=\"ch6-task\" data-reveal=\"1\">假设 GSD 列了一条任务：<span>开发字段变化展示功能</span></div>\n      <strong data-reveal=\"2\">已经能看到新旧值了，划掉这条重复任务</strong>\n    </div>",
       "steps": [
-        "暂停比较两种做法",
-        "做法 A：越界覆盖",
-        "做法 B：守住既有依据"
+        "对照要求和结果",
+        "判断这条任务要不要做",
+        "划掉重复任务"
       ],
       "script": [
-        "【操作提示｜停留课件 p09 第 1 步，指向暂停标签与左右两张题卡；停顿数秒；不切窗口】\n\n假设框架初始化的时候，顺手生成了另一套全新的规划文档。请先暂停几秒，比较屏幕上这两种做法，各自选出你的判断。",
-        "【操作提示｜推进第 2 步，指向左侧第一张题卡上的红色印章与解析；不切窗口】\n\n看第一种做法：直接用新生成的规划覆盖原来的五层规范，后面全按新的走。这显然不对。docs/specs/ 里是我们逐条核实、批准过的依据，一旦被覆盖，前面定好的边界条件就全丢了。",
-        "【操作提示｜推进第 3 步，指向右侧第二张题卡上的绿色印章与解析；讲完进入 p10】\n\n再看第二种做法：保留已有规范作为唯一的需求依据，把框架新生成的材料当成待核对的工作资产，逐条比对。这才是稳妥的做法。最后我们把 6.1 收个尾，看看带着什么进入 6.2。"
+        "【操作提示｜从规范指向示例里的 age】\n\n第四章咱们要求，哪一项变了，原来是多少，现在是多少，都要看得见。看右边，拿第五章做好的功能举例，年龄从二十变成二十一，两个值都标出来了。",
+        "【操作提示｜展开假设的任务，停顿两秒】\n\n假设 GSD 又排了一条任务，要开发这个显示功能。还用再做一遍吗？",
+        "【操作提示｜划掉任务，指回上面的结果】\n\n不用。对照原来的要求，页面已经做到了。把计划里这条划掉，原来的规范留着。"
       ],
       "teaching": [],
       "source": "index.html#p09",
@@ -326,19 +334,19 @@ window.lesson = {
     {
       "id": "p10",
       "segment": "小结",
-      "label": "带着什么进入 6.2",
-      "title": "带着什么进入 6.2？",
-      "lead": "记住这节的核心判断与三项结果，下一节去明确 CR-01 并把工作流建起来",
-      "html": "<div class=\"p-sketch\"><div class=\"p-ribbon\" data-reveal=\"0\">6.1 小结 · 先守住原有规范，再接社区框架</div><div data-reveal=\"0\"><h3 style=\"text-align:center\">一个核心判断</h3><div class=\"p-star\" style=\"width:220px;font-size:22px\">再接一套框架<br>是为了接手规范<br>不是另起炉灶</div></div><div data-reveal=\"1\"><h3>本节留下的</h3><ul class=\"p-exits\" style=\"gap:10px\"><li class=\"is-pass\" style=\"font-size:21px\">SDD 与 GSD 的角色定位</li><li class=\"is-pass\" style=\"font-size:21px\">不覆盖 <code>docs/specs/</code> 的硬边界</li><li class=\"is-pass\" style=\"font-size:21px\">固定版本与一次经抽查的摸底</li></ul></div><div class=\"p-next\" data-reveal=\"2\"><h3>下一节</h3><div class=\"p-box\" data-role=\"us\"><h3>6.2 构建工作流</h3><p>亮出目标 CR-01，把已有规范接进 GSD 工作流</p></div></div></div>",
+      "label": "已经有了规范，为什么还要用 GSD？",
+      "title": "已经有了规范，为什么还要用 GSD？",
+      "lead": "规范写清楚要做什么，GSD 帮我们安排怎么做",
+      "html": "<div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>我们定要求</strong>把预期结果写进规范</div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(-125 -54) scale(1.28)\">\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</g></svg><strong>GSD 帮忙排任务</strong>拆成几步，排好先后顺序</div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g><g transform=\"translate(155 96) scale(.57)\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</g></svg><strong>按计划做，照规范验</strong>逐条检查结果是否符合要求</div></div>\n      <div class=\"ch6-return\" data-reveal=\"2\">\n        <svg viewBox=\"0 0 900 60\" aria-hidden=\"true\">\n          <path d=\"M880 5 Q880 43 835 43 H65 Q20 43 20 5 M6 21 L20 5 L35 21\"\n                stroke=\"currentColor\" stroke-width=\"4\" fill=\"none\"/>\n        </svg>\n        验收时，看的还是这份规范\n      </div>\n    </div>",
       "steps": [
-        "一个核心判断",
-        "本节留下的",
-        "下一节 6.2"
+        "规范写要求",
+        "GSD 安排工作",
+        "回到规范验收"
       ],
       "script": [
-        "【操作提示｜停留课件 p10 第 1 步，指向彩带标题与左侧五角星核心判断；不切窗口】\n\n回到开场那个问题：已有规范，为什么还要再接一套框架？答案写在左边的星形里——引入框架是为了接手并组织已有规范上的后续工作，绝不是另起炉灶。",
-        "【操作提示｜推进第 2 步，指向中间“本节留下的”三项清单；不切窗口】\n\n离开 6.1 时，我们手里留下三样东西：SDD 与 GSD 的清晰定位、不能覆盖已有文档的硬边界，以及固定版本记录和一次经抽查的 mapper 摸底。",
-        "【操作提示｜推进第 3 步，指向右侧下一节预告卡】\n\n下一节 6.2，我们就亮出本章要改的具体规则 CR-01，看看怎样在当前这份 JSON Crack 副本里把 GSD 工作流真正建起来。"
+        "【操作提示｜指蓝色规范】\n\n既然最后还得看规范，咱们为什么要用 GSD 呢？规范写清了要看到什么结果，可没说先干哪件事。",
+        "【操作提示｜沿箭头指向任务清单】\n\n比如要改比较规则，GSD 可以帮我们把任务排好：先写一条测试，再改比较逻辑。",
+        "【操作提示｜沿下方箭头回到规范，转入 6.2】\n\n做完了，再拿同一份规范验收。下一节，咱们就来看这次要改的规则 CR-01，看看 GSD 会怎么安排这次工作。"
       ],
       "teaching": [],
       "source": "index.html#p10",
@@ -356,7 +364,7 @@ window.lesson = {
     },
     {
       "label": "第一次上手",
-      "seconds": 240
+      "seconds": 360
     },
     {
       "label": "判断与自检",

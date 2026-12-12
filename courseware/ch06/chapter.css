@@ -841,3 +841,57 @@ body[data-mode="slides"] .scene:has(.ch6-age-layout) .lede {
   display: block;
   top: 162px;
 }
+
+/* 6.1: 接手已有项目 */
+.ch6-handoff {
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.55;
+  padding: 18px 0;
+}
+.ch6-handoff strong { display: block; font-size: 26px; color: #116b59; margin: 10px 0; }
+.ch6-handoff b { color: #3069aa; }
+.ch6-handoff .ch6-sketch {
+  display: block;
+  width: 100%;
+  height: 156px;
+  margin: auto;
+}
+.ch6-route, .ch6-jobs, .ch6-compare, .ch6-roles {
+  display: grid;
+  align-items: center;
+}
+.ch6-route { grid-template-columns: 28% 8% 28% 8% 28%; align-items: start; }
+.ch6-route .ch6-intro-arrow { width: 100%; margin-top: 65px; color: #af571a; }
+.ch6-compare { grid-template-columns: 46% 8% 46%; }
+.ch6-compare > b { font-size: 54px; color: #a8541b; }
+.ch6-jobs { grid-template-columns: 24% 76%; margin-bottom: 24px; }
+.ch6-roles {
+  grid-template-columns: 41% 14% 45%;
+  text-align: left;
+  line-height: 2.4;
+  background: repeating-linear-gradient(transparent 0 calc(2.4em - 1px), #cadbd8 calc(2.4em - 1px) 2.4em);
+}
+.ch6-roles b { margin-right: 14px; }
+.ch6-roles small { font: 16px monospace; color: #516578; }
+.ch6-task, .ch6-road { margin-top: 28px; font-size: 24px; }
+.ch6-road span { color: #a8541b; margin: 0 16px; }
+.ch6-task span { background: #fff0be; padding: 4px; }
+.ch6-task:has(+ strong:not(.step-hidden)) span { text-decoration: line-through 3px #ba402f; }
+.ch6-return { margin-top: 12px; color: #3069aa; }
+.ch6-return svg { display: block; width: 76%; margin: auto; }
+@media (max-width: 1050px) {
+  body[data-mode="scroll"] .ch6-handoff { font-size: 18px; }
+  body[data-mode="scroll"] .ch6-handoff strong { font-size: 21px; }
+  body[data-mode="scroll"] .ch6-roles { grid-template-columns: 1fr auto; background: none; line-height: 1.7; }
+  body[data-mode="scroll"] .ch6-roles small:nth-child(3n) { grid-column: 1/-1; margin-bottom: 14px; overflow-wrap: anywhere; }
+  body[data-mode="scroll"] .ch6-road { font-size: 18px; }
+}
+@media (max-width: 800px) {
+  body[data-mode="scroll"] .ch6-handoff :is(.ch6-route,.ch6-compare,.ch6-jobs) { grid-template-columns: 100%; gap: 12px; }
+  body[data-mode="scroll"] .ch6-route .ch6-intro-arrow { width: 48px; margin: 14px auto; transform: rotate(90deg); }
+  body[data-mode="scroll"] .ch6-compare > b,
+  body[data-mode="scroll"] .ch6-road span { display: block; transform: rotate(90deg); }
+  body[data-mode="scroll"] .ch6-task span { display: block; }
+  body[data-mode="scroll"] .ch6-return svg { display: none; }
+}

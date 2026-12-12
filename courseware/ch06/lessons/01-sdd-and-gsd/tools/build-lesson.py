@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import Lesson, redrawn, ref, repro, shot  # noqa: E402
+from lessonkit import Lesson, ref, repro, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
 GSD_TAG = "v1.24.0"
@@ -28,13 +28,11 @@ lesson = Lesson(
 scene = lesson.scene
 
 
-def pending(pid, segment, question, note, **options):
+def pending(pid, segment, question, **options):
     scene(
         id=pid, segment=segment,
         label=question.rstrip("？"), title=question,
-        lead="待演练后补入本次真实请求与运行记录",
-        html=f'<div class="p-bar is-light" data-reveal="0">{note}</div>',
-        steps=["待演练后制作"],
+        lead="", html='<div data-reveal="0"></div>', steps=["实操"],
         **options,
     )
 
@@ -408,43 +406,67 @@ scene(
 
 
 # ---------- 第一次上手 ----------
+SEARCH = EDITOR + """
+<g stroke="#88501a" fill="none">
+  <path d="M223 151l43 43" stroke-width="18"/>
+  <circle cx="193" cy="121" r="47" fill="#ffdf84" fill-opacity=".45" stroke-width="7"/>
+  <path d="M169 114q6-16 23-18" stroke="white" stroke-width="7"/>
+</g>"""
+
+
+def route(items):
+    parts = []
+    for step, (art, title, detail) in enumerate(items):
+        if step:
+            parts.append(f'<span data-reveal="{step}">{FLOW_ARROW}</span>')
+        parts.append(f'<div data-reveal="{step}">{sketch(art)}<strong>{title}</strong>{detail}</div>')
+    return '<div class="ch6-route">' + ''.join(parts) + '</div>'
+
+
 scene(
     id="p05", segment="第一次上手",
-    label="第一次上手，先看什么、不做什么",
-    title="第一次上手，先看什么、不做什么？",
-    lead="动手前先核对四项前置条件，这节只做只读摸底，不改规范也不改生产代码",
-    html=(
-        '<div class="p-bar is-light" data-reveal="0" style="font-size:20px">上手前四项检查点：<b>v1.24.0 版本与权限</b> · <b>第 5 章检查点可定位</b> · <b>docs/specs/ 完好</b> · <b>工作区干净</b></div>'
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px">'
-        '<div class="p-box" data-role="tool" data-reveal="1" style="padding:16px 20px">'
-        '<div class="p-head"><h3>本节只做（只读摸底）</h3><span class="p-tag" data-role="tool">6.1 范围</span></div>'
-        '<ul class="p-exits" style="margin-top:10px;gap:8px">'
-        '<li class="is-pass" style="font-size:20px">运行 <code>$gsd-onboard</code> 认识现有仓库</li>'
-        '<li class="is-pass" style="font-size:20px">发起一次实际 mapper 调查，生产代码只读</li>'
-        '<li class="is-pass" style="font-size:20px">主 Agent 抽查源码出处与跨文档结论</li></ul></div>'
-        '<div class="p-box" data-role="gate" data-reveal="2" style="padding:16px 20px">'
-        '<div class="p-head"><h3>本节不做（留给后续）</h3><span class="p-tag" data-role="gate">严守边界</span></div>'
-        '<ul class="p-exits" style="margin-top:10px;gap:8px">'
-        '<li class="is-stop" style="font-size:20px">不执行完整规范导入，不提前批准 CR-01</li>'
-        '<li class="is-stop" style="font-size:20px">不修改任何生产代码或已有五层规范</li>'
-        '<li class="is-stop" style="font-size:20px">不把已验收功能重拆成全套待开发任务</li></ul></div></div>'
-    ),
-    steps=["上手前四项检查点", "本节只做只读摸底", "本节不越界改代码"],
+    label="让 GSD 接手已有项目，第一步做什么？",
+    title="让 GSD 接手已有项目，第一步做什么？",
+    lead="先检查手里的项目，再让 GSD 了解现状。原来的规范和代码都不改",
+    html='<div class="ch6-handoff ch6-keep-lit">' + route([
+        (BLUE_SPEC + CHECKLIST, "先检查", "GSD 版本和权限对吗？<br>是第 5 章的项目吗？<br>5 份规范还在吗？<br>有未提交的改动吗？"),
+        (SEARCH, "再调查", "哪些功能已经做好了？<br>代码放在哪儿？"),
+        (VERIFY, "最后核对", "调查结果和代码对得上吗？<br>原来的规范和代码改过吗？"),
+    ]) + '</div>',
+    steps=["核对版本、权限和项目", "了解已有功能", "对照代码检查"],
 )
+
+
+def investigations():
+    jobs = [
+        ("用了哪些技术？", "tech", "STACK.md、INTEGRATIONS.md"),
+        ("代码是怎么组织的？", "arch", "ARCHITECTURE.md、STRUCTURE.md"),
+        ("代码怎么写、怎么测？", "quality", "CONVENTIONS.md、TESTING.md"),
+        ("哪里容易出问题？", "concerns", "CONCERNS.md"),
+    ]
+    rows = ''.join(
+        f'<div data-reveal="{i}"><b>AI {i + 1}</b>{question}</div>'
+        f'<small data-reveal="4">{role}</small><small data-reveal="5">{files}</small>'
+        for i, (question, role, files) in enumerate(jobs)
+    )
+    return f"""
+    <div class="ch6-handoff ch6-keep-lit">
+      <div class="ch6-jobs">
+        <div data-reveal="0">{sketch(SEARCH)}JSON Crack</div>
+        <div class="ch6-roles">{rows}</div>
+      </div>
+      <div data-reveal="4">GSD 把负责调查项目、整理结果的 AI 叫作 <b>mapper</b></div>
+      <strong data-reveal="6">拿到 7 份文档后，我们和主 Agent 一起抽查：结论来自哪段代码？</strong>
+    </div>"""
+
 
 scene(
     id="p05a", segment="第一次上手",
-    label="四个 mapper 怎么分工，谁来核对",
-    title="四个 mapper 怎么分工，谁来核对？",
-    lead="GSD 把代码调查拆给四个独立角色写入七份文档，但主 Agent 和人仍要抽查源码依据",
-    html=redrawn(
-        "gsd-workflow",
-        "gsd-mapper-roles",
-        style="course",
-        max_height=306,
-        source="据 open-gsd/gsd-core v1.24.0 固定提交 codebase mapper 分区设计与 OpenAI Codex Subagents 文档绘制；Brooks/Conway 为协作成本类比",
-    ),
-    steps=["左侧源码只读与规范禁改", "四个角色分区写七份文档", "主 Agent 与人抽查把关"],
+    label="GSD 是怎么了解一个项目的？",
+    title="GSD 是怎么了解一个项目的？",
+    lead="四个 AI 分头调查，我们和主 Agent 对照代码核对结果",
+    html=investigations(),
+    steps=["看技术", "找代码", "查测试", "找风险", "认识 mapper", "整理成七份文档", "抽查代码"],
     refs=[
         ref("Codex 官方文档：Subagents", "https://learn.chatgpt.com/codex/agent-configuration/subagents", "官方依据"),
         ref(f"GSD Core {GSD_TAG} 固定源码", f"{GSD_REPO}/tree/{GSD_SHA}", "框架源码"),
@@ -453,8 +475,7 @@ scene(
 
 pending(
     "p06", "第一次上手",
-    "当前副本对得上起点吗？第一次接触该怎么发出？",
-    "待备课实跑后再写；不预写 Agent 回答或运行结果",
+    "怎么让 GSD 开始了解我们的项目？",
     repro=repro([
         ("在安装前先核对本机 Node.js 与 npm 版本（GSD 1.24.0 发布包要求 Node.js 24+、npm 10+）。", "node --version\nnpm --version"),
         ("查看固定版本包信息与许可证声明，不使用浮动的 @latest。", "npm view @opengsd/gsd-core@1.24.0 version license engines"),
@@ -464,69 +485,69 @@ pending(
 
 pending(
     "p07", "第一次上手",
-    "怎样判断这次上手没有把已有规范覆盖掉？",
-    "待备课实跑后再写；不预写 Agent 回答或运行结果",
+    "怎么知道 GSD 调查得对不对？",
 )
 
 
 # ---------- 判断与自检 ----------
 scene(
     id="p08", segment="判断与自检",
-    label="摸底做完了，现在就能改规则吗",
-    title="摸底做完了，现在就能改规则吗？",
-    lead="先看清我们现在处在第 6 章四步路线里的哪一步，再判断能不能直接动手改代码",
-    html=(
-        '<div class="p-box" data-role="us" data-reveal="0" style="padding:12px 18px">'
-        '<div class="p-head"><h3 style="font-size:24px">学员判断：摸底文档生成好了，现在就能直接改规则和代码吗？</h3><span class="p-tag" data-role="us">先想一步</span></div></div>'
-        '<div class="p-flow" style="--n:4;column-gap:32px;margin-top:12px" data-reveal="1">'
-        '<div class="p-node" data-role="ok"><span class="p-num">6.1 · 当前停在这</span><h3>认清边界与摸底</h3><p>规范未丢，完成只读抽查</p></div>'
-        '<div class="p-node" data-role="ctx" style="opacity:.65"><span class="p-num">6.2 · 下一步</span><h3>明确 CR-01 并建流</h3><p>导入规范，排验证矩阵</p></div>'
-        '<div class="p-node" data-role="ctx" style="opacity:.65"><span class="p-num">6.3 · 再下一步</span><h3>验收工作流</h3><p>核对去向，拦住跑偏</p></div>'
-        '<div class="p-node" data-role="ctx" style="opacity:.65"><span class="p-num">6.4 · 最后实施</span><h3>红绿测试与 UAT</h3><p>最小修改并人工验收</p></div></div>'
-        '<div class="p-bar" data-reveal="2" style="margin-top:12px"><b>还不可以</b>：本节只完成定位与只读摸底；指向 CR-01 的工作流要到 6.2 才建立</div>'
-    ),
-    steps=["先做判断", "看清四步路线位置", "本节还不改规则"],
+    label="了解完项目，就可以直接改代码了吗？",
+    title="了解完项目，就可以直接改代码了吗？",
+    lead="还不行。代码能告诉我们现在怎么算，接下来要改什么得由我们定",
+    html=f"""
+    <div class="ch6-handoff ch6-keep-lit">
+      <div class="ch6-compare">
+        <div data-reveal="0">{sketch(SEARCH)}<strong>看代码能知道</strong>年龄从 20 变成 21，现在算差异</div>
+        <b data-reveal="1">≠</b>
+        <div data-reveal="1">{sketch(BLUE_SPEC)}<strong>还得由我们决定</strong>以后还算不算？怎么验收？</div>
+      </div>
+      <div class="ch6-road" data-reveal="2">
+        <b>6.1 了解项目</b><span>→</span>6.2 定要求、排任务<span>→</span>6.3 检查计划<span>→</span>6.4 改代码、验结果
+      </div>
+    </div>""",
+    steps=["现在怎么算", "以后怎么算", "先定要求，再检查计划"],
 )
 
 scene(
     id="p09", segment="判断与自检",
-    label="初始化多出一套规划文档，怎么处理",
-    title="初始化多出一套规划文档，怎么处理？",
-    lead="如果框架初始化时生成了新的规划文档，先暂停比较下面两种做法哪一种守住了原有规范",
-    html=(
-        '<span class="p-pause" data-reveal="0">暂停 · 先比较两种做法，自己选定再往下看</span>'
-        '<div class="p-quiz" style="margin-top:12px">'
-        '<div class="p-q" data-role="gate">'
-        '<div class="p-say">做法 A：用框架新生成的规划覆盖原来的五层规范，后面全按新的走</div>'
-        '<span class="p-stamp" data-role="gate" data-reveal="1">✗ 越界覆盖</span>'
-        '<div style="margin-top:8px;font-size:19px;color:#A8350F" data-reveal="1">已批准的 <code>docs/specs/</code> 是需求依据，覆盖后会丢失前面锁定的产品边界</div></div>'
-        '<div class="p-q" data-role="ok">'
-        '<div class="p-say">做法 B：保留已有规范作为需求依据，把新生成的材料当成待核对的工作资产</div>'
-        '<span class="p-stamp" data-role="ok" data-reveal="2">✓ 守住依据</span>'
-        '<div style="margin-top:8px;font-size:19px;color:#11652F" data-reveal="2">框架产物只管辅助调查与执行进度，每一条都须对回既有规范核对</div></div></div>'
-    ),
-    steps=["暂停比较两种做法", "做法 A：越界覆盖", "做法 B：守住既有依据"],
+    label="GSD 把做好的功能当成新任务，怎么办？",
+    title="GSD 把做好的功能当成新任务，怎么办？",
+    lead="先对照原来的规范和实际结果，确认功能已经做好，就从计划里划掉重复的任务",
+    html=f"""
+    <div class="ch6-handoff ch6-keep-lit">
+      <div class="ch6-compare">
+        <div data-reveal="0">{sketch(BLUE_SPEC)}<strong>第 4 章的要求</strong>显示哪个字段变了，原来和现在各是多少</div>
+        <b data-reveal="0">→</b>
+        <div data-reveal="0">
+          <svg class="ch6-sketch" viewBox="0 0 220 180" aria-hidden="true" stroke="currentColor" stroke-width="2.6">{DIFF_WINDOW}</svg>
+          <strong>第 5 章的功能示例</strong>age：20 → 21</div>
+      </div>
+      <div class="ch6-task" data-reveal="1">假设 GSD 列了一条任务：<span>开发字段变化展示功能</span></div>
+      <strong data-reveal="2">已经能看到新旧值了，划掉这条重复任务</strong>
+    </div>""",
+    steps=["对照要求和结果", "判断这条任务要不要做", "划掉重复任务"],
 )
 
 scene(
     id="p10", segment="小结",
-    label="带着什么进入 6.2", title="带着什么进入 6.2？",
-    lead="记住这节的核心判断与三项结果，下一节去明确 CR-01 并把工作流建起来",
-    html=(
-        '<div class="p-sketch">'
-        '<div class="p-ribbon" data-reveal="0">6.1 小结 · 先守住原有规范，再接社区框架</div>'
-        '<div data-reveal="0"><h3 style="text-align:center">一个核心判断</h3>'
-        '<div class="p-star" style="width:220px;font-size:22px">再接一套框架<br>是为了接手规范<br>不是另起炉灶</div></div>'
-        '<div data-reveal="1"><h3>本节留下的</h3><ul class="p-exits" style="gap:10px">'
-        '<li class="is-pass" style="font-size:21px">SDD 与 GSD 的角色定位</li>'
-        '<li class="is-pass" style="font-size:21px">不覆盖 <code>docs/specs/</code> 的硬边界</li>'
-        '<li class="is-pass" style="font-size:21px">固定版本与一次经抽查的摸底</li></ul></div>'
-        '<div class="p-next" data-reveal="2"><h3>下一节</h3><div class="p-box" data-role="us">'
-        '<h3>6.2 构建工作流</h3>'
-        '<p>亮出目标 CR-01，把已有规范接进 GSD 工作流</p></div></div>'
-        '</div>'
-    ),
-    steps=["一个核心判断", "本节留下的", "下一节 6.2"],
+    label="已经有了规范，为什么还要用 GSD？",
+    title="已经有了规范，为什么还要用 GSD？",
+    lead="规范写清楚要做什么，GSD 帮我们安排怎么做",
+    html='<div class="ch6-handoff ch6-keep-lit">' + route([
+        (BLUE_SPEC, "我们定要求", "把预期结果写进规范"),
+        (VERIFY, "GSD 帮忙排任务", "拆成几步，排好先后顺序"),
+        (EDITOR + SMALL_SPEC, "按计划做，照规范验", "逐条检查结果是否符合要求"),
+    ]) + """
+      <div class="ch6-return" data-reveal="2">
+        <svg viewBox="0 0 900 60" aria-hidden="true">
+          <path d="M880 5 Q880 43 835 43 H65 Q20 43 20 5 M6 21 L20 5 L35 21"
+                stroke="currentColor" stroke-width="4" fill="none"/>
+        </svg>
+        验收时，看的还是这份规范
+      </div>
+    </div>""",
+    steps=["规范写要求", "GSD 安排工作", "回到规范验收"],
 )
 
 lesson.write()
