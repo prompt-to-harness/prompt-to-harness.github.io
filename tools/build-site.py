@@ -18,7 +18,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MEMORY_LESSON = Path('ch03/lessons/01-memory-game')
@@ -133,6 +133,10 @@ def package_ch07_product(source: Path, target: Path):
         archive.write(ROOT / 'LICENSE', 'ch07-r5-local/LICENSE')
         for name in dataset_files:
             archive.write(dataset / name, f'ch07-r5-local/dataset/{name}')
+        archive.write(dataset / 'lerobot.db.gz', 'ch07-r5-local/dataset/lerobot.db.gz', ZIP_STORED)
+        for notice in sorted((dataset / 'LICENSES').rglob('*')):
+            if notice.is_file():
+                archive.write(notice, f'ch07-r5-local/dataset/{notice.relative_to(dataset).as_posix()}')
 
 
 def prepare_ch07_release(out: Path):

@@ -2,7 +2,7 @@
 
 [正式课程目录](../index.html#ch07-title) · [学员数据与评测](materials/dataset/README.md) · [全课 PPT](index.html?mode=slides) · [全课逐字稿](speaker.html) · [检索助手录制入口](product/index.html) · [课程讨论稿](../../docs/outline/ch07-discussion.md) · [回放说明](replays/README.md)
 
-从仓库根目录启动静态预览，然后从课程目录打开课件。7.2 的「打开 R5 产品」在仓库预览直连本机 R5；Pages 展示产品界面，并提供[本地版下载与启动说明](product/index.html)。学员首次启动会在本机生成数据库，再在弹窗中填写自己的 API Key。「查看旧快照的 SQL 记录」定位到历史运行。录制机可按产品入口的录前说明沿用已有数据库和本地模型配置。
+从仓库根目录启动静态预览，然后从课程目录打开课件。7.2 的「打开 R5 产品」在仓库预览直连本机 R5；Pages 展示产品界面，并提供[本地版下载与启动说明](product/index.html)。学员首次启动会解压并核验随附的数据库，再在弹窗中填写自己的 API Key。「查看旧快照的 SQL 记录」定位到历史运行。录制机可按产品入口的录前说明沿用已有数据库和本地模型配置。
 
 ```sh
 uv run --locked python -m http.server 8842 --bind 127.0.0.1
@@ -18,7 +18,7 @@ uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
 
 检查「检索结果与查询依据」的阅读和演示切换时，用 `#P3-ppreview > .segment-bar` 定位。阅读模式会展开全课页面，按未隐藏的场景选择会匹配多页。
 
-`make check` 会从静态服务打开全课 PPT，逐步检查标题和正文重叠、正文与进度条相交、素材越界、链接遮挡和节内进度。随后从课程目录核对仓库预览与实际 Pages 产物的跳转。版面检查失败会列出场景和步数，并保存失败画面。
+`make check` 会从静态服务打开全课 PPT，逐步检查标题和正文重叠、正文与进度条相交、素材越界、链接遮挡和节内进度。随后从课程目录核对仓库预览与实际 Pages 产物的跳转。调整下载包内容后，先用 `uv run tools/build-site.py` 重建 `_site`，再单独运行 `uv run --locked python tools/check-ch07-cloud.py --published`。版面检查失败会列出场景和步数，并保存失败画面。
 
 涉及课件版面时，交付前用下面的命令保存各状态的截图。等待字体和画面稳定后检查，再从干净检出复点跳转。
 

@@ -21,7 +21,7 @@ def main():
         dataset = root / 'dataset'
         if not dataset.is_dir():
             dataset = root.parent / 'materials/dataset'
-        print('首次启动正在准备学员数据库，请保持联网。', flush=True)
+        print('正在从随附快照准备学员数据库。', flush=True)
         preparation = subprocess.run([
             sys.executable, str(dataset / 'prepare_student_snapshot.py'), '--out', str(database),
         ], cwd=root)

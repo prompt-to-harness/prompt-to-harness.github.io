@@ -23,8 +23,8 @@
     <section id="r5-start">
     <h2>在本机运行检索助手</h2>
     <!-- student-download -->
-    <p>安装 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> 后，先在终端用 <code>cd</code> 进入解压后包含 <code>start.py</code> 的目录，再运行下面的命令。首次启动会联网生成包含 350 个数据集的学员数据库。</p>
-    <pre><code>uv run --no-project --python 3.12 --with pyarrow==26.0.0 python start.py</code></pre>
+    <p>安装 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> 后，在终端用 <code>cd</code> 进入解压后包含 <code>start.py</code> 的目录，再运行下面的命令。首次启动会解压并核验随本地版提供的 350 个数据集快照。</p>
+    <pre><code>uv run --no-project --python 3.12 python start.py</code></pre>
     <p>浏览器打开后，在弹窗里输入你的 API Key。默认使用 MiniMax 中国站，其他兼容服务可以修改 Base URL 和模型名称。Key 只保留在本机服务内存里，模型请求由本机服务发出。</p>
     <p>学员版的实时结果可能和上方 370 个数据集的历史回放不同</p>
     <details data-local-recording>

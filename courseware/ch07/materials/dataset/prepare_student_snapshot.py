@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build and verify the course snapshot from the original Hugging Face files."""
+"""Install the verified student snapshot or rebuild it from Hugging Face."""
 
 import argparse
+import gzip
+import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import tempfile
 from contextlib import closing
@@ -40,6 +43,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=Path('data/lerobot.db'),
                         help='path relative to the practice project')
+    parser.add_argument('--rebuild', action='store_true',
+                        help='rebuild from the original Hugging Face files')
     parser.add_argument('--offline-cache', type=Path,
                         help='read an existing local cache without accessing Hugging Face')
     args = parser.parse_args()
@@ -48,13 +53,31 @@ def main():
         parser.error(f'{out} 已经存在，请指定新路径。')
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='.lerobot-build-', dir=out.parent) as directory:
+    with tempfile.TemporaryDirectory(prefix='.lerobot-', dir=out.parent) as directory:
         scratch = Path(directory)
         db_path = scratch / 'snapshot.db'
-        cache = args.offline_cache.expanduser().resolve() if args.offline_cache else scratch / 'raw'
-        cmd_build(SimpleNamespace(out=str(db_path), cache=str(cache),
-                                  offline=args.offline_cache is not None, ids=None))
-        digest = check_snapshot(db_path)
+        if args.rebuild or args.offline_cache:
+            cache = args.offline_cache.expanduser().resolve() if args.offline_cache else scratch / 'raw'
+            cmd_build(SimpleNamespace(out=str(db_path), cache=str(cache),
+                                      offline=args.offline_cache is not None, ids=None))
+            digest = check_snapshot(db_path)
+            print(f'课程快照记录校验通过 · SHA-256 {digest}')
+        else:
+            archive = HERE / 'lerobot.db.gz'
+            if not archive.is_file():
+                parser.error(f'找不到课程快照 {archive}，请重新获取课程仓库或本地版。')
+            try:
+                with gzip.open(archive, 'rb') as source, db_path.open('wb') as target:
+                    shutil.copyfileobj(source, target)
+            except (EOFError, OSError) as error:
+                parser.error(f'解压课程快照失败：{error}')
+            expected = json.loads((HERE / 'manifest.json').read_text(encoding='utf-8'))
+            with db_path.open('rb') as database:
+                digest = hashlib.file_digest(database, 'sha256').hexdigest()
+            if digest != expected['sha256']:
+                parser.error('课程快照 SHA-256 校验失败，请重新获取课程仓库或本地版。')
+            print(f'课程快照文件校验通过 · SHA-256 {digest}')
+
         # The verified file stays on the same filesystem. Creating a hard link
         # publishes it without replacing a file created by a concurrent run.
         try:
@@ -62,7 +85,6 @@ def main():
         except FileExistsError:
             parser.error(f'{out} 已经存在，请指定新路径。')
 
-    print(f'课程快照记录校验通过 · SHA-256 {digest}')
     print(f'练习数据库已写入 {out}')
 
 

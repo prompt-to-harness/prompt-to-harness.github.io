@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check chapter 7 from the course index in a source or Pages preview."""
 import argparse
+import gzip
+import hashlib
 import json
 import re
 from functools import partial
@@ -253,7 +255,14 @@ def check_product_recording(page, board, published):
         with ZipFile(downloaded.value.path()) as bundle:
             files = bundle.namelist()
             assert 'ch07-r5-local/start.py' in files and 'ch07-r5-local/site/live.js' in files
-            assert 'ch07-r5-local/dataset/prepare_student_snapshot.py' in files
+            dataset = 'ch07-r5-local/dataset/'
+            assert dataset + 'prepare_student_snapshot.py' in files
+            assert dataset + 'license-sources.json' in files
+            assert dataset + 'LICENSES/README.md' in files
+            assert dataset + 'LICENSES/CC-BY-NC-SA-4.0.txt' in files
+            manifest = json.loads(bundle.read(dataset + 'manifest.json'))
+            with bundle.open(dataset + 'lerobot.db.gz') as compressed, gzip.GzipFile(fileobj=compressed) as database:
+                assert hashlib.file_digest(database, 'sha256').hexdigest() == manifest['sha256']
             assert not any(name.endswith(('.env', '.db')) or '/.requests/' in name for name in files)
         expect(app.get_by_role('link', name='打开本机 R5 产品')).to_have_attribute('href', registry['product_live_url'])
         app.get_by_role('link', name='启动说明').click()
