@@ -19,38 +19,104 @@ lesson = Lesson(
 
 def page(pid, segment, question, answer, body, steps, **options):
     lesson.scene(id=pid, segment=segment, label=question.rstrip("？"), title=question,
-                 lead=answer, html=f'<div class="wf62 review63">{body}</div>',
+                 lead=answer, html=f'<div class="wf62 review63 ch6-keep-lit">{body}</div>',
                  steps=steps, **options)
 
 
-def path(*items):
-    return '<div class="wf-route">' + ''.join(
-        f'<div data-reveal="{i}"><b>{number}</b><strong>{title}</strong>{detail}</div>'
-        for i, (number, title, detail) in enumerate(items)
-    ) + '</div>'
+def art(content):
+    return ('<svg class="r-art" viewBox="0 0 240 160" fill="none" stroke="#344a65" '
+            'stroke-width="3" stroke-linejoin="round" stroke-linecap="round" '
+            f'aria-hidden="true">{content}</svg>')
 
 
-def compare(*pairs, quiz=False):
+ARROW = """<svg class="r-arrow" viewBox="0 0 100 40" fill="none" stroke="#90521d"
+ stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M5 30Q44 -5 94 23M76 6L94 23 68 28"/></svg>"""
+DOC = """
+<g transform="rotate(-7 116 80)" stroke="#5081bf">
+ <rect x="53" y="19" width="104" height="130" rx="7" fill="#d5e8ff" transform="rotate(-8 105 84)"/>
+ <rect x="68" y="10" width="108" height="131" rx="6" fill="white"/>
+ <path d="M84 31h40" stroke-width="8"/>
+ <path d="M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59" stroke="#abc9ec" stroke-width="5"/>
+</g>"""
+PEN = """<g stroke="#8e511c" transform="rotate(34 167 89)">
+ <path d="M156 28h21v100l-11 22-10-22Z" fill="#ffd470"/>
+ <path d="M156 128h21l-11 22Z" fill="#ffecd0"/>
+ <path d="M156 28h21v15h-21Z" fill="#ff9783"/><path d="M166 53v65"/>
+</g>"""
+LENS = """<g stroke="#805027"><path d="M181 109l39 35" stroke-width="14"/>
+ <circle cx="155" cy="83" r="38" fill="#ffdc74" fill-opacity=".54" stroke-width="6"/>
+ <path d="M134 76q3-12 17-15" stroke="white" stroke-width="6"/></g>"""
+CHECK = """<g transform="rotate(7 120 80)" stroke="#16816f">
+ <rect x="68" y="15" width="108" height="135" rx="8" fill="#e4faf1"/>
+ <rect x="100" y="8" width="44" height="16" rx="4" fill="#238976"/>
+ <path d="M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17" stroke-width="5"/>
+ <path d="M115 50h44M115 82h39M115 114h42" stroke="#86bdad" stroke-width="6"/>
+</g>"""
+STOP = """<g transform="rotate(5 120 80)">
+ <path d="M53 24h87q12 0 12 12v44q0 10-12 10H94l-28 20 4-20H53q-12 0-12-10V36q0-12 12-12Z" fill="#e0edff"/>
+ <path d="M62 47h65M62 66h40" stroke="#7398ce" stroke-width="6"/>
+ <circle cx="160" cy="100" r="42" fill="#fff1c7" stroke="#a96422"/>
+ <path d="M149 83v34M171 83v34" stroke="#a96422" stroke-width="10"/>
+</g>"""
+WINDOW = """<rect x="13" y="17" width="214" height="126" rx="9" fill="white"/>
+ <path d="M14 43h212M29 30h1m12 0h1m12 0h1" stroke-width="5"/>"""
+CODE = WINDOW + """<path d="M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26"
+ stroke="#5385c0" stroke-width="7"/><path d="M87 64h51M78 84h79" stroke="#22957e" stroke-width="7"/>"""
+MISSING = CHECK + """<circle cx="170" cy="116" r="35" fill="#fff0d0" stroke="#ae5221"/>
+ <path d="M158 107c0-22 34-16 24 0-4 6-12 5-12 15m0 11v1" stroke="#ae5221" stroke-width="6"/>"""
+GRAPH = """<path d="M84 96h32v-13h26m-26 13v15h26"/>
+ <rect x="51" y="84" width="33" height="24" rx="5" fill="#dfebff"/>
+ <rect x="142" y="72" width="43" height="21" rx="5" fill="#ffddbd"/>
+ <rect x="142" y="101" width="43" height="21" rx="5" fill="#c2eddf"/>"""
+
+
+def screen(errors, notice=True, graph=True):
+    content = WINDOW
+    for x, wrong in zip((67, 173), errors):
+        color = "#bd4833" if wrong else "#14836c"
+        mark = "M-6 -6l12 12m0 -12l-12 12" if wrong else "M-8 0l6 5 11-12"
+        content += (f'<g transform="translate({x} 56)" stroke="{color}">'
+                    f'<path d="M-36 0h18M18 0h18"/><path d="{mark}"/></g>')
+    if graph:
+        content += GRAPH
+    if notice:
+        content += '<path d="M68 132h104" stroke="#edab31" stroke-width="8"/>'
+    return content
+
+
+def path(pictures, *items):
+    parts = []
+    assert len(pictures) == len(items)
+    for i, (picture, (number, title, detail)) in enumerate(zip(pictures, items)):
+        parts.append(f'<div data-reveal="{i}">{ARROW if i else ""}{art(picture)}'
+                     f'<strong><i>{number}</i>{title}</strong>{detail}</div>')
+    return '<div class="r-route">' + ''.join(parts) + '</div>'
+
+
+def compare(pictures, *pairs, quiz=False):
+    assert len(pictures) == len(pairs)
     return ''.join(
-        f'<div class="wf-row" data-reveal="{0 if quiz else i}"><span>{left}</span>'
-        f'<b data-reveal="{i + 1 if quiz else i}">{right}</b></div>'
-        for i, (left, right) in enumerate(pairs)
+        f'<div class="r-row" data-reveal="{0 if quiz else i}">{art(picture)}<span>{left}</span>'
+        f'<b data-reveal="{i + 1 if quiz else i}">{ARROW}{right}</b></div>'
+        for i, (picture, (left, right)) in enumerate(zip(pictures, pairs))
     )
 
 
 page("p21", "为什么要检查", "怎样判断这条 GSD 流程符合预期？",
      "拿原需求对照计划，看每条要求有没有人做、有没有办法检查",
-     path(("6.2", "制订计划", "给旧图加一句提示"),
+     path([DOC + PEN, CHECK + LENS, CODE],
+          ("6.2", "制订计划", "给旧图加一句提示"),
           ("6.3", "检查计划", "四种情况都安排了吗？"),
           ("6.4", "按计划开发", "检查通过后，先写测试")),
      ["回到旧图提示", "核对四种情况", "何时开始写测试"], layout="lesson-cover")
 
 page("p22", "为什么要检查", "AI 说计划做好了，为什么还要检查？",
      "计划写完了，也可能漏掉一条需求",
-     """
-     <div class="wf-pair">
-       <div data-reveal="0"><strong>示例 · AI 的回复</strong>“计划已经写好了。”</div>
-       <div data-reveal="1"><strong>计划里列了三种情况</strong>
+     f"""
+     <div class="r-duo">
+       <div data-reveal="0">{art(CHECK)}<strong>示例 · AI 的回复</strong>“计划已经写好了。”</div>
+       <div data-reveal="1">{ARROW}{art(MISSING)}<strong>计划里列了三种情况</strong>
          ① 一边输错<br>② 两边都错，只修好一边<br>③ 两边都修好，重新比较</div>
      </div>
      <div class="wf-banner" data-reveal="2"><b class="wf-error">漏了第 ④ 种</b>　新开页面，第一次就输错</div>""",
@@ -58,7 +124,8 @@ page("p22", "为什么要检查", "AI 说计划做好了，为什么还要检查
 
 page("p23", "怎么检查", "检查一份计划，主要看什么？",
      "看需求有没有变、检查有没有漏、能改哪里、什么时候要停",
-     path(("01", "需求对吗？", "要保留旧图，还是清空？"),
+     path([DOC, MISSING, CODE + LENS, STOP],
+          ("01", "需求对吗？", "要保留旧图，还是清空？"),
           ("02", "检查全吗？", "第一次就输错，测了吗？"),
           ("03", "能改哪里？", "要动比较算法吗？"),
           ("04", "何时停下？", "哪一步得等人确认？")),
@@ -66,7 +133,8 @@ page("p23", "怎么检查", "检查一份计划，主要看什么？",
 
 page("p23a", "怎么检查", "怎么知道 AI 有没有误解或漏掉需求？",
      "从原需求出发，逐条找出计划里要检查的结果",
-     compare(("① 一边输错", "保留旧图和摘要，提示这是上次的结果"),
+     compare([screen((0, 1)), screen((1, 0)), screen((0, 0), False), screen((0, 1), False, False)],
+             ("① 一边输错", "保留旧图和摘要，提示这是上次的结果"),
              ("② 两边都错，只修好一边", "还有一边错，旧图和提示都要留着"),
              ("③ 两边都修好，重新比较", "显示新结果，旧图提示消失"),
              ("④ 第一次就输错", '<span class="wf-error">示例计划漏了这条</span>　应当只报错，没有旧图和提示'))
@@ -75,7 +143,8 @@ page("p23a", "怎么检查", "怎么知道 AI 有没有误解或漏掉需求？"
 
 page("p23b", "怎么检查", "怎么防止 AI 改了不该改的地方？",
      "写清楚允许改的文件，超出范围就停下来问人",
-     compare(("“完善提示功能”", "只改结果区的提示和对应测试"),
+     compare([CODE + PEN, CODE + LENS, STOP],
+             ("“完善提示功能”", "只改结果区的提示和对应测试"),
              ("“顺便优化一下”", "不改比较算法，不换依赖"),
              ("“做完告诉我”", "需要动其他文件时，先说明原因，等我确认")),
      ["允许改什么", "不改什么", "何时等人确认"])
@@ -86,21 +155,21 @@ page("p24", "怎么检查", "上一节生成的计划，符合这些要求吗？
 
 page("p25", "发现问题怎么办", "AI 做偏了，继续加要求有用吗？",
      "方向错了，先停下来纠正目标。顺着错路反复改，就是钻牛角尖",
-     """
-     <div class="wf-cases">
-       <div data-reveal="0"><strong>① AI 的提议</strong>“输入出错就清空旧图。”<div class="wf-tree wf-empty">没有结果</div></div>
-       <div data-reveal="1"><strong>② 我接着说</strong>“那就加一句说明。”<div class="wf-tree wf-empty">结果已清空</div></div>
-       <div data-reveal="2"><strong>③ 我又说</strong>“再把字放大。”<div class="wf-tree wf-empty"><b class="wf-error">结果已清空</b></div></div>
-     </div>
-     <div class="wf-banner" data-reveal="3">回到原需求：<b>保留旧图</b>，告诉用户这是上次的结果</div>""",
+     path([WINDOW + f'<text x="120" y="102" text-anchor="middle" stroke="none" fill="#ad4230" '
+                    f'font-size="{size}">{label}</text>'
+           for size, label in [(18, "没有结果"), (18, "结果已清空"), (34, "结果已清空")]],
+          ("1", "AI 的提议", "“输入出错就清空旧图。”"),
+          ("2", "我接着说", "“那就加一句说明。”"),
+          ("3", "我又说", "“再把字放大。”"))
+     + """<div class="wf-banner" data-reveal="3">回到原需求：<b>保留旧图</b>，告诉用户这是上次的结果</div>""",
      ["假设清空旧图", "补一句话", "放大文字", "纠正目标"])
 
 page("p26", "发现问题怎么办", "为什么 AI 照我说的做了，问题还在？",
      "只说想用的办法，没说想解决的问题，AI 就可能帮错忙",
-     """
-     <div class="wf-pair">
-       <div data-reveal="0"><strong>我问的是办法 Y</strong>“怎么把提示字调大？”</div>
-       <div data-reveal="1"><strong>我想解决的问题 X</strong>“用户把旧图当成了这次的结果。”</div>
+     f"""
+     <div class="r-duo">
+       <div data-reveal="0">{art(WINDOW + '<text x="120" y="108" text-anchor="middle" stroke="none" fill="#5385c0" font-size="52">A → A⁺</text>')}<strong>我问的是办法 Y</strong>“怎么把提示字调大？”</div>
+       <div data-reveal="1">{ARROW}{art(screen((1, 0), False) + LENS)}<strong>我想解决的问题 X</strong>“用户把旧图当成了这次的结果。”</div>
      </div>
      <div class="wf-banner" data-reveal="2">换个问法：输入错了，图还在。<b>怎么让用户知道这是上次的结果？</b></div>
      <div class="wf-note" data-reveal="3">只问 Y，没说 X，这就叫 X-Y problem</div>""",
@@ -110,7 +179,8 @@ page("p26", "发现问题怎么办", "为什么 AI 照我说的做了，问题�
 page("p27", "发现问题怎么办", "发现结果不对，先做什么？",
      "用同样的输入再试一次，找出从哪一步开始不对，再对照原需求",
      '<strong data-reveal="0">假设：只修好一边，旧图提示就消失了</strong>'
-     + path(("01", "再试一次", "先比较成功，再把两边都改错"),
+     + path([screen((1, 1)), screen((1, 0), False), DOC + LENS, MISSING],
+          ("01", "再试一次", "先比较成功，再把两边都改错"),
             ("02", "找到出错那一步", "只修好 After，提示消失"),
             ("03", "对照原需求", "Before 还错着，提示应该保留"),
             ("04", "查计划", "有没有安排这一步检查？")),
@@ -118,25 +188,27 @@ page("p27", "发现问题怎么办", "发现结果不对，先做什么？",
 
 page("p28", "发现问题怎么办", "该补计划，还是查代码？",
      "计划没写清就先补计划。检查方法正确、结果仍不对，再查代码",
-     """
+     f"""
      <strong data-reveal="0">计划里写了“只修好一边，提示还在”吗？</strong>
-     <div class="wf-pair">
-       <div class="decision" data-reveal="1"><strong>没写 → 补计划</strong>补上这一步，写清要检查什么</div>
-       <div class="decision" data-reveal="2"><strong>写了 → 核对测试</strong>确认只修了一边，测试也检查了提示</div>
+     <div class="r-fork">
+       <div class="decision" data-reveal="1">{ARROW}{art(DOC + PEN)}<strong>没写 → 补计划</strong>补上这一步，写清要检查什么</div>
+       <div class="decision" data-reveal="2">{ARROW}{art(CHECK + LENS)}<strong>写了 → 核对测试</strong>确认只修了一边，测试也检查了提示</div>
      </div>
-     <div class="wf-banner" data-reveal="3">测试没错，提示却消失了 → <b>到 6.4 再查代码</b></div>""",
+     <div class="wf-banner r-next" data-reveal="3">测试没错，提示却消失了 → <b>到 6.4 再查代码</b></div>""",
      ["找这一步", "漏了怎么办", "核对测试", "何时查实现"])
 
 page("p30", "发现问题怎么办", "这份开发计划，哪三处需要改？",
      "先核对需求，再按需求写测试，最后还要让人看实际页面",
-     compare(("① 直接改提示", "先核对四种情况，别漏掉第一次就输错"),
+     compare([CODE, CHECK, WINDOW + GRAPH + LENS],
+             ("① 直接改提示", "先核对四种情况，别漏掉第一次就输错"),
              ("② 照着改好的代码补测试", "先按需求写测试，检查只修好一边时的提示"),
              ("③ 测试全过就算完成", "打开页面，看看能不能一眼认出旧图"), quiz=True),
      ["先看三行计划", "先检查", "测试按什么写", "人还要看什么"])
 
 page("p31", "何时开始开发", "什么时候可以让 AI 开始改代码？",
      "需求对得上、检查没遗漏、改动范围清楚、知道何时停下来问人，就可以开始",
-     path(("6.2", "制订计划", "原来的要求和新增的四种情况"),
+     path([DOC + PEN, CHECK, CODE + LENS],
+          ("6.2", "制订计划", "原来的要求和新增的四种情况"),
           ("6.3", "写下检查结果", "能否开工？还缺什么？哪一步要人看？"),
           ("6.4", "通过后再开发", "先写测试，再改代码，最后看页面")),
      ["原需求和新要求", "记录判断理由", "从测试开始"])
