@@ -1,6 +1,7 @@
 /* One set of lesson nodes, two presentation modes. No external services. */
 (() => {
   const scenes = window.lesson.scenes;
+  const pptLocator = window.createPptLocator?.({ section: window.lesson.section, pages: scenes });
   // 三个名字各写一次：章（lesson.chapter）、段（scene.segment）、页（scene.title）。
   // 小标题拼成“章 · 节 · 段名”；侧栏按段分组；label 只在标题太长时另写短名。见 docs/agents/courseware-workflow.md。
   const [chapterName] = window.lesson.chapter.split(' · ');
@@ -46,7 +47,7 @@
     return row(refs.filter(ref => ref.kind === 'live'), `class="p-refs" data-reveal="${last}"`, '原文')
       + row(refs.filter(ref => ref.kind !== 'live'), 'class="p-refs source-note"', '延伸阅读');
   };
-  // 阅读模式不再渲染 scene.closing（“PPT 备注”），上下文概括由每页 lead 承担。见 docs/production/lesson-authoring-playbook.md 第 4 节。
+  // 收束（scene.closing）：本页的判断和通往下一页的一句话，只在阅读模式显示。见 docs/production/lesson-authoring-playbook.md 第 4 节。
   // 复现步骤（scene.repro）：折叠按钮，点开才显示；演示模式下在标题上方一行，展开后叠在画面上方。见 docs/production/parts.md 的 .p-repro。
   // step.links 是步骤文字里的可跳转片段，文字其余部分仍转义。
   const renderStepText = (step) => {
@@ -91,10 +92,29 @@
     <p class="scene-kicker">${kickerFor(scene)}</p>
     <h2 id="heading-${scene.id}" tabindex="-1">${scene.title}</h2>
     <p class="lede">${scene.lead}</p>${scene.repro?.place === 'content' ? '' : renderRepro(scene.repro)}
-    <div class="scene-content">${scene.prompt ? `<div class="prompt"><div class="prompt-label"><span>发给 Codex 的请求</span><button type="button" class="copy-button" data-copy="${index}">复制请求</button></div><pre><code class="language-text">${escape(scene.prompt)}</code></pre></div>` : ''}${renderCommands(scene.commands)}${scene.html}${scene.repro?.place === 'content' ? renderRepro(scene.repro) : ''}${renderRefs(scene)}</div>
+    <div class="scene-content">${scene.prompt ? `<div class="prompt"><div class="prompt-label"><span>发给 Codex 的请求</span><button type="button" class="copy-button" data-copy="${index}">复制请求</button></div><pre><code class="language-text">${escape(scene.prompt)}</code></pre></div>` : ''}${renderCommands(scene.commands)}${scene.html}${scene.closing ? `<p class="closing">${scene.closing}</p>` : ''}${scene.repro?.place === 'content' ? renderRepro(scene.repro) : ''}${renderRefs(scene)}</div>
   </section>`).join('');
+  // 强制保持 PPT 窗口；捕获阶段也覆盖后插入内容、SVG 和全屏克隆。
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href')?.trim();
+    if (!href || href.startsWith('#')) return; // 页内翻页不是材料跳转。
+    const url = new URL(href, location.href);
+    if (!['http:', 'https:', 'file:'].includes(url.protocol)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.open(url.href, '_blank', 'noopener');
+  }, true);
+  const protectLinks = root => root.querySelectorAll('a[href]').forEach(link => {
+    if (link.getAttribute('href').trim().startsWith('#')) return;
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', [...new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean).concat('noopener'))].join(' '));
+  });
+  protectLinks(document);
+  new MutationObserver(() => protectLinks(document)).observe(lesson, {childList: true, subtree: true});
   nav.innerHTML = scenes.map((scene, index) => (index === 0 || scenes[index - 1].segment !== scene.segment ? `<p class="nav-group">${scene.segment}</p>` : '')
-    + `<a href="#${scene.id}" data-index="${index}">${window.lesson.navNumbers === false ? '' : `<span>${String(index + 1).padStart(2, '0')}</span>`}${scene.label}</a>`).join('');
+    + `<a href="#${scene.id}" data-index="${index}">${window.lesson.navNumbers === false ? '' : `<span>${pptLocator?.label(scene.id) ?? String(index + 1).padStart(2, '0')}</span>`}${scene.label}</a>`).join('');
   const sections = [...lesson.querySelectorAll('.scene')];
 
   function announce(message) {
@@ -115,14 +135,21 @@
   pageBadge.id = 'page-badge';
   pageBadge.setAttribute('aria-hidden', 'true');
   document.body.append(pageBadge);
+  pptLocator?.bindPlayer();
   function updatePosition() {
     nav.querySelectorAll('a').forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    document.querySelector('#position').textContent = `${String(current + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')} · ${scenes[current].label}`;
-    pageBadge.textContent = `${String(current + 1).padStart(2, '0')}/${String(scenes.length).padStart(2, '0')}`;
-    if (hasSteps && mode === 'slides') document.querySelector('#position').textContent += ` · ${currentStep + 1}/${lastStep(current) + 1} 步`;
+    const position = document.querySelector('#position');
+    position.textContent = scenes[current].label;
+    if (!pptLocator) {
+      const page = String(current + 1).padStart(2, '0');
+      const total = String(scenes.length).padStart(2, '0');
+      position.textContent = `${page} / ${total} · ${position.textContent}`;
+      pageBadge.textContent = `${page}/${total}`;
+      if (hasSteps && mode === 'slides') position.textContent += ` · ${currentStep + 1}/${lastStep(current) + 1} 步`;
+    }
     document.querySelector('#previous').disabled = mode === 'slides' ? current === 0 && currentStep === 0 : !adjacentLessons.previous;
     document.querySelector('#next').disabled = mode === 'slides' ? current === scenes.length - 1 && currentStep === lastStep(current) : !adjacentLessons.next;
     document.querySelector('#previous').textContent = mode === 'slides' ? (hasSteps ? '← 上一步' : '← 上一页') : adjacentLessons.previous?.textContent.trim() || '← 上一节';
@@ -215,7 +242,7 @@
     url.searchParams.set('mode', mode);
     url.searchParams.delete('step');
     url.hash = '';
-    location.assign(url.href);
+    window.open(url.href, '_blank', 'noopener');
   }
   document.querySelector('#previous').addEventListener('click', () => navigateFooter(-1));
   document.querySelector('#next').addEventListener('click', () => navigateFooter(1));

@@ -1,0 +1,259 @@
+/* 7.2 沿用 R5 白板的纸色、手写标题与课件零件库的手绘框。 */
+body[data-mode='slides'] #lesson > .chapter-p3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px 56px 88px;
+}
+body[data-mode='slides'] #lesson > .chapter-p3 > .scene-kicker {
+  position: static;
+  flex: none;
+  margin-bottom: 10px;
+}
+body[data-mode='slides'] #lesson > .chapter-p3 > h2 {
+  position: static;
+  flex: none;
+}
+body[data-mode='slides'] #lesson > .chapter-p3 > .lede { display: none; }
+
+/* 正文跟随标题的行数排版，讲师框开启时从右侧留出空间。 */
+body[data-mode='slides'] #lesson > .chapter-p3 > .scene-content {
+  position: static;
+  width: 100%;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin-top: 18px;
+  align-content: center;
+  justify-items: center;
+}
+body[data-mode='slides']:not(.camera-hidden) #lesson > .chapter-p3 > .scene-content {
+  max-width: 880px;
+}
+
+/* 架构对照独占画面，离开本页后沿用全节的人像框设置。 */
+body[data-mode='slides']:has(#P3-pc01a:not([hidden])) .camera-guide { display: none; }
+body[data-mode='slides']:not(.camera-hidden) #lesson #P3-pc01a .scene-content { max-width: none; }
+
+.chapter-p3 .dw {
+  --paper-line: #d6d0c4;
+  --pencil-line: #766e61;
+  width: 100%;
+  min-width: 0;
+}
+.chapter-p3 .dw .p-box::before {
+  border-color: var(--pencil-line);
+  border-width: 2px;
+  border-radius: 10px 16px 11px 14px / 14px 9px 15px 10px;
+}
+.chapter-p3 .dw-controls, .chapter-p3 .dw-embed-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin-top: 8px;
+}
+.chapter-p3 .dw-controls { justify-content: center; }
+.chapter-p3 .dw .dw-link {
+  display: inline-block;
+  padding: 2px 1px;
+  color: #0b6b5f;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #0f8a7a;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+.chapter-p3 .dw .dw-link:hover { background: #e0f3ef; }
+.chapter-p3 .dw .dw-link:focus-visible { outline: 2px solid #0b6b5f; outline-offset: 4px; }
+
+.chapter-p3 .dw-read { display: none; }
+body[data-mode='scroll'] .chapter-p3 .dw-read { display: block; font-size: 20px; line-height: 1.8; }
+.chapter-p3 .dw-read p + p { margin-top: 12px; }
+
+.chapter-p3 .dw-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.chapter-p3 .dw-preview-question {
+  margin: 0;
+  padding: 27px;
+  font-size: 27px;
+  line-height: 1.55;
+}
+.chapter-p3 .dw-preview-question::after {
+  position: absolute;
+  bottom: -8px;
+  left: 22%;
+  width: 16px;
+  height: 16px;
+  content: '';
+  background: var(--p-card);
+  border: solid var(--pencil-line);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.chapter-p3 .dw-preview-outcomes { padding: 24px 26px; }
+.chapter-p3 .dw-preview-outcomes h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1;
+}
+.chapter-p3 .dw-preview-outcomes h3 strong {
+  font: 400 58px/1 var(--p-title);
+  color: #0b6b5f;
+}
+.chapter-p3 .dw .dw-preview-outcomes p { font-size: 20px; }
+.chapter-p3 .dw .dw-preview-source {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-line);
+  color: var(--p-muted);
+}
+#P3-ppreview .dw { max-width: 1000px; }
+#P3-ppreview .dw-controls { margin-top: 20px; }
+
+.chapter-p3 .dw-m-card h3 { margin: 0 0 10px; font-size: 30px; line-height: 1.18; }
+.chapter-p3 .dw-method { max-width: 1060px; }
+.chapter-p3 .dw-m-scopes, .chapter-p3 .dw-m-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr) 44px) minmax(0, 1fr);
+}
+.chapter-p3 .dw-m-scopes { margin-bottom: 12px; }
+.chapter-p3 .dw-m-scope {
+  margin: 0 8px;
+  padding: 0 8px 7px;
+  border-bottom: 2px solid;
+  border-radius: 0 0 3% 2% / 0 0 8px 5px;
+  text-align: center;
+  font: 400 22px/1.2 var(--p-title);
+}
+.chapter-p3 .dw-m-scope.s72 { grid-column: 1 / 4; color: #0b6b5f; }
+.chapter-p3 .dw-m-scope.s73 { grid-column: 5; color: var(--p-muted); border-bottom-style: dashed; }
+.chapter-p3 .dw-m-card { padding: 22px; }
+.chapter-p3 .dw-m-card.is-hi::before { border-color: #0f8a7a; background: #e0f3ef; }
+.chapter-p3 .dw-m-card.is-next::before { border-style: dashed; }
+.chapter-p3 .dw-m-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-bottom: 7px;
+}
+.chapter-p3 .dw-m-num { font: 400 28px/1.2 var(--p-title); }
+.chapter-p3 .dw-m-badge { font-size: 16px; font-weight: 700; color: #0b6b5f; }
+.chapter-p3 .dw-m-card.is-next .dw-m-badge { color: var(--p-muted); }
+.chapter-p3 .dw .dw-m-card p { color: var(--p-muted); font-size: 18px; line-height: 1.48; }
+.chapter-p3 .dw-m-arrow.p-join { min-width: 0; }
+.chapter-p3 .dw-m-arrow.p-join .p-arrow { width: 34px; }
+
+.chapter-p3 .dw-canvas { max-width: 880px; margin-inline: auto; }
+.chapter-p3 .dw-embed-box { padding: 4px; }
+.chapter-p3 .dw-embed-box::before { background: #f7f5ee; border-color: #c0b6a5; }
+.chapter-p3 .dw-embed-box iframe {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  aspect-ratio: 2.1;
+  border: 0;
+  border-radius: 7px 11px 8px 10px;
+}
+.chapter-p3 .dw-embed-footer {
+  justify-content: space-between;
+  padding-inline: 4px;
+  font-size: 17px;
+  color: var(--p-muted);
+}
+
+/* 对比态与首镜来自同一画布，PPT 只提供预览框。 */
+.chapter-p3 .dw-canvas.dw-canvas-compare { max-width: 1168px; }
+.chapter-p3 .dw-canvas-compare .dw-embed-box iframe { aspect-ratio: 2.8; }
+
+/* 方法小结沿用开场的两阶段，平行呈现各自的检查和进入下一步的依据。 */
+.chapter-p3 .dw-summary { max-width: 1060px; }
+.chapter-p3 .dw-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.chapter-p3 .dw-sum-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 23px;
+}
+.chapter-p3 .dw-sum-col.is-spec::before {
+  border-color: #0f8a7a;
+  background: #edf7f5;
+}
+.chapter-p3 .dw-sum-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 11px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.chapter-p3 .dw-sum-head h3 { margin: 0; font-size: 30px; line-height: 1.18; }
+.chapter-p3 .dw-sum-head .dw-m-badge { margin-inline-start: auto; }
+.chapter-p3 .dw-sum-checks {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+.chapter-p3 .dw-sum-checks dt {
+  margin-bottom: 3px;
+  color: var(--p-ink);
+  font: 400 23px/1.28 var(--p-title);
+}
+.chapter-p3 .dw-sum-checks dd {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: 19px;
+  line-height: 1.42;
+}
+.chapter-p3 .dw-sum-outcome {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px dashed var(--pencil-line);
+  color: #0b6b5f;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.chapter-p3 .dw-sum-next, .chapter-p3 .dw-sum-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 14px;
+  color: var(--p-muted);
+}
+.chapter-p3 .dw-sum-next { margin-top: 17px; font-size: 17px; }
+.chapter-p3 .dw-sum-next .dw-m-num { font-size: 21px; }
+.chapter-p3 .dw-sum-next strong { font: 400 22px/1.2 var(--p-title); }
+.chapter-p3 .dw-sum-refs { margin-top: 10px; font-size: 15px; }
+.chapter-p3 .dw-sum-refs .dw-link { font-size: 15px; }
+
+body[data-mode='scroll'] #lesson > .chapter-p3 > .scene-content { container-type: inline-size; }
+@container (max-width: 875px) {
+  .chapter-p3 .dw-preview, .chapter-p3 .dw-m-flow, .chapter-p3 .dw-sum-grid { grid-template-columns: minmax(0, 1fr); }
+  .chapter-p3 .dw-preview-question { font-size: 23px; }
+  .chapter-p3 .dw-m-scopes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .chapter-p3 .dw-m-arrow.p-join .p-arrow { height: 24px; margin: 5px 0; transform: rotate(90deg); }
+}
+@container (max-width: 420px) {
+  .chapter-p3 .dw-preview-question { font-size: 20px; padding: 20px; }
+  .chapter-p3 .dw-preview-outcomes { padding: 20px; }
+}
+@container (max-width: 750px) {
+  .chapter-p3 .dw-canvas-compare .dw-embed-box iframe { min-height: 690px; }
+}

@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>③ 给真实候选再判断 · 查询快照</title><style>
+:root{color-scheme:light;--ink:#172c38;--muted:#526977;--line:#d9e3e7;--accent:#087d78}*{box-sizing:border-box}html{scroll-padding-top:120px}body{margin:0;background:#f3f6f7;color:var(--ink);font:18px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}a{color:var(--accent)}header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px}h1{font-size:30px;line-height:1.35;margin:10px 0}h2{font-size:23px}h3{font-size:19px}small,.meta{font-size:14px;color:var(--muted)}main{max-width:1260px;margin:auto;padding:24px}.card,article{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.tag{display:inline-block;background:#e5f2ef;color:#14605c;border-radius:5px;padding:2px 9px;font-size:14px}.warn{background:#fff5df;border-left:4px solid #c78a1a;padding:12px 18px}.toolbar{position:sticky;top:0;z-index:3;background:#f3f6f7f5;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;max-height:110px;overflow:auto}.toolbar a,button{font:inherit;font-size:15px;background:white;border:1px solid #b7ccce;border-radius:7px;padding:6px 11px;text-decoration:none;color:var(--accent);cursor:pointer}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}aside{position:sticky;top:120px;align-self:start;max-height:75vh;overflow:auto}aside a{display:block;padding:7px 10px;font-size:14px;text-decoration:none;border-left:2px solid #ccdada}article:target,.card:target{outline:3px solid #12a99d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:16px;border-radius:7px;font:15px/1.65 ui-monospace,Menlo,monospace;max-height:540px;overflow:auto}pre:focus{outline:2px solid var(--accent)}.reply{white-space:pre-wrap;font-size:20px;line-height:1.8}summary{cursor:pointer;color:var(--accent);padding:7px 0}blockquote{margin:10px 0;border-left:3px solid #8abdb5;padding-left:18px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}body.recording .teacher{display:none}body.recording .layout{display:block}body.recording main{max-width:1150px}.recording header{padding:12px 28px}.recording h1{font-size:27px}.recording pre{font-size:18px;max-height:64vh}@media(max-width:850px){.layout{display:block}aside{position:static;max-height:220px}main{padding:14px}}@media print{.toolbar,aside,button{display:none}pre{max-height:none}article{break-inside:avoid}}
+td{overflow-wrap:anywhere}pre{font-size:18px}</style><header><a href="../query-test.html#catalog">← 三份快照目录</a><h1>③ 给真实候选再判断 · 核对摘录</h1><p><a href="#query">查看本次查询</a></p><span class="tag">真实局部运行 · 静态回放</span></header><nav class="toolbar"><button id="record">录屏视图</button><a href="#input">1 输入</a><a href="#output">2 模型输出</a><a href="#query">3 SQL</a><a href="#results">结果名单</a><a href="#verification">补充核对</a></nav><main><section class="card" id="input"><h2>1 · 模型实际收到什么</h2><p class="reply">找 so_follower 系列、带手腕摄像头、30 fps 的数据</p><p>本次给了全库 74 种型号原始取值（包含空字符串）。</p><details><summary>完整系统提示 · 原文</summary><pre tabindex="0">你是数据集检索产品中的机器人型号条件准备步骤。
+根据用户问题，给出查询数据库 robot_type 字段时应使用的全部型号写法。
+若输入提供了库内真实候选，只能从真实候选选择；没有提供时，根据知识给出可能的写法。
+本步骤只处理机器人型号，其他查询条件由后续步骤处理。
+只输出 JSON 对象：robot_types 为字符串数组，reason 为判断理由字符串。
+不要输出 SQL，也不要编造查询结果。</pre></details><h3>发送给模型的内容 · 原文</h3><pre tabindex="0">{
+  &quot;question&quot;: &quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据&quot;,
+  &quot;field&quot;: &quot;datasets.robot_type&quot;,
+  &quot;field_meaning&quot;: &quot;上传者记录的机器人型号原始写法&quot;,
+  &quot;actual_values&quot;: [
+    &quot;&quot;,
+    &quot;AI2_Alphabot_2&quot;,
+    &quot;AgiBot_A2D&quot;,
+    &quot;Agilex_Cobot_Magic&quot;,
+    &quot;Airbot_MMK2&quot;,
+    &quot;Franka&quot;,
+    &quot;G1_ALL&quot;,
+    &quot;GR1ArmsAndWaistFourierHands&quot;,
+    &quot;Galaxea_R1_Lite&quot;,
+    &quot;KIA Niro EV 2023&quot;,
+    &quot;PandaOmron&quot;,
+    &quot;R1Pro&quot;,
+    &quot;Realman_RMC-AIDA-L&quot;,
+    &quot;Unitree_G1&quot;,
+    &quot;Unitree_G1_Gripper&quot;,
+    &quot;Unitree_R1_A7_Dex1&quot;,
+    &quot;Unitree_Z1_Single&quot;,
+    &quot;WidowX&quot;,
+    &quot;a2d&quot;,
+    &quot;agilex_cobot_magic_v2&quot;,
+    &quot;aloha&quot;,
+    &quot;bi_so_follower&quot;,
+    &quot;bi_yam_follower&quot;,
+    &quot;bimanual_yam&quot;,
+    &quot;cobot_magic&quot;,
+    &quot;dex-hand&quot;,
+    &quot;dexmate + sharpa&quot;,
+    &quot;dexmate_vega1_and_sharpa_wave&quot;,
+    &quot;double_piper&quot;,
+    &quot;egosteer_realman_bimanual&quot;,
+    &quot;flexiv&quot;,
+    &quot;fr3&quot;,
+    &quot;franka&quot;,
+    &quot;franka_emika_panda_robotiq_2F-85&quot;,
+    &quot;franka_panda&quot;,
+    &quot;frodobot&quot;,
+    &quot;g1&quot;,
+    &quot;g1_controller&quot;,
+    &quot;g1_wbc&quot;,
+    &quot;google_robot&quot;,
+    &quot;handumi_raw&quot;,
+    &quot;hello_stretch&quot;,
+    &quot;human activity&quot;,
+    &quot;jaco_2&quot;,
+    &quot;kuka_iiwa&quot;,
+    &quot;language_table_xarm&quot;,
+    &quot;libero_panda&quot;,
+    &quot;maniskill_sim&quot;,
+    &quot;metaworld&quot;,
+    &quot;omx_follower&quot;,
+    &quot;openarm_bimanual&quot;,
+    &quot;openarms_follower&quot;,
+    &quot;panda&quot;,
+    &quot;reachy_mini&quot;,
+    &quot;robocasa&quot;,
+    &quot;robomimic&quot;,
+    &quot;sawyer&quot;,
+    &quot;so100&quot;,
+    &quot;so100_follower&quot;,
+    &quot;so101_follower&quot;,
+    &quot;so_follower&quot;,
+    &quot;unitree_g1&quot;,
+    &quot;unitree_g1_8520&quot;,
+    &quot;unitree_g1_brainco&quot;,
+    &quot;unitree_g1_dex1&quot;,
+    &quot;unitree_g1_dex3&quot;,
+    &quot;unitree_g1_inspire&quot;,
+    &quot;unknown&quot;,
+    &quot;ur5&quot;,
+    &quot;widowx&quot;,
+    &quot;x7s&quot;,
+    &quot;xarm&quot;,
+    &quot;yam_bimanual&quot;,
+    &quot;yor&quot;
+  ]
+}</pre></section><section class="card" id="output"><h2>2 · 模型实际输出</h2><pre tabindex="0">{
+  &quot;robot_types&quot;: [
+    &quot;so_follower&quot;,
+    &quot;so100_follower&quot;,
+    &quot;so101_follower&quot;
+  ],
+  &quot;reason&quot;: &quot;问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。&quot;
+}</pre></section><section class="card" id="query"><h2>3 · 实际执行 SQL</h2><p>三个查询都固定 fps=30、摄像头名含 wrist。</p><pre tabindex="0">SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN (&#x27;so_follower&#x27;,&#x27;so100_follower&#x27;,&#x27;so101_follower&#x27;) AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id</pre></section><section class="card" id="results"><h2>返回的数据集 · 9 份</h2><table><thead><tr><th>id</th><th>robot_type</th><th>fps</th></tr></thead><tbody><tr><td>BlackWhite123/fold_cloth</td><td>so_follower</td><td>30.0</td></tr><tr><td>LightwheelAI/leisaac-pick-orange</td><td>so101_follower</td><td>30.0</td></tr><tr><td>LightwheelAI/leisaac-pick-orange-mimic-v0</td><td>so101_follower</td><td>30.0</td></tr><tr><td>Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full</td><td>so_follower</td><td>30.0</td></tr><tr><td>hungho77/so101_left_arm_pick_red_cube_into_pot</td><td>so_follower</td><td>30.0</td></tr><tr><td>jccj/test_multiview_3d_reconstruction</td><td>so100_follower</td><td>30.0</td></tr><tr><td>kmg0620/so101_bomb_pick_place_v1</td><td>so_follower</td><td>30.0</td></tr><tr><td>ukachyuthan/imitation_learning_v2</td><td>so_follower</td><td>30.0</td></tr><tr><td>youliangtan/so101-table-cleanup</td><td>so101_follower</td><td>30.0</td></tr></tbody></table></section><section class="card" id="verification"><h2>补充核对 · 尚未选中的写法</h2><p>以下来自已核对的系列写法及相同 SQL 条件，和模型实际选择分开呈现。</p><table><thead><tr><th>robot_type</th><th>同条件下的数据集数</th></tr></thead><tbody><tr><td>so100</td><td>4</td></tr><tr><td>bi_so_follower</td><td>2</td></tr></tbody></table><details><summary>核对 SQL</summary><pre tabindex="0">SELECT robot_type, COUNT(*) AS n FROM datasets d WHERE robot_type IN (&#x27;so_follower&#x27;,&#x27;so100&#x27;,&#x27;so101_follower&#x27;,&#x27;so100_follower&#x27;,&#x27;bi_so_follower&#x27;) AND fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) GROUP BY robot_type ORDER BY n DESC</pre></details></section><section class="card" id="source"><h2>原始记录与来源</h2><details><summary>模型 reasoning_content · 原文</summary><pre tabindex="0">We need only JSON. Need identify robot types matching so_follower series. Actual candidates include so_follower only likely. &quot;系列&quot; could so100_follower, so101_follower, so_follower? User says so_follower 系列 likely exact string series? Need include all candidate robot_type spellings corresponding. Since actual values supplied choose only. likely &quot;so_follower&quot;. Maybe SO-100/101 follower are variants but not &quot;so_follower series&quot;? The wording &quot;so_follower 系列&quot; likely robot type exact. Need all model spellings query field should use. Candidates: so100_follower, so101_follower, so_follower. Are these &quot;so_follower 系列&quot;? Probably include three? Dataset retrieval ontology aliases. &quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据&quot; likely robot type exact &quot;so_follower&quot;, and other filters camera/fps. The question says so_follower series perhaps model family. We need return all matching database raw values. Since actual values list has so100_follower, so101_follower, so_follower. &quot;so_follower 系列&quot; could mean types containing follower in SO family. Include all three. Ensure JSON valid Chinese reason.</pre></details><details><summary>完整模型调用事件 · 含原始输入、输出与调用参数</summary><pre tabindex="0">{
+  &quot;type&quot;: &quot;model&quot;,
+  &quot;stage&quot;: &quot;robot_value_preparation&quot;,
+  &quot;input&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;你是数据集检索产品中的机器人型号条件准备步骤。\n根据用户问题，给出查询数据库 robot_type 字段时应使用的全部型号写法。\n若输入提供了库内真实候选，只能从真实候选选择；没有提供时，根据知识给出可能的写法。\n本步骤只处理机器人型号，其他查询条件由后续步骤处理。\n只输出 JSON 对象：robot_types 为字符串数组，reason 为判断理由字符串。\n不要输出 SQL，也不要编造查询结果。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;{\&quot;question\&quot;: \&quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据\&quot;, \&quot;field\&quot;: \&quot;datasets.robot_type\&quot;, \&quot;field_meaning\&quot;: \&quot;上传者记录的机器人型号原始写法\&quot;, \&quot;actual_values\&quot;: [\&quot;\&quot;, \&quot;AI2_Alphabot_2\&quot;, \&quot;AgiBot_A2D\&quot;, \&quot;Agilex_Cobot_Magic\&quot;, \&quot;Airbot_MMK2\&quot;, \&quot;Franka\&quot;, \&quot;G1_ALL\&quot;, \&quot;GR1ArmsAndWaistFourierHands\&quot;, \&quot;Galaxea_R1_Lite\&quot;, \&quot;KIA Niro EV 2023\&quot;, \&quot;PandaOmron\&quot;, \&quot;R1Pro\&quot;, \&quot;Realman_RMC-AIDA-L\&quot;, \&quot;Unitree_G1\&quot;, \&quot;Unitree_G1_Gripper\&quot;, \&quot;Unitree_R1_A7_Dex1\&quot;, \&quot;Unitree_Z1_Single\&quot;, \&quot;WidowX\&quot;, \&quot;a2d\&quot;, \&quot;agilex_cobot_magic_v2\&quot;, \&quot;aloha\&quot;, \&quot;bi_so_follower\&quot;, \&quot;bi_yam_follower\&quot;, \&quot;bimanual_yam\&quot;, \&quot;cobot_magic\&quot;, \&quot;dex-hand\&quot;, \&quot;dexmate + sharpa\&quot;, \&quot;dexmate_vega1_and_sharpa_wave\&quot;, \&quot;double_piper\&quot;, \&quot;egosteer_realman_bimanual\&quot;, \&quot;flexiv\&quot;, \&quot;fr3\&quot;, \&quot;franka\&quot;, \&quot;franka_emika_panda_robotiq_2F-85\&quot;, \&quot;franka_panda\&quot;, \&quot;frodobot\&quot;, \&quot;g1\&quot;, \&quot;g1_controller\&quot;, \&quot;g1_wbc\&quot;, \&quot;google_robot\&quot;, \&quot;handumi_raw\&quot;, \&quot;hello_stretch\&quot;, \&quot;human activity\&quot;, \&quot;jaco_2\&quot;, \&quot;kuka_iiwa\&quot;, \&quot;language_table_xarm\&quot;, \&quot;libero_panda\&quot;, \&quot;maniskill_sim\&quot;, \&quot;metaworld\&quot;, \&quot;omx_follower\&quot;, \&quot;openarm_bimanual\&quot;, \&quot;openarms_follower\&quot;, \&quot;panda\&quot;, \&quot;reachy_mini\&quot;, \&quot;robocasa\&quot;, \&quot;robomimic\&quot;, \&quot;sawyer\&quot;, \&quot;so100\&quot;, \&quot;so100_follower\&quot;, \&quot;so101_follower\&quot;, \&quot;so_follower\&quot;, \&quot;unitree_g1\&quot;, \&quot;unitree_g1_8520\&quot;, \&quot;unitree_g1_brainco\&quot;, \&quot;unitree_g1_dex1\&quot;, \&quot;unitree_g1_dex3\&quot;, \&quot;unitree_g1_inspire\&quot;, \&quot;unknown\&quot;, \&quot;ur5\&quot;, \&quot;widowx\&quot;, \&quot;x7s\&quot;, \&quot;xarm\&quot;, \&quot;yam_bimanual\&quot;, \&quot;yor\&quot;]}&quot;
+    }
+  ],
+  &quot;model&quot;: &quot;MiniMax-M3.1-Flash-Preview&quot;,
+  &quot;call&quot;: 1,
+  &quot;retry&quot;: false,
+  &quot;request_parameters&quot;: {
+    &quot;model&quot;: &quot;MiniMax-M3.1-Flash-Preview&quot;,
+    &quot;temperature&quot;: 0.1,
+    &quot;reasoning_effort&quot;: &quot;medium&quot;
+  },
+  &quot;reasoning_content&quot;: &quot;We need only JSON. Need identify robot types matching so_follower series. Actual candidates include so_follower only likely. \&quot;系列\&quot; could so100_follower, so101_follower, so_follower? User says so_follower 系列 likely exact string series? Need include all candidate robot_type spellings corresponding. Since actual values supplied choose only. likely \&quot;so_follower\&quot;. Maybe SO-100/101 follower are variants but not \&quot;so_follower series\&quot;? The wording \&quot;so_follower 系列\&quot; likely robot type exact. Need all model spellings query field should use. Candidates: so100_follower, so101_follower, so_follower. Are these \&quot;so_follower 系列\&quot;? Probably include three? Dataset retrieval ontology aliases. \&quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据\&quot; likely robot type exact \&quot;so_follower\&quot;, and other filters camera/fps. The question says so_follower series perhaps model family. We need return all matching database raw values. Since actual values list has so100_follower, so101_follower, so_follower. \&quot;so_follower 系列\&quot; could mean types containing follower in SO family. Include all three. Ensure JSON valid Chinese reason.&quot;,
+  &quot;finish_reason&quot;: &quot;stop&quot;,
+  &quot;output&quot;: &quot;{\&quot;robot_types\&quot;:[\&quot;so_follower\&quot;,\&quot;so100_follower\&quot;,\&quot;so101_follower\&quot;],\&quot;reason\&quot;:\&quot;问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。\&quot;}&quot;,
+  &quot;usage&quot;: {
+    &quot;total_tokens&quot;: 1109,
+    &quot;total_characters&quot;: 0,
+    &quot;prompt_tokens&quot;: 807,
+    &quot;completion_tokens&quot;: 302,
+    &quot;completion_tokens_details&quot;: {
+      &quot;reasoning_tokens&quot;: 244
+    },
+    &quot;prompt_tokens_details&quot;: {
+      &quot;cached_tokens&quot;: 187
+    }
+  },
+  &quot;seconds&quot;: 6.321,
+  &quot;state&quot;: &quot;done&quot;
+}</pre></details><details><summary>完整查询结果对象</summary><pre tabindex="0">{
+  &quot;scope&quot;: &quot;机器人型号准备局部测试；fps=30、摄像头名含 wrist 固定&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;model_output&quot;: {
+    &quot;robot_types&quot;: [
+      &quot;so_follower&quot;,
+      &quot;so100_follower&quot;,
+      &quot;so101_follower&quot;
+    ],
+    &quot;reason&quot;: &quot;问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。&quot;
+  },
+  &quot;sql&quot;: &quot;SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN (&#x27;so_follower&#x27;,&#x27;so100_follower&#x27;,&#x27;so101_follower&#x27;) AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;id&quot;: &quot;BlackWhite123/fold_cloth&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;LightwheelAI/leisaac-pick-orange&quot;,
+      &quot;robot_type&quot;: &quot;so101_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;LightwheelAI/leisaac-pick-orange-mimic-v0&quot;,
+      &quot;robot_type&quot;: &quot;so101_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;hungho77/so101_left_arm_pick_red_cube_into_pot&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;jccj/test_multiview_3d_reconstruction&quot;,
+      &quot;robot_type&quot;: &quot;so100_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;kmg0620/so101_bomb_pick_place_v1&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;ukachyuthan/imitation_learning_v2&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;youliangtan/so101-table-cleanup&quot;,
+      &quot;robot_type&quot;: &quot;so101_follower&quot;,
+      &quot;fps&quot;: 30.0
+    }
+  ],
+  &quot;count&quot;: 9
+}</pre></details><p class="meta">2026-11-03 · catalog.json · SHA256 90e79e81a06613878329fd9d1607599cf432c9743a3421224f88125dba0ca3e0</p><p class="meta">Inspect：2026-11-03T02-40-18-00-00_p3-query-probe_WSUivmEa8H2mgK7xokyCmh.eval；MiniMax-M3.1-Flash-Preview</p><p><a href="03-catalog.json">下载本页原始记录 JSON</a></p></section><div class="card teacher"><p>型号准备局部测试的静态回放，按实际发生的输入、输出、查询顺序阅读。两个模型方案各一次；本轮没有运行完整产品。</p><a href="../../index.html?mode=slides&step=2#pconditions">返回对应 PPT 步骤</a> · <a href="../../../../speaker.html#P3">返回逐字稿</a></div></main><script>
+document.querySelector('#record')?.addEventListener('click',()=>{document.body.classList.toggle('recording');document.querySelector('#record').textContent=document.body.classList.contains('recording')?'显示讲师备注':'录屏视图';requestAnimationFrame(()=>{const mark=document.querySelector('mark');if(mark)mark.scrollIntoView({block:'center'});else document.querySelector(':target')?.scrollIntoView({block:'start'});});});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(t){t.querySelectorAll('details[data-key]').forEach(d=>d.open=true);}}));
+document.querySelector('#find')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-case]').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));});
+let hit=0;
+document.querySelector('#search-record')?.addEventListener('click',()=>{const q=document.querySelector('#term').value.trim();if(!q)return;document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));const nodes=[...document.querySelectorAll('article details[data-key] pre')].filter(p=>p.textContent.toLowerCase().includes(q.toLowerCase()));if(!nodes.length){document.querySelector('#search-status').textContent='输出中没有匹配；可用浏览器查找检查完整事件';return;}const p=nodes[hit++%nodes.length],text=p.textContent,i=text.toLowerCase().indexOf(q.toLowerCase());p.textContent='';p.append(document.createTextNode(text.slice(0,i)));const mark=document.createElement('mark');mark.textContent=text.slice(i,i+q.length);p.append(mark,document.createTextNode(text.slice(i+q.length)));p.closest('details').open=true;mark.scrollIntoView({block:'center'});document.querySelector('#search-status').textContent=`匹配输出 ${(hit-1)%nodes.length+1}/${nodes.length}`;});
+</script></html>

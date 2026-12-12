@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1040" viewBox="0 0 1160 1040" role="img" aria-labelledby="title"><title id="title">检索助手工作流程</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs><rect width="1160" height="1040" fill="white"/><g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#172033">
+<rect x="330" y="25" width="490" height="55" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="58.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">用户问题</text>
+<rect x="330" y="120" width="490" height="80" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="152.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">① 理解问题与证据需求</text>
+<text x="575.0" y="180.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">模型</text>
+<rect x="330" y="245" width="490" height="90" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="282.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">② 准备证据</text>
+<text x="575.0" y="310.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">SQL 缩小范围，必要时处理任务文本</text>
+<rect x="330" y="390" width="490" height="85" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="424.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">③ 查询计算与补齐展示数据</text>
+<text x="575.0" y="452.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">模型写 SQL，代码执行</text>
+<rect x="330" y="540" width="490" height="85" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="574.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">④ 检查</text>
+<text x="575.0" y="602.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">代码检查完整性，模型核对语义</text>
+<rect x="330" y="725" width="490" height="85" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="759.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">⑤ 生成回答</text>
+<text x="575.0" y="787.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">模型解释，代码核对结构化结果和展示</text>
+<rect x="330" y="930" width="490" height="65" fill="#ecfdf5" stroke="#64748b" stroke-width="1.6"/>
+<text x="575.0" y="968.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">页面和结构化结果</text>
+<rect x="875" y="735" width="260" height="80" fill="#fff7ed" stroke="#64748b" stroke-width="1.6"/>
+<text x="1005.0" y="767.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">代码展示状态</text>
+<text x="1005.0" y="795.0" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">与已完成结果</text>
+<path d="M575 80V120" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M575 200V245" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M575 335V390" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M575 475V540" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M575 810V930" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M575 625V725" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="575" y="682" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">已确认或仍未查清</text>
+<path d="M330 565H80V160H330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="172" y="360" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">理解或召回有误</text>
+<text x="172" y="388" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">尚有纠错机会</text>
+<path d="M330 600H255V432H330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="155" y="660" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">仅计算查询有误</text>
+<text x="155" y="688" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">尚有纠错机会</text>
+<path d="M820 290H850" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<path d="M820 432H850" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<path d="M820 582H850" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<path d="M820 767H850" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<path d="M850 290V775H875" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="1003" y="470" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">无调用预算</text>
+<text x="1003" y="498" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">或调用链终止</text>
+<path d="M1005 815V962H820" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+</g></svg>

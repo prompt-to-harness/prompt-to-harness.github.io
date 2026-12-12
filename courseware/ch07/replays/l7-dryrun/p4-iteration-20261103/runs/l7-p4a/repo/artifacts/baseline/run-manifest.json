@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-11-03T22:24:23+08:00",
+  "runtime_config": {
+    "path": "runtime-config.json",
+    "sha256": "006cecab45deed1f453fdc217bcbd6c8de7c95c18c8f292edf5becc506e2a705"
+  },
+  "applied_environment": {
+    "LLM_MODEL": "MiniMax-M3.1-Flash-Preview",
+    "LLM_BASE_URL": "https://api.minimaxi.com/v1",
+    "LLM_REASONING_EFFORT": "medium",
+    "LLM_CALL_LIMIT": "48",
+    "REQUEST_TIMEOUT_SECONDS": "300",
+    "LLM_TIMEOUT_SECONDS": "180",
+    "VALUE_BATCH_SIZE": "80",
+    "EVIDENCE_BATCH_SIZE": "8",
+    "TASK_PARALLEL": "3",
+    "EXPAND_TABLE_SIZE": "30",
+    "AMPLIFY_RATIO": "0.5",
+    "AMPLIFY_TEXTS": "500",
+    "JUDGE_TAIL": "0",
+    "TASK_BATCH_SIZE": "24",
+    "RESERVED_CALLS": "8",
+    "RESERVED_SECONDS": "90"
+  },
+  "omitted_environment_keys": [],
+  "temperature": {
+    "configured": 0.1,
+    "sent_by_model_py": 0.1
+  },
+  "epochs": {
+    "configured": 3
+  },
+  "max_samples": {
+    "configured": 2,
+    "note": "inspect-ai 0.3.287 的 --max-samples 是样本并发上限，由命令行给出"
+  },
+  "inputs": {
+    "database": {
+      "path": "data/lerobot.db",
+      "sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+      "bytes": 146583552
+    },
+    "queries": {
+      "path": "evals/queries.json",
+      "sha256": "6941c896dd7f2afde3e46e5ae310c057053190fc9ba90fe1b98e71c4d71ea8e7",
+      "declared_snapshot_sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+      "question_count": 34
+    }
+  },
+  "selected_ids": null,
+  "environment": {
+    "python": "3.12.15",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "inspect_ai": "0.3.287"
+  }
+}

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.3.4 · Workflow 迭代记录</title>
+<style>
+  :root {
+    --bg: #fffdf9;
+    --surface: #faf7ef;
+    --ink: #243042;
+    --muted: #5b6573;
+    --line: #e2dccd;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14.5px/1.68 var(--sans);
+  }
+  body.embed-mode .ev-card { display: none; }
+  body.embed-mode .ev-card.active { display: block; border: 0; margin: 0; padding: 14px 16px; border-radius: 0; background: var(--bg); }
+  body.embed-mode .page-head { display: none; }
+
+  .page-head {
+    padding: 16px 22px;
+    background: #f2ede1;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-head h1 { margin: 0 0 4px; font-size: 18px; }
+  .page-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  .ev-card {
+    margin: 16px 20px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .ev-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #d6d0c4;
+    font: 700 12px/1.3 var(--mono);
+    color: var(--muted);
+  }
+  .ev-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font: 700 11.5px/1.3 var(--sans);
+    background: #e0f3ef;
+    color: #0b6b5f;
+  }
+  .ev-tag.warn { background: #fce6dd; color: #a8350f; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px;
+    font-size: 13.5px;
+    background: #fffdf9;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f2ede1; font-weight: 700; }
+
+  pre {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #f4f1e8;
+    border: 1px solid #dfd9ca;
+    font: 12.5px/1.58 var(--mono);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .hl-warn {
+    background: #fde2d8;
+    color: #9a2b0d;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .hl-ok {
+    background: #d8f3e8;
+    color: #0b6b5f;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .hl-focus {
+    background: #fff0a8;
+    color: #243042;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .step-line {
+    margin: 6px 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #fffdf9;
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .step-line.bad { border-color: #e59989; background: #fff7f4; }
+  .step-line.good { border-color: #8ec9b2; background: #f3fbf8; }
+</style>
+</head>
+<body>
+  <header class="page-head">
+    <h1>7.3.4 · Workflow 迭代记录</h1>
+  </header>
+
+  <!-- 1. D14 只读分析与选重点 -->
+  <section class="ev-card" id="d14-analysis">
+    <div class="ev-meta">
+      <span>来源：ANALYSIS-R5.2-Eval-R1.md（2026-10-29 第 3 轮只读分析）</span>
+      <span class="ev-tag">第 3 轮评测</span>
+    </div>
+    <table>
+      <thead><tr><th>指标</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>评测试次</td><td>34 题 × 3 遍，共 102 次</td></tr>
+        <tr><td>通过</td><td>82 / 102（80.4%）</td></tr>
+        <tr><td>失败</td><td><mark class="hl-warn">20 次，涉及 11 道题</mark></td></tr>
+      </tbody>
+    </table>
+    <div class="step-line good">
+      <b>D14</b> 三遍漏掉同样 5 份数据集，优先排查。<br>
+      <b>D31</b> 的评分口径由人确认。
+    </div>
+  </section>
+
+  <!-- 2. D14 Inspect 原始评分 -->
+  <section class="ev-card" id="d14-score">
+    <div class="ev-meta">
+      <span>来源：Inspect · Sample D14 (Epoch 1) · dev_scorer</span>
+      <span class="ev-tag warn">Score: I（45 / 50）</span>
+    </div>
+    <div class="step-line"><b>原题：</b>有手腕摄像头、并且任务里出现抽屉（drawer）的数据集</div>
+    <pre>SCORER: dev_scorer   |   SCORE: I (Incorrect)
+EXPLANATION:
+<mark class="hl-warn">命中 45/50，多出 []，漏掉 5 份：</mark>
+  1. <mark class="hl-warn">LightwheelAI/Lightwheel-Tasks-Double-Piper</mark>
+  2. <mark class="hl-warn">LightwheelAI/Lightwheel-Tasks-G1-Controller</mark>
+  3. <mark class="hl-warn">LightwheelAI/Lightwheel-Tasks-G1-WBC</mark>
+  4. <mark class="hl-warn">LightwheelAI/Lightwheel-Tasks-X7S</mark>
+  5. <mark class="hl-warn">lerobot/robocasa_target_human_unified</mark>
+待确认里有 0 个漏掉的</pre>
+  </section>
+
+  <!-- 3. D14 轨迹首处出错 + FTS5 离线对照 -->
+  <section class="ev-card" id="d14-trace">
+    <div class="ev-meta">
+      <span>来源：D14 Epoch 1 轨迹（#e002 / #e008 / #e014）+ 离线 FTS5 脚本</span>
+      <span class="ev-tag warn">第一处出错：上游召回</span>
+    </div>
+    <div class="step-line good"><b>#e002 understand：</b><mark class="hl-ok">✓ 正确</mark> 拆出手腕摄像头 + drawer 任务条件</div>
+    <div class="step-line good"><b>#e008 scope_sql：</b><mark class="hl-ok">✓ 正确</mark> 漏掉的 5 份数据集全部在摄像头过滤范围内</div>
+    <div class="step-line bad"><b>#e014 prepare_judge：</b><mark class="hl-warn">✗ 传给模型的原文里没有 CloseDrawer 或 OpenDrawer</mark></div>
+    <pre>-- 离线剥离 FTS5 对照（porter unicode61）
+INSERT INTO tasks VALUES ('CloseDrawer'), ('Close Drawer');
+SELECT task FROM tasks WHERE tasks MATCH 'drawer';
+→ Close Drawer   <mark class="hl-ok">✓ 命中</mark>
+→ CloseDrawer    <mark class="hl-warn">✗ 0 命中（驼峰连写未拆词）</mark></pre>
+  </section>
+
+  <!-- 4. D14 6 行 Diff + TDD -->
+  <section class="ev-card" id="d14-diff">
+    <div class="ev-meta">
+      <span>来源：gap3-d14-implement/d14-camel-fix.diff &amp; test_d14_camel_fix.py</span>
+      <span class="ev-tag">6 行 Diff · TDD 0/5 → 5/5</span>
+    </div>
+    <pre>--- a/taskindex.py
++++ b/taskindex.py
++<mark class="hl-ok">def searchable(text: str) -&gt; str:</mark>
++<mark class="hl-ok">    return re.sub(r'([a-z0-9])([A-Z])', r'\1 \2', text)</mark>
+
+ # 建 FTS5 索引时用 searchable(text)，<mark class="hl-focus">保护原始 self.text[i] 不篡改</mark>
+-cur.execute("INSERT INTO tasks VALUES (?)", (raw_text,))
++<mark class="hl-ok">cur.execute("INSERT INTO tasks VALUES (?)", (searchable(raw_text),))</mark></pre>
+    <div class="step-line good">
+      <b>TDD 离线验证：</b>5 份漏掉的数据集以 <code>drawer</code> 检索 <mark class="hl-ok">改前 0/5 → 改后 5/5（PASS）</mark>，原有单测全部通过。
+    </div>
+  </section>
+
+  <!-- 问题 2：串行判断超时 -->
+  <section class="ev-card" id="recall-timeout">
+    <div class="ev-meta">
+      <span>来源：r5/direct-v1/TRIAL-2026-10-27.md（P0-1 实测记录）</span>
+      <span class="ev-tag warn">叠毛巾初版 · 300 秒超时</span>
+    </div>
+    <table>
+      <thead><tr><th>测试题</th><th>原始行为</th><th>实测结果</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>T1 · 叠毛巾数据集</td>
+          <td>检索 <code>towel</code> 得到 <mark class="hl-warn">10,265 条</mark>候选原文，每批 24 条依次判断</td>
+          <td><mark class="hl-warn">300 秒超时</mark>，仅判完 768 条，未返回名单</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="step-line">先把判断改为按数据集找证据，找到 1 条就停。一次重跑判断了 138 条原文，145 秒返回 45 份，找齐人工名单上的 43 份。选到命中量特别大的词时，判断仍可能耗尽调用预算。</div>
+  </section>
+
+  <!-- 问题 2：按命中量调整检索词的试验 -->
+  <section class="ev-card" id="recall-delword">
+    <div class="ev-meta">
+      <span>来源：TRIAL-2026-10-27.md 第 5–6 节 · T1，round-c</span>
+      <span class="ev-tag warn">按命中量删换词</span>
+    </div>
+    <div class="step-line bad">
+      <b>Codex 的建议：</b>候选太多时，先把每个检索词命中的原文数和覆盖的数据集数交给模型，让它在判断前调整一次。前两次叠毛巾复测用 <code>fold the towel</code> 一类短语替代了 <code>towel</code>，漏掉 11 份和 10 份人工确认的数据集。
+    </div>
+    <table>
+      <thead><tr><th>叠毛巾复测</th><th>命中人工名单</th><th>召回率</th><th>运行状态</th></tr></thead>
+      <tbody>
+        <tr><td>第 1 次</td><td>32 / 43</td><td>74.4%</td><td>返回 33 份</td></tr>
+        <tr><td>第 2 次</td><td>33 / 43</td><td>76.7%</td><td>返回 34 份</td></tr>
+        <tr><td>第 3 次</td><td>43 / 43</td><td>100%</td><td>结果含 44 份，整体标为未查清</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 问题 2：概念分组后的复测 -->
+  <section class="ev-card" id="recall-retest">
+    <div class="ev-meta">
+      <span>来源：TRIAL-2026-10-27.md 第 7 节 · T1a / T1b / T1c</span>
+      <span class="ev-tag">同题、同模型、300 秒时限</span>
+    </div>
+    <div class="step-line good">代码保留各概念组原词，模型只能补词。先判断同时命中动作和对象的原文。每个数据集找到 1 条合格证据即停。</div>
+    <table>
+      <thead><tr><th>叠毛巾复测</th><th>用时</th><th>判断原文</th><th>返回数据集</th><th>命中人工名单</th><th>明确符合占比</th></tr></thead>
+      <tbody>
+        <tr><td>第 1 次</td><td>138 秒</td><td>28 条</td><td>44 份</td><td>43 / 43</td><td>43 / 44（97.7%）</td></tr>
+        <tr><td>第 2 次</td><td>123 秒</td><td>27 条</td><td>45 份</td><td>43 / 43</td><td>43 / 45（95.6%）</td></tr>
+        <tr><td>第 3 次</td><td>96 秒</td><td>26 条</td><td>44 份</td><td>43 / 43</td><td>43 / 44（97.7%）</td></tr>
+      </tbody>
+    </table>
+    <div class="step-line">按 43 份人工确认的参考名单计算，三次召回率都是 100%。返回名单多出的 1–2 份在人工标注中属于边界项。明确符合占比只把确认符合的条目计入分子。</div>
+  </section>
+
+  <!-- 问题 3：第 4 轮复测 -->
+  <section class="ev-card" id="value-r4">
+    <div class="ev-meta">
+      <span>来源：2026-10-29T09-53-43.analysis.md（第 4 轮复测分析）</span>
+      <span class="ev-tag warn">新增错题与 HTTP 429</span>
+    </div>
+    <div class="step-line bad">
+      切词修复与全量身份档案一起测试，输入从 1 万增至 <mark class="hl-warn">2.6 万 / 4.9 万字符</mark>。
+    </div>
+    <table>
+      <thead><tr><th>题号</th><th>改前（第 3 轮）</th><th>改后（第 4 轮第 1 遍）</th><th>实际原因</th></tr></thead>
+      <tbody>
+        <tr><td>D14 抽屉</td><td>3/3 失败</td><td><mark class="hl-ok">✓ 通过</mark></td><td>驼峰切词生效</td></tr>
+        <tr><td>D35 宇数 / D37 智园</td><td>已通过</td><td><mark class="hl-warn">✗ 退步答错</mark></td><td><mark class="hl-focus">核查阶段把“有证据才算”误套到用户错字上</mark></td></tr>
+        <tr><td>第 2 遍 D12 起</td><td>正常跑完</td><td><mark class="hl-warn">✗ HTTP 429 中断</mark></td><td>输入增多触发限流，后续 <mark class="hl-warn">70 次运行作废</mark></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 问题 3：第 5 轮复测 -->
+  <section class="ev-card" id="value-r5">
+    <div class="ev-meta">
+      <span>来源：2026-11-01T07-58-08.analysis.md（第 5 轮同条件复测）</span>
+      <span class="ev-tag warn">按需补证据 · 同条件复测</span>
+    </div>
+    <table>
+      <thead><tr><th>版本（34 题 × 3 遍）</th><th>通过率</th><th>模型调用量</th><th>版本去留</th></tr></thead>
+      <tbody>
+        <tr><td>第 3 轮基线（10-29）</td><td><b>82 / 102（80.4%）</b></td><td>601 次</td><td>保留基准</td></tr>
+        <tr><td>第 5 轮（11-01）</td><td><mark class="hl-warn">78 / 102（76.5%）</mark></td><td><mark class="hl-warn">703 次</mark></td><td><mark class="hl-focus">撤回改动并记入台账</mark></td></tr>
+      </tbody>
+    </table>
+    <div class="step-line bad">
+      本轮未触发 429，模型调用多了 102 次，通过率下降 3.9 个百分点。
+    </div>
+  </section>
+
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const isEmbed = params.get('embed') === '1';
+  if (isEmbed) document.body.classList.add('embed-mode');
+  function showHash() {
+    const id = location.hash.replace(/^#/, '') || 'd14-analysis';
+    document.querySelectorAll('.ev-card').forEach(el => {
+      el.classList.toggle('active', el.id === id);
+    });
+    if (!isEmbed) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', showHash);
+  showHash();
+})();
+</script>
+</body>
+</html>

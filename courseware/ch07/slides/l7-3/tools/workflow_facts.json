@@ -1,0 +1,62 @@
+{
+  "source": "courseware/ch07/materials/dataset/data/lerobot.db",
+  "facts": {
+    "datasets_and_episodes": {
+      "sql": "select count(*), sum(total_episodes) from datasets",
+      "value": [
+        370,
+        5710628
+      ]
+    },
+    "towel_episodes": {
+      "sql": "select total_episodes from datasets where id = 'RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown'",
+      "value": [
+        387
+      ]
+    },
+    "so_all_spellings": {
+      "sql": "select count(*) from datasets d where robot_type in ('so100', 'so100_follower', 'so101_follower', 'so_follower', 'bi_so_follower') and fps = 30 and exists (select 1 from cameras c where c.dataset_id = d.id and c.camera like '%wrist%')",
+      "value": [
+        15
+      ]
+    },
+    "so_spellings": {
+      "sql": "select robot_type, count(*) from datasets d where robot_type in ('so100', 'so100_follower', 'so101_follower', 'so_follower', 'bi_so_follower') and fps = 30 and exists (select 1 from cameras c where c.dataset_id = d.id and c.camera like '%wrist%') group by 1 order by 2 desc",
+      "value": [
+        [
+          "so_follower",
+          5
+        ],
+        [
+          "so100",
+          4
+        ],
+        [
+          "so101_follower",
+          3
+        ],
+        [
+          "bi_so_follower",
+          2
+        ],
+        [
+          "so100_follower",
+          1
+        ]
+      ]
+    },
+    "so_literal": {
+      "sql": "select count(*) from datasets d where robot_type in ('so100', 'so101') and fps = 30 and exists (select 1 from cameras c where c.dataset_id = d.id and c.camera like '%wrist%')",
+      "value": [
+        4
+      ]
+    },
+    "droid_towel": {
+      "sql": "select (select total_episodes from datasets where id = 'jnogga/droid_success'), (select count(*) from tasks where dataset_id = 'jnogga/droid_success' and lower(task) like '%towel%')",
+      "value": [
+        53282,
+        5243
+      ]
+    }
+  }
+}

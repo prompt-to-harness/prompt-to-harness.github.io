@@ -12,6 +12,7 @@ courseware/ and starters/ are served to other machines, read-only: the repositor
 holds private and unpublished material, and editing / ping answer loopback clients only.
 """
 import argparse
+import importlib.util
 import ipaddress
 import json
 import socket
@@ -61,6 +62,8 @@ def write_scripts(path, scripts):
 
 
 def apply_edit(payload):
+    if payload.get('chapter7') is True:
+        return apply_ch07_edit(payload)
     page = (ROOT / payload['page'].lstrip('/')).resolve()
     lesson_dir = page.parent
     path = lesson_dir / 'script.json'
@@ -100,6 +103,56 @@ def apply_edit(payload):
         rebuild(lesson_dir)
         raise
     return {'source': str(path.relative_to(ROOT)), 'text': new}
+
+
+def apply_ch07_edit(payload):
+    spec = importlib.util.spec_from_file_location('ch07_narration', ROOT / 'tools/build-ch07-narration.py')
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    page, sources, _ = builder.make_data()
+    ref = payload['ref']
+    source = sources.get(ref)
+    if source is None:
+        raise EditError('找不到这段口播，请刷新讲述页')
+    if source.get('frozen'):
+        raise EditError('本节逐字稿已冻结')
+    if payload['old'] != source['text']:
+        raise EditConflict(source['text'])
+    if not isinstance(payload['new'], str):
+        raise EditError('口播内容必须是文本')
+    new = '\n'.join(line for line in payload['new'].splitlines() if line.strip()).strip()
+    if not new:
+        raise EditError('请为当前段保留口播文字')
+    path = ROOT / source['file']
+    original = path.read_text()
+    data = json.loads(original)
+    parent = data
+    for key in source['pointer'][:-1]:
+        parent = parent[key]
+    key = source['pointer'][-1]
+    if 'span' in source:
+        start, end = source['span']
+        parent[key] = parent[key][:start] + new + parent[key][end:]
+    else:
+        parent[key] = new
+    updated = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    next_page, next_sources, _ = builder.make_data({path: updated.encode('utf-8')})
+
+    def comparable(entries):
+        return {ident: {k: v for k, v in entry.items() if k not in {'mtime', 'span'}}
+                for ident, entry in entries.items()}
+
+    sources[ref]['text'] = new
+    if page != next_page or comparable(sources) != comparable(next_sources):
+        raise EditError('这次改动会改变讲述的画面或段落定位')
+    path.write_text(updated)
+    try:
+        builder.build()
+    except Exception:
+        path.write_text(original)
+        builder.build()
+        raise
+    return {'source': source['file'], 'text': new}
 
 
 def apply_screen_edit(lesson_dir, payload, old, new):
@@ -238,7 +291,9 @@ class Handler(SimpleHTTPRequestHandler):
         except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError) as error:
             return self.send_json(HTTPStatus.BAD_REQUEST, {'error': f'请求无效：{error!r}'})
         if self.path == EDIT_PATH:
-            where = f"讲述段 {payload['screen']}" if payload.get('screen') is not None else f'开场白第 {payload["intro"] + 1} 段' if payload.get('intro') is not None else f'{payload["scene"]} 第 {payload["step"] + 1} 步'
+            where = payload.get('ref')
+            if where is None:
+                where = f"讲述段 {payload['screen']}" if payload.get('screen') is not None else f'开场白第 {payload["intro"] + 1} 段' if payload.get('intro') is not None else f'{payload["scene"]} 第 {payload["step"] + 1} 步'
             print(f'edited {result["source"]} · {where}', flush=True)
         self.send_json(HTTPStatus.OK, result)
 

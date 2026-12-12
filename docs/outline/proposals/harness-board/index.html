@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>第 7 课 · 课程入口已迁移</title>
+<p><a id="course-entry" href="../../../../courseware/index.html#ch07-title">打开正式课程入口</a></p>
+<script>
+  const entries = {P1: 'P1-p01', P3: 'P3-ppreview', P4: 'P4-pbase', P5: 'P5-pharness'};
+  const section = entries[location.hash.slice(1)];
+  const target = new URL(document.querySelector('#course-entry').href);
+  if (section) {
+    const slide = new URL('ch07/index.html', target);
+    slide.search = location.search || '?mode=slides';
+    slide.hash = section;
+    location.replace(slide.href);
+  } else {
+    target.search = location.search;
+    location.replace(target.href);
+  }
+</script>
+</html>

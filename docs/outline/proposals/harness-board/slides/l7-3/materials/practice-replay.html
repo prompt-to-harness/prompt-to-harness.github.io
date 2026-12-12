@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>第 7 课 · 课程入口已迁移</title>
+<p><a id="course-entry" href="../../../../../../../courseware/ch07/slides/l7-3/materials/practice-replay.html">打开正式课程入口</a></p>
+<script>
+  const target = new URL(document.querySelector('#course-entry').href);
+  target.search = location.search;
+  if (location.hash) target.hash = location.hash;
+  location.replace(target.href);
+</script>
+</html>

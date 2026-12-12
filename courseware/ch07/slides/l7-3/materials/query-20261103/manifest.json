@@ -1,0 +1,32 @@
+{
+  "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+  "date": "2026-11-03",
+  "source_log": "2026-11-03T02-40-18-00-00_p3-query-probe_WSUivmEa8H2mgK7xokyCmh.eval",
+  "source_sha256": "e4a3af6a00d10ea705b520b6d04ac12ea6b8c2aaad186035b0e9c4cf4673c738",
+  "snapshots": {
+    "literal": {
+      "html": "01-literal.html",
+      "bytes": 8531,
+      "count": 5,
+      "source_file": "literal.json",
+      "source_file_sha256": "fae35596cda2fb85323f31d29f4fe67df14aec3d7a5efe7d51cb9952f96d8e92",
+      "html_sha256": "82602856f5d30ea9c9b36a65e08406f365b1b22c5cd0eebfa7f42deeb0c1bfdf"
+    },
+    "keywords": {
+      "html": "02-keywords.html",
+      "bytes": 17430,
+      "count": 5,
+      "source_file": "keywords.json",
+      "source_file_sha256": "ebc81f1a6b31971a590ee93af8c2cb254617002b37c35898a2972994bc4d85f6",
+      "html_sha256": "8716faae3a0667f2596d25f2f4034a1f453f05c9a8b8381bc55f5bdcfdb03122"
+    },
+    "catalog": {
+      "html": "03-catalog.html",
+      "bytes": 21525,
+      "count": 9,
+      "source_file": "catalog.json",
+      "source_file_sha256": "90e79e81a06613878329fd9d1607599cf432c9743a3421224f88125dba0ca3e0",
+      "html_sha256": "818df4b2597752c9b29f5fadf61d148fb3bcc424e1762d9a919d6c7f5605321e"
+    }
+  }
+}

@@ -1,0 +1,292 @@
+.workflow-acceptance {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+}
+
+/* 进入验收视角（镜 11–14）：隐藏 SPEC 浮窗与 2–10 镜的 SPEC 审查侧边白板，让干净的原始 Workflow 回到正中央 */
+.stage[data-view="acceptance"] .spec-window,
+body:has(.stage[data-view="acceptance"]) #specToggleBtn {
+  display: none;
+}
+.stage[data-view="acceptance"] :is(.stage-tree, .side-board, .side-wire) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.stage[data-view="acceptance"][data-acc-mode="unit"] .dimmed {
+  opacity: .34 !important;
+}
+.stage[data-view="acceptance"][data-acc-mode="live"] .dimmed {
+  opacity: .22 !important;
+}
+
+.acc-layer {
+  display: none;
+}
+.stage[data-view="acceptance"][data-acc-mode="unit"] .acc-unit-layer,
+.stage[data-view="acceptance"][data-acc-mode="live"] .acc-live-layer {
+  display: block;
+}
+
+/* 验收引出线 SVG 层 */
+.acc-routes-svg {
+  position: absolute;
+  left: -900px;
+  top: -600px;
+  width: 5400px;
+  height: 3200px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+  display: none;
+}
+.stage[data-view="acceptance"][data-acc-mode="live"] #accLiveRoutes {
+  display: block;
+}
+
+.acc-route-group {
+  display: none;
+}
+#accLiveRoutes[data-active-case="q1"] .acc-route-group[data-case="q1"],
+#accLiveRoutes[data-active-case="q2"] .acc-route-group[data-case="q2"],
+#accLiveRoutes[data-active-case="q3"] .acc-route-group[data-case="q3"] {
+  display: block;
+}
+
+.acc-track {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#p-rough);
+}
+.acc-track.is-teal { stroke: #0f8a7a; }
+.acc-track.is-violet { stroke: #6554be; }
+.acc-track.is-clay { stroke: #b45327; }
+
+.acc-live-ev-wire {
+  fill: none;
+  stroke: #5a6678;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#p-rough);
+  opacity: .8;
+}
+
+/* 通用手绘白板轻卡片 */
+.acc-card {
+  position: absolute;
+  padding: 11px 15px 13px;
+  border-radius: 15px 11px 16px 12px;
+  border: 1.8px dashed #c8c0b0;
+  background: rgba(255, 253, 247, .95);
+  box-shadow: 0 6px 18px rgba(23, 39, 58, .06);
+}
+.acc-card.is-teal { border-left: 4px solid #0f8a7a; }
+.acc-card.is-violet { border-left: 4px solid #6554be; }
+.acc-card.is-clay { border-left: 4px solid #b45327; }
+
+/* 第 11 镜：终端单测完整实证卡 */
+.acc-unit-evidence {
+  left: 52px;
+  top: 548px;
+  width: 1310px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px;
+  align-items: start;
+}
+.acc-unit-terminal {
+  position: relative;
+}
+.acc-unit-terminal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.acc-unit-notes {
+  align-self: center;
+}
+.acc-unit-notes h2 {
+  margin: 0 0 16px;
+  font: 24px var(--font-title);
+}
+.acc-unit-notes p {
+  margin: 12px 0 0;
+  padding: 6px 9px;
+  border-left: 3px solid var(--test-color);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.acc-unit-evidence [data-test="evidence"] { --test-color: #9b8ee8; }
+.acc-unit-evidence [data-test="budget"] { --test-color: #f2ad68; }
+.acc-unit-evidence [data-test="sandbox"] { --test-color: #73d6bc; }
+.acceptance-outline {
+  position: absolute;
+  left: 2%;
+  height: 6%;
+  border: 2px solid var(--test-color);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.acceptance-outline[data-test="budget"] {
+  top: 36.5%;
+  width: 73%;
+}
+.acceptance-outline[data-test="sandbox"] {
+  top: 49.6%;
+  width: 57%;
+}
+
+.acc-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.acc-card-head strong {
+  font-family: var(--font-title);
+  font-size: 17.5px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.acc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.acc-tag.is-teal { background: #e0f3ef; color: #0b6b5f; border: 1px solid #8ec9b2; }
+.acc-tag.is-violet { background: #edebfb; color: #4c3ea8; border: 1px solid #b5aee8; }
+.acc-tag.is-clay { background: #fce6dd; color: #9a3e17; border: 1px solid #e5a589; }
+
+/* 裁切后的真实实证图片条 */
+.acc-crop-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.acc-crop {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid #d4cec0;
+  background: #f9faf7;
+}
+.acc-crop img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+/* 第 12–14 镜：顶部说明条 */
+.acc-live-banner {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 12px 10px 13px 10px;
+  border: 1.6px dashed #c8c0b0;
+  background: rgba(255, 253, 247, .94);
+  white-space: nowrap;
+}
+.acc-live-banner strong {
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* 第 12–14 镜：左侧三道典型提问卡（始终三题同框，当前题高亮，另两题淡化） */
+.acc-query-card {
+  position: absolute;
+  width: 325px;
+  text-align: left;
+  padding: 11px 14px 12px;
+  border-radius: 14px 11px 15px 12px;
+  border: 2px solid #c8c0b0;
+  border-left-width: 5px;
+  background: rgba(255, 253, 247, .96);
+  box-shadow: 0 5px 14px rgba(23, 39, 58, .06);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: opacity .25s ease, transform .2s ease, box-shadow .2s ease;
+}
+.acc-query-card:hover {
+  transform: translateX(3px);
+}
+.acc-query-card.is-teal { border-color: #8ec9b2; border-left-color: #0f8a7a; }
+.acc-query-card.is-violet { border-color: #b5aee8; border-left-color: #6554be; }
+.acc-query-card.is-clay { border-color: #e5a589; border-left-color: #b45327; }
+
+.acc-live-layer[data-active-case="q1"] .acc-query-card:not([data-track="q1"]),
+.acc-live-layer[data-active-case="q2"] .acc-query-card:not([data-track="q2"]),
+.acc-live-layer[data-active-case="q3"] .acc-query-card:not([data-track="q3"]) {
+  opacity: .34;
+}
+.acc-live-layer[data-active-case="q1"] .acc-query-card[data-track="q1"],
+.acc-live-layer[data-active-case="q2"] .acc-query-card[data-track="q2"],
+.acc-live-layer[data-active-case="q3"] .acc-query-card[data-track="q3"] {
+  opacity: 1;
+  box-shadow: 0 10px 24px rgba(23, 39, 58, .12);
+}
+
+.acc-q-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+.acc-q-num {
+  font-family: var(--font-title);
+  font-size: 17px;
+  line-height: 1;
+}
+.is-teal .acc-q-num { color: #0b6b5f; }
+.is-violet .acc-q-num { color: #4c3ea8; }
+.is-clay .acc-q-num { color: #9a3e17; }
+
+.acc-q-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.is-teal .acc-q-badge { background: #e0f3ef; color: #0b6b5f; }
+.is-violet .acc-q-badge { background: #edebfb; color: #4c3ea8; }
+.is-clay .acc-q-badge { background: #fce6dd; color: #9a3e17; }
+
+.acc-q-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.acc-q-route {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* 每道题专属的实证与结果层：仅显示当前镜对应的那一道题 */
+.acc-case-detail {
+  display: none;
+}
+.acc-live-layer[data-active-case="q1"] .acc-case-detail[data-case="q1"],
+.acc-live-layer[data-active-case="q2"] .acc-case-detail[data-case="q2"],
+.acc-live-layer[data-active-case="q3"] .acc-case-detail[data-case="q3"] {
+  display: block;
+}

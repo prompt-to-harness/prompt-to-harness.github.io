@@ -1,0 +1,525 @@
+{
+  "links": {
+    "evaluation-set": {
+      "label": "完整评测集（34 题）",
+      "href": "materials/evaluation.html"
+    },
+    "evaluation-set-overview": {
+      "label": "完整评测集原文（看具体案例）",
+      "href": "materials/evaluation.html#overview"
+    },
+    "ranking-sql": {
+      "label": "同一快照 SQL 核对",
+      "href": "materials/ranking.html#overview"
+    },
+    "operation-requests": {
+      "label": "操作请求",
+      "href": "materials/requests.html"
+    },
+    "d14-log-overview": {
+      "label": "D14 真实日志总览（#overview）",
+      "href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#overview"
+    },
+    "batch-report-c": {
+      "label": "第 3 轮整批报告（#C）",
+      "href": "../../replays/case-audit-20261102/recording-html/evaluation.html#C"
+    },
+    "batch-analysis": {
+      "label": "Codex 对话实录 · 只读分析（20 次 / 11 题）",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis"
+    },
+    "inspect-r3-samples": {
+      "label": "Inspect 整批样本页（SAMPLES）",
+      "href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json"
+    },
+    "inspect-r3-d14-scoring": {
+      "label": "Inspect D14 评分页（SCORING）",
+      "href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/scoring"
+    },
+    "inspect-r3-d14-transcript": {
+      "label": "Inspect D14 轨迹页（TRANSCRIPT）",
+      "href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=Gs2FWtKCTZd5nmueYW7by7"
+    },
+    "d14-understood": {
+      "label": "D14 #e002 理解输出",
+      "href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e002"
+    },
+    "d14-camera-filter": {
+      "label": "D14 #e008 摄像头范围过滤",
+      "href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e008"
+    },
+    "d14-task-input": {
+      "label": "D14 #e014 模型收到的任务原文",
+      "href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e014"
+    },
+    "fts5-drawer": {
+      "label": "Codex 对话实录 · D14 FTS5 离线对照",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check"
+    },
+    "d14-diag-compare": {
+      "label": "Codex 对话实录 · D14 三次记录比对",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-compare"
+    },
+    "d14-diag-locate": {
+      "label": "Codex 对话实录 · D14 沿轨迹找第一处出错",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-locate"
+    },
+    "d14-diag-local-check": {
+      "label": "Codex 对话实录 · D14 FTS5 离线对照",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check"
+    },
+    "d14-diff": {
+      "label": "Codex 对话实录 · D14 TDD 与 6 行 Diff",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-fix"
+    },
+    "eval-build-replay": {
+      "label": "34 题评测集构建完整对话实录",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s-eval-build"
+    },
+    "codex-replay-smoke": {
+      "label": "Codex 对话实录 · 2 题冒烟接入",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s0-smoke"
+    },
+    "codex-replay-baseline": {
+      "label": "Codex 对话实录 · 34 题 × 3 遍基线",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s1-baseline"
+    },
+    "d14-tdd": {
+      "label": "D14 TDD 离线测试",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/viewer.html#test"
+    },
+    "stage-smoke-test": {
+      "label": "单阶段快测实录",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/index.html#/tasks/2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.json"
+    },
+    "iteration-setup": {
+      "label": "11月3日实录 · 起点、SPEC与接入核验",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-setup"
+    },
+    "iteration-baseline-request": {
+      "label": "11月3日实际接入请求（历史）",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#s0-baseline.v2"
+    },
+    "iteration-eval-request": {
+      "label": "11月3日实际评测请求（每题3次）",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#s1-evaluate"
+    },
+    "iteration-gaps": {
+      "label": "完整迭代实录 · 已绑定与待补",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-gaps"
+    },
+    "inspect-docs": {
+      "label": "Inspect AI · 官方文档",
+      "href": "https://inspect.aisi.org.uk/"
+    },
+    "promptfoo-docs": {
+      "label": "Promptfoo · 官方文档",
+      "href": "https://www.promptfoo.dev/docs/getting-started/"
+    },
+    "langsmith-eval-docs": {
+      "label": "LangSmith · 官方文档",
+      "href": "https://docs.langchain.com/langsmith/evaluation-quickstart"
+    },
+    "braintrust-eval": {
+      "label": "Braintrust · What is an eval?",
+      "href": "https://www.braintrust.dev/foundations/what-is-an-eval"
+    },
+    "hamel-field-guide": {
+      "label": "Hamel · A Field Guide to Rapidly Improving AI Products",
+      "href": "https://hamel.dev/blog/posts/field-guide/"
+    },
+    "inspect-r3-d14-understand": {
+      "label": "Inspect D14 轨迹 · understand 理解输出",
+      "href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=YptmKMPivzBfNcMFm8w3Z2"
+    },
+    "inspect-r3-d14-scope": {
+      "label": "Inspect D14 轨迹 · scope_sql 摄像头范围",
+      "href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=FYKxUMUKNKDbriFQs8BNum"
+    },
+    "batch-analysis-overview": {
+      "label": "Codex 对话实录 · 双口径计数",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-overview"
+    },
+    "batch-analysis-priority": {
+      "label": "Codex 对话实录 · 优先调查建议",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-priority"
+    },
+    "d14-implementation-result": {
+      "label": "Codex 对话实录 · D14 最小改动结果",
+      "href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-result"
+    },
+    "evalset-d01": {
+      "label": "评测集原文 · D01 基础排名",
+      "href": "materials/evaluation.html#D01-raw"
+    },
+    "evalset-d22": {
+      "label": "评测集原文 · D22 多步查询",
+      "href": "materials/evaluation.html#D22-raw"
+    },
+    "evalset-d09": {
+      "label": "评测集原文 · D09 机器人别名",
+      "href": "materials/evaluation.html#D09-raw"
+    },
+    "evalset-d14": {
+      "label": "评测集原文 · D14 摄像头和任务条件",
+      "href": "materials/evaluation.html#D14-raw"
+    },
+    "evalset-d35": {
+      "label": "评测集原文 · D35 用户常见错字",
+      "href": "materials/evaluation.html#D35-raw"
+    },
+    "evalset-d32": {
+      "label": "评测集原文 · D32 超出检索范围",
+      "href": "materials/evaluation.html#D32-raw"
+    },
+    "evalset-d33": {
+      "label": "评测集原文 · D33 只能回答部分问题",
+      "href": "materials/evaluation.html#D33-raw"
+    },
+    "evalset-d34": {
+      "label": "评测集原文 · D34 推荐标准",
+      "href": "materials/evaluation.html#D34-raw"
+    },
+    "iteration-smoke-report": {
+      "label": "Inspect 历史运行 · 两题冒烟报告",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json"
+    },
+    "iteration-baseline-report": {
+      "label": "Inspect 历史运行 · 完整基线报告",
+      "href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.json"
+    },
+    "workflow-iter-overview": {
+      "label": "7.3 Workflow 迭代画布 · 全景",
+      "href": "materials/workflow-iteration-canvas.html?shot=overview"
+    },
+    "workflow-iter-d14": {
+      "label": "7.3 Workflow 迭代画布 · 问题 1：D14 漏召回",
+      "href": "materials/workflow-iteration-canvas.html?shot=d14-index"
+    },
+    "workflow-iter-d14-analysis": {
+      "label": "7.3 Workflow 迭代画布 · D14 排查与修复",
+      "href": "materials/workflow-iteration-canvas.html?shot=d14-analysis"
+    },
+    "workflow-iter-recall": {
+      "label": "7.3 Workflow 迭代画布 · 叠毛巾检索的迭代",
+      "href": "materials/workflow-iteration-canvas.html?shot=recall-arch"
+    }
+  },
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "ref": "evaluation-set",
+      "previous_href": "materials/evaluation.html#D01-raw",
+      "new_href": "materials/evaluation.html",
+      "reason": "完整评测集沿用逐字稿的整页地址。材料页默认显示 D01，并可切换浏览全部 34 题。"
+    },
+    {
+      "date": "2026-12-09",
+      "ref": "ranking-sql",
+      "previous_href": "materials/ranking.html",
+      "new_href": "materials/ranking.html#overview",
+      "reason": "合并 PPT 中重复的 SQL 核对入口。PPT 和逐字稿均从同页的核对说明开始。"
+    },
+    {
+      "date": "2026-12-09",
+      "ref": "batch-analysis",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/viewer.html#analysis",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis",
+      "reason": "改用类 Codex 对话回放页呈现真实 Prompt、只读核数脚本、分析报告及一键跳转 Inspect 日志。"
+    },
+    {
+      "date": "2026-12-09",
+      "ref": "d14-diff",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/viewer.html#diff",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-fix",
+      "reason": "改用类 Codex 对话回放页呈现 D14 修改 Prompt、6 行 Diff、TDD 验证及 Inspect 跳转入口。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "inspect-r3-samples",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
+      "reason": "原生 Inspect 静态页面改读同一完整日志的 JSON 导出，以适配本地服务的读取方式。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "inspect-r3-d14-scoring",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval/samples/sample/D14/1/scoring",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/scoring",
+      "reason": "原生 Inspect 静态页面改读同一完整日志的 JSON 导出，以适配本地服务的读取方式。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "inspect-r3-d14-transcript",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval/samples/sample/D14/1/transcript?event=Gs2FWtKCTZd5nmueYW7by7",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=Gs2FWtKCTZd5nmueYW7by7",
+      "reason": "原生 Inspect 静态页面改读同一完整日志的 JSON 导出，以适配本地服务的读取方式。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "iteration-smoke-report",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/smoke/index.html",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json",
+      "reason": "从自制摘要切换到同次原生 Inspect 样本页，可展开 D01 和 D33 的评分与轨迹。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "iteration-baseline-report",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/baseline/index.html",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.json",
+      "reason": "完整基线同样打开原生 Inspect，可查看 34 题各三次的全部样本。"
+    },
+    {
+      "date": "2026-12-10",
+      "ref": "stage-smoke-test",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/viewer.html#stage1",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/index.html#/tasks/2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.json",
+      "reason": "单阶段快测的逐字稿与 PPT 都跳到同次原生 Inspect 样本页。"
+    },
+    {
+      "date": "2026-12-11",
+      "ref": "iteration-smoke-report",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json",
+      "reason": "按讲师指定，PPT panalysis 页的 SAMPLES 主按钮打开两题冒烟样本。第 3 轮整批样本继续供逐字稿交叉核对，并可从该页的材料列表打开。"
+    },
+    {
+      "date": "2026-12-11",
+      "ref": "fts5-drawer",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-history-method-20261103/recording/index.html#drawer_fts_analysis",
+      "new_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check",
+      "reason": "按讲师要求移除第三方总结 HTML 入口，将 D14 三步诊断原始 Codex 对话统一汇总进 codex-replay.html 并在原文内高亮标记重点。"
+    },
+    {
+      "date": "2026-12-11",
+      "ref": "workflow-iter-overview",
+      "previous_href": "",
+      "new_href": "materials/workflow-iteration-canvas.html?shot=overview",
+      "reason": "新增 7.3.4 Workflow 迭代画布，展示 D14 索引、检索词与超时、按需补证据复测三个案例。"
+    },
+    {
+      "date": "2026-12-11",
+      "ref": "workflow-iter-d14-analysis",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-overview",
+      "new_href": "materials/workflow-iteration-canvas.html?shot=d14-analysis",
+      "reason": "7.3.4 的 D14 排查在画布内依次展示评测分析、评分、轨迹与分词、代码与测试。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "workflow-iter-value",
+      "previous_href": "materials/workflow-iteration-canvas.html?shot=value-revert",
+      "new_href": "",
+      "reason": "按讲师决定移除问题 3（补身份信息后通过率下降），7.3.4 聚焦 D14 漏查与叠毛巾两个案例后直接进入 7.3.5 总结。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-log-overview",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#overview",
+      "new_href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#overview",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "batch-report-c",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/evaluation.html#C",
+      "new_href": "../../replays/case-audit-20261102/recording-html/evaluation.html#C",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "batch-analysis",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "inspect-r3-samples",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
+      "new_href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/tasks/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "inspect-r3-d14-scoring",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/scoring",
+      "new_href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/scoring",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "inspect-r3-d14-transcript",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=Gs2FWtKCTZd5nmueYW7by7",
+      "new_href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=Gs2FWtKCTZd5nmueYW7by7",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-understood",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e002",
+      "new_href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e002",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-camera-filter",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e008",
+      "new_href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e008",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-task-input",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e014",
+      "new_href": "../../replays/case-audit-20261102/recording-html/2026-10-29T07-09-53-00-00_D14_epoch_1.html#e014",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "fts5-drawer",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-diag-compare",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-compare",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-compare",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-diag-locate",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-locate",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-locate",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-diag-local-check",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2b-d14-local-check",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-diff",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-fix",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-fix",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "eval-build-replay",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s-eval-build",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s-eval-build",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "codex-replay-smoke",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s0-smoke",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s0-smoke",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "codex-replay-baseline",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s1-baseline",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s1-baseline",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-tdd",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/viewer.html#test",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/viewer.html#test",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "stage-smoke-test",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/index.html#/tasks/2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.json",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/index.html#/tasks/2026-12-06T08-35-38-00-00_r5-stage1-understand-5q_VouH4nur5CoAQAbp3BhDBZ.json",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-setup",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-setup",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-setup",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-baseline-request",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/index.html#s0-baseline.v2",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#s0-baseline.v2",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-eval-request",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/index.html#s1-evaluate",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#s1-evaluate",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-gaps",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-gaps",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/index.html#bindings-gaps",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "inspect-r3-d14-understand",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=YptmKMPivzBfNcMFm8w3Z2",
+      "new_href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=YptmKMPivzBfNcMFm8w3Z2",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "inspect-r3-d14-scope",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=FYKxUMUKNKDbriFQs8BNum",
+      "new_href": "../../replays/case-audit-20261102/inspect-view-20261029/index.html#/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json/samples/sample/D14/1/transcript?event=FYKxUMUKNKDbriFQs8BNum",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "batch-analysis-overview",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-overview",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-overview",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "batch-analysis-priority",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-priority",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s2-analysis-priority",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "d14-implementation-result",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-result",
+      "new_href": "../../replays/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html#s3-d14-result",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-smoke-report",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    },
+    {
+      "date": "2026-12-12",
+      "ref": "iteration-baseline-report",
+      "previous_href": "../../../../../../ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.json",
+      "new_href": "../../replays/l7-dryrun/p4-iteration-20261103/recording/inspect/index.html#/tasks/2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.json",
+      "reason": "云端检出使用随课件交付的回放。沿用原轮次、样本、事件和画面定位。"
+    }
+  ]
+}

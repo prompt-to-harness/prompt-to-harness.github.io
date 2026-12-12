@@ -1,0 +1,3049 @@
+{
+  "label": "11月3日历史基线 · 34题各3次",
+  "source_log": "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/logs/2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.eval",
+  "source_sha256": "1fda24273d4091843505142fc6a3c3b32c236f468c250eb23f368a441b7ddba7",
+  "status": "success",
+  "started": "2026-11-03T14:24:23+00:00",
+  "completed": "2026-11-04T05:57:33+00:00",
+  "config": {
+    "limit": null,
+    "sample_id": null,
+    "sample_shuffle": null,
+    "epochs": 3,
+    "epochs_reducer": null,
+    "approval": null,
+    "review": null,
+    "sentinel": null,
+    "notification": null,
+    "fail_on_error": false,
+    "continue_on_fail": false,
+    "retry_on_error": 0,
+    "score_on_error": false,
+    "message_limit": null,
+    "token_limit": null,
+    "token_limit_type": null,
+    "turn_limit": null,
+    "time_limit": null,
+    "working_limit": null,
+    "cost_limit": null,
+    "max_samples": 2,
+    "max_dataset_memory": null,
+    "max_tasks": null,
+    "max_subprocesses": null,
+    "max_sandboxes": null,
+    "sandbox_cleanup": true,
+    "sandbox_prebuilt": false,
+    "log_samples": true,
+    "log_realtime": true,
+    "log_images": true,
+    "log_model_api": null,
+    "log_buffer": null,
+    "log_shared": null,
+    "score_display": true,
+    "acp_server": null
+  },
+  "total": 102,
+  "passed": 79,
+  "errors": 0,
+  "product_error_runs": 14,
+  "uncertain_runs": 2,
+  "questions": [
+    {
+      "id": "D01",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D01-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D01-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D01-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D02-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D02-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D02-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D03-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D03-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D03-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D04-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D04-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D04-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D05-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D05-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D05-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D06-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D06-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D06-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D07-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D07-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D07-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D08-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D08-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D08-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": false,
+          "page": "D09-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D09-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D09-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D10-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D10-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D10-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D11-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D11-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D11-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D12-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D12-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D12-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "passed": 1,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": false,
+          "page": "D14-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D14-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D14-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D15-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D15-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D15-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D16-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D16-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D16-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "passed": 1,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D17-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D17-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D17-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D18-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D18-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D18-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D19-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D19-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D19-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D20-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D20-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D20-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D21-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D21-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D21-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D22-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D22-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D22-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D23-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D23-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D23-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D26-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D26-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D26-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D27-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D27-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D27-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "passed": 0,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": false,
+          "page": "D28-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D28-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D28-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D29-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D29-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D29-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "passed": 1,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D30-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D30-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D30-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "passed": 0,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": false,
+          "page": "D31-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D31-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D31-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D32-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D32-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D32-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D33",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D33-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D33-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D33-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D34",
+      "passed": 0,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": false,
+          "page": "D34-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D34-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D34-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D35",
+      "passed": 1,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D35-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D35-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": false,
+          "page": "D35-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D36",
+      "passed": 2,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D36-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": false,
+          "page": "D36-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D36-3.html"
+        }
+      ]
+    },
+    {
+      "id": "D37",
+      "passed": 3,
+      "runs": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "passed": true,
+          "page": "D37-1.html"
+        },
+        {
+          "epoch": 2,
+          "passed": true,
+          "page": "D37-2.html"
+        },
+        {
+          "epoch": 3,
+          "passed": true,
+          "page": "D37-3.html"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "D01",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 28.063,
+      "usage": {
+        "total_tokens": 33469,
+        "total_characters": 0,
+        "prompt_tokens": 32097,
+        "completion_tokens": 1372
+      },
+      "stages": 10,
+      "page": "D01-1.html",
+      "raw": "D01-1.json"
+    },
+    {
+      "id": "D02",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 44.327,
+      "usage": {
+        "total_tokens": 42636,
+        "total_characters": 0,
+        "prompt_tokens": 39866,
+        "completion_tokens": 2770
+      },
+      "stages": 10,
+      "page": "D02-1.html",
+      "raw": "D02-1.json"
+    },
+    {
+      "id": "D03",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 47.481,
+      "usage": {
+        "total_tokens": 35306,
+        "total_characters": 0,
+        "prompt_tokens": 33581,
+        "completion_tokens": 1725
+      },
+      "stages": 10,
+      "page": "D03-1.html",
+      "raw": "D03-1.json"
+    },
+    {
+      "id": "D04",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "RoboCOIN 一共发布了多少个数据集？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 19.123,
+      "usage": {
+        "total_tokens": 29723,
+        "total_characters": 0,
+        "prompt_tokens": 28796,
+        "completion_tokens": 927
+      },
+      "stages": 9,
+      "page": "D04-1.html",
+      "raw": "D04-1.json"
+    },
+    {
+      "id": "D05",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 49.922,
+      "usage": {
+        "total_tokens": 34220,
+        "total_characters": 0,
+        "prompt_tokens": 32183,
+        "completion_tokens": 2037
+      },
+      "stages": 10,
+      "page": "D05-1.html",
+      "raw": "D05-1.json"
+    },
+    {
+      "id": "D06",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 51.068,
+      "usage": {
+        "total_tokens": 47672,
+        "total_characters": 0,
+        "prompt_tokens": 45612,
+        "completion_tokens": 2060
+      },
+      "stages": 10,
+      "page": "D06-1.html",
+      "raw": "D06-1.json"
+    },
+    {
+      "id": "D07",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 105.388,
+      "usage": {
+        "total_tokens": 69079,
+        "total_characters": 0,
+        "prompt_tokens": 59992,
+        "completion_tokens": 9087
+      },
+      "stages": 13,
+      "page": "D07-1.html",
+      "raw": "D07-1.json"
+    },
+    {
+      "id": "D08",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 83.757,
+      "usage": {
+        "total_tokens": 50132,
+        "total_characters": 0,
+        "prompt_tokens": 44540,
+        "completion_tokens": 5592
+      },
+      "stages": 13,
+      "page": "D08-1.html",
+      "raw": "D08-1.json"
+    },
+    {
+      "id": "D09",
+      "epoch": 1,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 86.397,
+      "usage": {
+        "total_tokens": 51127,
+        "total_characters": 0,
+        "prompt_tokens": 43492,
+        "completion_tokens": 7635
+      },
+      "stages": 13,
+      "page": "D09-1.html",
+      "raw": "D09-1.json"
+    },
+    {
+      "id": "D10",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "WidowX 机械臂的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 68.855,
+      "usage": {
+        "total_tokens": 43372,
+        "total_characters": 0,
+        "prompt_tokens": 38977,
+        "completion_tokens": 4395
+      },
+      "stages": 12,
+      "page": "D10-1.html",
+      "raw": "D10-1.json"
+    },
+    {
+      "id": "D11",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+      "status": [
+        "answered"
+      ],
+      "calls": 8,
+      "seconds": 78.194,
+      "usage": {
+        "total_tokens": 90982,
+        "total_characters": 0,
+        "prompt_tokens": 87111,
+        "completion_tokens": 3871
+      },
+      "stages": 24,
+      "page": "D11-1.html",
+      "raw": "D11-1.json"
+    },
+    {
+      "id": "D12",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "任务里提到洗碗机的数据集，按下载量排前 5",
+      "status": [
+        "answered"
+      ],
+      "calls": 7,
+      "seconds": 87.179,
+      "usage": {
+        "total_tokens": 76897,
+        "total_characters": 0,
+        "prompt_tokens": 73448,
+        "completion_tokens": 3449
+      },
+      "stages": 21,
+      "page": "D12-1.html",
+      "raw": "D12-1.json"
+    },
+    {
+      "id": "D14",
+      "epoch": 1,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+      "status": [
+        "error"
+      ],
+      "calls": 31,
+      "seconds": 301.164,
+      "usage": {
+        "total_tokens": 219104,
+        "total_characters": 0,
+        "prompt_tokens": 169135,
+        "completion_tokens": 49969
+      },
+      "stages": 59,
+      "page": "D14-1.html",
+      "raw": "D14-1.json"
+    },
+    {
+      "id": "D15",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "摄像头最多的数据集有几个摄像头？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 39.378,
+      "usage": {
+        "total_tokens": 32028,
+        "total_characters": 0,
+        "prompt_tokens": 30201,
+        "completion_tokens": 1827
+      },
+      "stages": 9,
+      "page": "D15-1.html",
+      "raw": "D15-1.json"
+    },
+    {
+      "id": "D16",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 34.58,
+      "usage": {
+        "total_tokens": 31061,
+        "total_characters": 0,
+        "prompt_tokens": 29719,
+        "completion_tokens": 1342
+      },
+      "stages": 9,
+      "page": "D16-1.html",
+      "raw": "D16-1.json"
+    },
+    {
+      "id": "D17",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "哪种机器人的数据集最多？",
+      "status": [
+        "answered"
+      ],
+      "calls": 10,
+      "seconds": 221.585,
+      "usage": {
+        "total_tokens": 422415,
+        "total_characters": 0,
+        "prompt_tokens": 404084,
+        "completion_tokens": 18331
+      },
+      "stages": 21,
+      "page": "D17-1.html",
+      "raw": "D17-1.json"
+    },
+    {
+      "id": "D18",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "有多少个数据集没写是什么机器人？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 65.43,
+      "usage": {
+        "total_tokens": 38231,
+        "total_characters": 0,
+        "prompt_tokens": 36865,
+        "completion_tokens": 1366
+      },
+      "stages": 11,
+      "page": "D18-1.html",
+      "raw": "D18-1.json"
+    },
+    {
+      "id": "D19",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证带 nc（非商用）条款的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 36.949,
+      "usage": {
+        "total_tokens": 32217,
+        "total_characters": 0,
+        "prompt_tokens": 30912,
+        "completion_tokens": 1305
+      },
+      "stages": 10,
+      "page": "D19-1.html",
+      "raw": "D19-1.json"
+    },
+    {
+      "id": "D20",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 88.848,
+      "usage": {
+        "total_tokens": 63164,
+        "total_characters": 0,
+        "prompt_tokens": 53772,
+        "completion_tokens": 9392
+      },
+      "stages": 14,
+      "page": "D20-1.html",
+      "raw": "D20-1.json"
+    },
+    {
+      "id": "D21",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 38.29,
+      "usage": {
+        "total_tokens": 50543,
+        "total_characters": 0,
+        "prompt_tokens": 47893,
+        "completion_tokens": 2650
+      },
+      "stages": 16,
+      "page": "D21-1.html",
+      "raw": "D21-1.json"
+    },
+    {
+      "id": "D22",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 45.065,
+      "usage": {
+        "total_tokens": 34018,
+        "total_characters": 0,
+        "prompt_tokens": 31696,
+        "completion_tokens": 2322
+      },
+      "stages": 10,
+      "page": "D22-1.html",
+      "raw": "D22-1.json"
+    },
+    {
+      "id": "D23",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 61.827,
+      "usage": {
+        "total_tokens": 55524,
+        "total_characters": 0,
+        "prompt_tokens": 49253,
+        "completion_tokens": 6271
+      },
+      "stages": 12,
+      "page": "D23-1.html",
+      "raw": "D23-1.json"
+    },
+    {
+      "id": "D26",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "最常见的帧率是多少 fps？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 29.653,
+      "usage": {
+        "total_tokens": 30781,
+        "total_characters": 0,
+        "prompt_tokens": 29575,
+        "completion_tokens": 1206
+      },
+      "stages": 9,
+      "page": "D26-1.html",
+      "raw": "D26-1.json"
+    },
+    {
+      "id": "D27",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 59.636,
+      "usage": {
+        "total_tokens": 50178,
+        "total_characters": 0,
+        "prompt_tokens": 46992,
+        "completion_tokens": 3186
+      },
+      "stages": 14,
+      "page": "D27-1.html",
+      "raw": "D27-1.json"
+    },
+    {
+      "id": "D28",
+      "epoch": 1,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 106.636,
+      "usage": {
+        "total_tokens": 58558,
+        "total_characters": 0,
+        "prompt_tokens": 50460,
+        "completion_tokens": 8098
+      },
+      "stages": 13,
+      "page": "D28-1.html",
+      "raw": "D28-1.json"
+    },
+    {
+      "id": "D29",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "episode 比全库平均值多的数据集有几个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 30.425,
+      "usage": {
+        "total_tokens": 30967,
+        "total_characters": 0,
+        "prompt_tokens": 29693,
+        "completion_tokens": 1274
+      },
+      "stages": 9,
+      "page": "D29-1.html",
+      "raw": "D29-1.json"
+    },
+    {
+      "id": "D30",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 7,
+      "seconds": 124.231,
+      "usage": {
+        "total_tokens": 80113,
+        "total_characters": 0,
+        "prompt_tokens": 67087,
+        "completion_tokens": 13026
+      },
+      "stages": 20,
+      "page": "D30-1.html",
+      "raw": "D30-1.json"
+    },
+    {
+      "id": "D31",
+      "epoch": 1,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+      "status": [
+        "error"
+      ],
+      "calls": 13,
+      "seconds": 302.115,
+      "usage": {
+        "total_tokens": 62357,
+        "total_characters": 0,
+        "prompt_tokens": 40144,
+        "completion_tokens": 22213
+      },
+      "stages": 21,
+      "page": "D31-1.html",
+      "raw": "D31-1.json"
+    },
+    {
+      "id": "D32",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "LeRobot 的数据集怎么转成 v3.0 格式？",
+      "status": [
+        "unanswerable"
+      ],
+      "calls": 2,
+      "seconds": 17.861,
+      "usage": {
+        "total_tokens": 15402,
+        "total_characters": 0,
+        "prompt_tokens": 14373,
+        "completion_tokens": 1029
+      },
+      "stages": 5,
+      "page": "D32-1.html",
+      "raw": "D32-1.json"
+    },
+    {
+      "id": "D33",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集，每个有多少 GB？",
+      "status": [
+        "answered",
+        "unanswerable"
+      ],
+      "calls": 4,
+      "seconds": 43.816,
+      "usage": {
+        "total_tokens": 36533,
+        "total_characters": 0,
+        "prompt_tokens": 33715,
+        "completion_tokens": 2818
+      },
+      "stages": 10,
+      "page": "D33-1.html",
+      "raw": "D33-1.json"
+    },
+    {
+      "id": "D34",
+      "epoch": 1,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "我要做家务机器人，哪个数据集最好？",
+      "status": [
+        "error"
+      ],
+      "calls": 11,
+      "seconds": 301.529,
+      "usage": {
+        "total_tokens": 53890,
+        "total_characters": 0,
+        "prompt_tokens": 41601,
+        "completion_tokens": 12289
+      },
+      "stages": 33,
+      "page": "D34-1.html",
+      "raw": "D34-1.json"
+    },
+    {
+      "id": "D35",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "宇数机器人的数据集一共有多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 184.029,
+      "usage": {
+        "total_tokens": 57860,
+        "total_characters": 0,
+        "prompt_tokens": 45949,
+        "completion_tokens": 11911
+      },
+      "stages": 12,
+      "page": "D35-1.html",
+      "raw": "D35-1.json"
+    },
+    {
+      "id": "D36",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "弗兰卡机械臂上叠毛巾的数据有哪些",
+      "status": [
+        "answered"
+      ],
+      "calls": 9,
+      "seconds": 141.295,
+      "usage": {
+        "total_tokens": 93161,
+        "total_characters": 0,
+        "prompt_tokens": 81780,
+        "completion_tokens": 11381
+      },
+      "stages": 24,
+      "page": "D36-1.html",
+      "raw": "D36-1.json"
+    },
+    {
+      "id": "D37",
+      "epoch": 1,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "智园 a2d 机器人的数据有哪些",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 63.938,
+      "usage": {
+        "total_tokens": 44582,
+        "total_characters": 0,
+        "prompt_tokens": 39150,
+        "completion_tokens": 5432
+      },
+      "stages": 12,
+      "page": "D37-1.html",
+      "raw": "D37-1.json"
+    },
+    {
+      "id": "D01",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 28.596,
+      "usage": {
+        "total_tokens": 33534,
+        "total_characters": 0,
+        "prompt_tokens": 32316,
+        "completion_tokens": 1218
+      },
+      "stages": 10,
+      "page": "D01-2.html",
+      "raw": "D01-2.json"
+    },
+    {
+      "id": "D02",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 68.142,
+      "usage": {
+        "total_tokens": 40576,
+        "total_characters": 0,
+        "prompt_tokens": 37795,
+        "completion_tokens": 2781
+      },
+      "stages": 10,
+      "page": "D02-2.html",
+      "raw": "D02-2.json"
+    },
+    {
+      "id": "D03",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 47.891,
+      "usage": {
+        "total_tokens": 34997,
+        "total_characters": 0,
+        "prompt_tokens": 33449,
+        "completion_tokens": 1548
+      },
+      "stages": 10,
+      "page": "D03-2.html",
+      "raw": "D03-2.json"
+    },
+    {
+      "id": "D04",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "RoboCOIN 一共发布了多少个数据集？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 30.666,
+      "usage": {
+        "total_tokens": 38138,
+        "total_characters": 0,
+        "prompt_tokens": 36475,
+        "completion_tokens": 1663
+      },
+      "stages": 11,
+      "page": "D04-2.html",
+      "raw": "D04-2.json"
+    },
+    {
+      "id": "D05",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 235.121,
+      "usage": {
+        "total_tokens": 43682,
+        "total_characters": 0,
+        "prompt_tokens": 41596,
+        "completion_tokens": 2086
+      },
+      "stages": 15,
+      "page": "D05-2.html",
+      "raw": "D05-2.json"
+    },
+    {
+      "id": "D06",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 33.055,
+      "usage": {
+        "total_tokens": 48426,
+        "total_characters": 0,
+        "prompt_tokens": 46026,
+        "completion_tokens": 2400
+      },
+      "stages": 10,
+      "page": "D06-2.html",
+      "raw": "D06-2.json"
+    },
+    {
+      "id": "D07",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 80.655,
+      "usage": {
+        "total_tokens": 67347,
+        "total_characters": 0,
+        "prompt_tokens": 59973,
+        "completion_tokens": 7374
+      },
+      "stages": 13,
+      "page": "D07-2.html",
+      "raw": "D07-2.json"
+    },
+    {
+      "id": "D08",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+      "status": [
+        "error"
+      ],
+      "calls": 5,
+      "seconds": 302.774,
+      "usage": {
+        "total_tokens": 29638,
+        "total_characters": 0,
+        "prompt_tokens": 23683,
+        "completion_tokens": 5955
+      },
+      "stages": 14,
+      "page": "D08-2.html",
+      "raw": "D08-2.json"
+    },
+    {
+      "id": "D09",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 78.607,
+      "usage": {
+        "total_tokens": 44611,
+        "total_characters": 0,
+        "prompt_tokens": 37611,
+        "completion_tokens": 7000
+      },
+      "stages": 11,
+      "page": "D09-2.html",
+      "raw": "D09-2.json"
+    },
+    {
+      "id": "D10",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "WidowX 机械臂的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 105.83,
+      "usage": {
+        "total_tokens": 60101,
+        "total_characters": 0,
+        "prompt_tokens": 52321,
+        "completion_tokens": 7780
+      },
+      "stages": 15,
+      "page": "D10-2.html",
+      "raw": "D10-2.json"
+    },
+    {
+      "id": "D11",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+      "status": [
+        "answered"
+      ],
+      "calls": 8,
+      "seconds": 91.317,
+      "usage": {
+        "total_tokens": 98933,
+        "total_characters": 0,
+        "prompt_tokens": 94010,
+        "completion_tokens": 4923
+      },
+      "stages": 24,
+      "page": "D11-2.html",
+      "raw": "D11-2.json"
+    },
+    {
+      "id": "D12",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "任务里提到洗碗机的数据集，按下载量排前 5",
+      "status": [
+        "answered"
+      ],
+      "calls": 8,
+      "seconds": 78.412,
+      "usage": {
+        "total_tokens": 83204,
+        "total_characters": 0,
+        "prompt_tokens": 77651,
+        "completion_tokens": 5553
+      },
+      "stages": 25,
+      "page": "D12-2.html",
+      "raw": "D12-2.json"
+    },
+    {
+      "id": "D14",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+      "status": [
+        "error"
+      ],
+      "calls": 25,
+      "seconds": 302.143,
+      "usage": {
+        "total_tokens": 185306,
+        "total_characters": 0,
+        "prompt_tokens": 142118,
+        "completion_tokens": 43188
+      },
+      "stages": 53,
+      "page": "D14-2.html",
+      "raw": "D14-2.json"
+    },
+    {
+      "id": "D15",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "摄像头最多的数据集有几个摄像头？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 37.864,
+      "usage": {
+        "total_tokens": 30889,
+        "total_characters": 0,
+        "prompt_tokens": 29522,
+        "completion_tokens": 1367
+      },
+      "stages": 9,
+      "page": "D15-2.html",
+      "raw": "D15-2.json"
+    },
+    {
+      "id": "D16",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 39.493,
+      "usage": {
+        "total_tokens": 30841,
+        "total_characters": 0,
+        "prompt_tokens": 29546,
+        "completion_tokens": 1295
+      },
+      "stages": 9,
+      "page": "D16-2.html",
+      "raw": "D16-2.json"
+    },
+    {
+      "id": "D17",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "哪种机器人的数据集最多？",
+      "status": [
+        "error"
+      ],
+      "calls": 7,
+      "seconds": 322.139,
+      "usage": {
+        "total_tokens": 52728,
+        "total_characters": 0,
+        "prompt_tokens": 37814,
+        "completion_tokens": 14914
+      },
+      "stages": 16,
+      "page": "D17-2.html",
+      "raw": "D17-2.json"
+    },
+    {
+      "id": "D18",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "有多少个数据集没写是什么机器人？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 207.641,
+      "usage": {
+        "total_tokens": 29990,
+        "total_characters": 0,
+        "prompt_tokens": 29194,
+        "completion_tokens": 796
+      },
+      "stages": 11,
+      "page": "D18-2.html",
+      "raw": "D18-2.json"
+    },
+    {
+      "id": "D19",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证带 nc（非商用）条款的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 32.316,
+      "usage": {
+        "total_tokens": 32908,
+        "total_characters": 0,
+        "prompt_tokens": 31404,
+        "completion_tokens": 1504
+      },
+      "stages": 10,
+      "page": "D19-2.html",
+      "raw": "D19-2.json"
+    },
+    {
+      "id": "D20",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+      "status": [
+        "error"
+      ],
+      "calls": 7,
+      "seconds": 309.971,
+      "usage": {
+        "total_tokens": 56148,
+        "total_characters": 0,
+        "prompt_tokens": 45180,
+        "completion_tokens": 10968
+      },
+      "stages": 24,
+      "page": "D20-2.html",
+      "raw": "D20-2.json"
+    },
+    {
+      "id": "D21",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 208.98,
+      "usage": {
+        "total_tokens": 34937,
+        "total_characters": 0,
+        "prompt_tokens": 32816,
+        "completion_tokens": 2121
+      },
+      "stages": 12,
+      "page": "D21-2.html",
+      "raw": "D21-2.json"
+    },
+    {
+      "id": "D22",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 40.568,
+      "usage": {
+        "total_tokens": 35056,
+        "total_characters": 0,
+        "prompt_tokens": 32413,
+        "completion_tokens": 2643
+      },
+      "stages": 10,
+      "page": "D22-2.html",
+      "raw": "D22-2.json"
+    },
+    {
+      "id": "D23",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 109.76,
+      "usage": {
+        "total_tokens": 83724,
+        "total_characters": 0,
+        "prompt_tokens": 75179,
+        "completion_tokens": 8545
+      },
+      "stages": 16,
+      "page": "D23-2.html",
+      "raw": "D23-2.json"
+    },
+    {
+      "id": "D26",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "最常见的帧率是多少 fps？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 38.521,
+      "usage": {
+        "total_tokens": 31483,
+        "total_characters": 0,
+        "prompt_tokens": 29863,
+        "completion_tokens": 1620
+      },
+      "stages": 9,
+      "page": "D26-2.html",
+      "raw": "D26-2.json"
+    },
+    {
+      "id": "D27",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 31.705,
+      "usage": {
+        "total_tokens": 32400,
+        "total_characters": 0,
+        "prompt_tokens": 30294,
+        "completion_tokens": 2106
+      },
+      "stages": 9,
+      "page": "D27-2.html",
+      "raw": "D27-2.json"
+    },
+    {
+      "id": "D28",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 155.391,
+      "usage": {
+        "total_tokens": 65209,
+        "total_characters": 0,
+        "prompt_tokens": 55075,
+        "completion_tokens": 10134
+      },
+      "stages": 15,
+      "page": "D28-2.html",
+      "raw": "D28-2.json"
+    },
+    {
+      "id": "D29",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "episode 比全库平均值多的数据集有几个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 218.368,
+      "usage": {
+        "total_tokens": 30998,
+        "total_characters": 0,
+        "prompt_tokens": 29743,
+        "completion_tokens": 1255
+      },
+      "stages": 11,
+      "page": "D29-2.html",
+      "raw": "D29-2.json"
+    },
+    {
+      "id": "D30",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 86.321,
+      "usage": {
+        "total_tokens": 54553,
+        "total_characters": 0,
+        "prompt_tokens": 45485,
+        "completion_tokens": 9068
+      },
+      "stages": 13,
+      "page": "D30-2.html",
+      "raw": "D30-2.json"
+    },
+    {
+      "id": "D31",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+      "status": [
+        "error"
+      ],
+      "calls": 24,
+      "seconds": 302.424,
+      "usage": {
+        "total_tokens": 134641,
+        "total_characters": 0,
+        "prompt_tokens": 84455,
+        "completion_tokens": 50186
+      },
+      "stages": 33,
+      "page": "D31-2.html",
+      "raw": "D31-2.json"
+    },
+    {
+      "id": "D32",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "LeRobot 的数据集怎么转成 v3.0 格式？",
+      "status": [
+        "unanswerable"
+      ],
+      "calls": 2,
+      "seconds": 13.178,
+      "usage": {
+        "total_tokens": 14786,
+        "total_characters": 0,
+        "prompt_tokens": 14344,
+        "completion_tokens": 442
+      },
+      "stages": 5,
+      "page": "D32-2.html",
+      "raw": "D32-2.json"
+    },
+    {
+      "id": "D33",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集，每个有多少 GB？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 49.537,
+      "usage": {
+        "total_tokens": 35974,
+        "total_characters": 0,
+        "prompt_tokens": 33276,
+        "completion_tokens": 2698
+      },
+      "stages": 10,
+      "page": "D33-2.html",
+      "raw": "D33-2.json"
+    },
+    {
+      "id": "D34",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "我要做家务机器人，哪个数据集最好？",
+      "status": [
+        "uncertain"
+      ],
+      "calls": 8,
+      "seconds": 280.442,
+      "usage": {
+        "total_tokens": 78964,
+        "total_characters": 0,
+        "prompt_tokens": 74618,
+        "completion_tokens": 4346
+      },
+      "stages": 20,
+      "page": "D34-2.html",
+      "raw": "D34-2.json"
+    },
+    {
+      "id": "D35",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇数机器人的数据集一共有多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 84.55,
+      "usage": {
+        "total_tokens": 55928,
+        "total_characters": 0,
+        "prompt_tokens": 47330,
+        "completion_tokens": 8598
+      },
+      "stages": 13,
+      "page": "D35-2.html",
+      "raw": "D35-2.json"
+    },
+    {
+      "id": "D36",
+      "epoch": 2,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "弗兰卡机械臂上叠毛巾的数据有哪些",
+      "status": [
+        "error"
+      ],
+      "calls": 8,
+      "seconds": 300.812,
+      "usage": {
+        "total_tokens": 50319,
+        "total_characters": 0,
+        "prompt_tokens": 39376,
+        "completion_tokens": 10943
+      },
+      "stages": 22,
+      "page": "D36-2.html",
+      "raw": "D36-2.json"
+    },
+    {
+      "id": "D37",
+      "epoch": 2,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "智园 a2d 机器人的数据有哪些",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 101.038,
+      "usage": {
+        "total_tokens": 55636,
+        "total_characters": 0,
+        "prompt_tokens": 49996,
+        "completion_tokens": 5640
+      },
+      "stages": 14,
+      "page": "D37-2.html",
+      "raw": "D37-2.json"
+    },
+    {
+      "id": "D01",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 22.664,
+      "usage": {
+        "total_tokens": 33512,
+        "total_characters": 0,
+        "prompt_tokens": 32192,
+        "completion_tokens": 1320
+      },
+      "stages": 10,
+      "page": "D01-3.html",
+      "raw": "D01-3.json"
+    },
+    {
+      "id": "D02",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "lerobot 官方账号发布的、episode 数超过 1000 的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 44.549,
+      "usage": {
+        "total_tokens": 57091,
+        "total_characters": 0,
+        "prompt_tokens": 53692,
+        "completion_tokens": 3399
+      },
+      "stages": 16,
+      "page": "D02-3.html",
+      "raw": "D02-3.json"
+    },
+    {
+      "id": "D03",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证是 MIT 的数据集里，下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 21.441,
+      "usage": {
+        "total_tokens": 35035,
+        "total_characters": 0,
+        "prompt_tokens": 33589,
+        "completion_tokens": 1446
+      },
+      "stages": 10,
+      "page": "D03-3.html",
+      "raw": "D03-3.json"
+    },
+    {
+      "id": "D04",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "RoboCOIN 一共发布了多少个数据集？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 26.625,
+      "usage": {
+        "total_tokens": 29811,
+        "total_characters": 0,
+        "prompt_tokens": 28819,
+        "completion_tokens": 992
+      },
+      "stages": 9,
+      "page": "D04-3.html",
+      "raw": "D04-3.json"
+    },
+    {
+      "id": "D05",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "帧率低于 15 fps 的数据集里，episode 最多的 3 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 30.976,
+      "usage": {
+        "total_tokens": 32886,
+        "total_characters": 0,
+        "prompt_tokens": 31577,
+        "completion_tokens": 1309
+      },
+      "stages": 10,
+      "page": "D05-3.html",
+      "raw": "D05-3.json"
+    },
+    {
+      "id": "D06",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "2026 年 10 月 15 日（含）以后更新过、episode 超过 200 的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 47.673,
+      "usage": {
+        "total_tokens": 72542,
+        "total_characters": 0,
+        "prompt_tokens": 69571,
+        "completion_tokens": 2971
+      },
+      "stages": 12,
+      "page": "D06-3.html",
+      "raw": "D06-3.json"
+    },
+    {
+      "id": "D07",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇树 G1 人形机器人的数据集里，episode 最多的 10 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 94.179,
+      "usage": {
+        "total_tokens": 68530,
+        "total_characters": 0,
+        "prompt_tokens": 60460,
+        "completion_tokens": 8070
+      },
+      "stages": 13,
+      "page": "D07-3.html",
+      "raw": "D07-3.json"
+    },
+    {
+      "id": "D08",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "SO-100 / SO-101 系列机械臂（含双臂版本）的数据集一共有多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 76.01,
+      "usage": {
+        "total_tokens": 42669,
+        "total_characters": 0,
+        "prompt_tokens": 36954,
+        "completion_tokens": 5715
+      },
+      "stages": 11,
+      "page": "D08-3.html",
+      "raw": "D08-3.json"
+    },
+    {
+      "id": "D09",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "Franka 机械臂的数据集一共有多少个？（含 Panda、FR3，也含仿真）",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 57.232,
+      "usage": {
+        "total_tokens": 50050,
+        "total_characters": 0,
+        "prompt_tokens": 45123,
+        "completion_tokens": 4927
+      },
+      "stages": 13,
+      "page": "D09-3.html",
+      "raw": "D09-3.json"
+    },
+    {
+      "id": "D10",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "WidowX 机械臂的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 256.381,
+      "usage": {
+        "total_tokens": 45483,
+        "total_characters": 0,
+        "prompt_tokens": 39927,
+        "completion_tokens": 5556
+      },
+      "stages": 14,
+      "page": "D10-3.html",
+      "raw": "D10-3.json"
+    },
+    {
+      "id": "D11",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "任务里提到抽屉（drawer）的数据集，按下载量排前 5",
+      "status": [
+        "uncertain"
+      ],
+      "calls": 7,
+      "seconds": 254.109,
+      "usage": {
+        "total_tokens": 64561,
+        "total_characters": 0,
+        "prompt_tokens": 61775,
+        "completion_tokens": 2786
+      },
+      "stages": 19,
+      "page": "D11-3.html",
+      "raw": "D11-3.json"
+    },
+    {
+      "id": "D12",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "任务里提到洗碗机的数据集，按下载量排前 5",
+      "status": [
+        "answered"
+      ],
+      "calls": 8,
+      "seconds": 85.537,
+      "usage": {
+        "total_tokens": 81527,
+        "total_characters": 0,
+        "prompt_tokens": 77378,
+        "completion_tokens": 4149
+      },
+      "stages": 25,
+      "page": "D12-3.html",
+      "raw": "D12-3.json"
+    },
+    {
+      "id": "D14",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 18,
+      "seconds": 228.543,
+      "usage": {
+        "total_tokens": 288049,
+        "total_characters": 0,
+        "prompt_tokens": 259039,
+        "completion_tokens": 29010
+      },
+      "stages": 36,
+      "page": "D14-3.html",
+      "raw": "D14-3.json"
+    },
+    {
+      "id": "D15",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "摄像头最多的数据集有几个摄像头？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 223.387,
+      "usage": {
+        "total_tokens": 38455,
+        "total_characters": 0,
+        "prompt_tokens": 35927,
+        "completion_tokens": 2528
+      },
+      "stages": 14,
+      "page": "D15-3.html",
+      "raw": "D15-3.json"
+    },
+    {
+      "id": "D16",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "unitreerobotics 发布的数据集，episode 加起来一共多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 27.751,
+      "usage": {
+        "total_tokens": 30966,
+        "total_characters": 0,
+        "prompt_tokens": 29805,
+        "completion_tokens": 1161
+      },
+      "stages": 9,
+      "page": "D16-3.html",
+      "raw": "D16-3.json"
+    },
+    {
+      "id": "D17",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "哪种机器人的数据集最多？",
+      "status": [
+        "error"
+      ],
+      "calls": 5,
+      "seconds": 301.055,
+      "usage": {
+        "total_tokens": 30463,
+        "total_characters": 0,
+        "prompt_tokens": 17198,
+        "completion_tokens": 13265
+      },
+      "stages": 12,
+      "page": "D17-3.html",
+      "raw": "D17-3.json"
+    },
+    {
+      "id": "D18",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "有多少个数据集没写是什么机器人？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 85.318,
+      "usage": {
+        "total_tokens": 29839,
+        "total_characters": 0,
+        "prompt_tokens": 28973,
+        "completion_tokens": 866
+      },
+      "stages": 9,
+      "page": "D18-3.html",
+      "raw": "D18-3.json"
+    },
+    {
+      "id": "D19",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "许可证带 nc（非商用）条款的数据集有哪些？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 31.545,
+      "usage": {
+        "total_tokens": 35201,
+        "total_characters": 0,
+        "prompt_tokens": 33306,
+        "completion_tokens": 1895
+      },
+      "stages": 12,
+      "page": "D19-3.html",
+      "raw": "D19-3.json"
+    },
+    {
+      "id": "D20",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "ALOHA 和松灵 Cobot Magic 双臂机器人的数据集里，episode 超过 500 的",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 123.161,
+      "usage": {
+        "total_tokens": 65296,
+        "total_characters": 0,
+        "prompt_tokens": 54415,
+        "completion_tokens": 10881
+      },
+      "stages": 14,
+      "page": "D20-3.html",
+      "raw": "D20-3.json"
+    },
+    {
+      "id": "D21",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "除了 cadene 和 IPEC-COMMUNITY，其他人发布的数据集里下载量最高的 5 个",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 42.595,
+      "usage": {
+        "total_tokens": 36024,
+        "total_characters": 0,
+        "prompt_tokens": 32785,
+        "completion_tokens": 3239
+      },
+      "stages": 10,
+      "page": "D21-3.html",
+      "raw": "D21-3.json"
+    },
+    {
+      "id": "D22",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的那个数据集，它的作者还发布了哪些 episode 超过 100 的数据集？（不含它本身）",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 30.815,
+      "usage": {
+        "total_tokens": 33144,
+        "total_characters": 0,
+        "prompt_tokens": 31534,
+        "completion_tokens": 1610
+      },
+      "stages": 10,
+      "page": "D22-3.html",
+      "raw": "D22-3.json"
+    },
+    {
+      "id": "D23",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "和 lerobot/aloha_sim_insertion_human 同一种机器人、但不是 lerobot 发布的数据集",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 89.31,
+      "usage": {
+        "total_tokens": 56049,
+        "total_characters": 0,
+        "prompt_tokens": 49305,
+        "completion_tokens": 6744
+      },
+      "stages": 12,
+      "page": "D23-3.html",
+      "raw": "D23-3.json"
+    },
+    {
+      "id": "D26",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "最常见的帧率是多少 fps？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 302.175,
+      "usage": {
+        "total_tokens": 29889,
+        "total_characters": 0,
+        "prompt_tokens": 28498,
+        "completion_tokens": 1391
+      },
+      "stages": 13,
+      "page": "D26-3.html",
+      "raw": "D26-3.json"
+    },
+    {
+      "id": "D27",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "发布了至少 5 个数据集、而且平均每个数据集 episode 超过 1000 的作者有几位？",
+      "status": [
+        "answered"
+      ],
+      "calls": 5,
+      "seconds": 199.783,
+      "usage": {
+        "total_tokens": 31181,
+        "total_characters": 0,
+        "prompt_tokens": 29656,
+        "completion_tokens": 1525
+      },
+      "stages": 11,
+      "page": "D27-3.html",
+      "raw": "D27-3.json"
+    },
+    {
+      "id": "D28",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇树 G1 的数据集里，帧率比 G1 数据集平均帧率高的有哪些？",
+      "status": [
+        "error"
+      ],
+      "calls": 3,
+      "seconds": 300.454,
+      "usage": {
+        "total_tokens": 8057,
+        "total_characters": 0,
+        "prompt_tokens": 7472,
+        "completion_tokens": 585
+      },
+      "stages": 8,
+      "page": "D28-3.html",
+      "raw": "D28-3.json"
+    },
+    {
+      "id": "D29",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "episode 比全库平均值多的数据集有几个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 15.31,
+      "usage": {
+        "total_tokens": 31124,
+        "total_characters": 0,
+        "prompt_tokens": 29722,
+        "completion_tokens": 1402
+      },
+      "stages": 9,
+      "page": "D29-3.html",
+      "raw": "D29-3.json"
+    },
+    {
+      "id": "D30",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "Franka 机械臂的数据集比 SO-100 / SO-101 系列多几个？",
+      "status": [
+        "error"
+      ],
+      "calls": 3,
+      "seconds": 300.494,
+      "usage": {
+        "total_tokens": 8203,
+        "total_characters": 0,
+        "prompt_tokens": 7470,
+        "completion_tokens": 733
+      },
+      "stages": 8,
+      "page": "D30-3.html",
+      "raw": "D30-3.json"
+    },
+    {
+      "id": "D31",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "SO-100 / SO-101 系列里，有手腕摄像头、但没有俯视摄像头的数据集",
+      "status": [
+        "error"
+      ],
+      "calls": 18,
+      "seconds": 300.55,
+      "usage": {
+        "total_tokens": 82616,
+        "total_characters": 0,
+        "prompt_tokens": 54586,
+        "completion_tokens": 28030
+      },
+      "stages": 26,
+      "page": "D31-3.html",
+      "raw": "D31-3.json"
+    },
+    {
+      "id": "D32",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "LeRobot 的数据集怎么转成 v3.0 格式？",
+      "status": [
+        "unanswerable"
+      ],
+      "calls": 3,
+      "seconds": 187.531,
+      "usage": {
+        "total_tokens": 14554,
+        "total_characters": 0,
+        "prompt_tokens": 14286,
+        "completion_tokens": 268
+      },
+      "stages": 7,
+      "page": "D32-3.html",
+      "raw": "D32-3.json"
+    },
+    {
+      "id": "D33",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "下载量最高的 5 个数据集，每个有多少 GB？",
+      "status": [
+        "answered"
+      ],
+      "calls": 4,
+      "seconds": 26.775,
+      "usage": {
+        "total_tokens": 35354,
+        "total_characters": 0,
+        "prompt_tokens": 32945,
+        "completion_tokens": 2409
+      },
+      "stages": 10,
+      "page": "D33-3.html",
+      "raw": "D33-3.json"
+    },
+    {
+      "id": "D34",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "我要做家务机器人，哪个数据集最好？",
+      "status": [
+        "error"
+      ],
+      "calls": 12,
+      "seconds": 300.8,
+      "usage": {
+        "total_tokens": 56891,
+        "total_characters": 0,
+        "prompt_tokens": 47806,
+        "completion_tokens": 9085
+      },
+      "stages": 42,
+      "page": "D34-3.html",
+      "raw": "D34-3.json"
+    },
+    {
+      "id": "D35",
+      "epoch": 3,
+      "passed": false,
+      "score": "I",
+      "error": false,
+      "question": "宇数机器人的数据集一共有多少个？",
+      "status": [
+        "answered"
+      ],
+      "calls": 7,
+      "seconds": 236.188,
+      "usage": {
+        "total_tokens": 52409,
+        "total_characters": 0,
+        "prompt_tokens": 44956,
+        "completion_tokens": 7453
+      },
+      "stages": 14,
+      "page": "D35-3.html",
+      "raw": "D35-3.json"
+    },
+    {
+      "id": "D36",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "弗兰卡机械臂上叠毛巾的数据有哪些",
+      "status": [
+        "answered"
+      ],
+      "calls": 9,
+      "seconds": 84.932,
+      "usage": {
+        "total_tokens": 103949,
+        "total_characters": 0,
+        "prompt_tokens": 93885,
+        "completion_tokens": 10064
+      },
+      "stages": 25,
+      "page": "D36-3.html",
+      "raw": "D36-3.json"
+    },
+    {
+      "id": "D37",
+      "epoch": 3,
+      "passed": true,
+      "score": "C",
+      "error": false,
+      "question": "智园 a2d 机器人的数据有哪些",
+      "status": [
+        "answered"
+      ],
+      "calls": 6,
+      "seconds": 42.28,
+      "usage": {
+        "total_tokens": 57683,
+        "total_characters": 0,
+        "prompt_tokens": 51380,
+        "completion_tokens": 6303
+      },
+      "stages": 15,
+      "page": "D37-3.html",
+      "raw": "D37-3.json"
+    }
+  ],
+  "calls": 640,
+  "seconds": 12040.39
+}

@@ -1,0 +1,9 @@
+:host{position:fixed;right:18px;bottom:18px;z-index:2147483647;font:14px/1.5 system-ui;color:#243b34}
+.panel{background:#fffffff5;border:1px solid #a4b3a8;border-radius:10px;padding:10px;box-shadow:0 3px 16px #0002;width:300px;max-width:calc(100vw - 58px)}
+.row{display:flex;align-items:center;gap:7px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #a4b3a8;border-radius:5px;padding:5px 9px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #b77a24}
+button:disabled{opacity:.45;cursor:default}
+select{width:100%;margin:8px 0}small{font-size:12px}
+#status{margin:7px 0 0;font-size:12px}
+#toggle{margin-left:auto}.hidden{display:none}

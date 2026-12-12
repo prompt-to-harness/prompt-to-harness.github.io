@@ -20,3 +20,9 @@
 - 软件工程 0.5：`docs/software-engineering/software-engineering-thread.md` 是原则文档，`software-engineering-problem-pool.md` 是候选池；试点卡片不是正式课次。
 - 每节 PPT 对应口播以该节目录下的 `courseware/**/script.json` 为准（按页面 id 存每页口播数组）；`lesson.js` 里的 `script` 是由它生成的，不要只改生成物。改口播可直接在支持编辑的讲述页里逐句改（运行 `sh tools/edit-courseware.sh` 起本地服务打开），或编辑 `script.json` 后运行 `courseware/tools/rebuild-lesson.py`。3.3 非 PPT 讲述稿以 `screen-plan.js` 为源，公共编辑器按 `screen/part` 坐标写回，不另存口播副本。
 - 视觉参考以 `demos/visual-system/` 和 `docs/production/visual-design-system.md` 为准。
+
+## 第 7 课的源文件与入口
+
+从[正式课程目录](../../courseware/index.html#ch07-title)进入第 7 课。第 7 课在 `courseware/ch07/` 维护一份全课 PPT 和一份全课逐字稿，目录及各节入口都使用这份 PPT 的画面定位。[第 7 课说明](../../courseware/ch07/README.md)提供本地预览和构建命令，[源文件索引](../../courseware/ch07/lesson-sources.json)登记各节稿源、素材和深链。
+
+章级设计在[第 7 课讨论稿](../outline/ch07-discussion.md)维护。修改画面或材料时先更新对应节的源文件，再重建章级 PPT 和逐字稿。历史回放保留当时的数据及评测结果，学员从[数据准备说明](../../courseware/ch07/materials/dataset/README.md)构建练习库。

@@ -1,0 +1,38 @@
+{
+  "2026-11-03T14-24-23-00-00_lerobot-eval-local_hPYkyHL7GiEETZpszoWZr6.json": {
+    "eval_id": "nVxkqCAnjAJ9Da9zdoCoEM",
+    "run_id": "2cLwUu9nCCccGHYNpEXEss",
+    "task": "lerobot_eval_local",
+    "task_id": "hPYkyHL7GiEETZpszoWZr6",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "none/none",
+    "started_at": "2026-11-03T14:24:23+00:00",
+    "completed_at": "2026-11-04T05:57:33+00:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 0.7745098039215685,
+      "params": {}
+    }
+  },
+  "2026-11-03T14-16-36-00-00_lerobot-eval-local_5RYQNVb5WQL9cBtbMrp2ap.json": {
+    "eval_id": "jfbqutA6hm8GxKKTyYz4bM",
+    "run_id": "XLvtXvuW8tyjEAQW3hnQzx",
+    "task": "lerobot_eval_local",
+    "task_id": "5RYQNVb5WQL9cBtbMrp2ap",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "none/none",
+    "started_at": "2026-11-03T14:16:36+00:00",
+    "completed_at": "2026-11-03T14:17:24+00:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 1.0,
+      "params": {}
+    }
+  }
+}

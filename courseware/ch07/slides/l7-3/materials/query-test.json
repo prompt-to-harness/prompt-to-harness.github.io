@@ -1,0 +1,144 @@
+{
+  "source_log": "2026-11-03T02-40-18-00-00_p3-query-probe_WSUivmEa8H2mgK7xokyCmh.eval",
+  "source_sha256": "e4a3af6a00d10ea705b520b6d04ac12ea6b8c2aaad186035b0e9c4cf4673c738",
+  "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+  "model": "MiniMax-M3.1-Flash-Preview",
+  "date": "2026-11-03",
+  "samples": {
+    "literal": {
+      "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+      "keyword": "so_follower",
+      "sql": "SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id",
+      "rows": [
+        {
+          "id": "BlackWhite123/fold_cloth",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "kmg0620/so101_bomb_pick_place_v1",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "ukachyuthan/imitation_learning_v2",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        }
+      ],
+      "count": 5,
+      "status": "completed"
+    },
+    "keywords": {
+      "scope": "机器人型号准备局部测试；fps=30、摄像头名含 wrist 固定",
+      "status": "completed",
+      "model_output": {
+        "robot_types": [
+          "so_follower",
+          "so_follower_arm"
+        ],
+        "reason": "问题指定的是 so_follower 系列，查询 robot_type 时应覆盖其基础型号 so_follower 及常见的手臂版本 so_follower_arm；手腕摄像头和 30 fps 属于其他筛选条件，不构成机器人型号。"
+      },
+      "sql": "SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN ('so_follower','so_follower_arm') AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id",
+      "rows": [
+        {
+          "id": "BlackWhite123/fold_cloth",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "kmg0620/so101_bomb_pick_place_v1",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "ukachyuthan/imitation_learning_v2",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        }
+      ],
+      "count": 5
+    },
+    "catalog": {
+      "scope": "机器人型号准备局部测试；fps=30、摄像头名含 wrist 固定",
+      "status": "completed",
+      "model_output": {
+        "robot_types": [
+          "so_follower",
+          "so100_follower",
+          "so101_follower"
+        ],
+        "reason": "问题要求 so_follower 系列；从库内真实候选中可确认该系列的相关原始写法包括 so_follower、so100_follower 和 so101_follower。"
+      },
+      "sql": "SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN ('so_follower','so100_follower','so101_follower') AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id",
+      "rows": [
+        {
+          "id": "BlackWhite123/fold_cloth",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "LightwheelAI/leisaac-pick-orange",
+          "robot_type": "so101_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "LightwheelAI/leisaac-pick-orange-mimic-v0",
+          "robot_type": "so101_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "jccj/test_multiview_3d_reconstruction",
+          "robot_type": "so100_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "kmg0620/so101_bomb_pick_place_v1",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "ukachyuthan/imitation_learning_v2",
+          "robot_type": "so_follower",
+          "fps": 30.0
+        },
+        {
+          "id": "youliangtan/so101-table-cleanup",
+          "robot_type": "so101_follower",
+          "fps": 30.0
+        }
+      ],
+      "count": 9
+    }
+  }
+}

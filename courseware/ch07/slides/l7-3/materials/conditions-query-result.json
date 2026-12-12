@@ -1,0 +1,38 @@
+{
+  "sql": "SELECT count(*) AS dataset_count FROM (SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id);\nSELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type='so_follower' AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE '%wrist%') ORDER BY d.id;\n",
+  "sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+  "results": [
+    [
+      {
+        "dataset_count": 5
+      }
+    ],
+    [
+      {
+        "id": "BlackWhite123/fold_cloth",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "kmg0620/so101_bomb_pick_place_v1",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      },
+      {
+        "id": "ukachyuthan/imitation_learning_v2",
+        "robot_type": "so_follower",
+        "fps": 30.0
+      }
+    ]
+  ]
+}

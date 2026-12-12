@@ -1,0 +1,93 @@
+[
+  {
+    "id": "d12-question",
+    "label": "D12 · 原问题",
+    "sample": "D12",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D12/1/transcript"
+  },
+  {
+    "id": "d12-recall",
+    "label": "D12 · 召回结果",
+    "sample": "D12",
+    "stage": "recall",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D12/1/transcript?event=ZhMej9swSXacd89KdN88yf",
+    "event": "ZhMej9swSXacd89KdN88yf"
+  },
+  {
+    "id": "d12-judgments",
+    "label": "D12 · 第一批任务判断",
+    "sample": "D12",
+    "stage": "task_judgments",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D12/1/transcript?event=DutdeWxi97EdY7aefoqNEN",
+    "event": "DutdeWxi97EdY7aefoqNEN"
+  },
+  {
+    "id": "d12-query",
+    "label": "D12 · 排名结果",
+    "sample": "D12",
+    "stage": "query_sql",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D12/1/transcript?event=kJLDGB7kYZtm7C6QGto9Us",
+    "event": "kJLDGB7kYZtm7C6QGto9Us"
+  },
+  {
+    "id": "d33-question",
+    "label": "D33 · 原问题",
+    "sample": "D33",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D33/1/transcript"
+  },
+  {
+    "id": "d33-skip",
+    "label": "D33 · 跳过任务召回",
+    "sample": "D33",
+    "stage": "prepare_skipped",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D33/1/transcript?event=fRxsAv6HBhCeBYhF7dLPGW",
+    "event": "fRxsAv6HBhCeBYhF7dLPGW"
+  },
+  {
+    "id": "d33-query",
+    "label": "D33 · 排名结果",
+    "sample": "D33",
+    "stage": "query_sql",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D33/1/transcript?event=RD97fKnET4GW8LPUUTjRsC",
+    "event": "RD97fKnET4GW8LPUUTjRsC"
+  },
+  {
+    "id": "d32-question",
+    "label": "D32 · 原问题",
+    "sample": "D32",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D32/1/transcript"
+  },
+  {
+    "id": "d32-route",
+    "label": "D32 · 范围分流",
+    "sample": "D32",
+    "stage": "route_irrelevant",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D32/1/transcript?event=hCYV6wjZmvrXFMD5t92hsv",
+    "event": "hCYV6wjZmvrXFMD5t92hsv"
+  },
+  {
+    "id": "d32-answer",
+    "label": "D32 · 回答原文",
+    "sample": "D32",
+    "stage": "answer",
+    "part": "output",
+    "epoch": 1,
+    "route": "#/tasks/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.json/samples/sample/D32/1/transcript?event=PB5wRV3VjJwXCKj7pRbVLJ",
+    "event": "PB5wRV3VjJwXCKj7pRbVLJ"
+  }
+]

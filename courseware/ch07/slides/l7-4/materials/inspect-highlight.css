@@ -1,0 +1,5 @@
+/* Paint existing text ranges only; do not change native layout or element styles. */
+::highlight(course-current) {
+  background-color: #fff1b8;
+  color: #243042;
+}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D01固定快照排名核对</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}
+body{margin:0;background:#f5f4ed;color:#243b34;font:18px/1.7 system-ui,sans-serif}
+main{max-width:1120px;margin:30px auto;padding:0 24px 55vh}h1{font-size:32px}h2{font-size:26px}h3{font-size:21px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.controls+.controls{margin-top:8px}
+a{color:#245d48}button,select,.button{font:inherit;line-height:1.4;background:#fffdf7;color:#245d48;border:1px solid #9eafa4;border-radius:6px;padding:7px 12px;cursor:pointer;text-decoration:none}
+button:hover,.button:hover,button[aria-current=true]{background:#dceadd}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b77a24}
+section,article{margin:28px 0}article,.panel{background:#fffdf7;border:1px solid #c6cec5;border-radius:12px;padding:20px 24px}
+.focus{outline:3px solid #b77a24;outline-offset:5px}.meta{font-size:15px;color:#57695f;overflow-wrap:anywhere}
+pre{font:16px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1e9;border-radius:6px;padding:16px;max-height:540px;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #c6cec5}th{font-size:16px;color:#57695f}td:first-child{white-space:nowrap}
+.field{margin:24px 0;scroll-margin-top:10px}.field h3{margin:0 0 8px}.query{font-size:23px;line-height:1.7}.badge{font-size:15px;color:#57695f}.question>summary{cursor:pointer;font-size:21px;font-weight:600}.question>summary small{display:block;font-weight:400;margin-top:8px}summary{cursor:pointer}
+.trace-query{font-size:19px;line-height:1.5;margin:0 0 10px;font-weight:600}
+@media(max-width:600px){body{font-size:16px}main{padding:0 16px 55vh}nav{padding:10px 16px}article,.panel{padding:16px}h1{font-size:26px}h2{font-size:22px}.query{font-size:20px}th,td{padding:8px}td:last-child{overflow-wrap:anywhere}pre{font-size:14px}}
+</style></head><body><main><section id="overview"><h1>固定快照的排名与预期核对</h1><p>downloads 为快照采集当天 Hub 给出的近期下载数。</p><pre>SELECT id, downloads FROM datasets ORDER BY downloads DESC, id ASC LIMIT 5;</pre></section><section id="comparison"><h2>按返回顺序逐项比较</h2><table class="ranking"><thead><tr><th>查询返回的数据集 ID</th><th>downloads</th><th>D01 / expected · 同一位置</th></tr></thead><tbody><tr><td>cadene/droid_1.0.1</td><td>179635</td><td data-expected>cadene/droid_1.0.1</td></tr><tr><td>IPEC-COMMUNITY/language_table_lerobot</td><td>141828</td><td data-expected>IPEC-COMMUNITY/language_table_lerobot</td></tr><tr><td>IPEC-COMMUNITY/droid_lerobot</td><td>129038</td><td data-expected>IPEC-COMMUNITY/droid_lerobot</td></tr><tr><td>behavior-1k/2025-challenge-demos</td><td>113761</td><td data-expected>behavior-1k/2025-challenge-demos</td></tr><tr><td>IPEC-COMMUNITY/kuka_lerobot</td><td>99380</td><td data-expected>IPEC-COMMUNITY/kuka_lerobot</td></tr></tbody></table><p>名单与顺序分别核对。D33 的可答部分沿用这一排名，另写明缺少大小信息。</p></section><p class="meta">学员快照记录 SHA-256：7c9b0205e53195af58fad857acf3f731cb080bde467dff66ddb2205c8029bd53</p><p><a href="ranking.sql">查询原文</a> · <a href="ranking.json">完整返回 JSON</a></p><style>.ranking{table-layout:fixed}.ranking td{white-space:normal;overflow-wrap:anywhere}.ranking th:nth-child(2){width:130px}@media(max-width:600px){.ranking th:nth-child(2){width:80px}}</style></main><template id="navigation-template"><p class="trace-query">D01 · 下载量最高的 5 个数据集</p><div class="controls"><button type="button" data-jump="overview">查询条件</button><button type="button" data-jump="comparison">返回与预期逐项对照</button><a class="button" href="evaluation.html#D33-expected">继续核对 D33 预期</a></div></template><script>
+(async () => {
+const {attachController}=await import('./recording-link.js');
+const host=document.createElement('aside');host.id='material-navigation';
+const shadow=host.attachShadow({mode:'open'});
+shadow.innerHTML='<link rel="stylesheet" href="material-navigation.css"><div class="panel"><div class="row"><strong>核验定位</strong><button id="toggle" aria-expanded="true">收起</button></div><div id="controls">'+document.getElementById('navigation-template').innerHTML+'</div></div>';
+document.body.append(host);
+function jump(id){
+ const target=document.getElementById(id);if(!target)return;
+ document.querySelectorAll('.focus').forEach(n=>n.classList.remove('focus'));target.classList.add('focus');
+ shadow.querySelectorAll('[data-jump]').forEach(n=>n.setAttribute('aria-current',String(n.dataset.jump===id)));
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+shadow.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.jump;jump(b.dataset.jump)}));
+shadow.querySelector('#toggle').onclick=e=>{
+ const hidden=shadow.querySelector('#controls').classList.toggle('hidden');
+ e.currentTarget.textContent=hidden?'展开':'收起';e.currentTarget.setAttribute('aria-expanded',String(!hidden));
+};
+addEventListener('hashchange',()=>jump(decodeURIComponent(location.hash.slice(1))));
+attachController(host);
+document.fonts.ready.then(()=>jump(decodeURIComponent(location.hash.slice(1))||'overview'));
+})();
+</script></body></html>

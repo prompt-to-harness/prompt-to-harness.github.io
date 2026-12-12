@@ -17,6 +17,28 @@ courseware = Path(__file__).resolve().parents[1]
 root = args.chapter.resolve() if args.chapter else courseware
 resources = courseware.parent
 content_roots = (root, resources / 'starters')
+ch07 = courseware / 'ch07'
+
+
+def ch07_runtime_anchor(target, fragment):
+    """Check the URL shape of routing owned by the chapter's browser fixtures."""
+    if not target.is_relative_to(ch07):
+        return False
+    rel = target.relative_to(ch07)
+    if target.name == 'speaker.html':
+        return rel == Path('speaker.html') or rel.parts[:1] == ('slides',)
+    if target.name == 'index.html' and rel.parent.parent == Path('slides'):
+        return bool(re.fullmatch(r'p\w+', fragment))
+    if target.name == 'snapshot-tables.html':
+        return f'id="panel-{fragment}"' in target.read_text()
+    if target.name == 'evaluation.html' and rel.parts[:2] == ('slides', 'l7-4'):
+        return bool(re.fullmatch(r'overview|D\d{2}-(raw|expected)', fragment))
+    if target.name == 'practice-replay.html' or (
+        rel.parts[0] == 'replays' and rel.parent.name in {'replay', 'product'}
+    ):
+        return fragment.startswith('case=')
+    return (rel.parts[0] == 'replays' and fragment.startswith(('/tasks/', '/logs/'))
+            and (target.parent / 'logs/listing.json').is_file())
 
 
 class Page(HTMLParser):
@@ -116,10 +138,16 @@ for source, url in references:
     if resolved.scheme != 'file':
         continue
     target = Path(unquote(resolved.path)).resolve()
+    if source == ch07 / 'product/site/index.html' and target in {
+        source.parent / 'workflow-panel.css', source.parent / 'workflow-panel.js',
+    }:
+        # The R5 server serves these two shared frontend assets from backend/static.
+        target = ch07 / 'product/backend/static' / target.name
     checked += 1
     if not target.exists():
         errors.append(f'{source.relative_to(resources)}: missing {url}')
-    elif parts.fragment and target in pages and unquote(parts.fragment) not in pages[target].ids:
+    elif (parts.fragment and target in pages and unquote(parts.fragment) not in pages[target].ids
+          and not ch07_runtime_anchor(target, unquote(parts.fragment))):
         errors.append(f'{source.relative_to(resources)}: missing anchor {url}')
 
 # 播放页外壳：各章共用同一套播放器，页面必须加载同一组共享文件，且人像辅助框默认隐藏。

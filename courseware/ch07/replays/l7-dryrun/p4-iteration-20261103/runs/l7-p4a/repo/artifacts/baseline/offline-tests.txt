@@ -1,0 +1,54 @@
+test_all_texts_judges_pool (test_find_by_dataset.FindByDataset.test_all_texts_judges_pool) ... ok
+test_big_addition_needs_confirmation (test_find_by_dataset.FindByDataset.test_big_addition_needs_confirmation) ... ok
+test_budget_reserve_gives_partial_answer (test_find_by_dataset.FindByDataset.test_budget_reserve_gives_partial_answer) ... ok
+test_case_and_punctuation_variants_judged_once (test_find_by_dataset.FindByDataset.test_case_and_punctuation_variants_judged_once) ... ok
+test_expand_adds_word_and_drops_missing (test_find_by_dataset.FindByDataset.test_expand_adds_word_and_drops_missing) ... ok
+test_expand_failure_keeps_groups (test_find_by_dataset.FindByDataset.test_expand_failure_keeps_groups) ... ok
+test_failed_batch_retried_then_decided (test_find_by_dataset.FindByDataset.test_failed_batch_retried_then_decided) ... ok
+test_parallel_batches_same_result (test_find_by_dataset.FindByDataset.test_parallel_batches_same_result) ... ok
+test_priority_tier_only_and_first_match (test_find_by_dataset.FindByDataset.test_priority_tier_only_and_first_match) ... ok
+test_tail_texts_not_judged (test_find_by_dataset.FindByDataset.test_tail_texts_not_judged) ... ok
+test_uncertain_dataset_is_reported (test_find_by_dataset.FindByDataset.test_uncertain_dataset_is_reported) ... ok
+test_existing_product_frontend_assets (test_web_trace.WebCase.test_existing_product_frontend_assets) ... ok
+test_trace_copies_and_updates_same_record (test_web_trace.WebCase.test_trace_copies_and_updates_same_record) ... ok
+test_web_job_cursor_and_same_workflow (test_web_trace.WebCase.test_web_job_cursor_and_same_workflow) ... ok
+test_429_locks_immediately (test_workflow.Case.test_429_locks_immediately) ... ok
+test_batch_missing_is_failure_not_no (test_workflow.Case.test_batch_missing_is_failure_not_no) ... ok
+test_budget_stops_before_query_or_check (test_workflow.Case.test_budget_stops_before_query_or_check) ... ok
+test_cte_count_and_denial_names_table (test_workflow.Case.test_cte_count_and_denial_names_table) ... ok
+test_fact_mismatch_rejected_and_code_results_kept (test_workflow.Case.test_fact_mismatch_rejected_and_code_results_kept) ... ok
+test_failed_evidence_does_not_trigger_query_correction (test_workflow.Case.test_failed_evidence_does_not_trigger_query_correction) ... ok
+test_failure_text_is_plain (test_workflow.Case.test_failure_text_is_plain) ... ok
+test_first_round_yes_needs_no_second_round (test_workflow.Case.test_first_round_yes_needs_no_second_round) ... ok
+test_independent_goal_failure_preserves_other (test_workflow.Case.test_independent_goal_failure_preserves_other) ... ok
+test_irrelevant_ends_at_understanding (test_workflow.Case.test_irrelevant_ends_at_understanding) ... ok
+test_irrelevant_goal_skipped_other_goal_runs (test_workflow.Case.test_irrelevant_goal_skipped_other_goal_runs) ... ok
+test_irrelevant_needs_reason (test_workflow.Case.test_irrelevant_needs_reason) ... ok
+test_issue_that_does_not_change_result_keeps_status (test_workflow.Case.test_issue_that_does_not_change_result_keeps_status) ... ok
+test_json_retry_is_bounded (test_workflow.Case.test_json_retry_is_bounded) ... ok
+test_large_set_context_sample_keeps_all_results (test_workflow.Case.test_large_set_context_sample_keeps_all_results) ... ok
+test_license_exact (test_workflow.Case.test_license_exact) ... ok
+test_limits_no_truncation (test_workflow.Case.test_limits_no_truncation) ... ok
+test_metadata_path_and_pagination_storage (test_workflow.Case.test_metadata_path_and_pagination_storage) ... ok
+test_minimax_transport_parameters_and_json (test_workflow.Case.test_minimax_transport_parameters_and_json) ... ok
+test_query_must_use_value_match (test_workflow.Case.test_query_must_use_value_match) ... ok
+test_quotes_found_checks_verbatim (test_workflow.Case.test_quotes_found_checks_verbatim) ... ok
+test_recall_full_words_and_association (test_workflow.Case.test_recall_full_words_and_association) ... ok
+test_run_together_task_words_are_split_for_search (test_workflow.Case.test_run_together_task_words_are_split_for_search) ... ok
+test_scope_cannot_read_unprepared_evidence (test_workflow.Case.test_scope_cannot_read_unprepared_evidence) ... ok
+test_shared_correction_budget (test_workflow.Case.test_shared_correction_budget) ... ok
+test_sql_local_rewrite (test_workflow.Case.test_sql_local_rewrite) ... ok
+test_sql_sandbox (test_workflow.Case.test_sql_sandbox) ... ok
+test_task_evidence_only_yes (test_workflow.Case.test_task_evidence_only_yes) ... ok
+test_uncertain_name_gets_evidence_and_quoted_yes_counts (test_workflow.Case.test_uncertain_name_gets_evidence_and_quoted_yes_counts) ... ok
+test_unsure_goes_through_and_check_decides (test_workflow.Case.test_unsure_goes_through_and_check_decides) ... ok
+test_value_judgments_feed_query_and_report_uncertain (test_workflow.Case.test_value_judgments_feed_query_and_report_uncertain) ... ok
+test_value_name_mismatch_reasks_only_that_number (test_workflow.Case.test_value_name_mismatch_reasks_only_that_number) ... ok
+test_value_null_and_zero (test_workflow.Case.test_value_null_and_zero) ... ok
+test_value_still_missing_becomes_uncertain (test_workflow.Case.test_value_still_missing_becomes_uncertain) ... ok
+test_yes_without_real_quote_stays_uncertain_and_guess_is_reported (test_workflow.Case.test_yes_without_real_quote_stays_uncertain_and_guess_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 1.262s
+
+OK

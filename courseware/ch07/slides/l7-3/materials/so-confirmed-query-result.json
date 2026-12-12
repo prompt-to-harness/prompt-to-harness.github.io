@@ -1,0 +1,129 @@
+{
+  "question": "找 so_follower 系列、带手腕摄像头、30 fps 的数据",
+  "scope": "型号复用 11-01 D08 历史判断；本次只执行 SQL，摄像头按名称含 wrist 匹配；不是重新运行完整产品。",
+  "queried_at": "2026-11-03T23:23:17.765799+08:00",
+  "database": "courseware/ch07/materials/dataset/data/lerobot.db",
+  "database_sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+  "robot_types": [
+    "bi_so_follower",
+    "so100",
+    "so100_follower",
+    "so101_follower",
+    "so_follower"
+  ],
+  "source_samples": [
+    {
+      "file": "D08_epoch_1.json",
+      "sha256": "82ac7487a2337edd41bff02ec7539b2699178d779dc0ab078a3a3212eb604a46"
+    },
+    {
+      "file": "D08_epoch_2.json",
+      "sha256": "a6846ae1576bd223aac2efb232b5537e133e44af9b03298014ab62f915a1cd7e"
+    },
+    {
+      "file": "D08_epoch_3.json",
+      "sha256": "b1a81fa6c634ada62c93d07e78070ca0ab8b0200fefd2d7480710c08285ac223"
+    }
+  ],
+  "sql": "SELECT d.id, d.robot_type, d.fps,\n       'https://huggingface.co/datasets/' || d.id AS source\nFROM datasets d\nWHERE d.robot_type IN ('bi_so_follower', 'so100', 'so100_follower', 'so101_follower', 'so_follower')\n  AND d.fps = 30\n  AND EXISTS (\n    SELECT 1 FROM cameras c\n    WHERE c.dataset_id = d.id AND LOWER(c.camera) LIKE '%wrist%'\n  )\nORDER BY d.id",
+  "count": 15,
+  "rows": [
+    {
+      "id": "BlackWhite123/fold_cloth",
+      "robot_type": "so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/BlackWhite123/fold_cloth"
+    },
+    {
+      "id": "CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi",
+      "robot_type": "bi_so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi"
+    },
+    {
+      "id": "LightwheelAI/leisaac-pick-orange",
+      "robot_type": "so101_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/LightwheelAI/leisaac-pick-orange"
+    },
+    {
+      "id": "LightwheelAI/leisaac-pick-orange-mimic-v0",
+      "robot_type": "so101_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/LightwheelAI/leisaac-pick-orange-mimic-v0"
+    },
+    {
+      "id": "Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full",
+      "robot_type": "so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full"
+    },
+    {
+      "id": "VoicAndrei/so100_kitchen",
+      "robot_type": "so100",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/VoicAndrei/so100_kitchen"
+    },
+    {
+      "id": "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+      "robot_type": "bi_so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/Woohi123/towel_halffold_gatefold_v1_20261012_113456"
+    },
+    {
+      "id": "hungho77/so101_left_arm_pick_red_cube_into_pot",
+      "robot_type": "so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/hungho77/so101_left_arm_pick_red_cube_into_pot"
+    },
+    {
+      "id": "jccj/test_multiview_3d_reconstruction",
+      "robot_type": "so100_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/jccj/test_multiview_3d_reconstruction"
+    },
+    {
+      "id": "kmg0620/so101_bomb_pick_place_v1",
+      "robot_type": "so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/kmg0620/so101_bomb_pick_place_v1"
+    },
+    {
+      "id": "lerobot/svla_so100_pickplace",
+      "robot_type": "so100",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/lerobot/svla_so100_pickplace"
+    },
+    {
+      "id": "lerobot/svla_so100_sorting",
+      "robot_type": "so100",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/lerobot/svla_so100_sorting"
+    },
+    {
+      "id": "lerobot/svla_so100_stacking",
+      "robot_type": "so100",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/lerobot/svla_so100_stacking"
+    },
+    {
+      "id": "ukachyuthan/imitation_learning_v2",
+      "robot_type": "so_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/ukachyuthan/imitation_learning_v2"
+    },
+    {
+      "id": "youliangtan/so101-table-cleanup",
+      "robot_type": "so101_follower",
+      "fps": 30.0,
+      "source": "https://huggingface.co/datasets/youliangtan/so101-table-cleanup"
+    }
+  ],
+  "counts_by_robot_type": {
+    "bi_so_follower": 2,
+    "so100": 4,
+    "so100_follower": 1,
+    "so101_follower": 3,
+    "so_follower": 5
+  }
+}

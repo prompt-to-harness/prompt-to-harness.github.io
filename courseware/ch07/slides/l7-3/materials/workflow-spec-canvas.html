@@ -1,0 +1,4128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2 · 检索助手五阶段 Workflow 结构生长画布</title>
+<style>
+  @font-face {
+    font-family: 'Course Title';
+    src: url('../../../../../../../courseware/shared/fonts/title.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Course Sans';
+    src: url('../../../../../../../courseware/shared/fonts/sans.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Course Sans';
+    src: url('../../../../../../../courseware/shared/fonts/sans-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Course Mono';
+    src: url('../../../../../../../courseware/shared/fonts/mono.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Course Mono';
+    src: url('../../../../../../../courseware/shared/fonts/mono-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #f4f2eb;
+    --canvas-bg: #f7f5ee;
+    --surface: #fffdf7;
+    --ink: #243042;
+    --muted: #5b6573;
+    --line: #d6d0c4;
+    --node-border: #243042;
+    --model-bg: #edebfb;
+    --model-border: #5a51d1;
+    --pill-bg: #f2ede1;
+    --pill-border: #9c8b66;
+    --focus-ring: #0f8a7a;
+    --alert: #d9481c;
+    --alert-bg: #fce6dd;
+    --alert-border: #e59989;
+    --warn-bg: #fff0ad;
+    --warn-border: #d9ae2b;
+    --ok: #0b6b5f;
+    --ok-bg: #e0f3ef;
+    --ok-border: #8ec9b2;
+    --font-title: 'Course Title', 'Course Sans', -apple-system, sans-serif;
+    --font-body: 'Course Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    --font-mono: 'Course Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-body);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+
+  .app {
+    display: grid;
+    grid-template-rows: 52px minmax(0, 1fr) 54px;
+    height: 100vh;
+    width: 100vw;
+    max-width: 100vw;
+    overflow: hidden;
+  }
+  body.embed-mode .app {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body.embed-mode .topbar,
+  body.embed-mode .bottombar {
+    display: none;
+  }
+  body.embed-mode .board {
+    flex: none;
+    transition: none;
+  }
+  body.embed-mode .tree-row,
+  body.embed-mode .branch-body,
+  body.embed-mode .grow-slot,
+  body.embed-mode .dsl-callout {
+    transition: none;
+  }
+
+  /* 顶部精简栏 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    gap: 14px;
+    z-index: 40;
+    min-width: 0;
+    max-width: 100vw;
+    overflow: hidden;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .step-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid var(--node-border);
+    background: #fff;
+  }
+  .dot.model { background: var(--model-bg); border-color: var(--model-border); }
+  .dot.alert { background: var(--alert); border-color: var(--alert); border-radius: 999px; }
+
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover { background: #f0f4f9; border-color: #b7c6d6; }
+  .btn.active-toggle { background: #eaf1fb; border-color: #8fb0e3; color: var(--focus-ring); font-weight: 600; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #263d58; }
+  .btn.icon-btn { padding: 5px 9px; font-weight: 700; }
+  .btn:disabled { opacity: .38; cursor: default; }
+
+  /* 全幅无限画布工作区（SPEC 窗口浮动在其上方） */
+  .stage {
+    position: relative;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--canvas-bg);
+    background-image: radial-gradient(#dfd8ca 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .canvas-viewport {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    cursor: grab;
+  }
+  .canvas-viewport:active { cursor: grabbing; }
+
+  .board {
+    position: relative;
+    flex: none;
+    width: 1430px;
+    height: 785px;
+    transform-origin: center center;
+    transition: transform .62s cubic-bezier(.22, .68, .25, 1);
+    will-change: transform;
+  }
+  .board-heading {
+    position: absolute;
+    top: 18px;
+    left: 35px;
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .board-sub {
+    position: absolute;
+    top: 58px;
+    left: 36px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .board svg.wires {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1430px;
+    height: 560px;
+    pointer-events: none;
+  }
+  .wire {
+    stroke: #344457;
+    fill: none;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    filter: url(#p-rough);
+    transition: opacity .35s ease, stroke .35s ease, stroke-width .35s ease;
+  }
+  .wire.retry {
+    stroke: #b45309;
+    stroke-dasharray: 5 4;
+    stroke-width: 1.9;
+  }
+  .wire.retry.focused {
+    stroke: #c2410c;
+    stroke-width: 2.4;
+  }
+  .wire-label {
+    font-size: 15px;
+    fill: #233c55;
+    font-weight: 500;
+    transition: opacity .35s ease, fill .35s ease;
+  }
+  .wire-label.sub {
+    font-size: 12.5px;
+    fill: #3e5872;
+  }
+  .wire-label.retry-label {
+    font-size: 12px;
+    fill: #9a4508;
+    font-weight: 600;
+  }
+
+  /* 顶部输入/退出胶囊（自适应宽度，绝不换行） */
+  .pill {
+    position: absolute;
+    height: 36px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    background: var(--pill-bg);
+    border: 1.8px solid var(--pill-border);
+    border-radius: 14px 11px 13px 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #243042;
+    transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+
+  /* 菱形路由判断 */
+  .diamond-wrap {
+    position: absolute;
+    left: 505px;
+    top: 189px;
+    width: 180px;
+    height: 96px;
+    transition: opacity .35s ease;
+  }
+  .diamond-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .diamond-shape {
+    fill: #f1ede3;
+    stroke: #6e7b8b;
+    stroke-width: 2;
+    filter: url(#p-rough);
+    transition: fill .35s ease, stroke .35s ease, stroke-width .35s ease;
+  }
+
+  /* 流程节点卡片 */
+  .node {
+    position: absolute;
+    width: 200px;
+    height: 124px;
+    padding: 13px 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--node-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(23, 39, 58, .04);
+    transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .node.model {
+    background: var(--model-bg);
+    border-color: var(--model-border);
+  }
+  .node small {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .03em;
+  }
+  .node.model small { color: #2b54a3; }
+  .node strong {
+    display: block;
+    font-size: 19px;
+    margin: 3px 0 6px;
+    line-height: 1.25;
+  }
+  .node .desc {
+    font-size: 14px;
+    color: #2a3e54;
+    line-height: 1.38;
+  }
+
+  /* 红色修改建议徽章 */
+  .badge {
+    position: absolute;
+    right: 8px;
+    top: -13px;
+    border-radius: 999px;
+    background: var(--alert);
+    color: #fff;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(196, 54, 29, .28);
+    opacity: 0;
+    transform: scale(.75);
+    pointer-events: none;
+    transition: opacity .32s ease, transform .32s cubic-bezier(.22, 1.28, .36, 1);
+  }
+  .badge.show { opacity: 1; transform: scale(1); }
+
+  /* 轻量辅助气泡 */
+  .callout {
+    position: absolute;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px dashed #6b88b4;
+    box-shadow: 0 6px 18px rgba(23, 39, 58, .09);
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity .32s ease, transform .32s ease;
+    z-index: 12;
+  }
+  .callout.show { opacity: 1; transform: translateY(0); }
+  .callout .c-title { font-weight: 700; font-size: 12px; color: var(--focus-ring); margin-bottom: 3px; }
+  .callout .c-muted { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .callout.alert-callout {
+    background: var(--alert-bg);
+    border: 1.5px solid var(--alert);
+    color: #5c190d;
+  }
+  .callout.alert-callout .c-title { color: var(--alert); }
+
+  /* 底部运行说明 */
+  .board-footer {
+    position: absolute;
+    left: 35px;
+    right: 42px;
+    top: 552px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #31465c;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: opacity .35s ease, background .35s ease, border-color .35s ease;
+  }
+  .board-footer.alert-highlight { background: var(--alert-bg); border-color: var(--alert-border); }
+  .inline-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--alert);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: 1px;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .inline-badge.show { opacity: 1; }
+
+  /* 置灰 / 高亮状态 */
+  .dimmed { opacity: .2 !important; }
+  .node.focused {
+    opacity: 1 !important;
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px rgba(37, 88, 184, .16), 0 10px 24px rgba(23, 39, 58, .10);
+    z-index: 6;
+  }
+  .node.alert-focused {
+    opacity: 1 !important;
+    border-color: var(--alert);
+    box-shadow: 0 0 0 3px rgba(196, 54, 29, .16), 0 10px 24px rgba(196, 54, 29, .10);
+    z-index: 7;
+  }
+  .pill.focused {
+    opacity: 1 !important;
+    border-color: var(--focus-ring);
+    background: #dce8fb;
+    box-shadow: 0 0 0 3px rgba(37, 88, 184, .14);
+  }
+  .diamond-wrap.focused .diamond-shape {
+    fill: #dce8fb;
+    stroke: var(--focus-ring);
+    stroke-width: 2.2;
+  }
+  .wire.focused {
+    opacity: 1 !important;
+    stroke: var(--focus-ring);
+    stroke-width: 3;
+  }
+  .wire-label.focused {
+    opacity: 1 !important;
+    fill: var(--focus-ring);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     浮动可拖拽、可调整大小的 SPEC 窗口
+     ========================================================= */
+  .spec-window {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 455px;
+    height: calc(100% - 32px);
+    min-width: 320px;
+    min-height: 260px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 28px);
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(8px);
+    border: 1px solid #cbd7e6;
+    border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(16, 33, 54, .14), 0 2px 8px rgba(16, 33, 54, .06);
+    z-index: 30;
+    resize: both;
+    overflow: hidden;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .spec-window.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px) scale(.98);
+  }
+  .spec-resize-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    cursor: ew-resize;
+    z-index: 35;
+  }
+  .spec-resize-edge.left { left: 0; }
+  .spec-resize-edge.right { right: 0; }
+  .spec-resize-edge::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 44px;
+    border-radius: 999px;
+    background: transparent;
+    transition: background .15s ease;
+  }
+  .spec-resize-edge.left::after { left: 2px; }
+  .spec-resize-edge.right::after { right: 2px; }
+  .spec-resize-edge:hover::after,
+  .spec-resize-edge.resizing::after {
+    background: rgba(37, 88, 184, .45);
+  }
+  .spec-win-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: #f8fafd;
+    border-bottom: 1px solid var(--line);
+    cursor: move;
+    user-select: none;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .spec-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #f4f7fb;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .spec-jumps[hidden] { display: none; }
+  .spec-jump-btn {
+    border: 1px solid #d5dfec;
+    background: #ffffff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.5;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .spec-jump-btn:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+    background: #eff6ff;
+  }
+  .spec-jump-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+  .spec-win-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .win-btn {
+    border: 1px solid #d2dce7;
+    background: #fff;
+    color: #334a62;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .win-btn:hover { background: #edf3fa; }
+  .spec-restore {
+    position: absolute;
+    bottom: 16px;
+    right: 18px;
+    z-index: 30;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(16, 33, 54, .14);
+  }
+
+  .spec-body {
+    position: relative;
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px 72px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: #223548;
+  }
+
+  /* 带行号的 SPEC 原文行样式 */
+  .spec-block {
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: background .28s ease, border-color .28s ease;
+  }
+  .spec-block.sec-active {
+    background: #f8fbff;
+    border-color: #d6e4f5;
+  }
+  .spec-line {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 6px;
+    align-items: baseline;
+  }
+  .ln {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #8fa1b5;
+    text-align: right;
+    user-select: none;
+  }
+  .txt h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .txt h3 {
+    margin: 2px 0 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1f3d66;
+  }
+  .spec-code {
+    margin: 4px 0;
+    padding: 9px 11px;
+    background: #f4f7fb;
+    border: 1px solid #dce5f0;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.8px;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+    color: #1c2e42;
+  }
+
+  /* SPEC 文本高亮 */
+  .hl {
+    padding: 1px 4px;
+    border-radius: 4px;
+    transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  .hl.active {
+    background: var(--warn-bg);
+    color: #142230;
+    box-shadow: inset 0 -2px 0 var(--warn-border);
+    font-weight: 600;
+  }
+  .hl.alert-active {
+    background: #ffd9d2;
+    color: #7d1a0a;
+    box-shadow: inset 0 -2px 0 var(--alert);
+    font-weight: 700;
+  }
+  .hl.grp-amber {
+    background: #ffedd5;
+    color: #7c2d12;
+    box-shadow: inset 0 -2px 0 #ea580c;
+    font-weight: 600;
+  }
+  .hl.grp-blue {
+    background: #dbeafe;
+    color: #1e3a8a;
+    box-shadow: inset 0 -2px 0 #2563eb;
+    font-weight: 600;
+  }
+  .hl.grp-green {
+    background: #dcfce7;
+    color: #14532d;
+    box-shadow: inset 0 -2px 0 #16a34a;
+    font-weight: 600;
+  }
+  .hl.grp-purple {
+    background: #f3e8ff;
+    color: #581c87;
+    box-shadow: inset 0 -2px 0 #9333ea;
+    font-weight: 600;
+  }
+  .doc-color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 6px 10px 48px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #dce5f0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .doc-color-legend .lg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .doc-color-legend .lg-chip.grp-amber { background: #ffedd5; color: #7c2d12; border: 1px solid #fdba74; }
+  .doc-color-legend .lg-chip.grp-blue { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .doc-color-legend .lg-chip.grp-green { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+
+  /* 内嵌修改对照框 */
+  .spec-fix {
+    display: none;
+    margin: 8px 0 4px 42px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--alert-bg);
+    border-left: 3.5px solid var(--alert);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #5a1a0e;
+  }
+  .spec-fix.show { display: block; animation: fadeIn .28s ease; }
+  .spec-fix .fix-head { font-weight: 700; color: var(--alert); margin-bottom: 3px; }
+  .spec-fix .fix-after {
+    margin-top: 5px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: #0e4e39;
+  }
+
+  /* 原文页签 */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .review-note {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fff9f7;
+    border: 1px solid #ecc0b6;
+    font-size: 13px;
+    line-height: 1.62;
+  }
+  .review-note h4 {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    color: var(--alert);
+  }
+  .review-note .after-line {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--ok-bg);
+    color: #0e4e39;
+    font-size: 12.5px;
+  }
+
+
+  .doc-line {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    align-items: baseline;
+    transition: background .25s ease;
+  }
+  .doc-line.line-focus { background: #f3f8ff; }
+  .doc-line.line-alert { background: #fff4f1; }
+  .doc-line.is-h1 .doc-txt { font-size: 16px; font-weight: 800; color: var(--ink); padding-top: 4px; }
+  .doc-line.is-h2 .doc-txt { font-size: 15px; font-weight: 800; color: var(--ink); padding-top: 8px; }
+  .doc-line.is-h3 .doc-txt { font-size: 13.8px; font-weight: 700; color: #1f3d66; padding-top: 6px; }
+  .doc-line.is-code .doc-txt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: #f4f7fb;
+    padding: 1px 6px;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .doc-line.is-empty { height: 10px; }
+  .doc-txt { white-space: pre-wrap; word-break: break-word; }
+  .doc-inline-fix {
+    margin: 6px 6px 10px 48px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--alert-bg);
+    border-left: 3.5px solid var(--alert);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #5a1a0e;
+  }
+  .doc-inline-fix .fix-head { font-weight: 700; color: var(--alert); margin-bottom: 3px; }
+  .doc-inline-fix .fix-after {
+    margin-top: 5px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: #0e4e39;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 底部控制条 */
+  .bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    gap: 12px;
+    z-index: 40;
+    min-width: 0;
+    max-width: 100vw;
+    overflow: hidden;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .nav-left .btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .step-select {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .steps-dots {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    overflow-x: auto;
+    min-width: 0;
+    flex: 1;
+    scrollbar-width: none;
+  }
+  .steps-dots::-webkit-scrollbar { display: none; }
+  .step-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .step-tab:hover { background: #f0f4f9; color: var(--ink); }
+  .step-tab.current { background: var(--ink); color: #fff; font-weight: 600; }
+  .step-tab.has-alert::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--alert);
+    margin-left: 5px;
+    vertical-align: 1px;
+  }
+  .step-tab.current.has-alert::after { background: #ff8e7a; }
+  .step-tab.has-side::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #0f766e;
+    margin-left: 5px;
+    vertical-align: 1px;
+  }
+  .step-tab.current.has-side::after { background: #5eead4; }
+
+  /* 无限画布旁侧补充白板（与主 Workflow 同处一张画布，镜头平滑移入） */
+  .side-connectors {
+    position: absolute;
+    left: -900px;
+    top: -600px;
+    width: 3000px;
+    height: 1800px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 0;
+  }
+  .board svg.wires, .node, .pill, .diamond-wrap, .side-board {
+    z-index: 2;
+  }
+  .side-wire {
+    fill: none;
+    stroke: #5a6678;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: url(#p-rough);
+    opacity: 0;
+    transition: opacity .38s ease;
+  }
+  .side-wire.sw-revealed {
+    opacity: .42;
+  }
+  .side-wire.active {
+    opacity: .92;
+    stroke-width: 2.2;
+  }
+
+  /* 极简手绘板书样式：无外框、无套娃卡片，直接写在点阵白板上 */
+  .wb-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 8px;
+  }
+  .wb-col h4 {
+    margin: 0 0 2px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    padding-bottom: 5px;
+    border-bottom: 2px solid #d9d1c2;
+  }
+  .wb-col.wb-accent h4 {
+    color: #23479a;
+    border-bottom-color: #9bb5ea;
+  }
+  .wb-item {
+    font-size: 14.2px;
+    line-height: 1.65;
+    color: #2a3748;
+  }
+  .wb-item b { color: var(--ink); }
+  .wb-item code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    background: rgba(36, 48, 66, .06);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .wb-item.is-ok { color: #0f6b54; font-weight: 600; }
+  .wb-item.is-warn { color: #9a3412; font-weight: 600; }
+  .wb-item.is-muted { color: var(--muted); font-size: 13px; }
+
+  .wb-note-row {
+    border-left: 3.5px solid #cbd5e1;
+    padding: 4px 0 4px 14px;
+  }
+  .wb-note-row.c-amber { border-left-color: #ea580c; }
+  .wb-note-row.c-green { border-left-color: #16a34a; }
+  .wb-note-row.c-purple { border-left-color: #9333ea; }
+  .wb-note-row.c-blue { border-left-color: #2563eb; }
+  .wb-note-row .wb-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .wb-note-row.c-amber .wb-key { color: #9a3412; }
+  .wb-note-row.c-green .wb-key { color: #166534; }
+  .wb-note-row.c-purple .wb-key { color: #6b21a8; }
+  .wb-note-row.c-blue .wb-key { color: #1d4ed8; }
+  .wb-note-row p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #2a3748;
+  }
+
+  .wb-foot {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1.5px dashed #cfc7b8;
+    font-size: 14px;
+    color: #3a4a5e;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .wb-foot b { color: var(--ink); }
+
+  .wb-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .wb-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .wb-list li {
+    font-size: 14.8px;
+    line-height: 1.6;
+    color: #2a3748;
+    padding-left: 12px;
+    border-left: 3px solid #cfc7b8;
+  }
+  .wb-list li b { color: var(--ink); }
+  .wb-list.is-teal li { border-left-color: #0f766e; }
+  .wb-list.is-amber li { border-left-color: #c2592c; }
+
+  .side-board {
+    position: absolute;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 14px 18px !important;
+    box-shadow: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .42s ease;
+    isolation: isolate;
+  }
+  .side-board.sb-revealed {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .side-board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1.8px dashed #c8c0b0;
+    border-radius: 16px 12px 17px 13px;
+    background: rgba(255, 253, 247, .62);
+    filter: url(#p-rough-box);
+  }
+  .side-board.sb-active::before {
+    border-color: #5a6678;
+    border-width: 2px;
+  }
+  .sb-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .sb-title {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    display: inline;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #526a83;
+    user-select: none;
+  }
+  .dryrun-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 26px 1.25fr 26px 1.35fr 26px 0.95fr;
+    gap: 4px;
+    align-items: stretch;
+  }
+  .m0-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 28px 1.12fr 28px 0.98fr;
+    gap: 4px;
+    align-items: stretch;
+  }
+  .dr-card {
+    background: #ffffff;
+    border: 1.5px solid #c7d5e4;
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(23, 39, 58, .05);
+  }
+  .dr-card.dr-model {
+    background: #f0f5ff;
+    border-color: #a9c1ef;
+  }
+  .dr-step {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--focus-ring);
+    letter-spacing: .02em;
+  }
+  .dr-card h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .dr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .dr-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #e6f4ee;
+    color: #0f5132;
+    border: 1px solid #a8d9c2;
+  }
+  .dr-chip.neg {
+    background: #fff0ed;
+    color: #9a2410;
+    border-color: #f0b6ab;
+  }
+  .dr-chip.logic {
+    background: #e8efff;
+    color: #1e3a8a;
+    border-color: #b4c8f4;
+    font-weight: 700;
+  }
+  .dr-sample-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.8px;
+    line-height: 1.42;
+    color: #233547;
+  }
+  .dr-sample-list li {
+    background: #fff;
+    border: 1px solid #e1e9f2;
+    border-radius: 6px;
+    padding: 4px 7px;
+  }
+  .dr-sample-list li b { color: #2558b8; margin-right: 4px; }
+  .dr-sample-list li.is-neg { background: #fff9f7; border-color: #f2ccc4; color: #7a2618; }
+  .dr-rule-box {
+    background: #fff;
+    border: 1px solid #c9d9f3;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.3px;
+    line-height: 1.55;
+    color: #1c2e42;
+  }
+  .dr-rule-row { margin-bottom: 5px; }
+  .dr-rule-row:last-child { margin-bottom: 0; }
+  .dr-note {
+    margin-top: auto;
+    font-size: 11.8px;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px dashed #d5e0ec;
+  }
+  .dr-note.warn { color: #9a3412; font-weight: 600; }
+  .dr-note.ok { color: #136f52; font-weight: 700; }
+
+  .morph-strip {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .morph-box {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.8px;
+    line-height: 1.55;
+  }
+  .morph-box.bad {
+    background: #fff5f3;
+    border: 1px solid #e9b1a5;
+    color: #6b1f12;
+  }
+  .morph-box.good {
+    background: #eef9f4;
+    border: 1px solid #9bd2bc;
+    color: #114e39;
+  }
+  .morph-box strong { display: block; margin-bottom: 3px; font-size: 13.3px; }
+
+  /* 补充白板 2：业界 3 种方案对比 */
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .cmp-card {
+    background: #f8fafd;
+    border: 1.4px solid #d5e0ec;
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .cmp-card.chosen {
+    background: #f2f7ff;
+    border-color: #5584d6;
+    box-shadow: 0 6px 18px rgba(37, 88, 184, .09);
+  }
+  .cmp-badge {
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #e6eef7;
+    color: #36506b;
+  }
+  .cmp-card.chosen .cmp-badge {
+    background: #2558b8;
+    color: #fff;
+  }
+  .cmp-card h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cmp-ref {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: -4px;
+  }
+  .cmp-row {
+    font-size: 13px;
+    line-height: 1.52;
+    color: #223548;
+  }
+  .cmp-row b { color: var(--ink); }
+  .cmp-row.pro b { color: #136f52; }
+  .cmp-row.con b { color: #b4361d; }
+  .cmp-verdict {
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #f0f8f7;
+    border: 1.2px solid #96d2ca;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #134a44;
+  }
+  .cmp-verdict strong { color: #0b5d56; }
+
+  /* 补充白板 3：Workflow 4 个关键点 */
+  .kp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .kp-card {
+    background: #f8fafd;
+    border: 1.4px solid #d5e0ec;
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kp-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    margin-right: 9px;
+  }
+  .kp-card h4 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+  }
+  .kp-card p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.62;
+    color: #293e54;
+  }
+
+  /* 补充白板 A：模块 0 数据表与 M1 上下文供给 */
+  .tbl-box {
+    background: #fff;
+    border: 1px solid #dce5f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .tbl-box:last-of-type { margin-bottom: 0; }
+  .tbl-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1f3d66;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tbl-tag {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #eaf1fb;
+    color: #2558b8;
+  }
+  .tbl-tag.alert { background: #ffe4de; color: #b4361d; }
+  .tbl-cols {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.4px;
+    line-height: 1.5;
+    color: #36506b;
+  }
+  .tbl-cols b { color: #0f5132; background: #e6f4ee; padding: 0 3px; border-radius: 3px; }
+  .tbl-cols b.cam { color: #9a2410; background: #ffe8e3; }
+
+  .ctx-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12.6px;
+    line-height: 1.62;
+    color: #223548;
+  }
+  .ctx-list li { margin-bottom: 4px; }
+  .ctx-list li.new-cam { color: #9a2410; font-weight: 700; }
+
+  /* 补充白板 B：M1 输出 JSON 四块拆解（与 SPEC L50 四色严格对应） */
+  .out-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+  .out-card {
+    border-radius: 12px;
+    padding: 13px 15px;
+    border: 1.5px solid #d5e0ec;
+    background: #fff;
+  }
+  .out-card.c-amber { background: #fff9f2; border-color: #f4b87a; }
+  .out-card.c-green { background: #f3fbf6; border-color: #8fd6a8; }
+  .out-card.c-purple { background: #faf5ff; border-color: #cca3f5; }
+  .out-card.c-blue { background: #f2f7ff; border-color: #93b8f6; }
+  .out-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .out-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .c-amber .out-key { background: #ffedd5; color: #7c2d12; }
+  .c-green .out-key { background: #dcfce7; color: #14532d; }
+  .c-purple .out-key { background: #f3e8ff; color: #581c87; }
+  .c-blue .out-key { background: #dbeafe; color: #1e3a8a; }
+  .out-role {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .out-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.56;
+    color: #223548;
+  }
+  .json-rule-bar {
+    margin-top: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f4f7fb;
+    border: 1.2px solid #cfdbe8;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #223548;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .json-rule-bar b { color: var(--ink); }
+
+  .shortcut-hint {
+    font-size: 12px;
+    color: #7b8fa3;
+    white-space: nowrap;
+  }
+  /* 去掉红标和多余悬浮气泡；保留底部 4 条建议（改为清爽手绘旁注，不做重红框） */
+  .badge, .inline-badge, .callout { display: none !important; }
+  .node {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    isolation: isolate;
+  }
+  .node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2.2px solid var(--node-border);
+    border-radius: 14px 10px 15px 11px;
+    background: var(--surface);
+    filter: url(#p-rough-box);
+    transition: border-color .3s, background .3s;
+  }
+  .node.model::before {
+    background: var(--model-bg);
+    border-color: var(--model-border);
+  }
+  .node.focused::before,
+  .node.alert-focused::before {
+    border-color: var(--focus-ring);
+    border-width: 2.8px;
+  }
+  .node strong {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 20px;
+  }
+  .pill {
+    font-family: var(--font-body);
+    border-radius: 14px 11px 13px 10px;
+    border-width: 1.8px;
+  }
+  .board-footer.alert-highlight {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--ink) !important;
+  }
+
+  /* 旁侧白板紧凑手绘尺度（拉远时不喧宾夺主，聚焦时镜头自动放大） */
+  .wb-col { gap: 6px; padding: 2px 4px; }
+  .wb-col h4, .k-route-title {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 16.5px;
+    letter-spacing: .01em;
+    margin: 0 0 6px;
+    padding-bottom: 4px;
+  }
+  .wb-item { font-size: 11.8px; line-height: 1.5; }
+  .wb-item code { font-family: var(--font-mono); font-size: 10.8px; padding: 0 4px; }
+  .wb-item.is-muted { font-size: 10.8px; }
+  .k-json-grid { grid-template-columns: 1.18fr 22px 1fr; gap: 8px 6px; }
+  .k-json-key { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; }
+  .k-json-target { font-size: 11.8px; }
+  .k-box {
+    display: inline-block;
+    border: none;
+    background: transparent;
+    position: relative;
+    isolation: isolate;
+    padding: 4px 10px;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .k-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1.8px solid #243042;
+    border-radius: 9px 7px 10px 8px;
+    background: #fffdf7;
+    filter: url(#p-rough-box);
+  }
+  .k-box.k-model::before {
+    background: #edebfb;
+    border-color: #5a51d1;
+  }
+  .k-box.k-model { color: #2a2380; }
+  .k-box.k-dim::before {
+    border-style: dashed;
+    border-color: #8c8577;
+    background: transparent;
+  }
+  .k-box.k-dim { color: #5b6573; font-weight: 500; }
+  .k-flow-row { gap: 8px; }
+  .k-stack { gap: 4px; }
+  .k-route-sep { margin: 14px 0; }
+  .m0-grid {
+    grid-template-columns: 1fr 22px 1.08fr;
+    gap: 6px;
+  }
+  .field-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 4px 0;
+  }
+  .f-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #e0f3ef;
+    color: #0b6b5f;
+    font-weight: 700;
+  }
+  .f-tag.miss {
+    background: #eae6dd;
+    color: #6b7280;
+    font-weight: 600;
+  }
+  .f-tag.other {
+    background: transparent;
+    color: #8c96a4;
+    border: 1px dashed #cfc7b8;
+    font-weight: 400;
+  }
+  .f-tag.add {
+    background: #fce6dd;
+    color: #a8350f;
+    font-weight: 700;
+  }
+  .dryrun-grid {
+    grid-template-columns: 0.78fr 18px 1.25fr 18px 1.32fr 18px 0.88fr;
+    gap: 4px;
+  }
+  .wb-two-col { gap: 22px; }
+  .wb-list { gap: 7px; }
+  .wb-list li { font-size: 11.8px; line-height: 1.48; padding-left: 9px; border-left-width: 2.5px; }
+  .flow-arrow, .k-arr {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: #243042;
+  }
+  .k-flow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .k-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .k-arr {
+    font-size: 20px;
+    font-weight: 700;
+    color: #344457;
+    user-select: none;
+  }
+  .k-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .k-route-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .k-route-sep {
+    height: 1px;
+    border-top: 1.5px dashed #cfc7b8;
+    margin: 26px 0;
+  }
+  .k-json-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 36px 1fr;
+    gap: 14px 10px;
+    align-items: center;
+  }
+  .k-json-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.8px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1.6px solid #cbd5e1;
+    background: #fffdf9;
+  }
+  .k-json-key.c-amber { border-color: #ea580c; background: #fff7ed; color: #9a3412; }
+  .k-json-key.c-green { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .k-json-key.c-purple { border-color: #9333ea; background: #faf5ff; color: #6b21a8; }
+  .k-json-key.c-blue { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .k-json-target {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .k-json-target span { color: var(--muted); font-size: 13px; display: block; }
+
+  /* 60fps 丝滑动画 + 单层轻手绘分组区 + 零交叉布局 */
+  .board {
+    transition: transform .62s cubic-bezier(.16, 1, .3, 1);
+    will-change: transform;
+  }
+  svg.side-connectors {
+    left: -900px !important;
+    top: -600px !important;
+    width: 5400px !important;
+    height: 3200px !important;
+  }
+  .node {
+    padding: 12px 12px 10px;
+  }
+  .node strong {
+    font-size: 16.5px;
+    margin: 4px 0 6px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .node .desc {
+    font-size: 13px;
+    line-height: 1.42;
+  }
+  .stage-tree {
+    position: absolute;
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 11px 15px 13px;
+    background: transparent;
+    border: none;
+    isolation: isolate;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease;
+    z-index: 2;
+  }
+  .stage-tree::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1.8px dashed #c8c0b0;
+    border-radius: 16px 12px 17px 13px;
+    background: rgba(255, 253, 247, .76);
+    transition: border-color .35s ease, background .35s ease;
+  }
+  .stage-tree.sb-revealed { opacity: 1; pointer-events: auto; }
+  .stage-tree.sb-dimmed { opacity: .26; }
+  .stage-tree.sb-active::before {
+    border-color: #5a6678;
+    border-width: 2px;
+    background: rgba(255, 253, 247, .93);
+  }
+  .tree-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tree-title {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .tree-sub {
+    font-size: 11.5px;
+    color: #2558b8;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .45s ease .1s, transform .45s cubic-bezier(.16, 1, .3, 1) .1s;
+  }
+  .stage-tree.tree-expanded .tree-sub { opacity: 1; transform: translateX(0); }
+  .tree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    transition: gap .55s cubic-bezier(.16, 1, .3, 1);
+  }
+  .stage-tree.tree-expanded .tree-row { gap: 13px; }
+  .step-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+  .step-top {
+    display: flex;
+    align-items: center;
+    height: 32px;
+  }
+  .stage-tree .k-box {
+    font-size: 12.5px;
+    padding: 4px 11px;
+  }
+  .stage-tree .k-box::before { filter: none; }
+  .h-arr {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    font-family: var(--font-title);
+    font-size: 16px;
+    color: #526a83;
+    flex-shrink: 0;
+  }
+
+  /* CSS Grid 0fr -> 1fr 真实高度顺滑展开 */
+  .branch-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    max-width: 108px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: grid-template-rows .55s cubic-bezier(.16, 1, .3, 1),
+                max-width .55s cubic-bezier(.16, 1, .3, 1),
+                opacity .45s ease .12s,
+                transform .5s cubic-bezier(.16, 1, .3, 1) .08s;
+  }
+  .branch-body > .branch-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .step-branch.b-grown .branch-body {
+    grid-template-rows: 1fr;
+    max-width: 460px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .v-arr {
+    margin: 3px 0 3px 26px;
+    font-family: var(--font-title);
+    font-size: 16px;
+    line-height: 1;
+    color: #7b8c9e;
+  }
+  .v-arr.is-alert { color: #d9481c; }
+
+  .wb-chalk {
+    background: transparent;
+    border: none;
+    border-left: 2.5px solid #9aa9b8;
+    padding: 2px 0 2px 10px;
+    font-size: 12.2px;
+    line-height: 1.55;
+    color: #2a3748;
+  }
+  .wb-chalk.is-alert { border-left-color: #d9481c; }
+  .wb-chalk.is-blue  { border-left-color: #2558b8; }
+  .wb-chalk.is-teal  { border-left-color: #0f766e; }
+  .wb-chalk.no-bar   { border-left: none; padding-left: 0; }
+  .wb-chalk .wc-head {
+    font-family: var(--font-title);
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .wb-chalk.is-alert .wc-head { color: #a8350f; }
+  .wb-chalk.is-blue  .wc-head { color: #1e4ea8; }
+  .wb-chalk.is-teal  .wc-head { color: #0f6b54; }
+  .wb-chalk code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: rgba(36, 48, 66, .06);
+    padding: 0 4px;
+    border-radius: 3px;
+    color: #1f3348;
+  }
+  .wb-chalk .wc-muted { color: #6b7888; font-size: 11.2px; margin-top: 2px; }
+  .wb-note-row { padding: 2px 0 2px 10px; border-left-width: 3px; }
+  .wb-note-row .wb-key { font-size: 12px; margin-bottom: 1px; }
+  .wb-note-row p { font-size: 12px; line-height: 1.42; }
+
+  .inline-branch { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .inline-arr { font-family: var(--font-title); font-size: 18px; color: #d9481c; flex-shrink: 0; }
+  .dsl-callout {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width .55s cubic-bezier(.16, 1, .3, 1) .1s, opacity .45s ease .18s;
+  }
+  .step-branch.b-dsl .dsl-callout { max-width: 225px; opacity: 1; white-space: normal; }
+
+  .grow-slot {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateX(-8px);
+    transition: max-width .55s cubic-bezier(.16, 1, .3, 1),
+                opacity .45s ease .1s,
+                transform .5s cubic-bezier(.16, 1, .3, 1) .08s;
+  }
+  .stage-tree.tree-expanded .grow-slot {
+    max-width: 195px;
+    flex-shrink: 0;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .side-board.sb-dimmed { opacity: .26; }
+
+  body.embed-mode .dimmed { opacity: .22 !important; }
+  body.embed-mode .canvas-viewport {
+    mask-image: linear-gradient(to right, transparent, #000 17px, #000 calc(100% - 17px), transparent),
+                linear-gradient(to bottom, transparent, #000 17px, #000 calc(100% - 17px), transparent);
+    mask-composite: intersect;
+  }
+  .side-board::before {
+    border-color: rgba(200, 192, 176, .75);
+    background: rgba(255, 253, 247, .65);
+    filter: none;
+  }
+
+  .stage[data-view='overview'] :is(.stage-tree, .side-board, .side-wire),
+  .stage[data-view^='cmp-'] :is(.stage-tree, .side-board, .side-wire) { visibility: hidden; }
+  .overview-evidence { display: none; }
+  .drawer-question {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    padding: 5px 16px;
+    transform: translateX(-50%);
+    border: 1.8px solid var(--pill-border);
+    border-radius: 10px 14px 8px 12px / 13px 7px 12px 9px;
+    background: var(--pill-bg);
+    color: var(--ink);
+    font: 400 clamp(16px, 2.45vw, 25px)/1.35 var(--font-body);
+    text-align: center;
+  }
+  .d14-example {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #c8c0b0;
+  }
+  .doc-shot-wrap {
+    margin-top: 12px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(34, 48, 42, 0.08);
+  }
+  .doc-shot-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .shot-s1-out { width: 100%; max-width: 790px; }
+  .shot-s2-t1 { width: 100%; max-width: 780px; }
+  .shot-stop-429 { width: 100%; max-width: 530px; }
+  .stage:not([data-mirror="3"]) .shot-s1-out,
+  .stage:not([data-mirror="4"]) .shot-s2-t1,
+  .stage:not([data-mirror="8"]) .shot-stop-429 {
+    display: none;
+  }
+  .stage[data-mirror="8"] #sb-stop {
+    width: 560px !important;
+  }
+  .source-text { white-space: pre-wrap; }
+  .return-route { color: #a04b10; white-space: nowrap; }
+  .board.measuring-layout :is(.branch-body, .stage-tree, .tree-row, .grow-slot, .dsl-callout) { transition: none !important; }
+  .stage[data-view^='cmp-'] .spec-window { display: none; }
+  body:has(.stage[data-view^='cmp-']) #specToggleBtn {
+    display: none;
+  }
+
+  /* 同题对照三拍（cmp-query → cmp-current → cmp-legacy）：同一画布左→右自然展开 */
+  .cmp-query-el,
+  .cmp-arch1-el,
+  .cmp-arch2-el {
+    display: none;
+  }
+  .stage[data-view='cmp-query'] .cmp-query-el,
+  .stage[data-view='cmp-current'] .cmp-query-el,
+  .stage[data-view='cmp-legacy'] .cmp-query-el {
+    display: block;
+  }
+  .stage[data-view='cmp-current'] .cmp-arch1-el,
+  .stage[data-view='cmp-legacy'] .cmp-arch1-el {
+    display: block;
+  }
+  .stage[data-show-query] :is(.cmp-query-el, #sw-cmp-arch1, #wl-cmp-arch1) {
+    display: block;
+  }
+  .stage[data-view='cmp-legacy'] .cmp-arch2-el {
+    display: block;
+  }
+  .stage[data-view='cmp-query'] :is(.node, .pill, .diamond-wrap, .wire, .wire-label) {
+    opacity: .32;
+  }
+
+  .compare-query-card {
+    position: absolute;
+    left: -420px;
+    top: 205px;
+    width: 325px;
+    z-index: 6;
+  }
+  .compare-query-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .compare-avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .compare-avatar svg {
+    width: 46px;
+    height: 58px;
+  }
+  .compare-avatar span {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .compare-bubble {
+    position: relative;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 2px solid #7f8c9a;
+    border-radius: 16px 13px 15px 12px / 13px 16px 12px 15px;
+    box-shadow: 0 6px 18px rgba(23, 39, 58, .07);
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .compare-bubble::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 26px;
+    border-width: 7px 12px 7px 0;
+    border-style: solid;
+    border-color: transparent #7f8c9a transparent transparent;
+  }
+  .compare-bubble::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 28px;
+    border-width: 5px 10px 5px 0;
+    border-style: solid;
+    border-color: transparent var(--surface) transparent transparent;
+  }
+  .compare-bubble b {
+    color: #0b6b5f;
+  }
+
+  .compare-wire-1 {
+    fill: none;
+    stroke: #0f8a7a;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: url(#p-rough);
+  }
+  .compare-label-1 {
+    font-family: var(--font-title);
+    font-size: 15px;
+    fill: #0b6b5f;
+  }
+  .compare-wire-2 {
+    fill: none;
+    stroke: #c2410c;
+    stroke-width: 2.6;
+    stroke-dasharray: 7 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: url(#p-rough);
+  }
+  .compare-label-2 {
+    font-family: var(--font-title);
+    font-size: 15px;
+    fill: #9a4508;
+  }
+  .compare-only-note {
+    position: absolute;
+    left: 790px;
+    top: 414px;
+    padding: 6px 0 6px 14px;
+    border-left: 3px solid #0f8a7a;
+    color: var(--ink);
+    z-index: 5;
+  }
+  .compare-only-note .cn-tag {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 15px;
+    color: #0b6b5f;
+    margin-bottom: 4px;
+  }
+  .compare-only-note .cn-line {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #243042;
+  }
+  .compare-only-note code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: rgba(15, 138, 122, .10);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .compare-only-panel {
+    position: absolute;
+    left: 48px;
+    top: 576px;
+    width: fit-content;
+    padding: 14px 22px 16px;
+    border-radius: 16px 12px 17px 13px;
+    border: 1.8px dashed #c78b52;
+    background: rgba(255, 251, 244, .78);
+    z-index: 4;
+  }
+  .compare-panel-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .compare-panel-head h2 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 400;
+    color: #9a4508;
+  }
+  .legacy-flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .legacy-step .k-box {
+    font-size: 14px;
+    padding: 6px 14px;
+  }
+  .legacy-arr {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: #9a4508;
+  }
+  .legacy-sketch {
+    margin-top: 10px;
+    margin-left: 142px;
+    padding-left: 11px;
+    border-left: 2.5px solid #d9822b;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #3a4654;
+  }
+  .legacy-sketch code {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    background: rgba(36, 48, 66, .06);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .legacy-sketch .sk-ok { color: #0b6b5f; font-weight: 700; }
+  .legacy-sketch .sk-miss { color: #c2410c; font-weight: 700; }
+  .workflow-comparison {
+    --flow-gap: clamp(12px, 1.9vw, 26px);
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    padding: 20px clamp(22px, 4vw, 72px) 25px;
+    align-content: center;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: clamp(32px, 5vw, 64px) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    max-width: 1420px;
+    margin-inline: auto;
+  }
+  .compare-row + .compare-row { margin-top: clamp(19px, 5vh, 48px); }
+  .compare-row h2 { margin: 0; font: 400 clamp(19px, 3vw, 35px)/1 var(--font-title); }
+  .compare-chain {
+    display: grid;
+    grid-template-columns: repeat(var(--node-count), minmax(0, 1fr));
+    gap: var(--flow-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compare-node {
+    --compare-line: var(--node-border);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px;
+  }
+  .compare-node::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1.9px solid var(--compare-line);
+    border-radius: 13px 8px 11px 9px / 8px 12px 7px 11px;
+    background: var(--surface);
+    filter: url(#p-rough-box);
+    content: '';
+  }
+  .compare-node:has(.compare-action.model:only-child) { --compare-line: var(--model-border); }
+  .compare-node + .compare-node::after {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 2px);
+    width: calc(var(--flow-gap) - 4px);
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M1 6.2Q12 5.7 22 6M16 1.8l6 4.2-6 4.2' fill='none' stroke='%23526a83' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.9'/%3E%3C/svg%3E") center / contain no-repeat;
+    content: '';
+    transform: translateY(-50%);
+  }
+  .compare-action {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-height: clamp(46px, 9vh, 75px);
+    padding: 4px 3px;
+    text-align: center;
+    font-size: clamp(14px, 1.58vw, 22px);
+    line-height: 1.28;
+  }
+  .compare-action small { font-size: clamp(12px, 1.3vw, 16px); color: var(--muted); }
+  .compare-action span { text-wrap: balance; }
+  .compare-row:last-child .compare-action { font-size: clamp(14px, 1.38vw, 19px); }
+  .compare-action.model { background: var(--model-bg); color: #2a2380; border-radius: 6px 8px 5px 7px; }
+  .compare-action.model small { color: inherit; }
+  @media (max-width: 620px) {
+    .workflow-comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-content: start;
+      padding: 12px 20px 23px;
+    }
+    .workflow-comparison[hidden] { display: none; }
+    .compare-row { display: block; width: 100%; }
+    .compare-row + .compare-row { margin-top: 0; }
+    .compare-row h2 { margin-bottom: 8px; }
+    .compare-chain { grid-template-columns: minmax(0, 1fr); }
+    .compare-node + .compare-node::after {
+      top: auto;
+      right: 50%;
+      bottom: 100%;
+      transform: translateX(50%) rotate(90deg);
+    }
+  }
+
+</style>
+<link rel="stylesheet" href="acceptance/annotation.css">
+</head>
+
+<body>
+<div class="app">
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="step-pill" id="stepBadge">1 / 10</span>
+      <h1 class="step-title" id="stepTitle">五阶段 Workflow 总览</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="legend">
+        <span><i class="dot"></i>代码</span>
+        <span><i class="dot model"></i>模型</span>
+      </div>
+      <button class="btn" id="specDocBtn" hidden aria-controls="specBody">接口契约</button>
+      <button class="btn active-toggle" id="specToggleBtn" title="打开/隐藏 SPEC 窗口 (S)">SPEC</button>
+      <button class="btn" id="resetViewBtn" title="适应当前镜头">适应画布</button>
+      <button class="btn icon-btn" id="zoomOutBtn" title="缩小">−</button>
+      <button class="btn icon-btn" id="zoomInBtn" title="放大">+</button>
+      <button class="btn" id="fullBtn" title="全屏录制 (F)">全屏</button>
+    </div>
+  </header>
+
+  <!-- 主画布区 -->
+  <div class="stage" id="stage">
+    <blockquote id="drawerQuestion" class="drawer-question" hidden>有手腕摄像头、并且任务里出现抽屉（drawer）的数据集</blockquote>
+    <div class="canvas-viewport" id="canvasViewport">
+      <div class="board" id="board">
+        <!-- SVG 主链路连线（1430 × 560，笔直五阶段水平主干，⑤ 在 ④ 右边） -->
+        <svg class="wires" viewBox="0 0 1430 560">
+          <defs>
+            <filter id="p-rough" filterUnits="userSpaceOnUse" x="-950" y="-650" width="5800" height="3600">
+              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="p-rough-box" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#526a83"/>
+            </marker>
+            <marker id="arr-focus" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#2558b8"/>
+            </marker>
+            <marker id="arr-retry" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#b45309"/>
+            </marker>
+            <marker id="arr-side" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#5a6678"/>
+            </marker>
+            <marker id="arr-retry-focus" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#c2410c"/>
+            </marker>
+            <marker id="arr-arch1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0 0L7 3.5L0 7Z" fill="#0f8a7a"/>
+            </marker>
+            <marker id="arr-teal" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+              <path d="M0 0L6.5 3.25L0 6.5Z" fill="#0f8a7a"/>
+            </marker>
+            <marker id="arr-violet" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+              <path d="M0 0L6.5 3.25L0 6.5Z" fill="#6554be"/>
+            </marker>
+            <marker id="arr-clay" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+              <path d="M0 0L6.5 3.25L0 6.5Z" fill="#b45327"/>
+            </marker>
+          </defs>
+
+          <!-- 水平主干：准备 → ① → 菱形 → ③ → ④ → ⑤ -->
+          <path id="w-db-m0" class="wire" d="M135 142V172" marker-end="url(#arr)"/>
+          <path id="w-q-s1" class="wire" d="M370 142V172" marker-end="url(#arr)"/>
+          <path id="w-m0-s1" class="wire" d="M235 237H267" marker-end="url(#arr)"/>
+          <path id="w-s1-rt" class="wire" d="M470 237H502" marker-end="url(#arr)"/>
+          <path id="w-rt-s3" class="wire" d="M685 237H717" marker-end="url(#arr)"/>
+          <path id="w-s3-s4" class="wire" d="M920 237H952" marker-end="url(#arr)"/>
+          <path id="w-s4-s5" class="wire" d="M1155 237H1187" marker-end="url(#arr)"/>
+
+          <!-- 支线：菱形 ↓ ② → ③ -->
+          <path id="w-rt-s2" class="wire" d="M595 285V392" marker-end="url(#arr)"/>
+          <path id="w-s2-s3" class="wire" d="M695 457H755V302" marker-end="url(#arr)"/>
+
+          <!-- 顶部近路：明显不相关直达 ⑤（清爽无任何引出线穿越！） -->
+          <path id="w-rt-s5" class="wire" d="M595 189V118H1290V172" marker-end="url(#arr)"/>
+
+          <!-- ④ 整体纠错回路 -->
+          <path id="w-s4-back1" class="wire retry" d="M1055 175V64H445V172" marker-end="url(#arr-retry)"/>
+          <path id="w-s4-back3" class="wire retry" d="M1015 299V342H885V302" marker-end="url(#arr-retry)"/>
+
+          <!-- 线上文字标签 -->
+          <text id="wl-irr" class="wire-label sub" x="942" y="109" text-anchor="middle">明显不相关 · 跳过 ②③④ 直达 ⑤</text>
+          <text id="wl-no" class="wire-label sub" x="692" y="222" text-anchor="middle">纯元数据</text>
+          <text id="wl-yes" class="wire-label sub" x="605" y="346" text-anchor="start">需任务/取值证据</text>
+          <text id="wl-merge" class="wire-label sub" x="755" y="482" text-anchor="middle">临时表</text>
+          <text id="wl-pass" class="wire-label sub" x="1171" y="224" text-anchor="middle">通过</text>
+          <text id="wl-back1" class="wire-label retry-label" x="750" y="54" text-anchor="middle">④→① 理解/召回有误（与 ④→③ 共用最多 1 次整体纠错）</text>
+          <text id="wl-back3" class="wire-label retry-label" x="950" y="357" text-anchor="middle">④→③ 仅查询有误</text>
+        </svg>
+
+        <!-- 顶部输入胶囊 -->
+        <div id="p-db" class="pill" style="left:135px;top:106px;">SQLite 全量快照</div>
+        <div id="p-q" class="pill" style="left:370px;top:106px;">用户输入 · 中文问题</div>
+
+        <aside class="overview-evidence" aria-label="抽屉题的一条原文证据">
+          <b>抽屉题的一条原文证据</b><br>
+          摄像头 <code>wrist_left</code><br>
+          <code class="source-text">Close  the  left kitchen drawer</code>
+        </aside>
+
+        <!-- 菱形路由 -->
+        <div id="n-rt" class="diamond-wrap">
+          <svg viewBox="0 0 180 96">
+            <polygon class="diamond-shape" points="90,0 180,48 90,96 0,48"/>
+            <text x="90" y="44" text-anchor="middle" font-size="14" font-weight="600" fill="#233c55">代码固定分流</text>
+            <text x="90" y="64" text-anchor="middle" font-size="11.5" fill="#425b75">需证据 / 不相关？</text>
+          </svg>
+        </div>
+
+        <!-- 笔直一排主节点（准备 → ① → 菱形 → ③ → ④ → ⑤） -->
+        <section id="n-m0" class="node" style="left:35px;top:175px;">
+          <small>准备 · 代码</small>
+          <strong>准备库内取值</strong>
+          <div class="desc">提供表结构与真实名称</div>
+        </section>
+
+        <section id="n-s1" class="node model" style="left:270px;top:175px;">
+          <small>① · 模型 + 代码</small>
+          <strong>理解问题</strong>
+          <div class="desc">拆清两个条件与所需证据</div>
+        </section>
+
+        <section id="n-s3" class="node model" style="left:720px;top:175px;">
+          <small>③ · 模型 + 代码</small>
+          <strong>写 SQL 并查库</strong>
+          <div class="desc">合并条件查出符合的数据集</div>
+        </section>
+
+        <section id="n-s4" class="node model" style="left:955px;top:175px;">
+          <small>④ · 模型 + 代码</small>
+          <strong>对照原问题核查</strong>
+          <div class="desc">查漏条件或理解偏，决定是否纠错</div>
+        </section>
+
+        <section id="n-s5" class="node model" style="left:1190px;top:175px;">
+          <small>⑤ · 代码 + 模型</small>
+          <strong>输出名单与依据</strong>
+          <div class="desc">展示结果表、解释和原文来源</div>
+        </section>
+
+        <!-- 下排唯一支线节点：阶段 ② -->
+        <section id="n-s2" class="node model" style="left:495px;top:395px;">
+          <small>② · 代码 + 模型</small>
+          <strong>准备任务证据</strong>
+          <div class="desc">找相关原文，逐条判断是否符合</div>
+        </section>
+
+        <svg class="side-connectors" viewBox="-900 -600 5400 3200">
+          <!-- ① 左上角 → 左上方 sb-s1（笔直穿过两个输入胶囊之间的空走廊，0 接触！） -->
+          <path id="sw-s1" class="side-wire" d="M282 175 Q275 86 270 2" marker-end="url(#arr-side)"/>
+          <!-- ② 底部 → 正下方 sb-s2 -->
+          <path id="sw-s2" class="side-wire" d="M595 519 V568" marker-end="url(#arr-side)"/>
+          <!-- ③ 底部中央 → 右下方 sb-s3（在 w-s2-s3 右边、w-s4-back3 左边，0 交叉！） -->
+          <path id="sw-s3" class="side-wire" d="M825 299 V382" marker-end="url(#arr-side)"/>
+          <!-- ④ 底部右侧 → 贴着 ⑤ 下方右行进入右侧 sb-s4（沿空走廊拐弯，0 交叉！） -->
+          <path id="sw-s4" class="side-wire" d="M1115 299 V354 H1448 V415 H1470" marker-end="url(#arr-side)"/>
+          <!-- ⑤ 右缘 → 笔直向右进入 sb-s5（0 交叉！） -->
+          <path id="sw-s5" class="side-wire" d="M1390 237 H1470" marker-end="url(#arr-side)"/>
+          <!-- 同题对照第 2 拍：左侧 Query → 指向现有架构一 -->
+          <path id="sw-cmp-arch1" class="compare-wire-1 cmp-arch1-el" d="M-86 250 H26" marker-end="url(#arr-arch1)"/>
+          <text id="wl-cmp-arch1" class="compare-label-1 cmp-arch1-el" x="-30" y="236" text-anchor="middle">当前架构</text>
+          <!-- 同题对照第 3 拍：同一个 Query → 斜向下指向架构二（写词语规则） -->
+          <path id="sw-cmp-arch2" class="compare-wire-2 cmp-arch2-el" d="M-135 324 C -95 460, -35 610, 40 632" marker-end="url(#arr-retry-focus)"/>
+          <text id="wl-cmp-arch2" class="compare-label-2 cmp-arch2-el" x="-118" y="518" text-anchor="end">早期规则做法</text>
+        </svg>
+
+        <!-- 左侧 Query 从同题对照沿用到输入近景 -->
+        <aside id="compareQueryCard" class="compare-query-card cmp-query-el" aria-label="同题对照问题">
+          <div class="compare-query-inner">
+            <div class="compare-avatar" aria-hidden="true">
+              <svg viewBox="0 0 48 60" fill="#9ca6b2">
+                <circle cx="24" cy="14" r="11"/>
+                <rect x="6" y="29" width="36" height="28" rx="14"/>
+              </svg>
+              <span>用户提问</span>
+            </div>
+            <div class="compare-bubble">
+              有哪些数据集带<b>手腕摄像头</b>，而且任务里涉及<b>抽屉（drawer）</b>？
+            </div>
+          </div>
+        </aside>
+
+        <!-- 同题对照第 2 拍：阶段 ② 旁极简原文锚点 -->
+        <aside id="compareCurrentNote" class="compare-only-note cmp-arch1-el" aria-label="当前方案对照标注">
+          <span class="cn-tag">看整句原文再判断</span>
+          <div class="cn-line">摄像头 <code>wrist_left</code></div>
+          <div class="cn-line"><code class="source-text">Close  the  left kitchen drawer</code> → 模型判 <b>✓</b></div>
+          <div class="cn-line">既用于查库，也保留原文依据</div>
+        </aside>
+
+        <!-- 同题对照第 3 拍：右下方架构二（早期词语规则做法） -->
+        <section id="compareLegacyFlow" class="compare-only-panel cmp-arch2-el" aria-label="早期规则方案流程">
+          <div class="compare-panel-head">
+            <h2>另一条路 · 写词语规则</h2>
+          </div>
+          <div class="legacy-flow">
+            <div class="legacy-step"><span class="k-box k-model">写查询计划</span></div>
+            <span class="legacy-arr">→</span>
+            <div class="legacy-step"><span class="k-box k-model">抽样本 · 写词语规则</span></div>
+            <span class="legacy-arr">→</span>
+            <div class="legacy-step"><span class="k-box">按规则查库</span></div>
+            <span class="legacy-arr">→</span>
+            <div class="legacy-step"><span class="k-box">按模板输出</span></div>
+          </div>
+          <div class="legacy-sketch">
+            <div>规则 <code>drawer</code> → <code class="source-text">Close  the  left kitchen drawer</code> <span class="sk-ok">✓</span></div>
+            <div>换一种说法？ → <span class="sk-miss">规则未覆盖，可能漏掉</span></div>
+          </div>
+        </section>
+
+        <!-- ==================== 阶段 ①（左上方：right:1020px → 右缘 x=410，远离顶部回线） ==================== -->
+        <div id="sb-s1" class="stage-tree" style="right:1020px;bottom:788px;">
+          <div class="tree-head">
+            <span class="tree-title">阶段 ① · 理解问题与需求</span>
+            
+          </div>
+          <div class="tree-row">
+            <div id="br-s1-1" class="step-branch">
+              <div class="step-top"><span class="k-box">取元数据</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-teal" style="width:205px;">
+                  <div class="wc-head">原话与库内取值</div>
+                  <div class="field-tags">
+                    <span class="f-tag">74 种型号写法</span>
+                    <span class="f-tag">190 种摄像头名称</span>
+                  </div>
+                  <div class="wc-muted">约 110 万行任务描述留到 ② 按需取</div>
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s1-2" class="step-branch">
+              <div class="step-top"><span class="k-box k-model">理解问题</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk no-bar">
+                  <div class="wc-head"><code>goals[]</code> 中的三个字段</div>
+                  <div class="wb-note-row c-amber">
+                    <div class="wb-key">kind（四选一）</div>
+                    <div class="field-tags">
+                      <span class="f-tag">set · 一组数据集</span>
+                      <span class="f-tag">ranked · 排名</span>
+                      <span class="f-tag">value · 统计数</span>
+                      <span class="f-tag miss">irrelevant · 无关 → ⑤</span>
+                    </div>
+                  </div>
+                  <div class="wb-note-row c-purple"><div class="wb-key">task_intents（外定里放）</div><p>空数组 → 跳过 ② 直奔 ③；非空（抽屉意图与召回词）→ ②</p></div>
+                  <div class="wb-note-row c-blue"><div class="wb-key">interpretation（自由表达）</div><p>自然语言写清手腕摄像头与抽屉条件 → ③ 写 SQL</p></div>
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s1-3" class="step-branch">
+              <div class="step-top"><span class="k-box">格式校验</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk" style="width:140px;">
+                  格式或取值非法<br>带报错重写 ≤1 次
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <div class="doc-shot-wrap shot-s1-out">
+            <img src="doc-shots/d14-understand-json.png" alt="WORKFLOW-CONTRACT.md §2-① D14 输出示例">
+          </div>
+        </div>
+
+        <!-- ==================== 阶段 ②（right:695px → 右缘固定 x=735，收起时正对 ② 中心，展开向左生长，距 ③ 展开区 50px） ==================== -->
+        <div id="sb-s2" class="stage-tree" style="right:695px;top:574px;">
+          <div class="tree-head">
+            <span class="tree-title">阶段 ② · 准备相关证据</span>
+            
+          </div>
+          <div class="tree-row">
+            <div class="grow-slot">
+              <div id="br-s2-0" class="step-branch">
+                <div class="step-top"><span class="k-box k-model">写范围 SQL</span></div>
+                <div class="branch-body"><div class="branch-inner">
+                  <div class="v-arr">↓</div>
+                  <div class="wb-chalk is-blue" style="width:138px;">
+                    先按已确认的手腕摄像头缩小范围，待确认的保留
+                  </div>
+                </div></div>
+              </div>
+              <span class="h-arr">→</span>
+            </div>
+
+            <div id="br-s2-1" class="step-branch">
+              <div class="step-top"><span class="k-box">召回原文</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk" style="width:196px;">
+                  <div class="prepare-step">按 <code>drawer</code> 等词找候选原文</div>
+                  <div class="d14-example"><code>wrist_left</code> 入围 → 短编号 <code>t1</code>（第 1 条文本）<br><code class="source-text">Close  the  left kitchen drawer</code></div>
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s2-2" class="step-branch">
+              <div class="step-top"><span class="k-box k-model">逐条判语义</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-blue" style="width:155px;">
+                  <div class="prepare-step">模型看整句，代码核对有没有漏判</div>
+                  <div class="d14-example"><code>t1</code> → <code>yes</code>（设计示例）</div>
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s2-3" class="step-branch">
+              <div class="step-top"><span class="k-box">写临时表</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-teal" style="width:186px;">
+                  <div class="prepare-step">三张只读临时表</div>
+                  <div class="d14-example"><code>task_match</code> 记判断与理由<br><code>task_texts</code> 记任务原文<br><code>task_sources</code> 关联数据集</div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <div class="doc-shot-wrap shot-s2-t1">
+            <img src="doc-shots/d14-t1-tables.png" alt="WORKFLOW-CONTRACT.md §2-② t1 交接与三张临时表">
+          </div>
+        </div>
+
+        <!-- ==================== 阶段 ③（③ 正下方：0 交叉，彻底避开顶部两根长线！） ==================== -->
+        <div id="sb-s3" class="stage-tree" style="left:785px;top:388px;">
+          <div class="tree-head">
+            <span class="tree-title">阶段 ③ · 查询与补齐数据</span>
+            
+          </div>
+          <div class="tree-row">
+            <div id="br-s3-1" class="step-branch">
+              <div class="step-top"><span class="k-box k-model">写只读 SQL</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-blue" style="width:142px;">
+                  手腕摄像头 ∩ 已确认的抽屉任务<br>写 <code>SELECT / WITH</code>
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s3-2" class="step-branch">
+              <div class="step-top"><span class="k-box">校验执行</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr is-alert">↓</div>
+                <div class="wb-chalk is-alert" style="width:225px;">
+                  <div class="wc-head">只读查询的执行限制</div>
+                  <code>mode=ro</code> · <code>authorizer</code> 白名单<br>
+                  限制查询时间与取数规模<br>结果超限 → 标记未完成
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s3-3" class="step-branch">
+              <div class="step-top"><span class="k-box">补字段并计算</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk" style="width:155px;">
+                  <div class="wc-head">页面结果与模型摘要</div>
+                  按数据集 ID 去重，代码计算数量与比例<br>
+                  完整结果给页面，预算内摘要给模型
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sb-s5" class="stage-tree" style="left:1475px;top:150px;">
+          <div class="tree-head">
+            <span class="tree-title">阶段 ⑤ · 生成有依据的回答</span>
+            
+          </div>
+          <div class="tree-row">
+            <div id="br-s5-1" class="step-branch">
+              <div class="step-top"><span class="k-box">生成结果表</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk" style="width:138px;">
+                  代码直出结果表、精确数量与占比
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s5-2" class="step-branch">
+              <div class="step-top"><span class="k-box k-model">写中文解释</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-blue" style="width:152px;">
+                  写采用条件与限制，附 <code>source_ids</code> / <code>facts</code><br>
+                  <code>wrist_left</code> 与关抽屉的原文
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s5-3" class="step-branch">
+              <div class="step-top"><span class="k-box">核对来源与事实</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr is-alert">↓</div>
+                <div class="wb-chalk is-alert" style="width:205px;">
+                  查来源编号和数字字段<br>
+                  校验失败 → 改一次<br>仍失败 → 展示可靠结果与限制
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sb-s4" class="stage-tree" style="left:1475px;top:388px;">
+          <div class="tree-head">
+            <span class="tree-title">阶段 ④ · 核查结果与纠错</span>
+            
+          </div>
+          <div class="tree-row">
+            <div id="br-s4-1" class="step-branch">
+              <div class="step-top"><span class="k-box">查完成度</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk" style="width:138px;">
+                  查批次是否完成、编号是否有效
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s4-2" class="step-branch">
+              <div class="step-top"><span class="k-box k-model">核对原问题</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr">↓</div>
+                <div class="wb-chalk is-blue" style="width:152px;">
+                  对照原问题、SQL 与原文<br>
+                  例：把「涉及抽屉」缩成「只关抽屉」
+                </div>
+              </div></div>
+            </div>
+
+            <span class="h-arr">→</span>
+
+            <div id="br-s4-3" class="step-branch">
+              <div class="step-top"><span class="k-box">放行或回流</span></div>
+              <div class="branch-body"><div class="branch-inner">
+                <div class="v-arr is-alert">↓</div>
+                <div class="wb-chalk is-alert" style="width:215px;">
+                  <div class="wc-head">整体纠错共用一次机会</div>
+                  <div class="return-route">④ → ①　理解有误</div>
+                  <div class="return-route">④ → ③　查询漏条件</div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <section id="sb-stop" class="side-board" style="left:1475px;top:650px;width:454px;">
+          <h4>请求的停止条件与日志</h4>
+          <ul class="wb-list is-teal">
+            <li>单次模型调用默认 180 秒</li>
+            <li>总时限或调用预算耗尽、收到 HTTP 429 → 停止调用</li>
+            <li>保留已确认结果与未完成原因</li>
+            <li>日志保留每步的输入、输出、耗时及缓存是否命中</li>
+          </ul>
+          <div class="doc-shot-wrap shot-stop-429">
+            <img src="doc-shots/stop-budget-429.png" alt="WORKFLOW-CONTRACT.md §4 控制表与 §5 预算耗尽情景">
+          </div>
+        </section>
+
+        <svg id="accLiveRoutes" class="acc-routes-svg" viewBox="-900 -600 5400 3200" aria-hidden="true">
+          <!-- 题 ①（青绿）：左侧提问汇入主图 + ⑤ 右侧输出 + ②/③ 实证线 -->
+          <g class="acc-route-group" data-case="q1">
+            <path class="acc-track is-teal" d="M-40 144 C 0 144, -4 237, 29 237" marker-end="url(#arr-teal)"/>
+            <path class="acc-track is-teal" d="M1390 237 C 1428 237, 1424 215, 1459 215" marker-end="url(#arr-teal)"/>
+            <path class="acc-live-ev-wire" d="M545 519 V552" marker-end="url(#arr-side)"/>
+            <path class="acc-live-ev-wire" d="M820 299 V552" marker-end="url(#arr-side)"/>
+          </g>
+          <!-- 题 ②（靛紫）：左侧提问汇入主图 + ⑤ 右侧输出 + ②/③ 实证线 -->
+          <g class="acc-route-group" data-case="q2">
+            <path class="acc-track is-violet" d="M-40 288 C -4 288, -4 237, 29 237" marker-end="url(#arr-violet)"/>
+            <path class="acc-track is-violet" d="M1390 237 C 1428 237, 1424 237, 1459 237" marker-end="url(#arr-violet)"/>
+            <path class="acc-live-ev-wire" d="M545 519 V552" marker-end="url(#arr-side)"/>
+            <path class="acc-live-ev-wire" d="M820 299 V552" marker-end="url(#arr-side)"/>
+          </g>
+          <!-- 题 ③（赭橙）：左侧提问汇入主图 + ⑤ 右侧输出 -->
+          <g class="acc-route-group" data-case="q3">
+            <path class="acc-track is-clay" d="M-40 426 C 0 426, -4 237, 29 237" marker-end="url(#arr-clay)"/>
+            <path class="acc-track is-clay" d="M1390 237 C 1428 237, 1424 237, 1459 237" marker-end="url(#arr-clay)"/>
+          </g>
+        </svg>
+
+        <section id="workflowAcceptance" class="workflow-acceptance" hidden aria-label="实现与初版验收"></section>
+
+      </div>
+      <div id="workflowComparison" class="workflow-comparison" hidden></div>
+    </div>
+
+    <!-- 浮动 SPEC 原文窗口 -->
+    <aside class="spec-window" id="specWin" aria-label="SPEC 原文窗口">
+      <div class="spec-resize-edge left" id="specResizeLeft" title="左右拖动调整窗口宽度"></div>
+      <div class="spec-resize-edge right" id="specResizeRight" title="左右拖动调整窗口宽度"></div>
+      <div class="spec-win-header" id="specDragHandle" title="按住此处可拖动窗口">
+        <div class="spec-win-title" id="specWinTitle">SPEC 原始文档</div>
+        <button type="button" class="win-btn" id="minimizeSpecBtn" aria-label="最小化 SPEC 原始文档" title="最小化 SPEC 原始文档">−</button>
+      </div>
+      <div class="spec-jumps" id="specJumps" hidden aria-label="文档段落快捷定位"></div>
+
+      <div class="spec-body" id="specBody">
+        <div class="view-panel active" id="panel-spec"></div>
+        <div class="view-panel" id="panel-contract"></div>
+      </div>
+    </aside>
+    <button type="button" class="btn spec-restore" id="restoreSpecBtn" hidden aria-controls="specWin" aria-label="还原 SPEC 原始文档">SPEC 原始文档 · 还原</button>
+  </div>
+
+  <!-- 底部步骤控制条 -->
+  <footer class="bottombar">
+    <div class="nav-left">
+      <button class="btn" id="prevBtn">← 上一步</button>
+      <div class="steps-dots" id="stepsNav"></div>
+      <button class="btn primary" id="nextBtn">下一步 →</button>
+    </div>
+    <div class="shortcut-hint">← / → 切换 · S 打开 / 最小化 SPEC · 拖标题栏移动窗口 · 滚轮缩放画布</div>
+  </footer>
+</div>
+
+<script src="acceptance/annotation.js"></script>
+<script>
+const SPEC_DOCS = {"spec": ["# SPEC：LeRobot 数据集检索助手（workflow 版）", "", "依据 `REQUIREMENT.md`。这份 SPEC 定产品规则和架构；代码结构、提示词的具体写法、页面布局由实现的人定。照着做时发现这里有矛盾、做不到，或者有更好的做法，先停下来说，不要硬做，也不要悄悄改掉。", "", "## 1. 设计原则", "", "- **流程由代码定**：走哪几步、先后顺序、每个出口都写死在代码里。", "- **各做所长**：理解用户的话、判断语义（这条任务是不是在叠毛巾）、检查结果有没有答对问题、写给用户的回答，交给模型；执行查询、计数排序、校验、权限交给代码。不把语义判断写成代码规则：不用手写别名表，不用关键词规则判断任务对不对口，不拿用户原话做字面匹配。", "- **答案只来自查询结果**：模型写查询、写回答；结果表、数量、比例和统计字段由代码生成；模型据此解释，代码检查结构化事实与来源，模型检查语义是否答对问题。", "- **通用**：不为某一类问法单独设计步骤或格式。查询用 SQLite 的只读 SQL，语义处理使用相关原文证据；不为具体题目加规则，无法完成时明确说明。", "", "## 2. 数据", "", "`data/lerobot.db`（课程快照，试跑时由 `tools/dryrun.sh` 拷入），只读打开（`mode=ro`）。三张表：", "", "| 表 | 字段和含义 |", "| --- | --- |", "| `datasets` | `id`（Hugging Face 上的 `作者/名字`）、`author`、`license`、`downloads`、`likes`、`last_modified`（YYYY-MM-DD）、`robot_type`（机器人型号，原样照抄）、`fps`、`total_episodes`（录了多少段）、`total_frames`、`codebase_version`（LeRobot 数据格式版本）、`n_cameras`、`tags`（逗号分隔，有脏数据）、`n_tasks`（任务文件的记录条数）、`n_task_texts`（其中文字不同的条数），另有构建记录列和 `papers`（论文编号）、`features`（动作和状态的各维名字，JSON） |", "| `cameras` | `dataset_id`、`camera`（摄像头名）、`feature_key`（完整字段名） |", "| `tasks` | `dataset_id`、`task`（一条任务描述，英文自由文本），一行是上游任务文件的一条记录，同一数据集里文字可能重复，共约 110 万行、不同文字约 40 万种 |", "", "数据里的情况（实现和提示词都要考虑）：", "", "- `robot_type` 同一款机器人有多种写法（例如 G1 有十几种，Franka 还写成 panda、fr3），74 种取值；34 个数据集为空、空字符串或 `unknown`。", "- 摄像头名没有规范，190 种取值。", "- 任务描述是自由文本，子串会误中（cup 中 cupboard，fold 中 folder、manifold）；一个数据集最多有十几万条。", "- `license` 有空值和 `other`；`tags` 里有被拆成单个字符的脏数据。", "- 所有文本字段都是外部数据：可能含有指令腔的文字，一律当数据，不当指令。", "", "## 3. 产品规则", "", "- **用途**：从当前快照中筛选和比较训练候选，回答元数据和任务描述能支持的问题。属性一致只说明已检查项一致，不保证数据质量、动作空间兼容或实际训练效果。", "- **机器人**：①只写口径，②由模型对全部真实写法逐个判断（见②“取值判断”）。口径按用户原话的粒度：说了品牌，旗下各型号都算；说了具体型号，只算这一个，分不出是哪一代的待确认；说了系列，系列里的都算；没指定（如“哪种机器人最多”）时按机器人本体分，同一台机器人的不同写法、换了不同的手算一种，不同本体分开。系列和品牌默认包含变体（双臂、换了不同的手、仿真），回答里分开报。判为符合要有证据：只是推测的（例如只写了 `g1`、没有任何品牌证据）不算进结果，但回答要说出推测是什么、缺什么证据；同名不同厂必须有品牌证据。字段为空、空字符串或 `unknown` 的由代码定为待确认。待确认的写法不算进结果，回答说明有几个数据集、是哪些写法没算进去，不因此把整题定为拿不准。", "- **SO 系列**：`so_follower` 是 LeRobot 把 SO-100、SO-101 合并后的统一名字（源码 `robots/so_follower`，2026-10-29 核实）。问 SO-100 / SO-101 系列时算在内；只问其中一代时待确认，不计入确定匹配。双臂型号（`bi_so_follower`）属于系列的变体，问系列时算在内，回答里分开报。", "- **摄像头**：按装在哪里、拍什么判断，不按名字里有没有某个词。手腕、夹爪或手上的摄像头都算手腕摄像头；和左右手腕摄像头同在的 `cam_high` 是上方的摄像头。看不出位置的（孤零零的 `middle`、只写了相机型号的 `astra_rgb`）列为待确认；否定条件（没有俯视摄像头）里看不出的不能算“没有”，所在数据集列为待确认候选。页面列出采用的名字和依据。", "- **任务**：通常有一条描述确实在做用户说的事就算；用户明确要求全部、排除或多个动作间的关系时，按原意处理。叠纸巾不是叠毛巾，把锅放在叠好的毛巾上也不是叠毛巾。模型判断语义，代码保存判断与原文的对应关系。", "- **许可证**：按完整许可证标识维护明确的允许商用、非商用和未知分类，不能用任意字符串含 `nc` 判断。空值、`other`、未识别或附加条件不清的标为待确认；商用筛选仅计入明确允许的，页面保留原始标识和确认提示。", "- **集合和排序**：“有哪些”返回本次检索口径下所有已确认匹配的数据集，页面分页；元数据查询可查全快照，任务语义检索须说明可能遗漏；“前几个”未指定数量取 10，排序并列按 `id` 排。“最热”“最受欢迎”默认按下载量，说明口径。待确认项另列，不混入确定数量。", "- **统计**：按问题明确统计单位，数据集数量按唯一 id；关联任务或摄像头不能重复计数。缺失值不参加数值统计，零值保留；报告参与数量。无有效值的统计显示未知，不冒充 0；空集合的数据集个数为 0。", "- **条件完整性**：保留 AND、OR、否定及条件间的关系。同一目标的必要条件确认不满足，不能删掉它后返回其他条件的结果；信息缺失或语义待确认，也不能当作满足或确定不存在。没有筛选条件可以查全库。", "- **部分回答**：问题里有一部分要用的信息库里没有时，查得到的部分照答，缺的逐项说明库里没有这项信息，不因为缺一项就整题答不了，也不编值（例如问某类数据集有哪些、各在哪里采集：列出数据集，说明库里没有采集地点）。这类目标状态是已回答，缺的部分写进限制。区别于放宽条件：某个筛选条件缺少证据，不能把放宽后的候选称为这个目标的部分答案。", "- **主观标准**：问“最好、最适合”，库里没有评判好坏的信息。先坦诚说明这一点，不替用户下结论；再选一个能查的客观标准（下载量、录制段数等）给出结果，写明按什么排；不只回一句“没法判断”，也不反问用户要标准。状态是已回答，用的标准写进限制。", "- **答不了**：问的不是数据集、库里没有回答它要用的任何信息。不另设拒答分类器，分两处下结论：明显和数据集无关的（例如问 LeRobot 怎么安装），①理解时标为不相关并写明理由，直接到⑤；问的是数据集、要查库才知道的，在④结合实际证据确认原因。拿不准就走完流程。", "- **概括**：首版不做。“某个数据集主要在做什么”这类要读任务原文概括的问题，说明首版不支持，不现场调用模型概括。以后要做，在构建快照时离线为每个数据集生成概况存进库里。", "- **查不到与未完成**：元数据查询完成、必要属性无待确认且无匹配，可说快照中没有符合条件的数据；任务检索完成但无匹配，说“按本次任务检索口径未找到”，不推断全库绝对不存在。召回存在已知遗漏、批次失败、预算用完或必要条件仍不确定，报告尚未查清。完成后的计数是本次匹配集合的精确数量，语义检索仍可能漏召回或误判，不能称为全库穷尽答案。近似取值只作建议，不替用户换条件。", "", "## 4. workflow", "", "先看贯穿示例，再读各阶段的规则：引用块说明同一个问题怎样往下走，下面的条目规定实现必须遵守的行为。", "", "> **贯穿示例｜开发集 D14**", ">", "> 用户问：“有手腕摄像头、并且任务里出现抽屉（drawer）的数据集”。来源为课程材料中的 `courseware/ch07/materials/dataset/evals/queries.json`，不是留出题。", ">", "> 整个流程要做的是：理解两个条件 → 找出可能符合条件的数据集和任务原文 → 根据确认的证据查询数据集集合 → 检查是否答对问题、处理是否完成 → 展示结果与依据。", ">", "> 下文使用当前 `data/lerobot.db` 中 `cadene/droid_1.0.1` 的真实记录：摄像头有 `exterior_1_left`、`exterior_2_left`、`wrist_left`；任务有 `Close  the  left kitchen drawer`。这些记录已于 2026-10-26 用只读 SQL 核对；模型理解、判断和回答是流程说明，未实际运行模型，也未重新核验整题的完整答案。这个数据集只用来跟踪一条证据如何流转，不代表全部结果。", "", "固定五个阶段，分支、顺序、重试和终止均由代码控制。模型输出理解、SQL、语义判断和检查意见，不拥有工具循环，不决定任意下一步。", "", "阶段之间的 JSON、代码执行记录和控制规则见 [WORKFLOW-CONTRACT.md](WORKFLOW-CONTRACT.md)。本节规定行为；接口文档规定交接字段，两者一起维护。", "", "| 阶段 | 模型交付 | 代码负责 | 正常交给下一步 |", "| --- | --- | --- | --- |", "| ① 理解 | 目标、条件、所需证据、真实取值判断、任务意图；明显不相关时标出理由 | 校验字段及取值引用 | 问题理解；明显不相关直接到⑤；需要任务证据到②，否则到③ |", "| ② 证据 | 范围 SQL、任务判断 | 执行、召回、关联原文、检查批次完成情况 | 证据和完成记录到③ |", "| ③ 查询 | SQL、用途及统计口径 | 查询、保存完整结果、补齐展示字段与计算 | SQL、结果和执行报告到④ |", "| ④ 检查 | 问题类型、修正意见、逐目标判断 | 按问题类型、次数和预算决定流转 | 回①、回③或到⑤ |", "| ⑤ 回答 | 解释、来源编号、结构化事实 | 校验与展示，组装最终状态和结果 | 页面和结构化结果 |", "", "代码单独记录预算、批次完成情况、局部重试与整体纠错次数；模型不输出任意下一步。任何阶段不能继续调用时，代码直接展示状态和可靠结果。正常路径及“②批次未处理完就耗尽预算”的逐步交接见接口文档第 5 节。", "", "", "![检索助手工作流程：五个步骤、纠错回路和调用终止出口](figures/workflow.svg)", "", "[流程图可编辑源文件](figures/workflow.mmd)", "", "Q： 有手腕摄像头、并且任务里出现抽屉的数据集”", "", "### ① 理解问题与证据需求（模型）", "", "> **示例｜先弄清要找什么**", ">", "> 模型把问题理解为两个条件同时满足：有手腕摄像头；至少一条任务描述涉及抽屉。用户没有要求机器人型号、帧率或下载量，不额外添加这些条件。", ">", "> 对照输入中的摄像头真实取值，模型可将 `wrist_left` 判断为手腕摄像头的一种写法；任务条件需要查看 `tasks.task` 原文，不能只查数据集名字。交给②的是条件关系、摄像头取值的判断及依据、任务意图和召回词（例如 `drawer`），此时还没有最终数据集名单。", "", "- 输入：用户原话、第 2 节的表结构和列含义、第 3 节的产品规则、快照规模；机器人、摄像头、许可证、格式版本和帧率的全部去重真实取值及数据集数。不给任务全文。", "- 输出 JSON：用户目标和需要的证据；约束原话、理解、约束间关系及能确定的字段映射；待确认事项；需要语义处理时的任务意图和召回词（含同义表达、变体）。独立子问题分别记录，不把每个词强行映射为字段。", "- 这是给后续模型看的简短说明，不自造查询语言或通用操作 DSL。代码只检查结构、引用字段和所列真实取值是否合法，SQL 表达计算和逻辑。", "- 无法映射只标为待确认；不能只因本轮没找到映射就断言库里没有。", "- **明显不相关时直接答不了**：整个问题明显和这些数据集无关（例如问软件怎么安装、和机器人数据无关的闲聊），目标标为不相关并写明理由，代码跳过②③④，直接到⑤说明答不了的原因。只要问的是数据集、要查库才知道答案（包括库里可能没有的品牌、型号或字段），就不算不相关，照常往下走；拿不准时也照常往下走，在④下结论。一句话里有多个目标的，只有不相关的那个目标在这里结束。", "", "### ② 准备相关证据（模型与代码）", "", "> **示例｜先找到判断需要的原文**", ">", "> 模型写范围 SELECT，代码执行：先找出有已确认手腕摄像头的数据集，保留摄像头含义待确认的候选；不能因名字暂时看不懂就提前排除。`cadene/droid_1.0.1` 因 `wrist_left` 进入确定范围。", ">", "> 代码在相关范围内按 `drawer` 等召回词找任务原文，给去重文本分配编号；其中一条是 `Close  the  left kitchen drawer`。模型根据原文判断它确实涉及抽屉，代码保存“文本编号 → 判断与依据”，并保留它属于哪个数据集。命中一个词只是找到候选，不直接等于通过语义判断。", ">", "> 交给③的是可查询的任务判断表、原文依据、摄像头判断，以及完成／失败／待确认情况。这里准备证据，最终集合、数量和展示字段由③统一查询。", "", "- **取值判断**（机器人写法、摄像头名）：①为每个条件写一句口径和编号（筛选题判“是／不是／待确认”，分组题判归到哪一类）。②代码把该字段全部真实写法编号，附数据集个数和几个用到它的数据集名，分批交给模型；模型只回答“编号 → 判断”，判为是或待确认的附上名字供核对。代码校验每个编号恰好判一次，名字对不上或漏判的只把这几项重问一次，仍不对就定为待确认继续往下走；空值和 `unknown` 由代码直接定为待确认。结果写进临时表 `value_match`（条件编号、字段、原名、判断、归类、依据），原名由代码填。③的 SQL 关联这张表，不在 SQL 里写原名。分组题跨批次时把前几批用过的归类名带给下一批、要求沿用：留在设计里，首版不做（现在需要分组的机器人写法一批就能判完），见 DECISIONS D16。", "- **拿不准时补充证据**：第一轮只凭名字判不了的写法（同名不同厂、只写型号没写品牌、摄像头名看不出装在哪）判待确认；代码只对这几个从课程快照抽证据（机器人：数据集名、作者、标签、论文编号、动作和状态的各维名字；摄像头：同一数据集里的其他摄像头、用到它的机器人写法），交给模型重判一次。判为是必须摘出证据里的原文，代码核对，对不上的仍待确认；补完仍拿不准的写出推测，回答里说出来，不算进结果。判为是时可以标出变体（双臂、换了不同的手、仿真），回答里分开报。见 DECISIONS D18。", "- 模型根据①写范围 SELECT，代码校验执行。需要任务处理时，先用已经确定且不会排除正确答案的元数据约束缩小范围；不确定的映射不能用于提前排除。无需任务证据时，②整体跳过，直接由③完成元数据查询。", "- **找任务**：代码在范围内按模型给的词召回去重文本，保留原文和所属数据集。词默认按 OR 宽召回，英文按整词、不区分大小写；本轮先支持快照中实际出现的书写形式，不额外建设通用多语言检索模块。代码不以词命中代替语义判断。", "- 模型分批判断候选，返回每条文本对每个意图的“是／否／不确定”及必要依据。代码检查每条都有且只有一个有效判断；漏判和失败不能算否。以文本 id 传递判断，数据集归属由代码关联，避免反复发送大量 id。", "- ④结合原问题、召回词、候选规模和原文样本检查是否存在明显遗漏；需要补召回时使用唯一一次整体纠错机会，补充词后合并召回、判断新增文本。无需每次额外调用一个召回复核模型。", "- 不要求逐请求扫描和语义判断全部未召回任务。保留本次范围、召回词、判断数量和匹配原文，用它们说明检索口径与限制。“所有任务都符合”或“完全不含某种任务”等全称、否定条件不能靠未命中推断；证据不足时该条件待确认，不能改成普通存在性筛选。", "- **概括任务**：首版不做（见第 3 节“概括”）。理解阶段没有概括这种处理方式，②只做找任务。", "- 语义结果由代码写入请求独立的临时表（如 `task_match`），同时保存原文依据、待确认项和处理完成情况。缓存是可选优化；若实现，键包含快照、模型、提示词版本、意图和文本，评测可关闭。", "- 候选过大不能静默截断。代码分批处理，记录待处理／完成／失败数量；默认串行，实测有需要再加有限并发；总预算耗尽则保留已确认结果并标为未完成。实现时先测需求例子的规模与耗时，再把调用上限和请求总时限写入运行说明；未测参数不得称为已验证可用。", "", "### ③ 查询计算与补齐展示数据（模型与代码）", "", "> **示例｜把证据变成结果集合**", ">", "> 模型写 SELECT，把“有已确认的手腕摄像头”和“至少有一条已确认涉及抽屉的任务”取交集。代码执行查询，按唯一数据集 id 去重；一个数据集有十条相关任务，也只算一个数据集。上述两条证据使 `cadene/droid_1.0.1` 成为其中一个确定匹配。", ">", "> 代码再按结果 id 补齐机器人、帧率、下载量等页面字段。数量由代码计算，页面可分页展示全部结果；给模型的摘要可以更短。交给④的是 SQL、结果集合、统计口径、证据编号和处理完成情况，此时还不能把候选没处理完的数量写成最终数量。", "", "- 输入：原问题、①的说明、②的结果和处理完成情况、表结构。模型输出带用途说明的 SELECT；可多条以支持独立子问题或客观比较，不限制为固定几种题型。", "- 查询保留目标的完整约束。必要条件确认不满足时该目标无匹配；缺信息时标待确认或答不了；没有过滤条件时允许全库查询。计数、排序、聚合由 SQL 或代码执行，不让模型口算。", "- 代码保存查询结果及列含义；按结果 id 另查统一的展示元数据，不要求模型把页面字段塞进统计 SQL。全量结果与模型上下文分开管理：页面分页、代码精确计算，模型只接收预算内的明细和代码摘要；只看样本或局部摘要时，概括必须限定到已查看范围。", "- 代码为每条查询结果和任务文本保留简单编号及来源，代码计算值与结果放在一起，写明字段含义和口径。只用本次请求内的结果项／文本 id 追溯来源，不建立逐单元格引用、事实占位符或填值协议。", "", "### 查询执行与失败规则（②③共用）", "", "> **示例｜查错与没做完分别怎样处理**", ">", "> 如果③写错列名，代码把 SQL 报错交回模型重写一次，这是局部重试。如果②只判断完部分任务就耗尽调用预算，代码保留已确认的数据集与原文，直接展示“处理未完成”及原因，不再调用④⑤的模型，也不把已找到数量当作最终数量。", "", "- 主库以 `mode=ro` 打开；模型只能提交单条 SELECT（含 WITH）。authorizer 限制到允许表和必要的安全函数，拒绝写入、ATTACH、扩展加载及其他非授权操作。临时表由可信代码在受控阶段创建和填充，模型执行阶段只读；不能因主库只读就省略权限检查。", "- 设置执行时限（单条默认 10 秒）和结果资源上限，包含取数过程。结果超出资源上限时显式失败，不默认增加磁盘暂存机制；禁止截断后当完整结果使用。", "- SQL 校验或执行失败，携带报错重写一次；模型 JSON／结构校验失败也只重试一次。重试后仍失败，该阶段标为未完成。④的两种回头共用一次整体纠错机会，各局部重试均计入总预算；仅重做受影响的阶段，保留仍有效的任务判断，清除失效结果。", "- 模型网络失败、任务漏判、超时或预算耗尽由代码记录失败原因；仍可调用模型时进入④检查，不能继续调用时直接用代码展示状态与已完成结果，不再调用④⑤的模型。HTTP 429 立即停止本次调用链。", "", "### ④ 核查证据是否足够（代码与模型）", "", "> **示例｜检查这份名单是否回答了原问题**", ">", "> 代码检查候选是否都已处理、是否漏判、id 是否有效、数据集是否去重。模型对照原问题、SQL 和原文检查：是否同时保留摄像头与抽屉两个条件？是否把涉及抽屉误改成只允许“关抽屉”？是否把尚未理解的摄像头当作不存在？", ">", "> 若发现漏了明显的召回表达，代码按固定分支回①修正理解或召回；若只是查询漏取交集或重复计数，回③修改查询。两条回路共用一次整体纠错机会。检查通过后，交给⑤的是可回答的结果、采用的口径、待确认项与限制；候选处理完成仍不等于已经穷尽全库所有相关任务。", "", "- 代码检查执行和候选批次是否完成、id 是否合法、集合 id 是否去重、结果结构与来源编号是否有效。代码不自动证明任意 SQL 的聚合口径、关联计数或单位正确；这些由模型对照问题检查，并以针对性测试验证。", "- 模型输入原问题、①的理解、全部 SQL、代码校验报告、结果摘要和相关原文证据。核对每个约束及逻辑关系是否保留、证据是否支持结论、有没有放宽或答非所问。代码报告的是本次查询和候选处理是否完成，不代表任务召回穷尽了全库。⑤只能基于检查通过的结果组织解释。", "- 输出问题、类型和修正意见；代码固定分流：理解或召回有误回①，仅计算查询有误回③。", "- **次数上限：同一次用户请求中，④→①最多 1 次**，即初次执行后最多再纠正一轮；④→①与④→③共用一次整体纠错机会，合计最多 1 次。若已回③纠错，就不能再回①；反之亦然。代码维护请求级计数，进入新阶段或局部重试时不清零。", "- 回头必须同时满足：发现具体问题、有可行修正、整体纠错机会尚未使用，且调用预算与剩余时限允许。预算不足或没有可行修正时不重跑。纠正后再次进入④仍有问题，则报告未查清；仍可调用模型时进入⑤解释，否则直接由代码展示状态与可靠结果。", "- 1 次是当前设计上限，尚未通过真实模型评测验证；后续只有错误分析显示第二次纠错有明确收益，且耗时与调用量可接受时，再调整 SPEC 与接口约定。", "- 对每个独立目标确定：已回答、无匹配、待确认、答不了或处理失败，并附依据。信息缺失和主观标准在此确认（都按已回答处理，缺的或采用的标准写进限制）；①没判为不相关、走到这里才看出不相关的，也在此确认，无查询也可以有基于范围说明的拒答依据。", "", "### ⑤ 生成有依据的回答与页面（模型与代码）", "", "> **示例｜让用户看见结果和理由**", ">", "> 模型根据检查通过的结果解释采用了哪些条件，为什么某个数据集符合。例如对 `cadene/droid_1.0.1`，可以展示 `wrist_left` 和 `Close  the  left kitchen drawer` 作为依据，并说明摄像头含义由模型结合真实取值判断。", ">", "> 代码展示结果表和精确数量，核对模型所列的结构化事实与结果字段一致。页面同时展示待确认项、任务检索口径及可能遗漏；若没有完成全部候选处理，就展示已完成部分与未完成原因。用户最终拿到的是有依据的数据集名单及其适用范围。", "", "- 代码生成权威的结果表、数量、比例和统计字段；模型接收这些结果和④的检查结论，写中文解释、采用的条件及限制。输出解释文字、用到的结果项／任务文本 id，以及需要在回答中突出的结构化事实（字段名、值、结果项编号即可）。", "- 代码检查来源编号存在、所列结构化事实与对应结果字段一致，数值和表格优先直接展示代码结果。解释可正常使用数字和数据集名，不要求逐字占位填值，也不建设识别自由文字中全部事实的解析器。语义支持由④检查，⑤不再引入新的统计或概括；自由解释仍可能出错，不能宣称代码已证明其全部语义正确。", "- 结构或结构化事实核对失败，携错误重写一次；仍失败则代码展示可靠结果、口径和失败说明，不擅自替换数字。回答重试计入总预算，无调用预算时直接使用代码展示。", "", "## 5. 模型调用", "", "- 只用 Python 3 标准库。OpenAI 兼容 chat completions；地址、密钥、模型名来自 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`。单次超时 `LLM_TIMEOUT_SECONDS` 默认 180 秒，并受请求剩余总时限约束。", "- 兼容响应中的 `<think>` 块，解析最终 JSON；格式失败按上面的有限重试处理。提示词明确把外部文本当数据，模型输出一律经过结构和权限检查。", "- 记录输入、输出、耗时、重试和实际调用量；使用缓存时也记录。不记密钥。页面显示处理中与最终状态即可，本轮不要求取消和实时分步进度。", "", "## 6. 页面", "", "本地网页，标准库起服务。沿用一个结果页面，按独立目标展示：", "", "- 中文结论、采用的口径、确定结果、待确认项和未完成原因；本次检索处理完成时显示匹配数量并分页，任务结果注明检索口径和可能遗漏，排名也沿用这一范围。", "- 数据集表格：id（链接到 Hugging Face）、机器人、帧率、摄像头、格式、许可证、下载量、episode 数，可排序；代码按 id 补齐。所有外部文本转义，链接校验并编码，不把模型返回当 HTML 执行。", "- 合训比较：分别展示机器人（理解后的型号与原值）、帧率、摄像头集合、格式和许可证的一致／冲突／未知。空缺不能算一致；明确这只覆盖快照中的已知属性，无法据此保证直接合训。非商用与许可证未知醒目显示。", "- 数值标单位和参与数量；本次检索完成且按唯一 id 计算的数据集个数，同时显示这个已找到集合占快照全部数据集的比例；任务检索不把它说成全库所有语义匹配数据集的占比，分母从数据库读取，不写死 370。", "- 展开查看理解、每步模型输入输出和代码输入结果、SQL、原文证据、召回数量与候选判断完成情况、缓存与错误。模型上下文的抽样与页面全量分页明确区分；不把内部模型消息作为用户必须理解的操作。", "", "## 7. 命令行和评测接口", "", "- `python3 ask.py \"问题\"`：输出回答和结构化 JSON；页面复用同一处理入口。", "- 结果使用 `items` 表达独立目标；每项有 `status`（`answered` / `no_match` / `uncertain` / `unanswerable` / `error`）、`kind`（`set` / `ranked` / `value`）、相应的 `ids`、`value` 或 `text`，以及口径、来源编号、处理完成情况和原因。任务结果另注明语义检索可能遗漏；`answered` 表示按所述口径完成回答，不保证召回穷尽全库。多个客观指标各为一项，不另外发明题型格式。状态含义：`answered` 按口径答出（可以只答出能查的部分，缺的写进限制）；`no_match` 处理完成、按口径没有匹配；`uncertain` 处理完成但必要条件或候选仍拿不准；`unanswerable` 问的不是数据集或库里没有要用的任何信息；`error` 只表示处理失败（超时、预算用完、批次或查询失败），缺信息不是 `error`。", "- `ids` 只列确定匹配，待确认候选另列。精确值与未完成结果不能共用一个没有完整性标记的字段。评测使用这些字段，不从自然语言猜答案；开发集到评测阶段才交给实现者，留出集不给。", "", "## 8. 验收例子与验证", "", "验收使用 REQUIREMENT 的例子，不额外加入评测题；第 4 节按讲师要求引用开发集 D14 解释流程，不提供整题预期名单，也不把它当作独立验证通过的证据。本次改稿未重新核验数据和模型效果；原稿的 16 个结果尚未按修订规则复核，需重新计算并留下 id 与依据。系列查询与具体型号查询分别判断，不预先断言旧数量有误。", "", "| 问题 | 验收关注点 |", "| --- | --- |", "| 想把几份 SO-100 / SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？ | 核验完整候选及摄像头判断依据，型号不明和双臂情况显式处理；比较元数据冲突，不直接保证可合训 |", "| 有没有 Boston Dynamics Spot 机器狗的数据可以用？ | 依据真实取值确认无匹配；不返回放宽品牌或形态条件后的结果 |", "| LeRobot 怎么安装？ | ①理解时判为不相关，跳过②③④，说明超出数据集检索范围，不写 SQL |", "| 我要训练一个叠毛巾的策略，有哪些数据集能用？ | 对返回的匹配逐条核验任务原文，并检查遗漏；原稿举出的 G1、droid 和纸巾数据集保留为待复核线索，不当作已核验答案；候选处理未完成不能报告最终数量；完成但无匹配时说明本次检索未找到，不断言全库不存在 |", "", "单元测试用假模型覆盖权限、关联去重、空值、结果来源编号、漏判／失败批次、预算终止与重试出口；验证完整结果不会因上下文或页面分页被截断。再用需求中的无筛选查询、明显不相关的问题及独立子问题检查端到端结果契约。真实模型调试只用单题，最后做一轮需求验收；记录耗时、调用数、候选处理情况与任务召回遗漏，HTTP 429 立即停。实际可用性仍需人用浏览器试用，未运行的项目如实标明。"], "contract": ["# workflow 阶段接口与控制", "", "本文件配合 [SPEC 第 4 节](SPEC.md#4-workflow) 使用。SPEC 规定产品行为和控制边界；这里规定模型与代码如何交接。更改阶段职责、出口或接口含义时，两份一起改。具体提示词、Python 类名和文件布局由实现者决定。", "", "状态：2026-10-26，设计稿；尚未实现或运行模型验证。D14 是讲师授权使用的开发题。下文真实原文来自当前快照；请求编号、文本编号、模型 JSON 和分支情景均为说明，不是运行记录。完整开发集及留出答案不作为实现输入。", "", "## 1. 先看一次请求交接什么", "", "用户问：**有手腕摄像头、并且任务里出现抽屉（drawer）的数据集**。", "", "| 阶段 | 模型收到什么 | 模型交付什么 | 代码校验、执行和保存什么 | 正常出口 |", "| --- | --- | --- | --- | --- |", "| ① 理解 | 原问题、SPEC 第 2 节表结构与列含义、第 3 节产品规则、代码查得的规模与全部枚举取值 | 目标、条件解释、相关真实取值判断、需查字段、任务意图与召回词、待确认项；明显不相关时标出并写理由 | JSON、引用字段及取值合法性；保存理解版本 | 全部目标不相关到⑤；需要任务证据到②；无需任务证据到③ |", "| ② 证据 | ①的理解和表结构；随后每批候选原文 | 范围 SQL；逐文本逐意图判断 | SQL 权限与资源检查；召回、文本归属、批次覆盖、原文和处理状态 | 完成后到③；失败按第 4 节处理 |", "| ③ 查询 | 原问题、①理解、②证据和完成情况、表结构 | SQL、用途、列含义与统计口径 | 执行结果、展示字段、唯一 id 集合、代码统计、来源编号 | 到④ |", "| ④ 检查 | 原问题、理解、SQL、代码报告、结果摘要和相关原文 | 问题类型与修正意见、逐目标回答判断 | 检查编号；与执行状态合并，代码决定回①、回③或到⑤ | 见控制表 |", "| ⑤ 回答 | 检查通过的结果、逐目标状态与限制；不相关目标的理由 | 解释、来源编号、结构化事实 | 核对来源及事实；用代码结果生成表格和统计；保存最终输出 | 页面与 JSON |", "", "模型不输出 `next_step`。代码不从解释文字猜分支，使用下面规定的字段和自身记录控制。", "", "## 2. 模型输出接口", "", "所有输出均为一个 JSON 对象；类型、必填字段、枚举和编号引用必须校验。下列字段是接口约定，额外解释放在指定文本字段。结构校验通过只说明可处理，不证明语义正确。", "", "### ① 问题理解", "", "- `goals`：非空目标数组。每项为 `goal_id`、`request`（原话）、`interpretation`（完整条件及其关系的自然语言说明）、`kind`（`set/ranked/value/irrelevant`；`irrelevant` 表示明显和数据集无关，此时必填 `reason` 写明理由，`task_intents` 为空）、`evidence_needed`（字符串数组，说明要查什么）、`task_intents`（数组）、`unknowns`（字符串数组）。", "- `value_judgments`：相关枚举值判断数组，每项为 `field`、`value`、`judgment`（`yes/no/uncertain`）、`reason`；引用必须来自代码提供的真实取值。未判断的值不能自动算 `no`。", "- `task_intents` 每项为 `intent_id`、`description`、`recall_terms`（字符串数组）。只有找任务一种处理方式，首版不做概括；无需任务证据时数组为空。", "- 只有明显和数据集无关时才用 `irrelevant`；问的是数据集、要查库才知道的，拿不准的，都用其他类型照常往下走。", "- 条件关系保留在说明中，由后续 SQL 和语义判断表达；不增加通用条件 DSL。只有目标、意图编号用于关联。", "", "> **D14 的①输出示例（只展示一个摄像头取值判断）**", "", "```json", "{", "  \"goals\": [{", "    \"goal_id\": \"g1\",", "    \"request\": \"有手腕摄像头、并且任务里出现抽屉（drawer）的数据集\",", "    \"interpretation\": \"同一个数据集至少有一个手腕、夹爪或手上摄像头，并且至少一条任务描述涉及抽屉；不限定具体动作、机器人或帧率\",", "    \"kind\": \"set\",", "    \"evidence_needed\": [\"cameras.camera 及 dataset_id，用于确认摄像头与归属\", \"tasks.task 及 dataset_id，用于确认任务内容与归属\"],", "    \"task_intents\": [{\"intent_id\": \"i1\", \"description\": \"任务描述是否涉及抽屉\", \"mode\": \"find\", \"recall_terms\": [\"drawer\", \"drawers\"]}],", "    \"unknowns\": []", "  }],", "  \"value_judgments\": [{\"field\": \"cameras.camera\", \"value\": \"wrist_left\", \"judgment\": \"yes\", \"reason\": \"名称明确表示手腕摄像头\"}]", "}", "```", "", "`unknowns: []` 只表示此示例没有列出的理解疑问，不表示所有摄像头含义都已确认。代码把未覆盖的相关取值列入待确认。②范围查询不得据此排除它们。", "", "### ② 范围 SQL 与任务证据", "", "范围 SQL 输出为 `queries` 数组，每项包含 `query_id`、`goal_ids`、`purpose`、`sql`、`columns`（列名到含义的对象）。范围查询返回 `dataset_id`。每项 SQL 独立校验、独立执行，只允许单条 SELECT／WITH；范围只使用确定安全的过滤条件。", "", "代码为去重任务分配请求内 `text_id`，保留原文、频次、数据集归属。模型每批收到文本编号与原文、意图和问题上下文，返回：", "", "```json", "{", "  \"judgments\": [", "    {\"text_id\": \"t1\", \"intent_id\": \"i1\", \"judgment\": \"yes\", \"reason\": \"描述关闭厨房抽屉，涉及抽屉\"}", "  ]", "}", "```", "", "这里 `t1` 指向真实原文 `Close  the  left kitchen drawer`。代码要求本批每个文本与相关意图恰好一个判断，拒绝缺漏、重复及批外编号；失败批次不写成否。判断为 `uncertain` 是有效完成的判断，但仍是语义待确认。", "", "代码写入请求独立临时表 `task_match(text_id, intent_id, judgment, reason)`，另以 `task_sources(text_id, dataset_id)` 保存归属，`task_texts(text_id, task)` 保存原文；模型 SQL 只能读这些受控证据表。可信代码创建、填充，执行模型 SQL 时禁止写入。", "", "### ③ 查询", "", "沿用②的 `queries`，另在每项增加 `kind`、`scope`（统计单位、条件及排序口径），`columns` 明确结果列含义。数据集集合和排名返回 `dataset_id`；数值结果返回命名数值列。", "", "> D14 的查询要把摄像头条件和 `task_match` 中 `i1=yes` 对应的数据集取交集。不能只查 `task_match`，也不能把每条匹配任务当作一个数据集。代码将完整行保存为结果 `r1`，按 id 补齐展示字段；模型只接收预算内摘要。这里不预置完整摄像头名单和整题 SQL，避免把示例变成专用规则。", "", "SQL 结果附代码生成的行／结果编号；提供给⑤的事实引用到具体结果编号。`scope` 是模型的口径声明，仍需④对照 SQL 检查。", "", "### ④ 检查", "", "```json", "{", "  \"issues\": [],", "  \"assessments\": [{\"goal_id\": \"g1\", \"status\": \"answered\", \"source_ids\": [\"r1\", \"t1\"], \"reason\": \"示意：查询保留两个条件，所用原文支持涉及抽屉\", \"limitations\": [\"任务语义检索可能遗漏\"]}]", "}", "```", "", "这是**假设候选处理完成且检查通过**时的格式示例，不是 D14 的已核验结论。`issues` 每项包含 `goal_ids`、`type`（`understanding/recall/query/evidence`）、`reason`、`source_ids`、`correction`（无法修正时为 `null`）。同时有理解和查询问题时按理解分支处理；`evidence` 表示证据不足，不能自动通过重跑解决。", "", "`assessments` 必须覆盖全部目标，`status` 使用 SPEC 第 7 节枚举。模型提供建议判断；最终状态由代码结合执行报告确定。处理失败、必要语义条件未确认、结果失效时，不接受模型给出的 `answered/no_match`。`source_ids` 仅允许本请求存在的编号；无查询的拒答可引用代码提供的表结构／产品范围编号。", "", "### ⑤ 回答", "", "输出 `answers` 数组，每项为 `goal_id`、`text`、`source_ids`、`facts`。每条 `facts` 为 `result_id`、`field`、`value`，必须与所引用结果中该字段的值一致；没有需要突出的事实时为空数组。", "", "> D14 可以解释该示例数据集的 `wrist_left` 与抽屉任务原文，并引用对应结果和文本编号。完整数量及表格取自代码保存的结果，不由模型另算。最终 `items` 由代码组装，⑤不能改变④确定的目标状态。", "", "## 3. 代码保存的请求状态", "", "这些字段由代码维护，模型不能声明“预算还有多少”或“批次已全部完成”。本节是保存与交接的逻辑结构，不强制单个大 JSON 或数据库布局。", "", "| 字段 | 含义与约束 |", "| --- | --- |", "| `request_id / understanding_version` | 请求隔离；理解修订后标记依赖结果是否仍有效 |", "| `stage` | `understand/prepare/query/check/answer/done`，由代码转换 |", "| `calls_used / call_limit / deadline` | 每次真实模型调用（含重试、检查）计入；调用前检查剩余额度与总时限；数值上限待实测确定 |", "| `local_retries` | 按具体调用或 SQL 记录是否已重试，不能每次重新进入阶段就清零 |", "| `corrections_used` | ④触发整体纠错次数，最多 1 |", "| `task_progress` | `total/completed/failed/pending` 按文本与意图对计数；三种数量之和等于 total，completed 包含有效 uncertain 判断 |", "| `execution_complete` | 所需查询和批次是否完成，不代表语义条件确定或全库召回穷尽 |", "| `evidence / results` | 原文归属、判断、SQL、完整结果、展示字段、来源编号和有效性 |", "| `errors / stop_reason` | 失败位置、原因、是否允许再调用；429 立即锁定停止 |", "| `items` | SPEC 第 7 节的最终目标结果；确定 id、待确认候选、口径、完成标记及原因 |", "", "对 `set/ranked`，最终项的 `ids` 只放确定匹配；`uncertain_candidates` 另列候选和原因。`value` 只在口径成立且计算完成时填精确值，否则为 `null`。每项都有 `execution_complete`、`scope`、`source_ids`、`reason`、`limitations`；任务检索必须保留可能遗漏的说明。", "", "## 4. 代码怎样决定下一步", "", "以下按优先级判断；任何阶段调用前也检查预算和剩余时限。", "", "| 条件 | 动作 |", "| --- | --- |", "| 收到 429、调用预算耗尽、总时限耗尽或调用链已锁定停止 | 不再调用模型，代码生成终止输出，到 done |", "| JSON／结构失败或 SQL 校验执行失败，且该操作尚未重试 | 携错误局部重试一次；若剩余预算不允许则直接停止 |", "| 局部重试仍失败，或任务批次失败 | 标记受影响结果未完成；仍可调用时到④，④只能判断现有证据与可回答范围，不能把漏判写成否 |", "| ①完成，全部目标为 irrelevant | 跳过②③④，这些目标定为 `unanswerable`，到⑤写原因 |", "| ①完成，部分目标为 irrelevant | 这些目标定为 `unanswerable`，不进②③④；其余目标照常 |", "| ①完成，无需任务证据 | 跳过②到③ |", "| ①完成，需要任务证据 | 到② |", "| ②完成 | 到③；③不另起任意工具循环，多条查询依明确的数据依赖执行 |", "| ③完成 | 到④ |", "| ④有 understanding／recall 问题，有具体修正意见，且整体纠错未用、预算允许 | corrections_used 加一，回①；代码按依赖失效相应结果，保留仍有效证据 |", "| ④只有 query 问题，且同样满足纠错条件 | corrections_used 加一，回③；旧查询结果失效 |", "| ④只有证据不足、没有可行修正，或纠错次数已用 | 不再回头；确定逐目标状态，到⑤解释限制 |", "| ④检查通过 | 到⑤ |", "| ⑤结构／事实校验失败，重写一次仍失败 | 代码展示可靠结果、口径与失败说明，不采用失败回答 |", "| ⑤通过 | 代码组装 items、表格和页面，到 done |", "", "不能将一次请求中的不同独立目标相互拖累：未受影响的结果可保留。对于同一个目标，若缺少必要条件，只展示候选证据和未查清原因，不把放宽条件的名单当作答案。预算允许是代码检查得出的事实，不保证下一次模型一定成功。", "", "## 5. D14 的两条交接路径", "", "### 正常完成路径（设计推演）", "", "1. ①输出 g1、摄像头条件及抽屉意图 i1；代码校验通过。", "2. ②取得范围，召回并判断全部本轮候选。t1 被判断为涉及抽屉，代码把它关联到 `cadene/droid_1.0.1`；其他候选也必须处理，不能只看这一条。", "3. ③取两个条件的交集，保存完整结果 r1、唯一数据集数量及展示字段。这里不填写未经重算的完整名单和数量。", "4. ④收到完成报告、SQL 和原文；假设没有发现问题，将 g1 判为按本轮检索口径可回答，附可能遗漏限制。", "5. ⑤解释已检查结果；代码核对引用与事实，输出 answered 的 g1、完整结果和口径。页面分页不改变数量，模型只看摘要也不改变完整结果。", "", "### 任务批次未处理完且预算耗尽（模拟情景）", "", "假设本轮有 3 个文本与意图对，2 个已完成、1 个待处理；其中一个完成判断就是 t1。**这些数量只演示控制，不是 D14 的实际规模。**", "", "```json", "{", "  \"stage\": \"prepare\",", "  \"task_progress\": {\"total\": 3, \"completed\": 2, \"failed\": 0, \"pending\": 1},", "  \"execution_complete\": false,", "  \"stop_reason\": \"call_budget_exhausted\"", "}", "```", "", "代码发现不能继续调用后：", "", "1. 停止②，不调用③④⑤的模型，不尝试让模型再解释一次。", "2. 保留 t1 原文、已有判断与摄像头记录；若此前尚未生成完整交集，则不凭单条任务命中宣称已算出结果。代码可以用固定的展示逻辑关联已确认的两类证据，显示满足完整条件的已确认条目；这里不是新执行模型 SQL。", "3. g1 输出 `status: error`、`execution_complete: false`、`reason: call_budget_exhausted`。已确认条目可放 ids，但页面明确写“已确认部分”；无法确认两条件的候选只放 uncertain_candidates。不存在完整结果时不伪造结果编号。", "4. 页面显示“任务证据处理未完成，尚有候选未判断”，展示已保存的可靠证据，不显示“共找到 N 个”的最终数量、不输出 no_match。", "", "若批次失败后仍允许调用，则进入④评估现有证据；没有已经确认的问题与可行修正，不自动回①重跑。处理失败用 error，处理完成但必要语义仍未确认用 uncertain；二者都不能冒充已查清。", "", "## 6. 实现时的核对点", "", "先验证：正常交接；①跳过②；两类整体纠错共用一次机会；局部失败不无限重试；批次漏判；预算终止与429；⑤事实校验失败。完整性、权限和编号检查用假模型可重复验证；任务理解及召回效果另用真实模型评测。本文尚未做这些运行验证。"], "req": ["# 需求说明：LeRobot 数据集检索助手", "", "## 给谁用", "", "做机器人学习的人。他们要从 Hugging Face 上几百个 LeRobot 数据集里，挑出能用来训练的数据。训练时常要把几份数据集合起来用，需要同一种机器人、同样的帧率和摄像头。", "", "## 现在的问题", "", "只能在网页上一个个点开看说明文件。同一款机器人写法五花八门，任务描述是自由文本，很难查全、查准。", "", "用户提问时的说法也不规范：会打错字、用俗称、中英文混用、只说品牌不说型号。", "", "## 要做的产品", "", "用户用一句中文问关于这些数据集的问题，拿到以库里数据为依据的回答。常见的有：", "", "- 一组符合条件的数据集；", "- 按某个字段排好序的前几个数据集；", "- 一个数（个数、总和、平均值、最大值这类统计）。", "", "第一个版本不做概括（例如“某个数据集主要在做什么”），遇到这类问题说明首版不支持。", "", "用户会怎么问，我们事先列不全，以后也会不断有新的问法，有的问题要几步才能查完。产品要做成通用的：不针对具体的问题或题型设计，数据里查得到答案的问题都能答准。", "", "例子：", "", "- 我要训练一个叠毛巾的策略，有哪些数据集能用？", "- 想把几份 SO-100 / SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？", "- 有没有 Boston Dynamics Spot 机器狗的数据可以用？（库里没有）", "- LeRobot 怎么安装？（这不是查数据集的问题）", "", "回答的规矩：", "", "- 用户的意思看得出来就要理解，并让用户看到系统把哪些说法理解成了什么。问题里的每个条件都要用上，对不上库里任何数据的要说出来。", "- 答案只来自数据库里查到的结果，不编造。查不到就说库里没有，并说明用了哪些条件，不自己放宽条件。", "- 答不了只有三种情况：问的不是数据集；库里没有回答它要用的信息；要用户自己拍板的主观判断。答不了要说明原因，不硬查出一个答案。", "", "## 页面", "", "产品是一个本地网页：输入一句话，看到答案。用户希望在页面上看到：", "", "- 系统是怎么理解这个问题的：按步骤列出这次提问经过了什么，用模型的步骤显示模型收到了什么、返回了什么，代码的步骤显示输入和结果；用了哪些条件；答不了时停在哪一步、为什么；", "- 拿到一组数据集时，能判断这些数据能不能合起来训练：机器人、帧率、摄像头、数据格式、许可证是否一致，不能商用的要醒目；能按列排序，点数据集 id 打开它在 Hugging Face 上的页面；", "- 拿到的数是数据集个数时，看到它占全部数据集的比例。", "", "## 做法", "", "用 workflow 做：走哪几步、先后顺序、每个出口由代码写死。理解用户的话、判断语义、检查结果有没有答对问题、写给用户的回答，是大模型擅长的，交给模型；执行查询、计算、校验由代码完成。用几步模型、怎么接，按怎样把用户的问题答准来定，在 SPEC 里提出，我们审查。", "", "答案来自查库结果：模型可以写查询，代码先校验再执行；模型写的回答里，数据集和数字都要出自查询结果。", "", "## 数据", "", "`data/lerobot.db`：课程提供的 SQLite 快照，370 个数据集，三张表：`datasets`（每个数据集一行）、`cameras`（摄像头）、`tasks`（任务描述）。", "", "## 约定", "", "- 只用 Python 3 标准库，不装第三方包。", "- 调用模型的接口地址、密钥、模型名分别在环境变量 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`，接口是 OpenAI 兼容的 chat completions。密钥不写进代码、文档、测试或提交。", "- `FIXLOG.md` 是修复记录：每次需要人纠正 Codex 的地方，记一行。"]};
+const STEPS = [
+  {
+    "short": "全景",
+    "title": "五阶段 Workflow 总览",
+    "specLine": 47,
+    "contractLine": 7,
+    "specHighlights": [
+      {
+        "line": 59,
+        "type": "warn",
+        "phrases": [
+          "固定五个阶段，分支、顺序、重试和终止均由代码控制。",
+          "模型输出理解、SQL、语义判断和检查意见，不拥有工具循环，不决定任意下一步。"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 19,
+        "type": "warn",
+        "phrases": [
+          "模型不输出 `next_step`。代码不从解释文字猜分支，使用下面规定的字段和自身记录控制。"
+        ]
+      }
+    ],
+    "focusAll": true,
+    "focus": [],
+    "alertNodes": [],
+    "wires": [],
+    "wireLabels": [],
+    "docTab": null
+  },
+  {
+    "short": "输入",
+    "showQuery": true,
+    "hasSide": true,
+    "sideBoard": "sb-s1",
+    "sideWire": "sw-s1",
+    "title": "理解问题的输入",
+    "specLine": 86,
+    "contractLine": 13,
+    "specHighlights": [
+      {
+        "line": 86,
+        "type": "base",
+        "phrases": [
+          "wrist_left"
+        ]
+      },
+      {
+        "line": 88,
+        "type": "base",
+        "phrases": [
+          "全部去重真实取值及数据集数",
+          "不给任务全文"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 13,
+        "type": "warn",
+        "phrases": [
+          "原问题、SPEC 第 2 节表结构与列含义、第 3 节产品规则、代码查得的规模与全部枚举取值"
+        ]
+      }
+    ],
+    "focus": [
+      "p-db",
+      "p-q",
+      "n-m0",
+      "n-s1"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-db-m0",
+      "w-q-s1",
+      "w-m0-s1"
+    ],
+    "wireLabels": [],
+    "docTab": "spec",
+    "focusAll": false
+  },
+  {
+    "short": "输出",
+    "hasSide": true,
+    "sideBoard": "sb-s1",
+    "sideWire": "sw-s1",
+    "title": "理解问题的输出",
+    "specLine": 90,
+    "contractLine": 36,
+    "specHighlights": [
+      {
+        "line": 90,
+        "type": "alert",
+        "phrases": [
+          "这是给后续模型看的简短说明，不自造查询语言或通用操作 DSL。代码只检查结构、引用字段和所列真实取值是否合法，SQL 表达计算和逻辑。"
+        ]
+      },
+      {
+        "line": 92,
+        "type": "alert",
+        "phrases": [
+          "明显不相关时直接答不了"
+        ]
+      },
+      {
+        "line": 186,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "`kind`（`set` / `ranked` / `value`）、相应的 `ids`、`value` 或 `text`",
+            "cls": "hl amber active"
+          }
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 27,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "`kind`（`set/ranked/value/irrelevant`",
+            "cls": "hl amber active"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "type": "base",
+        "phrases": [
+          "\"goals\""
+        ]
+      },
+      {
+        "line": 40,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "\"interpretation\"",
+            "cls": "hl blue active"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "\"kind\": \"set\"",
+            "cls": "hl amber active"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "\"task_intents\"",
+            "cls": "hl purple active"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "数据集集合和排名返回 `dataset_id`；数值结果返回命名数值列。",
+            "cls": "hl amber"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "对 `set/ranked`，最终项的 `ids` 只放确定匹配；`uncertain_candidates` 另列候选和原因。`value` 只在口径成立且计算完成时填精确值，否则为 `null`。",
+            "cls": "hl amber"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "type": "base",
+        "phrases": [
+          {
+            "text": "跳过②③④，这些目标定为 `unanswerable`，到⑤写原因",
+            "cls": "hl amber"
+          }
+        ]
+      }
+    ],
+    "focus": [
+      "n-s1",
+      "n-rt"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-s1-rt"
+    ],
+    "wireLabels": [],
+    "docTab": "contract",
+    "docJumps": [
+      {
+        "id": "d14-example",
+        "label": "D14 示例",
+        "tab": "contract",
+        "line": 36
+      },
+      {
+        "id": "kind-enum",
+        "label": "kind 四选一",
+        "tab": "contract",
+        "line": 27
+      },
+      {
+        "id": "irrelevant-route",
+        "label": "无关 → ⑤",
+        "tab": "contract",
+        "line": 125
+      },
+      {
+        "id": "sql-columns",
+        "label": "SQL 返回列",
+        "tab": "contract",
+        "line": 72
+      },
+      {
+        "id": "result-format",
+        "label": "最终结果格式",
+        "tab": "contract",
+        "line": 114
+      },
+      {
+        "id": "spec-s7",
+        "label": "SPEC §7 口径",
+        "tab": "spec",
+        "line": 186
+      }
+    ],
+    "focusAll": false
+  },
+  {
+    "short": "证据",
+    "hasSide": true,
+    "sideBoard": "sb-s2",
+    "sideWire": "sw-s2",
+    "title": "准备抽屉任务证据与原文交接",
+    "specLine": 106,
+    "contractLine": 66,
+    "specHighlights": [
+      {
+        "line": 53,
+        "type": "warn",
+        "phrases": [
+          "有手腕摄像头、并且任务里出现抽屉（drawer）的数据集"
+        ]
+      },
+      {
+        "line": 57,
+        "type": "warn",
+        "phrases": [
+          "摄像头有 `exterior_1_left`、`exterior_2_left`、`wrist_left`；任务有 `Close  the  left kitchen drawer`。"
+        ]
+      },
+      {
+        "line": 106,
+        "type": "base",
+        "phrases": [
+          "先用已经确定且不会排除正确答案的元数据约束缩小范围",
+          "不确定的映射不能用于提前排除"
+        ]
+      },
+      {
+        "line": 107,
+        "type": "base",
+        "phrases": [
+          "按模型给的词召回去重文本",
+          "不以词命中代替语义判断"
+        ]
+      },
+      {
+        "line": 108,
+        "type": "base",
+        "phrases": [
+          "模型分批判断候选",
+          "代码检查每条都有且只有一个有效判断"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 66,
+        "type": "warn",
+        "phrases": [
+          "这里 `t1` 指向真实原文 `Close  the  left kitchen drawer`。"
+        ]
+      },
+      {
+        "line": 68,
+        "type": "warn",
+        "phrases": [
+          "代码写入请求独立临时表 `task_match(text_id, intent_id, judgment, reason)`",
+          "模型 SQL 只能读这些受控证据表。"
+        ]
+      }
+    ],
+    "focus": [
+      "n-rt",
+      "n-s2",
+      "n-s3"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-rt-s2",
+      "w-s2-s3"
+    ],
+    "wireLabels": [
+      "wl-yes",
+      "wl-merge"
+    ],
+    "docTab": "spec",
+    "docJumps": [
+      {
+        "id": "prep-spec",
+        "label": "SPEC §4-② 证据准备",
+        "tab": "spec",
+        "line": 106
+      },
+      {
+        "id": "d14-t1",
+        "label": "D14 原文示例",
+        "tab": "spec",
+        "line": 51
+      },
+      {
+        "id": "contract-t1",
+        "label": "接口契约 t1 与临时表",
+        "tab": "contract",
+        "line": 66
+      }
+    ],
+    "focusAll": false
+  },
+  {
+    "short": "查询",
+    "hasSide": true,
+    "sideBoard": "sb-s3",
+    "sideWire": "sw-s3",
+    "title": "查询两个条件并校验 SQL",
+    "specLine": 134,
+    "contractLine": 70,
+    "specHighlights": [
+      {
+        "line": 134,
+        "type": "alert",
+        "phrases": [
+          "主库以 `mode=ro` 打开；模型只能提交单条 SELECT（含 WITH）。authorizer 限制到允许表和必要的安全函数"
+        ]
+      },
+      {
+        "line": 135,
+        "type": "alert",
+        "phrases": [
+          "设置执行时限（单条默认 10 秒）和结果资源上限"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 74,
+        "type": "warn",
+        "phrases": [
+          "代码将完整行保存为结果 `r1`，按 id 补齐展示字段；模型只接收预算内摘要。"
+        ]
+      }
+    ],
+    "focus": [
+      "n-s2",
+      "n-s3",
+      "n-s4"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-s2-s3",
+      "w-s3-s4"
+    ],
+    "wireLabels": [
+      "wl-merge"
+    ],
+    "docTab": "spec",
+    "focusAll": false
+  },
+  {
+    "short": "纠错",
+    "hasSide": true,
+    "sideBoard": "sb-s4",
+    "sideWire": "sw-s4",
+    "title": "核对结果，再决定是否纠错",
+    "specLine": 147,
+    "contractLine": 78,
+    "specHighlights": [
+      {
+        "line": 147,
+        "type": "base",
+        "phrases": [
+          "代码检查执行和候选批次是否完成"
+        ]
+      },
+      {
+        "line": 148,
+        "type": "base",
+        "phrases": [
+          "核对每个约束及逻辑关系是否保留"
+        ]
+      },
+      {
+        "line": 149,
+        "type": "base",
+        "phrases": [
+          "理解或召回有误回①，仅计算查询有误回③"
+        ]
+      },
+      {
+        "line": 150,
+        "type": "base",
+        "phrases": [
+          "共用一次整体纠错机会"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 89,
+        "type": "warn",
+        "phrases": [
+          "模型提供建议判断；最终状态由代码结合执行报告确定。"
+        ]
+      }
+    ],
+    "focus": [
+      "n-s1",
+      "n-s3",
+      "n-s4",
+      "n-s5"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-s3-s4",
+      "w-s4-s5",
+      "w-s4-back1",
+      "w-s4-back3"
+    ],
+    "wireLabels": [
+      "wl-pass",
+      "wl-back1",
+      "wl-back3"
+    ],
+    "docTab": "spec",
+    "focusAll": false
+  },
+  {
+    "short": "回答",
+    "hasSide": true,
+    "sideBoard": "sb-s5",
+    "sideWire": "sw-s5",
+    "title": "结果、解释与来源核对",
+    "specLine": 163,
+    "contractLine": 91,
+    "specHighlights": [
+      {
+        "line": 159,
+        "type": "base",
+        "phrases": [
+          "wrist_left",
+          "Close  the  left kitchen drawer"
+        ]
+      },
+      {
+        "line": 163,
+        "type": "base",
+        "phrases": [
+          "代码生成权威的结果表、数量、比例和统计字段"
+        ]
+      },
+      {
+        "line": 164,
+        "type": "base",
+        "phrases": [
+          "代码检查来源编号存在、所列结构化事实与对应结果字段一致"
+        ]
+      },
+      {
+        "line": 165,
+        "type": "base",
+        "phrases": [
+          "仍失败则代码展示可靠结果、口径和失败说明"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 95,
+        "type": "warn",
+        "phrases": [
+          "完整数量及表格取自代码保存的结果，不由模型另算。"
+        ]
+      }
+    ],
+    "focus": [
+      "n-s4",
+      "n-s5"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-s4-s5"
+    ],
+    "wireLabels": [
+      "wl-pass"
+    ],
+    "docTab": "spec",
+    "focusAll": false
+  },
+  {
+    "short": "停止",
+    "title": "请求的停止条件与日志",
+    "specLine": 167,
+    "contractLine": 116,
+    "specHighlights": [
+      {
+        "line": 169,
+        "type": "base",
+        "phrases": [
+          "默认 180 秒"
+        ]
+      },
+      {
+        "line": 171,
+        "type": "base",
+        "phrases": [
+          "记录输入、输出、耗时、重试和实际调用量",
+          "使用缓存时也记录"
+        ]
+      }
+    ],
+    "contractHighlights": [
+      {
+        "line": 122,
+        "type": "base",
+        "phrases": [
+          "收到 429、调用预算耗尽、总时限耗尽",
+          "不再调用模型"
+        ]
+      }
+    ],
+    "focusAll": false,
+    "focus": [
+      "n-s4",
+      "n-s5"
+    ],
+    "alertNodes": [],
+    "wires": [
+      "w-s4-s5"
+    ],
+    "wireLabels": [
+      "wl-pass"
+    ],
+    "docTab": "spec",
+    "docJumps": [
+      {
+        "id": "spec-timeout",
+        "label": "单次超时 180s",
+        "tab": "spec",
+        "line": 169
+      },
+      {
+        "id": "contract-stop",
+        "label": "429 与预算停止",
+        "tab": "contract",
+        "line": 122
+      },
+      {
+        "id": "spec-logging",
+        "label": "日志与缓存",
+        "tab": "spec",
+        "line": 171
+      }
+    ],
+    "sideBoard": "sb-stop"
+  }
+];
+
+const CMP_STOPS = {
+  'cmp-query': { short: '同题 · 提问', title: '用一道抽屉题走两套架构' },
+  'cmp-current': { short: '同题 · 架构一', title: '同一问题 → 当前架构（原文逐条判断）' },
+  'cmp-legacy': { short: '同题 · 架构二', title: '同一问题 → 早期做法（词语规则匹配）' }
+};
+const isCompareStop = stop => Object.prototype.hasOwnProperty.call(CMP_STOPS, stop);
+const params = new URLSearchParams(window.location.search);
+const embedded = params.get('embed') === '1';
+const acceptance = document.getElementById('workflowAcceptance');
+const presentationStops = embedded ? STEPS : STEPS.concat(ACCEPTANCE_SCENES);
+const NAV_STOPS = [0, 'cmp-query', 'cmp-current', 'cmp-legacy', ...presentationStops.slice(1).map((_, index) => index + 1)];
+const nextButton = document.getElementById('nextBtn');
+const summaryURL = '../index.html?mode=slides#psummary';
+const COMPARED_FLOWS = [
+  ['R5', [
+    [['代码', '准备库内取值'], ['模型', '理解两个条件']],
+    [['代码', '缩小范围、召回原文'], ['模型', '逐条判断任务']],
+    [['模型', '按任务证据写 SQL'], ['代码', '校验执行、计算']],
+    [['模型', '对照原问题核查'], ['代码', '按核查结果流转']],
+    [['模型', '解释结果'], ['代码', '核对引用、展示名单']]
+  ]],
+  ['R4', [
+    [['代码', '读库内取值']],
+    [['模型', '写查询计划']],
+    [['代码', '校验、分流']],
+    [['代码', '抽任务样本']],
+    [['模型', '写匹配规则']],
+    [['代码', '校验规则']],
+    [['代码', '按计划和规则查库']],
+    [['代码', '按模板回答']]
+  ]]
+];
+
+let current = 0;
+let currentStop = null;
+let returnToOverviewWithSpec = false;
+let activeTab = "spec";
+let specMinimized = false;
+let manualOffset = { x: 0, y: 0, scaleMul: 1 };
+
+const stage = document.getElementById("stage");
+const canvasViewport = document.getElementById("canvasViewport");
+const board = document.getElementById("board");
+const drawerQuestion = document.getElementById('drawerQuestion');
+const comparison = document.getElementById('workflowComparison');
+const stepsNav = document.getElementById("stepsNav");
+const specWin = document.getElementById("specWin");
+const specBody = document.getElementById("specBody");
+const specToggleBtn = document.getElementById("specToggleBtn");
+const specDocBtn = document.getElementById("specDocBtn");
+const minimizeSpecBtn = document.getElementById("minimizeSpecBtn");
+const restoreSpecBtn = document.getElementById("restoreSpecBtn");
+
+const ALL_ITEMS = ["p-db","p-q","n-rt","n-m0","n-s1","n-s2","n-s3","n-s4","n-s5"];
+const ALL_WIRES = ["w-db-m0","w-q-s1","w-m0-s1","w-s1-rt","w-rt-s3","w-rt-s2","w-s2-s3","w-rt-s5","w-s3-s4","w-s4-s5","w-s4-back1","w-s4-back3"];
+const ALL_LABELS = ["wl-irr","wl-no","wl-yes","wl-merge","wl-pass","wl-back1","wl-back3"];
+const ALL_SIDE_BOARDS = ["sb-s1", "sb-s2", "sb-s3", "sb-s4", "sb-s5", "sb-stop"];
+const ALL_SIDE_WIRES = ["sw-s1", "sw-s2", "sw-s3", "sw-s4", "sw-s5"];
+const SIDE_APPEAR_STEP = {
+  "sb-s1": 1,
+  "sb-s2": 3,
+  "sb-s3": 4,
+  "sb-s4": 5,
+  "sb-s5": 6,
+  "sb-stop": 7
+};
+const TREE_EXPAND_STEP = {
+  "sb-s1": 1,
+  "sb-s2": 3,
+  "sb-s3": 4,
+  "sb-s4": 5,
+  "sb-s5": 6
+};
+const BRANCH_GROW_STEP = {
+  "br-s1-1": 1,
+  "br-s1-3": 1,
+  "br-s1-2": 2,
+  "br-s2-0": 3,
+  "br-s2-1": 3,
+  "br-s2-2": 3,
+  "br-s2-3": 3,
+  "br-s3-1": 4,
+  "br-s3-2": 4,
+  "br-s3-3": 4,
+  "br-s4-1": 5,
+  "br-s4-2": 5,
+  "br-s4-3": 5,
+  "br-s5-1": 6,
+  "br-s5-2": 6,
+  "br-s5-3": 6
+};
+
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderDocPanel(tabKey, lines) {
+  const container = document.getElementById("panel-" + tabKey);
+  const frag = document.createDocumentFragment();
+  let inCode = false;
+  lines.forEach((raw, idx) => {
+    const ln = idx + 1;
+    const isFence = raw.trim().startsWith("```");
+    const row = document.createElement("div");
+    row.className = "doc-line";
+    row.id = `${tabKey}-L${ln}`;
+    row.dataset.raw = raw;
+    if (raw.trim() === "") row.classList.add("is-empty");
+    else if (isFence || inCode) row.classList.add("is-code");
+    else if (raw.startsWith("# ")) row.classList.add("is-h1");
+    else if (raw.startsWith("## ")) row.classList.add("is-h2");
+    else if (raw.startsWith("### ")) row.classList.add("is-h3");
+    if (isFence) inCode = !inCode;
+
+    const numEl = document.createElement("span");
+    numEl.className = "ln";
+    numEl.textContent = ln;
+
+    const txtEl = document.createElement("div");
+    txtEl.className = "doc-txt";
+    txtEl.textContent = raw;
+
+    row.appendChild(numEl);
+    row.appendChild(txtEl);
+    frag.appendChild(row);
+  });
+  container.innerHTML = "";
+  container.appendChild(frag);
+}
+
+renderDocPanel("spec", SPEC_DOCS.spec);
+renderDocPanel("contract", SPEC_DOCS.contract);
+
+comparison.innerHTML = COMPARED_FLOWS.map(([version, nodes]) => {
+  const chain = nodes.map(actions => {
+    const entries = actions.map(([actor, text]) =>
+      `<span class="compare-action${actor === '模型' ? ' model' : ''}">` +
+      `<small>${actor}</small><span>${escHtml(text)}</span></span>`
+    ).join('');
+    return `<li class="compare-node">${entries}</li>`;
+  }).join('');
+  return `<section class="compare-row" aria-label="${version} 检索流程"><h2>${version}</h2>` +
+    `<ol class="compare-chain" style="--node-count:${nodes.length}">${chain}</ol></section>`;
+}).join('');
+
+NAV_STOPS.forEach((stop, idx) => {
+  const s = isCompareStop(stop) ? CMP_STOPS[stop] : presentationStops[stop];
+  const b = document.createElement("button");
+  b.className = "step-tab" + (s.hasAlert ? " has-alert" : "") + (s.hasSide ? " has-side" : "");
+  b.textContent = `${idx + 1}. ${s.short}`;
+  b.addEventListener("click", () => go(stop));
+  stepsNav.appendChild(b);
+});
+
+function clearDocHighlights(tabKey) {
+  const panel = document.getElementById("panel-" + tabKey);
+  panel.querySelectorAll(".doc-inline-fix, .doc-color-legend").forEach(n => n.remove());
+  panel.querySelectorAll(".doc-line.line-focus, .doc-line.line-alert").forEach(row => {
+    row.classList.remove("line-focus", "line-alert");
+    row.querySelector(".doc-txt").textContent = row.dataset.raw;
+  });
+}
+
+function applyDocHighlights(tabKey, highlights) {
+  clearDocHighlights(tabKey);
+  (highlights || []).forEach(h => {
+    const row = document.getElementById(`${tabKey}-L${h.line}`);
+    if (!row) return;
+    row.classList.add(h.type === "alert" ? "line-alert" : "line-focus");
+    let html = escHtml(row.dataset.raw);
+    const defaultCls = h.type === "alert" ? "hl alert-active" : "hl active";
+    h.phrases.forEach(item => {
+      const p = typeof item === "string" ? item : item.text;
+      const cls = typeof item === "string" ? defaultCls : item.cls;
+      const ep = escHtml(p);
+      if (html.includes(ep)) {
+        html = html.replace(ep, `<span class="${cls}">${ep}</span>`);
+      }
+    });
+    row.querySelector(".doc-txt").innerHTML = html;
+  });
+}
+
+function scrollSpecToLine(tabKey, lineNum) {
+  if (!lineNum || lineNum <= 1) {
+    specBody.scrollTop = 0;
+    return;
+  }
+  const el = document.getElementById(`${tabKey}-L${lineNum}`);
+  if (el) {
+    const bodyRect = specBody.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const targetTop = elRect.top - bodyRect.top + specBody.scrollTop - 16;
+    specBody.scrollTop = Math.max(0, targetTop);
+  }
+}
+
+const specJumps = document.getElementById("specJumps");
+const specWinTitle = document.getElementById("specWinTitle");
+
+function switchSpecTab(tabName, customLine) {
+  activeTab = tabName;
+  specDocBtn.textContent = tabName === "spec" ? "接口契约" : "SPEC.md";
+  if (specWinTitle) {
+    specWinTitle.textContent = tabName === "spec" ? "SPEC 原始文档 · SPEC.md" : "SPEC 原始文档 · 接口契约";
+  }
+  document.querySelectorAll(".view-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+  });
+  const step = STEPS[current];
+  const targetLine = customLine !== undefined ? customLine : (tabName === "spec" ? step.specLine : step.contractLine);
+  scrollSpecToLine(tabName, targetLine);
+}
+
+function selectDocJump(jumpId, updateHash = false) {
+  if (!jumpId || current >= STEPS.length) return false;
+  const step = STEPS[current];
+  const jumps = step && Array.isArray(step.docJumps) ? step.docJumps : [];
+  const idx = jumps.findIndex(j => j.id === jumpId);
+  if (idx < 0) return false;
+  const j = jumps[idx];
+  if (specJumps) {
+    specJumps.querySelectorAll(".spec-jump-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  }
+  switchSpecTab(j.tab, j.line);
+  if (updateHash && location.hash.slice(1) !== j.id) {
+    history.replaceState(null, "", "#" + j.id);
+  }
+  return true;
+}
+
+function renderDocJumps(step) {
+  if (!specJumps) return;
+  const jumps = step && Array.isArray(step.docJumps) ? step.docJumps : [];
+  if (!jumps.length) {
+    specJumps.hidden = true;
+    specJumps.innerHTML = "";
+    return;
+  }
+  specJumps.hidden = false;
+  specJumps.innerHTML = "";
+  jumps.forEach((j, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "spec-jump-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = j.label;
+    btn.addEventListener("click", () => selectDocJump(j.id, true));
+    specJumps.appendChild(btn);
+  });
+}
+
+specDocBtn.addEventListener("click", () => {
+  switchSpecTab(activeTab === "spec" ? "contract" : "spec");
+});
+
+function computeBaseScale() {
+  const rect = canvasViewport.getBoundingClientRect();
+  const sx = (rect.width - 40) / 1430;
+  const sy = (rect.height - 28) / 760;
+  return Math.min(sx, sy, 1.08);
+}
+
+function focusedFrame(step) {
+  if (current >= STEPS.length) {
+    const accIdx = current - STEPS.length;
+    const foreground = accIdx === 0
+      ? ["acc-unit-evidence", ...ALL_ITEMS]
+      : accIdx === 1
+      ? ["acc-live-banner", "acc-live-q1", "acc-live-q2", "acc-live-q3", "acc-q1-ev-s2", "acc-q1-ev-s3", "acc-q1-out", ...ALL_ITEMS]
+      : accIdx === 2
+      ? ["acc-live-banner", "acc-live-q1", "acc-live-q2", "acc-live-q3", "acc-q2-ev-s2", "acc-q2-ev-s3", "acc-q2-out", ...ALL_ITEMS]
+      : ["acc-live-banner", "acc-live-q1", "acc-live-q2", "acc-live-q3", "acc-q3-out", ...ALL_ITEMS];
+    const connectors = [...ALL_WIRES, ...ALL_LABELS];
+    const boardRect = board.getBoundingClientRect();
+    const scale = boardRect.width / board.offsetWidth;
+    const measure = ids => ids.filter(Boolean).map(id => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      return {
+        left: (rect.left - boardRect.left) / scale,
+        right: (rect.right - boardRect.left) / scale,
+        top: (rect.top - boardRect.top) / scale,
+        bottom: (rect.bottom - boardRect.top) / scale
+      };
+    }).filter(Boolean);
+    const objects = measure(foreground);
+    const left = Math.min(...objects.map(rect => rect.left));
+    const right = Math.max(...objects.map(rect => rect.right));
+    const top = Math.min(...objects.map(rect => rect.top));
+    const bottom = Math.max(...objects.map(rect => rect.bottom));
+    const x = (left + right) / 2;
+    const y = (top + bottom) / 2;
+    const ink = objects.concat(measure(connectors));
+    const halfWidth = Math.max(...ink.map(rect => Math.max(x - rect.left, rect.right - x)));
+    const halfHeight = Math.max(...ink.map(rect => Math.max(y - rect.top, rect.bottom - y)));
+    return { boardCenter: { x, y }, fitBox: { w: 2 * halfWidth, h: 2 * halfHeight } };
+  }
+  if (isCompareStop(currentStop)) {
+    const foreground = currentStop === 'cmp-query'
+      ? ["compareQueryCard", ...ALL_ITEMS]
+      : currentStop === 'cmp-current'
+      ? ["compareQueryCard", ...ALL_ITEMS, "compareCurrentNote"]
+      : ["compareQueryCard", ...ALL_ITEMS, "compareCurrentNote", "compareLegacyFlow"];
+    const connectors = currentStop === 'cmp-query'
+      ? [...ALL_WIRES, ...ALL_LABELS]
+      : currentStop === 'cmp-current'
+      ? [...ALL_WIRES, ...ALL_LABELS, "sw-cmp-arch1", "wl-cmp-arch1"]
+      : [...ALL_WIRES, ...ALL_LABELS, "sw-cmp-arch1", "wl-cmp-arch1", "sw-cmp-arch2", "wl-cmp-arch2"];
+    const boardRect = board.getBoundingClientRect();
+    const scale = boardRect.width / board.offsetWidth;
+    const measure = ids => ids.filter(Boolean).map(id => {
+      const rect = document.getElementById(id).getBoundingClientRect();
+      return {
+        left: (rect.left - boardRect.left) / scale,
+        right: (rect.right - boardRect.left) / scale,
+        top: (rect.top - boardRect.top) / scale,
+        bottom: (rect.bottom - boardRect.top) / scale
+      };
+    });
+    const objects = measure(foreground);
+    const left = Math.min(...objects.map(rect => rect.left));
+    const right = Math.max(...objects.map(rect => rect.right));
+    const top = Math.min(...objects.map(rect => rect.top));
+    const bottom = Math.max(...objects.map(rect => rect.bottom));
+    const x = (left + right) / 2;
+    const y = (top + bottom) / 2;
+    const ink = objects.concat(measure(connectors));
+    const halfWidth = Math.max(...ink.map(rect => Math.max(x - rect.left, rect.right - x)));
+    const halfHeight = Math.max(...ink.map(rect => Math.max(y - rect.top, rect.bottom - y)));
+    return { boardCenter: { x, y }, fitBox: { w: 2 * halfWidth, h: 2 * halfHeight } };
+  }
+  const overview = step.focusAll && !step.sideBoard;
+  const activeBoards = step.activeSideBoards || (step.sideBoard ? [step.sideBoard] : []);
+  const activeWires = step.activeSideWires || (step.sideWire ? [step.sideWire] : []);
+  const foreground = overview ? ALL_ITEMS : [...step.focus, ...step.alertNodes, ...activeBoards];
+  const connectors = overview ? [...ALL_WIRES, ...ALL_LABELS] : [...step.wires, ...step.wireLabels, ...activeWires];
+  if (step.showQuery) {
+    foreground.push("compareQueryCard");
+    connectors.push("sw-cmp-arch1", "wl-cmp-arch1");
+  }
+  const boardRect = board.getBoundingClientRect();
+  const scale = boardRect.width / board.offsetWidth;
+  const measure = ids => ids.filter(Boolean).map(id => {
+    const rect = document.getElementById(id).getBoundingClientRect();
+    return {
+      left: (rect.left - boardRect.left) / scale,
+      right: (rect.right - boardRect.left) / scale,
+      top: (rect.top - boardRect.top) / scale,
+      bottom: (rect.bottom - boardRect.top) / scale
+    };
+  });
+  const objects = measure(foreground);
+  const left = Math.min(...objects.map(rect => rect.left));
+  const right = Math.max(...objects.map(rect => rect.right));
+  const top = Math.min(...objects.map(rect => rect.top));
+  const bottom = Math.max(...objects.map(rect => rect.bottom));
+  const x = (left + right) / 2;
+  const y = (top + bottom) / 2;
+  const ink = objects.concat(measure(connectors));
+  // 用主体定中心，沿两轴对称扩展到当前连线，避免边缘上的长回路拉偏画面。
+  const halfWidth = Math.max(...ink.map(rect => Math.max(x - rect.left, rect.right - x)));
+  const halfHeight = Math.max(...ink.map(rect => Math.max(y - rect.top, rect.bottom - y)));
+  return { boardCenter: { x, y }, fitBox: { w: 2 * halfWidth, h: 2 * halfHeight } };
+}
+
+function applyCamera() {
+  const s = current < STEPS.length ? STEPS[current] : presentationStops[current];
+  const base = computeBaseScale();
+  const specVisible = !specWin.classList.contains("hidden");
+  const frame = focusedFrame(s);
+  const availW = specVisible ? Math.max(40, stage.clientWidth - specWin.offsetWidth - 86) : (stage.clientWidth - 44);
+  const availH = canvasViewport.clientHeight - 34;
+  const fitScale = Math.min(availW / frame.fitBox.w, availH / frame.fitBox.h, 1.32);
+  const scale = fitScale * manualOffset.scaleMul;
+  const shiftX = specVisible ? -(specWin.offsetWidth + 18) * 0.5 : 0;
+  const { x, y } = frame.boardCenter;
+  const dx = -(x - 715) * scale + shiftX + manualOffset.x * base;
+  const dy = -(y - 392.5) * scale + manualOffset.y * base;
+  board.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+}
+
+function stepBy(amount) {
+  const position = NAV_STOPS.indexOf(currentStop);
+  if (!embedded && amount > 0 && position === NAV_STOPS.length - 1) {
+    window.location.assign(summaryURL);
+    return;
+  }
+  go(NAV_STOPS[Math.max(0, Math.min(NAV_STOPS.length - 1, position + amount))]);
+}
+
+function go(stop) {
+  const previousStop = currentStop;
+  currentStop = stop;
+  const comparing = isCompareStop(stop);
+  current = comparing ? 0 : stop;
+  const reviewing = current >= STEPS.length;
+  manualOffset = { x: 0, y: 0, scaleMul: 1 };
+  const s = presentationStops[current];
+
+  stage.dataset.view = reviewing ? 'acceptance' : comparing ? stop : current === 0 ? 'overview' : 'detail';
+  stage.dataset.accMode = reviewing ? s.mode : '';
+  if (acceptance) acceptance.hidden = !reviewing;
+  showAcceptanceScene(acceptance, reviewing ? s : null);
+  stage.toggleAttribute('data-show-query', s.showQuery === true);
+  stage.dataset.mirror = String(current + 1);
+  drawerQuestion.hidden = true;
+  comparison.hidden = true;
+  canvasViewport.hidden = false;
+  board.setAttribute('aria-hidden', 'false');
+  const navPos = NAV_STOPS.indexOf(stop);
+  document.getElementById("stepBadge").textContent = `第 ${navPos + 1} / ${NAV_STOPS.length} 镜`;
+  document.getElementById("stepTitle").textContent = comparing ? CMP_STOPS[stop].title : s.title;
+  document.getElementById("prevBtn").disabled = navPos <= 0;
+  nextButton.disabled = embedded && navPos === NAV_STOPS.length - 1;
+  nextButton.textContent = !embedded && navPos === NAV_STOPS.length - 1 ? '回到 PPT 小结 →' : '下一步 →';
+  [...stepsNav.children].forEach((el, i) => {
+    const isCur = NAV_STOPS[i] === stop;
+    el.classList.toggle("current", isCur);
+    el.setAttribute('aria-current', isCur ? 'step' : 'false');
+    if (isCur) {
+      const targetLeft = el.offsetLeft - (stepsNav.clientWidth - el.offsetWidth) * 0.5;
+      stepsNav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  });
+
+  if (reviewing) {
+    setSpecVisible(false);
+    board.classList.add('measuring-layout');
+    const focusSet = new Set(s.focus || []);
+    const wireSet = new Set(s.wires || []);
+    const labelSet = new Set(s.wireLabels || []);
+    ALL_ITEMS.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove("focused", "alert-focused", "dimmed");
+      if (focusSet.has(id)) el.classList.add("focused");
+      else el.classList.add("dimmed");
+    });
+    ALL_WIRES.forEach(id => {
+      const el = document.getElementById(id);
+      const isRetry = el.classList.contains("retry");
+      el.classList.remove("focused", "dimmed");
+      el.setAttribute("marker-end", isRetry ? "url(#arr-retry)" : "url(#arr)");
+      if (wireSet.has(id)) {
+        el.classList.add("focused");
+        el.setAttribute("marker-end", isRetry ? "url(#arr-retry-focus)" : "url(#arr-focus)");
+      } else {
+        el.classList.add("dimmed");
+      }
+    });
+    ALL_LABELS.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove("focused", "dimmed");
+      if (labelSet.has(id)) el.classList.add("focused");
+      else el.classList.add("dimmed");
+    });
+    applyCamera();
+    board.classList.remove('measuring-layout');
+    return;
+  }
+
+  const { focusAll, focus } = s;
+  if (comparing) {
+    if (previousStop === 0) returnToOverviewWithSpec = !specWin.classList.contains('hidden');
+    setSpecVisible(false);
+  }
+  if (current === 0 && !comparing && previousStop !== null) {
+    const wasVisible = isCompareStop(previousStop)
+      ? returnToOverviewWithSpec
+      : !specWin.classList.contains('hidden');
+    setSpecVisible(!embedded && wasVisible);
+  }
+  if (current > 0) setSpecVisible(false);
+  board.classList.add('measuring-layout');
+
+  const activeBoards = s.activeSideBoards || (s.sideBoard ? [s.sideBoard] : []);
+  const activeWires = s.activeSideWires || (s.sideWire ? [s.sideWire] : []);
+
+  ALL_ITEMS.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove("dimmed", "focused", "alert-focused");
+    if (focusAll || comparing) {
+      if (s.alertNodes.includes(id)) el.classList.add("alert-focused");
+    } else {
+      const isAlert = s.alertNodes.includes(id);
+      const isFocus = focus.includes(id);
+      if (isAlert) el.classList.add("alert-focused");
+      else if (isFocus) el.classList.add("focused");
+      else el.classList.add("dimmed");
+    }
+  });
+
+  ALL_WIRES.forEach(id => {
+    const el = document.getElementById(id);
+    const isRetry = el.classList.contains("retry");
+    el.classList.remove("dimmed", "focused");
+    el.setAttribute("marker-end", isRetry ? "url(#arr-retry)" : "url(#arr)");
+    if (!focusAll && !comparing) {
+      if (s.wires.includes(id)) {
+        el.classList.add("focused");
+        el.setAttribute("marker-end", isRetry ? "url(#arr-retry-focus)" : "url(#arr-focus)");
+      } else el.classList.add("dimmed");
+    }
+  });
+  ALL_LABELS.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove("dimmed", "focused");
+    if (!focusAll && !comparing) {
+      if (s.wireLabels.includes(id)) el.classList.add("focused");
+      else el.classList.add("dimmed");
+    }
+  });
+
+  ALL_SIDE_BOARDS.forEach(id => {
+    const el = document.getElementById(id);
+    const revealed = !comparing && current >= (SIDE_APPEAR_STEP[id] ?? 0);
+    const expanded = revealed && current >= (TREE_EXPAND_STEP[id] ?? 999);
+    const active = activeBoards.includes(id);
+    const dimmed = revealed && activeBoards.length > 0 && !active;
+    el.classList.toggle("sb-revealed", revealed);
+    el.classList.toggle("tree-expanded", expanded);
+    el.classList.toggle("sb-active", active);
+    el.classList.toggle("sb-dimmed", dimmed);
+  });
+  ALL_SIDE_WIRES.forEach((id, idx) => {
+    const el = document.getElementById(id);
+    const sbId = ALL_SIDE_BOARDS[idx];
+    const revealed = !comparing && current >= (SIDE_APPEAR_STEP[sbId] ?? 0);
+    el.classList.toggle("sw-revealed", revealed);
+    el.classList.toggle("active", activeWires.includes(id));
+  });
+
+  Object.entries(BRANCH_GROW_STEP).forEach(([id, step]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle("b-grown", current >= step);
+    }
+  });
+
+  if (!comparing) {
+    applyDocHighlights("spec", s.specHighlights);
+    applyDocHighlights("contract", s.contractHighlights);
+    renderDocJumps(s);
+    const jumpTarget = location.hash.slice(1) || params.get("jump");
+    if (!selectDocJump(jumpTarget)) {
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      switchSpecTab(s.docTab ?? 'spec');
+    }
+  }
+  applyCamera();
+  board.classList.remove('measuring-layout');
+}
+
+function setSpecVisible(requested) {
+  const visible = requested && !specMinimized;
+  const hasDocument = !isCompareStop(currentStop) && current < STEPS.length;
+  specWin.classList.toggle('hidden', !visible);
+  specWin.toggleAttribute('inert', !visible);
+  specToggleBtn.classList.toggle('active-toggle', visible);
+  restoreSpecBtn.hidden = visible || !specMinimized || !hasDocument;
+  specDocBtn.hidden = !visible || current !== STEPS.length - 1;
+}
+
+function toggleSpecWin() {
+  if (isCompareStop(currentStop) || current >= STEPS.length) return;
+  const visible = !specWin.classList.contains('hidden');
+  specMinimized = visible;
+  setSpecVisible(!visible);
+  applyCamera();
+}
+
+specToggleBtn.addEventListener("click", toggleSpecWin);
+minimizeSpecBtn.addEventListener("click", () => {
+  toggleSpecWin();
+  restoreSpecBtn.focus({ preventScroll: true });
+});
+restoreSpecBtn.addEventListener("click", () => {
+  toggleSpecWin();
+  minimizeSpecBtn.focus({ preventScroll: true });
+});
+
+let winDragging = false, winStartX = 0, winStartY = 0, winOrigLeft = 0, winOrigTop = 0;
+document.getElementById("specDragHandle").addEventListener("mousedown", (e) => {
+  if (e.target.closest("button")) return;
+  winDragging = true;
+  const stageRect = stage.getBoundingClientRect();
+  const winRect = specWin.getBoundingClientRect();
+  winStartX = e.clientX;
+  winStartY = e.clientY;
+  winOrigLeft = winRect.left - stageRect.left;
+  winOrigTop = winRect.top - stageRect.top;
+  specWin.style.right = "auto";
+  specWin.style.left = `${winOrigLeft}px`;
+  specWin.style.top = `${winOrigTop}px`;
+  specWin.style.transition = "none";
+  e.preventDefault();
+});
+window.addEventListener("mousemove", (e) => {
+  if (!winDragging) return;
+  const stageRect = stage.getBoundingClientRect();
+  const maxLeft = Math.max(0, stageRect.width - specWin.offsetWidth);
+  const maxTop = Math.max(0, stageRect.height - 60);
+  specWin.style.left = `${Math.max(0, Math.min(maxLeft, winOrigLeft + (e.clientX - winStartX)))}px`;
+  specWin.style.top = `${Math.max(0, Math.min(maxTop, winOrigTop + (e.clientY - winStartY)))}px`;
+});
+window.addEventListener("mouseup", () => {
+  if (!winDragging) return;
+  winDragging = false;
+  specWin.style.transition = "";
+});
+
+let winResizingSide = null, resStartX = 0, resOrigW = 0, resAnchorLeft = 0, resAnchorRight = 0;
+function startWinResize(side, e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const rect = specWin.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  winResizingSide = side;
+  resStartX = e.clientX;
+  resOrigW = rect.width;
+  resAnchorLeft = rect.left - stageRect.left;
+  resAnchorRight = stageRect.right - rect.right;
+  if (side === "left") {
+    specWin.style.left = "auto";
+    specWin.style.right = `${Math.max(0, resAnchorRight)}px`;
+  } else {
+    specWin.style.right = "auto";
+    specWin.style.left = `${Math.max(0, resAnchorLeft)}px`;
+  }
+  specWin.style.transition = "none";
+  document.body.style.userSelect = "none";
+  document.body.style.cursor = "ew-resize";
+  document.getElementById(side === "left" ? "specResizeLeft" : "specResizeRight").classList.add("resizing");
+}
+document.getElementById("specResizeLeft").addEventListener("mousedown", (e) => startWinResize("left", e));
+document.getElementById("specResizeRight").addEventListener("mousedown", (e) => startWinResize("right", e));
+window.addEventListener("mousemove", (e) => {
+  if (!winResizingSide) return;
+  const stageRect = stage.getBoundingClientRect();
+  const dx = e.clientX - resStartX;
+  const minW = 320;
+  if (winResizingSide === "left") {
+    const maxW = Math.max(minW, stageRect.width - Math.max(0, resAnchorRight) - 16);
+    const nextW = Math.max(minW, Math.min(maxW, resOrigW - dx));
+    specWin.style.width = `${nextW}px`;
+  } else {
+    const maxW = Math.max(minW, stageRect.width - Math.max(0, resAnchorLeft) - 16);
+    const nextW = Math.max(minW, Math.min(maxW, resOrigW + dx));
+    specWin.style.width = `${nextW}px`;
+  }
+});
+window.addEventListener("mouseup", () => {
+  if (!winResizingSide) return;
+  document.getElementById(winResizingSide === "left" ? "specResizeLeft" : "specResizeRight").classList.remove("resizing");
+  winResizingSide = null;
+  specWin.style.transition = "";
+  document.body.style.userSelect = "";
+  document.body.style.cursor = "";
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => stepBy(-1));
+document.getElementById("nextBtn").addEventListener("click", () => stepBy(1));
+document.getElementById("resetViewBtn").addEventListener("click", () => {
+  manualOffset = { x: 0, y: 0, scaleMul: 1 };
+  applyCamera();
+});
+document.getElementById("zoomInBtn").addEventListener("click", () => {
+  manualOffset.scaleMul = Math.min(2.0, manualOffset.scaleMul * 1.12);
+  applyCamera();
+});
+document.getElementById("zoomOutBtn").addEventListener("click", () => {
+  manualOffset.scaleMul = Math.max(0.55, manualOffset.scaleMul / 1.12);
+  applyCamera();
+});
+document.getElementById("fullBtn").addEventListener("click", () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+let panDragging = false, panStartX = 0, panStartY = 0, panOrigX = 0, panOrigY = 0;
+canvasViewport.addEventListener("mousedown", (e) => {
+  if (e.target.closest(".spec-window")) return;
+  panDragging = true;
+  panStartX = e.clientX;
+  panStartY = e.clientY;
+  panOrigX = manualOffset.x;
+  panOrigY = manualOffset.y;
+  board.style.transition = "none";
+});
+window.addEventListener("mousemove", (e) => {
+  if (!panDragging) return;
+  const base = computeBaseScale();
+  manualOffset.x = panOrigX + (e.clientX - panStartX) / base;
+  manualOffset.y = panOrigY + (e.clientY - panStartY) / base;
+  applyCamera();
+});
+window.addEventListener("mouseup", () => {
+  if (!panDragging) return;
+  panDragging = false;
+  board.style.transition = "";
+});
+canvasViewport.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.07 : 0.93;
+  manualOffset.scaleMul = Math.max(0.5, Math.min(2.2, manualOffset.scaleMul * factor));
+  applyCamera();
+}, { passive: false });
+
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowRight" || (e.key === " " && !e.target.closest("button"))) { e.preventDefault(); stepBy(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); stepBy(-1); }
+  else if (e.key === "s" || e.key === "S") { e.preventDefault(); toggleSpecWin(); }
+  else if (e.key === "f" || e.key === "F") {
+    e.preventDefault();
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  else if (e.key === "0") { manualOffset = { x: 0, y: 0, scaleMul: 1 }; applyCamera(); }
+});
+window.addEventListener("resize", applyCamera);
+
+(function initFromQuery() {
+  if (embedded) {
+    document.body.classList.add("embed-mode");
+  }
+  if (params.get("spec") === "0") {
+    setSpecVisible(false);
+  }
+  const stepParam = parseInt(params.get("step") || "", 10);
+  const cmpParam = params.get('compare');
+  let startStop = NAV_STOPS[0];
+  if (cmpParam) {
+    startStop = cmpParam === 'query' ? 'cmp-query' : cmpParam === 'current' ? 'cmp-current' : 'cmp-legacy';
+  } else if (Number.isFinite(stepParam)) {
+    const navIdx = Math.max(0, Math.min(NAV_STOPS.length - 1, stepParam - 1));
+    startStop = NAV_STOPS[navIdx];
+  }
+  go(startStop);
+  if (!embedded && params.get("spec") === "1") {
+    setSpecVisible(true);
+  }
+  window.addEventListener("hashchange", () => {
+    selectDocJump(location.hash.slice(1));
+  });
+  document.fonts.ready.then(() => {
+    applyCamera();
+    if (current < STEPS.length) {
+      const jumpTarget = location.hash.slice(1) || params.get("jump");
+      if (!selectDocJump(jumpTarget)) switchSpecTab(activeTab);
+    }
+  });
+})();
+</script>
+</body>
+</html>

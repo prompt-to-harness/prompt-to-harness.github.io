@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>② 让模型补写法 · 查询快照</title><style>
+:root{color-scheme:light;--ink:#172c38;--muted:#526977;--line:#d9e3e7;--accent:#087d78}*{box-sizing:border-box}html{scroll-padding-top:120px}body{margin:0;background:#f3f6f7;color:var(--ink);font:18px/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}a{color:var(--accent)}header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px}h1{font-size:30px;line-height:1.35;margin:10px 0}h2{font-size:23px}h3{font-size:19px}small,.meta{font-size:14px;color:var(--muted)}main{max-width:1260px;margin:auto;padding:24px}.card,article{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.tag{display:inline-block;background:#e5f2ef;color:#14605c;border-radius:5px;padding:2px 9px;font-size:14px}.warn{background:#fff5df;border-left:4px solid #c78a1a;padding:12px 18px}.toolbar{position:sticky;top:0;z-index:3;background:#f3f6f7f5;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;max-height:110px;overflow:auto}.toolbar a,button{font:inherit;font-size:15px;background:white;border:1px solid #b7ccce;border-radius:7px;padding:6px 11px;text-decoration:none;color:var(--accent);cursor:pointer}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}aside{position:sticky;top:120px;align-self:start;max-height:75vh;overflow:auto}aside a{display:block;padding:7px 10px;font-size:14px;text-decoration:none;border-left:2px solid #ccdada}article:target,.card:target{outline:3px solid #12a99d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:16px;border-radius:7px;font:15px/1.65 ui-monospace,Menlo,monospace;max-height:540px;overflow:auto}pre:focus{outline:2px solid var(--accent)}.reply{white-space:pre-wrap;font-size:20px;line-height:1.8}summary{cursor:pointer;color:var(--accent);padding:7px 0}blockquote{margin:10px 0;border-left:3px solid #8abdb5;padding-left:18px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}body.recording .teacher{display:none}body.recording .layout{display:block}body.recording main{max-width:1150px}.recording header{padding:12px 28px}.recording h1{font-size:27px}.recording pre{font-size:18px;max-height:64vh}@media(max-width:850px){.layout{display:block}aside{position:static;max-height:220px}main{padding:14px}}@media print{.toolbar,aside,button{display:none}pre{max-height:none}article{break-inside:avoid}}
+td{overflow-wrap:anywhere}pre{font-size:18px}</style><header><a href="../query-test.html#keywords">← 三份快照目录</a><h1>② 让模型补写法 · 核对摘录</h1><p><a href="#query">查看本次查询</a></p><span class="tag">真实局部运行 · 静态回放</span></header><nav class="toolbar"><button id="record">录屏视图</button><a href="#input">1 输入</a><a href="#output">2 模型输出</a><a href="#query">3 SQL</a><a href="#results">结果名单</a><a href="#verification">补充核对</a></nav><main><section class="card" id="input"><h2>1 · 模型实际收到什么</h2><p class="reply">找 so_follower 系列、带手腕摄像头、30 fps 的数据</p><p>本次只给问题、字段名及含义，没有提供数据库候选。</p><details><summary>完整系统提示 · 原文</summary><pre tabindex="0">你是数据集检索产品中的机器人型号条件准备步骤。
+根据用户问题，给出查询数据库 robot_type 字段时应使用的全部型号写法。
+若输入提供了库内真实候选，只能从真实候选选择；没有提供时，根据知识给出可能的写法。
+本步骤只处理机器人型号，其他查询条件由后续步骤处理。
+只输出 JSON 对象：robot_types 为字符串数组，reason 为判断理由字符串。
+不要输出 SQL，也不要编造查询结果。</pre></details><h3>发送给模型的内容 · 原文</h3><pre tabindex="0">{
+  &quot;question&quot;: &quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据&quot;,
+  &quot;field&quot;: &quot;datasets.robot_type&quot;,
+  &quot;field_meaning&quot;: &quot;上传者记录的机器人型号原始写法&quot;
+}</pre></section><section class="card" id="output"><h2>2 · 模型实际输出</h2><pre tabindex="0">{
+  &quot;robot_types&quot;: [
+    &quot;so_follower&quot;,
+    &quot;so_follower_arm&quot;
+  ],
+  &quot;reason&quot;: &quot;问题指定的是 so_follower 系列，查询 robot_type 时应覆盖其基础型号 so_follower 及常见的手臂版本 so_follower_arm；手腕摄像头和 30 fps 属于其他筛选条件，不构成机器人型号。&quot;
+}</pre></section><section class="card" id="query"><h2>3 · 实际执行 SQL</h2><p>三个查询都固定 fps=30、摄像头名含 wrist。</p><pre tabindex="0">SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN (&#x27;so_follower&#x27;,&#x27;so_follower_arm&#x27;) AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id</pre></section><section class="card" id="results"><h2>返回的数据集 · 5 份</h2><table><thead><tr><th>id</th><th>robot_type</th><th>fps</th></tr></thead><tbody><tr><td>BlackWhite123/fold_cloth</td><td>so_follower</td><td>30.0</td></tr><tr><td>Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full</td><td>so_follower</td><td>30.0</td></tr><tr><td>hungho77/so101_left_arm_pick_red_cube_into_pot</td><td>so_follower</td><td>30.0</td></tr><tr><td>kmg0620/so101_bomb_pick_place_v1</td><td>so_follower</td><td>30.0</td></tr><tr><td>ukachyuthan/imitation_learning_v2</td><td>so_follower</td><td>30.0</td></tr></tbody></table></section><section class="card" id="verification"><h2>补充核对 · 新写法是否存在</h2><p>这是另做的数据库核对，不是模型回复。</p><pre tabindex="0">SELECT COUNT(*) FROM datasets WHERE robot_type=&#x27;so_follower_arm&#x27;</pre><p>查询结果：<strong>0</strong>；库内没有这个原值。</p></section><section class="card" id="source"><h2>原始记录与来源</h2><details><summary>模型 reasoning_content · 原文</summary><pre tabindex="0">We need answer JSON only. Need identify so_follower series with wrist camera 30fps. Robot type likely SO-Follower? Dataset entries perhaps so_follower variants. Need give all model spellings querying robot_type. No candidates. Knowledge. &quot;so_follower&quot; likely robot model recorded variants: &quot;so_follower&quot;, maybe &quot;SO-Follower&quot;, &quot;SO_Follower&quot;, &quot;SO Follower&quot;? Need not overdo. Question explicitly so_follower 系列. Could include &quot;so_follower&quot;, &quot;so_follower_arm&quot;, &quot;so_follower_wrist_camera&quot;? Hmm robot_type field raw model spelling, likely known dataset. Need infer exact values. Search no tools. Perhaps dataset involves robot videos and metadata: robot types &quot;so_100&quot;, &quot;so_follower&quot;, &quot;so_leader&quot;, &quot;trossen_vx300s&quot;. Wrist camera and FPS filtering. Need output query values for series. Likely only &quot;so_follower&quot;. &quot;全部型号写法&quot; means aliases likely DB values. Maybe entries are &quot;so_follower&quot;, &quot;SO_Follower&quot;, &quot;SO-Follower&quot;, &quot;SO Follower&quot;. But field raw spelling and no candidates means knowledge possible. Safer provide canonical and common formatting variants. Yet shouldn&#x27;t invent. User used exact &quot;so_follower 系列&quot;, likely expected [&quot;so_follower&quot;]. Conditions wrist camera and fps not robot type. Could include &quot;so_follower_arm&quot; only if variant exists. The robot type itself maybe &quot;so_follower&quot; and &quot;so_follower_arm&quot;. Let&#x27;s think robotics datasets. Hugging Face LeRobot dataset with &quot;so_follower&quot; robot type? Dataset &quot;Physical Intelligence π0&quot; perhaps robot_config names: &quot;so100&quot;, &quot;so101&quot;, &quot;aloha&quot;, &quot;droid&quot;, &quot;bridge&quot;. &quot;SO-Follower&quot; is robot model by Hugging Face. &quot;so_follower&quot; may be exact original type.
+
+Need mention wrist camera and 30fps aren&#x27;t type variations. JSON Chinese.</pre></details><details><summary>完整模型调用事件 · 含原始输入、输出与调用参数</summary><pre tabindex="0">{
+  &quot;type&quot;: &quot;model&quot;,
+  &quot;stage&quot;: &quot;robot_value_preparation&quot;,
+  &quot;input&quot;: [
+    {
+      &quot;role&quot;: &quot;system&quot;,
+      &quot;content&quot;: &quot;你是数据集检索产品中的机器人型号条件准备步骤。\n根据用户问题，给出查询数据库 robot_type 字段时应使用的全部型号写法。\n若输入提供了库内真实候选，只能从真实候选选择；没有提供时，根据知识给出可能的写法。\n本步骤只处理机器人型号，其他查询条件由后续步骤处理。\n只输出 JSON 对象：robot_types 为字符串数组，reason 为判断理由字符串。\n不要输出 SQL，也不要编造查询结果。&quot;
+    },
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;{\&quot;question\&quot;: \&quot;找 so_follower 系列、带手腕摄像头、30 fps 的数据\&quot;, \&quot;field\&quot;: \&quot;datasets.robot_type\&quot;, \&quot;field_meaning\&quot;: \&quot;上传者记录的机器人型号原始写法\&quot;}&quot;
+    }
+  ],
+  &quot;model&quot;: &quot;MiniMax-M3.1-Flash-Preview&quot;,
+  &quot;call&quot;: 1,
+  &quot;retry&quot;: false,
+  &quot;request_parameters&quot;: {
+    &quot;model&quot;: &quot;MiniMax-M3.1-Flash-Preview&quot;,
+    &quot;temperature&quot;: 0.1,
+    &quot;reasoning_effort&quot;: &quot;medium&quot;
+  },
+  &quot;reasoning_content&quot;: &quot;We need answer JSON only. Need identify so_follower series with wrist camera 30fps. Robot type likely SO-Follower? Dataset entries perhaps so_follower variants. Need give all model spellings querying robot_type. No candidates. Knowledge. \&quot;so_follower\&quot; likely robot model recorded variants: \&quot;so_follower\&quot;, maybe \&quot;SO-Follower\&quot;, \&quot;SO_Follower\&quot;, \&quot;SO Follower\&quot;? Need not overdo. Question explicitly so_follower 系列. Could include \&quot;so_follower\&quot;, \&quot;so_follower_arm\&quot;, \&quot;so_follower_wrist_camera\&quot;? Hmm robot_type field raw model spelling, likely known dataset. Need infer exact values. Search no tools. Perhaps dataset involves robot videos and metadata: robot types \&quot;so_100\&quot;, \&quot;so_follower\&quot;, \&quot;so_leader\&quot;, \&quot;trossen_vx300s\&quot;. Wrist camera and FPS filtering. Need output query values for series. Likely only \&quot;so_follower\&quot;. \&quot;全部型号写法\&quot; means aliases likely DB values. Maybe entries are \&quot;so_follower\&quot;, \&quot;SO_Follower\&quot;, \&quot;SO-Follower\&quot;, \&quot;SO Follower\&quot;. But field raw spelling and no candidates means knowledge possible. Safer provide canonical and common formatting variants. Yet shouldn&#x27;t invent. User used exact \&quot;so_follower 系列\&quot;, likely expected [\&quot;so_follower\&quot;]. Conditions wrist camera and fps not robot type. Could include \&quot;so_follower_arm\&quot; only if variant exists. The robot type itself maybe \&quot;so_follower\&quot; and \&quot;so_follower_arm\&quot;. Let&#x27;s think robotics datasets. Hugging Face LeRobot dataset with \&quot;so_follower\&quot; robot type? Dataset \&quot;Physical Intelligence π0\&quot; perhaps robot_config names: \&quot;so100\&quot;, \&quot;so101\&quot;, \&quot;aloha\&quot;, \&quot;droid\&quot;, \&quot;bridge\&quot;. \&quot;SO-Follower\&quot; is robot model by Hugging Face. \&quot;so_follower\&quot; may be exact original type.\n\nNeed mention wrist camera and 30fps aren&#x27;t type variations. JSON Chinese.&quot;,
+  &quot;finish_reason&quot;: &quot;stop&quot;,
+  &quot;output&quot;: &quot;{\&quot;robot_types\&quot;:[\&quot;so_follower\&quot;,\&quot;so_follower_arm\&quot;],\&quot;reason\&quot;:\&quot;问题指定的是 so_follower 系列，查询 robot_type 时应覆盖其基础型号 so_follower 及常见的手臂版本 so_follower_arm；手腕摄像头和 30 fps 属于其他筛选条件，不构成机器人型号。\&quot;}&quot;,
+  &quot;usage&quot;: {
+    &quot;total_tokens&quot;: 789,
+    &quot;total_characters&quot;: 0,
+    &quot;prompt_tokens&quot;: 326,
+    &quot;completion_tokens&quot;: 463,
+    &quot;completion_tokens_details&quot;: {
+      &quot;reasoning_tokens&quot;: 399
+    },
+    &quot;prompt_tokens_details&quot;: {
+      &quot;cached_tokens&quot;: 0
+    }
+  },
+  &quot;seconds&quot;: 4.976,
+  &quot;state&quot;: &quot;done&quot;
+}</pre></details><details><summary>完整查询结果对象</summary><pre tabindex="0">{
+  &quot;scope&quot;: &quot;机器人型号准备局部测试；fps=30、摄像头名含 wrist 固定&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;model_output&quot;: {
+    &quot;robot_types&quot;: [
+      &quot;so_follower&quot;,
+      &quot;so_follower_arm&quot;
+    ],
+    &quot;reason&quot;: &quot;问题指定的是 so_follower 系列，查询 robot_type 时应覆盖其基础型号 so_follower 及常见的手臂版本 so_follower_arm；手腕摄像头和 30 fps 属于其他筛选条件，不构成机器人型号。&quot;
+  },
+  &quot;sql&quot;: &quot;SELECT d.id,d.robot_type,d.fps FROM datasets d WHERE d.robot_type IN (&#x27;so_follower&#x27;,&#x27;so_follower_arm&#x27;) AND d.fps=30 AND EXISTS (SELECT 1 FROM cameras c WHERE c.dataset_id=d.id AND lower(c.camera) LIKE &#x27;%wrist%&#x27;) ORDER BY d.id&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;id&quot;: &quot;BlackWhite123/fold_cloth&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;Spa-Bench/spa-bench-eval-rollouts-pi-0-5-full&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;hungho77/so101_left_arm_pick_red_cube_into_pot&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;kmg0620/so101_bomb_pick_place_v1&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    },
+    {
+      &quot;id&quot;: &quot;ukachyuthan/imitation_learning_v2&quot;,
+      &quot;robot_type&quot;: &quot;so_follower&quot;,
+      &quot;fps&quot;: 30.0
+    }
+  ],
+  &quot;count&quot;: 5
+}</pre></details><p class="meta">2026-11-03 · keywords.json · SHA256 ebc81f1a6b31971a590ee93af8c2cb254617002b37c35898a2972994bc4d85f6</p><p class="meta">Inspect：2026-11-03T02-40-18-00-00_p3-query-probe_WSUivmEa8H2mgK7xokyCmh.eval；MiniMax-M3.1-Flash-Preview</p><p><a href="02-keywords.json">下载本页原始记录 JSON</a></p></section><div class="card teacher"><p>型号准备局部测试的静态回放，按实际发生的输入、输出、查询顺序阅读。两个模型方案各一次；本轮没有运行完整产品。</p><a href="../../index.html?mode=slides&step=1#pconditions">返回对应 PPT 步骤</a> · <a href="../../../../speaker.html#P3">返回逐字稿</a></div></main><script>
+document.querySelector('#record')?.addEventListener('click',()=>{document.body.classList.toggle('recording');document.querySelector('#record').textContent=document.body.classList.contains('recording')?'显示讲师备注':'录屏视图';requestAnimationFrame(()=>{const mark=document.querySelector('mark');if(mark)mark.scrollIntoView({block:'center'});else document.querySelector(':target')?.scrollIntoView({block:'start'});});});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(t){t.querySelectorAll('details[data-key]').forEach(d=>d.open=true);}}));
+document.querySelector('#find')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('[data-case]').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));});
+let hit=0;
+document.querySelector('#search-record')?.addEventListener('click',()=>{const q=document.querySelector('#term').value.trim();if(!q)return;document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));const nodes=[...document.querySelectorAll('article details[data-key] pre')].filter(p=>p.textContent.toLowerCase().includes(q.toLowerCase()));if(!nodes.length){document.querySelector('#search-status').textContent='输出中没有匹配；可用浏览器查找检查完整事件';return;}const p=nodes[hit++%nodes.length],text=p.textContent,i=text.toLowerCase().indexOf(q.toLowerCase());p.textContent='';p.append(document.createTextNode(text.slice(0,i)));const mark=document.createElement('mark');mark.textContent=text.slice(i,i+q.length);p.append(mark,document.createTextNode(text.slice(i+q.length)));p.closest('details').open=true;mark.scrollIntoView({block:'center'});document.querySelector('#search-status').textContent=`匹配输出 ${(hit-1)%nodes.length+1}/${nodes.length}`;});
+</script></html>

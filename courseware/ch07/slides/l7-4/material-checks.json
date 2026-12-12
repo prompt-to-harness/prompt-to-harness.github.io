@@ -1,0 +1,101 @@
+{
+  "inputs": [
+    "courseware/ch07/lesson-sources.json",
+    "tools/course_material_links.py",
+    "courseware/ch07/slides/kit.py",
+    "courseware/ch03/tools/lessonkit.py",
+    "courseware/shared/ppt-location.js",
+    "courseware/ch07/materials/dataset/evals/queries.json",
+    "courseware/ch07/materials/dataset/data/lerobot.db",
+    "courseware/ch07/slides/l7-3/materials/product-replay.html",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/2026-10-29T07-09-53-00-00_D14_epoch_1.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/evaluation-summary.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/p4-teaching/evaluation-examples.html",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/evaluation.html",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-history-method-20261103/recording/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/codex-replay.html",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/viewer.html",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/logs/*.eval",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-r5-gaps-20261206/gap2-stage-eval/inspect/**/*",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/2026-11-01T07-58-08-00-00_D12_epoch_1.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-11-01T07-58-08-00-00_D12_epoch_1.html",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/2026-11-01T07-58-08-00-00_D32_epoch_1.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-11-01T07-58-08-00-00_D32_epoch_1.html",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/2026-11-01T07-58-08-00-00_D33_epoch_1.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/recording-html/2026-11-01T07-58-08-00-00_D33_epoch_1.html",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/README.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/review.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/prompts.lock",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/prompts/*.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/baseline/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/smoke/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/inspect/**/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/recording/product/*",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/log/s0.1.jsonl",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/log/s0.2.jsonl",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/log/s1.1.jsonl",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/log/*.answer.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/SPEC.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/WORKFLOW-CONTRACT.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/runtime-config.json",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/evals/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/evals/queries.json",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/tests/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/*.md",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/*.json",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/offline-tests.txt",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/baseline/logs/*.eval",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p4-iteration-20261103/runs/l7-p4a/repo/artifacts/smoke/logs/*.eval",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/r5/holdout-20261102/product/*.py",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/p3-practice-20261104/product/*.py",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261101/**/*",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/index.html",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/assets/**/*",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/logs/listing.json",
+    "ai-coding-resources/research/harness-engineering/case-audit-20261102/inspect-view-20261029/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.json",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/evals/logs/2026-10-29T07-09-53-00-00_lerobot-dev_8S4n4Mu9AnKRSgmgAV8Kme.eval",
+    "ai-coding-resources/research/harness-engineering/l7-dryrun/r5/direct-v1/evals/logs/2026-11-01T07-58-08-00-00_lerobot-dev_5R5CzeLduR86UwtyA3ZMLg.eval"
+  ],
+  "checks": [
+    {
+      "purpose": "核验Inspect原生HTML与完整日志快照、原事件定位；不重新排版或筛除原记录",
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "--with",
+        "inspect-ai==0.3.287",
+        "python",
+        "courseware/ch07/slides/l7-4/tools/inspect_snapshot_check.py"
+      ]
+    },
+    {
+      "purpose": "核验两题冒烟、完整基线及单阶段快测的 Inspect 导出，复核历史样本、输入指纹与交接状态",
+      "argv": [
+        "uv",
+        "run",
+        "--no-project",
+        "--python",
+        "3.12",
+        "--with",
+        "inspect-ai==0.3.287",
+        "python",
+        "courseware/ch07/slides/l7-4/tools/check-iteration-source.py"
+      ]
+    },
+    {
+      "purpose": "核对真实材料与操作交接，离线验证SQL和分词，不进行模型评测",
+      "argv": [
+        "uv",
+        "run",
+        "python",
+        "courseware/ch07/slides/l7-4/tools/check-ppt-materials.py"
+      ]
+    }
+  ]
+}

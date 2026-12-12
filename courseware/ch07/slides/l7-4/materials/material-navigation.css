@@ -1,0 +1,9 @@
+:host{position:fixed;right:18px;bottom:18px;z-index:2147483647;font:14px/1.5 system-ui;color:#243b34}
+.panel{background:#fffffff5;border:1px solid #a4b3a8;border-radius:10px;padding:10px;box-shadow:0 3px 16px #0002;width:330px;max-width:calc(100vw - 58px)}
+.row,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.controls{margin-top:8px}
+button,select,.button{font:inherit;color:inherit;background:#fff;border:1px solid #a4b3a8;border-radius:5px;padding:5px 9px;cursor:pointer;text-decoration:none}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b77a24}
+button:disabled{opacity:.45;cursor:default}button[aria-current=true]{background:#dceadd}
+select{width:100%;min-width:0;margin:8px 0}.wide{display:block;margin-top:8px}small{font-size:12px}
+#status,.trace-query{margin:7px 0 0;font-size:12px;overflow-wrap:anywhere}
+#toggle{margin-left:auto}.hidden{display:none}

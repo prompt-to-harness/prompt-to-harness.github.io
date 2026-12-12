@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-04",
+  "database_sha256": "02cff9784539f52c41ab9b3c08fa3717a2ceae6d06127a150cda21398d197966",
+  "scope": "五项演练，未计算准确率；全量原记录私有保存。",
+  "inspect_log": {
+    "file": "2026-11-04T07-09-23-00-00_p3-practice_hirYYjH7riWnmyPwLtNVBc.eval",
+    "sha256": "86041b719a24e584679fe98950879e8c8207f568be4be24392ae7a6f03f6a80f",
+    "bytes": 130493
+  },
+  "cases": {
+    "local": {
+      "calls": 1,
+      "events": 2,
+      "stages": [
+        "prepare_judge",
+        "task_local_join"
+      ],
+      "source_sha256": "fb9f75a59ecdaf4057e83e950c61383d651903b663d2bbe3aa8d78ff2eca8d27",
+      "errors": [],
+      "stop": null,
+      "source_associations": {
+        "t523": 1,
+        "t865": 6
+      }
+    },
+    "task": {
+      "calls": 10,
+      "events": 30,
+      "stages": [
+        "understand",
+        "understand",
+        "prepare_scope",
+        "scope_sql",
+        "task_expand_tables",
+        "prepare_expand",
+        "prepare_expand_confirm",
+        "task_expand_check",
+        "task_plan",
+        "recall",
+        "prepare_judge",
+        "evidence_store",
+        "task_judgments",
+        "task_progress",
+        "prepare_judge",
+        "evidence_store",
+        "task_judgments",
+        "task_progress",
+        "prepare_judge",
+        "evidence_store",
+        "task_judgments",
+        "task_progress",
+        "task_progress",
+        "query",
+        "query_sql",
+        "query_metadata",
+        "check",
+        "check_decision",
+        "answer",
+        "finalize"
+      ],
+      "source_sha256": "2ed5a94011be74d14f61cdb40b588e641239f4b2d1c99bde20c09bc0eac2ffe4",
+      "errors": [],
+      "stop": null,
+      "counts": [
+        21
+      ],
+      "statuses": [
+        "answered"
+      ],
+      "corrections": 0,
+      "independent_fps_sql": {
+        "sql": "SELECT id,fps FROM datasets WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "parameters": [
+          "CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi",
+          "EgoSteer/EgoSteer-RealWorld",
+          "NONHUMAN-RESEARCH/yellow-towel-clean",
+          "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+          "RoboCOIN/Agilex_Cobot_Magic_fold_towel_tray_twice",
+          "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+          "RoboCOIN/Realman_RMC_AIDA_L_fold_towel",
+          "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+          "aarontung/g1-fold-towel",
+          "brandonyang/artem-fold-towel",
+          "dunnolab/so-combined-eng",
+          "huzheyuan/abc130k_v3_train",
+          "kkipngenokoech/abc-molmoact2-yam-mix",
+          "lance-format/agibotworld-beta-rgb-lance",
+          "lerobot/FineART",
+          "lerobot/abc_130k_v3_train",
+          "lerobot/abc_130k_v3_val",
+          "typoverflow/abc_130k_train",
+          "unitreerobotics/G1_Dex1_FoldTowel",
+          "unitreerobotics/G1_Dex1_Fold_Towel",
+          "unitreerobotics/R1_Dex1_Fold_Towel"
+        ],
+        "rows": [
+          {
+            "id": "CoRL2026-CSI/SO101-DualArm-teleop_fold_towel_100epi",
+            "fps": 30.0
+          },
+          {
+            "id": "EgoSteer/EgoSteer-RealWorld",
+            "fps": 30.0
+          },
+          {
+            "id": "NONHUMAN-RESEARCH/yellow-towel-clean",
+            "fps": 30.0
+          },
+          {
+            "id": "RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown",
+            "fps": 30.0
+          },
+          {
+            "id": "RoboCOIN/Agilex_Cobot_Magic_fold_towel_tray_twice",
+            "fps": 30.0
+          },
+          {
+            "id": "RoboCOIN/Agilex_Cobot_Magic_storage_towel",
+            "fps": 30.0
+          },
+          {
+            "id": "RoboCOIN/Realman_RMC_AIDA_L_fold_towel",
+            "fps": 30.0
+          },
+          {
+            "id": "Woohi123/towel_halffold_gatefold_v1_20261012_113456",
+            "fps": 30.0
+          },
+          {
+            "id": "aarontung/g1-fold-towel",
+            "fps": 30.0
+          },
+          {
+            "id": "brandonyang/artem-fold-towel",
+            "fps": 30.0
+          },
+          {
+            "id": "dunnolab/so-combined-eng",
+            "fps": 30.0
+          },
+          {
+            "id": "huzheyuan/abc130k_v3_train",
+            "fps": 30.0
+          },
+          {
+            "id": "kkipngenokoech/abc-molmoact2-yam-mix",
+            "fps": 30.0
+          },
+          {
+            "id": "lance-format/agibotworld-beta-rgb-lance",
+            "fps": 30.0
+          },
+          {
+            "id": "lerobot/FineART",
+            "fps": 30.0
+          },
+          {
+            "id": "lerobot/abc_130k_v3_train",
+            "fps": 30.0
+          },
+          {
+            "id": "lerobot/abc_130k_v3_val",
+            "fps": 30.0
+          },
+          {
+            "id": "typoverflow/abc_130k_train",
+            "fps": 30.0
+          },
+          {
+            "id": "unitreerobotics/G1_Dex1_FoldTowel",
+            "fps": 30.0
+          },
+          {
+            "id": "unitreerobotics/G1_Dex1_Fold_Towel",
+            "fps": 30.0
+          },
+          {
+            "id": "unitreerobotics/R1_Dex1_Fold_Towel",
+            "fps": 30.0
+          }
+        ]
+      },
+      "coverage": {
+        "completed": 20,
+        "priority_texts": 25,
+        "tail_judged": false,
+        "skipped": 5,
+        "partial_concept_datasets": 10
+      },
+      "manual_review": "已读20条实际判断及原文；未检查未召回和未判断原文，不宣称完整召回。"
+    },
+    "rank": {
+      "calls": 4,
+      "events": 10,
+      "stages": [
+        "understand",
+        "understand",
+        "prepare_skipped",
+        "query",
+        "query_sql",
+        "query_metadata",
+        "check",
+        "check_decision",
+        "answer",
+        "finalize"
+      ],
+      "source_sha256": "305bd9c3a5558b7ba13a94a59b301ca36e388d6c01dbb7c7d1ffcec2967aae73",
+      "errors": [],
+      "stop": null,
+      "counts": [
+        3
+      ],
+      "statuses": [
+        "answered"
+      ],
+      "corrections": 0,
+      "independent_sql": {
+        "sql": "SELECT id, downloads FROM datasets WHERE downloads IS NOT NULL ORDER BY downloads DESC,id LIMIT 3",
+        "rows": [
+          {
+            "id": "cadene/droid_1.0.1",
+            "downloads": 179635
+          },
+          {
+            "id": "IPEC-COMMUNITY/language_table_lerobot",
+            "downloads": 141828
+          },
+          {
+            "id": "IPEC-COMMUNITY/droid_lerobot",
+            "downloads": 129038
+          }
+        ],
+        "matches": true
+      }
+    },
+    "partial": {
+      "calls": 4,
+      "events": 10,
+      "stages": [
+        "understand",
+        "understand",
+        "prepare_skipped",
+        "query",
+        "query_sql",
+        "query_metadata",
+        "check",
+        "check_decision",
+        "answer",
+        "finalize"
+      ],
+      "source_sha256": "39366c7b006b2be5aa5b51c9dda96a80e40f5ce5bd2e2f93bb60e0297c5eb48e",
+      "errors": [],
+      "stop": null,
+      "counts": [
+        5
+      ],
+      "statuses": [
+        "answered"
+      ],
+      "corrections": 0,
+      "independent_sql": {
+        "sql": "SELECT id, downloads FROM datasets WHERE downloads IS NOT NULL ORDER BY downloads DESC,id LIMIT 5",
+        "rows": [
+          {
+            "id": "cadene/droid_1.0.1",
+            "downloads": 179635
+          },
+          {
+            "id": "IPEC-COMMUNITY/language_table_lerobot",
+            "downloads": 141828
+          },
+          {
+            "id": "IPEC-COMMUNITY/droid_lerobot",
+            "downloads": 129038
+          },
+          {
+            "id": "behavior-1k/2025-challenge-demos",
+            "downloads": 113761
+          },
+          {
+            "id": "IPEC-COMMUNITY/kuka_lerobot",
+            "downloads": 99380
+          }
+        ],
+        "matches": true
+      }
+    },
+    "outside": {
+      "calls": 2,
+      "events": 5,
+      "stages": [
+        "understand",
+        "understand",
+        "route_irrelevant",
+        "answer",
+        "finalize"
+      ],
+      "source_sha256": "80837b4f0d1b393c81c1197719e6a4a2677d987c3bc83c58fb6038164f197ad1",
+      "errors": [],
+      "stop": null,
+      "counts": [
+        null
+      ],
+      "statuses": [
+        "unanswerable"
+      ],
+      "corrections": 0
+    }
+  }
+}

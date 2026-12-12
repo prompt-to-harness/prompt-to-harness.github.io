@@ -1,0 +1,5 @@
+body{margin:18px;background:#f5f6f3;color:#243b34;font:14px/1.6 system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 8px}header p{margin:8px 0}#connection{color:#52685b}
+footer{margin-top:18px}footer button{font:inherit;border:1px solid #a4b3a8;border-radius:6px;padding:8px 12px;background:white;color:inherit;cursor:pointer}
+:host{position:static!important;display:block!important;font:14px/1.5 system-ui;color:#243b34}
+.panel{width:auto;max-width:none;margin:0;box-shadow:none;box-sizing:border-box}
