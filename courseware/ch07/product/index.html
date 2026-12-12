@@ -17,12 +17,12 @@
     <h1>检索助手演示</h1>
     <blockquote>“找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。”</blockquote>
     <ul>
-      <li><a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=28&amp;tab=output" target="_blank" rel="noopener">打开叠毛巾案例的历史回答</a> · <a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">打开同一次运行的查询结果</a>。正式录制按逐字稿使用这份 370 项快照的回放，直接从静态课件打开。</li>
+      <li><a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=28&amp;tab=output" target="_blank" rel="noopener">打开叠毛巾案例的历史回答</a> · <a href="../replays/l7-dryrun/p3-practice-20261104/replay/index.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">打开同一次运行的查询结果</a>。逐字稿先展示 R5 提问入口，再用这份 370 项快照回放指认 SQL 和查询结果。</li>
     </ul>
     <p><a href="../materials/dataset/README.md">学员数据与评测集</a></p>
-    <section data-local-recording>
+    <section id="r5-start">
     <h2>录前启动 R5</h2>
-    <p><a href="http://127.0.0.1:8863/" target="_blank" rel="noopener">打开本机 R5 检索助手</a>，提问后展示匹配名单、数据来源和运行记录。需要提前启动服务。</p>
+    <p data-local-recording><a href="http://127.0.0.1:8863/" target="_blank" rel="noopener">打开本机 R5 检索助手</a>，提问后展示匹配名单、数据来源和运行记录。需要提前启动服务。</p>
     <p>将备课冻结版 <code>lerobot.db</code> 放进产品目录，或使用<a href="../materials/dataset/README.md">学员自建快照</a>，把启动命令的 <code>--db</code> 指向本机生成的库。学员版有 350 个数据集，实时运行的结果可能和历史回放不同。需要重现 PPT 中的历史结果时，直接打开回放。</p>
     <p>在录制机的本地环境文件配置 <code>LLM_BASE_URL</code>、<code>LLM_API_KEY</code> 和 <code>LLM_MODEL</code>。从仓库根目录执行，并将 <code>--env-file</code> 指向本机配置文件</p>
     <pre><code>cd courseware/ch07/product

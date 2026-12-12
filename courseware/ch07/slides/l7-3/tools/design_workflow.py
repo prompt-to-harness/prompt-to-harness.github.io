@@ -1,5 +1,7 @@
 """7.2：成品预览、三步流程、SPEC 审查和初版实操经验。"""
+import json
 from html import escape
+from pathlib import Path
 from kit import Lesson
 
 
@@ -8,22 +10,23 @@ def read_copy(paragraphs, links=''):
 
 
 def product_preview():
+    registry = json.loads((Path(__file__).resolve().parents[3] / 'lesson-sources.json').read_text())
+    live = escape(registry['product_live_url'], quote=True)
     return (
         '<div class="dw">'
         '<div class="dw-preview">'
         '<blockquote data-quote="录制时的原始请求" class="p-box dw-preview-question">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote>'
         '<div class="p-join dw-m-arrow" aria-hidden="true"><span class="p-arrow"></span></div>'
         '<section class="p-box dw-preview-outcomes">'
-        '<h3>查到 <strong>21</strong> 份数据集</h3>'
+        '<h3>旧快照查到 <strong>21</strong> 份数据集</h3>'
         '<p>返回名单和来源</p>'
-        '<p class="dw-preview-source">运行记录保留任务原文与 SQL</p>'
+        '<p class="dw-preview-source">旧快照回放保留任务原文与 SQL</p>'
         '</section>'
         '</div>'
         '<div class="dw-controls">'
-        '<a class="dw-link" href="http://127.0.0.1:8863/" target="_blank" rel="noopener" data-r5-preview>打开本地成品网页 ↗</a>'
-        '<a class="dw-link" href="materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">回放这次检索（旧快照）↗</a>'
+        f'<a class="dw-link" href="{live}" target="_blank" rel="noopener">打开 R5 产品 ↗</a>'
+        '<a class="dw-link" href="materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">查看旧快照的 SQL 记录↗</a>'
         '</div>'
-        '<p role="status" data-r5-status hidden></p>'
         '</div>'
     )
 
