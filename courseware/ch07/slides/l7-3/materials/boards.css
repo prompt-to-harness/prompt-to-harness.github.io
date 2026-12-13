@@ -1,0 +1,48 @@
+/* 7.2 的 PPT 板书。坐标按 1168 × 400 排，外层按视口缩放。 */
+.wb {
+  position: relative;
+  width: 1168px;
+  height: 400px;
+  flex: none;
+  color: #243042;
+  font: 22px/1.48 'Course Sans', sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+}
+.wb, .wb * { box-sizing: border-box; }
+.wb :is(p, pre, blockquote, figure, h3, h4) { margin: 0; padding: 0; border: none; }
+.wb :is(code, pre) {
+  color: inherit;
+  font: inherit;
+  font-family: 'Course Mono', 'Course Sans', monospace;
+  font-variant-ligatures: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.wb .wb-at { position: absolute; }
+.wb .wb-hand { font: 400 32px/1.32 'Course Title', 'Course Sans', sans-serif; }
+.wb .wb-small { color: #5b6573; font-size: 19px; }
+.wb .wb-note { color: #5b6573; font-size: 20px; }
+.wb .wb-tool { color: #0b6b5f; }
+.wb .wb-risk { color: #ac3615; }
+.wb .wb-yes { color: #15803d; }
+.wb .wb-model { color: #5147c2; }
+.wb .wb-center { text-align: center; }
+.wb .wb-bold { font-weight: 700; }
+.wb .wb-key {
+  background: linear-gradient(178deg, transparent 52%, #ffe6a0 53% 92%, transparent 93%);
+  font-weight: 700;
+}
+.wb .wb-ink {
+  position: absolute;
+  overflow: visible;
+  stroke: #243042;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  fill: none;
+}
+.wb .wb-pencil { filter: url(#p-rough); }
+.wb .wb-rule { border-top: 1.5px solid #cfc9ba; }
