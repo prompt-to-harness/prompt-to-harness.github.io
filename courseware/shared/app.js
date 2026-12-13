@@ -78,7 +78,7 @@
     return `<details class="p-repro"><summary>${escape(repro.label)}</summary><div class="p-repro-body">${jumpRow}<ol>${steps.map(step => `<li><span>${renderStepText(step)}</span>${step.code ? `<pre><code>${escape(step.code)}</code></pre>` : ''}</li>`).join('')}</ol>${repro.note ? `<p>${escape(repro.note)}</p>` : ''}${repro.html || ''}</div></details>`;
   };
   const renderCommands = (commands = []) => commands.length ? `<dl class="command-list">${commands.map(item => `<div><dt>${escape(item.label)}</dt><dd><code>${escape(item.command)}</code>${escape(item.description)}</dd></div>`).join('')}</dl>` : '';
-  let mode = new URLSearchParams(location.search).get('mode') === 'slides' ? 'slides' : 'scroll';
+  let mode = new URLSearchParams(location.search).get('mode') === 'scroll' ? 'scroll' : 'slides';
   let current = Math.max(0, scenes.findIndex(scene => `#${scene.id}` === location.hash));
   const hasSteps = scenes.some(scene => scene.steps?.length);
   const lastStep = index => Math.max(0, (scenes[index].steps?.length || 1) - 1);
