@@ -119,7 +119,7 @@ def package_ch07_product(source: Path, target: Path):
     dataset = source / 'materials/dataset'
     dataset_files = (
         'prepare_student_snapshot.py', 'build_snapshot.py', 'verify_snapshot.py',
-        'datasets.lock.json', 'manifest.json', 'snapshot.records.sha256', 'license-sources.json',
+        'datasets.lock.json', 'manifest.json', 'snapshot.records.sha256', 'license-sources.json', 'evals/queries.json',
     )
     with ZipFile(target, 'w', compression=ZIP_DEFLATED) as archive:
         for line in (product / 'SHA256SUMS').read_text(encoding='utf-8').splitlines():

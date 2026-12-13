@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在本地重跑评测 · 7.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#202f40;font:18px/1.6 system-ui,sans-serif}
+main{max-width:890px;margin:auto;padding:4vh 5vw 6vh}h1{margin:8px 0;font-size:clamp(30px,4vw,42px)}h2{font-size:22px;margin:24px 0 6px}
+p{margin:6px 0 12px}a,small{color:#19614e;font-weight:600}small{letter-spacing:.06em}
+pre{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fffefa;border:1px solid #c9d1c8;border-left:4px solid #276551;border-radius:6px;margin:6px 0;padding:11px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{background:#255f4d;border:none;border-radius:5px;color:white;font:16px system-ui;flex:none;cursor:pointer;padding:7px 14px}
+code{font-size:.95em;user-select:all}footer{margin-top:24px;border-top:1px solid #c9d1c8;padding-top:14px;color:#485769;font-size:16px}
+</style>
+<main>
+<small>7.3　检索助手 · Inspect AI</small>
+<h1>在本地重跑评测</h1>
+<p>安装 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>，在终端进入 <code>start.py</code> 所在目录。克隆仓库后，从仓库根目录执行下面的命令。使用<a href="../../../product/index.html#r5-start">本地版下载包</a>时，直接进入解压后的 <code>ch07-r5-local</code> 目录。</p>
+<pre><code>cd courseware/ch07/product</code></pre>
+<h2>1　先跑 D01 和 D33</h2>
+<p>无需启动网页。首次运行自动安装依赖、解压并校验数据库。按提示输入自己的 MiniMax 中国站 API Key，输入时不会显示。脚本里的 <code>model='none'</code> 对应 Inspect 的 <code>--model none</code>。Inspect 不直接调用模型，检索助手仍会用你的 API Key 调用模型，产生费用。</p>
+<pre><code>uv run lerobot_eval.py smoke</code></pre>
+<h2>2　打开报告，检查两道题</h2>
+<pre><code>uv run lerobot_eval.py view</code></pre>
+<p>打开终端给出的本机地址，在 Samples 里确认有两条记录。看 Transcript 里的调用轨迹和 Scoring 里的判分理由。D33 还要人工看回答有没有说明缺少容量信息。遇到接口错误先排查，暂缓跑整批。</p>
+<h2>3　按需跑完整基线</h2>
+<p>按 Ctrl+C 关闭查看器。先根据两题的调用量估算费用。整批 34 题各跑一次，最多同时跑两道。跑完再执行第 2 步。</p>
+<pre><code>uv run lerobot_eval.py baseline</code></pre>
+<footer>学员版用 350 个数据集。历史报告用 370 个数据集，每题跑三次，共 102 条记录。对比改动前后的成绩时，请使用同一份学员数据、题集、模型和评分规则。日志保存在本机 <code>eval-logs/</code>，包含模型输入和输出，请勿直接公开。</footer>
+</main>
+<script>
+for(const block of document.querySelectorAll('pre')){
+  const button=document.createElement('button');
+  button.textContent='复制';
+  button.onclick=async()=>{
+    const code=block.querySelector('code');
+    try{await navigator.clipboard.writeText(code.textContent);button.textContent='已复制'}
+    catch{window.getSelection().selectAllChildren(code);button.textContent='请手动复制'}
+    setTimeout(()=>button.textContent='复制',2200);
+  };
+  block.append(button);
+}
+</script>
+</html>

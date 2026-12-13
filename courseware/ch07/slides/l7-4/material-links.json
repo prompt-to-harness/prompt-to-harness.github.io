@@ -1,5 +1,9 @@
 {
   "links": {
+    "local-eval": {
+      "label": "本地重跑 · 复制命令",
+      "href": "materials/local-eval.html"
+    },
     "evaluation-set": {
       "label": "完整评测集（34 题）",
       "href": "materials/evaluation.html"

@@ -69,6 +69,9 @@
     "closing": "跟做使用本课学员快照和重新核对的 34 题",
     "primary_links": [
       {
+        "ref": "local-eval"
+      },
+      {
         "ref": "eval-build-replay"
       },
       {
@@ -122,8 +125,11 @@
       "归类失败 · 双口径选重点",
       "追单题轨迹 · 锁第一处出错"
     ],
-    "closing": "用旧快照的真实报告看流程；跟做用学员快照重跑同一套检查",
+    "closing": "跟做时在 start.py 所在目录运行评测。学员版使用 350 个数据集，历史回放使用 370 个。",
     "primary_links": [
+      {
+        "ref": "local-eval"
+      },
       {
         "ref": "batch-analysis-overview",
         "label": "AI 整批分析实录"

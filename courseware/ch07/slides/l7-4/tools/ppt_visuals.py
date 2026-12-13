@@ -343,7 +343,12 @@ def analysis():
             for x, title, detail in entries
         )
 
-    smoke = text(584, 222, '打开原始日志', 31, 'head', 'middle')
+    def commands(action):
+        return (text(305, 224, f'uv run lerobot_eval.py {action}', 26, 'eval-command', 'middle')
+                + text(584, 224, '→', 28, 'quiet', 'middle')
+                + text(865, 224, 'uv run lerobot_eval.py view', 26, 'eval-command', 'middle'))
+
+    smoke = commands('smoke')
     smoke += connector('M304 252 V318 M584 252 V318 M864 252 V318', '#c7c2b5')
     smoke += fields((
         (164, '请求链路', '模型与数据快照'),
@@ -352,12 +357,12 @@ def analysis():
         (1004, '运行成本', '耗时与调用量'),
     ), 270)
 
-    baseline = fields((
+    baseline = commands('baseline') + fields((
         (180, '固定运行条件', '代码、模型、评分'),
-        (584, '每题多遍', '各次运行隔离'),
+        (584, '学员版 34 题', '每题一次 · 并发上限 2'),
         (988, '保留运行记录', '整批报告 · 逐次轨迹'),
-    ), 249)
-    baseline += connector('M321 237 H445 M435 229 L446 237 L435 245 M720 237 H844 M834 229 L845 237 L834 245', '#68737f')
+    ), 270)
+    baseline += connector('M321 260 H445 M435 252 L446 260 L435 268 M720 260 H844 M834 252 L845 260 L834 268', '#68737f')
 
     classify = fields((
         (154, '只读报告和日志', 'Codex'),
@@ -385,13 +390,17 @@ def analysis():
                 fill=current,
             )
             layer += text(x, 125, title, 29, 'head', 'middle')
-        layer += sketch(f'M{active} 146 L{active} 183', 'tool')
+        if step in (0, 1):
+            layer += text(584, 173, '--model none 表示 Inspect 不直接调用模型。检索助手仍会调用模型，产生费用', 23, 'strong', 'middle')
+        else:
+            layer += sketch(f'M{active} 146 L{active} 183', 'tool')
         layer += '<rect x="34" y="183" width="1100" height="151" rx="9" fill="#faf8f1" stroke="#d4cfc3" stroke-width="1.5"/>'
         body += state(step, layer + detail, step)
 
     label = '先用两题检查原始日志里的请求、评分、轨迹和运行成本，再固定条件跑整批基线，保留整批报告和逐次轨迹。用另一批评测实录演示排查，先只读归类并核对失败次数和受影响题数，再回到 D14 的原始评分和同次轨迹，日志缺少细节时补做离线对照。'
     body = f'<g transform="translate(0 -50)">{body}</g>'
-    return STYLE + SKETCH_STYLE + '<div class="p4-art">' + canvas(body, label, height=305, cls='p4-art') + '</div>'
+    command_style = '<style>.p4-art text.eval-command{font-family:monospace;fill:#235b46;user-select:all;cursor:text}</style>'
+    return STYLE + SKETCH_STYLE + command_style + '<div class="p4-art">' + canvas(body, label, height=305, cls='p4-art') + '</div>'
 
 
 def diagnosis():

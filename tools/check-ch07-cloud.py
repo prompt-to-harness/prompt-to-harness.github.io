@@ -256,6 +256,10 @@ def check_product_recording(page, board, published):
             files = bundle.namelist()
             assert 'ch07-r5-local/start.py' in files and 'ch07-r5-local/site/live.js' in files
             dataset = 'ch07-r5-local/dataset/'
+            assert 'ch07-r5-local/lerobot_eval.py' in files
+            questions = json.loads(bundle.read(dataset + 'evals/queries.json'))
+            assert len(questions['queries']) == 34
+            assert questions['snapshot_sha256'] == json.loads(bundle.read(dataset + 'manifest.json'))['sha256']
             assert dataset + 'prepare_student_snapshot.py' in files
             assert dataset + 'license-sources.json' in files
             assert dataset + 'LICENSES/README.md' in files
