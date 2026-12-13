@@ -3,13 +3,13 @@
 
 分镜见 ../STORYBOARD.md；页面登记、章节地图、外部截图与重画图内联见 courseware/ch06/tools/lessonkit.py。
 口播在 script.json；生成前先修改这些源文件。
-非实操页已完成视觉重设计与图文佐证接入（含 p03a、p05a）；p06、p07 先占位，待备课实跑后再写。
+首次接入与映射见 p06；p07 抽查调查结果，p08–p10 从旧图引出新需求。
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import Lesson, ref, repro, shot  # noqa: E402
+from lessonkit import Lesson, pop, ref, repro, shot  # noqa: E402
 
 GSD_REPO = "https://github.com/open-gsd/gsd-core"
 GSD_TAG = "v1.24.0"
@@ -26,15 +26,6 @@ lesson = Lesson(
     ],
 )
 scene = lesson.scene
-
-
-def pending(pid, segment, question, **options):
-    scene(
-        id=pid, segment=segment,
-        label=question.rstrip("？"), title=question,
-        lead="", html='<div data-reveal="0"></div>', steps=["实操"],
-        **options,
-    )
 
 
 # ---------- 开篇 ----------
@@ -473,9 +464,17 @@ scene(
     ],
 )
 
-pending(
-    "p06", "第一次上手",
-    "怎么让 GSD 开始了解我们的项目？",
+scene(
+    id="p06", segment="第一次上手",
+    label="怎么让 GSD 开始了解我们的项目？",
+    title="怎么让 GSD 开始了解我们的项目？",
+    lead="在 JSON Crack 项目里安装 GSD，让它找出已有功能的代码和测试",
+    html='<div class="ch6-handoff ch6-keep-lit">' + route([
+        (BLUE_SPEC + CHECKLIST, "在项目里安装", "GSD 1.24.0<br>--codex --local"),
+        (SEARCH, "识别已有项目", "$gsd-onboard<br>还缺哪些资料？"),
+        (VERIFY, "调查代码库", "$gsd-map-codebase<br>查看 .planning/codebase/"),
+    ]) + '</div>',
+    steps=["本地安装", "选择代码库映射", "查看分工和调查文档"],
     repro=repro([
         ("在安装前先核对本机 Node.js 与 npm 版本（GSD 1.24.0 发布包要求 Node.js 24+、npm 10+）。", "node --version\nnpm --version"),
         ("查看固定版本包信息与许可证声明，不使用浮动的 @latest。", "npm view @opengsd/gsd-core@1.24.0 version license engines"),
@@ -483,71 +482,130 @@ pending(
     ], note="本折叠框仅供核对固定版本与环境门槛；请先核对当前目录和安装范围。", label="参考命令：版本核对与本地安装"),
 )
 
-pending(
-    "p07", "第一次上手",
-    "怎么知道 GSD 调查得对不对？",
+REVIEW_PROMPT = """请你作为主 Agent，独立核验刚才生成的代码库调查文档。
+
+重点检查两个问题：
+
+1. 当两份 JSON 中同一路径下的数值不同时，项目里有没有自动化检查覆盖这种情况？
+   请找出相关测试案例，逐一说明是否检查了该路径被标记为 changed，
+   以及是否核对了变化前后的具体数值。
+
+2. 用户输入非法 JSON 后，上一次成功的比较结果是否会保留？
+   从输入解析到页面展示，实际调用链是什么？
+
+请分别对照调查文档、docs/specs/ 中的规范和实际源码，
+给出文件路径、行号及判断依据。
+
+同时检查本次调查是否修改了原有生产代码和规范。
+
+只做核验，不修改任何文件。"""
+
+scene(
+    id="p07", segment="第一次上手",
+    label="怎么知道 GSD 调查得对不对？",
+    title="怎么知道 GSD 调查得对不对？",
+    lead="让主 Agent 对照规范和源码，查清测试覆盖了什么、输入出错时页面怎么处理",
+    html=pop("发给主 Agent 的核验请求", "查看核验 Prompt",
+             f'<div class="p-term" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.4" data-copy="{REVIEW_PROMPT}">{REVIEW_PROMPT}</div>')
+    + '<div class="ch6-handoff ch6-keep-lit">' + route([
+        (BLUE_SPEC + CHECKLIST, "看 Git 记录", "原来的代码和规范<br>改过吗？"
+         '<div data-reveal="3"><b>只新增了 7 份调查文档</b></div>'),
+        (SEARCH, "查测试脚本", "同一路径下的数值变了<br>脚本检查了什么？"
+         '<div data-reveal="3"><b>查了状态，没核对数值</b></div>'),
+        (VERIFY, "查错误处理", "输入非法 JSON 后<br>上次的结果还在吗？"
+         '<div data-reveal="3"><b>旧图还在，靠手动验收</b></div>'),
+    ]) + '</div>',
+    steps=["检查改动范围", "追问数值变化", "发送核验请求", "看主 Agent 的三条结论"],
 )
 
 
 # ---------- 判断与自检 ----------
+OLD_GRAPH = """
+<g stroke="#354960" stroke-width="3">
+  <path fill="#fffef9" d="M17 23Q141 19 279 23q9 0 9 10l-2 151q0 11-10 11L21 193q-9 0-9-9L10 34q0-11 7-11Z"/>
+  <path fill="#dbeaf9" d="M11 50V32q0-10 8-9Q151 19 280 23q8 0 8 10v18Z"/>
+  <path d="M25 36h1m12 0h1m12 0h1" stroke-width="7"/>
+  <path fill="#ffe1db" stroke="none" d="M24 62l250-1v43H24Z"/>
+  <path d="M38 94l12-24 13 24Z" fill="#fffaf2" stroke="#b04732"/>
+  <path d="M50 78v6m0 5v.3" stroke="#b04732"/>
+  <path d="M24 116q100-2 248 0" stroke="#b0c0cb" stroke-width="2"/>
+  <path d="M35 154h26m-1 0v-16h22m-22 16v16h22" fill="none" stroke="#5284bd"/>
+  <rect x="24" y="146" width="23" height="16" rx="4" fill="#dbeaf9"/>
+  <rect x="80" y="130" width="30" height="16" rx="4" fill="#ffe497"/>
+  <rect x="80" y="162" width="30" height="16" rx="4" fill="#d9f1df"/>
+</g>
+<g font-size="24" font-weight="600">
+  <text x="76" y="91" fill="#a43d36">After 格式有误</text>
+  <text x="144" y="163" fill="#176543">1 处变化</text>
+</g>
+"""
+
+WHICH_RESULT = """
+<g stroke="#355373" stroke-width="3">
+  <path fill="#fffdf7" d="M47 26Q135 21 254 28q26 3 24 28l-2 67q0 24-24 24l-83 1-38 34 4-35-85-2q-27 0-27-26l1-68q0-22 23-25Z"/>
+  <path fill="none" stroke="#b86b23" stroke-width="5" d="M95 13l-5-9M72 15 60 6m58 8 3-10"/>
+  <path stroke="#ffda73" stroke-width="12" d="M72 122q63-5 139-1"/>
+</g>
+<g fill="#283e56" font-size="29" text-anchor="middle" font-weight="700">
+  <text x="150" y="74">这张图是</text>
+  <text x="150" y="116">哪一次的？</text>
+</g>
+"""
+
 scene(
     id="p08", segment="判断与自检",
     label="了解完项目，就可以直接改代码了吗？",
     title="了解完项目，就可以直接改代码了吗？",
-    lead="还不行。代码能告诉我们现在怎么算，接下来要改什么得由我们定",
+    lead="代码告诉我们出错后会保留旧图。要不要提醒用户，还得我们定",
     html=f"""
     <div class="ch6-handoff ch6-keep-lit">
       <div class="ch6-compare">
-        <div data-reveal="0">{sketch(SEARCH)}<strong>看代码能知道</strong>年龄从 20 变成 21，现在算差异</div>
-        <b data-reveal="1">≠</b>
-        <div data-reveal="1">{sketch(BLUE_SPEC)}<strong>还得由我们决定</strong>以后还算不算？怎么验收？</div>
+        <div data-reveal="0">{sketch(OLD_GRAPH)}<strong>页面现在的样子</strong>输入报错，图上仍有 1 处变化</div>
+        <div data-reveal="1">{FLOW_ARROW}</div>
+        <div data-reveal="1">{sketch(WHICH_RESULT)}<strong>用户可能会想</strong>刚才改的内容也算进去了吗？</div>
       </div>
       <div class="ch6-road" data-reveal="2">
-        <b>6.1 了解项目</b><span>→</span>6.2 定要求、排任务<span>→</span>6.3 检查计划<span>→</span>6.4 改代码、验结果
+        <b>我们来定</b><span>→</span>要不要在图旁边加一句提示？
       </div>
     </div>""",
-    steps=["现在怎么算", "以后怎么算", "先定要求，再检查计划"],
+    steps=["看报错和旧图", "想想用户会怎么理解", "决定要不要加提示"],
 )
 
 scene(
     id="p09", segment="判断与自检",
     label="GSD 把做好的功能当成新任务，怎么办？",
     title="GSD 把做好的功能当成新任务，怎么办？",
-    lead="先对照原来的规范和实际结果，确认功能已经做好，就从计划里划掉重复的任务",
+    lead="对照规范和实际结果，确认功能已经做好，就让 GSD 删掉重复的开发任务，保留原来的验收要求",
     html=f"""
     <div class="ch6-handoff ch6-keep-lit">
       <div class="ch6-compare">
-        <div data-reveal="0">{sketch(BLUE_SPEC)}<strong>第 4 章的要求</strong>显示哪个字段变了，原来和现在各是多少</div>
+        <div data-reveal="0">{sketch(BLUE_SPEC)}<strong>第 4 章的要求</strong>输入出错时，保留上次的结果</div>
         <b data-reveal="0">→</b>
         <div data-reveal="0">
-          <svg class="ch6-sketch" viewBox="0 0 220 180" aria-hidden="true" stroke="currentColor" stroke-width="2.6">{DIFF_WINDOW}</svg>
-          <strong>第 5 章的功能示例</strong>age：20 → 21</div>
+          {sketch(OLD_GRAPH)}
+          <strong>第 5 章已经做到</strong>页面报错，旧图还在</div>
       </div>
-      <div class="ch6-task" data-reveal="1">假设 GSD 列了一条任务：<span>开发字段变化展示功能</span></div>
-      <strong data-reveal="2">已经能看到新旧值了，划掉这条重复任务</strong>
+      <div class="ch6-task" data-reveal="1">假设 GSD 安排了这项开发任务　<span>输入出错时保留旧图</span></div>
+      <strong data-reveal="2">让 GSD 删掉重复的开发任务，保留原来的验收要求</strong>
     </div>""",
-    steps=["对照要求和结果", "判断这条任务要不要做", "划掉重复任务"],
+    steps=["对照要求和结果", "判断这条任务要不要做", "让 GSD 改计划，再检查一遍"],
 )
 
 scene(
     id="p10", segment="小结",
-    label="已经有了规范，为什么还要用 GSD？",
-    title="已经有了规范，为什么还要用 GSD？",
-    lead="规范写清楚要做什么，GSD 帮我们安排怎么做",
+    label="这节课，我们弄清了什么？",
+    title="这节课，我们弄清了什么？",
+    lead="GSD 帮我们查清项目现状。对照原来的规范，我们就能分清哪些已经做了、哪些还要做",
     html='<div class="ch6-handoff ch6-keep-lit">' + route([
-        (BLUE_SPEC, "我们定要求", "把预期结果写进规范"),
-        (VERIFY, "GSD 帮忙排任务", "拆成几步，排好先后顺序"),
-        (EDITOR + SMALL_SPEC, "按计划做，照规范验", "逐条检查结果是否符合要求"),
+        (SEARCH, "用 GSD 调查项目", "4 个 mapper 分头查<br>写了 7 份调查文档"),
+        (BLUE_SPEC + CHECKLIST, "让主 Agent 抽查", "脚本查了变化状态<br>没核对前后的数值"),
+        (OLD_GRAPH, "对照原来的规范", "保留旧图已经做到了<br>加提示是新需求"),
     ]) + """
-      <div class="ch6-return" data-reveal="2">
-        <svg viewBox="0 0 900 60" aria-hidden="true">
-          <path d="M880 5 Q880 43 835 43 H65 Q20 43 20 5 M6 21 L20 5 L35 21"
-                stroke="currentColor" stroke-width="4" fill="none"/>
-        </svg>
-        验收时，看的还是这份规范
+      <div class="ch6-road" data-reveal="3">
+        <b>下一节</b><span>→</span>这句提示什么时候该出现，什么时候该消失？
       </div>
     </div>""",
-    steps=["规范写要求", "GSD 安排工作", "回到规范验收"],
+    steps=["回顾 GSD 调查", "抽查测试到底查了什么", "分清已有功能和新需求", "从一次输入错误开始"],
 )
 
 lesson.write()

@@ -5,7 +5,7 @@
 .ink62 .w-art { display:block; width:100%; height:168px; margin:auto }
 .ink62 .w-arrow { position:absolute; width:76px; left:-56px; top:62px; color:#466589 }
 .ink62.wf62 strong { margin:9px 0 4px; font-size:25px }
-.ink62 strong i, .ink62 .w-list i {
+.ink62 strong i {
   display:inline-grid; place-items:center; width:32px; height:31px; margin-right:10px;
   border:2px solid #207560; background:#d4f0e3; border-radius:46% 55% 49% 52%;
   font:bold 21px/1 sans-serif; color:#175e4c; transform:rotate(-6deg)
@@ -17,25 +17,145 @@
 }
 .ink62 .w-screen { width:min(100%,410px); height:168px; margin:auto; position:relative; font-size:21px }
 .ink62 .w-screen svg { position:absolute; inset:0; width:100%; height:100% }
+.ink62 .w-case { position:absolute; top:4px; left:24%; right:12%; font-size:17px; font-weight:700 }
 .ink62 .w-inputs, .ink62 .w-output {
   position:absolute; inset:20% 3% 40%; display:grid; grid-template-columns:1fr 1fr; align-items:center
 }
 .ink62 .w-output { inset:61% 3% 5%; display:block; align-content:center }
 .ink62 del, .ink62 .w-bad { color:#a43525; font-weight:bold }
 .ink62 .w-n { background:#d6f2e1; padding:1px 12px }
-.ink62 .w-series .w-arrow, .ink62 .w-path:has(.w-screen):has(> :nth-child(3)) .w-arrow { width:36px; left:-36px; top:75px }
-.ink62 .w-series strong { font-size:23px }
-.ink62 .w-compact .w-art { height:106px }
-.ink62 .w-compact .w-arrow { top:31px }
-.ink62 .w-compact ~ div { margin-top:9px; font-size:21px }
-.ink62 .w-lab, .ink62 .w-proof { display:grid; grid-template-columns:42% 1fr; align-items:center; gap:32px }
-.ink62 .w-proof { grid-template-columns:57% 1fr }
-.ink62 .w-proof .w-art { height:120px }
-.ink62 .w-list { text-align:left }
-.ink62 .w-list > div { padding:16px 0 }
+.ink62 .w-path:where(:has(.w-screen):has(> :nth-child(3))) .w-arrow { width:36px; left:-36px; top:75px }
+.ink62 .w-compact { grid-template-columns:1fr 1fr 1fr 1.3fr 1.14fr }
+.ink62 .w-compact + .w-caption span { display:inline-block }
+.ink62 .w-compact .w-art { height:105px }
+.ink62 .w-compact .w-arrow { width:52px; left:-44px; top:35px }
+.ink62 .w-compact code { font-size:20px; letter-spacing:-.55px }
+.ink62 .w-compact ~ div { margin-top:14px; font-size:22px }
+.ink62 .w-proof { display:grid; grid-template-columns:55% 1fr; align-items:center; gap:28px }
+.ink62 .w-proof .w-art { height:108px; margin:10px auto }
+.ink62 .w-proof .w-caption { margin:0 }
+/* p16 三步写出七段请求，标题和示例弹窗的目录对应。 */
+.ink62 .w-writing .w-art { height:100px }
+.ink62 .w-writing .w-arrow { top:32px }
+.ink62 .w-writing strong { margin:6px 0 12px }
+.ink62 .w-writing > div > div {
+  display:grid; grid-template-columns:max-content 1fr; column-gap:12px;
+  width:fit-content; margin:auto; font-size:20px; line-height:1.7; text-align:left
+}
+.ink62 .w-writing b { text-align:right }
+.ink62 .w-writing .step-past { opacity:.8 }
+/* 目录固定，正文单独滚动，复制按钮仍使用播放器的原文。 */
+.ink62 .p-pop { margin-top:20px; text-align:left }
+.ink62 .p-pop summary { display:flex; width:fit-content; margin:auto; font-size:20px; padding:6px 16px }
+.ink62 .p-pop-body { grid-template-columns:minmax(0,1fr) }
+.ink62 .w-reader.p-term {
+  display:grid; grid-template-columns:222px minmax(0,1fr); gap:24px; padding:0;
+  border-top:1px solid #d8d5c9; border-radius:0; background:transparent;
+  color:#243042; font:20px/1.55 var(--p-body)
+}
+.ink62 .p-pop-head .p-term-copy { position:static; margin-left:auto; background:#16593e; color:white }
+.ink62 .p-pop-head button { flex:none }
+.ink62 .w-reader nav {
+  padding:12px 12px 0 0; border-right:1px solid #d8d5c9;
+  display:grid; gap:4px; align-content:start
+}
+.ink62 .w-reader nav button {
+  border:0; border-radius:5px; padding:9px 10px; text-align:left; cursor:pointer;
+  font:600 18px/1.45 var(--p-body); color:#455361; background:transparent
+}
+.ink62 .w-reader nav span { font:17px var(--p-mono); margin-right:10px; color:#647667 }
+.ink62 .w-reader nav button:hover { background:#f2efe7 }
+.ink62 .w-reader nav button[aria-current] { background:#dceee4; color:#145637 }
+.ink62 .w-prompt-text {
+  margin:0; font:inherit; color:inherit; border:0;
+  position:relative; height:386px; overflow:auto; overscroll-behavior:contain;
+  padding-right:14px; scrollbar-color:#a6b6ac transparent
+}
+.ink62 .w-prompt-text section { padding:14px 0 18px }
+.ink62 .w-prompt-text section + section { border-top:1px dashed #c9c9bc }
+.ink62 .w-prompt-text h3 { font:700 23px/1.4 var(--p-body); color:#145637; margin:0 0 8px }
+.ink62 .w-prompt-text p { margin:8px 0 0 }
+.ink62 .w-prompt-text :is(ul,ol) { padding-left:1.5em; margin:6px 0 }
+.ink62 .w-prompt-text li::marker { color:#126958; font-weight:700 }
+.ink62 .w-prompt-text :is(.w-case-row,dl) {
+  display:grid; grid-template-columns:9em 1fr; gap:6px 16px; margin:0; padding:8px 0
+}
+.ink62 .w-case-row + .w-case-row { border-top:1px solid #e6e2d7 }
+.ink62 .w-prompt-text .w-case-row { line-height:1.4; padding:4px 0; grid-template-columns:7em 1fr }
+.ink62 .w-case-row + p { color:#145637; font-weight:600 }
+.ink62 .w-prompt-text code { font:600 18px/1.65 var(--p-mono); color:#285d92 }
+.ink62 .w-prompt-text dd { margin:0 }
+@container (max-width:800px) {
+  .ink62 .w-reader.p-term { grid-template-columns:1fr; gap:0; font-size:17px }
+  .ink62 .w-reader nav { display:flex; flex-wrap:wrap; padding:8px 0; border:0 }
+  .ink62 .w-reader nav button { font-size:16px; padding:4px 7px }
+  .ink62 .w-reader nav span { display:none }
+  .ink62 .w-prompt-text :is(.w-case-row,dl) { grid-template-columns:1fr; gap:0 }
+  .ink62 .w-prompt-text { height:min(55vh,386px); padding-right:4px }
+  .ink62 .p-pop-head span { max-width:calc(100% - 135px) }
+}
+/* 6.2 实测截图。放映时逐步换图，阅读时每条验收都保留对应的原图入口。 */
+.ink62 .w-capture {
+  display:block; color:inherit; text-decoration:none; text-align:center;
+  font-size:22px; font-weight:700; line-height:1.35
+}
+.ink62 .w-capture img {
+  display:block; width:100%; height:auto; margin:8px auto 0;
+  border:1px solid #c9cecb; border-radius:8px; background:white
+}
+.ink62 .w-capture:hover img, .ink62 .w-capture:focus-visible img { border-color:#126958 }
+.ink62 .w-compare, .ink62 .w-evidence, .ink62 .w-recovery > div {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:36px
+}
+.ink62 .w-compare { max-width:1100px; margin:auto }
+.ink62 .w-compare + .w-caption { margin-top:10px }
+.ink62 .w-age-demo { display:none }
+body[data-mode="slides"] .ink62 .w-age-demo:has(+ .step-hidden) {
+  display:grid; position:absolute; width:100%; height:232px; align-items:center
+}
+body[data-mode="slides"] .ink62 .w-age-demo:has(+ .step-hidden) ~ .w-methods {
+  grid-template-columns:1fr
+}
+body[data-mode="slides"] .ink62 .w-age-demo:has(+ .step-hidden) ~ .w-methods .step-hidden { display:none }
+.ink62 .w-methods {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px; font-size:20px; margin-top:16px
+}
+.ink62 .w-methods strong { color:#126958; font-size:23px; margin:0 0 4px }
+.ink62 .w-recovery > div { padding:16px 0; font-size:21px; text-align:left }
+.ink62 .w-target { padding-left:18px; border-left:4px solid #207560 }
+.ink62 .w-target > div { font-weight:bold; margin-top:2px }
+.ink62 .w-notes { text-align:left }
+.ink62 .w-notes > div {
+  display:grid; grid-template-columns:90px 1fr; gap:12px;
+  align-items:center; font-size:21px; padding:6px 0
+}
+.ink62 .w-notes .w-art { height:68px }
+.ink62 .w-notes strong { margin:0; font-size:23px; color:#126958 }
+.ink62 .w-notes > div:nth-child(3) { border-top:2px dashed #afbab8 }
+.ink62 .w-notes > div:nth-child(n+3) strong { color:#a34a1f }
+.ink62 :is(.w-compare,.w-notes,.w-methods,.w-evidence) .step-past,
+.ink62 .w-compare.step-past { opacity:1 }
+body[data-mode="slides"] .ink62 .w-recovery { position:relative }
+body[data-mode="slides"] .ink62 .w-recovery > div {
+  display:block; padding:4px 0 4px 56%; line-height:1.35; translate:none
+}
+body[data-mode="slides"] .ink62 .w-recovery .w-capture {
+  position:absolute; width:52%; top:50%; left:0; transform:translateY(-50%)
+}
+body[data-mode="slides"] .ink62 .w-recovery > div:has(~ div:not(.step-hidden)) .w-capture { display:none }
+body[data-mode="slides"] .ink62 .w-recovery > div:has(~ div:not(.step-hidden)) {
+  opacity:.75; color:#465364
+}
+body[data-mode="slides"] .ink62 .w-recovery > div:not(:has(~ div:not(.step-hidden))) .w-target {
+  background:linear-gradient(100deg,#d8efe6,transparent)
+}
 @container (max-width:940px) {
-  .ink62 .w-path, .ink62 .w-lab { grid-template-columns:1fr; gap:50px }
-  .ink62 .w-path > div .w-arrow { top:-48px; left:calc(50% - 20px); width:40px; transform:rotate(90deg) }
+  .ink62 .w-compare, .ink62 .w-evidence, .ink62 .w-recovery > div { grid-template-columns:1fr; gap:16px }
+  .ink62 .w-capture { font-size:19px; max-width:570px; margin:auto }
+  .ink62 .w-methods { grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px }
+  .ink62 .w-notes > div { grid-template-columns:62px 1fr; font-size:19px }
+  .ink62 .w-path { grid-template-columns:1fr; gap:68px }
+  .ink62 .w-path > div .w-arrow { top:-45px; left:calc(50% - 20px); width:40px; transform:rotate(90deg) }
   .ink62 .w-screen { font-size:18px }
   .ink62 .w-tip { background:#ffeab1 }
 }
