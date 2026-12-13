@@ -244,5 +244,6 @@ P5 如实建立基线。P7 局部改善也要看其他能力有无退步。P8 �
 
 - 2026-12-13 **P0 第 3 轮已通过**。讲师确认进入 P2。`A-start` 绑定 `productbuild` 提交 `3c4083a` 的独立需求和下列只读快照。新会话仅凭这两项输入核对过需求。讲师决定和版本校验见私有记录 `stage-0-r3/REVIEW.md`。
 - 2026-12-13 **P2 第 1 轮已通过**。讲师确认冻结 `A-spec`。本地同名标签指向 `productbuild` 的 `17bf802`，采用其中的 `products/lerobot-agent/SPEC.md` 和 `DATA-AUDIT.md`。原稿保留交验时的状态，审核决定见私有记录 `stage-2-r1/REVIEW.md`。接续 P3 离线工具开发，业务映射仍需逐项审定。
+- 2026-12-13 **P3 第 1 轮待讲师审核**。`productbuild` 候选 `acd4527`，离线入口见该提交的 `products/lerobot-agent/README.md`。64 项自动化测试通过。助手另查七种动作的正常、边界、错误和权限，并按独立 SQL 核对计算。原始记录及待审映射见私有材料 `stage-3-r1/REVIEW.md`。尚未启用真实业务映射，未接入模型、网页或正式题集。讲师确认通过 P3 后才登记 `A-tools` 并接续 P4。
 - 助手恢复数据时，使用提交 `dfd6650` 的 `courseware/ch07/materials/dataset/lerobot.db.gz`，解压至产品目录的 `data/lerobot.db`，设为只读。350 个数据集，解压后 SHA-256 为 `a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb`。以上来源只用于备课核对。
 - 讲师只需按[验收问题](#acceptance)判断当前阶段。来源核对、纠正记录和早期实验均在开发输入之外。T6 在 P8 通过、Agent Final 冻结后由助手组织，不能影响 P8 的交付决定。
