@@ -159,18 +159,56 @@
   /* 主画布视口 */
   .stage {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
     overflow: hidden;
     background-color: var(--canvas-bg);
     background-image: radial-gradient(#dfd8ca 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .canvas-viewport {
-    position: absolute;
-    inset: 0;
+    position: relative;
     overflow: hidden;
     cursor: grab;
   }
   .canvas-viewport:active { cursor: grabbing; }
+
+  /* 右边只留口播要对照的词句，主图占约四分之三。 */
+  .example {
+    align-self: center;
+    width: clamp(230px, 24vw, 360px);
+    max-height: calc(100% - 16px);
+    overflow: auto;
+    margin-right: 1.5vw;
+    padding: .75em .9em;
+    border-left: 2px solid var(--focus-ring);
+    background: var(--surface);
+    font-size: clamp(15px, 1.45vw, 21px);
+    line-height: 1.5;
+  }
+  .example p { margin: .2em 0 0; text-wrap: pretty; }
+  .example-row + .example-row {
+    margin-top: .7em;
+    padding-top: .7em;
+    border-top: 1px dashed var(--line);
+  }
+  .example-row > b, .example a { color: var(--ok); }
+  .example a { font-weight: 700; text-underline-offset: .2em; }
+  .example a::after { content: ' ↗'; font-size: .8em; }
+  .example code { font: 600 .92em var(--font-mono); white-space: nowrap; }
+  .example em { font-style: normal; font-weight: 700; color: var(--model-border); }
+  .example mark { color: #963615; background: var(--alert-bg); }
+  @media (max-width: 720px) {
+    .stage:has(.example:not([hidden])) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .example { width: 100%; max-height: 48vh; margin: 0; border: 0; border-top: 1px solid var(--line); }
+    .example:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+    .example-row + .example-row { margin: 0; padding: 0; border: 0; }
+    .example code { white-space: normal; }
+  }
 
   .board {
     position: absolute;
@@ -349,7 +387,7 @@
   }
   .node small {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 14px;
     color: var(--muted);
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -357,14 +395,14 @@
   .node.model small { color: #4a41b8; font-weight: 700; }
   .node strong {
     font-family: var(--font-title);
-    font-size: 16.5px;
+    font-size: 19px;
     font-weight: 400;
     color: var(--ink);
     white-space: nowrap;
     line-height: 1.25;
   }
   .node .desc {
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 1.42;
     color: #3a4657;
   }
@@ -523,7 +561,51 @@
     padding-top: 9px;
   }
 
-  /* 决定权轴区：双第三方原图并排 */
+  /* 近景只露出完整的节点，拖动或缩放时恢复整张图。 */
+  [data-step-id="context-supply"] .board.framed { clip-path: inset(70px 494px 6px 0); }
+  :is([data-step-id="bounded-exec"], [data-step-id="dual-check"]) .board.framed {
+    clip-path: inset(70px 0 6px 480px);
+  }
+  [data-step-id="stop-guard"] .board.framed { clip-path: inset(70px -460px 5px 705px); }
+  [data-step-id="local-retry"] .board.framed { clip-path: inset(150px 0 -65px 253px); }
+  [data-step-id="eval-loop"] .board.framed { clip-path: inset(-210px 0 247px 253px); }
+  [data-step-id="autonomy-axis"] .board.framed { clip-path: inset(0 -1520px -60px 2020px); }
+  .board.framed :is(.side-wire.shown, .side-board.shown),
+  .stage:not([data-step-id="overview-harness"], [data-step-id="eval-loop"]) .board.framed :is(
+    .wire.retry-global, .retry-label, .harness-halo
+  ),
+  [data-step-id="stop-guard"] .board.framed :is(#w-rt-s3, #w-rt-s5, #wl-irr, #w-s2-s3, #wl-merge),
+  [data-step-id="local-retry"] .board.framed :is(#w-m0-s1, #w-rt-s5, #wl-irr, #w-q-s1),
+  [data-step-id="eval-loop"] .board.framed :is(#p-q, #w-q-s1, #w-m0-s1, #w-rt-s2, #w-s2-s3, #w-s3-retry),
+  [data-step-id="context-supply"] .board.framed :is(#w-rt-s5, #wl-irr, #w-s3-s4),
+  :is([data-step-id="bounded-exec"], [data-step-id="dual-check"]) .board.framed #w-s1-rt {
+    visibility: hidden;
+  }
+  /* 把说明移近当前节点，切走后退回画布下方。 */
+  #sb-context { width: 510px; }
+  #sb-context.active { transform: translate(55px, -213px); width: 410px; }
+  #sb-context .context-links { display: flex; gap: 24px; margin-top: 12px; }
+  #sb-context .context-links a {
+    color: var(--ok);
+    text-underline-offset: 3px;
+    font-size: 14px;
+  }
+  #sb-context .context-links img { display: block; max-width: 100%; }
+  #sb-context.active .context-links img { display: none; }
+  #sb-exec { width: 470px; }
+  :is([data-step-id="bounded-exec"], [data-step-id="local-retry"]) #sb-exec { transform: translate(300px, -170px); width: 520px; }
+  #sb-check.active { transform: translate(-215px, -190px); }
+  .side-board.active .sb-title { font-size: 20px; }
+  .side-board.active .k-box { font-size: 14px; }
+  #sb-loop .k-box { font-size: 16px; }
+  .side-board.active .wb-chalk { font-size: 14px; }
+  #sb-loop .wb-chalk { font-size: 16px; }
+
+  /* 决定权轴与两篇参考资料 */
+  #sb-axis .sb-title { font-size: 36px; }
+  #sb-axis .evidence-cap { font: 600 24px var(--font-body); text-align: center; }
+  #sb-axis .evidence-fig img { height: 208px; object-fit: contain; }
+  #sb-axis .wb-chalk { font-size: 29px; text-align: center; padding: 0; border: 0; }
   .evidence-pair {
     display: grid;
     grid-template-columns: 1.18fr 1fr;
@@ -537,14 +619,8 @@
   .axis-svg {
     display: block;
     width: 100%;
-    height: 150px;
+    height: 176px;
     margin: 8px 0 4px;
-  }
-  .axis-notes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 6px;
   }
 
   /* 设计草案 2×2 格子 */
@@ -640,7 +716,7 @@
       <h1 id="shotTitle">从产品运行理解 Harness</h1>
     </div>
     <div class="topbar-right">
-      <span class="shot-counter" id="shotCounter">第 1 / 7 镜</span>
+      <span class="shot-counter" id="shotCounter">第 1 / 8 镜</span>
       <a class="btn" href="../index.html?mode=slides">回到 PPT</a>
     </div>
   </header>
@@ -651,7 +727,7 @@
 
         <!-- 外围编排大框（镜 1 点亮） -->
         <div class="harness-halo" id="harnessHalo">
-          <span class="harness-halo-tag">模型外面那一圈 · 编排工程（Harness 的前身）</span>
+          <span class="harness-halo-tag">Workflow · 流程编排</span>
         </div>
 
         <!-- 拓展区淡灰引出线（沉底 z-index: 0，严格 1:1 负坐标 viewBox） -->
@@ -664,15 +740,15 @@
           <!-- 左侧 外围编排工程 → 外围虚线框 -->
           <path id="sw-orchestration" class="side-wire" d="M-48 237 H4" marker-end="url(#arr-side)"/>
           <!-- 左下 Context 供给 → ① 理解问题 & ② 准备证据（双箭头，0 穿越） -->
-          <path id="sw-context-1" class="side-wire" d="M310 563 Q345 438 370 314" marker-end="url(#arr-side)"/>
-          <path id="sw-context-2" class="side-wire" d="M490 618 Q542 605 550 532" marker-end="url(#arr-side)"/>
-          <!-- 正下 执行边界（镜 2）→ ③ 写SQL/查库底部右偏（绕开橙色重试环及文字） -->
-          <path id="sw-exec-sql" class="side-wire" d="M902 563 Q908 440 898 314" marker-end="url(#arr-side)"/>
-          <!-- 正下 局部重试（镜 4）→ ③ 橙色重试环下方 -->
-          <path id="sw-exec-retry" class="side-wire" d="M827 563 V382" marker-end="url(#arr-side)"/>
+          <path id="sw-context-1" class="side-wire" data-near="M370 356 V310" d="M310 563 Q345 438 370 314" marker-end="url(#arr-side)"/>
+          <path id="sw-context-2" class="side-wire" data-near="M450 455 H484" d="M490 618 Q542 605 550 532" marker-end="url(#arr-side)"/>
+          <!-- 正下 执行边界（镜 3）→ ③ 写SQL/查库底部右偏（绕开橙色重试环及文字） -->
+          <path id="sw-exec-sql" class="side-wire" data-near="M963 397 Q925 358 907 310" d="M902 563 Q908 440 898 314" marker-end="url(#arr-side)"/>
+          <!-- 正下 局部重试（镜 6）→ ③ 橙色重试环下方 -->
+          <path id="sw-exec-retry" class="side-wire" data-near="M905 400 Q872 392 844 375" d="M827 563 V382" marker-end="url(#arr-side)"/>
           <!-- 右下 双重检查 → ③ 校验 & ④ 核查（双箭头，0 穿越） -->
-          <path id="sw-check-3" class="side-wire" d="M1078 563 Q968 455 914 314" marker-end="url(#arr-side)"/>
-          <path id="sw-check-4" class="side-wire" d="M1135 563 Q1080 445 1055 314" marker-end="url(#arr-side)"/>
+          <path id="sw-check-3" class="side-wire" data-near="M957 379 Q935 348 909 310" d="M1078 563 Q968 455 914 314" marker-end="url(#arr-side)"/>
+          <path id="sw-check-4" class="side-wire" data-near="M1055 379 V310" d="M1135 563 Q1080 445 1055 314" marker-end="url(#arr-side)"/>
           <!-- ⑤ 右缘 → 右侧 什么时候停 -->
           <path id="sw-stop" class="side-wire" d="M1402 237 H1444" marker-end="url(#arr-side)"/>
           <!-- 上方 纠错回线展开 → 顶部紫色长回路（从上方指向，0 穿越、不压字） -->
@@ -770,19 +846,19 @@
         <section id="n-s4" class="node model" style="left:955px;top:175px;">
           <small>④ · 模型 + 代码</small>
           <strong>对照原问题核查</strong>
-          <div class="desc">查漏条件或理解偏，决定是否纠错</div>
+          <div class="desc">找出问题，提出改法</div>
         </section>
 
         <section id="n-s5" class="node model" style="left:1190px;top:175px;">
           <small>⑤ · 代码 + 模型</small>
           <strong>输出名单与依据</strong>
-          <div class="desc">展示结果表、解释和限制说明</div>
+          <div class="desc">展示结果和限制说明</div>
         </section>
 
         <section id="n-s2" class="node model" style="left:495px;top:395px;">
           <small>② · 代码 + 模型</small>
           <strong>准备任务证据</strong>
-          <div class="desc">缩范围召回原文，逐条判断落表</div>
+          <div class="desc">检索原文，逐条判断动作</div>
         </section>
 
         <!-- ==================== 四周放射状拓展块 ==================== -->
@@ -790,62 +866,61 @@
         <!-- 拓展 0（镜 1 · 左侧）：7.3 迭代改的外围编排工程（Harness 的前身） -->
         <aside id="sb-orchestration" class="side-board" style="left:-440px;top:118px;width:380px;">
           <div class="sb-head">
-            <h3 class="sb-title">外围编排工程 · Harness 的前身</h3>
+            <h3 class="sb-title">模型外面的代码</h3>
             <span class="sb-tag">Workflow 阶段</span>
           </div>
           <div class="wb-chalk" style="margin-top:0;">
-            7.3 迭代没动模型权重，改的全是<strong>外面这一圈代码</strong>：
+            上节课我们改过的地方
           </div>
           <div class="change-chips">
-            <span class="chip">D14 驼峰切词代码</span>
+            <span class="chip">D14 拆分连写的词</span>
             <span class="chip">SQL 只读校验</span>
-            <span class="chip">Prompt 防呆约束</span>
+            <span class="chip">调整 Prompt</span>
           </div>
           <div class="wb-chalk" style="margin-top:12px;">
-            固定流程里叫<strong>编排（Orchestration）</strong>，还不叫 Harness；<br>
-            但它解决的 4 个问题，正是后来 Harness 的前身。
+            <strong>流程编排</strong>决定每一步做什么、把结果交给谁
           </div>
         </aside>
 
-        <!-- 拓展 A（镜 2 · 左下方）：给模型看什么（指向 ① 和 ②，复用 7.2 契约截图证据） -->
-        <aside id="sb-context" class="side-board" style="left:-20px;top:575px;width:510px;">
+        <!-- 镜 2：按需查看两张契约原图，取景以任务原文的检索路径为主。 -->
+        <aside id="sb-context" class="side-board" style="left:-20px;top:575px;">
           <div class="sb-head">
-            <h3 class="sb-title">① 给模型看什么 · Context 供给</h3>
-            <span class="sb-tag">事前引导</span>
+            <h3 class="sb-title">给模型看什么</h3>
+            <span class="sb-tag">准备上下文</span>
           </div>
           <div class="k-flow">
-            <span class="k-box code">wrist_left 缩范围</span>
+            <span class="k-box code">缩小范围</span>
             <span class="k-arr">→</span>
-            <span class="k-box code">召回任务原文</span>
+            <span class="k-box code">检索任务原文</span>
             <span class="k-arr">→</span>
-            <span class="k-box model">短编号 t1 逐条判</span>
+            <span class="k-box model">模型逐条判断</span>
           </div>
-          <figure class="evidence-fig">
-            <img src="../../l7-3/materials/doc-shots/d14-understand-json.png" alt="WORKFLOW-CONTRACT.md §2-① D14 理解输出示例">
-          </figure>
-          <figure class="evidence-fig">
-            <img src="../../l7-3/materials/doc-shots/d14-t1-tables.png" alt="WORKFLOW-CONTRACT.md §2-② t1 交接与三张只读临时表">
-            <figcaption class="evidence-cap">复用 7.2 契约原文 · D14 ①理解与②原文 t1 交接</figcaption>
-          </figure>
-          <div class="wb-chalk">
-            不把百万行任务硬塞给模型，按需精准供给；7.3 修 <code>CloseDrawer</code> 驼峰切词，补回漏召回的 5 份数据。
+          <div class="context-links">
+            <a href="../../l7-3/materials/doc-shots/d14-understand-json.png" target="_blank" rel="noopener">
+              <img src="../../l7-3/materials/doc-shots/d14-understand-json.png" alt="D14 理解输出示例">
+              7.2 · 理解结果 ↗
+            </a>
+            <a href="../../l7-3/materials/doc-shots/d14-t1-tables.png" target="_blank" rel="noopener">
+              <img src="../../l7-3/materials/doc-shots/d14-t1-tables.png" alt="t1 与三张只读临时表">
+              7.2 · 任务原文交接 ↗
+            </a>
           </div>
         </aside>
 
-        <!-- 拓展 B（镜 2 + 镜 4 · 正下方）：让它做什么 & ③ 局部重试原位展开 -->
-        <aside id="sb-exec" class="side-board" style="left:530px;top:575px;width:470px;">
+        <!-- 镜 3 和镜 6 共用查库说明 -->
+        <aside id="sb-exec" class="side-board" style="left:530px;top:575px;">
           <div class="sb-head">
-            <h3 class="sb-title">② 让它能做什么 · 受限执行</h3>
+            <h3 class="sb-title">让模型做什么</h3>
             <span class="sb-tag warn">只读边界</span>
           </div>
           <div class="k-flow">
             <span class="k-box model">模型写 SELECT</span>
             <span class="k-arr">→</span>
-            <span class="k-box code">白名单校验 · mode=ro</span>
+            <span class="k-box code">检查表和列</span>
             <span class="k-arr">→</span>
-            <span class="k-box ok">只读执行</span>
+            <span class="k-box ok">只读查询</span>
           </div>
-          <!-- 镜 4 原位生长区：专讲 ③ 的局部重试模块 -->
+          <!-- 镜 6 展开 SQL 局部重写 -->
           <div id="grow-local-retry" class="grow-wrap">
             <div class="grow-inner">
               <div class="grow-divider">
@@ -853,47 +928,41 @@
                 <div class="k-flow">
                   <span class="k-box err">D17 列名报错</span>
                   <span class="k-arr">→</span>
-                  <span class="k-box code">代码捕获报错</span>
+                  <span class="k-box code">程序返回报错</span>
                   <span class="k-arr">→</span>
-                  <span class="k-box model">带报错重写（≤1次）</span>
+                  <span class="k-box model">模型最多改一次</span>
                 </div>
                 <div class="wb-chalk warn">
-                  <strong>触发条件与去向全由代码写死</strong>：报错就打回重写 1 次，本质仍是固定流程里的<strong>编排</strong>。
+                  只改出错的那条 SQL，<strong>不占用整体纠错的机会</strong>
                 </div>
               </div>
             </div>
           </div>
         </aside>
 
-        <!-- 拓展 C（镜 3 · 右下方）：怎么检查（确定性代码 vs 模型语义） -->
+        <!-- 镜 4：核对编号与核查用户要求 -->
         <aside id="sb-check" class="side-board" style="left:1050px;top:575px;width:510px;">
           <div class="sb-head">
-            <h3 class="sb-title">③ 怎么检查 · 确定性 vs 语义判断</h3>
+            <h3 class="sb-title">怎么检查</h3>
             <span class="sb-tag">双重核查</span>
           </div>
           <div class="k-flow">
-            <span class="k-box code">代码（③ 校验）</span>
+            <span class="k-box code">程序核对编号</span>
             <span class="k-arr">→</span>
-            <span class="k-box ok">SQL 只读 · 编号齐全</span>
-          </div>
-          <div class="wb-chalk" style="margin-top:4px;margin-bottom:10px;">
-            快且确定，但<strong>查不出语义理解偏了</strong>。
+            <span class="k-box ok">编号是否存在，有没有重复</span>
           </div>
           <div class="k-flow">
-            <span class="k-box model">模型（④ 核查）</span>
+            <span class="k-box model">模型核查结果</span>
             <span class="k-arr">→</span>
-            <span class="k-box model">对照用户原话查漏条件</span>
-          </div>
-          <div class="wb-chalk violet" style="margin-top:4px;">
-            能看懂语义，但<strong>自己也可能误判或反复提意见</strong>。
+            <span class="k-box model">对照用户原话，检查是否漏了条件</span>
           </div>
         </aside>
 
-        <!-- 拓展 E（镜 3 · 主图右侧）：什么时候停（指向 ⑤，复用 7.2 停机边界截图） -->
+        <!-- 镜 5 展示停止条件 -->
         <aside id="sb-stop" class="side-board" style="left:1455px;top:72px;width:410px;">
           <div class="sb-head">
-            <h3 class="sb-title">④ 什么时候停</h3>
-            <span class="sb-tag warn">硬上限兜底</span>
+            <h3 class="sb-title">什么时候停</h3>
+            <span class="sb-tag warn">调用次数上限</span>
           </div>
           <div class="k-flow">
             <span class="k-box code">局部重试 ≤ 1</span>
@@ -904,38 +973,37 @@
             <figcaption class="evidence-cap">复用 7.2 契约原文 · 停机与预算耗尽边界</figcaption>
           </figure>
           <div class="wb-chalk warn">
-            调用预算耗尽或遇到 <code>429</code> 立即停止；仍未解决的问题与结果限制，由 ⑤ 如实写进回答。
+            调用次数用完或遇到 <code>429</code>，停止调用模型。回答里说明哪些结果还有待确认
           </div>
         </aside>
 
-        <!-- 拓展 D（镜 7 · 正上方）：检查后的纠错回线（聚焦“模型选路 vs 代码卡死”） -->
+        <!-- 镜 7 展示模型提出修正、程序选择回路 -->
         <aside id="sb-loop" class="side-board" style="left:460px;top:-192px;width:650px;">
           <div class="sb-head">
-            <h3 class="sb-title">检查后的纠错回线 · Harness 的起点</h3>
-            <span class="sb-tag violet">放权 + 限边界</span>
+            <h3 class="sb-title">核查发现问题，回到哪一步？</h3>
+            <span class="sb-tag violet">整体纠错</span>
           </div>
           <div class="k-flow">
-            <span class="k-box model">模型判断</span>
+            <span class="k-box model">模型核查</span>
             <span class="k-arr">→</span>
-            <span class="k-box model">要不要回头 · 回 ① 还是回 ③</span>
+            <span class="k-box model">指出问题类型，给出改法</span>
           </div>
           <div class="k-flow" style="margin-top:8px;">
-            <span class="k-box code">代码卡死</span>
+            <span class="k-box code">程序选路</span>
             <span class="k-arr">→</span>
-            <span class="k-box ok">只开放两条路 · 共用最多 1 次 · 用完收口去 ⑤</span>
+            <span class="k-box ok">理解或召回有误回 ①，只有查询有误回 ③</span>
           </div>
           <div class="wb-chalk violet">
-            模型开始参与决定“下一步”，外围代码接住并卡死范围 —— 跨进 <strong>Harness</strong> 门槛。
+            两条紫线合计<strong>最多走一次</strong>，仍有疑问就在回答里说明
           </div>
         </aside>
 
         <!-- ==================== 右侧延展区：决定权轴 & 设计草案 ==================== -->
 
-        <!-- 镜 6：下一步决定权轴 + Anthropic & LangChain 双权威证据 -->
+        <!-- 镜 8：决定权轴 -->
         <aside id="sb-axis" class="side-board" style="left:2030px;top:8px;width:900px;">
           <div class="sb-head">
-            <h3 class="sb-title">下一步决定权轴 · 从 Workflow 编排走向 Agent Harness</h3>
-            <span class="sb-tag violet">承接第 8 / 9 课</span>
+            <h3 class="sb-title">从 Workflow 到 Agent，谁决定下一步？</h3>
           </div>
           <div class="evidence-pair">
             <figure class="evidence-fig">
@@ -944,35 +1012,64 @@
             </figure>
             <figure class="evidence-fig">
               <img src="../assets/langchain-harness.png" alt="LangChain: The Anatomy of an Agent Harness">
-              <figcaption class="evidence-cap">LangChain · Agent = Model + Harness (2026-03)</figcaption>
+              <figcaption class="evidence-cap">LangChain · Agent Harness</figcaption>
             </figure>
           </div>
-          <svg class="axis-svg" viewBox="0 0 860 148">
-            <line x1="36" y1="54" x2="824" y2="54" stroke="#243042" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="828,54 816,47 816,61" fill="#243042"/>
-            <text x="36" y="32" font-size="14" font-weight="700" fill="#243042">代码安排全部步骤（Workflow · 编排）</text>
-            <text x="824" y="32" font-size="14" font-weight="700" fill="#5a51d1" text-anchor="end">模型持续选择下一步（Agent · Harness）</text>
-            <!-- 落点 1：本课 workflow -->
-            <circle cx="265" cy="54" r="10" fill="#0f8a7a" stroke="#fffdf7" stroke-width="2.5"/>
-            <text x="265" y="88" font-size="15" font-weight="700" fill="#0b6b5f" text-anchor="middle">第 7 课 · workflow</text>
-            <text x="265" y="110" font-size="12.5" fill="#5b6573" text-anchor="middle">主干仍是编排，④ 摸到 Harness 门槛</text>
-            <!-- 落点 2：第 8 课 agent -->
-            <circle cx="625" cy="54" r="10" fill="#5a51d1" stroke="#fffdf7" stroke-width="2.5"/>
-            <text x="625" y="88" font-size="15" font-weight="700" fill="#4a41b8" text-anchor="middle">第 8 课 · agent</text>
-            <text x="625" y="110" font-size="12.5" fill="#5b6573" text-anchor="middle">持续决策，Agent = Model + Harness</text>
+          <svg class="axis-svg" viewBox="0 0 860 176" text-anchor="middle">
+            <line x1="36" y1="84" x2="820" y2="84" stroke="#243042" stroke-width="4"/>
+            <polygon points="836,84 812,73 812,95" fill="#243042"/>
+            <circle cx="203" cy="84" r="14" fill="#0f8a7a" stroke="#fffdf7" stroke-width="3"/>
+            <text x="203" y="51" font-size="33" font-weight="700" fill="#0b6b5f">第 7 课 · Workflow</text>
+            <text x="203" y="145" font-size="32" fill="#243042">程序安排主流程</text>
+            <circle cx="645" cy="84" r="14" fill="#5a51d1" stroke="#fffdf7" stroke-width="3"/>
+            <text x="645" y="51" font-size="33" font-weight="700" fill="#4a41b8">第 8 课 · Agent</text>
+            <text x="645" y="145" font-size="32" fill="#243042">模型持续选下一步</text>
           </svg>
-          <div class="axis-notes">
-            <div class="wb-chalk">
-              <strong>只比“下一步由谁定”，不比高低</strong>：简单流程能稳稳做好的，没必要硬上 Agent。
-            </div>
-            <div class="wb-chalk violet">
-              <strong>自由度越大，Harness 越要跟紧</strong>：工具权限、每步检查、步数与预算上限都要更清晰。
-            </div>
-          </div>
+          <div class="wb-chalk"><strong>可以复用</strong>　只读权限 · 编号检查 · 预算上限</div>
         </aside>
 
       </div>
     </div>
+    <aside class="example" data-shot="context-supply" hidden>
+      <div class="example-row">
+        <a href="https://www.anthropic.com/research/writing-tools-for-agents#:~:text=When%20we%20launched" target="_blank" rel="noopener">Anthropic</a>
+        <p>用户没限定年份，<br>搜索词里却多了 <mark><code>2025</code></mark></p>
+      </div>
+      <div class="example-row">
+        <a href="../../l7-4/materials/workflow-iteration-canvas.html?shot=recall-arch" target="_blank" rel="noopener">叠毛巾试跑</a>
+        <p>只搜 <code>fold <mark>the</mark> towel</code><br>可能漏掉 <code>fold <mark>a</mark> towel</code></p>
+      </div>
+    </aside>
+    <aside class="example" data-shot="bounded-exec" hidden>
+      <div class="example-row">
+        <b>工具说明</b>
+        <p>模型读用户的问题，<br>判断要不要加年份</p>
+      </div>
+      <div class="example-row">
+        <b>补充检索词</b>
+        <p>模型补充新的说法，<br>程序保留原词 <code>towel</code></p>
+      </div>
+    </aside>
+    <aside class="example" data-shot="dual-check" hidden>
+      <div class="example-row">
+        <b>任务示例 A</b>
+        <p><code><em>Fold</em> a towel.</code><br>把毛巾叠起来</p>
+      </div>
+      <div class="example-row">
+        <b>任务示例 B</b>
+        <p><code><em>Pick up</em> a folded towel.</code><br>拿起一条叠好的毛巾</p>
+      </div>
+    </aside>
+    <aside class="example" data-shot="autonomy-axis" hidden>
+      <div class="example-row">
+        <a href="https://openai.com/index/inside-our-in-house-data-agent/#:~:text=Early%20on%2C%20we%20exposed" target="_blank" rel="noopener">OpenAI</a>
+        <p>精简功能相近的工具，<br>让模型自己选查法</p>
+      </div>
+      <div class="example-row">
+        <a href="https://developers.googleblog.com/why-we-built-adk-20/#:~:text=Spectrum%20of%20Control" target="_blank" rel="noopener">Google</a>
+        <p>退款流程的两种写法<br>A　模型选下一个工具<br>B　模型判断，程序选路</p>
+      </div>
+    </aside>
   </main>
 
   <footer class="bottombar">
@@ -994,8 +1091,8 @@
 const STEPS = [
   {
     id: 'overview-harness',
-    label: '1. 外面那一圈',
-    title: '迭代改的，都是模型外面那一圈编排工程',
+    label: '1. 流程编排',
+    title: '上节课改了流程里的哪一步',
     focusNodes: [],
     dimRest: false,
     activeBoards: ['sb-orchestration'],
@@ -1005,52 +1102,52 @@ const STEPS = [
   },
   {
     id: 'context-supply',
-    label: '2. 上下文供给',
-    title: '给模型看什么 · 按需供给上下文',
+    label: '2. 准备原文',
+    title: '搜索词决定模型能看到哪些原文',
     focusNodes: ['n-m0', 'n-s1', 'n-s2'],
     dimRest: true,
     activeBoards: ['sb-context'],
     activeWires: ['sw-context-1', 'sw-context-2'],
-    boardCenter: { x: 350, y: 585 },
-    fitBox: { w: 960, h: 1120 }
+    boardCenter: { x: 470, y: 318 },
+    fitBox: { w: 870, h: 430 }
   },
   {
     id: 'bounded-exec',
     label: '3. 受限执行',
-    title: '让它能做什么 · 只读 SQL 受限执行',
+    title: '工具说明和程序各管什么',
     focusNodes: ['n-s3'],
     dimRest: true,
     activeBoards: ['sb-exec'],
     activeWires: ['sw-exec-sql'],
-    boardCenter: { x: 770, y: 440 },
-    fitBox: { w: 880, h: 700 }
+    boardCenter: { x: 950, y: 318 },
+    fitBox: { w: 870, h: 430 }
   },
   {
     id: 'dual-check',
     label: '4. 双重检查',
-    title: '怎么检查 · 确定性代码 vs 模型语义',
+    title: '核对编号和判断动作',
     focusNodes: ['n-s3', 'n-s4'],
     dimRest: true,
     activeBoards: ['sb-check'],
     activeWires: ['sw-check-3', 'sw-check-4'],
-    boardCenter: { x: 1085, y: 445 },
-    fitBox: { w: 1020, h: 830 }
+    boardCenter: { x: 950, y: 318 },
+    fitBox: { w: 870, h: 430 }
   },
   {
     id: 'stop-guard',
-    label: '5. 停止兜底',
-    title: '什么时候停 · 硬上限与预算兜底',
+    label: '5. 停止条件',
+    title: '调用次数用完，怎么回答用户',
     focusNodes: ['n-s4', 'n-s5'],
     dimRest: true,
     activeBoards: ['sb-stop'],
     activeWires: ['sw-stop'],
-    boardCenter: { x: 1410, y: 295 },
-    fitBox: { w: 1060, h: 580 }
+    boardCenter: { x: 1290, y: 262 },
+    fitBox: { w: 1090, h: 445 }
   },
   {
     id: 'local-retry',
     label: '6. 局部重试',
-    title: '③ SQL 报错局部重写：代码写死的编排',
+    title: 'SQL 报错，只重写这一条',
     focusNodes: ['n-s3'],
     dimRest: true,
     highlightWire: 'w-s3-retry',
@@ -1059,13 +1156,13 @@ const STEPS = [
     expandLocalRetry: true,
     activeBoards: ['sb-exec'],
     activeWires: ['sw-exec-retry'],
-    boardCenter: { x: 785, y: 515 },
-    fitBox: { w: 920, h: 800 }
+    boardCenter: { x: 825, y: 386 },
+    fitBox: { w: 1150, h: 460 }
   },
   {
     id: 'eval-loop',
     label: '7. 纠错回线',
-    title: '④ 共用纠错回线：Harness 的起点',
+    title: '核查发现问题，回到哪一步',
     focusNodes: ['n-s1', 'n-s3', 'n-s4', 'n-s5'],
     dimRest: true,
     highlightWires: ['w-s4-back1', 'w-s4-back3'],
@@ -1073,19 +1170,19 @@ const STEPS = [
     highlightClass: 'is-highlight-global',
     activeBoards: ['sb-loop'],
     activeWires: ['sw-loop'],
-    boardCenter: { x: 790, y: 55 },
-    fitBox: { w: 1320, h: 620 }
+    boardCenter: { x: 825, y: 56 },
+    fitBox: { w: 1170, h: 520 }
   },
   {
     id: 'autonomy-axis',
-    label: '8. 决定权轴',
-    title: '下一步决定权轴：从 Workflow 编排走向 Agent Harness',
+    label: '8. 谁决定下一步',
+    title: '下一步由谁决定 · 数据查询和退款流程',
     focusNodes: ['n-s4', 'n-s5'],
     dimRest: false,
     activeBoards: ['sb-axis'],
     activeWires: ['sw-axis'],
-    boardCenter: { x: 2440, y: 315 },
-    fitBox: { w: 1120, h: 680 }
+    boardCenter: { x: 2480, y: 300 },
+    fitBox: { w: 910, h: 590 }
   }
 ];
 
@@ -1103,6 +1200,10 @@ const allNodes = Array.from(document.querySelectorAll('.node, .diamond-wrap, .pi
 const allMainWires = Array.from(document.querySelectorAll('svg.wires .wire, svg.wires .wire-label'));
 const allBoards = Array.from(document.querySelectorAll('.side-board'));
 const allSideWires = Array.from(document.querySelectorAll('.side-wire'));
+for (const wire of allSideWires) {
+  if (wire.dataset.near) wire.dataset.far = wire.getAttribute('d');
+}
+const examples = document.querySelectorAll('.example[data-shot]');
 
 const params = new URLSearchParams(location.search);
 const embedded = params.get('embed') === '1';
@@ -1133,6 +1234,7 @@ function applyCamera() {
   const st = STEPS[current];
   const r = viewport.getBoundingClientRect();
   const base = computeBaseScale(st);
+  board.classList.toggle('framed', !manualOffset.x && !manualOffset.y && manualOffset.scaleMul === 1);
   const scale = base * manualOffset.scaleMul;
   const tx = r.width / 2 - (st.boardCenter.x - manualOffset.x) * scale;
   const ty = r.height / 2 - (st.boardCenter.y - manualOffset.y) * scale;
@@ -1144,6 +1246,7 @@ function go(idx) {
   manualOffset = { x: 0, y: 0, scaleMul: 1 };
   const st = STEPS[current];
   stage.dataset.stepId = st.id;
+  examples.forEach(el => { el.hidden = el.dataset.shot !== st.id; });
   shotTitle.textContent = st.title;
   shotCounter.textContent = `第 ${current + 1} / ${STEPS.length} 镜`;
 
@@ -1180,6 +1283,7 @@ function go(idx) {
   }
   allBoards.forEach(el => {
     el.classList.remove('shown', 'active');
+    el.inert = !activeBoardSet.has(el.id);
     if (activeBoardSet.has(el.id)) el.classList.add('active');
     else if (shownBoards.has(el.id)) el.classList.add('shown');
   });
@@ -1192,6 +1296,7 @@ function go(idx) {
   }
   allSideWires.forEach(el => {
     el.classList.remove('shown', 'active');
+    if (el.dataset.near) el.setAttribute('d', activeWireSet.has(el.id) ? el.dataset.near : el.dataset.far);
     if (activeWireSet.has(el.id)) el.classList.add('active');
     else if (shownWires.has(el.id)) el.classList.add('shown');
   });
@@ -1261,6 +1366,15 @@ viewport.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
+  // 点过案例链接后，焦点仍可能在内嵌画布。由 PPT 统一翻步，保持镜号和深链同步。
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const host = embedded && window.frameElement;
+  if (host && host.ownerDocument.body.dataset.mode === 'slides' &&
+      ['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' '].includes(e.key)) {
+    e.preventDefault();
+    host.dispatchEvent(new KeyboardEvent('keydown', {key: e.key, bubbles: true, cancelable: true}));
+    return;
+  }
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(current + 1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
   else if (e.key === '0') { manualOffset = { x: 0, y: 0, scaleMul: 1 }; applyCamera(); }

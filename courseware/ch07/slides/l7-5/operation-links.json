@@ -1,0 +1,22 @@
+{
+  "pharness:1": [
+    {
+      "label": "Anthropic · 搜索词里多出的年份",
+      "href": "https://www.anthropic.com/research/writing-tools-for-agents#:~:text=When%20we%20launched"
+    },
+    {
+      "label": "7.3 · 叠毛巾检索试跑",
+      "href": "../l7-4/materials/workflow-iteration-canvas.html?shot=recall-arch"
+    }
+  ],
+  "paxis:0": [
+    {
+      "label": "OpenAI · 内部数据助手的工具和查法",
+      "href": "https://openai.com/index/inside-our-in-house-data-agent/#:~:text=Early%20on%2C%20we%20exposed"
+    },
+    {
+      "label": "Google · 两种退款流程",
+      "href": "https://developers.googleblog.com/why-we-built-adk-20/#:~:text=Spectrum%20of%20Control"
+    }
+  ]
+}
