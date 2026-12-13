@@ -24,6 +24,7 @@
 | [Skill 企业生产实践调研](reports/Skill企业生产实践调研.md) | 2026-11-10 | PostHog、Sentry、Vercel、Glean、HubSpot 怎样设计、使用、复用和核验 Skill |
 | [3.2.2 官方示例比较与候选实跑](reports/3.2.2官方示例比较与候选实跑.md) | 2026-11-10 | 比较 OpenAI、Claude Code、GitHub、Gemini 官方示例，并用真实调用核对正文与产物 |
 | [3.3 AI 生成 Skill 的审阅与验证](reports/3.3%20AI%20生成%20Skill%20的审阅与验证.md) | 2026-11-11 | 官方怎样审阅草稿、看运行产物并复验，躲避项目应讲到哪一步 |
+| [7.4 谁决定下一步，谁规定执行路径](reports/ch07-7.4-agent-limits.md) | 2026-12-13 | 从一次整体纠错到 SQL Agent，哪些决定交给模型，哪些仍由代码执行 |
 
 | [3.4 资源平台与持续追踪材料](reports/3.4资源平台与持续追踪材料.md) | 2026-11-13 | UI 引入、平台实际寻找功能、Skill 更新与淘汰原文、官方与作者推荐及 tips |
 
