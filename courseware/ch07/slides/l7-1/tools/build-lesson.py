@@ -4,7 +4,6 @@
 用 uv run python 运行本脚本，使 zip(strict=True) 使用仓库指定的 Python。
 每页的依据写在该页 teaching 中。
 """
-import re
 import sys
 from html import escape
 from pathlib import Path
@@ -53,7 +52,7 @@ strip = (
 scene(
     id="p01", segment="认识 Harness",
     title="Codex 的 Harness 职责",
-    lead="模型本身只读进一段输入、写出一段输出。第 2 课拆开过 Codex 发给模型的一次请求：我们写的话只占最后一小格，其余都是外面那一层组装进来的；模型决定要读哪个文件，也是它去执行。Harness 在做的就是四件事。",
+    lead="用户只写了一句请求，模型怎么知道有哪些工具可用？Harness 把系统指令、工具定义和用户请求一起发给模型。模型提出调用后，Harness 检查权限、执行工具，把结果放进下一次请求，并判断何时停止。",
     html=svg(362, strip, "请求按大小排开：系统指令、工具定义、Skills 列表占了几乎全部，我们写的话只有最右一小格；模型决定调用什么，Harness 执行，结果放进下一次请求；Harness 在做的四件事：组装 Context、提供并执行工具、执行前检查权限、决定何时结束"),
     steps=["请求按大小排开", "Harness 组装进来的", "下一步由模型决定", "Harness 做的四件事"],
     refs=[ref("Building effective agents", BEA + "#building-blocks-workflows-and-agents", "背景阅读")],
@@ -96,7 +95,7 @@ page2 = on(0) + two + on(1) + agent_row + "</g>"
 scene(
     id="p02", segment="三课关系",
     title="Workflow 与 Agent 方案对比",
-    lead="同一个检索助手做两遍：第 7 课先用固定流程的 workflow，第 8 课再把下一步决定权放给模型做成 agent。先从每一步都看得见的 workflow 入手更好理解，第 8 课再过渡到完整的 agent 与 Harness。",
+    lead="同一个检索助手，谁决定下一步？第 7 课用 Workflow，由代码规定查询顺序和重试路径。第 8 课改用 Agent，让模型根据查询结果选择下一步，Harness 负责执行工具并限制步数。",
     html=canvas(335, page2, "上排：第 7 课的 workflow，取真实写法、理解问题、写查询、校验查库、写回答，校验不过由代码让模型重写一次；下排：第 8 课的 agent，模型和工具来回调用，模型判断够了才停"),
     steps=["第 7 课：workflow", "第 8 课：agent"],
     refs=[
@@ -144,7 +143,7 @@ product = (
 scene(
     id="p03", segment="要做的产品",
     title="训练数据检索助手的需求",
-    lead="做机器人训练的人，手上有一个训练任务，要从 Hugging Face 上公开的一大批数据集里挑出能用的那几份。第 7、8 课要做的同一个产品，从他的一句话开始。",
+    lead="用户想把几份 SO-100 和 SO-101 的数据合起来训练。检索助手要查出哪些数据集同时满足型号、帧率和摄像头要求，并给出可核对的依据。",
     html=svg(280, product, "一个做机器人训练的人说出一句需求，交给还没打开的检索助手，从一大批数据集里挑出符合条件的几份，每份都能点回原页面"),
     steps=["一个人，一句话", "交给检索助手", "挑出的那几份"],
     refs=[ref("Hugging Face · LeRobot 数据集", "https://huggingface.co/datasets?other=LeRobot", "数据来源", kind="read")],
@@ -161,7 +160,7 @@ TW_VIDEO = ("https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_to
 scene(
     id="pdata", segment="认识数据",
     title="机器人训练数据集的结构",
-    lead="先看清一个数据集里装着什么：一条条数据，每条几百个时刻，每个时刻是画面、状态和动作。机器人型号、帧率、摄像头写在数据集的说明 info.json 里，每条数据还配了任务描述，写法各不相同。",
+    lead="一条录制包含许多时刻，每个时刻都有画面、状态和动作。找训练数据时，先看 info.json 里的硬件和帧率，再读任务描述。叠毛巾的 387 条录制共用一句「Fold towels」，所以描述条数不能当作录制条数。",
     html=data_map.html(),
     steps=data_map.STEPS,
     refs=[ref("叠毛巾 · 数据集页", "https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_fold_towel_brown", "截图出处"),
@@ -268,6 +267,7 @@ snapshot_html = (
 scene(
     id="pdatabase", segment="认识数据",
     title="SQLite 检索库的三张表",
+    lead="一个数据集可以有多路摄像头和多条任务描述。用 datasets.id 对应两张分表的 dataset_id，就能查到同一份数据的摄像头和任务原文。库里保留了作者的写法，没有收录原始视频、逐帧数值或文件大小，问到这些信息时要说明缺失。",
     html=snapshot_html,
     steps=["数据集主表中的一行与字段范围", "按数据集 ID 关联摄像头表、任务表与数据边界"],
     teaching=teach(
@@ -356,7 +356,7 @@ find = (
 scene(
     id="pfind", segment="认识数据",
     title="检索条件与数据库字段",
-    lead="把 SO 系列、30 fps 和手腕摄像头分别对应到库里的型号、帧率和摄像头名称。按已核对的取值执行固定查询，得到 14 份参考结果。",
+    lead=f"SO-100、SO-101 在库里有多种写法。先核对 robot_type 的取值，再筛选 30 fps 且摄像头名称含 wrist 的数据集。这份快照中，固定查询找到 {len(SO_IDS)} 份。",
     html=svg(340, find, f"回到开场产品图：左侧用户提问拆出 SO-100 / SO-101、30 fps 和手腕摄像头三个条件；中间依次对应 robot_type、fps 和 cameras.camera；右侧是按核对过的条件查库得到的 {len(SO_IDS)} 份参考结果"),
     steps=["回到开场的需求", "把三个条件对应到库里的字段", f"查库参考结果：{len(SO_IDS)} 份"],
     teaching=teach(
@@ -368,9 +368,7 @@ scene(
 
 order = ["p01", "p03", "p02", "pdata", "pdatabase", "pfind"]
 lesson.scenes.sort(key=lambda page: order.index(page["id"]))
-# Reading follows the same edited narration and transitions.
 for page in lesson.scenes:
-    spoken = [re.sub(r"【[^】]*】", "", t).strip() for t in page["script"]]
-    page["html"] += '<div class="merged-reading">' + "".join("<p>" + escape(t).replace("\n", "<br>") + "</p>" for t in spoken) + "</div>"
+    page["html"] += '<div class="merged-reading"><p>' + escape(page["lead"]) + "</p></div>"
     page["lead"] = ""
 lesson.write()

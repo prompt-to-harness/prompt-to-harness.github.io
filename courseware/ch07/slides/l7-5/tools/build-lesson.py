@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """7.4 依当前逐字稿与内嵌无限画布（materials/harness-canvas.html）制作。"""
-import json, re, sys
+import sys
 from pathlib import Path
 from html import escape
 
@@ -91,10 +91,20 @@ lesson = Lesson(
     '从产品运行理解 Harness',
     summary='沿 7.2 R5 无限画布回看运行机制与双重回线，从编排自然引出 Harness，再过渡到第 8 课 Agent 设计草案。',
 )
-scripts = json.loads((HERE / 'script.json').read_text())
+reading_notes = {
+    'pharness': [
+        '检索词决定模型能看到哪些证据。扩词时，程序保留原词 towel，再加入模型补充的说法，避免漏掉原本能查到的任务。',
+        '「Fold a towel」是叠毛巾，「Pick up a folded towel」是拿起叠好的毛巾。两条都能命中 towel，只有第一条符合要求。模型要读原文判断动作，程序则负责限制只读访问、检查表和列、核对数据集编号并查重。',
+        'SQL 报错时，程序把错误交给模型重写一次。核查发现条件用错时，模型指出原因并提出修正，程序再根据问题类型和剩余次数决定能否回到理解请求或编写 SQL 的步骤。',
+    ],
+    'paxis': [
+        '下一步需要根据新证据临时调整吗？查询意外返回零行时，可以让模型检查表的关联方式或筛选条件，再决定怎么查。退款流程中，模型读来信判断是否符合规则，后续操作可以由程序按固定分支执行。',
+        '为第 8 课写一份检索助手设计草案。选一个交给 Agent 的决定，说明 Harness 如何限制权限、核对编号和控制预算。预判哪些题能减少漏查，哪些可能反复查询、耗时更长。下一课用相同的题目、数据和预算与 Workflow 对照。',
+    ],
+}
+
 for sid, title, html, steps, segment, refs in specs:
-    clean = [re.sub(r'【(?:操作提示|切换|定位)[^】]*】', '', t).strip() for t in scripts[sid]]
-    reading = '<div class="dw-read">' + ''.join('<p>' + escape(t).replace('\n', '<br>') + '</p>' for t in clean) + '</div>'
+    reading = '<div class="dw-read">' + ''.join(f'<p>{escape(t)}</p>' for t in reading_notes[sid]) + '</div>'
     lesson.scene(
         id=sid,
         title=title,
