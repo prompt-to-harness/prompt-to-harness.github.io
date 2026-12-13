@@ -4,6 +4,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
+| [2026-12-13-lesson-8-pre-development-plan.md](2026-12-13-lesson-8-pre-development-plan.md) | 第 8 课产品开发前的备课计划，保留九节节奏、知识调研方向、双栏对照草图与教学取材建议。当前安排见[第 8 课 Discussion](../docs/outline/ch08-discussion.md#teaching) |
 | [2026-12-13-lesson-8-preparation-plan.md](2026-12-13-lesson-8-preparation-plan.md) | 第 8 课备课讨论稿，涵盖实操演示、Agent 实验与评测、录制材料和 Codex 试跑 |
 | [2026-09-21-recording-consensus.md](2026-09-21-recording-consensus.md) | 深蓝 v1 的 HTML 讲述、App/CLI 实操、讲师小窗、公开材料边界与第一章样板决定 |
 | [2026-09-07-course-design-consensus.md](2026-09-07-course-design-consensus.md) | 从方向讨论进入总设计的共识整理：已确认基线、工作假设、仍待决定 |
