@@ -136,9 +136,9 @@ def play_chapter(context, page, board, published):
         raw = page.locator('.script-link').get_attribute('href')
         open_page(page, urljoin(page.url, raw))
         expect(page.locator('[id=' + json.dumps(urlsplit(raw).fragment) + ']')).to_be_attached()
-        links = page.locator('article a[href*="/ch07/index.html?mode=slides"]')
+        links = page.locator('article a[href*="/ch07/lessons/"]')
         assert links.count() >= 30
-        assert all(href.startswith(chapter) for href in links.evaluate_all("els => els.map(a => a.href)"))
+        assert all(href.startswith(board + 'lessons/') for href in links.evaluate_all("els => els.map(a => a.href)"))
     for legacy, identifier, step in (
         ('l7-1/index.html?mode=slides&step=3#pdata', 'P1-pdata', 3),
         ('l7-3/index.html?mode=slides&step=2#p03', 'P3-psummary', 0),
@@ -172,6 +172,7 @@ def check_course_index(page, board, published):
     index = urljoin(board, "../index.html#ch07-title")
     chapter = page.locator('section[aria-labelledby="ch07-title"]')
     stops = ('P1-p01', 'P3-ppreview', 'P4-pbase', 'P5-pharness')
+    _, sections = load_chapter()
     for link, stop in enumerate(stops):
         open_page(page, index)
         expect(chapter.get_by_role("link", name="全课 PPT")).to_have_count(1)
@@ -186,6 +187,18 @@ def check_course_index(page, board, published):
         expect(page.locator('.scene:not([hidden])')).to_have_id(stop)
         open_page(page, index)
         card.locator('strong a').click()
+        section, deck = sections[link]
+        assert page.url.startswith(board + section['lesson_url'])
+        expect(page.locator('.scene')).to_have_count(len(deck['scenes']))
+        expect(page.locator('#previous-lesson')).to_be_enabled()
+        expect(page.locator('#next-lesson')).to_be_visible()
+        if link + 1 < len(sections):
+            with page.expect_popup() as opened:
+                page.locator('#next-lesson').click()
+            expect(opened.value.locator('.scene:not([hidden])')).to_have_id(stops[link + 1])
+            opened.value.close()
+        else:
+            expect(page.locator('#next-lesson')).to_be_disabled()
         expect(page.locator('.scene:not([hidden])')).to_have_id(stop)
     open_page(page, index)
     chapter.get_by_role("link", name="全课 PPT").click()
@@ -223,7 +236,7 @@ def check_narration(context, page, board):
         response = context.request.get(url)
         assert response.ok, (url, response.status)
     for url in sorted(targets):
-        if not url.startswith(board + 'index.html?mode=slides'):
+        if not url.startswith(board + 'lessons/') or '?mode=slides' not in url:
             continue
         open_page(page, url)
         expect(page.locator('.scene:not([hidden])')).to_have_id(urlsplit(url).fragment)

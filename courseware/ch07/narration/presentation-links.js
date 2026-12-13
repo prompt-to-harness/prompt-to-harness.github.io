@@ -30,7 +30,7 @@
     const entry = links[path];
     if (!entry) return target.href;
     const raw = target.hash.slice(1);
-    const result = new URL(url, board);
+    const result = new URL(entry.url, board);
     result.search = target.search;
     result.hash = pptStop(entry, raw);
     if (Object.hasOwn(entry.aliases, raw)) result.searchParams.set('step', '0');
@@ -64,5 +64,5 @@
     }
   }
   for (const page of data.pptPlan.pages) page.id = pptStop(sectionEntries[page.section], page.id);
-  data.decks = Object.fromEntries(Object.keys(data.decks).map(section => [section, chapter]));
+  data.decks = Object.fromEntries(Object.keys(data.decks).map(section => [section, {...chapter, url: sectionEntries[section].url}]));
 })();

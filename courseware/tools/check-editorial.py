@@ -101,11 +101,14 @@ for builder in sorted(builders):
             errors.append(f'ED-011 {p.relative_to(repo)} 与 {builder.name} 的输出不一致：改源文件，不要只改生成物')
 
 # ED-011: narration lives in each lesson's script.json; hand-written lesson.js must carry the same text
+ch07_sources = {(ch07 / section['lesson_url']).parent: ch07 / section['narration_source']
+                for section in ch07_registry['lessons']}
 for lesson_js in sorted(source_files(courseware, 'lesson.js')):
     # The chapter deck is a projection of the registered section sources.
     if lesson_js == ch07 / 'lesson.js':
         continue
-    if 'archive' not in lesson_js.parts and not (lesson_js.parent / 'script.json').exists():
+    script = ch07_sources.get(lesson_js.parent, lesson_js.parent / 'script.json')
+    if 'archive' not in lesson_js.parts and not script.is_file():
         errors.append(f'ED-011 {lesson_js.parent.relative_to(repo)} 缺少 script.json：口播的唯一来源，用 tools/rebuild-lesson.py 的说明补建')
 result = subprocess.run([sys.executable, str(courseware / 'tools' / 'rebuild-lesson.py'), '--check'], capture_output=True, text=True)
 if result.returncode:

@@ -204,6 +204,10 @@ def main():
         with sync_playwright() as playwright:
             browser = getattr(playwright, options.browser).launch()
             check(browser, url, states, options.screenshots, viewports)
+            for section, deck in sections:
+                lesson = origin.rstrip('/') + BASE + section['lesson_url'] + '?mode=slides'
+                output = options.screenshots / section['number'] if options.screenshots else None
+                check(browser, lesson, list(expected_states([(section, deck)])), output, viewports)
             browser.close()
 
     if options.origin:
@@ -215,7 +219,7 @@ def main():
                 verify(f'http://127.0.0.1:{server.server_port}')
             finally:
                 server.shutdown()
-    print(f'第 7 课版面与节内进度通过 · {options.browser} · {len(states)} 个演示状态 × {len(viewports)} 个窗口尺寸')
+    print(f'第 7 课全课与分节版面、节内进度通过 · {options.browser} · {len(states)} 个演示状态 × {len(viewports)} 个窗口尺寸')
 
 
 if __name__ == '__main__':

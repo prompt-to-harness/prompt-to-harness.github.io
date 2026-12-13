@@ -5,6 +5,22 @@
   scenes.forEach((scene, index) => {
     if (!sectionStarts.has(scene.segment)) sectionStarts.set(scene.segment, index);
   });
+  // Only the continuous presentation needs to switch destinations as slides change.
+  const chapterLinks = [...document.querySelectorAll('.chapter-nav a')];
+  function updateChapterLinks(current, mode) {
+    const starts = [...sectionStarts.values()];
+    const index = starts.findLastIndex(start => start <= current);
+    for (const [side, direction] of [['previous', -1], ['next', 1]]) {
+      const link = chapterLinks[direction < 0 ? 0 : 1];
+      const button = document.getElementById(mode === 'slides' ? side + '-lesson' : side);
+      const target = window.lesson.lessonUrls[index + direction];
+      link.hidden = button.disabled = !target;
+      if (target) link.href = target;
+      const label = direction > 0 ? '下一节 →' : index ? '← 上一节' : '← 上一章';
+      link.textContent = button.textContent = label;
+      button.setAttribute('aria-label', label.replace(/[←→]/g, '').trim());
+    }
+  }
   let position;
 
   function updateProgress({current, step, mode}) {
@@ -13,16 +29,18 @@
     const bar = document.getElementById(scene.id).querySelector(':scope > .segment-bar');
     if (!bar) return;
     const elapsed = new Map();
-    for (let index = sectionStarts.get(scene.segment); index <= current; index++) {
+    for (let index = sectionSegments ? sectionStarts.get(scene.segment) : 0; index <= current; index++) {
       const slide = scenes[index];
       const fraction = index === current ? (step + 1) / Math.max(1, slide.steps.length) : 1;
-      elapsed.set(slide.topic, (elapsed.get(slide.topic) ?? 0) + slide.seconds * fraction);
+      const topic = slide.topic ?? slide.segment;
+      elapsed.set(topic, (elapsed.get(topic) ?? 0) + slide.seconds * fraction);
     }
-    const topics = sectionSegments[scene.segment].map(({label, seconds, shortLabel = label}) => {
+    const segments = sectionSegments?.[scene.segment] ?? window.lesson.topics;
+    const topics = segments.map(({label, seconds, shortLabel = label}) => {
       const topic = document.createElement('div');
       topic.className = 'section-topic';
       topic.style.flex = seconds;
-      if (label === scene.topic) topic.setAttribute('aria-current', 'step');
+      if (label === (scene.topic ?? scene.segment)) topic.setAttribute('aria-current', 'step');
       const name = document.createElement('span');
       name.textContent = shortLabel;
       name.title = label;
@@ -50,6 +68,7 @@
     position = detail;
     updateProgress(detail);
     const {current, step, mode} = detail;
+    if (sectionSegments) updateChapterLinks(current, mode);
     const scene = scenes[current];
     const docLink = document.querySelector('.script-link');
     if (docLink) docLink.hash = scene.scriptTarget[step] || scene.scriptTarget[0];

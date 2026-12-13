@@ -34,7 +34,7 @@ def scene_id(section, ident):
 def section_links(sections):
     return {
         section['presentation_url']: {
-            'prefix': section['id'],
+            'prefix': section['id'], 'url': section['lesson_url'],
             'first': data['scenes'][0]['id'],
             'pages': [scene['id'] for scene in data['scenes']],
             'aliases': section.get('presentation_aliases', {}),
@@ -63,7 +63,7 @@ def resolve(ref, source, destination, registry, entries):
             scene = entry['first']
         if fragment in entry['aliases']:
             query = re.sub(r'(?:(?<=&)|^)step=[^&]*', 'step=0', query)
-        absolute = BASE + registry['presentation_url']
+        absolute = BASE + (entry['url'] if destination else registry['presentation_url'])
         fragment = f'{entry["prefix"]}-{scene}'
     relative = posixpath.relpath(absolute, BASE + destination)
     return urlunsplit(('', '', relative, query, fragment))
@@ -92,13 +92,14 @@ def namespace_ids(markup, prefix):
     return markup
 
 
-def merge(registry, sections):
-    destination = posixpath.dirname(registry['presentation_url'])
+def merge(registry, sections, *, separate=False):
     entries = section_links(sections)
     # The chapter player renders section progress in the shared player's empty bars.
     deck = {'title': '第 7 课 · Workflow', 'chapter': '第 7 课 · Workflow',
             'section': '7', 'scenes': [], 'segments': [], 'sectionSegments': {}}
     for section, source in sections:
+        destination = posixpath.dirname(section['lesson_url'] if separate else registry['presentation_url'])
+
         def translate(value):
             return resolve(value, section['directory'], destination, registry, entries)
 
@@ -155,12 +156,54 @@ def redirect_html(section, pages, destination):
             f'<script src="../redirect-ppt.js" data-aliases="{aliases}" data-pages="{page_list}"></script></html>\n')
 
 
+def lesson_html(template, lessons, index):
+    section = lessons[index]
+    directory = posixpath.dirname(section['lesson_url'])
+    title = html.escape(section['number'] + ' ' + section['title'])
+    links = []
+    for neighbor, rel, label in [(index - 1, 'prev', '← 上一节'), (index + 1, 'next', '下一节 →')]:
+        if neighbor >= len(lessons):
+            continue
+        if neighbor < 0:
+            target, label = '../ch06/lessons/05-chatgpt-tricks/index.html', '← 上一章'
+        else:
+            target = lessons[neighbor]['lesson_url']
+        links.append(f'<a href="{posixpath.relpath(target, directory)}" rel="{rel}">{label}</a>')
+
+    def relative(ref):
+        return ref if ref == 'lesson.js' else posixpath.relpath(ref, directory)
+
+    page = rewrite_html(template, relative)
+    page = re.sub(r'<div class="chapter-nav">.*?</div>',
+                  '<div class="chapter-nav">' + ''.join(links) + '</div>', page)
+    return (page.replace('第 7 课 · Workflow', title)
+            .replace('第 7 课课程内容', title)
+            .replace('课程首页</a></nav>', '课程首页</a><span aria-hidden="true">›</span>'
+                     '<span>第 7 章 · Harness</span></nav>'))
+
+
 def outputs():
     registry, sections = load_chapter()
     path = BOARD / registry['presentation_url']
     deck = merge(registry, sections)
+    deck['lessonUrls'] = {str(i): section['lesson_url'] for i, (section, _) in enumerate(sections)}
+    deck['lessonUrls']['-1'] = '../ch06/lessons/05-chatgpt-tricks/index.html'
     yield path.with_name('lesson.js'), 'window.lesson = ' + json.dumps(deck, ensure_ascii=False, indent=2) + ';\n'
-    for section, data in sections:
+    # Keep the continuous presentation for old bookmarks and the full-deck link.
+    split = merge(registry, sections, separate=True)
+    offset = 0
+    for index, (section, data) in enumerate(sections):
+        entry = BOARD / section['lesson_url']
+        yield entry, lesson_html(path.read_text(), registry['lessons'], index)
+        scenes = split['scenes'][offset:offset + len(data['scenes'])]
+        segments = split['sectionSegments'][scenes[0]['segment']]
+        for scene in scenes:
+            offset += 1
+            scene['chapterPage'] = offset
+            scene['segment'] = scene.pop('topic')
+        lesson = dict(title=section['title'], chapter='第 7 章 · Harness',
+                      section=section['number'], scenes=scenes, segments=[], topics=segments)
+        yield entry.with_name('lesson.js'), 'window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n'
         legacy_path = BOARD / section['presentation_url']
         destination = posixpath.relpath(path, legacy_path.parent)
         yield legacy_path, redirect_html(section, [scene['id'] for scene in data['scenes']], destination)
@@ -175,6 +218,7 @@ def main():
             if not path.is_file() or path.read_text() != contents:
                 raise SystemExit(f'Rebuild chapter 7: {path.relative_to(ROOT)} is out of date')
         elif not path.is_file() or path.read_text() != contents:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(contents)
 
 
