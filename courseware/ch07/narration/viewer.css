@@ -14,3 +14,7 @@ aside{min-width:0;overflow-wrap:anywhere}
 .discussion-resizer::after{content:'';position:absolute;top:calc(50% - 24px);left:3px;width:2px;height:48px;border-radius:2px;background:#91a88a}
 .discussion-resizer:hover,.discussion-resizer:focus-visible,.resizing-directory .discussion-resizer{background:#b9cbb0;outline:0}
 .resizing-directory,.resizing-directory *{cursor:col-resize!important;user-select:none!important}
+
+.directory-toggle{display:block;margin:0 0 12px;min-height:36px}
+main.directory-hidden{grid-template-columns:0 0 minmax(0,1fr)}
+.directory-hidden aside,.directory-hidden .discussion-resizer{visibility:hidden;overflow:hidden;padding:0;border:0}

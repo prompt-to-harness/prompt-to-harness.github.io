@@ -804,6 +804,8 @@ class Workflow:
  def failure_text(self,reason):
   """What the user reads when a goal could not be finished; the raw reason stays in `reason`."""
   r = str(reason)
+  if r.startswith('HTTP 402'):
+   return '模型服务拒绝了请求（HTTP 402）。请检查当前 API Key 对应账户的余额和可用额度，或在页面顶部点击“更换 API Key”后重新查询。'
   why = '模型响应超时' if ('超时' in r or 'timeout' in r.lower()) else '模型调用次数用完' if 'budget' in r else '处理出错'
   return f"这次没能答完：在“{STAGE_NAMES.get(self.stage,self.stage)}”这一步{why}。可以稍后再问一次，或者把问题拆成几个小问题分别问。"
  def compare(self,rows):

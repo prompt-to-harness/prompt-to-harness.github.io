@@ -70,6 +70,9 @@ class Model:
    return result
   except urllib.error.HTTPError as exc:
    record['error'] = 'HTTP '+str(exc.code)
+   if exc.code==402:
+    self.locked = 'HTTP 402，模型服务要求付费，请检查账户余额或可用额度'
+    raise Halt(self.locked) from exc
    if exc.code==429:
     self.locked = 'HTTP 429'
     raise RateLimited(self.locked) from exc

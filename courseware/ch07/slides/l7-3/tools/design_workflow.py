@@ -1,8 +1,20 @@
-"""7.2：成品预览、三步流程、SPEC 审查和初版实操经验。"""
+"""7.2 页序、板书与操作入口。逐字稿在 script.json 和 narration-only.json。"""
 import json
 from html import escape
 from pathlib import Path
+
+from board_art import arm, arrow, at, icon, key, lines, sheet
 from kit import Lesson
+
+
+def link(url, label):
+    return (f'<a class="dw-link" href="{escape(url, quote=True)}" target="_blank" '
+            f'rel="noopener">{escape(label)} ↗</a>')
+
+
+def page(figure, controls):
+    return (f'<div class="wb-frame"><div class="wb">{figure}</div></div>'
+            f'<div class="wb-foot">{controls}</div>')
 
 
 def read_copy(paragraphs, links=''):
@@ -11,54 +23,52 @@ def read_copy(paragraphs, links=''):
 
 def product_preview():
     registry = json.loads((Path(__file__).resolve().parents[3] / 'lesson-sources.json').read_text())
-    live = escape(registry['product_live_url'], quote=True)
-    return (
-        '<div class="dw">'
-        '<div class="dw-preview">'
-        '<blockquote data-quote="录制时的原始请求" class="p-box dw-preview-question">找执行叠毛巾任务、帧率为三十的数据集，给出名单和来源。</blockquote>'
-        '<div class="p-join dw-m-arrow" aria-hidden="true"><span class="p-arrow"></span></div>'
-        '<section class="p-box dw-preview-outcomes">'
-        '<h3>旧快照查到 <strong>21</strong> 份数据集</h3>'
-        '<p>返回名单和来源</p>'
-        '<p class="dw-preview-source">旧快照回放保留任务原文与 SQL</p>'
-        '</section>'
-        '</div>'
-        '<div class="dw-controls">'
-        f'<a class="dw-link" href="{live}" target="_blank" rel="noopener">打开 R5 产品 ↗</a>'
-        '<a class="dw-link" href="materials/practice-replay.html#case=p3-20261104-task&amp;event=24&amp;tab=output" target="_blank" rel="noopener">查看旧快照的 SQL 记录↗</a>'
-        '</div>'
-        '</div>'
+    # 2026-11-04 的 task 回放。t4 的任务原文和 e26 的帧率属于同一份数据集。
+    evidence = (
+        arm()
+        + at(237, 103, 339, '用户提问', 'note bold')
+        + at(235, 151, 362, '<blockquote data-quote="录制时的原始请求">'
+             f'找执行{key("叠毛巾")}任务、<br>{key("帧率为三十")}的数据集，<br>'
+             '给出名单和来源。</blockquote>', '', 'font-size:28px;line-height:1.68')
+        + arrow(545, 219, 63)
+        + sheet(655, 89, 472, 270, stack=True)
+        + at(683, 108, 290, '旧快照查到 <span class="wb-hand wb-tool" style="font-size:40px">21</span> 份', 'small')
+        + at(994, 126, 128, '其中一份 ↓', 'small')
+        + at(683, 170, 422, '<code>aarontung/g1-fold-towel</code>', 'bold', 'font-size:26px')
+        + lines('<path d="M682 222H1095" stroke="#c9c2b1" stroke-width="1.6"/>'
+                '<path d="M1065 252l10 10 18-21M1065 307l10 10 18-21" stroke="#15803d" stroke-width="4"/>')
+        + at(683, 241, 126, '任务原文', 'note')
+        + at(683, 297, 126, '视频帧率', 'note')
+        + at(811, 234, 230, f'<code>{key("fold towel")}</code>', '', 'font-size:26px')
+        + at(811, 290, 230, f'<code>{key("30 fps")}</code>', '', 'font-size:26px')
     )
+    controls = (
+        '<div class="dw-launch">在课程仓库根目录运行'
+        '<code>uv run courseware/ch07/product/start.py</code></div>'
+        '<div class="dw-controls">'
+        + link(registry['product_live_url'], '打开 R5 产品')
+        + link('materials/practice-replay.html#case=p3-20261104-task&event=24&tab=output', '查看旧快照的 SQL 记录')
+        + '</div>'
+    )
+    return page(evidence, controls)
 
 
 def method_overview():
-    return (
-        '<div class="dw dw-method">'
-        + '<div class="dw-m-scopes">'
-        + '<div class="dw-m-scope s72">7.2 本节完成（前两步）</div>'
-        + '<div class="dw-m-scope s73">7.3 下一节（第三步）</div>'
-        + '</div>'
-        + '<div class="dw-m-flow">'
-        + '<div class="p-box dw-m-card is-hi">'
-        + '<div class="dw-m-top"><span class="dw-m-num">01</span><span class="dw-m-badge">人审 SPEC</span></div>'
-        + '<h3>定方案</h3>'
-        + '<p>把需求边界和 Workflow 架构写进 SPEC，审查 AI 起草的方案</p>'
-        + '</div>'
-        + '<div class="p-join dw-m-arrow" aria-hidden="true"><span class="p-arrow"></span></div>'
-        + '<div class="p-box dw-m-card">'
-        + '<div class="dw-m-top"><span class="dw-m-num">02</span><span class="dw-m-badge">典型题过关</span></div>'
-        + '<h3>做第一版</h3>'
-        + '<p>按审过的 SPEC 做出第一版，用几道典型题跑通</p>'
-        + '</div>'
-        + '<div class="p-join dw-m-arrow" aria-hidden="true"><span class="p-arrow"></span></div>'
-        + '<div class="p-box dw-m-card is-next">'
-        + '<div class="dw-m-top"><span class="dw-m-num">03</span><span class="dw-m-badge">同题复测</span></div>'
-        + '<h3>评测与迭代</h3>'
-        + '<p>做批量评测，顺着运行记录找问题，改完再测</p>'
-        + '</div>'
-        + '</div>'
-        + '</div>'
-    )
+    body = ''
+    for i, (picture, title, desc) in enumerate([
+        ('spec', '定方案', '审查 AI 起草的 SPEC<br>核对需求边界与流程设计'),
+        ('app', '做第一版', '按方案实现检索助手<br>用典型题跑通关键分支'),
+        ('chart', '评测与迭代', '批量评测，回看运行记录<br>改完再用同一批题复测'),
+    ]):
+        x = 2 + i*404
+        body += (icon(picture, x+115, 47, 127)
+                 + at(x, 187, 358, f'0{i+1}　{title}', 'hand center')
+                 + at(x, 251, 358, desc, 'center', 'line-height:1.65'))
+        if i:
+            body += arrow(x-53, 154, 60)
+    body += lines('<path d="M39 348q0 16 16 16H719q16 0 16-16" stroke="#243042"/>'
+                  '<path d="M842 348q0 16 16 16H1113q16 0 16-16" stroke="#8e95a2" stroke-dasharray="8 7"/>')
+    return page(body, '<b>本节完成前两步，先审方案，再做出能验证的第一版</b><span>下一节 7.3 · 评测与迭代</span>')
 
 
 CANVAS_URL = 'materials/workflow-spec-canvas.html'
@@ -95,39 +105,29 @@ def canvas_embed(step_num, label, *, comparison=False):
 
 
 def summary_experience():
-    return (
-        '<div class="dw dw-summary">'
-        '<div class="dw-sum-grid">'
-        '<section class="p-box dw-sum-col is-spec">'
-        '<div class="dw-sum-head">'
-        '<span class="dw-m-num">01</span><h3>定方案</h3><span class="dw-m-badge">人审 SPEC</span>'
-        '</div>'
-        '<dl class="dw-sum-checks">'
-        '<div><dt>产品边界</dt><dd>能答什么、哪些拒答、缺数据时怎么回答</dd></div>'
-        '<div><dt>分工与交接</dt><dd>代码与模型职责、上下文范围、下游输出格式</dd></div>'
-        '<div><dt>安全、失败与日志</dt><dd>SQL 只读限流、纠错上限、停止说明与步骤日志</dd></div>'
-        '</dl>'
-        '<p class="dw-sum-outcome">三项核对清楚就开始实现</p>'
-        '</section>'
-        '<section class="p-box dw-sum-col">'
-        '<div class="dw-sum-head">'
-        '<span class="dw-m-num">02</span><h3>做第一版</h3><span class="dw-m-badge">分开验证</span>'
-        '</div>'
-        '<dl class="dw-sum-checks">'
-        '<div><dt>先测代码层</dt><dd>固定模型返回，用本地单测验证 SQL 限制与纠错上限</dd></div>'
-        '<div><dt>再测真实链路</dt><dd>接真实模型跑排名、任务判断、部分可答三类典型题</dd></div>'
-        '</dl>'
-        '<p class="dw-sum-outcome">典型题跑通，说明第一版实现了方案要求</p>'
-        '</section>'
-        '</div>'
-        '<div class="dw-sum-next"><span class="dw-m-num">03</span>'
-        '<strong>7.3 评测与迭代</strong><span>批量评测 · 查运行记录 · 同题复测</span></div>'
-        '<div class="dw-sum-refs">'
-        '<span>延伸阅读</span>'
-        '<a class="dw-link" href="https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api" target="_blank" rel="noopener">LangGraph · Thinking in the Graph API ↗</a>'
-        '</div>'
-        '</div>'
+    body = (
+        icon('spec', 7, 6, 90) + at(124, 29, 444, '01  定方案，先审三件事', 'hand')
+        + icon('app', 633, 6, 90) + at(748, 29, 412, '02  做第一版，分两层验', 'hand')
+        + lines('<path d="M589 18V279" stroke="#c9c2b1" stroke-width="2"/>'
+                '<path d="M10 311H1155" stroke="#b8af99" stroke-width="1.6" stroke-dasharray="7 7"/>')
     )
+    for i, (head, question) in enumerate([
+        ('产品边界', '能答什么？缺数据怎么办？'),
+        ('分工与交接', '下一步能用上这份输出吗？'),
+        ('失败与日志', '何时停止？留下什么记录？'),
+    ]):
+        y = 119 + 61*i
+        body += (lines(f'<path d="M21 {y+15}l8 8 15-18" stroke="#15803d" stroke-width="4"/>')
+                 + at(65, y, 149, head, 'bold') + at(215, y, 350, question))
+    body += (at(655, 112, 496, '固定模型返回，检查代码规则', 'bold')
+             + at(655, 156, 505, 'SQL 只读限制、两条回线共用一次纠错', 'note')
+             + at(655, 216, 496, '接上真实模型，跑三类典型题', 'bold')
+             + at(655, 260, 505, '下载量前三、叠毛巾、前五名与大小', 'note')
+             + at(14, 339, 300, '下载量前三 · 旧快照回放', 'small bold')
+             + at(305, 325, 856, f'跳过了任务检索，为什么还在提醒{key("召回遗漏")}？', 'hand'))
+    return page(body, link('https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api',
+                           '延伸阅读 · LangGraph 的图设计')
+                + link('materials/practice-replay.html#case=p3-20261104-rank&event=2&tab=output', '核对跳过记录与回答'))
 
 
 CANVAS_SCENES = [
@@ -142,23 +142,15 @@ CANVAS_SCENES = [
 
 
 def build():
-    lesson = Lesson(__file__, '7.2', '设计初步 workflow',
-                    summary='从成品和三步流程进入 SPEC，先对照两版架构，再逐模块审查，最后验证第一版并总结经验。')
-
-    lesson.scene(
-        id='ppreview', segment='成品预览',
-        title='检索结果与查询依据',
-        lead='成品给出数据集名单和来源，并保留任务原文与 SQL。本次历史回放使用旧快照。',
-        html=product_preview(),
-        steps=['最终成品预览'])
-
-    lesson.scene(
-        id='pmethod', segment='三步流程',
-        title='Workflow 开发的三个阶段',
-        lead='7.2 完成定方案与做出第一版，7.3 专门做批量评测与数据驱动迭代。',
-        html=method_overview() + read_copy([
-            '7.2 先审查 AI 起草的 SPEC，再按审过的方案做出第一版，用几道典型题跑通。7.3 接入批量评测，顺着运行记录找问题，改完同题复测。']),
-        steps=['定方案、做第一版、评测与迭代'])
+    lesson = Lesson(__file__, '7.2', '拿到产品需求，怎样设计初步 workflow',
+                    summary='从一份检索结果出发，审查 SPEC 的分工与交接，再验证第一版。')
+    lesson.scene(id='ppreview', segment='成品预览',
+                 title='检索助手为什么选中这份数据集？',
+                 lead='用户想找每秒 30 帧的叠毛巾数据。旧快照里查到 21 份，先挑一份看看它满足了哪些条件。',
+                 html=product_preview(), steps=['检索请求与入选依据'])
+    lesson.scene(id='pmethod', segment='三步流程', title='从产品需求到第一版，怎么走？',
+                 lead='本节审查方案、实现并验证第一版，下一节用批量评测找出需要改进的地方。',
+                 html=method_overview(), steps=['定方案、做第一版、评测与迭代'])
 
     lesson.scene(
         id='pc01', segment='SPEC 拆解',
@@ -182,13 +174,8 @@ def build():
             html=canvas_embed(step_num, title) + read_copy([lead], f'<p>{canvas_link(step_num)}</p>'),
             steps=[f'画布镜 {step_num}'])
 
-    lesson.scene(
-        id='psummary', segment='方法小结',
-        title='Workflow 设计审查与验收',
-        lead='定方案审产品边界、分工交接与安全日志，做第一版分单测和典型题两层验证。',
-        html=summary_experience() + read_copy([
-            '第一步定方案（人审 SPEC），重点核对三件事：一是产品边界，明确能答什么、哪些拒答以及缺数据时怎么回答；二是分工与交接，定清代码和模型各做什么、每步给模型的上下文是否够用、下游依赖的输出格式是否明确；三是安全限制、失败处理与日志，落实 SQL 只读与超时限流、纠错次数上限、未完成说明及每步日志。三项核对清楚即可开工，召回词数量等细节留待第一版跑起来后用数据测。',
-            '第二步做第一版，把代码验证和模型验证分开：先固定模型返回跑本地单元测试，把 SQL 只读校验、纠错上限等代码规则测完；再接真实模型跑跳过任务表的排名题、完整任务题和缺字段的部分可答题。7.3 用批量评测和运行记录找问题，改完同题复测。']),
-        steps=['定方案与做第一版实操经验'])
-
+    lesson.scene(id='psummary', segment='方法小结',
+                 title='怎样审方案，怎样验第一版？',
+                 lead='先审边界、分工和失败出口，再分开验证代码与真实链路。最后回看排名题的回答。',
+                 html=summary_experience(), steps=['审方案、验第一版、回看排名题'])
     lesson.write()

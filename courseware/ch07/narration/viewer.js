@@ -24,6 +24,16 @@
   sidebar.id = 'discussion-sidebar';
   divider.setAttribute('aria-controls', sidebar.id);
   sidebar.after(divider);
+  const toggleDirectory = node('button', '收起目录', 'directory-toggle');
+  toggleDirectory.type = 'button';
+  toggleDirectory.setAttribute('aria-controls', sidebar.id);
+  toggleDirectory.setAttribute('aria-expanded', 'true');
+  toggleDirectory.addEventListener('click', () => {
+    const closed = root.classList.toggle('directory-hidden');
+    toggleDirectory.textContent = closed ? '展开目录' : '收起目录';
+    toggleDirectory.setAttribute('aria-expanded', String(!closed));
+  });
+  panel.prepend(toggleDirectory);
   const widthKey = 'narration-sidebar-width:' + location.pathname;
   let preferredWidth = null, drag = null;
   try {
