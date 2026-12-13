@@ -1,0 +1,27 @@
+.entry-links { font-size: 14px; line-height: 1.8; }
+.location { font-weight: 600; }
+.operation ol { list-style: none; padding: 0; }
+.script p { white-space: pre-wrap; }
+.preview iframe { height: min(70vh, 650px); }
+.edit-banner {
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--operation);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.script-editable .narration {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: text;
+}
+.script-editable .narration:focus { outline: 2px solid var(--accent); }
+.narration[data-state="saving"] { opacity: .55; }
+.narration[data-state="saved"] { box-shadow: inset 3px 0 var(--accent); }
+.narration[data-state="error"] { outline: 2px dashed #b84a39; }
+@media (max-width: 520px) {
+  .preview iframe { height: 250px; }
+  .ppt-plan { display: block; overflow-x: auto; }
+  .ppt-plan td { min-width: 9em; }
+}
