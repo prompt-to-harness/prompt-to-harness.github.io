@@ -181,7 +181,7 @@ def check_course_index(page, board, published):
                     "courseware/ch07/materials/dataset/README.md")
         card = chapter.locator(".section-card").nth(link)
         expect(card.locator("p")).not_to_be_empty()
-        card.get_by_role("link", name="阅读与演示").click()
+        card.get_by_role("link", name="阅读", exact=True).click()
         expect(page.locator('#' + stop)).to_be_visible()
         expect(page.locator('body')).to_have_attribute('data-mode', 'scroll')
         open_page(page, index)

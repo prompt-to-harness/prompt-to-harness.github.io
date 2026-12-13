@@ -136,7 +136,7 @@ with sync_playwright() as p:
             page.on('pageerror', lambda e, n=name: errors.append(f'{n}: {e}'))
             page.route('http://**/*', lambda route: (network.append(route.request.url), route.abort()))
             page.route('https://**/*', lambda route: (network.append(route.request.url), route.abort()))
-            page.goto(path.as_uri() + '?mode=slides')
+            page.goto(path.as_uri())
             page.evaluate('document.fonts.ready')
             where = f'{name} [{label}]'
             toggle = page.locator('#camera-toggle')
