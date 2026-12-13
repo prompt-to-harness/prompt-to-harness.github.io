@@ -35,6 +35,10 @@ body[data-mode="slides"] .chapter-p5 :is(.dw-read, .p-refs) { display: none !imp
 .section-topic[aria-current] .section-topic-fill { background: #243042; }
 
 body[data-mode="slides"] .chapter-p5 .dw-embed-box iframe {
-  height: 330px;
+  height: 350px;
   min-height: 0;
 }
+/* 7.4 的两页都是单行标题。人像框关闭时，把标题下方的空白留给流程图。 */
+body[data-mode="slides"] .chapter-p5 > .scene-content { height: 396px; }
+body.camera-hidden[data-mode="slides"] .chapter-p5 > .scene-content { top: 164px; height: 494px; }
+body.camera-hidden[data-mode="slides"] .chapter-p5 .dw-embed-box iframe { height: 454px; }
