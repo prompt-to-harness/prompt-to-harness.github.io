@@ -27,9 +27,6 @@ body[data-mode="slides"] .chapter-p5 :is(.dw-read, .p-refs) { display: none !imp
 .chapter-p5 .dw-embed-footer .dw-link { color: #0b6b5f; font-weight: 700; text-decoration: none; }
 .chapter-p5 .dw-embed-footer .dw-link:hover { text-decoration: underline; }
 
-/* The chapter player owns the section transitions and the material button shelf. */
-#previous-lesson, #next-lesson { display: none; }
-
 .section-topic { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .section-topic span { color: #797568; font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .section-topic-track { height: 6px; overflow: hidden; border-radius: 3px; background: #DEDACE; }

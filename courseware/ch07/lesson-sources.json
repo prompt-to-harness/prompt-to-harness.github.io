@@ -4,6 +4,7 @@
     {
       "id": "P1",
       "number": "7.1",
+      "lesson_url": "lessons/01-data/index.html",
       "title": "三课关系、产品与数据",
       "description": "明确三课关系、产品需求与数据边界",
       "frozen": true,
@@ -19,6 +20,7 @@
     {
       "id": "P3",
       "number": "7.2",
+      "lesson_url": "lessons/02-workflow/index.html",
       "title": "拿到产品需求，怎样设计初步 workflow",
       "description": "拿到产品需求，怎样设计初步 workflow",
       "frozen": true,
@@ -45,6 +47,7 @@
     {
       "id": "P4",
       "number": "7.3",
+      "lesson_url": "lessons/03-iteration/index.html",
       "title": "产品有第一版后，怎样有依据地迭代",
       "description": "产品有第一版后，怎样有依据地迭代",
       "directory": "slides/l7-4",
@@ -60,6 +63,7 @@
     {
       "id": "P5",
       "number": "7.4",
+      "lesson_url": "lessons/04-harness/index.html",
       "title": "从产品运行理解 Harness",
       "description": "理解运行机制与控制权，留下 agent 设计思考",
       "frozen": true,

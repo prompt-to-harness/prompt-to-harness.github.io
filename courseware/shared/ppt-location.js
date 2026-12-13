@@ -6,7 +6,7 @@ window.createPptLocator = function ({
   const normalized = section.split('.').map(n => /^\d+$/.test(n) ? Number(n) : n).join('.');
   const pad = n => String(n).padStart(2, '0');
   const prefix = 'P' + (chapterNumbers ? pad(normalized.split('.')[0]) : normalized);
-  const entries = new Map(pages.map((page, index) => [page.id, {...page, page: index + 1}]));
+  const entries = new Map(pages.map((page, index) => [page.id, {...page, page: page.chapterPage ?? index + 1}]));
   function label(id, step) {
     const page = entries.get(id);
     if (!page) return null;

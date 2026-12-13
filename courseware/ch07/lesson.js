@@ -919,5 +919,12 @@ window.lesson = {
         "seconds": 30
       }
     ]
+  },
+  "lessonUrls": {
+    "0": "lessons/01-data/index.html",
+    "1": "lessons/02-workflow/index.html",
+    "2": "lessons/03-iteration/index.html",
+    "3": "lessons/04-harness/index.html",
+    "-1": "../ch06/lessons/05-chatgpt-tricks/index.html"
   }
 };

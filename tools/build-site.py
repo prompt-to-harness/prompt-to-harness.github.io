@@ -100,6 +100,8 @@ def ch07_in_release(rel: Path) -> bool:
     if rel == CH07_STUDENT_EVALS or local.as_posix() in CH07_PLAYER_FILES:
         return True
     parts = local.parts
+    if len(parts) == 3 and parts[0] == 'lessons' and parts[2] in {'index.html', 'lesson.js'}:
+        return True
     if parts[:1] == ('slides',) and len(parts) >= 3 and parts[1].startswith('l7-'):
         if parts[2:] == ('index.html',):
             return True
@@ -169,23 +171,25 @@ def prepare_ch07_release(out: Path):
                         guide.read_text(encoding='utf-8'), flags=re.S)
     guide.write_text(guide_html.replace('<!-- student-download -->',
                      f'<p><a href="{download}" download>下载本地版（ZIP）</a></p>'), encoding='utf-8')
-    data = chapter / 'lesson.js'
-    lesson = read_lesson(data)
-    for scene in lesson['scenes']:
-        opens_product = f'href="{live}"' in scene['html']
-        scene['html'] = scene['html'].replace(f'href="{live}"', f'href="{public}"')
-        if opens_product:
-            # Reading can collapse the slide body. Link to the guide so the
-            # course player opens a page and the guide handles the download.
-            scene['lead'] += (
-                f'<br><a href="{public}" target="_blank" rel="noopener">打开 R5 产品 ↗</a> · '
-                f'<a href="{guide_url}#r5-start" target="_blank" rel="noopener">下载与启动说明 ↗</a>'
-            )
-        if not PUBLISH_SPEAKER_PAGES:
-            for key in ('script', 'scriptTarget', 'notes'):
-                scene.pop(key, None)
-    data.write_text('window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n',
-                    encoding='utf-8')
+    for entry in [registry['presentation_url'], *(row['lesson_url'] for row in registry['lessons'])]:
+        data = (chapter / entry).with_name('lesson.js')
+        prefix = '../' * len(Path(entry).parent.parts)
+        lesson = read_lesson(data)
+        for scene in lesson['scenes']:
+            opens_product = f'href="{live}"' in scene['html']
+            scene['html'] = scene['html'].replace(f'href="{live}"', f'href="{prefix}{public}"')
+            if opens_product:
+                # Reading can collapse the slide body. Link to the guide so the
+                # course player opens a page and the guide handles the download.
+                scene['lead'] += (
+                    f'<br><a href="{prefix}{public}" target="_blank" rel="noopener">打开 R5 产品 ↗</a> · '
+                    f'<a href="{prefix}{guide_url}#r5-start" target="_blank" rel="noopener">下载与启动说明 ↗</a>'
+                )
+            if not PUBLISH_SPEAKER_PAGES:
+                for key in ('script', 'scriptTarget', 'notes'):
+                    scene.pop(key, None)
+        data.write_text('window.lesson = ' + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n',
+                        encoding='utf-8')
     for page in chapter.rglob('*.html'):
         original = page.read_text(encoding='utf-8')
 
@@ -373,7 +377,10 @@ def check_links(out: Path):
     for page in sorted(out.rglob('*.html')):
         parser = Refs()
         parser.feed(page.read_text(encoding='utf-8'))
-        if page.parent in {out / 'courseware' / folder for folder in (MEMORY_LESSON, CH07)} and page.name == 'index.html':
+        if page.name == 'index.html' and (
+            page.parent in {out / 'courseware' / folder for folder in (MEMORY_LESSON, CH07)}
+            or page.is_relative_to(out / 'courseware' / CH07 / 'lessons')
+        ):
             for scene in read_lesson(page.with_name('lesson.js'))['scenes']:
                 parser.feed(scene['html'])
                 parser.refs.extend(ref['url'] for ref in scene.get('refs', []))
