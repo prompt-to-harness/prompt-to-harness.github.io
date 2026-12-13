@@ -25,3 +25,5 @@ uv run --locked python tools/check-ch07-cloud.py http://127.0.0.1:8842
 ```sh
 uv run --locked python tools/check-ch07-layout.py --screenshots /tmp/ch07-ppt
 ```
+
+7.3 的「本地重跑」入口在[评测集构建的三方分工](index.html?mode=slides&step=0#P4-pevalbuild)和[评测基线与单题排查](index.html?mode=slides&step=0#P4-panalysis)。两处共用[操作说明](slides/l7-4/materials/local-eval.html)。仓库与本地版下载包共用 `product/lerobot_eval.py`。改动评测脚本后，在 `product/` 更新 `SHA256SUMS` 中对应的行并运行 `shasum -a 256 -c SHA256SUMS`，再构建下载包。发布检查会核对脚本、34 道题和数据库快照。
