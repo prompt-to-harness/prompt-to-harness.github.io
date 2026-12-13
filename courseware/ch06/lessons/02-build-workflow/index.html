@@ -16,6 +16,30 @@
   <script src="../../../shared/app.js" defer></script>
   <script src="../../../shared/presentation.js" defer></script>
   <script src="../../../shared/parts/parts.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reader = document.querySelector('#p16 .w-reader');
+      const text = reader.querySelector('.w-prompt-text');
+      const buttons = [...reader.querySelectorAll('nav button')];
+      const sections = [...text.children];
+      const copy = reader.querySelector('.p-term-copy');
+      copy.setAttribute('aria-label', '复制完整 Prompt');
+      reader.parentElement.querySelector('.p-pop-head button').before(copy);
+      buttons.forEach((button, i) => {
+        button.addEventListener('click', () => { text.scrollTop = sections[i].offsetTop; });
+      });
+      function markSection() {
+        const last = text.scrollTop + text.clientHeight >= text.scrollHeight - 1;
+        const current = last ? sections.length - 1 : sections.findLastIndex(s => s.offsetTop <= text.scrollTop + 2);
+        buttons.forEach((button, i) => {
+          if (i === current) button.setAttribute('aria-current', 'location');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      text.addEventListener('scroll', markSection);
+      reader.closest('details').addEventListener('toggle', markSection);
+    });
+  </script>
 </head>
 <body data-mode="scroll" class="camera-hidden">
   <a class="skip-link" href="#lesson">跳到课程内容</a>

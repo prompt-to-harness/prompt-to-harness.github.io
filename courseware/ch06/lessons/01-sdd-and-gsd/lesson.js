@@ -23,8 +23,8 @@ window.lesson = {
         "按新需求改代码、做测试"
       ],
       "script": [
-        "【操作提示｜停留在 p01 第 1 步，从左边的文档指向中间的 JSON Diff 窗口】\n\n哈喽，大家好，欢迎来到第六章。前两章，咱们先写好了开发规范，又照着规范做出了 JSON Diff。",
-        "【操作提示｜推进第 2 步，指向右边的新需求便签和测试清单，讲完进入 p01a】\n\n现在，需求变了，代码该怎么改？改完了，怎么知道原来的功能有没有被改坏？这一章，咱们就用 GSD 来做这次修改。"
+        "【操作提示｜停留在 p01 第 1 步，从左边的文档指向中间的 JSON Diff 窗口】\n\n哈喽，大家好，欢迎来到第六章。前两章，咱们先写好了规范文档，又按照文档中的计划，在json crack 当中做出 JSON Diff 这个功能。",
+        "【操作提示｜推进第 2 步，指向右边的新需求便签和测试清单，讲完进入 p01a】\n\n假设，需求出现变化，代码该怎么改？改完了，怎么知道原来的功能有没有被改坏？这一章，假设咱们就遇到了这种场景，引入 GSD 来完成这次修改。"
       ],
       "teaching": [],
       "source": "index.html#p01",
@@ -43,7 +43,7 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停在 p01a 第 1 步，指向左边的文档和清单】\n\n第 4 章，我们把 JSON Diff 要做成什么样，写进了五份规范文档，还准备了二十组例子。",
-        "【操作提示｜推进第 2 步，指向右图圈出的 age，讲完进入 p02】\n\n第 5 章，我们照着文档做出了 JSON Diff，再用这些例子检查结果。比如，年龄从二十改成了二十一，图里就得标出这个变化。\n\n先放下这个例子，回头看看咱们是怎么做开发的。"
+        "【操作提示｜推进第 2 步，指向右图圈出的 age，讲完进入 p02】\n\n第 5 章，我们照着文档做出了 JSON Diff，再用这些案例做功能验收。\n\n我们来回头看看咱们是怎么做开发的。"
       ],
       "teaching": [],
       "source": "index.html#p01a",
@@ -63,7 +63,7 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜停在 p02 第 1 步，指向蓝色文档】\n\n写代码之前，咱们先把两件事写清楚：功能要做成什么样？怎么判断做得对不对？",
-        "【操作提示｜推进第 2 步，依次指向编辑器和验收清单旁的蓝色文档】\n\n接下来，Codex 照着这些要求写代码。等代码写完了，我们再拿同一份要求逐条验收。你看，写代码和验收，用的都是这份规范。",
+        "【操作提示｜推进第 2 步，依次指向编辑器和验收清单旁的蓝色文档】\n\n接下来，Codex 照着这些要求写代码。等代码写完了，我们再拿之前定下的验收案例和验收流程来检查结果。你看，写代码和验收，用的都是这份规范。",
         "【操作提示｜推进第 3 步，指向括号下的方法名，讲完进入 p03】\n\n用规范来指导开发和验收，这就叫规范驱动开发，英文是 Spec-Driven Development，简称 SDD。\n\n前面两章，咱们没装 GSD，也用上了 SDD。那现在为什么还要用 GSD 呢？"
       ],
       "teaching": [],
@@ -83,8 +83,8 @@ window.lesson = {
         "明天从哪儿接着做？"
       ],
       "script": [
-        "【操作提示｜沿上面这条路线，从拿着规范的人指到最右边的笔记本】\n\n照着规范写代码、验结果，咱们已经会了。那 GSD 能帮上什么忙呢？有了它，咱们就不用每次都从头安排工作了。\n\n回想一下，前两章咱们做 JSON Diff，得把活儿拆成几个任务，排好顺序，再让 Codex 写代码。写完了，怎么查结果？做到哪儿了？这些事，咱们都得自己操心。",
-        "【操作提示｜推进第 2 步，对照两行开头的人物，再沿下方路线指向任务清单、电脑和笔记本】\n\n看下面这条路。要改什么、怎样才算改对，还是咱们定。接下来，GSD 帮咱们拆任务、排顺序。咱们确认好计划，Codex 就按计划做，照着要求检查。做完了哪些，GSD 也会记下来。",
+        "【操作提示｜沿上面这条路线，从拿着规范的人指到最右边的笔记本】\n\n照着规范文档给 agent 派工作、验结果，咱们已经会了。那 GSD 能帮上什么忙呢？有了它，咱们就不用每次都从头安排工作了。\n\n回想一下，前两章咱们做 JSON Diff，需要拆解需求，然后把需求拆成几个任务，排好顺序，再让 Codex 写代码。写完了，怎么查结果？做到哪儿了？这些事，咱们都得自己操心。",
+        "【操作提示｜推进第 2 步，对照两行开头的人物，再沿下方路线指向任务清单、电脑和笔记本】\n\n看下面这条路。拆解需求、定计划、定验收，还是咱们定。接下来，GSD 帮咱们拆任务、排顺序。咱们确认好计划，agent 就按计划做，照着要求检查。做完了哪些，GSD 也会记下来。",
         "【操作提示｜推进第 3 步，从月亮旁的两项勾选指向太阳旁的第 3 项，讲完进入 p03a】\n\n比方说，一共三个任务，今天做完两个，先收工了。明天从哪儿接着做？打开项目，看看记录，前两项都打了勾，那就从第三项接着来。\n\n那要是换了个 AI 来接着做，它怎么知道咱们之前定了什么、做了什么呢？"
       ],
       "teaching": [],
@@ -109,13 +109,13 @@ window.lesson = {
         "换个 AI 怎么接着做"
       ],
       "script": [
-        "【操作提示｜看左侧 README 第一段和 How it works】\n\n官方把这个问题叫 context rot。聊得越长，AI 越容易漏掉前面定好的要求。GSD 的做法是把调研、写代码这些活分给其他 AI，分别开新对话来做。那新来的 AI 怎么知道前面商量了什么？",
+        "【操作提示｜看左侧 README 第一段和 How it works】\n\n聊得越长，AI 越容易漏掉前面定好的要求。官方把这个问题叫 context rot。GSD 的做法是把调研、写代码这些活分给其他 agent 或 sub-agent，分别开新对话来做。那新的 agent 怎么知道前面商量了什么？",
         "【操作提示｜指向商量好和讨论记录】\n\n举个例子。假如我们用 JSON Diff 比较两份商品数据，价格没变，只有更新时间变了，这算不算差异？咱们先商量好：这次忽略时间戳，价格变了还是得报。把这条决定写下来。",
         "【操作提示｜指向拆任务和任务清单】\n\n接着看现有代码，把活拆开。先从配置里读出要忽略的字段，再改比较逻辑，最后补测试。这就是下一步要用的任务清单。",
         "【操作提示｜指向写代码和完成记录】\n\n负责写代码的 AI 拿到清单，照着前面定的规则改。改完还要记下改了什么，方便后面的人查。",
         "【操作提示｜从做检查沿橙色箭头回到写代码】\n\n怎么查？先只改时间戳，应该看不到差异。再把价格从十块改成二十块，这次必须报出来。要是连价格变化也漏了，就顺着橙色箭头回去改代码，改完两项都再查一遍。",
         "【操作提示｜沿绿色箭头指向交付】\n\n两项都通过了，才提交这次改动，发起合并请求，把这一轮的记录整理好。",
-        "【操作提示｜指回第一步，扫过下方四份记录和版本提示】\n\n下一个功能，再从商量开始。现在看下面这几张纸。哪怕换个 AI，它也能从文件里看到之前怎么定的、做到了哪儿、还有什么没通过，不用从头翻聊天记录。刚才只是举例，本章用的是固定版本 v1.24.0，只走一轮小改动。那 GSD 也写文档，咱们第四章写好的那几份怎么办？"
+        "【操作提示｜指回第一步，扫过下方四份记录和版本提示】\n\n下一个功能，再从商量开始。这样看着，是不是很眼熟，其本质上就是将我们前面的 SDD 流程自动化，记忆化，免去人工维护；现在哪怕换个 agent，它也能从文件里看到之前怎么定的、做到了哪儿、还有什么没通过，不用从头翻聊天记录。那 GSD 也写文档，咱们第四章写好的那几份怎么办？"
       ],
       "refs": [
         {
@@ -143,8 +143,8 @@ window.lesson = {
       ],
       "script": [
         "【操作提示｜指左边蓝纸上的 age】\n\n算数。SDD 和 GSD 不冲突。第四章咱们已经定好了，年龄从二十变成二十一，比较结果里就得标出 age 的变化。",
-        "【操作提示｜沿箭头指向右边的待办】\n\n现在想让每次改完代码都能检查这一条，GSD 就可以照着原规范排个任务：把这个例子写成自动化测试。",
-        "【操作提示｜指回蓝纸上的下划线】\n\n假如计划里写的是“忽略年龄变化”，该改哪边？改右边的计划。真想改这个要求，得先由我们商量好，改了左边的原规范，再让 GSD 跟着调整。那要是项目今天才开工，第一条要求怎么来？"
+        "【操作提示｜沿箭头指向右边的待办】\n\n现在想让每次代码变动和需求变动，都需要回归测试这个例子，GSD 就可以照着原规范排个任务：把这个例子写成自动化测试。",
+        "【操作提示｜指回蓝纸上的下划线】\n\n假设新需求里写的是“忽略年龄变化”，该改哪边？应该改要求，先由我们做决策，再改左边规范文档当中的要求，再让 GSD 跟着调整。那要是项目今天才开工，第一条要求怎么来？"
       ],
       "teaching": [],
       "source": "index.html#p04",
@@ -164,10 +164,10 @@ window.lesson = {
         "写下要求，一起确认"
       ],
       "script": [
-        "【操作提示｜指左侧第一句话】\n\n新项目可以直接用 GSD，不用先像第四章那样，自己一个个建文件。假设咱们从头做 JSON Diff，先告诉它：我想比较两份 JSON，看看哪里变了。",
-        "【操作提示｜展开 GSD 的追问】\n\n接下来可以这样聊。比如 GSD 问，年龄从二十变成二十一，你希望结果怎么显示？",
+        "【操作提示｜指左侧第一句话】\n\n新项目可以直接用 GSD，不用先像第四章那样，自己一个个建文件。假设咱们从头做 JSON Diff，我们可以先给安装了 gsd core 的 agent 说：我想比较两份 JSON，看看哪里变了。",
+        "【操作提示｜展开 GSD 的追问】\n\n接下来可以这样聊。比如 agent 问，年龄从二十变成二十一，你希望结果怎么显示？",
         "【操作提示｜展开人的回答】\n\n光告诉我“两份数据不一样”还不够。我要看见是哪一项变了，还要知道它原来是多少，现在是多少。",
-        "【操作提示｜沿箭头指向右边的规范纸】\n\nGSD 可以把刚才商量的要求写下来，咱们再看一眼：拿二十和二十一来试，结果里能看出 age 的变化。这就是咱们要的。第四章练的这一步，以后用 GSD 也用得上。回到手头已经做好的 JSON Diff，接下来看看，让 GSD 接手前要核对什么。"
+        "【操作提示｜沿箭头指向右边的规范纸】\n\nGSD 可以把刚才商量的要求写下来，咱们再看一眼：拿二十和二十一来试，结果里能看出 age 的变化。这就是咱们要的。是不是很眼熟，第四章咱们在写 acceptance 文档时也做过类似的事情，这一步在 GSD 流程中也用得上。回到手头已经做好的 JSON Diff，接下来看看，让 GSD 接手前要核对什么。"
       ],
       "teaching": [],
       "source": "index.html#p04a",
@@ -186,7 +186,7 @@ window.lesson = {
         "对照代码检查"
       ],
       "script": [
-        "【操作提示｜指左边的规范和清单】\n\n咱们用的是 GSD 1.24.0，先看清许可证和安装权限。再确认一下，打开的是第五章验收过的项目吗？五份规范都在吗？有没有还没提交的改动？",
+        "【操作提示｜指左边的规范和清单】\n\n咱们用的是我在录课时最新的 GSD 1.24.0，后面大家可以用各自当前时间点最新的 latest，或者干脆和我的版本对齐，都可以。再确认一下，我们本地是否在第五章最后保存的 checkpoint，五份规范文档是否还在，本地是否还有未 commit 的提交",
         "【操作提示｜指中间的放大镜】\n\n这次只让 GSD 查一查，JSON Diff 已经能做什么，代码在哪儿。原来的规范和代码都别动。",
         "【操作提示｜指右边的清单】\n\n光在对话里说一声“别改”，可不等于限制了写入权限。做完还得看哪些文件变了，再抽几条结论对照代码。那这么多代码，GSD 怎么看呢？"
       ],
@@ -211,13 +211,13 @@ window.lesson = {
         "抽查代码"
       ],
       "script": [
-        "【操作提示｜指第一行】\n\nGSD 把活儿分给四个 AI。第一个先看项目用了哪些技术，还接了哪些外部服务。",
+        "【操作提示｜指第一行】\n\n我们在真正动手之前，还是先介绍一下背景知识；GSD 把活儿分给四个 sub-agent。第一个先看项目用了哪些技术，还接了哪些外部服务。",
         "【操作提示｜展开第二行】\n\n第二个找代码。比如，要看两份 JSON 是怎么比较的，该从哪个文件读起？",
         "【操作提示｜展开第三行】\n\n第三个看大家平时怎么写代码，有没有给比较功能写测试。",
         "【操作提示｜展开第四行】\n\n第四个专找容易出问题的地方。比如，输入特别大时，页面会不会卡住？",
-        "【操作提示｜指下方的 mapper】\n\n在 GSD 里，负责调查项目、整理结果的 AI，就叫 mapper。",
-        "【操作提示｜展开右侧文件名】\n\n四个 AI 各写各的，一共七份文档。比如想知道项目有哪些测试，就看第三行的 TESTING.md。",
-        "【操作提示｜指最后一行，转到 p06】\n\n假如文档说年龄变化已经有测试了，咱们就让主 Agent 找到那条测试，一起看看它到底检查了什么。现在拿咱们的项目试试。"
+        "【操作提示｜指下方的 mapper】\n\n在 GSD 里，负责调查项目、整理结果的 sub-agent，就叫 mapper。",
+        "【操作提示｜展开右侧文件名】\n\n四个 sub-agent 各写各的，一共七份文档。比如想知道项目有哪些测试，就看第三行的 TESTING 文档。",
+        "【操作提示｜指最后一行，转到 p06】\n\n假如文档说 某个需求 已经有对应的 测试流程 了，咱们就让主 Agent 找到那条测试，一起看看它到底检查了什么。现在拿咱们的项目试试。"
       ],
       "refs": [
         {
@@ -240,15 +240,19 @@ window.lesson = {
     {
       "id": "p06",
       "segment": "第一次上手",
-      "label": "怎么让 GSD 开始了解我们的项目",
+      "label": "怎么让 GSD 开始了解我们的项目？",
       "title": "怎么让 GSD 开始了解我们的项目？",
-      "lead": "",
-      "html": "<div data-reveal=\"0\"></div>",
+      "lead": "在 JSON Crack 项目里安装 GSD，让它找出已有功能的代码和测试",
+      "html": "<div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</svg><strong>在项目里安装</strong>GSD 1.24.0<br>--codex --local</div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>识别已有项目</strong>$gsd-onboard<br>还缺哪些资料？</div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(-125 -54) scale(1.28)\">\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</g></svg><strong>调查代码库</strong>$gsd-map-codebase<br>查看 .planning/codebase/</div></div></div>",
       "steps": [
-        "实操"
+        "本地安装",
+        "选择代码库映射",
+        "查看分工和调查文档"
       ],
       "script": [
-        "【操作提示｜本页暂不录制】\n\n待实操后补写。"
+        "【操作提示｜展开参考命令，切到 JSON Crack 根目录，展示 git status --short 和 docs/specs/，核对版本、许可证与安装范围后执行安装命令】\n\n这是第五章做完 JSON Diff 的项目。先看一下，工作区是干净的，咱们写的五份规范也都在。咱们就在这个目录里安装 GSD。\n\n我用的是1.24.0这个版本。命令最后这两个参数，一个是说装给 Codex 用，另一个是说只装在当前项目里。",
+        "【操作提示｜新开 Codex 会话，展示模型选择，输入 $gsd-onboard。指向 docs/specs/ 和缺少映射的提示，选 1】\n\n录这节课的时候，MiniMax 发布了 M4，我这边也切到了 M4。大家跟做的时候，可以跟我用同样的配置。\n\n咱们先运行 onboard，看看 GSD 认出了什么。它发现这个项目已经有代码了，还从咱们的规范目录里找出了七份可能用得上的文档。那它为什么还建议咱们先做代码库映射呢？\n\n比如，规范里写了两份 JSON 应该怎么比。可比较逻辑写在哪儿，又有哪些测试，得去代码里找。所以我选第一项，先让它把这些信息整理出来。",
+        "【操作提示｜展示手动执行提示。在同一项目根目录另开会话，输入 $gsd-map-codebase，展示重试记录、四个 mapper 和 .planning/codebase/】\n\n选完以后，它停在这儿了，提示咱们自己发起调查。我在同一个项目里新开一个会话，运行 map-codebase。\n\n第一次派发没成功，因为 GSD 配置里指定的模型用不了。Codex 换成当前会话的模型再试，四个 mapper 就都跑起来了。ok 我这边已经执行完成了；要注意的是，第一次 onboard 并没有完整结束，而是发现缺少代码库映射，暂停了流程，让我先完成 mapping。我们这里先不着急继续执行 $gsd-onboard 动作，我们先看看 mapping 动作产出的调查文档\n\n打开这个目录，七份调查文档都在这儿了。咱们先看负责调查测试的那个 mapper，看看它找到了什么。"
       ],
       "repro": {
         "label": "参考命令：版本核对与本地安装",
@@ -270,41 +274,47 @@ window.lesson = {
       },
       "teaching": [],
       "source": "index.html#p06",
-      "seconds": 30
+      "seconds": 90
     },
     {
       "id": "p07",
       "segment": "第一次上手",
-      "label": "怎么知道 GSD 调查得对不对",
+      "label": "怎么知道 GSD 调查得对不对？",
       "title": "怎么知道 GSD 调查得对不对？",
-      "lead": "",
-      "html": "<div data-reveal=\"0\"></div>",
+      "lead": "让主 Agent 对照规范和源码，查清测试覆盖了什么、输入出错时页面怎么处理",
+      "html": "<details class=\"p-pop\"><summary>查看核验 Prompt</summary><div class=\"p-pop-body\"><div class=\"p-pop-head\"><span>发给主 Agent 的核验请求</span><button type=\"button\" onclick=\"this.closest('details').open=false\">关闭</button></div><div class=\"p-term\" style=\"white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.4\" data-copy=\"请你作为主 Agent，独立核验刚才生成的代码库调查文档。\n\n重点检查两个问题：\n\n1. 当两份 JSON 中同一路径下的数值不同时，项目里有没有自动化检查覆盖这种情况？\n   请找出相关测试案例，逐一说明是否检查了该路径被标记为 changed，\n   以及是否核对了变化前后的具体数值。\n\n2. 用户输入非法 JSON 后，上一次成功的比较结果是否会保留？\n   从输入解析到页面展示，实际调用链是什么？\n\n请分别对照调查文档、docs/specs/ 中的规范和实际源码，\n给出文件路径、行号及判断依据。\n\n同时检查本次调查是否修改了原有生产代码和规范。\n\n只做核验，不修改任何文件。\">请你作为主 Agent，独立核验刚才生成的代码库调查文档。\n\n重点检查两个问题：\n\n1. 当两份 JSON 中同一路径下的数值不同时，项目里有没有自动化检查覆盖这种情况？\n   请找出相关测试案例，逐一说明是否检查了该路径被标记为 changed，\n   以及是否核对了变化前后的具体数值。\n\n2. 用户输入非法 JSON 后，上一次成功的比较结果是否会保留？\n   从输入解析到页面展示，实际调用链是什么？\n\n请分别对照调查文档、docs/specs/ 中的规范和实际源码，\n给出文件路径、行号及判断依据。\n\n同时检查本次调查是否修改了原有生产代码和规范。\n\n只做核验，不修改任何文件。</div></div></details><div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</svg><strong>看 Git 记录</strong>原来的代码和规范<br>改过吗？<div data-reveal=\"3\"><b>只新增了 7 份调查文档</b></div></div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>查测试脚本</strong>同一路径下的数值变了<br>脚本检查了什么？<div data-reveal=\"3\"><b>查了状态，没核对数值</b></div></div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(-125 -54) scale(1.28)\">\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</g></svg><strong>查错误处理</strong>输入非法 JSON 后<br>上次的结果还在吗？<div data-reveal=\"3\"><b>旧图还在，靠手动验收</b></div></div></div></div>",
       "steps": [
-        "实操"
+        "检查改动范围",
+        "追问数值变化",
+        "发送核验请求",
+        "看主 Agent 的三条结论"
       ],
       "script": [
-        "【操作提示｜本页暂不录制】\n\n待实操后补写。"
+        "【操作提示｜在项目根目录运行 git show --stat 77373662 和 git status --short，指向文件列表】\n\nCodex 已经提交了调查结果。咱们打开这次提交，看看除了七份调查文档，它还改了什么。",
+        "【操作提示｜在 .planning/codebase/TESTING.md 里指向 check-diff.ts，再切回课件的“查测试脚本”】\n\n这里提到了一个检查脚本。年龄从 20 变成 21，或者价格从 10 块涨到 12 块，对 JSON 来说，都是同一个位置的数值变了。\n\n咱们让主 Agent 找找，哪些测试查了这种情况？除了看有没有标成 changed，脚本还核对了原来是多少、现在是多少吗？",
+        "【操作提示｜展开“查看核验 Prompt”，复制全文，切回运行 $gsd-map-codebase 的会话，粘贴并发送】\n\n再问一个问题。咱们先成功比较一次，再把右边的 JSON 改错。页面报错时，上次的图还在吗？\n\n这两个问题都写在这段 Prompt 里。咱们让主 Agent 列出文件名和行号，方便自己打开核对。这一步只查，不改。",
+        "【操作提示｜画面停在主 Agent 回复顶部的“结论速览”，依次指向三条结论。讲完直接切到 p08】\n\n咱们看主 Agent 的三条结论。\n\n第一，拿年龄来说，脚本会检查有没有标成 changed，但没核对年龄是不是从 20 变成了 21。\n\n第二，JSON 写错了，页面还会保留上一次的比较图。这个行为目前得手动检查。\n\n第三，另外看一下这一轮对话是否只读不写。这次调查只新增了七份文档，原来的代码和规范都没动。"
       ],
       "teaching": [],
       "source": "index.html#p07",
-      "seconds": 30
+      "seconds": 120
     },
     {
       "id": "p08",
       "segment": "判断与自检",
       "label": "了解完项目，就可以直接改代码了吗？",
       "title": "了解完项目，就可以直接改代码了吗？",
-      "lead": "还不行。代码能告诉我们现在怎么算，接下来要改什么得由我们定",
-      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>看代码能知道</strong>年龄从 20 变成 21，现在算差异</div>\n        <b data-reveal=\"1\">≠</b>\n        <div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>还得由我们决定</strong>以后还算不算？怎么验收？</div>\n      </div>\n      <div class=\"ch6-road\" data-reveal=\"2\">\n        <b>6.1 了解项目</b><span>→</span>6.2 定要求、排任务<span>→</span>6.3 检查计划<span>→</span>6.4 改代码、验结果\n      </div>\n    </div>",
+      "lead": "代码告诉我们出错后会保留旧图。要不要提醒用户，还得我们定",
+      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#354960\" stroke-width=\"3\">\n  <path fill=\"#fffef9\" d=\"M17 23Q141 19 279 23q9 0 9 10l-2 151q0 11-10 11L21 193q-9 0-9-9L10 34q0-11 7-11Z\"/>\n  <path fill=\"#dbeaf9\" d=\"M11 50V32q0-10 8-9Q151 19 280 23q8 0 8 10v18Z\"/>\n  <path d=\"M25 36h1m12 0h1m12 0h1\" stroke-width=\"7\"/>\n  <path fill=\"#ffe1db\" stroke=\"none\" d=\"M24 62l250-1v43H24Z\"/>\n  <path d=\"M38 94l12-24 13 24Z\" fill=\"#fffaf2\" stroke=\"#b04732\"/>\n  <path d=\"M50 78v6m0 5v.3\" stroke=\"#b04732\"/>\n  <path d=\"M24 116q100-2 248 0\" stroke=\"#b0c0cb\" stroke-width=\"2\"/>\n  <path d=\"M35 154h26m-1 0v-16h22m-22 16v16h22\" fill=\"none\" stroke=\"#5284bd\"/>\n  <rect x=\"24\" y=\"146\" width=\"23\" height=\"16\" rx=\"4\" fill=\"#dbeaf9\"/>\n  <rect x=\"80\" y=\"130\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#ffe497\"/>\n  <rect x=\"80\" y=\"162\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#d9f1df\"/>\n</g>\n<g font-size=\"24\" font-weight=\"600\">\n  <text x=\"76\" y=\"91\" fill=\"#a43d36\">After 格式有误</text>\n  <text x=\"144\" y=\"163\" fill=\"#176543\">1 处变化</text>\n</g>\n</svg><strong>页面现在的样子</strong>输入报错，图上仍有 1 处变化</div>\n        <div data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</div>\n        <div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#355373\" stroke-width=\"3\">\n  <path fill=\"#fffdf7\" d=\"M47 26Q135 21 254 28q26 3 24 28l-2 67q0 24-24 24l-83 1-38 34 4-35-85-2q-27 0-27-26l1-68q0-22 23-25Z\"/>\n  <path fill=\"none\" stroke=\"#b86b23\" stroke-width=\"5\" d=\"M95 13l-5-9M72 15 60 6m58 8 3-10\"/>\n  <path stroke=\"#ffda73\" stroke-width=\"12\" d=\"M72 122q63-5 139-1\"/>\n</g>\n<g fill=\"#283e56\" font-size=\"29\" text-anchor=\"middle\" font-weight=\"700\">\n  <text x=\"150\" y=\"74\">这张图是</text>\n  <text x=\"150\" y=\"116\">哪一次的？</text>\n</g>\n</svg><strong>用户可能会想</strong>刚才改的内容也算进去了吗？</div>\n      </div>\n      <div class=\"ch6-road\" data-reveal=\"2\">\n        <b>我们来定</b><span>→</span>要不要在图旁边加一句提示？\n      </div>\n    </div>",
       "steps": [
-        "现在怎么算",
-        "以后怎么算",
-        "先定要求，再检查计划"
+        "看报错和旧图",
+        "想想用户会怎么理解",
+        "决定要不要加提示"
       ],
       "script": [
-        "【操作提示｜指左侧代码】\n\n拿年龄举个例子。读完代码，我们能知道，年龄从二十变到二十一，现在算一处差异。",
-        "【操作提示｜展开右边的规范】\n\n那以后还要不要报这处差异？这得咱们定。光看现在的代码，猜不出新要求。",
-        "【操作提示｜沿下方路线从左向右指】\n\n所以还不能直接改代码。先定要求，让 GSD 排好任务，咱们检查过计划再动手。检查什么呢？来看个例子。"
+        "【操作提示｜指左图的报错，再指下方的“1 处变化”】\n\n我们先回到课件；先看这张示意图。上一次比较，发现了一处变化。这次输入错了，下面还写着一处变化。",
+        "【操作提示｜展开右边的问句】\n\n刚才主 Agent 的调查结果明确了，这是上一次的有效结果。可第一次用这个页面的人，能看出来吗？",
+        "【操作提示｜展开下方的问题】\n\n要不要在图旁边加句话，告诉用户这是上次的结果？这得咱们先定下来，GSD 才知道要改什么。"
       ],
       "teaching": [],
       "source": "index.html#p08",
@@ -315,17 +325,17 @@ window.lesson = {
       "segment": "判断与自检",
       "label": "GSD 把做好的功能当成新任务，怎么办？",
       "title": "GSD 把做好的功能当成新任务，怎么办？",
-      "lead": "先对照原来的规范和实际结果，确认功能已经做好，就从计划里划掉重复的任务",
-      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>第 4 章的要求</strong>显示哪个字段变了，原来和现在各是多少</div>\n        <b data-reveal=\"0\">→</b>\n        <div data-reveal=\"0\">\n          <svg class=\"ch6-sketch\" viewBox=\"0 0 220 180\" aria-hidden=\"true\" stroke=\"currentColor\" stroke-width=\"2.6\">\n<path fill=\"#fffef9\" d=\"M18 23Q100 21 203 23q8 0 8 9l-1 112q0 8-9 8L18 151q-9 0-9-9L8 32q0-9 10-9Z\"/>\n<path fill=\"currentColor\" opacity=\".12\" d=\"M9 24h201v28H9Z\"/>\n<path d=\"M9 52q102-2 201 0M22 38h1m10 0h1m10 0h1\" stroke-width=\"4\"/>\n<path fill=\"#ffe1db\" stroke=\"none\" d=\"M23 66h173v30H23Z\"/>\n<path fill=\"#d9f1df\" stroke=\"none\" d=\"M23 102h173v30H23Z\"/>\n<g stroke=\"none\" font-weight=\"600\">\n  <text x=\"63\" y=\"44\" fill=\"currentColor\" font-size=\"18\">JSON Diff</text>\n  <g font-family=\"monospace\" font-size=\"21\">\n    <text x=\"33\" y=\"88\" fill=\"#a43d36\">− age: 20</text>\n    <text x=\"33\" y=\"124\" fill=\"#176543\">+ age: 21</text>\n  </g>\n</g>\n</svg>\n          <strong>第 5 章的功能示例</strong>age：20 → 21</div>\n      </div>\n      <div class=\"ch6-task\" data-reveal=\"1\">假设 GSD 列了一条任务：<span>开发字段变化展示功能</span></div>\n      <strong data-reveal=\"2\">已经能看到新旧值了，划掉这条重复任务</strong>\n    </div>",
+      "lead": "对照规范和实际结果，确认功能已经做好，就让 GSD 删掉重复的开发任务，保留原来的验收要求",
+      "html": "\n    <div class=\"ch6-handoff ch6-keep-lit\">\n      <div class=\"ch6-compare\">\n        <div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>第 4 章的要求</strong>输入出错时，保留上次的结果</div>\n        <b data-reveal=\"0\">→</b>\n        <div data-reveal=\"0\">\n          <svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#354960\" stroke-width=\"3\">\n  <path fill=\"#fffef9\" d=\"M17 23Q141 19 279 23q9 0 9 10l-2 151q0 11-10 11L21 193q-9 0-9-9L10 34q0-11 7-11Z\"/>\n  <path fill=\"#dbeaf9\" d=\"M11 50V32q0-10 8-9Q151 19 280 23q8 0 8 10v18Z\"/>\n  <path d=\"M25 36h1m12 0h1m12 0h1\" stroke-width=\"7\"/>\n  <path fill=\"#ffe1db\" stroke=\"none\" d=\"M24 62l250-1v43H24Z\"/>\n  <path d=\"M38 94l12-24 13 24Z\" fill=\"#fffaf2\" stroke=\"#b04732\"/>\n  <path d=\"M50 78v6m0 5v.3\" stroke=\"#b04732\"/>\n  <path d=\"M24 116q100-2 248 0\" stroke=\"#b0c0cb\" stroke-width=\"2\"/>\n  <path d=\"M35 154h26m-1 0v-16h22m-22 16v16h22\" fill=\"none\" stroke=\"#5284bd\"/>\n  <rect x=\"24\" y=\"146\" width=\"23\" height=\"16\" rx=\"4\" fill=\"#dbeaf9\"/>\n  <rect x=\"80\" y=\"130\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#ffe497\"/>\n  <rect x=\"80\" y=\"162\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#d9f1df\"/>\n</g>\n<g font-size=\"24\" font-weight=\"600\">\n  <text x=\"76\" y=\"91\" fill=\"#a43d36\">After 格式有误</text>\n  <text x=\"144\" y=\"163\" fill=\"#176543\">1 处变化</text>\n</g>\n</svg>\n          <strong>第 5 章已经做到</strong>页面报错，旧图还在</div>\n      </div>\n      <div class=\"ch6-task\" data-reveal=\"1\">假设 GSD 安排了这项开发任务　<span>输入出错时保留旧图</span></div>\n      <strong data-reveal=\"2\">让 GSD 删掉重复的开发任务，保留原来的验收要求</strong>\n    </div>",
       "steps": [
         "对照要求和结果",
         "判断这条任务要不要做",
-        "划掉重复任务"
+        "让 GSD 改计划，再检查一遍"
       ],
       "script": [
-        "【操作提示｜从规范指向示例里的 age】\n\n第四章咱们要求，哪一项变了，原来是多少，现在是多少，都要看得见。看右边，拿第五章做好的功能举例，年龄从二十变成二十一，两个值都标出来了。",
-        "【操作提示｜展开假设的任务，停顿两秒】\n\n假设 GSD 又排了一条任务，要开发这个显示功能。还用再做一遍吗？",
-        "【操作提示｜划掉任务，指回上面的结果】\n\n不用。对照原来的要求，页面已经做到了。把计划里这条划掉，原来的规范留着。"
+        "【操作提示｜从第 4 章的要求指向第 5 章的旧图】\n\n先对照一下。第四章要求输入出错时保留上次的结果。第五章咱们试过，页面报错了，图还在。",
+        "【操作提示｜展示假设的开发任务，停两秒】\n\n假设 GSD 又把保留旧图列成了开发任务，咱们怎么办？",
+        "【操作提示｜划掉重复任务，指向下方的处理办法】\n\n先让 GSD 改计划。可以直接跟它说，保留旧图已经做到了，请删掉这条开发任务。这次只加一句提示。验收时，还是要检查旧图有没有保留。\n\n等它改完，咱们再看一眼计划。重复的任务删了吗？原来的验收要求还在吗？重复的开发任务可以删，但验收还是不能省"
       ],
       "teaching": [],
       "source": "index.html#p09",
@@ -334,23 +344,25 @@ window.lesson = {
     {
       "id": "p10",
       "segment": "小结",
-      "label": "已经有了规范，为什么还要用 GSD？",
-      "title": "已经有了规范，为什么还要用 GSD？",
-      "lead": "规范写清楚要做什么，GSD 帮我们安排怎么做",
-      "html": "<div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</svg><strong>我们定要求</strong>把预期结果写进规范</div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(-125 -54) scale(1.28)\">\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</g></svg><strong>GSD 帮忙排任务</strong>拆成几步，排好先后顺序</div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g><g transform=\"translate(155 96) scale(.57)\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n</g></svg><strong>按计划做，照规范验</strong>逐条检查结果是否符合要求</div></div>\n      <div class=\"ch6-return\" data-reveal=\"2\">\n        <svg viewBox=\"0 0 900 60\" aria-hidden=\"true\">\n          <path d=\"M880 5 Q880 43 835 43 H65 Q20 43 20 5 M6 21 L20 5 L35 21\"\n                stroke=\"currentColor\" stroke-width=\"4\" fill=\"none\"/>\n        </svg>\n        验收时，看的还是这份规范\n      </div>\n    </div>",
+      "label": "这节课，我们弄清了什么？",
+      "title": "这节课，我们弄清了什么？",
+      "lead": "GSD 帮我们查清项目现状。对照原来的规范，我们就能分清哪些已经做了、哪些还要做",
+      "html": "<div class=\"ch6-handoff ch6-keep-lit\"><div class=\"ch6-route\"><div data-reveal=\"0\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#374b64\" stroke-width=\"4\">\n  <rect x=\"25\" y=\"32\" width=\"210\" height=\"149\" rx=\"10\" fill=\"#fff\"/>\n  <path d=\"M26 62h208\"/>\n  <path d=\"M46 47h1m14 0h1m14 0h1\" stroke-width=\"8\"/>\n</g>\n<g stroke-width=\"8\">\n  <path d=\"M49 84h36m-36 66h22\" stroke=\"#8664aa\"/>\n  <path d=\"M103 84h65M70 106h35M70 128h78\" stroke=\"#398ab1\"/>\n  <path d=\"M121 106h61\" stroke=\"#149371\"/>\n</g>\n<g stroke=\"#88501a\" fill=\"none\">\n  <path d=\"M223 151l43 43\" stroke-width=\"18\"/>\n  <circle cx=\"193\" cy=\"121\" r=\"47\" fill=\"#ffdf84\" fill-opacity=\".45\" stroke-width=\"7\"/>\n  <path d=\"M169 114q6-16 23-18\" stroke=\"white\" stroke-width=\"7\"/>\n</g></svg><strong>用 GSD 调查项目</strong>4 个 mapper 分头查<br>写了 7 份调查文档</div><span data-reveal=\"1\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"1\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"#5284bd\" stroke-width=\"2.5\">\n    <rect x=\"55\" y=\"33\" width=\"124\" height=\"155\" rx=\"8\" fill=\"#d5e8ff\" transform=\"rotate(-13 117 110)\"/>\n    <g transform=\"rotate(-5 138 105)\">\n      <rect x=\"76\" y=\"18\" width=\"124\" height=\"165\" rx=\"8\" fill=\"white\"/>\n      <path d=\"M96 46h50\" stroke-width=\"9\"/>\n      <path d=\"M96 70h82 M96 86h68 M96 102h78 M96 118h52 M96 134h70 M96 150h48\" stroke=\"#a6c4e9\" stroke-width=\"5\"/>\n    </g>\n  </g>\n\n  <g transform=\"rotate(8 198 136)\">\n    <rect x=\"141\" y=\"72\" width=\"114\" height=\"130\" rx=\"9\" fill=\"#effbf6\" stroke=\"#238975\" stroke-width=\"2.5\"/>\n    <rect x=\"173\" y=\"64\" width=\"50\" height=\"16\" rx=\"5\" fill=\"#238975\"/>\n    <path d=\"M158 107l6 6 12-15 M158 139l6 6 12-15 M158 171l6 6 12-15\" stroke=\"#138467\" stroke-width=\"5\" fill=\"none\"/>\n    <path d=\"M190 107h46 M190 139h39 M190 171h44\" stroke=\"#87bbae\" stroke-width=\"6\"/>\n  </g>\n</svg><strong>让主 Agent 抽查</strong>脚本查了变化状态<br>没核对前后的数值</div><span data-reveal=\"2\">\n<svg class=\"ch6-intro-arrow\" viewBox=\"0 0 120 50\" aria-hidden=\"true\">\n  <path d=\"M5 33Q56 3 113 28M94 10l19 18-25 8\" stroke=\"currentColor\"\n        fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n</span><div data-reveal=\"2\"><svg class=\"ch6-sketch\" viewBox=\"0 0 300 220\" aria-hidden=\"true\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#354960\" stroke-width=\"3\">\n  <path fill=\"#fffef9\" d=\"M17 23Q141 19 279 23q9 0 9 10l-2 151q0 11-10 11L21 193q-9 0-9-9L10 34q0-11 7-11Z\"/>\n  <path fill=\"#dbeaf9\" d=\"M11 50V32q0-10 8-9Q151 19 280 23q8 0 8 10v18Z\"/>\n  <path d=\"M25 36h1m12 0h1m12 0h1\" stroke-width=\"7\"/>\n  <path fill=\"#ffe1db\" stroke=\"none\" d=\"M24 62l250-1v43H24Z\"/>\n  <path d=\"M38 94l12-24 13 24Z\" fill=\"#fffaf2\" stroke=\"#b04732\"/>\n  <path d=\"M50 78v6m0 5v.3\" stroke=\"#b04732\"/>\n  <path d=\"M24 116q100-2 248 0\" stroke=\"#b0c0cb\" stroke-width=\"2\"/>\n  <path d=\"M35 154h26m-1 0v-16h22m-22 16v16h22\" fill=\"none\" stroke=\"#5284bd\"/>\n  <rect x=\"24\" y=\"146\" width=\"23\" height=\"16\" rx=\"4\" fill=\"#dbeaf9\"/>\n  <rect x=\"80\" y=\"130\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#ffe497\"/>\n  <rect x=\"80\" y=\"162\" width=\"30\" height=\"16\" rx=\"4\" fill=\"#d9f1df\"/>\n</g>\n<g font-size=\"24\" font-weight=\"600\">\n  <text x=\"76\" y=\"91\" fill=\"#a43d36\">After 格式有误</text>\n  <text x=\"144\" y=\"163\" fill=\"#176543\">1 处变化</text>\n</g>\n</svg><strong>对照原来的规范</strong>保留旧图已经做到了<br>加提示是新需求</div></div>\n      <div class=\"ch6-road\" data-reveal=\"3\">\n        <b>下一节</b><span>→</span>这句提示什么时候该出现，什么时候该消失？\n      </div>\n    </div>",
       "steps": [
-        "规范写要求",
-        "GSD 安排工作",
-        "回到规范验收"
+        "回顾 GSD 调查",
+        "抽查测试到底查了什么",
+        "分清已有功能和新需求",
+        "从一次输入错误开始"
       ],
       "script": [
-        "【操作提示｜指蓝色规范】\n\n既然最后还得看规范，咱们为什么要用 GSD 呢？规范写清了要看到什么结果，可没说先干哪件事。",
-        "【操作提示｜沿箭头指向任务清单】\n\n比如要改比较规则，GSD 可以帮我们把任务排好：先写一条测试，再改比较逻辑。",
-        "【操作提示｜沿下方箭头回到规范，转入 6.2】\n\n做完了，再拿同一份规范验收。下一节，咱们就来看这次要改的规则 CR-01，看看 GSD 会怎么安排这次工作。"
+        "【操作提示｜指向左边的放大镜】\n\n回头看，这节课咱们把 GSD 装进了jsoncrack repo。四个 mapper 分头读代码，整理出了七份调查文档。",
+        "【操作提示｜展开中间的检查单】\n\n拿到文档，咱们又让主 Agent 抽查了两件事。比如，文档说有测试，得接着问一句，测了什么？拿年龄来说，脚本查了它有没有变，没查它是不是从 20 变成了 21。",
+        "【操作提示｜展开右边的旧图】\n\n另外我们验证了一下，当前我们的需求是否和过往工作有重合。跟第四章的规范一对，咱们就知道了，原来的要求已经做到了。这次只需要说清楚怎么加提示。",
+        "【操作提示｜展开底部的问题，留在这一页结束本节】\n\n那这句提示什么时候该出现，什么时候该消失？\n\n下一节，咱们先比一次，再把右边的 JSON 改错，看看用户会不会把旧图当成这次的结果。接着，咱们把提示的要求写清楚，再让 GSD 安排任务。"
       ],
       "teaching": [],
       "source": "index.html#p10",
-      "seconds": 90
+      "seconds": 120
     }
   ],
   "segments": [
@@ -364,7 +376,7 @@ window.lesson = {
     },
     {
       "label": "第一次上手",
-      "seconds": 360
+      "seconds": 510
     },
     {
       "label": "判断与自检",
@@ -372,7 +384,7 @@ window.lesson = {
     },
     {
       "label": "小结",
-      "seconds": 90
+      "seconds": 120
     }
   ]
 };
