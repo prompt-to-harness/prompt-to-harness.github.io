@@ -1,6 +1,6 @@
 # 第 8 课 · 知识实验指南（E）
 
-> 2026-12-13 · 本文维护机制实验的依赖、观察点与交验证据。[T2.1 教学设计](../outline/ch08-discussion.md#t2-design)和 [T2.2 案例取舍](../outline/ch08-discussion.md#t2-cases)待讲师审核。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
+> 2026-12-13 · 本文维护机制实验的依赖、观察点与交验证据。[T2.1 教学设计](../outline/ch08-02-narrative.md#t2-design)和 [T2.2 案例取舍](../outline/ch08-02-narrative.md#t2-cases)待讲师审核。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
 
 ## 接到实验任务
 
@@ -70,7 +70,7 @@ E5 用一条记录说明循环如何推进和停止。E6 复用这段循环，�
 
 ### T2.2 · 已核验的候选片段
 
-两题均用 [P0](lesson-8-agent-build.md#handoff) 的 350 版快照。E1–E5 第 2 轮使用 `productbuild` 提交 `cb611f7`，共 5 次模型调用。只采用 `e1-e5-r2`，已撤回的 `stage-1-r1` 禁用。E6 使用 `e6-r1/submitted/agent.py` 的冻结副本，四轮按 `e6-r1/audit/runtime.sha256` 核对同版代码，共 32 次模型调用、21 次工具执行。两项实验的请求和回执均已确认为 `MiniMax-M4`。记录供[讲师选材](../outline/ch08-discussion.md#t2-cases)，不能替代[产品核验](../outline/ch08-discussion.md#experiment-to-product)。
+两题均用 [P0](lesson-8-agent-build.md#handoff) 的 350 版快照。E1–E5 第 2 轮使用 `productbuild` 提交 `cb611f7`，共 5 次模型调用。只采用 `e1-e5-r2`，已撤回的 `stage-1-r1` 禁用。E6 使用 `e6-r1/submitted/agent.py` 的冻结副本，四轮按 `e6-r1/audit/runtime.sha256` 核对同版代码，共 32 次模型调用、21 次工具执行。两项实验的请求和回执均已确认为 `MiniMax-M4`。记录供[讲师选材](../outline/ch08-02-narrative.md#t2-cases)，不能替代[产品核验](../outline/ch08-02-narrative.md#experiment-to-product)。
 
 E1–E5 行号对应私有区 `e1-e5-r2/runs/live-01.jsonl`。E6 的数字是运行轮次，A、B、C 依次表示空白、部分、完整摘录。例如 3A 对应 `e6-r3/runs/live-03-A.jsonl`。下表按教学用途取材，现场结果与存档回放分开标注。
 
