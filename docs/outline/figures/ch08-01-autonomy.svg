@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 370" width="1168" height="370" role="img" aria-labelledby="p5-title p5-description" lang="zh-CN">
+  <title id="p5-title">读完这一批，下一步由谁决定？</title>
+  <desc id="p5-description">找把杯子放到桌上的任务。第七课 Workflow 在准备证据时由模型判读，程序按顺序取下一批。假设必须补查，模型可以选词，程序仍决定要再查。Agent 示例把继续读还是换词查也交给模型。三种分工都由程序检查预算、执行获准操作。</desc>
+  <style>
+    .p5 text { font: 21px "Course Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; fill: #243042 }
+    .p5 .head { font-size: 19px; fill: #535f70 }
+    .p5 .name { font-size: 25px; font-weight: 700 }
+    .p5 .note { font-size: 18px; fill: #535f70 }
+    .p5 .model { fill: #4439ad; font-weight: 700 }
+    .p5 .mid { text-anchor: middle }
+    .p5 .line { fill: none; stroke: #cecbbf; stroke-width: 1.6 }
+    .p5 .ink { fill: none; stroke: #243042; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <g class="p5">
+    <rect width="1168" height="370" fill="#f4f2eb"/>
+    <g id="p5-task">
+      <!-- 三种分工沿用同一项检索任务 -->
+      <g class="ink" transform="translate(8 4)">
+        <path d="M4 8 Q17 7 31 8 L29 24 Q28 31 18 31 Q7 32 6 24 Z M31 11 Q42 9 40 17 Q39 24 30 23 M0 36 Q23 35 44 36"/>
+      </g>
+      <text x="70" y="32" style="font-weight:700">找一条“把杯子放到桌上”的任务原文</text>
+      <path class="line" d="M518 8 V42"/>
+      <text x="550" y="32">这一批没找到，还有原文没看，预算也够</text>
+      <text class="note" x="1158" y="31" text-anchor="end">分工示意</text>
+    </g>
+    <g id="p5-columns">
+      <path class="line" d="M4 60 H1164 M4 109 H1164"/>
+      <text class="head" x="14" y="92">三种分工</text>
+      <g class="mid">
+        <text class="head" x="272" y="92">谁判断原文？</text>
+        <text class="head" x="460" y="92">要换词，谁来选？</text>
+        <text class="head" x="731" y="92">谁决定下一步？</text>
+        <text class="head" x="1053" y="92">谁来执行？</text>
+      </g>
+    </g>
+    <g id="p5-workflow">
+      <text class="name" x="14" y="148">Workflow</text>
+      <text class="note" x="14" y="176">第 7 课 · 准备证据</text>
+      <g class="mid">
+        <rect x="188" y="120" width="168" height="68" rx="6" fill="#e6e3fa"/>
+        <text class="model" x="272" y="162">模型判读</text>
+        <text x="460" y="162" style="fill:#626976">此处不换词</text>
+        <text x="731" y="162">程序按序取下一批</text>
+      </g>
+    </g>
+    <g id="p5-agent">
+      <text class="name" x="14" y="318">Agent</text>
+      <text class="note" x="14" y="346">一种设计</text>
+      <g class="mid">
+        <rect x="188" y="290" width="708" height="68" rx="6" fill="#e6e3fa"/>
+        <text class="model" x="272" y="332">模型判读</text>
+        <text class="model" x="460" y="332">模型选词</text>
+        <text class="model" x="731" y="332">模型决定接着读还是换词查</text>
+      </g>
+    </g>
+    <g id="p5-quiz">
+      <text class="name" x="14" y="233">规定补查</text>
+      <text class="note" x="14" y="261">自检 · 假设</text>
+    </g>
+    <g id="p5-solution" class="mid">
+      <rect x="188" y="205" width="374" height="68" rx="6" fill="#e6e3fa"/>
+      <text class="model" x="272" y="247">模型判读</text>
+      <text class="model" x="460" y="247">模型选词</text>
+      <text x="731" y="247">程序规定再查一次</text>
+    </g>
+    <g id="p5-ownership" stroke="#5a51d1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M356 121 L356 184 Q356 196 369 196 L551 196 Q562 196 562 207 L562 270 Q562 281 574 281 L884 281 Q896 281 896 293 L896 356"/>
+    </g>
+    <g id="p5-program">
+      <path class="ink" d="M913 124 Q929 124 929 140 L929 222 Q929 239 944 239 Q929 239 929 256 L929 338 Q929 355 913 355" style="stroke:#89919b;stroke-width:2"/>
+      <g class="mid">
+        <g class="ink" transform="translate(1036 153)">
+          <path d="M17 2 L34 9 Q34 30 17 38 Q0 30 0 9 Z M9 19 L15 25 L26 13"/>
+        </g>
+        <text class="name" x="1053" y="231">程序</text>
+        <text x="1053" y="270">检查预算</text>
+        <text x="1053" y="303">执行获准的操作</text>
+      </g>
+    </g>
+  </g>
+</svg>
