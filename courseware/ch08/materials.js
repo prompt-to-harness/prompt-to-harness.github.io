@@ -113,9 +113,15 @@
         if (!source) return;
         const row = document.createElement('article');
         const heading = document.createElement('header');
+        const open = link(source.title, url);
+        if (source.url) {
+          open.target = '_blank';
+          open.rel = 'noopener';
+        }
         heading.append(link(locator.label(scene.id,index),locator.href(scene.id,index)),
-          link(source.title,url), el('small',source.task + (source.url ? ' · 已接入' : ' · 待补')),
-          link('逐字稿','speaker.html#' + id));
+          open, el('small',source.task + (source.url ? ' · 已接入' : ' · 待补')));
+        if (scene.view === 'task' && source.url) heading.append(link('连续预演', 'materials.html?cue=' + id));
+        heading.append(link('逐字稿','speaker.html#' + id));
         if (frame.promptKey) {
           const key = frame.promptKey;
           heading.append(link(key + ' 原问', '#' + queryId(key)));

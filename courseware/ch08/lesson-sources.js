@@ -1,11 +1,17 @@
-// 原问见 queries.json。仅接入讲师指定的脱敏材料，空地址打开该步预演页。
+// 原问见 queries.json。首页跳过未配置的附加页，其余空地址打开该步预演页。
 window.lessonSources = {
   "comparison": {
-    "title": "双版产品",
-    "task": "T6 · 现场",
-    "need": "同一输入框向 Workflow 和 Agent 同时提交原问。等两边都结束，核对答复、任务编号和各自对应的 Inspect AI 运行。",
-    "url": null,
-    "planned": "demos/comparison/index.html"
+    "title": "Workflow 检索助手",
+    "task": "8.1 · 本机产品",
+    "need": "启动本机 Workflow 服务后打开空白产品页。确认输入框为空、模型调用为 0，再粘贴杯子题并发送。Agent 和课前回放地址待补。",
+    "url": ["127.0.0.1", "localhost", "[::1]"].includes(window.location?.hostname) || window.location?.protocol === "file:"
+      ? "http://127.0.0.1:8863/" : null,
+    "additionalPages": [
+      {"title": "Agent · 现场提问", "url": null},
+      {"title": "Agent · 杯子题回放", "url": null},
+      {"title": "Agent · 帧率题回放", "url": null},
+      {"title": "Agent · 同一发布者比较题回放", "url": null}
+    ]
   },
   "liveWorkflow": {
     "title": "现场 · Workflow",

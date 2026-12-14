@@ -26,8 +26,40 @@
         </div>
         <img src="cup-task.svg" alt="机器人把杯子放到桌上">
       </div>`;
-    card.querySelector('.task-actions').append(copyButton(cue.frame.promptKey), actionLink(cue, '打开检索助手 ↗'));
+    const pages = demoPages(cue.source);
+    const label = pages.length > 1 ? '打开演示页' : pages.length ? '打开 Workflow' : '预演检索助手';
+    const open = actionLink(cue, label + ' ↗');
+    open.dataset.demoSource = cue.frame.source;
+    card.querySelector('.task-actions').append(copyButton(cue.frame.promptKey), open);
   }
+
+  function demoPages(source) {
+    return source.url ? [source, ...source.additionalPages.filter(page => page.url)] : [];
+  }
+
+  // 单页用原生链接。多页只在讲师点击时打开，浏览器拦截后留出逐个打开的入口。
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-demo-source]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const pages = demoPages(window.lessonSources[link.dataset.demoSource]);
+    if (pages.length < 2) return;
+    event.preventDefault();
+    for (const [index, page] of pages.entries()) {
+      const tab = window.open('about:blank', '_blank');
+      if (!tab) {
+        const dialog = createDialog('以下演示页被浏览器拦截，请逐个打开');
+        for (const pending of pages.slice(index)) {
+          const row = document.createElement('p');
+          row.append(window.storyboard.actionLink({source: pending}, pending.title + ' ↗'));
+          dialog.append(row);
+        }
+        dialog.showModal();
+        break;
+      }
+      tab.opener = null;
+      tab.location.replace(page.url);
+    }
+  });
 
   // 每个来源可附 trace，包含 runId、version、diagram（本地路径）、alt、fields、answer、stop。
   // 一条记录一行。取材前只画图位，不预画实际调用或分歧。
@@ -106,20 +138,27 @@
     card.append(lanes);
   }
 
+  function createDialog(label) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'query-dialog';
+    dialog.setAttribute('aria-label', label);
+    dialog.innerHTML = '<form method="dialog"><b></b><button>关闭</button></form>';
+    dialog.querySelector('b').textContent = label;
+    dialog.addEventListener('keydown', e => e.stopPropagation());
+    dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    document.body.append(dialog);
+    return dialog;
+  }
+
   // 同题只显示简述，查看原问时再呈现和复制完整文本。
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-question]');
     if (!trigger) return;
     const key = trigger.dataset.question;
-    const dialog = document.createElement('dialog');
-    dialog.className = 'query-dialog';
-    dialog.setAttribute('aria-label', '检索原问');
-    dialog.innerHTML = '<form method="dialog"><b>检索原问</b><button>关闭</button></form><p></p>';
-    dialog.querySelector('p').textContent = window.lessonPrompts[key];
-    dialog.append(window.storyboard.copyButton(key));
-    dialog.addEventListener('keydown', e => e.stopPropagation());
-    dialog.addEventListener('close', () => dialog.remove(), {once: true});
-    document.body.append(dialog);
+    const dialog = createDialog('检索原问');
+    const prompt = document.createElement('p');
+    prompt.textContent = window.lessonPrompts[key];
+    dialog.append(prompt, window.storyboard.copyButton(key));
     dialog.showModal();
   });
 

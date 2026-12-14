@@ -86,5 +86,5 @@
     }
     return card;
   }
-  window.storyboard = {render, copyButton};
+  window.storyboard = {render, copyButton, actionLink};
 })();

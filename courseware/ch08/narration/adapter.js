@@ -23,7 +23,7 @@
     title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '点击页码查看对应画面。8.1 录制时从双版产品切到 Inspect AI，在日志上讲完三组对照后直接回分工归纳页。预演时用材料页的「下一站」连续切换。其余各节按操作提示返回原步骤。',
+      status: '点击页码查看对应画面。8.1 首页直达 Workflow，在产品侧栏查看本次运行。Agent 和课前记录可从素材清单的「连续预演」进入，点「下一站」切换，最后回到分工归纳页。其余各节按操作提示返回原步骤。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),
