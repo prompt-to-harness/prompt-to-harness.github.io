@@ -53,6 +53,7 @@
       image.src = frame.diagram;
       image.alt = frame.alt;
       card.append(image);
+      if (cue.prompt) card.append(copyButton(frame.promptKey));
       return card;
     }
     if (scene.layout === 'agent-intro') {

@@ -2,7 +2,7 @@
 
 # 8.1 备课讲述 · 从 Workflow 到 Agent，模型可以根据反馈选择下一步
 
-> 2026-12-14 · 七段讲述、演示顺序和三道题的分工已确认。[手绘版课件](../../courseware/ch08/index.html?mode=slides#p01)与[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)已完成[逐页截图复查](../reviews/ch08/2026-12-14-8.1-codex-2.md)。换题和重跑页仍用旧题，产品与日志只有预演入口。尚未用真实材料试录或试讲，正式范围见[内部大纲](course-outline-internal.md#ch08)。
+> 2026-12-14 · 七段讲述、演示顺序和三道题的分工已确认。[手绘版课件](../../courseware/ch08/index.html?mode=slides#p01)与[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)已完成[逐页截图复查](../reviews/ch08/2026-12-14-8.1-codex-2.md)。换题页已按 Q1、Q2 排列，重跑页已接入 Q3，产品与日志只有预演入口。尚未用真实材料试录或试讲，正式范围见[内部大纲](course-outline-internal.md#ch08)。
 
 [第 8 课备课入口](ch08-discussion.md#teaching) · [教学设计](#design) · [完整讲述](#walkthrough) · [录制分镜](#ch08-81-ppt) · [PPT 独立阅读设计](#reading-order) · [讲师备查](#teaching-notes)
 
@@ -49,7 +49,7 @@
 
 ### 第一段｜PPT · 从第 7 课的检索助手开始
 
-**画面与操作。** PPT 显示“找一个包含‘把杯子放到桌上’这项任务的机器人数据集”。讲师点击「复制 Prompt」，把 [Q1 · 杯子题原问](../../courseware/ch08/lesson-sources.js#L3)带到双版产品页。开场只点明要找的动作，完整原问在提交时核对。
+**画面与操作。** PPT 显示“找一个包含‘把杯子放到桌上’这项任务的机器人数据集”。讲师点击「复制 Prompt」，把 [Q1 · 杯子题原问](../../courseware/ch08/materials.html#query-Q1)带到双版产品页。开场只点明要找的动作，完整原问在提交时核对。
 
 **讲述。** 上节课做的 Workflow 已经能读任务原文，判断描述的动作符不符合要求。今天用 Agent 再做一个检索助手。两个助手查同一份数据，我们跟着这道题看看，读完一批原文以后，下一步由谁决定？
 
@@ -144,7 +144,7 @@
 
 **PPT 开场 → 双版产品 HTML → Inspect AI → PPT 归纳与转场。** 讲师从发出提问到看完同题重跑，始终在产品页和日志上讲。换一次观察对象才算一个讲解停点，在同一个窗口可以连续讲好几步。产品页的等待时间、日志的展开与切换都按实际运行安排，不用 PPT 页数估算。
 
-**无材料预演。** 打开[演示首步](../../courseware/ch08/index.html?mode=slides#p01)，复制 Q1，点「打开检索助手」。在预演页用「下一站」依次切换两版现场记录、课前两题和三次独立重跑，最后点「返回 PPT · 分工归纳」。每站可展开对应口播。现有预演页的题目尚待[同步](#materials-check)，产品提交、实际答复、轨迹和 Inspect AI 定位仍待实测。
+**无材料预演。** 打开[演示首步](../../courseware/ch08/index.html?mode=slides#p01)，复制 Q1，点「打开检索助手」。在预演页用「下一站」依次切换两版现场记录、课前两题和三次独立重跑，最后点「返回 PPT · 分工归纳」。每站可展开对应口播。原问可在[素材清单](../../courseware/ch08/materials.html#queries)查看和复制，产品提交、实际答复、轨迹和 Inspect AI 定位仍待实测。
 
 ### 开场 PPT 把同一条提问带到产品中
 
@@ -204,7 +204,7 @@
 
 **[第 8 课所有 PPT 标题一律用陈述句](ch08-discussion.md#slide-titles)。** 每页用醒目的大标题讲清一个主要判断。每步最好只增加一个信息点，同一画面需要同时理解的内容最多三项。提问放在口述或自检题干里。
 
-[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)保留各组完整对照。当前演示模式共 10 页 21 步，链接打开各页首步。表中 p02、p02a 按新题列出设计目标，链接仍指向旧预演。录制时在产品与日志中完成三组观察，不再重讲对应的阅读页。
+[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)保留各组完整对照。当前演示模式共 10 页 21 步，链接打开各页首步。p02、p02a 可按行查看原问，实际路径待取材。录制时在产品与日志中完成三组观察，不再重讲对应的阅读页。
 
 | 页面入口 | PPT 大标题 | 本页的揭示顺序 | 录制时 |
 | --- | --- | --- | --- |
@@ -256,12 +256,12 @@
 
 **课前预跑。** [T6 同条件对照](ch08-discussion.md#t6)每题每版只运行一次。同题波动需要讲师另行指定相同条件下的多次独立运行，不能把两版各跑一次当成同一版重跑。缺少材料时按[占位约定](ch08-discussion.md#material-slots)处理。
 
-**原问和素材入口。** 在[演示源](../../courseware/ch08/lesson-sources.js)中，`comparison` 对应双版产品，`liveWorkflow` 和 `liveAgent` 对应 Q1 的两份现场记录。按[素材清单](../../courseware/ch08/materials.html#section-8.1)逐条核对。课前记录和现场记录分别登记。
+**原问和素材入口。** 从[原问表](../../courseware/ch08/queries.json)维护固定文本，在[素材清单](../../courseware/ch08/materials.html#queries)按题号查看、复制或跳回引用的画面。在[演示源](../../courseware/ch08/lesson-sources.js)中，`comparison` 对应双版产品，`liveWorkflow` 和 `liveAgent` 对应 Q1 的两份现场记录。按[素材清单](../../courseware/ch08/materials.html#section-8.1)逐条核对。课前记录和现场记录分别登记。
 
-| 录制位置 | 要准备的记录 | 现有预演入口和待同步项 |
+| 录制位置 | 要准备的记录 | 预演入口与取材核对 |
 | --- | --- | --- |
-| p02 换题 | 一份 Q1、一份 Q2 | `inspectCup` 保留杯子题，`inspectCount` 仍为统计题。统计题退出主线，换成 Q2 并对齐两题顺序 |
-| p02a 重跑 | 同一版 Agent 多次独立运行 Q3 | `inspectRepeat`、`inspectRepeat2`、`inspectRepeat3` 仍指杯子题。同步原问、行标题、逐字稿和取材说明 |
+| p02 换题 | 一份 Q1、一份 Q2 | `inspectCup` 核对动作原文，`inspectFps` 核对第三条的 ID 与帧率。统计题退出主线 |
+| p02a 重跑 | 同一版 Agent 多次独立运行 Q3 | `inspectRepeat`、`inspectRepeat2`、`inspectRepeat3` 共用 Q3。分别核对运行编号、相同起点和实际路径 |
 
 两节复用原问。8.1 取产品记录，8.2 取最小实验的记录。讲师指定材料后，在各来源填写脱敏地址与 `trace`，录前复核字段、流程图、口播及从真实 Inspect AI 返场的操作。
 

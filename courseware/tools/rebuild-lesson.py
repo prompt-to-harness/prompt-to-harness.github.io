@@ -3,7 +3,7 @@
 
 口播的唯一来源是各节目录下的 script.json（按页面 id 存每页的口播数组）：
 - 有 tools/build-lesson.py 的节：重跑构建脚本，它自己读 script.json。
-- 手写 lesson.js 的节（第 0 章与第 1 章）：把 script.json 合并进 lesson.js。
+- 手写 lesson.js 的节：合并 script.json 和可选的 queries.json，核对画面引用的原问。
 
 用法：rebuild-lesson.py [节目录 ...]；不带参数时处理全部。--check 只核对不写文件，不一致就退出 1。
 """
@@ -22,6 +22,36 @@ def load(path):
     return json.loads(path.read_text().removeprefix(PREFIX).strip().removesuffix(';'))
 
 
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'queries.json 重复键 {key}')
+        result[key] = value
+    return result
+
+
+def merge_queries(lesson, path):
+    """只为使用原问表的手写课件合并数据，保留离线打开的能力。"""
+    if not path.exists() and 'queries' not in lesson:
+        return
+    queries = json.loads(path.read_text(), object_pairs_hook=unique_keys)
+    if not isinstance(queries, dict) or not queries:
+        raise ValueError('queries.json 应按题号登记原问')
+    for key, query in queries.items():
+        if not key.strip() or not isinstance(query, dict) or not all(
+            isinstance(query.get(field), str) and query[field].strip() for field in ('title', 'text')
+        ):
+            raise ValueError(f'queries.json 的 {key!r} 需要题号、title 和 text')
+    for scene in lesson['scenes']:
+        for step, frame in enumerate(scene.get('frames', []), 1):
+            if 'promptKey' in frame:
+                key = frame['promptKey']
+                if not isinstance(key, str) or key not in queries:
+                    raise ValueError(f"{scene['id']} 第 {step} 步的 promptKey {key!r} 未在 queries.json 登记")
+    lesson['queries'] = queries
+
+
 def merged_text(lesson_dir):
     """lesson.js 合并 script.json 之后的文本；id 对不上就抛 ValueError。"""
     lesson = load(lesson_dir / 'lesson.js')
@@ -31,6 +61,7 @@ def merged_text(lesson_dir):
         raise ValueError(f'script.json 与 lesson.js 的页面 id 不一致：多 {sorted(set(scripts) - set(ids))}，少 {sorted(set(ids) - set(scripts))}')
     for scene in lesson['scenes']:  # 口播段数与 steps 的对应由 check-progressive.py 与 lessonkit 检查
         scene['script'] = scripts[scene['id']]
+    merge_queries(lesson, lesson_dir / 'queries.json')
     return PREFIX + json.dumps(lesson, ensure_ascii=False, indent=2) + ';\n'
 
 
@@ -72,7 +103,7 @@ def main():
             print(f'{lesson_dir.relative_to(REPO)}: {error}', file=sys.stderr)
             return 1
     for lesson_dir in stale:
-        print(f'{(lesson_dir / "lesson.js").relative_to(REPO)} 与 script.json 不一致：运行 rebuild-lesson.py {lesson_dir.relative_to(REPO)}', file=sys.stderr)
+        print(f'{(lesson_dir / "lesson.js").relative_to(REPO)} 与源文件不一致，请核对 script.json 和可选的 queries.json，运行 rebuild-lesson.py {lesson_dir.relative_to(REPO)}', file=sys.stderr)
     return 1 if stale else 0
 
 

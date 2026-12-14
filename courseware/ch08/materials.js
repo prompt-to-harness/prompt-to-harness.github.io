@@ -15,6 +15,17 @@
     return a;
   }
   const entries = scenes.flatMap(scene => scene.cues.map((cue, step) => ({scene, cue, step})));
+  const {queries} = window.lesson;
+  const {copyButton} = window.storyboard;
+  const queryId = key => 'query-' + key;
+  document.querySelector('nav').append(link('原问与复制', 'materials.html#queries'));
+
+  function promptDetails(cue) {
+    const key = cue.frame.promptKey;
+    const details = el('details');
+    details.append(el('summary', '查看原问 · ' + key), el('p', cue.prompt), copyButton(key));
+    return details;
+  }
   const route = entries.filter(({scene, cue}) => scene.layout === 'agent-intro' && cue.source);
   const current = entries.find(({cue}) => cue.id === params.get('cue') && cue.source);
   if (current) {
@@ -39,13 +50,14 @@
       renderStation(route.indexOf(current), origin.cue.id);
     } else {
       main.append(el('h1', '待补 · ' + source.title), el('p', source.need));
+      if (current.cue.prompt) main.append(promptDetails(current.cue));
     }
     return;
   }
 
   function renderStation(index, from) {
     const {cue, scene} = route[index];
-    const {source, action, prompt, paragraphs} = cue;
+    const {source, action, paragraphs} = cue;
     const previous = route[index - 1], next = route[index + 1];
     function stationLink(label, target) {
       const query = new URLSearchParams(params);
@@ -87,7 +99,7 @@
     if (params.get('record') === '1') resume.searchParams.set('record', '1');
     controls.append(next ? stationLink('下一站 · ' + next.cue.source.title, next)
       : link('返回 PPT · 分工归纳', resume));
-    main.append(controls, fold('查看原问', [prompt]), fold('本步口播', paragraphs, cue.frame.stops));
+    main.append(controls, promptDetails(cue), fold('本步口播', paragraphs, cue.frame.stops));
   }
 
   main.append(el('h1','第 8 课 · 素材清单'),
@@ -97,16 +109,39 @@
     title.id = 'section-' + label.split(' ')[0];
     main.append(title);
     for (const scene of pages) {
-      scene.cues.forEach(({source, url, id}, index) => {
+      scene.cues.forEach(({source, url, id, frame}, index) => {
         if (!source) return;
         const row = document.createElement('article');
         const heading = document.createElement('header');
         heading.append(link(locator.label(scene.id,index),locator.href(scene.id,index)),
           link(source.title,url), el('small',source.task + (source.url ? ' · 已接入' : ' · 待补')),
           link('逐字稿','speaker.html#' + id));
+        if (frame.promptKey) {
+          const key = frame.promptKey;
+          heading.append(link(key + ' 原问', '#' + queryId(key)));
+        }
         row.append(heading,el('p',source.need));
         main.append(row);
       });
     }
+  }
+
+  const heading = el('h2', '原问与复制');
+  heading.id = 'queries';
+  main.append(heading);
+  for (const [key, query] of Object.entries(queries)) {
+    const row = el('article');
+    row.className = 'query';
+    row.id = queryId(key);
+    const header = el('header');
+    header.append(el('strong', key + ' · ' + query.title), copyButton(key));
+    const pages = el('footer');
+    // 同一页多次引用时，只列出首次出现这道题的步骤。
+    for (const scene of scenes) {
+      const step = scene.cues.findIndex(cue => cue.frame.promptKey === key);
+      if (step >= 0) pages.append(link(locator.label(scene.id, step), locator.href(scene.id, step)));
+    }
+    row.append(header, el('p', query.text), pages);
+    main.append(row);
   }
 })();

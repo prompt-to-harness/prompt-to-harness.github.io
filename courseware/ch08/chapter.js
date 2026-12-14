@@ -1,6 +1,10 @@
 // PPT 和逐字稿共用同一页、同一步。操作提示来自 script.json，重建后随 lesson.js 加载。
 (() => {
   const lesson = window.lesson;
+  // queries.json 随课件重建，离线演示也能直接读取原问。
+  window.lessonPrompts = Object.fromEntries(
+    Object.entries(lesson.queries).map(([key, query]) => [key, query.text])
+  );
   const sections = new Map();
   for (const scene of lesson.scenes) {
     if (!sections.has(scene.segment)) sections.set(scene.segment, []);

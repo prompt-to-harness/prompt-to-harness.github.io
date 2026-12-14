@@ -2,7 +2,7 @@
 
 # 8.2 什么是 Agent · 谁决定下一步，依据是什么？
 
-> 2026-12-14 · 讲师已确认开场循环图、终端三段讲述和回图收束。重点是 E3 程序拿到记录、E4 模型收到反馈的两个时刻。播放器已接入开场图，转场口播和后续预演页待同步。Q2 已有实跑依据，Q3 待补实验，录制材料待讲师指定。尚未试讲。
+> 2026-12-14 · 讲师已确认开场循环图、终端三段讲述和回图收束。重点是 E3 程序拿到记录、E4 模型收到反馈的两个时刻。开场图最后一步已接入 Q2 复制和转入 E2 的口播，后续页面仍为预演稿。Q2 已有实跑依据，Q3 待补实验，录制材料待讲师指定。尚未试讲。
 
 [第 8 课备课入口](ch08-discussion.md#teaching) · [教学设计](#t2-design) · [完整讲述](#t2-cases) · [录制分镜](#recording-proposal) · [PPT 独立阅读设计](#reading-order) · [讲师备查](#teaching-notes)
 
@@ -151,9 +151,9 @@
 
 #### 从循环图切到终端
 
-**操作。** 在完整图上依次指向“工具返回记录”和“程序更新上下文”。保留第三步，切到终端。
+**操作。** 在完整图上依次指向“工具返回记录”和“程序更新上下文”。点「复制 Prompt」取得 [Q2](../../courseware/ch08/materials.html#query-Q2)，保留第三步，切到终端。按[录制条件](#terminal-proposal)从 E2 入镜。
 
-> 图上这两步挨得很近。我们让程序查到数据就停下来，先不把结果交给模型。看看中间还差哪一步。
+> 图上这两步离得很近。我们让程序查到数据就停下来，先不把结果交给模型。看看中间还差哪一步。
 
 <a id="e2"></a>
 
@@ -163,7 +163,7 @@
 
 **Q2 · 查询帧率。** 指一下[上节的原问](ch08-01-narrative.md#compare-runs)，把注意力留在第三条。帧率（fps）指每秒多少帧。
 
-> 请查这份本地快照，数据集 ID 含有 "aloha" 的记录按 ID 升序取前 3 条，列出它们的 ID 和帧率。如果无法访问快照，请直接说明。
+E1–E5 共用[同一条 Q2](../../courseware/ch08/materials.html#query-Q2)，E2–E4 连续核对同一次工具往返。
 
 #### 停点一 · 模型提出查询，程序还没有查库
 
@@ -256,7 +256,7 @@ for turn in range(1, max_turns + 1):
 
 **Q3 · 比较帧率。** 沿用[上一节的比较任务](ch08-01-narrative.md#compare-runs)。留在终端，切到最小实验的两次课前回放。两次都运行刚才读过的循环，各自从完整原问开始，没有带入 Q2 的五行结果。
 
-> 请查这份本地快照，数据集 ID 含有 "aloha" 的记录按 ID 升序取前 3 条，列出它们的 ID 和帧率。再找出第 3 条所属发布者名下按完整 ID 升序排列的首条记录，列出它的 ID 和帧率，算出它和第 3 条的帧率相差多少 fps。发布者取 ID 中第一个斜杠前的部分。如果证据不足，请说明。
+[完整的 Q3 原问](../../courseware/ch08/materials.html#query-Q3)保留 Q2 的筛选和排序条件，增加发布者范围、首条记录与帧率差的要求。
 
 **先确定怎样才算查完。** Q2 先筛出 ID 含 `aloha` 的记录，再按完整 ID 升序取第三条。斜杠前的 `lerobot` 是发布者。Q3 新增的那条记录要在这个发布者的全部数据集里排序。即使已经拿到前三条，也不能从中直接认定该发布者名下的首条。先核对两条 ID 和帧率，再判断能不能算出差值。
 
@@ -340,9 +340,17 @@ for turn in range(1, max_turns + 1):
 
 - **已有环境与数据。** 使用 `productbuild` 分支的 `products/lerobot-experiments/minimal-agent/`，准备 Python 3.9 或更高版本及含 350 个数据集的只读 `lerobot.db`。`DB` 指向快照。`LLM_BASE_URL` 指向模型服务，`LLM_API_KEY` 用于鉴权，`LLM_MODEL` 设为 `MiniMax-M4`。地址和密钥交给 `post()` 处理，课堂不展示密钥。调用前后核对模型名。
 - **已有实跑记录。** Q2 取 E1–E5 第 2 轮，代码版本 `cb611f7`，正文行号对应 `e1-e5-r2/runs/live-01.jsonl`。旧题用支持 `--loop-only` 的 E6 冻结版，沿用 E5 的循环。轮次、组别与原件见[实验交接记录](../agents/lesson-8-experiments.md#experiments)。代码按步骤摘录，省略的日志和校验以 `agent.py` 为准，完整运行用脚本。
-- **分步运行。** 在实验目录把 [Q2 原问](#q2) 存入 `QUESTION`，运行 `python3 -B agent.py --db "$DB" "$QUESTION"`，保留手动停点。按实验说明把每次新日志单独存入私有目录。第 2–3 行的 E1 单次调用和第 11–17 行的 E5 自动重跑只供备查。
+- **取得原问。** 可从[素材清单](../../courseware/ch08/materials.html#queries)按题号复制。若用终端取值，在课件工作树根目录设 `QUERIES="$PWD/courseware/ch08/queries.json"`，再用同一终端切到实验目录。分开交接时由备课方提供题号、原问和源版本。
+  - 有 `jq` 时，取 Q2 用 `QUESTION=$(jq -er '.Q2.text' "$QUERIES")`，取 Q3 用 `QUESTION=$(jq -er '.Q3.text' "$QUERIES")`。
+  - 也可直接用 Python 取值，换题时把末尾的 `Q2` 改成 `Q3`。运行前用 `printf '%s\n' "$QUESTION"` 核对实际输入。
+
+    ```sh
+    QUESTION=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))[sys.argv[2]]["text"])' "$QUERIES" Q2)
+    ```
+
+- **分步运行。** 确认 `QUESTION` 为 [Q2 原问](#q2)，运行 `python3 -B agent.py --db "$DB" "$QUESTION"`，保留手动停点。按实验说明把每次新日志单独存入私有目录。第 2–3 行的 E1 单次调用和第 11–17 行的 E5 自动重跑只供备查。
 - **分步停点。** 若 E2 没有工具请求，脚本跳过 E3、E4。若 E4 又提出请求，手动段记为 `next_call_pending`。按实际输出说明。录制在进入 E5 的提示处改看代码，手动退出时的 `operator_stop` 只表示讲师结束了演示。
-- **Q3 待补跑。** 在实验目录把 [Q3 完整原问](#q3) 存入 `QUESTION`，用 `python3 -B agent.py --loop-only --db "$DB" "$QUESTION"` 独立重复运行。记录每次的输入、模型请求、实际执行、回传和停止原因。不要沿用旧题的摘录、运行编号或结论。
+- **Q3 待补跑。** 将 `QUESTION` 换成 [Q3 完整原问](#q3)，用 `python3 -B agent.py --loop-only --db "$DB" "$QUESTION"` 独立重复运行。记录每次的输入、模型请求、实际执行、回传和停止原因。不要沿用旧题的摘录、运行编号或结论。
 
 <a id="data-check"></a>
 
@@ -352,7 +360,7 @@ for turn in range(1, max_turns + 1):
 
 **Q3 的查库依据。** 第三条是 `lerobot/aloha_mobile_cabinet`（50 fps），独立按发布者精确核对，首条是 `lerobot/FineART`（30 fps），相差 20 fps。查 `lerobot` 时前五条的发布者都不符合。数据上有补查的理由，模型会怎样查仍需实跑。只有新记录支持同一决策点的对照，才能在课上用 Q3 说明相同反馈下的选择分歧。旧题和新题不能共用运行记录。
 
-**待同步的复制入口。** [演示源](../../courseware/ch08/lesson-sources.js)里的 `simple`、`follow` 仍用 ID 含 `cup` 的预演题。核对 [8.1 的产品记录](ch08-01-narrative.md#materials-check)和本节的实验时，两处都以同一份 Q2、Q3 原问为准。课件接入时，原问弹窗、PPT 复制、逐字稿和素材页共用题目源。历史输入按各自的运行记录保留。
+**复核原问。** [8.1 的产品记录](ch08-01-narrative.md#materials-check)和本节的最小实验共用[同一份原问表](../../courseware/ch08/queries.json)，各自核对实际输入、版本和运行编号。PPT、原问弹窗、逐字稿、素材页和终端的取值应逐字一致。历史输入按各自的运行记录保留。
 
 <a id="e6-archive"></a>
 
