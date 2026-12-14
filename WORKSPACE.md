@@ -53,5 +53,5 @@ git status --short
 - 起始材料只在 course-starter 维护；课程仓库保留环境页预览副本，更新时原样同步。
 - 第 1–3 章连续使用学员自己的仓库。起点不提供 React 应用，1.5 才按确认的 Prompt 创建。
 - `PROJECT_BRIEF.md`、`PLACEHOLDER_CONTENT.md` 和 `docs/setup/TOOLCHAIN.md` 在 course-starter；证据文件由学员按课件创建。
-- 后续 JSON Crack 和 dependency-cruiser 仍按内部大纲指定版本放入独立项目目录；不受本次起点调整影响。
+- 学员练习时，JSON Crack 按固定上游版本单独检出，机器人数据集检索助手按课程提供的需求和数据版本另建项目。第 8 课备课开发遵守[独立工作树约定](docs/agents/lesson-8-agent-build.md)。
 - 旧 `projects/personal-homepage/` 的初始化记录属于历史本地副本，不会自动迁移或覆盖。新练习请使用新的目录与已确认的课程起点。

@@ -1,6 +1,6 @@
 # 第 8 课 · 知识实验指南（E）
 
-> 2026-12-14 · 本文维护机制实验的依赖、观察点与交验证据。[8.2 讲述顺序](../outline/ch08-02-narrative.md#route)已确认，[录制案例](../outline/ch08-02-narrative.md#t2-cases)待讲师指定。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
+> 2026-12-14 · 本文维护机制实验的依赖、观察点与交验证据。按[8.2 讲述顺序](../outline/ch08-02-narrative.md#route)取材，[录制案例](../outline/ch08-02-narrative.md#t2-cases)由讲师指定。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
 
 ## 接到实验任务
 
@@ -33,7 +33,7 @@ E2–E4 保持同一次调用的关联。若模型没有请求工具，如实记
 
 E5 用一条记录说明循环如何推进和停止。E6 复用这段循环，单独编号，每次都从新对话开始。
 
-**当前教学任务 · [Q3 比较帧率](../outline/ch08-02-narrative.md#q3)，待补跑。** 使用 `--loop-only`，固定完整原问、起始信息、快照、工具、模型配置和预算，多次独立运行。不要带入 Q2 的结果。沿各自的记录核对同一发布者名下的首条记录和帧率差，找出首次差异或一致到哪里。只有决策前输入可比时，才讨论相同反馈下的不同选择。
+**当前教学任务 · [Q3 比较帧率](../outline/ch08-02-narrative.md#q3)。** 使用 `--loop-only`，固定完整原问、起始信息、快照、工具、模型配置和预算，多次独立运行。不要带入 Q2 的结果。沿各自的记录核对同一发布者名下的首条记录和帧率差，找出首次差异或一致到哪里。只有决策前输入可比时，才讨论相同反馈下的不同选择。
 
 **[旧题实验](../outline/ch08-02-narrative.md#e6-archive) · 改变起始证据。** 以下三步保留原有对照设计，摘录组和历史结论仅适用于旧题。
 
@@ -94,7 +94,7 @@ E5 用一条记录说明循环如何推进和停止。E6 复用这段循环，�
 
 ### T2.2 · 已核验的候选片段
 
-**按[8.2 终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)取材。** Q2 只展示 E2–E4 的连续往返。E1 单次调用和 E5 自动重跑保留给讲师查证。讲完 E5 的循环代码，接 [Q3](../outline/ch08-02-narrative.md#q3) 的两份自动运行记录。Q3 待补实验，下表已核验的 E6 片段均属[旧题](../outline/ch08-02-narrative.md#e6-archive)，不能代替 Q3。
+**按[8.2 终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)取材。** Q2 只展示 E2–E4 的连续往返。E1 单次调用和 E5 自动重跑保留给讲师查证。讲完 E5 的循环代码，接 [Q3](../outline/ch08-02-narrative.md#q3) 的两份自动运行记录。Q3 还缺实跑记录。下表已核验的 E6 片段均属[旧题](../outline/ch08-02-narrative.md#e6-archive)，不能代替 Q3。
 
 两题均用 [P0](lesson-8-agent-build.md#handoff) 的 350 版快照。E1–E5 第 2 轮使用 `productbuild` 提交 `cb611f7`，共 5 次模型调用。只采用 `e1-e5-r2`，已撤回的 `stage-1-r1` 禁用。E6 使用 `e6-r1/submitted/agent.py` 的冻结副本，四轮按 `e6-r1/audit/runtime.sha256` 核对同版代码，共 32 次模型调用、21 次工具执行。两项实验的请求和回执均已确认为 `MiniMax-M4`。记录供[讲师选材](../outline/ch08-02-narrative.md#t2-cases)，不能替代[产品核验](../outline/ch08-02-narrative.md#experiment-to-product)。
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-115 -21 640 360" fill="none" stroke="#243042" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>机器人把杯子放到桌上</title>
+  <rect x="-115" y="-21" width="640" height="360" stroke="none" fill="#f6f5fe"/>
+  <!-- 桌面、杯底的落点 -->
+  <path d="M22 259 Q178 256 389 259 L389 275 22 275Z" fill="#e5dcc6"/>
+  <path d="M43 276v23m18-23v23m289-23v23m18-23v23"/>
+  <ellipse cx="290" cy="247" rx="59" ry="8" stroke="none" fill="#dcd7ce"/>
+  <!-- 底座与两个关节 -->
+  <path d="M57 236 75 142 104 135 131 237" fill="#fffdf7"/>
+  <path d="M43 255 48 235 138 234 145 256Z" fill="#d7d4ce"/>
+  <path d="M82 115 169 26Q192 6 213 24L293 86 274 110 191 56 109 147Z" fill="#fffdf7"/>
+  <path d="m113 107 47-48m56 0 44 31M80 212l7-38" stroke="#989a9e" stroke-width="3"/>
+  <circle cx="94" cy="134" r="31" fill="#edeBfb"/><circle cx="94" cy="134" r="10" fill="#aba6e9"/>
+  <circle cx="190" cy="42" r="23" fill="#edebfb"/><circle cx="190" cy="42" r="7"/>
+  <path d="M274 89h28v41h-28z" fill="#edebfb"/>
+  <!-- 夹具、杯子与动作方向 -->
+  <path d="M239 129h98v15h-98z" fill="#d7d4ce"/>
+  <path d="M244 145 230 163 232 186 247 193M331 145 347 161 346 186 331 193" stroke-width="7"/>
+  <path d="M330 187q31-12 26 11-4 18-31 17" stroke="#0b6b5f" stroke-width="7"/>
+  <path d="M248 170 Q247 178 255 220 Q260 234 287 234 Q320 234 323 220 L330 170" fill="#a7dfd3"/>
+  <ellipse cx="289" cy="170" rx="41" ry="8.5" fill="#fffdf7"/>
+  <path d="M263 191 266 211" stroke="#fffdf7" stroke-width="6"/>
+  <path d="M195 156Q192 183 195 218m-15-17 15 18 14-19" stroke-width="6" stroke="#0b6b5f"/>
+</svg>

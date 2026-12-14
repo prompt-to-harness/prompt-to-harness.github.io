@@ -1,0 +1,4 @@
+# 试行无 skill 备课，保留已安装的技能和插件。
+[skills]
+include_instructions = false
+bundled.enabled = false

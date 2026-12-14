@@ -9,7 +9,7 @@
 | 问题 | 候选答案 | 依据 | 需要讲师确认的点 |
 | --- | --- | --- | --- |
 | 用什么操作系统？ | Windows、macOS、Linux 都可以。视频主要在一种系统上演示，其他系统的安装差异放在配套说明里 | 内部大纲 1.3“录制前必须核验”：三种系统各完成一次安装与首次闭环，正文只演示一种主平台 | 三平台核验是否已完成；主演示平台是哪一个 |
-| 用什么编程语言？ | 三个项目都是 JavaScript / TypeScript：个人主页用 React + TypeScript + Vite，JSON Crack 和 dependency-cruiser 也是 TypeScript 项目。课程重点是和 AI 协作的方法，不教语言本身 | 平台大纲“项目载体”和“基础要求” | JSON Crack 的技术栈表述是否要更具体 |
+| 用什么编程语言？ | 个人主页和 JSON Crack 主要用 JavaScript / TypeScript。检索助手的 Workflow 示例用 Python 读取 SQLite 数据。课程重点是和 AI 协作的方法 | 两份大纲的项目与环境说明 | 检索助手的具体环境随交付版本核对 |
 | 只会 Python（做 AI 算法），能学吗？ | 能，但要先补 JavaScript/TypeScript 的基础语法，以及 HTML、CSS 的基本作用；不需要 React 经验。看不懂的代码，课程会示范怎样缩小范围去读 | 平台大纲“基础要求”：具备基础的 JS/TS 语法，无需 React 经验；第 0 章 p09 已写“React 与 TypeScript 可先补基础” | 这条是否会被理解为降低门槛；要不要给补基础的参考材料 |
 | 需要 GPU 吗？ | 不需要。模型在云端运行，本机只装 Codex CLI、Git、Node.js 等工具 | 1.1 p02a 口播：“不需要为这次欢迎语练习下载模型权重”；课程主用 MiniMax M3 | 模型服务账号是否需要学员自己付费、大致费用；不能在未核实前写进课件 |
 
