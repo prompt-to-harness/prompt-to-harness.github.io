@@ -89,7 +89,7 @@
   }
   // 通过现有目录跳转，保留专注演示状态，并从目标页第一步开始。
   document.addEventListener('click', event => {
-    const skip = event.target.closest('a[data-skip-to]');
+    const skip = event.target.closest('[data-skip-to]');
     if (!skip || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = document.querySelector(`#scene-nav a[href="#${skip.dataset.skipTo}"]`);
     if (link) {
@@ -101,6 +101,22 @@
   scenes.forEach((scene, index) => {
     if (!sectionStarts.has(scene.segment)) sectionStarts.set(scene.segment, index);
   });
+  const sectionLabels = [...sectionStarts.keys()];
+  function updateSectionButtons(scene, mode) {
+    const index = sectionLabels.indexOf(scene.segment);
+    for (const [direction, offset] of [['previous', -1], ['next', 1]]) {
+      const button = document.getElementById(direction + (mode === 'slides' ? '-lesson' : ''));
+      const label = sectionLabels[index + offset];
+      button.disabled = !label;
+      if (label) {
+        button.dataset.skipTo = scenes[sectionStarts.get(label)].id;
+        button.title = label;
+      } else {
+        delete button.dataset.skipTo;
+        button.removeAttribute('title');
+      }
+    }
+  }
   let position;
 
   function updateProgress({current, step, mode}) {
@@ -147,6 +163,7 @@
     updateProgress(detail);
     const {current, step, mode} = detail;
     const scene = scenes[current];
+    updateSectionButtons(scene, mode);
     const docLink = document.querySelector('.script-link');
     if (docLink) docLink.hash = scene.cues[step].id;
     const page = locator.label(scene.id, mode === 'slides' ? step : undefined);
