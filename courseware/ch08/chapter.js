@@ -14,6 +14,9 @@
       if (!match || !paragraphs.length) throw new Error(`${scene.id} 缺少操作提示或讲述大意`);
       const id = `${scene.id}-step-${step + 1}`;
       const frame = scene.frames[step];
+      if (frame.stops && frame.stops.length !== paragraphs.length) {
+        throw new Error(`${id} 的出镜位置与口播段落不一致`);
+      }
       const source = window.lessonSources[frame.source];
       if (frame.source && !source) throw new Error(`${id} 缺少材料登记 ${frame.source}`);
       const prompt = window.lessonPrompts[frame.promptKey];

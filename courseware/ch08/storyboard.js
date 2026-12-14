@@ -6,9 +6,10 @@
     if (text) node.textContent = text;
     return node;
   };
-  function actionLink(cue, text, cls = 'stage-link') {
+  function actionLink(cue, text, cls = 'stage-link', from = cue) {
     const link = el('a', cls, text);
     link.href = cue.source.url || cue.url + '&popup=1';
+    if (!cue.source.url && from !== cue) link.href += '&from=' + from.id;
     link.target = '_blank';
     link.rel = 'noopener';
     return link;
@@ -54,25 +55,25 @@
       card.append(image);
       return card;
     }
+    if (scene.layout === 'agent-intro') {
+      window.renderAgentIntro(card, scene, cue, step, {el, actionLink, copyButton, locator});
+      return card;
+    }
     const header = el('header', 'story-heading');
     if (frame.focus) header.append(el('h3', '', frame.focus));
     if (cue.prompt) header.append(copyButton(frame.promptKey));
-    if (source && scene.id !== 'p01') {
+    if (source) {
       header.append(actionLink(cue, source.title + ' ↗'));
     }
     if (scene.skipTo && step === scene.steps.length - 1) {
-      const skip = el('a', 'stage-link', scene.id === 'p03a' ? '进入 8.2 →' : '跳到本节小结 →');
+      const skip = el('a', 'stage-link', '跳到本节小结 →');
       skip.href = locator.href(scene.skipTo);
       skip.dataset.skipTo = scene.skipTo;
       header.append(skip);
     }
     card.append(header);
     if (frame.slot) {
-      if (scene.id === 'p01') {
-        card.append(actionLink(cue, source.url ? source.title + ' ↗' : frame.slot, 'material-slot'));
-      } else {
-        card.append(el('p', 'material-slot', frame.slot));
-      }
+      card.append(el('p', 'material-slot', frame.slot));
     } else {
       const facts = el('div', 'facts');
       for (const [label, value, note] of frame.rows) {
@@ -84,5 +85,5 @@
     }
     return card;
   }
-  window.storyboard = {render};
+  window.storyboard = {render, copyButton};
 })();

@@ -140,7 +140,7 @@
 
 | 小节 | 已有内容与实际入口 | 下一步 |
 | --- | --- | --- |
-| [8.1](ch08-01-narrative.md) | 七段顺序已定，已区分录制与独立阅读。[演示入口](../../courseware/ch08/index.html?mode=slides#p01) · [逐字稿](../../courseware/ch08/speaker.html#p01-step-1) · [阅读版](../../courseware/ch08/index.html?mode=scroll#p01) | 对照分镜核对实际页面。[双版产品与运行记录](../../courseware/ch08/materials.html)待讲师指定材料 |
+| [8.1](ch08-01-narrative.md) | 七段顺序已定。[演示](../../courseware/ch08/index.html?mode=slides#p01) 10 页 21 步，[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)与[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)已接入，已按讲师反馈精简标题和上屏文字，完成[手绘版逐步截图复查](../reviews/ch08/2026-12-14-8.1-codex-2.md) | 讲师审阅手绘版并指定材料。[双版产品与七份运行记录](../../courseware/ch08/materials.html#section-8.1)仍为预演入口 |
 | [8.2](ch08-02-narrative.md) | 开场总览、四段实验、回图收束的顺序已定。[开场图](../../courseware/ch08/index.html?mode=slides&step=0#p03f) 1 页 3 步，附[逐字稿](../../courseware/ch08/speaker.html#p03f-step-1)。实验讲述已有实跑依据，后续页面仍为预演稿 | 继续按[分节稿](ch08-02-narrative.md#t2-cases)制作，录制材料待讲师指定 |
 | [8.3](ch08-03-narrative.md) | 已定工具设计和上下文工程两项重点，[分节稿](ch08-03-narrative.md)有设计推演 | 结合产品设计与工具测试，核对具体接口、反馈和网页演示 |
 | [8.4](ch08-04-narrative.md) | 已定从判分追到一次决策的分析方法，[分节稿](ch08-04-narrative.md)有假设案例 | 待整批结果和真实轨迹可用后选题，判断哪些结论需独立验证 |

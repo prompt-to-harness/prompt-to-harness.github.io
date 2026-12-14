@@ -6,9 +6,14 @@
   const sectionSegments = {};
   window.lesson.segments = [];
   for (const [label, pages] of sections) {
-    sectionSegments[label] = pages.map(scene => ({
-      label: scene.topic, seconds: scene.steps.length,
-    }));
+    // 同一话题可以跨几页，只画一条进度。
+    const topics = [];
+    for (const scene of pages) {
+      const previous = topics[topics.length - 1];
+      if (previous?.label === scene.topic) previous.seconds += scene.steps.length;
+      else topics.push({label: scene.topic, seconds: scene.steps.length});
+    }
+    sectionSegments[label] = topics;
     window.lesson.segments.push({label, seconds: pages.reduce((sum, page) => sum + page.steps.length, 0)});
   }
   for (const scene of scenes) {
@@ -19,6 +24,14 @@
   }
   // 通过现有目录跳转，保留专注演示状态，并从目标页第一步开始。
   document.addEventListener('click', event => {
+    // 材料预演在新标签页连续切换，回到分工页时沿用出发时的演示模式。
+    const station = event.target.closest('.agent-intro a[href^="materials.html?"]');
+    if (station) {
+      const target = new URL(station.href);
+      if (document.body.classList.contains('recording')) target.searchParams.set('record', '1');
+      else target.searchParams.delete('record');
+      station.setAttribute('href', 'materials.html' + target.search);
+    }
     const skip = event.target.closest('[data-skip-to]');
     if (!skip || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = document.querySelector(`#scene-nav a[href="#${skip.dataset.skipTo}"]`);
@@ -87,6 +100,12 @@
   // The shared player creates its bars after emitting the first position event.
   document.addEventListener('DOMContentLoaded', () => {
     if (position) updateProgress(position);
+    const url = new URL(location.href);
+    if (url.searchParams.get('record') === '1') {
+      url.searchParams.delete('record');
+      history.replaceState(null, '', url);
+      document.querySelector('#record-toggle').click();
+    }
   }, {once: true});
   document.addEventListener('lesson-position', ({detail}) => {
     position = detail;

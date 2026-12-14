@@ -4,7 +4,7 @@
   const ppt = {section, pages: scenes};
   const locator = createPptLocator(ppt);
   function group(scene) {
-    const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url}, step) => ({
+    const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url, frame}, step) => ({
       id,
       blocks: [
         {type: 'location', text: place, ppt: {id: scene.id, step}},
@@ -13,7 +13,7 @@
           {label: source.title, url, purpose: source.url ? source.task : '待补 · ' + source.task},
         ]}] : []),
         ...(prompt ? [{type: 'prompt', label: 'Prompt', text: prompt}] : []),
-        {type: 'script', scene: scene.id, step, paragraphs},
+        {type: 'script', scene: scene.id, step, paragraphs, stops: frame.stops},
         {type: 'preview', label: '对照当前 PPT', url: locator.href(scene.id, step)},
       ],
     }));
@@ -23,7 +23,7 @@
     title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '点击页码进入对应画面。未接入的页面只标注需要补充的内容。预演时按操作提示讲解，再返回原步骤。是否展开改动与复测取决于证据。',
+      status: '点击页码查看对应画面。8.1 录制时从双版产品切到 Inspect AI，在日志上讲完三组对照后直接回分工归纳页。预演时用材料页的「下一站」连续切换。其余各节按操作提示返回原步骤。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),
@@ -38,6 +38,12 @@
       if (!block.paragraphs) return;
       const wrap = document.createElement('div');
       block.paragraphs.forEach((text, index) => {
+        if (block.stops?.[index]) {
+          const stop = document.createElement('div');
+          stop.className = 'location';
+          stop.textContent = block.stops[index];
+          wrap.append(stop);
+        }
         const paragraph = document.createElement('p');
         paragraph.className = 'narration';
         paragraph.textContent = text;

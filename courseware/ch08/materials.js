@@ -1,4 +1,4 @@
-// 演示页、逐字稿与清单读取同一份登记。未指定实际材料时只显示取材需求。
+// 演示页、逐字稿与清单读取同一份登记。8.1 的材料可按讲述顺序连续预演。
 (() => {
   const {scenes, sections, section} = window.lesson;
   const locator = createPptLocator({section, pages: scenes});
@@ -14,12 +14,15 @@
     a.href = href;
     return a;
   }
-  const page = scenes.find(scene => scene.cues.some(c => c.id === params.get('cue') && c.source));
-  if (page) {
-    const step = page.cues.findIndex(c => c.id === params.get('cue'));
-    const {source, id} = page.cues[step];
+  const entries = scenes.flatMap(scene => scene.cues.map((cue, step) => ({scene, cue, step})));
+  const route = entries.filter(({scene, cue}) => scene.layout === 'agent-intro' && cue.source);
+  const current = entries.find(({cue}) => cue.id === params.get('cue') && cue.source);
+  if (current) {
+    const {source, id} = current.cue;
+    // 对照页可能从第二步打开第一条记录。换站时保留最初的 PPT 入口。
+    const origin = route.find(({cue}) => cue.id === params.get('from')) || current;
     document.title = source.title + ' · 第 8 课';
-    const back = link('返回当前 PPT 步骤', locator.href(page.id, step));
+    const back = link('返回当前 PPT 步骤', locator.href(origin.scene.id, origin.step));
     if (params.has('popup')) {
       back.onclick = event => {
         event.preventDefault();
@@ -31,13 +34,68 @@
     const nav = document.querySelector('nav');
     nav.querySelector('a[href="speaker.html"]').href = 'speaker.html#' + id;
     nav.append(back);
-    main.append(el('h1', '待补 · ' + source.title), el('p', source.need));
+    if (route.includes(current)) {
+      nav.querySelector('a[href="materials.html"]').hash = 'section-8.1';
+      renderStation(route.indexOf(current), origin.cue.id);
+    } else {
+      main.append(el('h1', '待补 · ' + source.title), el('p', source.need));
+    }
     return;
   }
+
+  function renderStation(index, from) {
+    const {cue, scene} = route[index];
+    const {source, action, prompt, paragraphs} = cue;
+    const previous = route[index - 1], next = route[index + 1];
+    function stationLink(label, target) {
+      const query = new URLSearchParams(params);
+      query.set('cue', target.cue.id);
+      query.set('from', from);
+      return link(label, 'materials.html?' + query);
+    }
+    function instruction(label, text) {
+      const row = el('div');
+      row.className = 'instruction';
+      row.append(el('strong', label), el('p', text));
+      return row;
+    }
+    function fold(label, lines, stops) {
+      const details = el('details');
+      details.append(el('summary', label));
+      lines.forEach((line, index) => {
+        if (stops?.[index]) details.append(el('strong', stops[index]));
+        details.append(el('p', line));
+      });
+      return details;
+    }
+    main.className = 'station';
+    const heading = el('h1', source.title);
+    const agentStudy = ['questions', 'repeats'].includes(scene.view);
+    if (agentStudy) heading.prepend('Agent · ');
+    if (agentStudy || cue.frame.name === 'Agent') heading.className = 'agent';
+    main.append(el('small', `8.1 预演 · 第 ${index + 1} / ${route.length} 站　${source.task}`), heading);
+    if (source.url) {
+      const open = link('打开' + source.title + ' ↗', source.url);
+      open.target = '_blank';
+      open.rel = 'noopener';
+      main.append(open);
+    }
+    main.append(instruction('操作提示', action), instruction(source.url ? '核对材料' : '待补材料', source.need));
+    const controls = el('footer');
+    if (previous) controls.append(stationLink('← 上一站', previous));
+    const resume = new URL(locator.href(scenes.find(page => page.view === 'choice').id));
+    if (params.get('record') === '1') resume.searchParams.set('record', '1');
+    controls.append(next ? stationLink('下一站 · ' + next.cue.source.title, next)
+      : link('返回 PPT · 分工归纳', resume));
+    main.append(controls, fold('查看原问', [prompt]), fold('本步口播', paragraphs, cue.frame.stops));
+  }
+
   main.append(el('h1','第 8 课 · 素材清单'),
     el('p','按讲述顺序登记。待补项仅用于预演，实验记录由讲师明确指定后接入。'));
   for (const [label, pages] of sections) {
-    main.append(el('h2', label));
+    const title = el('h2', label);
+    title.id = 'section-' + label.split(' ')[0];
+    main.append(title);
     for (const scene of pages) {
       scene.cues.forEach(({source, url, id}, index) => {
         if (!source) return;

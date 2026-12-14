@@ -1,0 +1,105 @@
+/* 8.1 的标题和图分别占一个区域，讲师提示在逐字稿中。 */
+body.ch08[data-mode="slides"] .agent-intro h2 { top: 108px; width: 872px; font-size: 46px; text-wrap: balance; }
+body.ch08[data-mode="slides"] #p01 h2 { font: 56px/1.2 'Course Cover', var(--font-body); }
+body.ch08[data-mode="slides"] :is(#p01a, #p03c) h2 { font-size: 42px; }
+body.ch08[data-mode="slides"] .agent-intro .scene-content { top: 262px; height: 370px; }
+body[data-mode="scroll"] .agent-intro .increment { display: none; }
+.agent-intro .story-frame { color: var(--ink); font-size: 23px; }
+.agent-intro .intro-ink {
+  stroke: var(--ink); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.agent-intro .pen-fine { stroke-width: 1.35; }
+.agent-intro .pen-stroke { fill: var(--cm); opacity: .65; }
+.agent-intro .pen-stroke[data-role="ctx"] { fill: #eec359; }
+.agent-intro .intro-icon { display: block; width: 100%; }
+.agent-intro .intro-icon text { font: 60px var(--p-title); fill: var(--agent); }
+
+/* 开场原话和跳转入口 */
+.cup-task { display: grid; grid-template-columns: 1.61fr 1fr; gap: 20px; align-items: center; }
+.cup-task img { width: 100%; max-width: 440px; }
+.task-actions { display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; padding-left: 90px; }
+.agent-intro .stage-copy, .agent-intro .stage-link, .trace-link, .trace-query {
+  background: none; border: 0; border-radius: 0; color: var(--ink); font: 27px/1.4 var(--p-title);
+  cursor: pointer; text-decoration: none; position: relative; display: inline-block; padding: 4px 2px;
+}
+.agent-intro .stage-link, .trace-link { color: var(--teal); }
+.agent-intro :is(.stage-copy, .stage-link, .trace-link, .trace-query)::after {
+  content: ""; position: absolute; bottom: -6px; left: 0; right: 0; height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 34%, 30% 10%, 65% 0, 100% 16%, 98% 35%, 67% 26%, 25% 47%, 3% 63%, 9% 31%, 85% 61%, 88% 78%, 46% 57%, 12% 62%);
+}
+.agent-intro :is(.stage-copy, .stage-link, .trace-link, .trace-query):is(:hover, :focus-visible) {
+  background: #fff0bc; color: var(--ink);
+}
+.query-dialog .stage-copy { border-color: var(--ink); color: var(--ink); font-size: 21px; padding: 12px 24px; }
+.handoff { position: relative; }
+.handoff .stage-link { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
+
+/* 一条记录一张展开的纸。每次只加入一行，前面的位置不变。 */
+.trace-lanes {
+  --identity: 187px; display: grid; height: 364px; grid-template-rows: 42px repeat(var(--runs), 1fr);
+}
+.trace-lanes.questions { --identity: 286px; }
+.trace-lanes.repeats { --identity: 103px; }
+.trace-header, .trace-lane { display: grid; grid-template-columns: 88px var(--identity) 1fr 170px; align-items: center; gap: 16px; }
+.trace-header { font: 26px/1.3 var(--p-title); color: var(--muted); }
+.trace-header span { text-align: center; }
+.trace-header span:first-child { grid-column: 1 / 3; text-align: left; padding-left: 4px; }
+.repeats .trace-header span:first-child { font-size: 23px; }
+.trace-header small { margin-left: 12px; font-size: 20px; color: var(--ctx); }
+.trace-identity, .trace-result { display: grid; gap: 10px; font-size: 18px; color: var(--muted); }
+.trace-heading { display: flex; align-items: baseline; gap: 16px; }
+.trace-heading b { color: var(--agent); font: 29px/1.4 var(--p-title); }
+.versions .trace-header + .trace-lane b { color: var(--ink); }
+.trace-query { color: var(--muted); font-size: 19px; }
+.trace-link { font-size: 22px; white-space: nowrap; }
+.trace-result { justify-items: center; }
+.trace-link .intro-icon { width: 54px; margin: 0 auto 3px; }
+.trace-question { color: var(--ink); font-size: 20px; }
+.trace-body { display: grid; gap: 6px; align-self: stretch; margin-block: 13px; grid-template-rows: 1fr; }
+.trace-plot { position: relative; }
+.trace-plot img, .trace-plot svg { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.trace-fields { display: flex; justify-content: space-between; gap: 16px; font-size: 18px; }
+.trace-fields:has(span:only-child) { justify-content: center; }
+.repeats .trace-symbol { width: 72px; justify-self: center; }
+.repeats .trace-link .intro-icon { width: 42px; }
+.query-dialog { width: min(90%, 620px); padding: 30px; border: 1px solid #b8b6ad; border-radius: 8px; background: #fffdf7; }
+.query-dialog::backdrop { background: #24304266; }
+.query-dialog form { display: flex; justify-content: space-between; align-items: center; font-size: 24px; }
+.query-dialog form button { color: inherit; font-size: 18px; background: none; border: 0; }
+.query-dialog p { font-size: 21px; line-height: 1.7; margin-block: 24px; }
+
+body[data-mode="scroll"] .agent-intro .scene-content { container-type: inline-size; }
+.agent-intro .narrow-diagram { display: none; }
+@container (max-width: 820px) {
+  .agent-intro .wide-diagram { display: none; }
+  .agent-intro .narrow-diagram { display: block; max-width: 480px; margin-inline: auto; width: 100%; }
+  body[data-mode="scroll"] .agent-intro .course-sketch { min-width: 0; }
+}
+@container (max-width: 1070px) {
+  .trace-lanes { height: auto; grid-template-rows: none; }
+  .trace-header { display: flex; font-size: 21px; }
+  .trace-header span:last-child, .trace-lanes:not(.repeats) .trace-header span:first-child { display: none; }
+  .repeats .trace-header { flex-wrap: wrap; gap: 6px 14px; }
+  .repeats .trace-header span:first-child { font-size: 19px; }
+  .trace-lane { grid-template-columns: 64px 1fr auto; gap: 10px; padding-block: 18px; }
+  .trace-body { grid-column: 1/-1; grid-row: 2; margin: 0; }
+  .trace-plot { min-height: 106px; }
+  .trace-fields { flex-wrap: wrap; }
+  .trace-link .intro-icon { width: 42px; }
+  .task-actions { padding: 0; gap: 24px; }
+  .task-actions .stage-copy, .task-actions .stage-link { font-size: 22px; }
+  .handoff { text-align: center; }
+  .handoff .stage-link { position: static; transform: none; margin-top: 20px; }
+}
+@container (max-width: 640px) {
+  .cup-task { grid-template-columns: 1fr; }
+  .cup-task img { max-width: 280px; justify-self: center; }
+  .task-actions { gap: 18px; }
+  .task-actions .stage-copy, .task-actions .stage-link { font-size: 19px; }
+  .trace-lane { grid-template-columns: 44px 1fr auto; gap: 9px; }
+  .trace-heading { flex-wrap: wrap; gap: 6px; }
+  .trace-heading b, .trace-link { font-size: 19px; }
+  .trace-question, .trace-fields, .trace-query { font-size: 17px; }
+  .repeats .trace-symbol { width: 45px; }
+}
