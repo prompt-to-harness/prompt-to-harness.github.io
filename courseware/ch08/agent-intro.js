@@ -35,7 +35,7 @@
     const columns = {
       versions: ['检索助手', '检索路径'],
       questions: ['检索任务', 'Agent 执行路径'],
-      repeats: ['杯子题 · 独立运行', 'Agent 执行路径'],
+      repeats: ['比较帧率 · 独立运行', 'Agent 执行路径'],
     };
     const [subject, path] = columns[scene.view];
     const lanes = el('div', 'trace-lanes ' + scene.view);
@@ -46,7 +46,7 @@
     header.append(el('span', '', subject), heading, el('span', '', '运行记录'));
     lanes.append(header);
     lanes.style.setProperty('--runs', scene.cues.length);
-    const symbols = scene.view === 'versions' ? ['workflow', 'model'] : ['count', 'cup'];
+    const symbols = scene.view === 'versions' ? ['workflow', 'model'] : ['cup', 'count'];
     for (const [index, cue] of visible.entries()) {
       const {frame, source} = cue;
       const data = source.trace || {};

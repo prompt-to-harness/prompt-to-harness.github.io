@@ -15,6 +15,7 @@ body.ch08[data-mode="slides"] .scene-content { top: 254px; height: 407px; }
 .story-frame { min-width: 0; line-height: 1.45; }
 .story-diagram { display: block; width: 100%; height: auto; }
 body.ch08[data-mode="slides"] .agent-loop .scene-content { top: 262px; height: 370px; }
+body.ch08[data-mode="slides"] .agent-loop .stage-copy { position: absolute; top: -62px; left: 0; }
 body.ch08[data-mode="scroll"] .agent-loop .story-frame:not(:last-of-type) { display: none; }
 body.ch08[data-mode="scroll"] .agent-loop .story-frame { overflow-x: auto; }
 body.ch08[data-mode="scroll"] .agent-loop .story-diagram { min-width: 760px; }
