@@ -6,13 +6,13 @@
 
 同日讲师明确偏好细节版画风，橘白和狸花沿用原造型；蓝猫按补充照片收窄身体与腮部，修订稿另存为 detailed-v2。画廊默认展示该修订稿，原版与简化版仍保留对照。此前协作场景尚未同步此造型修订。
 
-同日新增 [跨章节状态试验](chapter-states.html)：按现有大纲选取第 2 章反馈、第 4 章规则对照、第 8 章失败交接。三张新图均使用细节版 v2 设定作为身份与画法参考，精确文字独立放在 HTML。
+同日新增 [跨章节状态试验](chapter-states.html)：选取反馈、规则对照和失败交接作为动作样本。文件名保留当时编号，交接样本不对应现行第 8 课。三张新图均使用细节版 v2 设定作为身份与画法参考，精确文字独立放在 HTML。
 
 2026-10-07 后续反馈：讲师指出第 4 章自然猫爪稿仍不自然，姿态未通过确认。新增 [姿态研究对照](pose-research.html)：从真实四足站姿重建场景，以及透明角色与页面内容分别制作。研究来源与取舍见 [姿态研究](../../docs/production/cat-pose-research.md)。
 
 2026-10-07 最新澄清：讲师批评的是特定图的诡异扭头，并未否定适度拟人；希望猫能用动画片式圆猫爪简单抓握，与章节内容互动。真实站姿与无互动贴图仅作历史探索。新增 [章节互动对照](interaction.html)：同一“比较两张输入卡”动作的细节版与卡通版，为两种画法对照。最新约定见 [CONTINUE.md](CONTINUE.md)。
 
-2026-10-07 最新比较：讲师明确认为上一组卡通版更好，细节版像有“六条腿”，后续优先卡通互动。新增 [三组卡通动作试验](cartoon-tests.html)：2.1 解释反馈、6.5 核对证据、8.2 递交记录；反馈初稿的手机抓握有拇指感，另做双爪托手机的局部修订，旧稿保留。新动作仍待讲师比较。
+2026-10-07 最新比较：讲师明确认为上一组卡通版更好，细节版像有“六条腿”，后续优先卡通互动。新增 [三组卡通动作试验](cartoon-tests.html)：2.1 解释反馈、6.5 核对证据、递交记录；反馈初稿的手机抓握有拇指感，另做双爪托手机的局部修订，旧稿保留。新动作仍待讲师比较。
 
 ## 看效果
 
@@ -58,11 +58,11 @@ python3 demos/imagegen-pilot/build-preview.py
 | [cat-ch02-feedback-detailed.jpg](assets/cat-ch02-feedback-detailed.jpg) | [cat-ch02-feedback-detailed.txt](prompts/cat-ch02-feedback-detailed.txt) | 2.1 橘白倾听反馈，狸花对照手机页面 |
 | [cat-ch04-spec-detailed.jpg](assets/cat-ch04-spec-detailed.jpg) | [cat-ch04-spec-detailed.txt](prompts/cat-ch04-spec-detailed.txt) | 4.3 蓝猫对照输入并记录规则 |
 | [cat-ch04-spec-detailed-v2.jpg](assets/cat-ch04-spec-detailed-v2.jpg) | [cat-ch04-spec-detailed-v2.txt](prompts/cat-ch04-spec-detailed-v2.txt) | 同一场景局部改为指向输入卡，保留修改前作对照 |
-| [cat-ch08-handoff-detailed.jpg](assets/cat-ch08-handoff-detailed.jpg) | [cat-ch08-handoff-detailed.txt](prompts/cat-ch08-handoff-detailed.txt) | 8.2 蓝猫暂停操作，向狸花交接问题 |
+| [cat-ch08-handoff-detailed.jpg](assets/cat-ch08-handoff-detailed.jpg) | [cat-ch08-handoff-detailed.txt](prompts/cat-ch08-handoff-detailed.txt) | 蓝猫暂停操作，向狸花交接问题 |
 
 | [cat-ch02-feedback-natural.jpg](assets/cat-ch02-feedback-natural.jpg) | [cat-ch02-feedback-natural.txt](prompts/cat-ch02-feedback-natural.txt) | 2.1 自然猫爪，手机放在支架上 |
 | [cat-ch04-spec-natural.jpg](assets/cat-ch04-spec-natural.jpg) | [cat-ch04-spec-natural.txt](prompts/cat-ch04-spec-natural.txt) | 4.3 自然猫爪，铅笔平放，目光转向输入 |
-| [cat-ch08-handoff-natural.jpg](assets/cat-ch08-handoff-natural.jpg) | [cat-ch08-handoff-natural.txt](prompts/cat-ch08-handoff-natural.txt) | 8.2 自然猫爪，共同关注桌面记录 |
+| [cat-ch08-handoff-natural.jpg](assets/cat-ch08-handoff-natural.jpg) | [cat-ch08-handoff-natural.txt](prompts/cat-ch08-handoff-natural.txt) | 自然猫爪，共同关注桌面记录 |
 
 | [cat-ch04-pose-reference.jpg](assets/cat-ch04-pose-reference.jpg) | [cat-ch04-pose-reference.txt](prompts/cat-ch04-pose-reference.txt) | 从真实站姿重建场景，待比较 |
 | [blue-gray-standing-cutout.png](assets/blue-gray-standing-cutout.png) | [blue-gray-standing-cutout.txt](prompts/blue-gray-standing-cutout.txt) | 透明角色与可编辑内容组合，待比较 |
@@ -73,7 +73,7 @@ python3 demos/imagegen-pilot/build-preview.py
 | [cat-ch02-feedback-cartoon.jpg](assets/cat-ch02-feedback-cartoon.jpg) | [cat-ch02-feedback-cartoon.txt](prompts/cat-ch02-feedback-cartoon.txt) | 2.1 反馈初稿：手机抓握有拇指感，保留对照 |
 | [cat-ch02-feedback-cartoon-v2.jpg](assets/cat-ch02-feedback-cartoon-v2.jpg) | [cat-ch02-feedback-cartoon-v2.txt](prompts/cat-ch02-feedback-cartoon-v2.txt) | 局部改为双爪托手机，新稿待比较 |
 | [cat-ch06-evidence-cartoon.jpg](assets/cat-ch06-evidence-cartoon.jpg) | [cat-ch06-evidence-cartoon.txt](prompts/cat-ch06-evidence-cartoon.txt) | 6.5 蓝猫用放大镜核对报告，新稿待比较 |
-| [cat-ch08-handoff-cartoon.jpg](assets/cat-ch08-handoff-cartoon.jpg) | [cat-ch08-handoff-cartoon.txt](prompts/cat-ch08-handoff-cartoon.txt) | 8.2 蓝猫与狸花递交一个文件夹，新稿待比较 |
+| [cat-ch08-handoff-cartoon.jpg](assets/cat-ch08-handoff-cartoon.jpg) | [cat-ch08-handoff-cartoon.txt](prompts/cat-ch08-handoff-cartoon.txt) | 蓝猫与狸花递交一个文件夹，新稿待比较 |
 
 ## 留存与复用
 

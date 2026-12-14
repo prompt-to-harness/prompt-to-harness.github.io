@@ -316,7 +316,7 @@
         // Controls IDs are independent of content IDs and checked for collisions below.
         list.id='toc-children-'+links.size;toggle.setAttribute('aria-controls',list.id);
         toggle.addEventListener('click',()=>{list.hidden=!list.hidden;toggle.textContent=list.hidden?'›':'⌄';toggle.setAttribute('aria-expanded',String(!list.hidden));toggle.setAttribute('aria-label',(list.hidden?'展开 ':'收起 ')+title(group));});
-        row.prepend(toggle);section.append(list);
+        row.append(toggle);section.append(list);
         for (const screen of screens) {toc(screen,list);entry(screen,4);}
       }
     }
@@ -359,6 +359,13 @@
     for (let ancestor=target.parentElement; ancestor && ancestor!==article; ancestor=ancestor.parentElement) {
       if (ancestor.tagName==='DETAILS') ancestor.open=true;
     }
+    // 从 PPT 直达某一页或某一步时，展开它所在的讲述段。
+    const link=links.get(target.closest('.entry')?.id);
+    const children=link?.closest('.nav-children');
+    const row=children?.previousElementSibling || link?.closest('.nav-row');
+    const toggle=row?.querySelector('button[aria-expanded="false"]');
+    if (toggle) toggle.click();
+    if (children || toggle) link.scrollIntoView({block:'nearest'});
     const sidebarTop=aside.scrollTop;
     panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-16;
     if(focus) {target.focus({preventScroll:true});aside.scrollTop=sidebarTop;}
