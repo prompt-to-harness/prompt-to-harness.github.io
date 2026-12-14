@@ -40,3 +40,15 @@ body[data-mode="slides"] .cue-list li.step-hidden { opacity: 0; }
 .section-topic-fill { height: 100%; background: #8E95A2; }
 .section-topic[aria-current] span { color: #243042; font-weight: 700; }
 .section-topic[aria-current] .section-topic-fill { background: #243042; }
+
+.query-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .3em; }
+.query-actions > *, .query-dialog button, #p03a [data-skip-to] {
+  display: inline-block; padding: .3em .75em; border: 1px solid #0b6b5f;
+  border-radius: 6px; color: white; background: #0b6b5f; cursor: pointer;
+  font-weight: 600; line-height: 1.35; font-family: inherit; font-size: .8em; text-decoration: none;
+}
+.query-actions button:disabled { color: #555e5c; background: transparent; border-style: dashed; cursor: default; }
+.query-dialog { width: min(30em, 85vw); font-size: clamp(18px, 2vw, 26px); color: #243042; background: #faf9f3; border: none; border-radius: 12px; }
+.query-dialog::backdrop { background: #172a3080; }
+.query-dialog p { line-height: 1.6; user-select: text; }
+.query-dialog small { margin-left: .6em; }
