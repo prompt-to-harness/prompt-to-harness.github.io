@@ -7,7 +7,7 @@
 真实实验遵守[统一模型与逐轮日志约定](lesson-8-agent-build.md#round-log)，使用 `MiniMax-M4`。每轮先保存输入和旧版本，逐文件记明改了什么、为什么改、怎样核对。即使只换配置，仍单建 `LOG.md`，关联实际请求和响应模型、运行日志、失败及重试记录。
 
 1. 助手 Codex 先核对要解释的问题和已有证据。产品已有清晰的测试或轨迹时可以直接引用。需要单独观察机制、改变条件做对照时，再开 E 任务。
-2. 按[分支边界](lesson-8-agent-build.md#workspace)和[四要素提示词](lesson-8-agent-build.md#prompt)交给独立开发 Codex。写明 E 编号、只允许改变的条件、输入版本、观察点和停止条件。按输入就绪情况安排，各实验之间没有统一的先后顺序。
+2. 按[工作树边界](lesson-8-agent-build.md#workspace)和[四要素提示词](lesson-8-agent-build.md#prompt)交给独立开发 Codex。写明 E 编号、只允许改变的条件、输入版本、观察点和停止条件。按输入就绪情况安排，各实验之间没有统一的先后顺序。
 3. 实验代码和说明单独放在 `productbuild` 的 `products/lerobot-experiments/` 下。用到产品工具或轨迹时，指定可复现的版本和输入。不得改产品文件、共用可写日志或让产品依赖实验。
 4. 开发 Codex 按任务交回，助手独立复核后按[交验格式](lesson-8-agent-build.md#review)单独汇报。实验待审或需要补证据，只影响依赖它的材料。涉及产品行为的疑点交给 P 核验。
 
