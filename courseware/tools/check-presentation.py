@@ -113,7 +113,7 @@ def check_popovers(page, path, where):
             panel.evaluate('(p) => p.open = false')
         summary.click()
         if kind == 'p-pop':
-            panel.locator('.p-pop-head button').click()
+            panel.locator('.p-pop-head').get_by_role('button', name='关闭', exact=True).click()
         else:
             summary.focus()
             summary.press('Enter')  # 部分旧版复现层会盖住 summary，键盘仍可收起。

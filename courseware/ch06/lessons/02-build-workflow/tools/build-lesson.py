@@ -10,14 +10,12 @@ from lessonkit import Lesson, pop, ref, shot  # noqa: E402
 
 lesson = Lesson(
     __file__, "6.2", "怎样在当前仓库把 GSD 工作流建起来",
-    summary="输入错了，旧图还在。用四个例子说清页面该怎么变，再让 GSD 按原来的规范排任务。",
+    summary="输入错了，旧图还在。用四个例子说清页面该怎么变，再把规范交给 GSD，商量怎么做、怎么测。",
     prep=[
-        "在第 5 章的 JSON Crack 课程副本中确认当前提交、6.1 的调查记录和已有测试。核对生产代码没有改动。",
-        "在 JSON Crack 根目录运行 pnpm dev:www，按终端地址打开 /diff。另开一个新页面演示第一次就输错的情况。演示错误时只留 {，不要清空两侧。",
-        "p12、p13、p14、p15b 使用 CR-01 开发前的 6 张实测截图，点击局部图可看原图。第 1 至 5 张是连续操作，第 6 张从新页面开始。",
-        "在编辑器里打开 .planning/codebase/ 的 TESTING.md、ARCHITECTURE.md，以及 packages/jsoncrack-react/scripts/check-diff.ts、apps/www/src/store/useDiff.ts。",
-        "打开 docs/specs/ 下的五份文档。用 Node.js 24+，先运行 pnpm --filter jsoncrack-react build，再运行 node packages/jsoncrack-react/scripts/check-diff.ts。保留实际输出。",
-        "p16 在 JSON Crack 项目中新开 Codex 对话，使用示例 Prompt 更新规范。GSD 导入和 p17 规划演示待补。导入前核对五份规范和要写入的文件。导入后检查原需求编号、第 1 阶段的计划和 CH06_QUALITY_REPORT.md 初稿。",
+        "6.2 共 18 页。开头到 p16 沿用已有录屏，p17 至 p19 的实操配图可直接配原声。操作提示中的时间是 2026-12-13 录屏文件名的时分秒，起止两个文件都算。正文是精简讲稿，无需按稿重录实操。",
+        "开场 15-28-48 提到今天排好任务，建议从 15-28-37 直接接 15-29-00。p12 至 p15b 用 /diff 的原截图。前五张是连续操作，第六张另开页面。p14 的 15-47-00 后半句转写为 21 和 22，建议保留到 changed，再接 15-47-25。年龄以 AC-03 的 20 和 21 为准。p18 的最后一步是预告，排任务放在 6.3。",
+        "p16 用核对过的第二次请求。p17 至 p17c 看接入、两次导入与规划文件。p17d 至 p19 看三组讨论、01-CONTEXT.md 和收尾请求。保留 Codex 和 VS Code 原画面，图解可替换相应片段的画面，弹窗供查阅。",
+        "本次使用 GSD Core v1.24.0。录屏止于请 Agent 提交，导出对话确认已提交，状态为 Ready for planning。收尾后切到 p20，不等计划输出。下一节沿用同一个 JSON Crack 项目。",
     ],
 )
 
@@ -98,25 +96,20 @@ def art(body):
         stroke="#354960" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">{body}</svg>"""
 
 
-def route(*items, style=""):
+def route(*items, style="", together=False):
     parts = []
     for i, (image, title, detail) in enumerate(items):
-        parts.append(f"""<div data-reveal="{i}">
+        parts.append(f"""<div data-reveal="{0 if together else i}">
             {ARROW if i else ''}{image}
             <strong><i>{i + 1}</i>{title}</strong><div>{detail}</div></div>""")
     return f'<div class="w-path {style}" style="--count:{len(items)}">{"".join(parts)}</div>'
 
 
-def window(state, case=""):
-    # 同一组输入沿用相同位置；报错侧同时标字和颜色。
-    before_bad = state in ("before", "both")
-    after_bad = state in ("after", "both", "empty")
-    before = "{ 报错" if before_bad else ('{"n":2}' if state == "same" else '{"n":1}')
-    after = "{ 报错" if after_bad else '{"n":2}'
-    output = {
-        "empty": '<span class="w-bad">没有结果</span>',
-        "same": '<b>n 相同　0 处变化</b>',
-    }.get(state, '<span class="w-n">n　1 → 2</span>　1 处变化')
+def window(both_invalid):
+    # 计划里的两次观察都从同一组已成功比较过的数据接着做。
+    field = '<span class="w-bad">{　报错</span>' if both_invalid else '{"n":2}'
+    output = ('<span class="w-old-result">上次有效结果（当前输入无效）</span>'
+              if both_invalid else '<b>0 处变化</b>　旧图提示消失')
     return f"""
     <div class="w-screen">
       <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true" fill="#fffef9"
@@ -126,9 +119,7 @@ def window(state, case=""):
         <path d="M23 21h1m13 0h1m13 0h1" stroke-width="8" stroke-linecap="round"/>
         <path d="M8 109Q210 106 394 109M200 35v72" stroke-width="1.6"/>
       </svg>
-      <span class="w-case">{case}</span>
-      <div class="w-inputs"><div class="{'w-bad' if before_bad else ''}">Before<br>{before}</div>
-        <div class="{'w-bad' if after_bad else ''}">After<br>{after}</div></div>
+      <div class="w-inputs"><div>Before<br>{field}</div><div>After<br>{field}</div></div>
       <div class="w-output">{output}</div>
     </div>"""
 
@@ -200,12 +191,12 @@ def findings():
 
 
 page("p11", "说清需求", "怎样在当前仓库把 GSD 工作流建起来？",
-     "从用户看到的旧图说起，定好验收条件，再让 GSD 根据原来的规范排任务",
+     "从用户看到的旧图说起，定好验收条件，再和 GSD 商量怎么做",
      route((art(SEARCH), "找问题", "用户看得出这是旧图吗？"),
            (art(CHECK), "定验收条件", "提示什么时候该消失？"),
-           (art(PLAN), "让 GSD 排任务", "先测什么，再改什么？"))
-     + '<div class="w-tip" data-reveal="2">这节课写需求、排计划，先不改代码</div>',
-     ["接着上节的调查", "定验收条件", "安排任务"], layout="lesson-cover")
+           (art(TALK), "和 GSD 商量", "先测什么，再改什么？"))
+     + '<div class="w-tip" data-reveal="2">这节课先定要求和做法，下一节再排任务</div>',
+     ["接着上节的调查", "定验收条件", "商量怎么做"], layout="lesson-cover")
 
 page("p12", "说清需求", "右边报错了，下面这张图是哪次的？",
      "这次没法比较，页面留着上次的图。CR-01 要在图旁边告诉用户这件事",
@@ -253,16 +244,16 @@ page("p15a", "准备计划", "补这些测试，还得装新工具吗？",
      ["原来的脚本查了什么", "用 Node.js 跑测试", "核对具体数字"], layout="evidence-scene",
      refs=[ref("Node.js 测试文档", "https://nodejs.org/api/test.html")])
 
-page("p18", "安排任务", "怎样让 GSD 根据已有规范排任务？",
-     "先让 GSD 读已有的规范，检查还缺哪些资料。然后定好范围，排出先后顺序",
+page("p18", "接入规范", "怎样让 GSD 根据已有规范排任务？",
+     "这节课先导入规范、讨论做法。下一节再按验收要求排任务",
      route((art(SEARCH), "看还缺什么", "<code>$gsd-onboard</code>"),
            (art(FOLDER), "导入规范", "<code>$gsd-ingest-docs</code>"),
            (art(CHECK), "再查一次", "<code>$gsd-onboard</code>"),
            (art(TALK), "定好范围", "<code>$gsd-discuss-phase 1</code>"),
-           (art(PLAN), "排出任务", "<code>$gsd-plan-phase 1</code>"), style="w-compact")
+           (art(PLAN), "下节排任务", "<code>$gsd-plan-phase 1</code>"), style="w-compact")
      + '<div class="w-caption" data-reveal="2"><span>需求写在 <code>docs/specs/</code></span>　 <span>计划和进度记在 <code>.planning/</code></span></div>'
        '<div class="w-tip" data-reveal="4">补漏掉的测试 → 先写新测试，再改功能 → 打开浏览器复查</div>',
-     ["继续接入", "确认输入文档", "检查接入结果", "商量范围", "排好顺序"],
+     ["继续接入", "确认输入文档", "检查接入结果", "商量范围", "预告下一节"],
      refs=[ref("GSD Core v1.24.0", "https://github.com/open-gsd/gsd-core/tree/9302bb79b05978f2f061cbaf0cfe4e9929dac960")])
 
 # 实操时发给 Codex 的原文。展示和复制共用同一份内容。
@@ -389,8 +380,8 @@ def prompt_reader(prompt):
             f'{"".join(sections)}</blockquote></div>')
 
 
-page("p16", "安排任务", "需求变了，怎么写 Prompt 更新五份规范？",
-     "这份 Prompt 分三步写，共七段。先交代目标和现状，再用例子讲清新要求，最后说清能改哪些文件、改完交给谁看",
+page("p16", "接入规范", "需求变了，怎么写 Prompt 更新五份规范？",
+     "前三个案例接着做，第四个要另开页面。把起点和预期结果都写进请求里",
      route((art(DOC + PEN), "先说要做什么",
             "<b>目标</b><span>把 CR-01 写进五份规范</span>"
             "<b>背景</b><span>输错后看不出图是哪次的</span>"),
@@ -405,21 +396,195 @@ page("p16", "安排任务", "需求变了，怎么写 Prompt 更新五份规范�
      + pop("更新五份规范 · CR-01", "查看示例 Prompt", prompt_reader(UPDATE_SPECS_PROMPT)),
      ["目标和背景", "新增需求、验收案例和验证方案", "本次修改范围和完成标准"])
 
-page("p17", "安排任务", "GSD 会怎样安排这次修改？", "", '<div data-reveal="0"></div>', ["实操"])
+# 第二次导入的实际回复，保留原有换行。与更新规范的 Prompt 分开。
+RETRY_PROMPT = """选择方案 2，使用 manifest 重新导入。
 
-page("p19", "检查计划", "计划和原需求不一样，听谁的？",
-     "以确认过的需求为准。先改计划，别让计划改了需求",
-     route((window("after"), "原需求", "输入出错，<b>保留</b>上次的比较图"),
-           (window("empty"), "假设计划这样写", '输入出错，<del>清空比较图</del>'))
-     + '<div class="w-tip" data-reveal="2">改计划：<b>保留旧图，再加上提示</b></div>',
-     ["对照需求", "假设写成清空", "改计划"])
+本次导入以下四份文档：
 
-page("p20", "检查计划", "每条验收要求，都有任务负责吗？",
-     "拿第二条验收去找任务，看计划里有没有检查只修好右边这一步",
-     route((art(CHECK), "AC-CR01-2", "只修好右边，提示还在"),
-           (window("before"), "怎么检查", "保留 Before 的错误，修好 After"),
-           (art(EDITOR + PEN), "哪项任务负责", "去计划里找这一步"))
-     + '<div class="w-caption" data-reveal="3">6.3 先检查计划　→　6.4 再改代码、看实际效果</div>',
-     ["拿第二条验收举例", "对应实际操作", "找到负责的任务", "交给下一节"])
+- SPEC.md，类型 SPEC，优先级最高
+- ACCEPTANCE.md，类型 SPEC
+- BRIEF.md，类型 PRD
+- PLAN.md，类型 DOC
+
+TASKS.md、fixtures/README.md 和
+sources/requirement-note.md 保留为后续规划时的参考资料，
+本次不参与文档合成。
+
+两个 WARNING 均按照 SPEC.md 第 12 节已经确认的决定执行：
+1. 类型变化统一记为 changed。
+2. 大文件沿用已有节点数量上限。
+
+请先创建 manifest，并检查上述输入范围是否仍存在循环引用。
+妥善隔离上一次失败产生的分类结果，避免影响重新合成。
+
+不要修改 docs/specs/ 下的原始文档，
+不要修改已有 codebase/ 调查结果，
+不要直接删除 cross_refs 来绕过冲突检查。
+
+先展示 manifest 内容及重新执行的命令，
+等待我确认。"""
+
+
+def excerpt(name, alt):
+    # 只用这次对话中的相关行，裁掉终端状态栏、本机路径和会话信息。
+    src = f"external/gsd/{name}.png"
+    return (f'<a class="w-excerpt" href="{src}" title="放大查看这次对话">'
+            f'<img src="{src}" alt="{escape(alt)}"></a>')
+
+
+def copy_text(value):
+    text = escape(value)
+    return f'<div class="p-term w-copy" data-copy="{text}"><code>{text}</code></div>'
+
+
+def notes(*rows):
+    return '<div class="w-notes">' + ''.join(
+        f'<div data-reveal="{step}">{art(icon)}<div><strong>{title}</strong>{text}</div></div>'
+        for step, icon, title, text in rows) + '</div>'
+
+
+def pair(left, right, style=""):
+    return f'<div class="w-pair {style}">{left}<div>{right}</div></div>'
+
+
+page("p17", "接入规范", "改了五份规范，怎么找出了七份文档？",
+     "这次还找到了测试数据说明和最初的需求稿。我先让 GSD 把七份一起读进来",
+     route((art(SEARCH), "接着上次的调查", "代码已查完，还缺项目规划"),
+           (art(FOLDER), "指定目录", "<code>docs/specs/</code>　首次导入"),
+           (art(DOC + PEN), "核对清单", "多了数据说明和最初的需求稿"), style="w-short")
+     + '<div class="w-commands"><div data-reveal="0">' + copy_text("$gsd-onboard")
+     + '</div><div data-reveal="1">' + copy_text("$gsd-ingest-docs docs/specs --mode new")
+     + '</div></div><div class="w-tip" data-reveal="2">五份规范 ＋ 两份参考资料，这次先一起导入</div>',
+     ["沿用上节的代码调查", "指定第一次导入", "确认七份输入"])
+
+# 两个箭头的方向分别对应一次引用，不能画成文件处理顺序。
+LOOP = """
+<svg class="w-loop" viewBox="0 0 156 86" fill="none" stroke="#ad472a"
+     stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M7 34Q68 -11 146 30m-10 -17 10 17-21 2M148 51Q80 98 9 55m10 18L9 55l21 -1"/>
+</svg>"""
+
+page("p17a", "接入规范", "导入为什么停了？",
+     "验收文档和测试数据说明互相引用，计划和任务也是。GSD 这次遇到两组循环引用，停了下来",
+     pair('<div data-reveal="0"><strong>第一次导入的报错</strong>'
+          + excerpt("blocked", "两组循环引用，ACCEPTANCE 与 fixtures/README，PLAN 与 TASKS")
+          + '</div>',
+          f'<div class="w-loop-demo" data-reveal="1"><div>{art(CHECK)}验收文档</div>'
+          f'<div>数据在哪儿？{LOOP}验哪一条？</div><div>{art(DOC)}数据说明</div></div>'
+          '<div data-reveal="1">计划和任务也互相引用</div>')
+     + '<div class="w-tip" data-reveal="2">类型变了怎么算？大文件能显示多大？　查 <code>SPEC.md</code> 第 12 节</div>',
+     ["找出中断原因", "看两份文件如何互相引用", "另看两条警告"])
+
+page("p17b", "接入规范", "不改原文，怎么避开循环引用？",
+     "用 manifest 列一张导入清单。这次只合并四份，另外三份仍留在原处",
+     pair(notes((0, DOC + PEN, "导入清单 manifest 里写四份", "SPEC、ACCEPTANCE、BRIEF、PLAN"),
+                (1, FOLDER, "这三份留着查", "TASKS、测试数据说明、最初的需求稿")),
+          '<div data-reveal="2"><strong>重新导入的结果</strong>'
+          + excerpt("synthesis", "合成完成，没有阻塞或警告，四处冲突已自动处理")
+          + '<div>核对过了，四处都按 <b>SPEC</b> 处理</div></div>', "w-manifest")
+     + pop("指定四份文档 · 本次发给 Codex 的原文", "查看重新导入的请求", copy_text(RETRY_PROMPT)),
+     ["用清单指定四份", "保留其余三份", "核对处理结果"])
+
+page("p17c", "接入规范", "导入以后，怎么知道 GSD 理解对了？",
+     "在 .planning/ 里对照原需求，看看新验收和要补的测试有没有漏，做过的功能有没有又排进去",
+     pair(notes((0, DOC, "PROJECT.md", "这次改什么，哪些地方不动？"),
+                (1, CHECK, "REQUIREMENTS.md", "四个新案例和年龄的前后值都在吗？"),
+                (2, PLAN, "ROADMAP.md", "只排了一个阶段，具体任务还没定")),
+          '<div data-reveal="1"><strong>这次导入的要求</strong>'
+          + excerpt("requirements", "14 条对应关系包括 6 条规则、4 个验收案例和 4 项补测")
+          + '</div><div class="w-tip" data-reveal="2"><code>Plans: TBD</code>　任务待定</div>')
+     + '<div class="w-caption" data-reveal="3"><code>STATE.md</code> 记录进度　｜　提交后，再跑一次 <code>$gsd-onboard</code></div>',
+     ["看项目范围", "核对验收与补测", "看阶段和任务", "完成接入"])
+
+page("p17d", "讨论做法", "已经写清需求了，还要讨论什么？",
+     "把还要拿主意的事挑出来。比如，旧图提示放在哪儿，哪些检查要人来做？",
+     pair(notes((0, FOLDER, "onboard 建议打开管理面板", "用 manager 看各阶段的进度"),
+                (1, PLAN, "导入后建议直接排任务", "用 plan-phase 制订开发计划")),
+          '<div data-reveal="2">' + art(TALK) + '<strong>我先和 GSD 商量做法</strong>'
+          + copy_text("$gsd-discuss-phase 1") + '</div>', "w-choice")
+     + '<div class="w-tip" data-reveal="3">两边怎么报错　→　提示放哪儿　→　哪些能自动测</div>',
+     ["接入向导的建议", "导入后的建议", "先讨论做法", "选出三个问题"])
+
+# 验收 2 的设计示意，不能把尚未做出的提示叠到实测截图上。
+NOTICE = """
+<div class="w-design">
+  <strong>想要的效果 · 只修好右边</strong>
+  <div class="w-mock">
+    <svg viewBox="0 0 520 230" preserveAspectRatio="none" aria-hidden="true"
+         stroke="#354960" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#fffefa" d="M6 6Q250 2 513 7L516 222Q270 227 5 222Z"/>
+      <path fill="#dbeaf9" d="M6 6Q250 2 513 7L514 33L6 32Z"/>
+      <path stroke-width="8" d="M22 19h1m14 0h1m14 0h1"/>
+      <path fill="none" stroke-width="2" d="M6 111Q250 113 514 110M260 34l-1 76"/>
+    </svg>
+    <div class="w-fields"><span>Before　<code>{</code><br><em>左边还错着</em></span>
+      <span>After　<code>{"n":2}</code><br><b>右边已改好</b></span></div>
+    <div class="w-notice" data-reveal="2">上次有效结果（当前输入无效）</div>
+    <div class="w-last" data-reveal="1">1 处变化　<span class="w-n">n　1 → 2</span></div>
+  </div>
+</div>"""
+
+page("p17e", "讨论做法", "右边改对了，哪句提示该消失？",
+     "撤掉右边的报错。左边还错着，先别重新比，旧图和提示都留着",
+     pair(NOTICE,
+          '<div data-reveal="0"><strong>两个输入框各记各的错</strong>'
+          '<code>beforeError</code>　和　<code>afterError</code></div>'
+          '<div data-reveal="1"><strong>只修右边，先别重新比</strong></div>'
+          '<div data-reveal="2"><strong>把旧图提示放在差异数上方</strong></div>'
+          '<div data-reveal="3">' + excerpt("notice", "讨论决定在差异摘要上方提示，输入错误只在各自输入框旁显示") + '</div>',
+          "w-notice-demo"),
+     ["左右分别记错", "只修一边不重算", "提示放在差异数上方", "去掉重复的报错"])
+
+page("p17f", "讨论做法", "哪些交给程序测，哪些自己看？",
+     "程序能查旧结果还在不在、该不该提示。字能不能看清、会不会挡图，还得打开页面看",
+     route((art(EDITOR), "测试放哪儿", "放在功能代码旁边<br><code>apps/www/src/</code>"),
+           (art(CHECK), "用什么跑", "直接用 <code>node --test</code><br>不用改项目配置"),
+           (art(SEARCH), "测一次实际操作", "只修右边，右边还报错吗？<br>旧图还在吗？"),
+           (art(TALK), "打开浏览器看", "字看得清吗？<br>有没有挡住图？"), style="w-short")
+     + '<div class="w-strip" data-reveal="1">' + excerpt("options", "选择直接运行 node --test，不在 package.json 加测试命令") + '</div>',
+     ["放在功能代码旁边", "为什么没选推荐项", "检查实际的状态变化", "留给人看的部分"])
+
+page("p19", "讨论做法", "换个 Agent，怎么知道刚才定了什么？",
+     "打开 01-CONTEXT.md，先看定下的做法，再顺着引用找到规范和验收案例",
+     '<div class="w-strip" data-reveal="0">' + excerpt("context", "01-CONTEXT.md 已生成，等待审阅") + '</div>'
+     + route((art(TALK), "记下讨论结果", "<code>01-CONTEXT.md</code>"),
+             (art(CHECK), "对照刚才的选择", "左右分开报错，两边都对了才重算"),
+             (art(LINK), "查原文", "需求、验收案例和代码调查"), style="w-short")
+     + '<div class="w-tip" data-reveal="3">审阅通过，请 GSD 提交讨论结果，先停在这里</div>',
+     ["生成讨论记录", "看第 1 条和第 4 条", "找到原来的依据", "确认并提交"])
+
+# 同一页先回顾操作，再讲选择的理由，最后用假设的测试步骤引出审计划。
+def recap():
+    work = route(
+        (art(CHECK), "明确需求", "什么时候该提示这是旧图？"),
+        (art(DOC + PEN), "更新五层规范", "写入新规则和四个验收案例"),
+        (art(FOLDER), "把规范导入 GSD", "五份都改了，选了四份导入"),
+        (art(TALK), "和 GSD 讨论细节", "怎么报错、怎么提示、怎么测"),
+        style="w-short w-done", together=True)
+    tips = [
+        (SEARCH, "不知道从哪儿接着做？", "$gsd-onboard", "查项目还缺什么，给出下一步建议"),
+        (FOLDER, "文档互相引用，导入卡住了？", "--manifest", "指定导入哪些文件，冲突时以哪份为准"),
+        (TALK, "需求定了，做法还没定？", "$gsd-discuss-phase 1", "拿验收案例选方案，把决定写进 01-CONTEXT.md"),
+        (EDITOR, "推荐项一定要选吗？", "node --test", "想少改配置，就直接跑测试，不改 package.json"),
+    ]
+    examples = "".join(
+        f'<div data-reveal="{1 + i // 2}">{art(icon)}<div><strong>{question}</strong>'
+        f'<code>{command}</code><div>{detail}</div></div></div>'
+        for i, (icon, question, command, detail) in enumerate(tips))
+    return (f'<div class="w-recap"><div>{work}'
+            '<div class="w-pending"><b>还没做</b>排任务、写测试、改功能</div></div>'
+            '<div data-reveal="1"><h3>下次还用得上这四招</h3>'
+            f'<div class="w-tips">{examples}</div></div>'
+            '<div data-reveal="3"><h3>假设第一次比较成功后，计划只测这两步</h3>'
+            f'<div class="w-skip"><div>{window(True)}<strong>两边都输错</strong></div>'
+            f'<div>{ARROW}<b>一起改对</b></div>'
+            f'<div>{window(False)}<strong>两边都修好，重新比较</strong></div></div>'
+            '<div class="w-tip">如果只修好右边，提示就提前消失了，照这份计划能发现吗？</div>'
+            '<div class="w-next">6.3　让 GSD 排任务，再对照验收案例检查计划</div></div></div>')
+
+
+page("p20", "本节小结", "用 GSD 接手已有项目，怎么做？",
+     "从旧图提示的需求出发，更新规范、导入文档、商量做法。下一节再排任务、查遗漏",
+     recap(), ["这节课做了哪四件事", "查缺什么，选哪些文档", "拿验收案例和项目约束选方案", "计划能发现提示撤早了吗"])
 
 lesson.write()

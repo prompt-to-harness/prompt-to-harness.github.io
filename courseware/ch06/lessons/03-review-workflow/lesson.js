@@ -2,11 +2,11 @@ window.lesson = {
   "title": "怎样判断这条 GSD 流程符合预期",
   "chapter": "第 6 章 · 社区 SDD",
   "section": "06.03",
-  "summary": "对照原需求检查 GSD 的计划，用旧图提示的例子判断该补计划，还是该查代码。",
+  "summary": "接着上节的讨论排任务，对照原需求审计划，看看有哪些遗漏，哪里需要停下来让人判断。",
   "prep": [
-    "保留 6.2 的工作区，打开 docs/specs/ 和 .planning/。对照原验收、REQ-CR01 和 AC-CR01-1 到 4，找出各自的任务和检查方法。",
-    "查看阶段计划是否在三个任务以内、是否逐项修改、何时停下让人检查。用 git status 和差异核对源码及锁文件，不在本节改产品代码。",
-    "实操后补 p24 的画面、结论和口播。记录能否开始开发、理由、待补项，以及一处需要人看界面的地方。"
+    "沿用 6.2 的 JSON Crack 项目。先核对 01-CONTEXT.md 和 docs/specs/ 的四个新案例。在项目根目录用 Codex 运行 $gsd-plan-phase 1，生成计划后停下，不执行开发任务。",
+    "按实际任务编号整理 CH06_QUALITY_REPORT.md 初稿，把原验收和新增四例逐条对到检查方法和任务。看是否按预期分成至多三个任务、是否逐项修改、何时停下让人检查。用 git status 和差异核对源码及锁文件，不在本节改产品代码。",
+    "p24 保留审查问题，待本节实操后再补画面、结论和口播。记录能否开始开发、理由、待补项，以及一处需要人看界面的地方。"
   ],
   "scenes": [
     {
@@ -15,16 +15,16 @@ window.lesson = {
       "label": "怎样判断这条 GSD 流程符合预期",
       "title": "怎样判断这条 GSD 流程符合预期？",
       "lead": "拿原需求对照计划，看每条要求有没有人做、有没有办法检查",
-      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"r-route\"><div data-reveal=\"0\"><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\">\n<g transform=\"rotate(-7 116 80)\" stroke=\"#5081bf\">\n <rect x=\"53\" y=\"19\" width=\"104\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\" transform=\"rotate(-8 105 84)\"/>\n <rect x=\"68\" y=\"10\" width=\"108\" height=\"131\" rx=\"6\" fill=\"white\"/>\n <path d=\"M84 31h40\" stroke-width=\"8\"/>\n <path d=\"M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59\" stroke=\"#abc9ec\" stroke-width=\"5\"/>\n</g><g stroke=\"#8e511c\" transform=\"rotate(34 167 89)\">\n <path d=\"M156 28h21v100l-11 22-10-22Z\" fill=\"#ffd470\"/>\n <path d=\"M156 128h21l-11 22Z\" fill=\"#ffecd0\"/>\n <path d=\"M156 28h21v15h-21Z\" fill=\"#ff9783\"/><path d=\"M166 53v65\"/>\n</g></svg><strong><i>6.2</i>制订计划</strong>给旧图加一句提示</div><div data-reveal=\"1\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><g transform=\"rotate(7 120 80)\" stroke=\"#16816f\">\n <rect x=\"68\" y=\"15\" width=\"108\" height=\"135\" rx=\"8\" fill=\"#e4faf1\"/>\n <rect x=\"100\" y=\"8\" width=\"44\" height=\"16\" rx=\"4\" fill=\"#238976\"/>\n <path d=\"M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17\" stroke-width=\"5\"/>\n <path d=\"M115 50h44M115 82h39M115 114h42\" stroke=\"#86bdad\" stroke-width=\"6\"/>\n</g><g stroke=\"#805027\"><path d=\"M181 109l39 35\" stroke-width=\"14\"/>\n <circle cx=\"155\" cy=\"83\" r=\"38\" fill=\"#ffdc74\" fill-opacity=\".54\" stroke-width=\"6\"/>\n <path d=\"M134 76q3-12 17-15\" stroke=\"white\" stroke-width=\"6\"/></g></svg><strong><i>6.3</i>检查计划</strong>四种情况都安排了吗？</div><div data-reveal=\"2\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"13\" y=\"17\" width=\"214\" height=\"126\" rx=\"9\" fill=\"white\"/>\n <path d=\"M14 43h212M29 30h1m12 0h1m12 0h1\" stroke-width=\"5\"/><path d=\"M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26\"\n stroke=\"#5385c0\" stroke-width=\"7\"/><path d=\"M87 64h51M78 84h79\" stroke=\"#22957e\" stroke-width=\"7\"/></svg><strong><i>6.4</i>按计划开发</strong>检查通过后，先写测试</div></div></div>",
+      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"r-route\"><div data-reveal=\"0\"><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\">\n<g transform=\"rotate(-7 116 80)\" stroke=\"#5081bf\">\n <rect x=\"53\" y=\"19\" width=\"104\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\" transform=\"rotate(-8 105 84)\"/>\n <rect x=\"68\" y=\"10\" width=\"108\" height=\"131\" rx=\"6\" fill=\"white\"/>\n <path d=\"M84 31h40\" stroke-width=\"8\"/>\n <path d=\"M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59\" stroke=\"#abc9ec\" stroke-width=\"5\"/>\n</g><g stroke=\"#8e511c\" transform=\"rotate(34 167 89)\">\n <path d=\"M156 28h21v100l-11 22-10-22Z\" fill=\"#ffd470\"/>\n <path d=\"M156 128h21l-11 22Z\" fill=\"#ffecd0\"/>\n <path d=\"M156 28h21v15h-21Z\" fill=\"#ff9783\"/><path d=\"M166 53v65\"/>\n</g></svg><strong><i>6.2</i>定好要求和做法</strong>只修好右边，旧图提示还在</div><div data-reveal=\"1\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><g transform=\"rotate(7 120 80)\" stroke=\"#16816f\">\n <rect x=\"68\" y=\"15\" width=\"108\" height=\"135\" rx=\"8\" fill=\"#e4faf1\"/>\n <rect x=\"100\" y=\"8\" width=\"44\" height=\"16\" rx=\"4\" fill=\"#238976\"/>\n <path d=\"M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17\" stroke-width=\"5\"/>\n <path d=\"M115 50h44M115 82h39M115 114h42\" stroke=\"#86bdad\" stroke-width=\"6\"/>\n</g><g stroke=\"#805027\"><path d=\"M181 109l39 35\" stroke-width=\"14\"/>\n <circle cx=\"155\" cy=\"83\" r=\"38\" fill=\"#ffdc74\" fill-opacity=\".54\" stroke-width=\"6\"/>\n <path d=\"M134 76q3-12 17-15\" stroke=\"white\" stroke-width=\"6\"/></g></svg><strong><i>6.3</i>排任务、审计划</strong><div class=\"p-term\" data-copy=\"$gsd-plan-phase 1\">$gsd-plan-phase 1</div></div><div data-reveal=\"2\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"13\" y=\"17\" width=\"214\" height=\"126\" rx=\"9\" fill=\"white\"/>\n <path d=\"M14 43h212M29 30h1m12 0h1m12 0h1\" stroke-width=\"5\"/><path d=\"M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26\"\n stroke=\"#5385c0\" stroke-width=\"7\"/><path d=\"M87 64h51M78 84h79\" stroke=\"#22957e\" stroke-width=\"7\"/></svg><strong><i>6.4</i>按计划开发</strong>检查通过后，先写测试</div></div></div>",
       "steps": [
-        "回到旧图提示",
-        "核对四种情况",
+        "回看讨论结果",
+        "排出任务，对照四个案例",
         "何时开始写测试"
       ],
       "script": [
-        "【操作提示｜指向制订计划】\n\n上一节，我们请 GSD 给 旧图加提示 这件事排了个计划。",
-        "【操作提示｜指向检查计划】\n\n当时我们挑了一种情况：两边都输错，只修好一边，提示还得留着。那另外三种呢？",
-        "【操作提示｜指向按计划开发】\n\n开工前，咱们先看看这四种情况在计划里都能不能找到。"
+        "【操作提示｜指向 6.2，接上节的讨论结果】\n\n上一节，咱们定了这样一条要求。两边都输错，只修好右边，旧图提示得留着。具体由哪项任务来测，还没定。",
+        "【操作提示｜复制中间的命令，在同一个 JSON Crack 项目的 Codex 对话中发送】\n\n现在用 plan-phase，让 GSD 按刚才定下的做法排出第一阶段的任务。拿到计划，咱们就从“只修好右边”这一步开始找。",
+        "【操作提示｜回到课件，指向 6.4，接下一页的示例】\n\n四种情况都安排了吗？检查清楚了，下一节再动手写测试、改功能。"
       ],
       "layout": "lesson-cover",
       "teaching": [],
@@ -124,15 +124,15 @@ window.lesson = {
     {
       "id": "p24",
       "segment": "怎么检查",
-      "label": "上一节生成的计划，符合这些要求吗",
-      "title": "上一节生成的计划，符合这些要求吗？",
+      "label": "刚排出来的计划，符合这些要求吗",
+      "title": "刚排出来的计划，符合这些要求吗？",
       "lead": "",
-      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"wf-banner\" data-reveal=\"0\">实操占位：对照原需求检查 6.2 的计划，找出需要人看的地方，判断能否开始开发</div></div>",
+      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"wf-banner\" data-reveal=\"0\">对照原需求找任务和检查方法　→　标出要人看的地方　→　判断能否开工</div></div>",
       "steps": [
         "现场核对计划"
       ],
       "script": [
-        "【操作提示｜停留在课件 p24】\n\n上一节生成的计划，符合这些要求吗？"
+        "【操作提示｜打开本节生成的计划，对照验收文档和质量报告，先找 AC-CR01-2】\n\n咱们回到刚才排出来的计划。哪项任务会测只修好右边？哪一步还得我们打开浏览器看？"
       ],
       "teaching": [],
       "source": "index.html#p24",
@@ -267,14 +267,14 @@ window.lesson = {
       "label": "什么时候可以让 AI 开始改代码",
       "title": "什么时候可以让 AI 开始改代码？",
       "lead": "需求对得上、检查没遗漏、改动范围清楚、知道何时停下来问人，就可以开始",
-      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"r-route\"><div data-reveal=\"0\"><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\">\n<g transform=\"rotate(-7 116 80)\" stroke=\"#5081bf\">\n <rect x=\"53\" y=\"19\" width=\"104\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\" transform=\"rotate(-8 105 84)\"/>\n <rect x=\"68\" y=\"10\" width=\"108\" height=\"131\" rx=\"6\" fill=\"white\"/>\n <path d=\"M84 31h40\" stroke-width=\"8\"/>\n <path d=\"M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59\" stroke=\"#abc9ec\" stroke-width=\"5\"/>\n</g><g stroke=\"#8e511c\" transform=\"rotate(34 167 89)\">\n <path d=\"M156 28h21v100l-11 22-10-22Z\" fill=\"#ffd470\"/>\n <path d=\"M156 128h21l-11 22Z\" fill=\"#ffecd0\"/>\n <path d=\"M156 28h21v15h-21Z\" fill=\"#ff9783\"/><path d=\"M166 53v65\"/>\n</g></svg><strong><i>6.2</i>制订计划</strong>原来的要求和新增的四种情况</div><div data-reveal=\"1\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><g transform=\"rotate(7 120 80)\" stroke=\"#16816f\">\n <rect x=\"68\" y=\"15\" width=\"108\" height=\"135\" rx=\"8\" fill=\"#e4faf1\"/>\n <rect x=\"100\" y=\"8\" width=\"44\" height=\"16\" rx=\"4\" fill=\"#238976\"/>\n <path d=\"M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17\" stroke-width=\"5\"/>\n <path d=\"M115 50h44M115 82h39M115 114h42\" stroke=\"#86bdad\" stroke-width=\"6\"/>\n</g></svg><strong><i>6.3</i>写下检查结果</strong>能否开工？还缺什么？哪一步要人看？</div><div data-reveal=\"2\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"13\" y=\"17\" width=\"214\" height=\"126\" rx=\"9\" fill=\"white\"/>\n <path d=\"M14 43h212M29 30h1m12 0h1m12 0h1\" stroke-width=\"5\"/><path d=\"M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26\"\n stroke=\"#5385c0\" stroke-width=\"7\"/><path d=\"M87 64h51M78 84h79\" stroke=\"#22957e\" stroke-width=\"7\"/><g stroke=\"#805027\"><path d=\"M181 109l39 35\" stroke-width=\"14\"/>\n <circle cx=\"155\" cy=\"83\" r=\"38\" fill=\"#ffdc74\" fill-opacity=\".54\" stroke-width=\"6\"/>\n <path d=\"M134 76q3-12 17-15\" stroke=\"white\" stroke-width=\"6\"/></g></svg><strong><i>6.4</i>通过后再开发</strong>先写测试，再改代码，最后看页面</div></div></div>",
+      "html": "<div class=\"wf62 review63 ch6-keep-lit\"><div class=\"r-route\"><div data-reveal=\"0\"><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\">\n<g transform=\"rotate(-7 116 80)\" stroke=\"#5081bf\">\n <rect x=\"53\" y=\"19\" width=\"104\" height=\"130\" rx=\"7\" fill=\"#d5e8ff\" transform=\"rotate(-8 105 84)\"/>\n <rect x=\"68\" y=\"10\" width=\"108\" height=\"131\" rx=\"6\" fill=\"white\"/>\n <path d=\"M84 31h40\" stroke-width=\"8\"/>\n <path d=\"M84 52h76M84 66h58M84 80h68M84 94h73M84 108h42M84 122h59\" stroke=\"#abc9ec\" stroke-width=\"5\"/>\n</g><g stroke=\"#8e511c\" transform=\"rotate(34 167 89)\">\n <path d=\"M156 28h21v100l-11 22-10-22Z\" fill=\"#ffd470\"/>\n <path d=\"M156 128h21l-11 22Z\" fill=\"#ffecd0\"/>\n <path d=\"M156 28h21v15h-21Z\" fill=\"#ff9783\"/><path d=\"M166 53v65\"/>\n</g></svg><strong><i>6.2</i>定好要求和做法</strong>原来的要求和新增的四种情况</div><div data-reveal=\"1\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><g transform=\"rotate(7 120 80)\" stroke=\"#16816f\">\n <rect x=\"68\" y=\"15\" width=\"108\" height=\"135\" rx=\"8\" fill=\"#e4faf1\"/>\n <rect x=\"100\" y=\"8\" width=\"44\" height=\"16\" rx=\"4\" fill=\"#238976\"/>\n <path d=\"M82 50l8 7 13-17 M82 82l8 7 13-17 M82 114l8 7 13-17\" stroke-width=\"5\"/>\n <path d=\"M115 50h44M115 82h39M115 114h42\" stroke=\"#86bdad\" stroke-width=\"6\"/>\n</g></svg><strong><i>6.3</i>写下检查结果</strong>能否开工？还缺什么？哪一步要人看？</div><div data-reveal=\"2\"><svg class=\"r-arrow\" viewBox=\"0 0 100 40\" fill=\"none\" stroke=\"#90521d\"\n stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n <path d=\"M5 30Q44 -5 94 23M76 6L94 23 68 28\"/></svg><svg class=\"r-art\" viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"#344a65\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"13\" y=\"17\" width=\"214\" height=\"126\" rx=\"9\" fill=\"white\"/>\n <path d=\"M14 43h212M29 30h1m12 0h1m12 0h1\" stroke-width=\"5\"/><path d=\"M35 64h42m12 0h49M51 84h12m15 0h79M51 104h63M35 124h26\"\n stroke=\"#5385c0\" stroke-width=\"7\"/><path d=\"M87 64h51M78 84h79\" stroke=\"#22957e\" stroke-width=\"7\"/><g stroke=\"#805027\"><path d=\"M181 109l39 35\" stroke-width=\"14\"/>\n <circle cx=\"155\" cy=\"83\" r=\"38\" fill=\"#ffdc74\" fill-opacity=\".54\" stroke-width=\"6\"/>\n <path d=\"M134 76q3-12 17-15\" stroke=\"white\" stroke-width=\"6\"/></g></svg><strong><i>6.4</i>通过后再开发</strong>先写测试，再改代码，最后看页面</div></div></div>",
       "steps": [
         "原需求和新要求",
         "记录判断理由",
         "从测试开始"
       ],
       "script": [
-        "【操作提示｜指向制订计划】\n\n回到咱们的项目。除了这次新增的四种情况，原来能正常比较、显示差异的功能，也得安排检查。",
+        "【操作提示｜指向上节定好的要求和做法】\n\n回到咱们的项目。除了这次新增的四种情况，原来能正常比较、显示差异的功能，也得安排检查。",
         "【操作提示｜指向检查结果】\n\n检查完，写下你的判断和理由。比如，哪一条还没安排，哪一步得停下来让人看。如果有遗漏，先补齐再决定。",
         "【操作提示｜指向按计划开发】\n\n计划通过，只说明可以开工。下一节，咱们先写一条测试，看看它能不能发现旧图提示出了问题。"
       ],
