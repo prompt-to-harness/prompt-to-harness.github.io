@@ -1,37 +1,3 @@
-.cue-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: 1px solid var(--color-rule);
-}
-.cue-list li {
-  display: grid;
-  grid-template-columns: 23% 1fr;
-  align-items: baseline;
-  gap: 1em;
-  padding: .8em 0;
-  border-bottom: 1px solid var(--color-rule);
-}
-.cue-list span { color: #0b6b5f; font-size: .9em; font-weight: 700; }
-.cue-list strong { font-weight: 400; }
-body[data-mode="slides"] .scene .step-status { display: none; }
-body.ch08[data-mode="slides"] .scene .lede { display: block; top: 177px; font-size: 25px; }
-body[data-mode="slides"] .cue-list { font-size: 27px; }
-body[data-mode="slides"] .cue-list li {
-  padding: 20px 24px;
-  grid-template-columns: 246px 1fr;
-}
-.cue-list li[aria-current] {
-  background: #e4ede5;
-  box-shadow: inset 5px 0 #0b6b5f;
-}
-.cue-list li[aria-current] strong { font-weight: 700; }
-body[data-mode="slides"] .cue-list li:not([aria-current]) { opacity: .6; }
-body[data-mode="slides"] .cue-list li.step-hidden { opacity: 0; }
-@media (max-width: 700px) {
-  body[data-mode="scroll"] .cue-list li { grid-template-columns: 1fr; gap: .15em; }
-}
-
 .section-topic { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .section-topic span { color: #797568; font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .section-topic-track { height: 6px; overflow: hidden; border-radius: 3px; background: #DEDACE; }
@@ -39,14 +5,35 @@ body[data-mode="slides"] .cue-list li.step-hidden { opacity: 0; }
 .section-topic[aria-current] span { color: #243042; font-weight: 700; }
 .section-topic[aria-current] .section-topic-fill { background: #243042; }
 
-.query-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .3em; }
-.query-actions > *, .query-dialog button, #p03a [data-skip-to] {
-  display: inline-block; padding: .3em .75em; border: 1px solid #0b6b5f;
-  border-radius: 6px; color: white; background: #0b6b5f; cursor: pointer;
-  font-weight: 600; line-height: 1.35; font-family: inherit; font-size: .8em; text-decoration: none;
+/* 上部为片名与人像，画面在固定位置替换。 */
+.ch08 { --teal: #09695f; --line: #d2cfc3; }
+.ch08 .material-index { color: var(--teal); white-space: nowrap; font-size: 15px; }
+body.ch08[data-mode="slides"] .step-status { display: none; }
+body.ch08[data-mode="slides"] .scene h2 { top: 82px; font-size: 39px; width: 890px; }
+body.ch08[data-mode="slides"] .scene .lede { top: 162px; width: 880px; font-size: 23px; display: block; }
+body.ch08[data-mode="slides"] .scene-content { top: 254px; height: 407px; }
+.story-frame { min-width: 0; line-height: 1.45; }
+body[data-mode="scroll"] .story-frame { padding: 14px 0; }
+.story-heading { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-bottom: 20px; }
+.story-heading h3 { margin-right: auto; font-size: 26px; }
+#p01 .story-heading { justify-content: flex-end; }
+.ch08 .stage-link, .ch08 .stage-copy {
+  display: inline-block; padding: 8px 16px; border: 1px solid var(--teal); border-radius: 5px;
+  font: 600 19px/1.4 var(--font-body); text-decoration: none; white-space: nowrap;
+  background: transparent; color: var(--teal);
 }
-.query-actions button:disabled { color: #555e5c; background: transparent; border-style: dashed; cursor: default; }
-.query-dialog { width: min(30em, 85vw); font-size: clamp(18px, 2vw, 26px); color: #243042; background: #faf9f3; border: none; border-radius: 12px; }
-.query-dialog::backdrop { background: #172a3080; }
-.query-dialog p { line-height: 1.6; user-select: text; }
-.query-dialog small { margin-left: .6em; }
+.ch08 .stage-link:hover, .ch08 .stage-copy:hover, .ch08 a.material-slot:hover { background: #e4ede5; }
+.copy-buffer { position: fixed; left: -2000px; }
+.ch08 .material-slot {
+  display: grid; place-items: center; min-height: 180px; padding: 1em;
+  border: 1px solid #b8b6ad; color: #535f68; text-decoration: none; text-align: center;
+}
+body.ch08[data-mode="slides"] .material-slot { height: 306px; font-size: 23px; }
+.fact { display: grid; grid-template-columns: 20% 42% 1fr; align-items: center; gap: 18px;
+  min-height: 88px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.fact b { color: var(--teal); font-size: 22px; }
+.fact-note { color: #4a5667; font-size: 21px; }
+@media (max-width: 1180px) {
+  body[data-mode="scroll"] .story-heading { flex-wrap: wrap; }
+  body[data-mode="scroll"] .fact { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+}

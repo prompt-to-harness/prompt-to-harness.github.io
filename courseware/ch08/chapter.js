@@ -5,14 +5,21 @@
   for (const scene of lesson.scenes) {
     if (!sections.has(scene.segment)) sections.set(scene.segment, []);
     sections.get(scene.segment).push(scene);
-    if (scene.steps.length !== scene.script.length) {
+    if (scene.steps.length !== scene.script.length || scene.frames.length !== scene.steps.length) {
       throw new Error(`${scene.id} 的展示步骤与讲述段数不一致`);
     }
     scene.cues = scene.steps.map((place, step) => {
       const [instruction, ...paragraphs] = scene.script[step].split('\n\n');
       const match = instruction.match(/^【操作提示｜(.+)】$/);
       if (!match || !paragraphs.length) throw new Error(`${scene.id} 缺少操作提示或讲述大意`);
-      return {id: `${scene.id}-step-${step + 1}`, place, action: match[1], paragraphs};
+      const id = `${scene.id}-step-${step + 1}`;
+      const frame = scene.frames[step];
+      const source = window.lessonSources[frame.source];
+      if (frame.source && !source) throw new Error(`${id} 缺少材料登记 ${frame.source}`);
+      const prompt = window.lessonPrompts[frame.promptKey];
+      if (frame.promptKey && !prompt) throw new Error(`${id} 缺少 Prompt`);
+      const url = source && (source.url || 'materials.html?cue=' + id);
+      return {id, place, action: match[1], paragraphs, frame, source, prompt, url};
     });
   }
   lesson.sections = sections;
