@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 370" width="1168" height="370" role="img" aria-labelledby="p6-title p6-description" lang="zh-CN">
+  <title id="p6-title">Agent 要再读一批，程序要做什么？</title>
+  <desc id="p6-description">以一次获准的查询为例。模型发出函数调用请求。程序检查范围和预算，通过后调用工具。程序拿到工具返回的原文，再把原文和进度组织进下一轮输入。模型收到后才能据此再选。评测在运行后对照新增原文、回答和调用代价。</desc>
+  <style>
+    .p6 text { font: 20px "Course Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; fill:#243042 }
+    .p6 .section { font-weight:700; font-size:23px }
+    .p6 .name { font-weight:700; font-size:24px }
+    .p6 .mid { text-anchor:middle }
+    .p6 .note { font-size:18px; fill:#536073 }
+    .p6 .wire { stroke:#243042; stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round; marker-end:url(#p6-tip) }
+    .p6 .symbol { stroke:currentColor; fill:none; stroke-width:2.35; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <defs>
+    <marker id="p6-tip" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="5.5" markerHeight="5.5">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#243042" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <g class="p6">
+    <rect width="1168" height="370" fill="#f4f2eb"/>
+    <g id="p6-loop">
+      <text class="section" x="5" y="34">8.2 · Agent 循环</text>
+      <g class="mid">
+        <rect x="6" y="67" width="195" height="208" rx="20" fill="#edebfb" stroke="#5a51d1" stroke-width="2.5"/>
+        <g class="symbol" transform="translate(80 93)" style="color:#5a51d1">
+          <path d="M23 1 V11 M16 1 H30 M4 19 Q4 11 12 11 H35 Q43 11 43 19 V34 Q43 42 35 42 H12 Q4 42 4 34 Z M0 23 V31 M47 23 V31 M15 23 V28 M31 23 V28 M19 34 H27"/>
+        </g>
+        <text class="name" x="103" y="180" style="font-size:29px;fill:#4439ad">模型</text>
+        <text x="103" y="218">根据反馈</text>
+        <text x="103" y="248">选择下一步</text>
+      </g>
+    </g>
+    <g id="p6-harness">
+      <rect x="429" y="4" width="733" height="291" rx="18" fill="#fffdfa" stroke="#243042" stroke-width="2.2"/>
+      <text id="p6-design-title" class="section" x="453" y="40">8.3 · Agent Harness 设计</text>
+      <text x="1137" y="39" text-anchor="end" class="note">程序</text>
+    </g>
+    <g id="p6-request" class="mid">
+      <text x="328" y="85" style="font-weight:700">函数调用请求</text>
+      <path class="wire" d="M201 105 H446"/>
+      <text x="328" y="137">再读一批</text>
+    </g>
+    <g id="p6-control" class="mid">
+      <rect x="454" y="59" width="276" height="93" rx="12" fill="#fce6dd" stroke="#d9481c" stroke-width="2"/>
+      <text class="name" x="592" y="98" style="fill:#ac3615">运行控制</text>
+      <text x="592" y="131">检查范围与预算</text>
+    </g>
+    <g id="p6-approval" class="mid">
+      <path class="wire" d="M731 105 H855"/>
+      <text class="note" x="794" y="90">通过</text>
+    </g>
+    <g id="p6-tool" class="mid">
+      <rect x="862" y="59" width="276" height="93" rx="12" fill="#e0f3ef" stroke="#0f8a7a" stroke-width="2"/>
+      <text class="name" x="1000" y="98" style="fill:#0b6b5f">工具设计</text>
+      <text x="1000" y="131">读取下一批原文</text>
+    </g>
+    <g id="p6-result">
+      <path class="wire" d="M1000 153 V197"/>
+      <text class="note" x="1015" y="183">工具返回原文</text>
+    </g>
+    <g id="p6-context">
+      <rect x="454" y="203" width="684" height="71" rx="12" fill="#f2ede1" stroke="#9c8b66" stroke-width="2"/>
+      <text class="name" x="487" y="247" style="fill:#6e6043">上下文工程</text>
+      <path d="M645 218 V259" stroke="#b0a17e" stroke-width="1.5"/>
+      <text x="680" y="246">组织用户要求、任务原文和查证进度</text>
+    </g>
+    <g id="p6-feedback" class="mid">
+      <text x="328" y="218" style="font-weight:700">下一轮输入</text>
+      <path class="wire" d="M453 239 H208"/>
+      <text x="328" y="271">原文和进度</text>
+    </g>
+    <g id="p6-evaluation">
+      <path d="M5 311 H1163" stroke="#b2afa6" stroke-width="1.8" stroke-dasharray="6 6"/>
+      <g class="symbol" style="color:#243042" transform="translate(10 328)">
+        <circle cx="13" cy="13" r="11"/>
+        <path d="M21 21 L32 32 M8 13 H18 M13 8 V18"/>
+      </g>
+      <text class="section" x="59" y="354">8.4 · 行为分析与评测</text>
+      <text x="374" y="353">回看这次补查</text>
+      <path d="M535 330 V359" stroke="#b2afa6" stroke-width="1.6"/>
+      <text x="579" y="353">新原文支持答案吗？</text>
+      <text x="906" y="353">多花了多少时间？</text>
+    </g>
+  </g>
+</svg>
