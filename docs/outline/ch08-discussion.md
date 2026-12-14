@@ -49,7 +49,7 @@ P、E、T 分别编号。小节号表示讲述顺序，同一份记录可以服�
 | 备课讲述 | 进度与入口 | 试排占比 |
 | --- | --- | --- |
 | <a id="two-paths"></a>[8.1 从 Workflow 到 Agent](ch08-01-narrative.md) | 讲述逻辑已确认。[七段讲述](ch08-01-narrative.md#walkthrough) · [第六段知识体系](ch08-01-narrative.md#knowledge-map) · <a id="ch08-81-ppt"></a>[PPT 与出镜安排](ch08-01-narrative.md#ch08-81-ppt) | 约 10% |
-| <a id="agent-mechanism"></a>[8.2 Agent 循环](ch08-02-narrative.md) | 待讲师审核。<a id="t2-design"></a>[教学设计](ch08-02-narrative.md#t2-design) · <a id="t2-cases"></a>[案例](ch08-02-narrative.md#t2-cases) · <a id="experiment-to-product"></a>[实验与产品](ch08-02-narrative.md#experiment-to-product) · <a id="mechanism-to-harness"></a>[衔接 8.3](ch08-02-narrative.md#mechanism-to-harness) | 约 20% |
+| <a id="agent-mechanism"></a>[8.2 Agent 循环](ch08-02-narrative.md) | [开场循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)已接入，1 页 3 步，附[逐字稿](../../courseware/ch08/speaker.html#p03f-step-1)。四段实验顺序已确认，后续实验页仍为预演稿，录制材料待讲师指定。<a id="t2-design"></a>[教学设计](ch08-02-narrative.md#t2-design) · <a id="t2-cases"></a>[案例](ch08-02-narrative.md#t2-cases) · <a id="experiment-to-product"></a>[实验与产品](ch08-02-narrative.md#experiment-to-product) · <a id="mechanism-to-harness"></a>[衔接 8.3](ch08-02-narrative.md#mechanism-to-harness) | 约 20% |
 | <a id="harness-design"></a>[8.3 Agent Harness 设计](ch08-03-narrative.md) | 讨论稿。<a id="tool-design"></a>[工具设计](ch08-03-narrative.md#tool-design) · <a id="context-engineering"></a>[上下文工程](ch08-03-narrative.md#context-engineering) | 45%～50% |
 | <a id="harness-validation"></a>[8.4 Agent 行为分析与 Harness 验证](ch08-04-narrative.md) | 讨论稿。<a id="decision-clip"></a>[验证案例](ch08-04-narrative.md#decision-clip) | 20%～25% |
 
@@ -104,7 +104,7 @@ P、E、T 分别编号。小节号表示讲述顺序，同一份记录可以服�
 | 材料 | 用在何处 | 来源、版本与下一步 |
 | --- | --- | --- |
 | T1 讲述顺序与大页 | 全课 | 按[各节备课讲述](#teaching)和[分镜深度](#storyboard-depth)取材，机制实验与具体讲法并行准备 |
-| T2 最小循环与路径对照 | 8.2 | [T2.1 教学设计](ch08-02-narrative.md#t2-design)和 [T2.2 案例取舍](ch08-02-narrative.md#t2-cases)待讲师审核。核对[实验与产品的对应关系](ch08-02-narrative.md#experiment-to-product)及[接入 8.3 的问题](ch08-02-narrative.md#mechanism-to-harness)，再准备教学实验工程 |
+| T2 最小循环与路径对照 | 8.2 | [实验工程已有候选记录](../agents/lesson-8-experiments.md#experiments)。讲师指定材料后，按[讲解案例](ch08-02-narrative.md#t2-cases)核对取材，复核[实验与产品的对应关系](ch08-02-narrative.md#experiment-to-product)及[接入 8.3 的问题](ch08-02-narrative.md#mechanism-to-harness) |
 | T3 工具与上下文的实现依据 | 8.3 | 从 [P2–P4](../agents/lesson-8-agent-build.md#product) 取同一设计的证据。P2 说明取舍，P3 提供工具独立测试，P4 提供消息组装检查和真实行动记录 |
 | T4 评价一次决策 | 8.4 | 用 P5 [整批结果](../agents/lesson-8-agent-build.md#decision-frequency)简述表现和现象分布，从正确题和错题中选一例。P6 对照判分和轨迹区分事实、假设与结论。需要区分不同解释时再用 E 做对照 |
 | T5 改动及去留依据 | 8.4，按需 | 只选能说明设计取舍的 P7 片段。核对 T4 原题、局部检查和全量复测，说明保留或撤回的理由。没有改动也可说明现有证据支持什么 |

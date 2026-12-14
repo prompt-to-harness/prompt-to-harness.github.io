@@ -47,6 +47,13 @@
     const {frame, source} = cue;
     const card = el('article', 'story-frame');
     card.dataset.reveal = step;
+    if (frame.diagram) {
+      const image = el('img', 'story-diagram');
+      image.src = frame.diagram;
+      image.alt = frame.alt;
+      card.append(image);
+      return card;
+    }
     const header = el('header', 'story-heading');
     if (frame.focus) header.append(el('h3', '', frame.focus));
     if (cue.prompt) header.append(copyButton(frame.promptKey));
