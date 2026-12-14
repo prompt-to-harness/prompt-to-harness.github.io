@@ -17,14 +17,13 @@
 }
 .ink62 .w-screen { width:min(100%,410px); height:168px; margin:auto; position:relative; font-size:21px }
 .ink62 .w-screen svg { position:absolute; inset:0; width:100%; height:100% }
-.ink62 .w-case { position:absolute; top:4px; left:24%; right:12%; font-size:17px; font-weight:700 }
+.ink62 .w-old-result { padding:3px 9px; background:#ffe59c; font-size:20px; font-weight:700 }
 .ink62 .w-inputs, .ink62 .w-output {
   position:absolute; inset:20% 3% 40%; display:grid; grid-template-columns:1fr 1fr; align-items:center
 }
 .ink62 .w-output { inset:61% 3% 5%; display:block; align-content:center }
 .ink62 del, .ink62 .w-bad { color:#a43525; font-weight:bold }
 .ink62 .w-n { background:#d6f2e1; padding:1px 12px }
-.ink62 .w-path:where(:has(.w-screen):has(> :nth-child(3))) .w-arrow { width:36px; left:-36px; top:75px }
 .ink62 .w-compact { grid-template-columns:1fr 1fr 1fr 1.3fr 1.14fr }
 .ink62 .w-compact + .w-caption span { display:inline-block }
 .ink62 .w-compact .w-art { height:105px }
@@ -156,11 +155,97 @@ body[data-mode="slides"] .ink62 .w-recovery > div:not(:has(~ div:not(.step-hidde
   .ink62 .w-notes > div { grid-template-columns:62px 1fr; font-size:19px }
   .ink62 .w-path { grid-template-columns:1fr; gap:68px }
   .ink62 .w-path > div .w-arrow { top:-45px; left:calc(50% - 20px); width:40px; transform:rotate(90deg) }
-  .ink62 .w-screen { font-size:18px }
+  .ink62 .w-screen, .ink62 .w-old-result { font-size:18px }
   .ink62 .w-tip { background:#ffeab1 }
 }
 @container (max-width:800px) {
   .ink62 .w-proof { grid-template-columns:1fr }
+}
+
+/* 6.2 实操。对话只截取本次选择需要的几行，点击可看大图。 */
+.ink62 .w-pair {
+  display:grid; grid-template-columns:46% 1fr; align-items:center;
+  gap:42px; font-size:21px; min-height:236px
+}
+.ink62 .w-pair .step-past, .ink62 .w-short .step-past, .ink62 .w-strip.step-past,
+.ink62 .w-commands .step-past { opacity:1 }
+.ink62 .w-short .w-art { height:112px }
+.ink62 .w-short .w-arrow { top:40px; width:60px; left:-48px }
+.ink62 .w-short > div > div { font-size:21px }
+.ink62 .w-done .w-art { height:130px }
+.ink62 .w-pending { margin:20px auto 0 }
+.ink62 .w-pending b { display:inline-block; color:#a43525; margin-right:18px; border-bottom:3px solid #d76a48; transform:rotate(-3deg) }
+/* p20 放映时依次回顾经过、选择和问题，阅读时三段顺排。 */
+body[data-mode="slides"] .w-recap > :is(.step-hidden, :has(~ div:not(.step-hidden))) { display:none }
+body[data-mode="scroll"] .w-recap > div + div { margin-top:38px; padding-top:28px; border-top:2px dashed #bfc6c1 }
+.ink62 .w-recap .step-past { opacity:1 }
+.ink62 .w-recap h3 { font:28px/1.35 'Course Title'; margin:0 0 18px }
+.ink62 .w-recap .w-done { padding-top:16px }
+.ink62 .w-recap .w-done > div > div { font-size:20px }
+.ink62 .w-recap .w-done .w-arrow { top:48px }
+.ink62 .w-tips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 38px }
+.ink62 .w-tips > div {
+  display:grid; grid-template-columns:108px 1fr; align-items:center; gap:12px;
+  text-align:left; font-size:20px; line-height:1.55
+}
+.ink62 .w-tips .w-art { height:86px }
+.ink62 .w-tips strong { font-size:24px; margin:0 }
+.ink62 .w-tips code { color:#126958; font-size:20px }
+.ink62 .w-skip {
+  display:grid; grid-template-columns:1fr 210px 1fr; gap:18px; align-items:center;
+  max-width:1090px; margin:auto
+}
+.ink62 .w-skip .w-arrow { position:static; display:block; width:104px; margin:auto }
+.ink62 .w-skip strong { margin:0; font-size:22px }
+.ink62 .w-next { margin-top:8px; color:#126958; font-size:20px }
+@container (max-width:940px) {
+  .ink62 .w-tips, .ink62 .w-skip { grid-template-columns:minmax(0,1fr) }
+  .ink62 .w-tips > div { grid-template-columns:72px 1fr }
+  .ink62 .w-recap .w-done .w-arrow { top:-45px }
+  .ink62 .w-skip .w-arrow { width:60px; transform:rotate(90deg); margin:14px auto 20px }
+}
+.ink62 .w-excerpt, .ink62 .w-excerpt img { display:block; width:100%; border-radius:7px }
+.ink62 .w-excerpt { margin:12px auto }
+.ink62 .w-excerpt:hover, .ink62 .w-excerpt:focus-visible { outline:3px solid #0f8a7a }
+.ink62 .w-strip { max-width:960px; margin:auto }
+.ink62 .w-commands { display:flex; gap:24px; justify-content:center; margin-top:16px; flex-wrap:wrap }
+.ink62 .w-copy.p-term {
+  width:fit-content; max-width:100%; margin:auto; padding:9px 84px 9px 16px;
+  text-align:left; font:20px/1.5 var(--p-body); color:#124f46; background:#dceee4
+}
+.ink62 .w-copy code { color:inherit; font-size:20px; white-space:pre-wrap; overflow-wrap:anywhere }
+.ink62 .w-copy .p-term-copy { background:#16593e; border-color:#16593e; top:6px }
+.ink62 .p-pop .w-copy { width:100%; background:transparent; color:#243042 }
+.ink62 .p-pop .w-copy code { font-family:var(--p-body) }
+.ink62 .w-loop-demo {
+  display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:center;
+  color:#a43525; font-weight:700; margin-bottom:18px
+}
+.ink62 .w-loop-demo > div:not(:nth-child(2)) { color:#243042 }
+.ink62 .w-loop-demo .w-art, .ink62 .w-choice .w-art { height:106px }
+.ink62 .w-loop { display:block; width:92%; max-width:154px; margin:auto }
+.ink62 .w-manifest .w-excerpt { max-width:460px }
+.ink62 .w-choice .w-notes > div { gap:24px }
+.ink62 .w-choice .w-copy { margin-top:16px }
+.ink62 .w-notice-demo { grid-template-columns:45% 1fr; gap:64px }
+.ink62 .w-design { align-self:start }
+.ink62 .w-mock { position:relative; height:238px; margin-top:10px }
+.ink62 .w-mock svg { position:absolute; inset:0; width:100%; height:100% }
+.ink62 .w-fields, .ink62 .w-last, .ink62 .w-notice { position:absolute; left:4%; right:4% }
+.ink62 .w-fields { top:18%; display:grid; grid-template-columns:1fr 1fr }
+.ink62 .w-fields em { color:#ac3615; font-weight:700; font-style:normal }
+.ink62 .w-notice { top:53%; background:#ffe59c; font-weight:bold; padding:4px }
+.ink62 .w-last { top:75% }
+.ink62 .w-notice-demo .w-excerpt { max-width:548px }
+@container (max-width:940px) {
+  .ink62 .w-pair { grid-template-columns:minmax(0,1fr); gap:22px }
+  .ink62 .w-pair > div { width:100%; max-width:600px; margin:auto }
+  .ink62 .w-loop-demo { font-size:18px }
+  .ink62 .w-commands { flex-direction:column }
+  .ink62 .w-mock { font-size:18px; height:280px }
+  .ink62 .w-fields { top:17%; line-height:1.3 }
+  .ink62 .w-fields code { white-space:nowrap }
+  .ink62 .p-pop .w-copy { padding:48px 0 0 }
 }
 
 /* 6.2 至 6.4：阅读时先给答案，演示时由各步带出答案。 */
@@ -257,6 +342,8 @@ body[data-mode="scroll"] .wf62 { margin-top: 18px; }
 .review63 .r-art { display: block; width: 100%; height: 166px; margin: auto; }
 .review63 .r-arrow { position: absolute; width: 76px; top: 66px; left: -55px; }
 .review63 .r-route > div { text-wrap: balance; }
+.review63 .r-route .p-term { font-size:20px; line-height:1.5; padding:10px 72px 10px 10px; background:#dceee4; color:#124f46 }
+.review63 .r-route .p-term-copy { top:7px; background:#16593e; border-color:#16593e }
 @container (min-width: 931px) {
   .review63 .r-route:has(> :nth-child(4)) .r-arrow {
     width: 48px; left: -41px; top: 74px;
