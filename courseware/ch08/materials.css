@@ -5,7 +5,29 @@ nav { padding: 12px 5%; border-bottom: 1px solid #d2cfc3; }
 nav a:last-child, header a:last-child { margin-left: auto; }
 main { width: min(1000px,90%); margin: 60px auto; }
 h1, h2 { font: 36px/1.3 'Course Title', sans-serif; }
-h2 { font-size: 28px; margin-top: 1.6em; }
+h2 { font-size: 28px; margin-top: 1.6em; scroll-margin-top: 24px; }
 article { padding: 14px 0; border-top: 1px solid #d2cfc3; }
 article p { font-size: 17px; margin: .4em 0; }
 small { color: #586474; }
+
+.station { margin-block: clamp(24px, 5vh, 50px); }
+.station h1 { margin: 8px 0 24px; font-size: clamp(28px, 4vw, 40px); }
+.station .agent { color: #5a51d1; }
+.station > a { display: inline-block; margin-bottom: 1em; }
+.instruction { display: grid; grid-template-columns: 5.4em 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid #d2cfc3; }
+.instruction p { margin: 0; }
+.station footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0 24px; }
+.station footer a:last-child {
+  margin-left: auto; padding: 10px 20px; color: #fff; background: #243042;
+  border-radius: 5px; font-weight: 700; text-decoration: none;
+}
+.station footer a:last-child:hover { background: #374961; }
+.station details { border-top: 1px solid #d2cfc3; }
+.station summary { padding: 12px 0; font-size: 18px; cursor: pointer; }
+.station details p { margin: 0 0 1em; }
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  nav, header { gap: 8px 16px; }
+  .instruction { grid-template-columns: 1fr; gap: 5px; padding-block: 12px; }
+  .station footer a:last-child { padding: 8px 12px; }
+}
