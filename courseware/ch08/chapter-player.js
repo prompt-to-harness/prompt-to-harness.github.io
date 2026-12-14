@@ -11,81 +11,11 @@
     }));
     window.lesson.segments.push({label, seconds: pages.reduce((sum, page) => sum + page.steps.length, 0)});
   }
-  const comparison = window.lessonSources.comparison;
-  const promptDialog = document.createElement('dialog');
-  promptDialog.className = 'query-dialog';
-  promptDialog.setAttribute('aria-label', '检索 Prompt');
-  promptDialog.innerHTML = '<form method="dialog"><strong>检索 Prompt</strong><p></p><button type="button">复制 Prompt</button> <button>关闭</button><small role="status"></small></form>';
-  document.body.append(promptDialog);
-  const question = promptDialog.querySelector('p');
-  const status = promptDialog.querySelector('small');
-  promptDialog.querySelector('button').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(question.textContent);
-      status.textContent = '已复制';
-    } catch {
-      const selection = window.getSelection();
-      selection.selectAllChildren(question);
-      status.textContent = document.execCommand('copy') ? '已复制' : '已选中原问，请按 ⌘C 或 Ctrl+C';
-    }
-  };
-  function addActions(task, viewId) {
-    const view = comparison.views[viewId];
-    const actions = document.createElement('div');
-    actions.className = 'query-actions';
-    if (view.prompt) {
-      const prompt = document.createElement('button');
-      prompt.type = 'button';
-      prompt.dataset.question = view.prompt;
-      prompt.textContent = '查看 Prompt';
-      actions.append(prompt);
-    }
-    const entry = document.createElement(comparison.ready ? 'a' : 'button');
-    entry.textContent = view.label;
-    if (comparison.ready) {
-      entry.href = comparison.path + '#' + viewId;
-      entry.target = '_blank';
-      entry.rel = 'noopener';
-    } else {
-      entry.disabled = true;
-      entry.textContent += '（占位）';
-    }
-    actions.append(entry);
-    task.append(actions);
-  }
-  document.addEventListener('click', event => {
-    const button = event.target.closest('button[data-question]');
-    if (!button) return;
-    question.textContent = comparison.prompts[button.dataset.question];
-    status.textContent = '';
-    promptDialog.showModal();
-  });
   for (const scene of scenes) {
     scene.seconds = scene.steps.length;
-    if (scene.html) continue;
-    const route = document.createElement('ol');
-    route.className = 'cue-list';
-    scene.cues.forEach(({place, action}, step) => {
-      const row = document.createElement('li');
-      row.dataset.reveal = step;
-      const medium = document.createElement('span');
-      medium.textContent = place;
-      const task = document.createElement('strong');
-      task.textContent = action;
-      if (scene.views?.[step]) addActions(task, scene.views[step]);
-      if (scene.skipTo && step === scene.steps.length - 1) {
-        const target = locator.entries.get(scene.skipTo);
-        const skip = document.createElement('a');
-        skip.href = locator.href(target.id);
-        skip.textContent = '跳到' + target.topic;
-        if (scene.id === 'p03a') skip.textContent = '进入 8.2 →';
-        skip.dataset.skipTo = target.id;
-        task.append('　', skip);
-      }
-      row.append(medium, task);
-      route.append(row);
-    });
-    scene.html = route.outerHTML;
+    scene.html = scene.cues.map((cue, step) =>
+      window.storyboard.render(scene, cue, step, locator).outerHTML
+    ).join('');
   }
   // 通过现有目录跳转，保留专注演示状态，并从目标页第一步开始。
   document.addEventListener('click', event => {
@@ -169,10 +99,12 @@
     const page = locator.label(scene.id, mode === 'slides' ? step : undefined);
     document.querySelector('#page-badge').textContent = page;
     document.querySelector('#position').textContent = `${page} · ${scene.title}`;
-    const rows = document.getElementById(scene.id).querySelectorAll('.cue-list li');
-    rows.forEach((row, index) => {
-      if (mode === 'slides' && index === step) row.setAttribute('aria-current', 'step');
-      else row.removeAttribute('aria-current');
-    });
+    if (mode === 'scroll') {
+      document.querySelectorAll('.story-frame[hidden]').forEach(frame => { frame.hidden = false; });
+    } else {
+      document.getElementById(scene.id).querySelectorAll('.story-frame').forEach((frame, index) => {
+        frame.hidden = index !== step;
+      });
+    }
   });
 })();

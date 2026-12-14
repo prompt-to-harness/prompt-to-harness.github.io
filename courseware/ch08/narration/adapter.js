@@ -4,11 +4,15 @@
   const ppt = {section, pages: scenes};
   const locator = createPptLocator(ppt);
   function group(scene) {
-    const segments = scene.cues.map(({id, place, action, paragraphs}, step) => ({
+    const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url}, step) => ({
       id,
       blocks: [
         {type: 'location', text: place, ppt: {id: scene.id, step}},
         {type: 'operation', text: action},
+        ...(source ? [{type: 'materials', items: [
+          {label: source.title, url, purpose: source.url ? source.task : '待补 · ' + source.task},
+        ]}] : []),
+        ...(prompt ? [{type: 'prompt', label: 'Prompt', text: prompt}] : []),
         {type: 'script', scene: scene.id, step, paragraphs},
         {type: 'preview', label: '对照当前 PPT', url: locator.href(scene.id, step)},
       ],
@@ -16,10 +20,10 @@
     return {id: scene.id, title: scene.title, segments};
   }
   window.narrationData = {
-    title: '第 8 课 · 逐字稿提纲',
+    title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '每个大页可继续拆分。点击页码预演对应步骤，切换提示标明要去哪里、看什么。终端、产品和回放素材待接入，改进演示按评测结果选用。',
+      status: '点击页码进入对应画面。未接入的页面只标注需要补充的内容。预演时按操作提示讲解，再返回原步骤。是否展开改动与复测取决于证据。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),
