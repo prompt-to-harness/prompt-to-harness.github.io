@@ -16,7 +16,7 @@ SNAPSHOT = 'a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb'
 LOCK = threading.Lock()
 
 # Only start a process in a newly created window. Never type into an existing shell.
-# A busy tab can be paused between E2 and E4, or waiting at the end of a replay.
+# A busy tab can be paused between E2 and E4, or waiting after a run.
 APPLE_SCRIPT = '''
 on run argv
     set tabName to item 1 of argv
@@ -70,7 +70,7 @@ def launch(entry):
 
 
 def snapshot(folder, tmp):
-    # E2–E4 使用独立的只读副本。也可以指定讲师课前备好的同版快照。
+    # 各次现场实验使用独立的只读副本，也可以指定课前备好的同版快照。
     if os.environ.get('DB'):
         path = Path(os.environ['DB']).expanduser().resolve()
     else:
@@ -86,16 +86,40 @@ def snapshot(folder, tmp):
     return str(path)
 
 
+def model_environment(env):
+    # 新开的 macOS Terminal 不继承课件服务的环境。可选的本机配置只引用现有凭据文件。
+    # 显式设置的地址和密钥视为一组，绝不从另一套配置补齐其中一项。
+    if 'LLM_API_KEY' in env or 'LLM_BASE_URL' in env:
+        return
+    profile = Path.home() / '.config/lerobot-experiments/ch08.json'
+    if not profile.is_file():
+        return
+    config = json.loads(profile.read_text(encoding='utf-8'))
+    if config['workspace'] != str(ROOT):
+        return
+    keys = []
+    for line in Path(config['key_file']).expanduser().read_text(encoding='utf-8').splitlines():
+        key, sep, value = line.partition('=')
+        if sep and key.strip().removeprefix('export ') == 'LLM_API_KEY':
+            keys.extend(shlex.split(value, comments=True))
+    if len(keys) != 1 or not keys[0].strip():
+        raise ValueError('请核对现场实验配置')
+    env.update(LLM_BASE_URL=config['base_url'], LLM_API_KEY=keys[0])
+
+
 def run_demo(folder, number, tmp):
-    # 模型地址、凭据与回放位置从讲师的终端环境读取，不经过网页或命令行。
+    # 网页仅传终端编号。打开窗口后，讲师在终端确认才发题。
     env = os.environ.copy()
-    if number == 1:
+    args = [str(number)]
+    if number in (1, 3, 4):
+        model_environment(env)
         env['DB'] = snapshot(folder, tmp)
         env.setdefault('LLM_MODEL', 'MiniMax-M4')
     if number in (3, 4):
         queries = json.loads((ROOT / 'courseware/ch08/queries.json').read_text(encoding='utf-8'))
         env['CH08_EXPECTED_Q3'] = queries['Q3']['text']
-    return subprocess.run([sys.executable, '-B', 'present.py', str(number)], cwd=folder, env=env).returncode
+        args = ['--live-q3']
+    return subprocess.run([sys.executable, '-B', 'present.py', *args], cwd=folder, env=env).returncode
 
 
 def present(entry):
@@ -108,8 +132,8 @@ def present(entry):
         else:
             with tempfile.TemporaryDirectory(prefix='ch08-') as tmp:
                 status = run_demo(folder, ENTRIES[entry], tmp)
-    except (OSError, subprocess.SubprocessError, KeyError, ValueError):
-        print('演示准备失败。请检查实验版本、快照校验值和原问表。')
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
+        print('演示准备失败。可打开本步备份画面，另行检查实验配置、快照和原问表。')
     try:
         input('\n演示已停。回车释放此窗口。')
         return status

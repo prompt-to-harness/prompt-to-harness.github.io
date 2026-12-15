@@ -35,6 +35,8 @@
 .object-cue-terminal, .object-cue-spec { --cue-edge: #93829f; --cue-fill: #f1eef4; }
 .object-cue-label { flex: 0 0 48px; font-weight: 600; }
 .object-cue-content { min-width: 0; overflow-wrap: anywhere; }
+.object-cue-terminal .object-cue-content { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.object-cue-terminal .object-cue-content a + a { color: #09695f; }
 .object-cue-content a {
   color: inherit;
   font: 600 14px/1.6 ui-monospace, "PingFang SC", monospace;

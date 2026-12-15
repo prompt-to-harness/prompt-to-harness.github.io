@@ -5,7 +5,7 @@
   const center = (size, role) => ({size, role, anchor: 'middle'});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
 
-  function task(card, cue, {copyButton, actionLink}) {
+  function task(card, cue, {el, copyButton}) {
     card.innerHTML = `
       <div class="cup-task">
         <div>
@@ -26,45 +26,80 @@
         </div>
         <img src="cup-task.svg" alt="机器人把杯子放到桌上">
       </div>`;
-    const pages = demoPages(cue.source);
-    const label = pages.length > 1 ? '打开演示页' : pages.length ? '打开 Workflow' : '预演检索助手';
-    const open = actionLink(cue, label + ' ↗');
-    open.dataset.demoSource = cue.frame.source;
-    const webStory = document.createElement('a');
-    webStory.className = 'stage-link';
-    webStory.href = 'materials.html?story=8.1-2';
+    const actions = card.querySelector('.task-actions');
+    const story = cue.frame.webStory;
+    const pages = demoPages(story);
+    actions.append(copyButton(cue.frame.promptKey));
+    if (pages.length === 2) {
+      const open = el('button', 'stage-link', '打开两版产品 ↗');
+      open.type = 'button';
+      open.dataset.demoSource = story;
+      open.title = '在浏览器中打开 Workflow 和 Agent，保留当前 PPT。';
+      actions.append(open);
+    }
+    const webStory = el('a', 'stage-link', '网页演示分镜 ↗');
+    webStory.href = 'materials.html?story=' + story;
     webStory.target = '_blank';
     webStory.rel = 'noopener';
-    webStory.textContent = '网页演示分镜 ↗';
-    card.querySelector('.task-actions').append(copyButton(cue.frame.promptKey), open, webStory);
+    actions.append(webStory);
+    const preview = pages.find(page => page.previewLabel);
+    if (preview) actions.append(el('small', 'demo-note', 'Workflow 可提问 · ' + preview.previewLabel + '（只读）'));
   }
 
-  function demoPages(source) {
-    return source.url ? [source, ...source.additionalPages.filter(page => page.url)] : [];
+  // 只打开双版同题分镜的两页。后续分镜即使补齐快照，也不会在开场一起打开。
+  function demoPages(story) {
+    const row = window.ch08Storyboard['8.1'].find(item => item.id === story && item.screenType === 'web');
+    const pages = row?.sources.map(src => window.lessonSources[src.id]) || [];
+    return pages.every(page => page?.url) ? pages : [];
   }
 
-  // 单页用原生链接。多页只在讲师点击时打开，浏览器拦截后留出逐个打开的入口。
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-demo-source]');
-    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const pages = demoPages(window.lessonSources[link.dataset.demoSource]);
-    if (pages.length < 2) return;
-    event.preventDefault();
-    for (const [index, page] of pages.entries()) {
-      const tab = window.open('about:blank', '_blank');
-      if (!tab) {
-        const dialog = createDialog('以下演示页被浏览器拦截，请逐个打开');
-        for (const pending of pages.slice(index)) {
-          const row = document.createElement('p');
-          row.append(window.storyboard.actionLink({source: pending}, pending.title + ' ↗'));
-          dialog.append(row);
-        }
-        dialog.showModal();
-        break;
-      }
-      tab.opener = null;
-      tab.location.replace(page.url);
+  function openProduct(page) {
+    const tab = window.open('about:blank', '_blank');
+    if (!tab) return false;
+    tab.opener = null;
+    tab.location.replace(page.url);
+    return true;
+  }
+
+  function showProductLinks(pages, message) {
+    const dialog = createDialog(message);
+    for (const source of pages) {
+      const row = document.createElement('p');
+      const retry = window.storyboard.actionLink({source}, (source.previewLabel || source.title) + ' ↗');
+      retry.addEventListener('click', () => {
+        row.remove();
+        if (!dialog.querySelector('a')) dialog.close();
+      });
+      row.append(retry);
+      dialog.append(row);
     }
+    dialog.showModal();
+  }
+
+  // 讲师机由课件服务一次交给系统浏览器打开两页，避免浏览器只接受一个弹窗。
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-demo-source]');
+    if (!button || button.disabled || event.defaultPrevented || !event.isTrusted) return;
+    const id = button.dataset.demoSource;
+    const pages = demoPages(id);
+    if (pages.length !== 2) return;
+    if (window.ch08OpenProducts) {
+      button.disabled = true;
+      try {
+        const opened = await window.ch08OpenProducts(id);
+        if (opened) return;
+        if (opened !== null) {
+          return showProductLinks(pages, '本机服务未能打开两版产品，请分别打开');
+        }
+      } catch {
+        return showProductLinks(pages, '未收到本机服务的确认，可单独打开产品');
+      } finally {
+        button.disabled = false;
+      }
+    }
+    // 未连接本机服务时仍可用浏览器打开，任何情况下都不替换 PPT。
+    const blocked = pages.filter(page => !openProduct(page));
+    if (blocked.length) showProductLinks(blocked, '浏览器拦截了新标签页，点击下方链接打开');
   });
 
   // 每个来源可附 trace，包含 runId、version、diagram（本地路径）、alt、fields、answer、stop。
@@ -73,7 +108,7 @@
     const columns = {
       versions: ['检索助手', '检索路径'],
       questions: ['检索任务', 'Agent 执行路径'],
-      repeats: ['比较帧率 · 独立运行', 'Agent 执行路径'],
+      repeats: ['同题重跑 · 独立运行', 'Agent 执行路径'],
     };
     const [subject, path] = columns[scene.view];
     const lanes = el('div', 'trace-lanes ' + scene.view);

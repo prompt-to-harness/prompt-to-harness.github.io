@@ -4,16 +4,26 @@
   const rows = window.ch08Storyboard?.['8.2'] || [];
   const pending = new Set();
   window.ch08LocalTerminals = local;
+  window.ch08BackupLink = backup => {
+    const link = document.createElement('a');
+    link.href = backup.url;
+    link.textContent = backup.label + ' ↗';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'terminal-backup';
+    return link;
+  };
   if (!local) return;
 
   // 从课件或逐字稿打开失败时，留在原页并保留当前步骤。
-  function showError(message, url) {
+  function showError(message, url, backup) {
     const dialog = document.createElement('dialog');
     dialog.setAttribute('aria-label', '未能打开终端');
     dialog.style.cssText = 'width:min(420px,80vw);padding:20px 24px;border:1px solid #c9d2cc;border-radius:8px;background:#fffdf7;color:#243042;font:17px/1.6 system-ui,sans-serif';
     dialog.innerHTML = '<b>未能打开终端</b><p></p><a target="_blank" rel="noopener">查看演示说明 ↗</a>　<button type="button">关闭</button>';
     dialog.querySelector('p').textContent = message;
     dialog.querySelector('a').href = url.href;
+    if (backup) dialog.querySelector('a').before(window.ch08BackupLink(backup), '　');
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.addEventListener('keydown', event => event.stopPropagation());
     dialog.onclose = () => dialog.remove();
@@ -29,7 +39,8 @@
     if (url.origin !== location.origin || url.pathname !== new URL('materials.html', location.href).pathname) return;
     const id = url.searchParams.get('src');
     const row = rows.find(item => item.id === url.searchParams.get('story'));
-    if (row?.screenType !== 'terminal' || !row.sources.some(src => src.id === id)) return;
+    const source = row?.sources.find(src => src.id === id);
+    if (row?.screenType !== 'terminal' || !source) return;
 
     event.preventDefault();
     if (pending.has(id)) return;
@@ -57,6 +68,6 @@
       anchor.removeAttribute('aria-busy');
     }
     if (notice) notice.textContent = message;
-    else showError(message, url);
+    else showError(message, url, source.backup);
   });
 })();

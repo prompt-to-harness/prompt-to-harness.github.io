@@ -30,4 +30,13 @@
     });
   }
   lesson.sections = sections;
+  const pptCodes = {};
+  for (const rows of Object.values(window.ch08Storyboard || {})) {
+    for (const row of rows) {
+      if (row.screenType === 'ppt' && row.pptId && row.sources?.[0]?.id) {
+        pptCodes[row.pptId] = row.sources[0].id;
+      }
+    }
+  }
+  lesson.pptCodes = pptCodes;
 })();

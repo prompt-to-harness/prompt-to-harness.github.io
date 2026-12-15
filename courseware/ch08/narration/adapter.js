@@ -1,7 +1,7 @@
 // PPT 口播按页面与步骤写回 script.json，非 PPT 分镜口播按分镜 ID 写回 storyboard-scripts.json。
 (() => {
-  const {section, scenes, sections} = window.lesson;
-  const ppt = {section, pages: scenes};
+  const {section, scenes, sections, pptCodes} = window.lesson;
+  const ppt = {section, pages: scenes, codes: pptCodes};
   const locator = createPptLocator(ppt);
   function group(scene) {
     const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url, frame}, step) => ({
@@ -32,9 +32,8 @@
       if (item.screenType === 'ppt') {
         const scene = byScene.get(item.pptId);
         if (!scene) continue;
-        const srcId = item.sources[0]?.id || item.pptId;
         const segments = scene.cues.map(({id, paragraphs}, step) => {
-          const stepLabel = scene.cues.length > 1 ? `${srcId} · 第 ${step + 1} 步` : srcId;
+          const stepLabel = locator.label(scene.id, step);
           const lines = paragraphs?.length ? paragraphs : (item.points ? [item.points] : []);
           const blocks = [
             {type: 'location', kind: 'ppt', label: 'PPT', text: stepLabel, url: locator.href(scene.id, step)},
@@ -54,9 +53,10 @@
         const cueBlocks = item.sources.map(src => {
           const registered = sources[src.id];
           const url = registered?.url || `materials.html?story=${encodeURIComponent(item.id)}&src=${encodeURIComponent(src.id)}`;
-          const labelText = src.label && src.label !== src.id ? `${src.id}（${src.label}）` : src.id;
+          const description = registered?.previewLabel || src.label;
+          const labelText = description && description !== src.id ? `${src.id}（${description}）` : src.id;
           const label = item.screenType === 'terminal' ? '终端' : '网页';
-          return {type: 'location', kind: item.screenType, label, text: labelText, url};
+          return {type: 'location', kind: item.screenType, label, text: labelText, url, backup: src.backup};
         });
         const lines = item.paragraphs?.length ? item.paragraphs : (item.points ? [item.points] : []);
         const scriptBlock = lines.length
@@ -88,7 +88,7 @@
     title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '点击页码查看对应画面。8.1 首页直达 Workflow，在产品侧栏查看本次运行。8.2 在循环图后切到终端，前三个停点共用一次查询。终端准备和操作提示见素材清单。',
+      status: '点击页码查看对应画面。在讲师机上，8.1 首页可同时打开 Workflow 与 Agent 离线模拟。8.2 在循环图后切到终端，前三个停点共用一次查询。终端准备和操作提示见素材清单。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),

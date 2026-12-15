@@ -180,6 +180,7 @@
             el.append(node('strong', block.label || '', 'object-cue-label'));
             const content = node('div', undefined, 'object-cue-content');
             content.append(externalLink(block.text + ' ↗', block.url));
+            if (block.backup) content.append(externalLink(block.backup.label + ' ↗', block.backup.url));
             el.append(content);
           } else {
             el = node('div', block.text, 'location'); pptLocation(el, block.ppt);
