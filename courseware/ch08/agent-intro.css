@@ -42,7 +42,8 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
 /* 开场原话和跳转入口 */
 .cup-task { display: grid; grid-template-columns: 1.61fr 1fr; gap: 20px; align-items: center; }
 .cup-task img { width: 100%; max-width: 440px; }
-.task-actions { display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; padding-left: 90px; }
+.task-actions { display: flex; flex-wrap: wrap; gap: 22px 36px; justify-content: center; padding-left: 90px; }
+.task-actions .demo-note { flex-basis: 100%; font: 18px/1.4 var(--font-body); color: var(--muted); text-align: center; }
 .agent-intro .stage-copy, .agent-intro .stage-link, .trace-link, .trace-query {
   background: none; border: 0; border-radius: 0; color: var(--ink); font: 27px/1.4 var(--p-title);
   cursor: pointer; text-decoration: none; position: relative; display: inline-block; padding: 4px 2px;
@@ -57,6 +58,7 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
   background: #fff0bc; color: var(--ink);
 }
 .query-dialog .stage-copy { border-color: var(--ink); color: var(--ink); font-size: 21px; padding: 12px 24px; }
+.query-dialog .stage-link { white-space: normal; }
 .handoff { position: relative; }
 .handoff .stage-link { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
 
@@ -122,6 +124,7 @@ body[data-mode="scroll"] .agent-intro .scene-content { container-type: inline-si
   .cup-task img { max-width: 280px; justify-self: center; }
   .task-actions { gap: 18px; }
   .task-actions .stage-copy, .task-actions .stage-link { font-size: 19px; }
+  .task-actions .demo-note { font-size: 15px; }
   .trace-lane { grid-template-columns: 44px 1fr auto; gap: 9px; }
   .trace-heading { flex-wrap: wrap; gap: 6px; }
   .trace-heading b, .trace-link { font-size: 19px; }

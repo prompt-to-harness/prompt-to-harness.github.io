@@ -1,7 +1,7 @@
 /* 第 7 课的全课进度与逐字稿联动，按第 8 课的操作提示逐步预演。 */
 (() => {
-  const {scenes, sections} = window.lesson;
-  const locator = createPptLocator({section: window.lesson.section, pages: scenes});
+  const {scenes, sections, pptCodes} = window.lesson;
+  const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
   // 预排阶段按停留点分配进度条宽度，试讲后再按时长调整。
   const sectionSegments = {};
   window.lesson.segments = [];

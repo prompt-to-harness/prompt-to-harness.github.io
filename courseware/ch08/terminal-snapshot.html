@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>8.2 · 终端备份画面</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="terminal-snapshot.css">
+  <script defer src="terminal-snapshot.js"></script>
+</head>
+<body>
+  <header>
+    <strong>8.2　终端备份</strong>
+    <nav aria-label="切换备份画面">
+      <a href="#e2">E2 提出请求</a><a href="#e3">E3 执行</a><a href="#e4">E4 回传</a>
+      <a href="#e5">E5 源码</a><a href="#q3-03">E6 记录一</a><a href="#q3-04">E6 记录二</a>
+    </nav>
+    <a href="index.html?mode=slides&amp;step=0#p07b">回到关系图 ↗</a>
+  </header>
+  <main>
+    <div class="meta"><span id="origin"></span><span id="source"></span></div>
+    <article id="e2" data-run="Q2-01" data-lines="2–3" hidden>
+      <h1>模型提出查询，程序还没执行</h1>
+      <section>
+        <h2>model_input <small>第 1 次调用</small></h2>
+        <p><em>user</em>　FineART 这个数据集的帧率是多少？</p>
+        <p><em>tools</em>　search_datasets(keyword)</p>
+        <p class="sub">在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。</p>
+      </section>
+      <section>
+        <h2>model_output <small>finish_reason = tool_calls</small></h2>
+        <p><em>tool_calls</em>　search_datasets　<mark>{"keyword": "FineART"}</mark></p>
+        <p><em>id</em>　call_function_g9hxxbz6re1r_1</p>
+      </section>
+    </article>
+    <article id="e3" data-run="Q2-01" data-lines="4–5" hidden>
+      <h1>程序拿到了结果，模型还没收到</h1>
+      <section>
+        <h2>tool_input <small>执行查询</small></h2>
+        <p><em>tool_call_id</em>　call_function_g9hxxbz6re1r_1</p>
+        <p>search_datasets　{"keyword": "FineART"}</p>
+      </section>
+      <section>
+        <h2>tool_output <small>返回 1 条记录</small></h2>
+        <p><em>tool_call_id</em>　call_function_g9hxxbz6re1r_1</p>
+        <p>lerobot/FineART　 robot_type = aloha　 <mark>fps = 30</mark></p>
+        <p>total_episodes = 40543　 license = cc-by-4.0</p>
+      </section>
+    </article>
+    <article id="e4" data-run="Q2-01" data-lines="6–9" hidden>
+      <h1>工具结果进入第二次模型输入</h1>
+      <section>
+        <h2>model_input <small>第 2 次调用 · 消息顺序</small></h2>
+        <p><em>user</em>　FineART 这个数据集的帧率是多少？</p>
+        <p><em>assistant</em>　search_datasets　{"keyword": "FineART"}</p>
+        <p class="indent">id = call_function_g9hxxbz6re1r_1</p>
+        <p><em>tool</em>　tool_call_id = call_function_g9hxxbz6re1r_1</p>
+        <p class="indent">lerobot/FineART　 robot_type = aloha　 <mark>fps = 30</mark></p>
+      </section>
+      <section>
+        <h2>model_output <small>答复原文</small></h2>
+        <p>FineART（`lerobot/FineART`）数据集的帧率是 **30 fps**。</p>
+        <p class="sub">end.reason = stop</p>
+      </section>
+    </article>
+    <article id="e5" data-run="agent.py" data-lines="197–208" hidden>
+      <h1>循环怎样继续，在哪里停</h1>
+      <section>
+        <pre><span># E5 和 E6 共用循环。每次从一条用户消息开始。</span>
+history = [user]
+for turn in range(1, max_turns + 1):
+    reply = <em>ask(history)</em>
+    if not reply.get("tool_calls"):
+        reason = <mark>"stop"</mark>
+        break
+    if turn == max_turns:
+        reason = <mark>"max_turns"</mark>
+        break
+    <em>history.append(reply)</em>
+    <em>history.extend(execute(reply))</em></pre>
+      </section>
+    </article>
+    <article id="q3-03" data-run="Q3-03" data-lines="6、10" hidden>
+      <div class="step" hidden data-lines="11–12">
+        <h1>第三次调用，模型直接推荐</h1>
+        <section>
+          <h2>model_output <small>答复摘录 · 省略表格与后文</small></h2>
+          <p>FineART 是 `aloha` 类型、30 fps。在 LeRobot 快照里，机器人类型同为 `aloha` 且帧率更高的数据集有 3 个，都是 50 fps：</p>
+          <p class="sub">……</p>
+          <p>建议先试 `lerobot/aloha_mobile_cabinet`，它在三者中片段最多、许可也宽松。</p>
+          <p class="sub">end.reason = stop　·　3 次模型调用，2 次查询</p>
+        </section>
+        <section class="audit">
+          <h2>独立核对 <small>模型未收到这项统计</small></h2>
+          <p>推荐的三份都是 aloha、50 fps。全库同类型且高于 30 fps 的有 <mark>18 份</mark>，回答把已查到的三份当成了全部。</p>
+        </section>
+      </div>
+    </article>
+    <article id="q3-04" data-run="Q3-04" data-lines="6、10" hidden>
+      <div class="step" hidden data-lines="11–18">
+        <h1>第三次调用，模型一次提出三个查询</h1>
+        <section>
+          <h2>tool_calls <small>search_datasets · 按顺序执行</small></h2>
+          <table>
+            <thead><tr><th>keyword</th><th>返回条数</th><th>核对返回的记录</th></tr></thead>
+            <tbody>
+              <tr><td>trossen</td><td>0</td><td>无记录</td></tr>
+              <tr><td>bimanual</td><td>2</td><td>bi_yam_follower，30 fps</td></tr>
+              <tr><td>mobile</td><td>3</td><td>与上次命中的三份相同</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>model_input <small>第 4 次调用</small></h2>
+          <p>程序把三条工具消息一起发回。新增符合要求的数据集 <mark>0 份</mark></p>
+        </section>
+      </div>
+      <div class="step" hidden data-lines="19–20">
+        <h1>第四次调用，模型给出推荐和检索范围</h1>
+        <section>
+          <h2>model_output <small>答复摘录 · 省略表格和部分说明</small></h2>
+          <p>如果想先挑一个试，我建议 `lerobot/aloha_mobile_cabinet`：集数最多，许可也宽松。</p>
+          <p class="sub">……</p>
+          <p>另外，检索是按 id 片段做的，每个关键词最多返回 5 条，所以上面不一定是全部 50 fps 的 aloha 数据集。</p>
+          <p class="sub">end.reason = stop　·　4 次模型调用，5 次查询</p>
+        </section>
+        <section class="audit">
+          <h2>独立核对</h2>
+          <p>首推记录的 robot_type 为 aloha，帧率为 <mark>50 fps</mark>。这两个字段无法证明两台机器人的具体构型相同。</p>
+        </section>
+      </div>
+    </article>
+    <template id="common-input">
+      <div class="step">
+        <h1>收到这批结果后，模型会怎么选？</h1>
+        <p class="question">我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？</p>
+        <section>
+          <h2>model_input <small>第 3 次调用 · 已收到的两批结果，按返回顺序摘录</small></h2>
+          <table>
+            <thead><tr><th>keyword</th><th>id</th><th>robot_type</th><th>fps</th></tr></thead>
+            <tbody>
+              <tr><td>FineART</td><td>lerobot/FineART</td><td>aloha</td><td>30</td></tr>
+              <tr><td rowspan="5">aloha</td><td>iantc104/av_aloha_sim_cube_transfer</td><td>null</td><td>25</td></tr>
+              <tr><td>iantc104/av_aloha_sim_thread_needle</td><td>null</td><td>25</td></tr>
+              <tr><td>lerobot/aloha_mobile_cabinet</td><td><em>aloha</em></td><td><mark>50</mark></td></tr>
+              <tr><td>lerobot/aloha_mobile_shrimp</td><td><em>aloha</em></td><td><mark>50</mark></td></tr>
+              <tr><td>lerobot/aloha_mobile_wipe_wine</td><td><em>aloha</em></td><td><mark>50</mark></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="sub">可用工具　search_datasets(keyword)　·　程序还可调用模型 2 次（含本次），余量未发给模型</p>
+      </div>
+    </template>
+    <footer>
+      <button type="button" id="prev">← 上一步</button>
+      <span id="position" aria-live="polite"></span>
+      <button type="button" id="next"></button>
+    </footer>
+  </main>
+</body>
+</html>

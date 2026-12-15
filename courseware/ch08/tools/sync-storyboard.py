@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 CH08_DIR = Path(__file__).resolve().parents[1]
@@ -58,6 +59,15 @@ def parse_sources(cell: str, section: str, screen_type: str) -> list[dict]:
         src_id = m.group(1).strip()
         note = clean_md(m.group(2) or '')
         item = {'id': src_id, 'label': note or src_id}
+        # 同一终端可跨镜复用，备份按每一镜、每个入口分别登记。
+        if section == '8.2' and screen_type == 'terminal':
+            backup = re.fullmatch(
+                r'\s*\[([^\]]+)\]\(\.\./\.\./courseware/ch08/terminal-snapshot\.html#([a-z0-9-]+)\)',
+                part[m.end():],
+            )
+            if not backup:
+                raise ValueError(f'{src_id} 缺少有效的备份画面：{part}')
+            item['backup'] = {'label': backup[1], 'url': 'terminal-snapshot.html#' + backup[2]}
         if screen_type == 'ppt' and note:
             item['pptId'] = strip_code(note)
         items.append(item)
@@ -150,6 +160,17 @@ def build_output(section: str) -> tuple[str, list[dict]]:
     storyboard_scripts = json.loads(STORYBOARD_SCRIPTS.read_text()) if STORYBOARD_SCRIPTS.exists() else {}
     registered = set(re.findall(r'^\s*"([\d.]+-(?:html|terminal)-\d+)"\s*:', (CH08_DIR / 'lesson-sources.js').read_text(), re.M))
     queries = json.loads((CH08_DIR / 'queries.json').read_text())
+    if section == '8.2':
+        # 备份要保留实跑时的原问，换题后不能自动套用旧结果。
+        snapshot = (CH08_DIR / 'terminal-snapshot.html').read_text()
+        anchors = re.findall(r'<article id="([a-z0-9-]+)"', snapshot)
+        links = [s['backup']['url'].split('#')[1] for row in rows
+                 if row['screenType'] == 'terminal' for s in row['sources']]
+        if links != anchors or len(links) != len(set(links)):
+            raise ValueError('8.2 终端分镜与备份画面缺失、重复或顺序不一致')
+        for key in ('Q2', 'Q3'):
+            if queries[key]['text'] not in unescape(snapshot):
+                raise ValueError(f'8.2 备份与 {key} 原问不一致，请重新核对实跑记录')
     for row in rows:
         if row['screenType'] != 'ppt':
             for src in row['sources']:

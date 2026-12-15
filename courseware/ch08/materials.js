@@ -1,7 +1,7 @@
 // 演示页、逐字稿与清单共用同一份分镜表。终端入口按分镜定位，按内容源编号复用。
 (() => {
-  const {scenes, sections, section} = window.lesson;
-  const locator = createPptLocator({section, pages: scenes});
+  const {scenes, sections, section, pptCodes} = window.lesson;
+  const locator = createPptLocator({section, pages: scenes, codes: pptCodes});
   const main = document.querySelector('main');
   const params = new URLSearchParams(location.search);
   const el = (tag, text) => {
@@ -35,12 +35,17 @@
 
   const board = window.ch08Storyboard || {};
   const materialRows = sectionId => (board[sectionId] || []).filter(row => row.screenType !== 'ppt');
+  // 分镜描述正式录制的目标。仅有预演页时，用登记的可用范围说明当前能做什么。
+  function previewSource(item) {
+    return item.sources.map(src => window.lessonSources[src.id]).find(source => source?.previewLabel);
+  }
   function terminalLink(item, src) {
     const href = 'materials.html?' + new URLSearchParams({story: item.id, src: src.id});
     const prefix = window.ch08LocalTerminals ? '打开终端' : '终端说明';
     return link(`${prefix} · ${src.id}（${src.label}）`, href);
   }
-  const storyId = params.get('story');
+  // 兼容从原 PPT 步骤地址进入的书签。
+  const storyId = params.get('story') || entries.find(({cue}) => cue.id === params.get('cue'))?.cue.frame.webStory;
   if (storyId && /^8\.[1-4]-\d+$/.test(storyId)) {
     const sectionId = storyId.split('-')[0];
     const items = materialRows(sectionId);
@@ -67,8 +72,8 @@
 
       if (item.screenType === 'terminal') {
         const notice = el('p', window.ch08LocalTerminals
-          ? '点击终端编号，在讲师机打开或切回相应终端。翻到下一分镜不会执行实验。'
-          : '这里提供终端演示说明。实际实验由讲师在本机运行。');
+          ? '点终端编号打开或切回现场。点备份直接看本步记录，不会发起模型调用。'
+          : '现场实验由讲师在本机运行。可直接打开本步备份。');
         notice.id = 'terminal-state';
         notice.setAttribute('role', 'status');
         main.append(notice);
@@ -83,14 +88,17 @@
         if (item.screenType === 'terminal') {
           if (window.ch08LocalTerminals) line.append(terminalLink(item, src));
           else line.append(el('span', src.id + ' · ' + src.label));
+          if (src.backup) line.append(window.ch08BackupLink(src.backup));
           line.append(el('small', reg.need));
           line.className = 'terminal-source';
           if (src.id === focusSrc) line.setAttribute('aria-current', 'true');
         } else if (reg?.url) {
-          const a = link(`${src.id} · ${src.label} ↗`, reg.url);
+          const a = link(`${src.id} · ${reg.previewLabel || src.label} ↗`, reg.url);
           a.target = '_blank';
           a.rel = 'noopener';
-          line.append(a, el('small', '　已接入'));
+          line.append(a, el('small', reg.previewLabel ? '　只读' : '　已接入'));
+        } else if (reg?.localOnly) {
+          line.append(el('span', `${src.id} · ${reg.previewLabel || src.label}`), el('small', '　仅限讲师机'));
         } else {
           line.append(el('span', `${src.id} · ${src.label}`), el('small', `　待补（${reg?.need || '等产品确定后接入'}）`));
         }
@@ -105,16 +113,18 @@
         box.append(el('strong', label), el('p', text));
         return box;
       };
-      main.append(mkBlock('本步讲什么', item.points));
+      const preview = previewSource(item);
+      main.append(mkBlock(preview ? '录制目标' : '本步讲什么', item.points));
       const terminal = item.screenType === 'terminal';
       if (item.supplement) main.append(mkBlock(terminal ? '补充说明' : '补充说明（完整逻辑）', item.supplement));
-      if (item.status) main.append(mkBlock(terminal ? '当前状态' : '当前状态与备注', item.status));
+      const status = preview?.need || item.status;
+      if (status) main.append(mkBlock('当前状态', status));
       if (item.action) main.append(mkBlock('操作提示', item.action));
 
       const controls = el('footer');
       if (prev) controls.append(link(`← 上一分镜 · ${prev.id}`, `materials.html?story=${encodeURIComponent(prev.id)}`));
       if (next) controls.append(link(`下一分镜 · ${next.id} ${next.theme} →`, `materials.html?story=${encodeURIComponent(next.id)}`));
-      if (resume) controls.append(link(`${resumeLabel}（${resume.pptId}）`, locator.href(resume.pptId, 0)));
+      if (resume) controls.append(link(`${resumeLabel}（${locator.label(resume.pptId) || resume.pptId}）`, locator.href(resume.pptId, 0)));
       main.append(controls);
 
       const promptBox = promptDetailsByKey(item.promptKey);
@@ -206,7 +216,7 @@
   }
 
   main.append(el('h1','第 8 课 · 素材清单'),
-    el('p','按讲述顺序登记。待补项仅用于预演，实验记录由讲师明确指定后接入。'));
+    el('p','按讲述顺序登记。8.2 可从终端编号旁直接打开本步备份。待补项仅用于预演。'));
   for (const [label, pages] of sections) {
     const title = el('h2', label);
     const secNum = label.split(' ')[0];
@@ -225,19 +235,24 @@
         for (const src of item.sources) {
           const reg = sources[src.id];
           if (item.screenType === 'terminal') {
-            heading.append(terminalLink(item, src));
+            const pair = el('span');
+            pair.className = 'terminal-pair';
+            pair.append(terminalLink(item, src));
+            if (src.backup) pair.append(window.ch08BackupLink(src.backup));
+            heading.append(pair);
           } else if (reg?.url) {
-            const a = link(`${src.id} ↗`, reg.url);
+            const a = link(src.id + (reg.previewLabel ? '（' + reg.previewLabel + '）' : '') + ' ↗', reg.url);
             a.target = '_blank';
             a.rel = 'noopener';
             heading.append(a);
           } else {
-            heading.append(link(`${src.id}（待补）`, `materials.html?story=${encodeURIComponent(item.id)}&src=${encodeURIComponent(src.id)}`));
+            const label = reg?.localOnly ? '说明' : '待补';
+            heading.append(link(`${src.id}（${label}）`, `materials.html?story=${encodeURIComponent(item.id)}&src=${encodeURIComponent(src.id)}`));
           }
         }
         heading.append(link('逐字稿', 'speaker.html#' + item.id));
         if (item.promptKey) heading.append(link(item.promptKey + ' 原问', '#' + queryId(item.promptKey)));
-        row.append(heading, el('p', `${item.points}　[${item.status}]`));
+        row.append(heading, el('p', previewSource(item) ? item.action : `${item.points}　[${item.status}]`));
         main.append(row);
       }
       continue;

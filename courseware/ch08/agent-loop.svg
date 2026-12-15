@@ -41,7 +41,7 @@
       <path d="M1 37v-3a16 13 0 0 1 32 0v3"/>
     </g>
     <text class="heading" x="178" y="66">用户提问</text>
-    <text x="178" y="103">查前三条的帧率</text>
+    <text x="178" y="103">查 FineART 的帧率</text>
     <rect class="node" x="430" y="12" width="308" height="124" rx="22" fill="#ebe9fc" stroke="#6155c7"/>
     <g class="icon" transform="translate(459 54)" stroke="#5046ae">
       <path d="M20 0v8M3 20H0v10h3m34-10h3v10h-3"/>

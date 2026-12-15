@@ -79,11 +79,11 @@
   }
 
   const read = {
-    '8.2-3': '原问里有检索词、顺序和数量，缺少本地记录。先看 tools，再看 tool_calls。前者是程序提供的工具说明，后者是模型提出的具体请求。在这次实验中，模型请求调用 search_datasets，把参数 keyword 设为 aloha。用函数名和参数提出请求，叫作函数调用（Function Calling）。这时还没有查库。',
-    '8.2-4': '程序检查工具名和参数，再查只读快照。工具按完整 ID 升序最多返回五条。在这次实验记录里，第三条是 lerobot/aloha_mobile_cabinet，帧率为 50 fps，也就是每秒 50 帧。这条记录还在程序的 results 变量里，模型尚未收到它。',
-    '8.2-5': '把工具消息里的 tool_call_id 与请求中的 id 配对，在第二次模型输入中找到同一条记录和 50 fps。用户只问了一次。程序把原问、上次请求和结果一起送入模型，模型才能利用新证据。这次答复中的前三条帧率依次为 25、25、50 fps。',
+    '8.2-3': '原问给出了数据集名称 FineART，缺少快照中的帧率。先看 tools 里的工具说明，再看 tool_calls 里的具体请求。模型可以请求调用 search_datasets，把 keyword 设为 FineART。这样用函数名和参数提出请求，叫作函数调用（Function Calling）。此时程序还没查库。',
+    '8.2-4': '程序检查工具名和参数，执行只读查询。快照中 lerobot/FineART 的 fps 是 30，也就是每秒 30 帧。查询结果已经保存在程序的 results 变量里，模型还没收到它。',
+    '8.2-5': '把工具消息里的 tool_call_id 与请求中的 id 配对，在第二次模型输入中找到 lerobot/FineART 和 30 fps。用户只问了一次。程序把原问、模型的请求和查询结果一起发回，模型就能用这条记录回答。',
     '8.2-6': '每次调用模型，程序都检查回复。没有新的工具请求就正常退出。若最后一次调用仍有请求，程序在执行前就停下。循环写明了如何推进，检索词由模型选择。次数上限保存在程序里，实验没有把剩余次数发给模型。',
-    '8.2-7': '第三条记录取自 ID 含 aloha 的子集，发布者名下第一条却要从这个发布者的全部记录里找。两个排序范围不同。先遮住后续动作，看当时能否确认两条 ID 及帧率，再核对模型的选择、程序的执行和停止原因。即使正常停止，仍要检查是否有依据算出差值。',
+    '8.2-7': 'FineART 的机器人类型是 aloha，帧率是 30 fps。要推荐另一份数据集，还要核对候选的 robot_type 和 fps。例如 lerobot/aloha_mobile_cabinet 的类型是 aloha，帧率为 50 fps，两项都符合。ID 里有 aloha 只能提供检索线索。看到合格候选后，模型可以答复，也可以再查。对照两次运行，分别检查程序为什么停、推荐有没有依据。',
   };
   const loopCode = `history = [user]
 for turn in range(1, max_turns + 1):
@@ -108,6 +108,9 @@ for turn in range(1, max_turns + 1):
     open.rel = 'noopener';
     open.textContent = '工具调用实验 ↗';
     actions.append(open);
+    const backup = window.ch08BackupLink(first.sources[0].backup);
+    backup.classList.add('stage-link');
+    actions.append(backup);
     card.append(actions);
     const notes = document.createElement('div');
     notes.className = 'loop-reading';
@@ -134,6 +137,7 @@ for turn in range(1, max_turns + 1):
       link.href = 'materials.html?story=' + row.id;
       link.textContent = '查看本步演示说明 ↗';
       notes.append(link);
+      for (const src of row.sources) notes.append('　', window.ch08BackupLink(src.backup));
     }
     card.append(notes);
   }

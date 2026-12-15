@@ -1,18 +1,23 @@
-// 原问见 queries.json。8.1 内容源按 8.1-html-1～6 同名登记；未填入真实地址前，点击自动落到干净的纯文字说明页。
+// 原问见 queries.json。网页地址只按分镜里的内容源编号登记，PPT、逐字稿与素材清单共用。
+// previewLabel 标明当前只能预演。正式现场页交付后再移除，并核对分镜所需的记录。
 const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.location?.hostname)
   || window.location?.protocol === "file:";
+// 登记表保持标准 JSON，本机课件服务按分镜编号读取同一份产品地址。
 window.lessonSources = {
   "8.1-html-1": {
     "title": "8.1-html-1 · Workflow 空白产品页",
     "task": "8.1 · 本机产品（①）",
-    "need": "启动本机 Workflow 服务后打开空白产品页，确认输入框为空、模型调用为 0，再粘贴 Q1 提交并查看侧栏。",
-    "url": localLessonPreview ? "http://127.0.0.1:8863/" : null
+    "need": "空白页应显示 0 次模型调用。提交问题会请求模型。",
+    "localOnly": true,
+    "url": "http://127.0.0.1:8863/"
   },
   "8.1-html-2": {
-    "title": "8.1-html-2 · Agent 空白产品页",
-    "task": "8.1 · 产品现场（②）",
-    "need": "等 Agent 产品 P4 网页与侧栏验收确定后接入（离线模拟样例参考本机 127.0.0.1:8865）。提交 Q1 后核对答复与侧栏一步行动，保留页面不刷新。",
-    "url": null
+    "title": "8.1-html-2 · Agent 检索助手",
+    "task": "8.1 · 本机预演（②）",
+    "previewLabel": "Agent 离线模拟",
+    "need": "Agent 仅提供 5 个只读模拟样例，不能现场提问。样例不含 Q1、Q2、Q3，不能用作同题对照或换题回放。",
+    "localOnly": true,
+    "url": "http://127.0.0.1:8865/"
   },
   "8.1-html-3": {
     "title": "8.1-html-3 · Agent Q1 同题重跑快照 #1",
@@ -27,49 +32,36 @@ window.lessonSources = {
     "url": null
   },
   "8.1-html-5": {
-    "title": "8.1-html-5 · Agent Q2 帧率换题快照 #1",
+    "title": "8.1-html-5 · Agent Q2 查 FineART 帧率",
     "task": "8.1 · 换题观察（④）",
-    "need": "等产品确定后补跑 Q2 帧率题快照 HTML，对照不同任务下所需证据与运行链路的变化。",
+    "need": "等产品确定后补跑 Q2，保留 Agent 查到 FineART 帧率的网页快照。",
     "url": null
   },
   "8.1-html-6": {
-    "title": "8.1-html-6 · Agent Q3 比较换题快照 #2（预设）",
+    "title": "8.1-html-6 · Agent Q3 推荐替代数据集（预设）",
     "task": "8.1 · 换题观察（⑤ 预设）",
-    "need": "预设换题位置，等产品确定后按需补跑 Q3 比较题快照 HTML。",
+    "need": "等产品确定后按需补跑 Q3，保留核对机器人类型、比较帧率和给出推荐的网页快照。",
     "url": null
-  },
-  "comparison": {
-    "title": "Workflow 检索助手",
-    "task": "8.1 · 本机产品",
-    "need": "启动本机 Workflow 服务后打开空白产品页。Agent 与回放快照见 8.1-html-2～6，未接入前点「网页演示分镜」打开干净的纯文字说明页。",
-    "url": localLessonPreview ? "http://127.0.0.1:8863/" : null,
-    "additionalPages": [
-      {"title": "8.1-html-2 · Agent 现场提问", "url": null},
-      {"title": "8.1-html-3 · Agent Q1 同题重跑 #1", "url": null},
-      {"title": "8.1-html-4 · Agent Q1 同题重跑 #2", "url": null},
-      {"title": "8.1-html-5 · Agent Q2 帧率换题", "url": null},
-      {"title": "8.1-html-6 · Agent Q3 比较换题", "url": null}
-    ]
   },
   "8.2-terminal-1": {
     "title": "Q2 工具调用实验",
     "task": "E2–E4 · 同一次运行",
-    "need": "现场输入一次 Q2。依次停在模型提出请求、程序拿到记录、结果进入下一次输入的位置。三次都沿用同一终端与请求编号。"
+    "need": "输入一次 Q2。若有多项请求，选一项跟到回传。E2、E3、E4 的备份来自同一次课前运行 Q2-01。"
   },
   "8.2-terminal-2": {
     "title": "最小 Agent 的循环代码",
     "task": "E5 · 只读代码",
-    "need": "打开实验的自动循环，定位模型调用、两处退出条件和历史更新。此处只读代码，不重跑帧率题。"
+    "need": "只读自动循环，定位模型调用、退出条件和历史更新。备份摘录同版 agent.py 第 197–208 行。"
   },
   "8.2-terminal-3": {
     "title": "Q3 第一次独立运行",
-    "task": "E6 · 回放一",
-    "need": "待讲师指定第一份 Q3 回放。先遮住下一步回复，核对输入中的证据和可用工具，另查程序剩余额度。"
+    "task": "E6 · 现场一",
+    "need": "回车确认 Q3 后自动执行。先保留本次结果或停止原因。备份一从 Q3-03 第三次模型输入开始。"
   },
   "8.2-terminal-4": {
     "title": "Q3 第二次独立运行",
-    "task": "E6 · 回放二",
-    "need": "待讲师指定第二份 Q3 回放。核对两次的原问、版本和条件，对读请求、执行和停止原因。路径一致也如实呈现。"
+    "task": "E6 · 现场二",
+    "need": "再次确认同一句 Q3，独立运行。备份二从 Q3-04 的相同证据开始。对照时先看两份输入，再分别展开下一步。"
   },
   "cupTask": {
     "title": "杯子任务",
@@ -210,3 +202,8 @@ window.lessonSources = {
     "url": null
   }
 };
+if (!localLessonPreview) {
+  for (const source of Object.values(window.lessonSources)) {
+    if (source.localOnly) source.url = null;
+  }
+}

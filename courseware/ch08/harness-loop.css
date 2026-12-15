@@ -36,6 +36,7 @@ body.ch08[data-mode="scroll"] .harness-loop .p-refs a { white-space: normal; }
 body.ch08[data-mode="scroll"] .agent-loop .story-frame { overflow: visible; }
 body.ch08[data-mode="scroll"] .loop-pan { overflow-x: auto; }
 body.ch08[data-mode="scroll"] .loop-actions { margin: 16px 0; }
+body.ch08[data-mode="scroll"] .loop-actions .terminal-backup { display: none; }
 .loop-reading { font: 18px/1.8 var(--font-body); }
 .loop-reading h3 { font: 700 22px/1.5 var(--font-body); margin: 30px 0 10px; }
 .loop-reading p { margin: 10px 0; }
