@@ -39,8 +39,9 @@
     }
     if (!copied) window.prompt('请复制原问', prompt);
     else {
+      button.dataset.label ||= button.textContent;
       button.textContent = '已复制';
-      setTimeout(() => { button.textContent = '复制 Prompt'; }, 1700);
+      setTimeout(() => { button.textContent = button.dataset.label; }, 1700);
     }
   });
 
@@ -48,12 +49,22 @@
     const {frame, source} = cue;
     const card = el('article', 'story-frame');
     card.dataset.reveal = step;
+    if (scene.layout === 'harness-loop') {
+      window.harnessLoop.relation(card, scene, step, copyButton);
+      return card;
+    }
     if (frame.diagram) {
       const image = el('img', 'story-diagram');
       image.src = frame.diagram;
       image.alt = frame.alt;
-      card.append(image);
-      if (cue.prompt) card.append(copyButton(frame.promptKey));
+      if (scene.layout === 'agent-loop') {
+        const diagram = el('div', 'loop-pan');
+        diagram.append(image);
+        card.append(diagram);
+      } else card.append(image);
+      if (scene.layout === 'agent-loop' && cue.prompt) {
+        window.harnessLoop.experiment(card, copyButton(frame.promptKey));
+      } else if (cue.prompt) card.append(copyButton(frame.promptKey));
       return card;
     }
     if (scene.layout === 'agent-intro') {

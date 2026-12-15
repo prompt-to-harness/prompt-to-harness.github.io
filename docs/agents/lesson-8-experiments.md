@@ -11,7 +11,7 @@
 3. 实验代码和说明单独放在 `productbuild` 的 `products/lerobot-experiments/` 下。用到产品工具或轨迹时，指定可复现的版本和输入。不得改产品文件、共用可写日志或让产品依赖实验。
 4. 开发 Codex 按任务交回，助手独立复核后按[交验格式](lesson-8-agent-build.md#review)单独汇报。实验待审或需要补证据，只影响依赖它的材料。涉及产品行为的疑点交给 P 核验。
 
-**与 8.2 讲述对齐。** 派发前从[原问表](../../courseware/ch08/queries.json)取 E1–E5 的 Q2 或 E6 的 Q3，按[终端取值说明](../outline/ch08-02-narrative.md#setup)核对完整文本。记录题号与源版本，连同原文交给实验方。实验代码无需读课件目录。
+**与 8.2 讲述对齐。** 派发前从[原问表](../../courseware/ch08/queries.json)取 E1–E5 的 Q2 或 E6 的 Q3，按[终端取值说明](#setup)核对完整文本。记录题号与源版本，连同原文交给实验方。实验代码无需读课件目录。
 
 ## E1–E5 · 从单次调用到最小循环
 
@@ -33,9 +33,9 @@ E2–E4 保持同一次调用的关联。若模型没有请求工具，如实记
 
 E5 用一条记录说明循环如何推进和停止。E6 复用这段循环，单独编号，每次都从新对话开始。
 
-**当前教学任务 · [Q3 比较帧率](../outline/ch08-02-narrative.md#q3)。** 使用 `--loop-only`，固定完整原问、起始信息、快照、工具、模型配置和预算，多次独立运行。不要带入 Q2 的结果。沿各自的记录核对同一发布者名下的首条记录和帧率差，找出首次差异或一致到哪里。只有决策前输入可比时，才讨论相同反馈下的不同选择。
+**当前教学任务 · [Q3 比较帧率](#q3)。** 使用 `--loop-only`，固定完整原问、起始信息、快照、工具、模型配置和预算，多次独立运行。不要带入 Q2 的结果。沿各自的记录核对同一发布者名下的首条记录和帧率差，找出首次差异或一致到哪里。只有决策前输入可比时，才讨论相同反馈下的不同选择。
 
-**[旧题实验](../outline/ch08-02-narrative.md#e6-archive) · 改变起始证据。** 以下三步保留原有对照设计，摘录组和历史结论仅适用于旧题。
+**[旧题实验](#e6-archive) · 改变起始证据。** 以下三步保留原有对照设计，摘录组和历史结论仅适用于旧题。
 
 1. **运行前固定条件。** 相同的任务、代码版本、只读快照、工具定义与实现、模型、超时和轮次上限。仅改变起始信息，分别给出空白、部分和完整的快照摘录。独立核对摘录与答案依据，保存完整输入。不给出行动顺序，不强制调用工具。
 2. **逐组运行。** 使用实验目录 `minimal-agent/` 中 `agent.py --loop-only`，沿用 E5 的消息处理和退出规则。每组单独记录全部模型输入输出、工具请求和执行结果、回传内容、最终答案、停止原因及用量。保留相同路径、失败和中止，重试另编号。
@@ -94,9 +94,9 @@ E5 用一条记录说明循环如何推进和停止。E6 复用这段循环，�
 
 ### T2.2 · 已核验的候选片段
 
-**按[8.2 终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)取材。** Q2 只展示 E2–E4 的连续往返。E1 单次调用和 E5 自动重跑保留给讲师查证。讲完 E5 的循环代码，接 [Q3](../outline/ch08-02-narrative.md#q3) 的两份自动运行记录。Q3 还缺实跑记录。下表已核验的 E6 片段均属[旧题](../outline/ch08-02-narrative.md#e6-archive)，不能代替 Q3。
+**按[8.2 终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)取材。** Q2 只展示 E2–E4 的连续往返。E1 单次调用和 E5 自动重跑保留给讲师查证。讲完 E5 的循环代码，接 [Q3](#q3) 的两份自动运行记录。Q3 还缺实跑记录。下表已核验的 E6 片段均属[旧题](#e6-archive)，不能代替 Q3。
 
-两题均用 [P0](lesson-8-agent-build.md#handoff) 的 350 版快照。E1–E5 第 2 轮使用 `productbuild` 提交 `cb611f7`，共 5 次模型调用。只采用 `e1-e5-r2`，已撤回的 `stage-1-r1` 禁用。E6 使用 `e6-r1/submitted/agent.py` 的冻结副本，四轮按 `e6-r1/audit/runtime.sha256` 核对同版代码，共 32 次模型调用、21 次工具执行。两项实验的请求和回执均已确认为 `MiniMax-M4`。记录供[讲师选材](../outline/ch08-02-narrative.md#t2-cases)，不能替代[产品核验](../outline/ch08-02-narrative.md#experiment-to-product)。
+两题均用 [P0](lesson-8-agent-build.md#handoff) 的 350 版快照。E1–E5 第 2 轮使用 `productbuild` 提交 `cb611f7`，共 5 次模型调用。只采用 `e1-e5-r2`，已撤回的 `stage-1-r1` 禁用。E6 使用 `e6-r1/submitted/agent.py` 的冻结副本，四轮按 `e6-r1/audit/runtime.sha256` 核对同版代码，共 32 次模型调用、21 次工具执行。两项实验的请求和回执均已确认为 `MiniMax-M4`。记录供[讲师选材](../outline/ch08-02-narrative.md#t2-cases)，不能替代[产品核验](#experiment-to-product)。
 
 E1–E5 行号对应私有区 `e1-e5-r2/runs/live-01.jsonl`。E6 的数字是运行轮次，A、B、C 依次表示空白、部分、完整摘录。例如 3A 对应 `e6-r3/runs/live-03-A.jsonl`。下表按教学用途取材，现场结果与存档回放分开标注。
 
@@ -110,3 +110,47 @@ E1–E5 行号对应私有区 `e1-e5-r2/runs/live-01.jsonl`。E6 的数字是运
 | 备用 · E6 请求与执行次数 | 3C 第 3 行、第 4–7 行、第 8–10 行 | 完整摘录下，模型仍在一条回复中提出两个请求。程序依次执行并一起回传，不能据此说两个工具并发运行 |
 
 **复现范围。** E1–E5 只核验过这一次完整实跑。E6 四轮共 12 次都正常停止，11 次完整答对，3A 给出部分结果。新增 9 次中 4 次复现同组首轮的查询词、顺序、轮次分组和停止原因。全量见 `e6-r2-r4/REPORT.md`，1A 与 3A 请求比对见 `compare.txt`。8.2 可以说明路径存在差异，不能仅凭差异断定原因或推断产品可靠性。
+
+<a id="setup"></a>
+
+## 8.2 实验复核备查（从分节稿下沉）
+
+### 原实验脚本与终端取值
+
+录制用 [8.2 专项制作要求](../outline/ch08-02-narrative.md#terminal-launch) 中的 `present.py` 四个入口。下列 `agent.py` 命令用于复核原实验和补跑 Q3。
+
+- **环境与数据**：`productbuild` 分支 `products/lerobot-experiments/minimal-agent/`，Python 3.9+，350 条只读 `lerobot.db`（`DB` 指向快照），`LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL=MiniMax-M4`。
+- **终端取值**：在课件工作树根目录设 `QUERIES="$PWD/courseware/ch08/queries.json"`，用 `jq -er '.Q2.text' "$QUERIES"`（或 `.Q3.text`）或 Python 取值后 `printf '%s\n' "$QUESTION"` 核对。
+- **分步运行（Q2）**：`python3 -B agent.py --db "$DB" "$QUESTION"`（含 E1–E5 手动停点，日志另存私有目录）。
+- **独立循环（Q3）**：`python3 -B agent.py --loop-only --db "$DB" "$QUESTION"`，独立重复运行，不沿用旧题记录。
+
+<a id="e5"></a>
+<a id="q3"></a>
+<a id="data-check"></a>
+
+### Q2 / E5 / Q3 数据与代码核对要点
+
+- **快照只读核对（2026-12-14）**：[P0 快照](lesson-8-agent-build.md#handoff)共 350 条。`aloha` 按 ID 升序前三条为 `iantc104/av_aloha_sim_cube_transfer`（25 fps）、`iantc104/av_aloha_sim_thread_needle`（25 fps）、`lerobot/aloha_mobile_cabinet`（50 fps）。
+- **Q3 查库依据**：第三条 `lerobot/aloha_mobile_cabinet`（50 fps）所属发布者 `lerobot` 名下按完整 ID 升序首条为 `lerobot/FineART`（30 fps），差值 20 fps；单查 `lerobot` 片段时前五条发布者均不符，存在补查依据。两次运行须对齐原问、模型、快照、工具和剩余额度，分开核对停止原因与任务完成情况。
+- **E5 循环代码核对**：`agent.py` 中 `history = [user]` → `for turn in range(1, max_turns + 1)` → `ask(history)` → 无 `tool_calls` 时 `stop` 退出 / `turn == max_turns` 时 `max_turns` 退出（新请求未执行）→ `history.append(reply)`、`history.extend(execute(reply))`。
+
+<a id="experiment-to-product"></a>
+
+### 六个实验观察点与产品的对应关系
+
+实验与产品共用 350 条只读快照与 `MiniMax-M4`，工程上分别维护；产品从 P0 独立设计，不依赖实验代码。
+
+| 实验与知识点 | 学员看懂的标准 | 产品侧要解决的问题 | 核验来源 |
+| --- | --- | --- | --- |
+| E1 单次调用 · 信息边界 | 区分原问条件与待查本地事实 | 首次请求保留目标、条件与答复规则 | P2、P4 首次输入 |
+| E2 工具定义 · 行动选择 | 区分工具定义与模型请求，确认尚未查库 | 查属性/读原文/计算的接口划分与约束 | P2、P3、P4 请求 |
+| E3 执行工具 · 权限与行动 | 找到校验与查库结果，确认模型未看到 | 只读范围、非法参数拒绝与结果准确 | P3 无模型测试、P4 |
+| E4 回传结果 · 反馈 | 用 `tool_call_id` 对读前后两次输入 | 决定原文、已查范围、未决项如何回传 | P2、P4 原始与送达消息 |
+| E5 自动循环 · 继续与停止 | 区分正常 `stop` 与 `max_turns` 截停 | 预算控制、异常处理与网页回看停止原因 | P4 可控测试与回放 |
+| E6 路径对照 · 自主性与局限 | 定位共同输入下的首次分歧或共同路径 | 评估补查是否合理、影响范围与改动收益 | P4–P7 评测与复测 |
+
+<a id="e6-archive"></a>
+
+### 备用实验 · E6 旧题 `shrimp` 归档
+
+旧题查询 `shrimp` 首条（`lerobot/aloha_mobile_shrimp`，50 fps）及其发布者 `lerobot` 首条（`lerobot/FineART`，30 fps，差 20 fps）。1A 与 3A 在第 10 行收到相同五条反馈后，第 11 行分别选择补查 `lerobot/`（正常完成，4 次模型调用）与直接说明证据不足（`stop`，3 次模型调用）。第 4 轮起始摘录对照（4A/4B/4C）分别执行 2/1/0 次查询。仅作旧题备查，不替代 Q3。

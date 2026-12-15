@@ -1,7 +1,7 @@
 /* 8.1 的标题和图分别占一个区域，讲师提示在逐字稿中。 */
 body.ch08[data-mode="slides"] .agent-intro h2 { top: 108px; width: 872px; font-size: 46px; text-wrap: balance; }
 body.ch08[data-mode="slides"] #p01 h2 { font: 56px/1.2 'Course Cover', var(--font-body); }
-body.ch08[data-mode="slides"] :is(#p01a, #p03c) h2 { font-size: 42px; }
+body.ch08[data-mode="slides"] :is(#p01a, #p03b, #p03c, #p03ca, #p03d, #p03da) h2 { font-size: 42px; }
 body.ch08[data-mode="slides"] .agent-intro .scene-content { top: 262px; height: 370px; }
 body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .agent-intro .story-frame { color: var(--ink); font-size: 23px; }
@@ -11,6 +11,31 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .agent-intro .pen-fine { stroke-width: 1.35; }
 .agent-intro .pen-stroke { fill: var(--cm); opacity: .65; }
 .agent-intro .pen-stroke[data-role="ctx"] { fill: #eec359; }
+
+/* 第六段的技术图沿用课程角色色、正文字体和连线。 */
+:is(#p03b, #p03c, #p03ca, #p03d, #p03da) :is(.scene-kicker, h2) { font-family: var(--font-body); }
+:is(#p03b, #p03c, #p03ca, #p03d, #p03da) h2 { font-weight: 700; text-wrap: balance; }
+.schema .cs-title { font-family: var(--font-body); font-weight: 700; }
+.schema [data-role="ctx"] { --c: #ae681b; --ct: #874c09; --cl: #fcf0da; }
+.schema .cs-shape { stroke-width: 1.9; }
+.schema .cs-shape[data-role="ink"] { stroke: #828a94; }
+.schema .cs-wire { stroke-width: 2.3; }
+.schema .cs-wire[data-role="ink"] { stroke: #455366; }
+.schema .cs-life { stroke: #8b94a1; stroke-width: 1.8; }
+.schema .rule { fill: none; stroke: #a8aeb2; stroke-width: 1.5; }
+@media (max-width: 600px) {
+  body[data-mode="scroll"] :is(#p03ca, #p03d) h2 {
+    font-size: min(8vw, 31px);
+    max-width: 10.2em;
+    text-wrap: wrap;
+  }
+  body[data-mode="scroll"] #p03da h2 {
+    font-size: min(7vw, 31px);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
 .agent-intro .intro-icon { display: block; width: 100%; }
 .agent-intro .intro-icon text { font: 60px var(--p-title); fill: var(--agent); }
 

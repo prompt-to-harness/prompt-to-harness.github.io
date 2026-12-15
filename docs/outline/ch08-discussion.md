@@ -64,7 +64,7 @@
 6. **PPT 从自主程度讲到开发者的工作。** 沿[同一次补查](ch08-01-narrative.md#knowledge-map)，从“只能选词”讲到“也能决定是否再查”，用第 7 课的查询代码引出工具。假设 20 条候选原文只检查了 5 条，对比“找到 0 条”和补充“还有 15 条未检查”的反馈。结合次数限制，说明开发者怎样用工具、信息和执行规则支持自主行动。回看同题重跑，提出如何验证选择是否有用，再归纳 Agent Harness。函数调用与循环留到 8.2。
 7. **PPT 转入 8.2。** 停在模型提出请求的时刻。程序何时拿到数据？模型何时看到结果？
 
-[独立阅读的 PPT](ch08-01-narrative.md#reading-order)保留两版对照、换题和同题重跑的路径与记录入口，重跑页另用 Q3。录制时跳过这三张阅读页。
+独立阅读复用同一套分镜 PPT 与网页快照/说明页，不再保留录制时跳过的单独阅读页。
 
 **讲到哪里就停**　学员能指出一次行动中模型可以选什么、程序仍决定什么。路径相同也可能有选择权。只看结果或路径数量，无法判断自主程度。Workflow 只作参照，重点放在 Agent。
 
@@ -91,7 +91,7 @@
 <a id="experiment-to-product"></a>
 <a id="mechanism-to-harness"></a>
 
-**讲到哪里就停**　学员能区分程序拿到结果和模型看到结果这两个时刻，并分别判断循环为何结束、任务是否完成。[实验用于看懂机制](ch08-02-narrative.md#experiment-to-product)。由此追问[开发者该提供哪些工具和信息](ch08-02-narrative.md#mechanism-to-harness)，把设计留到 8.3。
+**讲到哪里就停**　学员能区分程序拿到结果和模型看到结果这两个时刻，并分别判断循环为何结束、任务是否完成。[实验用于看懂机制](../agents/lesson-8-experiments.md#experiment-to-product)。由此追问[开发者该提供哪些工具和信息](ch08-02-narrative.md#mechanism-to-harness)，把设计留到 8.3。
 
 <a id="harness-design"></a>
 
@@ -127,7 +127,7 @@
 
 - <a id="slide-titles"></a>**PPT 标题一律用陈述句。** 出镜页与独立阅读页都用一句话说明事实、关系或判断。引导问题放在口述或自检题干。
 
-- <a id="storyboard-depth"></a>**录制和独立阅读分别设计、分别检查。** 录制写清窗口切换与观察点，阅读页保留必要的证据、判断和入口。沿用分节稿的讲述顺序，按[课件交验流程](../agents/courseware-workflow.md#lesson-preview)检查实际播放器。
+- <a id="storyboard-depth"></a>**以分镜表为唯一透传源，取消录制跳过页。** 各节按[第 8 课分镜表与内容源统一规范](../agents/courseware-workflow.md#ch08-storyboard-spec)维护 8 列围栏分镜表，统一使用 `PPT`、`网页`、`终端` 三类内容源，不再单设录制时跳过的阅读页，按[课件交验流程](../agents/courseware-workflow.md#lesson-preview)检查实际播放器。
 
 - <a id="material-slots"></a>**缺材料只留对应位置。** 先做有依据的页面、逐字稿与入口，在素材清单登记缺项。真实案例由讲师指定，未接入时不模拟运行路径或结果。
 

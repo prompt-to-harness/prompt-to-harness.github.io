@@ -1,6 +1,6 @@
 // 8.1 的路径页逐行加入真实记录。教学假设单独作图，绝不据此填充路径。
 (() => {
-  const {svg, text, arrow, node, person, paper, bubble} = window.CourseSketch;
+  const {svg, text, arrow, node, person, paper, rect, bubble} = window.CourseSketch;
   const {drawing, icon, underline} = window.introInk;
   const center = (size, role) => ({size, role, anchor: 'middle'});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
@@ -30,7 +30,13 @@
     const label = pages.length > 1 ? '打开演示页' : pages.length ? '打开 Workflow' : '预演检索助手';
     const open = actionLink(cue, label + ' ↗');
     open.dataset.demoSource = cue.frame.source;
-    card.querySelector('.task-actions').append(copyButton(cue.frame.promptKey), open);
+    const webStory = document.createElement('a');
+    webStory.className = 'stage-link';
+    webStory.href = 'materials.html?story=8.1-2';
+    webStory.target = '_blank';
+    webStory.rel = 'noopener';
+    webStory.textContent = '网页演示分镜 ↗';
+    card.querySelector('.task-actions').append(copyButton(cue.frame.promptKey), open, webStory);
   }
 
   function demoPages(source) {
@@ -304,92 +310,246 @@
     return responsive(diagram, narrowTrip(id, returned));
   }
 
-  function loop(step) {
-    return roundTrip('read-' + step, step > 0);
+  // 第六段。演示与阅读共用图中的角色、节点文案和箭头方向。
+  function plate(id, alt, wide, narrow, height) {
+    const plot = (name, parts, size) => svg(name, alt, ['<g class="schema">', parts, '</g>'], size);
+    return responsive(plot(id, wide), plot(id + '-small', narrow, {width: 460, height}));
   }
 
-  // 从模型引出三个开发问题。右侧纸面每次只讲当前这一项。
-  function harness(step) {
-    const aspects = [
-      ['工具设计', 'tool', '只能查数据集 ID', '还能读任务原文'],
-      ['上下文工程', 'ctx', '“找到 0 条”', '“本批 0 条，还有原文未读”'],
-      ['运行控制', 'gate', '调用次数已用完', '停止补查'],
-    ];
-    const [label, role, before, after] = aspects[step];
-    const alt = label + '，' + before + '，' + after;
-    const line = [55, 178, 300];
-    const example = svg('design-' + step, alt, [
-      drawing('model', 8, 80, 178),
-      text(97, 284, '模型', title(30, 'agent')),
-      ...aspects.map(([name, tone], i) => {
-        const y = line[i];
-        return [
-          arrow(187, 174, 310, y, {role: tone, head: 'none', via: [252,174,222,y]}),
-          i === step ? underline(323, y + 17, 188, tone) : '',
-          text(416, y, name, title(i === step ? 38 : 32, i === step ? tone : 'ink')),
-        ];
-      }),
-      arrow(526, line[step], 660, 180, {role, head: 'open', via: [604,line[step],576,180]}),
-      paper(690, 40, 442, 278, {role: 'ink', stack: 3}),
-      text(911, 104, before, title(32)),
-      arrow(916, 145, 910, 202, {role, via: [902,174], head: 'open'}),
-      text(911, 252, after, title(33, role)),
-    ]);
-    const compact = svg('design-narrow-' + step, alt, [
-      text(210, 26, label, title(34, role)),
-      underline(126, 46, 168, role),
-      paper(14, 92, 382, 190, {role: 'ink', stack: 2}),
-      text(210, 134, before, title(26)),
-      arrow(210, 162, 210, 207, {role, head: 'open'}),
-      text(210, 243, after, title(27, role)),
-    ], {width: 420, height: 295});
-    return responsive(example, compact);
-  }
+  const label = (x, y, value, role = 'ink', size = 27) => text(x, y, value, title(size, role));
+  const detail = (x, y, value, role = 'ink', size = 22) => text(x, y, value, center(size, role));
+  const rule = (x, y, dx, dy = 0) => `<path class="rule" d="M${x} ${y}l${dx} ${dy}"/>`;
+  const edge = (x1, y1, x2, y2, role = 'ink', options) =>
+    arrow(x1, y1, x2, y2, {role, clean:true, ...options});
+  const segment = (x1, y1, x2, y2) => edge(x1,y1,x2,y2,'ink',{head:'none'});
+  const box = (x, y, w, h, role, options) =>
+    rect(x-w/2, y-h/2, w, h, {role, clean:true, radius:5, ...options});
 
-  function cupDirection(x, lift) {
-    const role = lift ? 'gate' : 'tool';
+  function block(x, y, w, heading, role = 'ink', sub, size = 26) {
     return [
-      `<g class="intro-ink" transform="translate(${x} 0)">
-        <path d="M-106 160Q-22 157 99 160L98 173Q24 170-105 174Z" fill="#e7dcc3"/>
-        <path d="M-92 174L-93 194M-82 174L-82 194M76 173L75 193M86 173L86 193"/>
-        <path class="pen-fine" d="M-88 162l-9 8m18-8-8 8m17-8-8 8m18-8-8 8m17-8-8 8M71 163l-8 7m16-7-7 7m17-7-8 7"/>
-      </g>`,
-      drawing('cup', x - 94, lift ? -10 : 32, 156, lift ? -7 : 0),
-      arrow(x+69, lift ? 121 : 31, x+70, lift ? 31 : 121, {role, via:[x+85, 67], head: 'open'}),
-      text(x, 232, lift ? '从桌上拿走' : '放到桌上', title(36, role)),
-      underline(x - 78, 255, 155, role),
+      box(x, y, w, sub ? 94 : 60, role),
+      label(x, sub ? y-17 : y, heading, role, size),
+      sub && detail(x, y+20, sub, role, 21),
     ];
   }
 
-  // 动作方向的教学对照，不代表某次运行的返回值。
-  function evaluation(step) {
-    const checks = [['找到', '原文中的动作相符'], ['没找到', '说明已查范围']];
-    const alt = '用户要求放到桌上，从桌上拿走不符。找到时核对原文，没找到时核对范围。' +
-      (step ? '额外开销包括调用次数与等待时间。' : '');
-    const wide = svg('evidence-' + step, alt, [
-      cupDirection(156, false), cupDirection(493, true),
-      paper(687, 25, 450, 218, {role: 'ink', stack: 2}),
-      ...checks.map(([label, test], i) => [
-        text(786, 96+i*80, label, title(31)),
-        text(984, 96+i*80, test, center(25)),
-      ]),
-      step ? [
-        drawing('clock', 253, 286, 72, -10),
-        text(410, 325, '额外开销', title(32, 'ctx')),
-        text(696, 325, '调用次数  +  等待时间', title(32)),
-        underline(522, 347, 344, 'ctx'),
-      ] : '',
-    ]);
-    const narrow = svg('evidence-small-' + step, alt, [
-      cupDirection(129, false), cupDirection(400, true),
-      ...checks.map(([label, test], i) => [
-        text(118, 350+66*i, label, title(32)),
-        text(337, 350+66*i, test, center(29)),
-      ]),
-      step ? [drawing('clock', 52, 475, 70), text(312, 513, '调用次数  +  等待时间', title(32))] : '',
-    ], {width: 530, height: 560});
-    return responsive(wide, narrow);
+  // 三次对照共用相同的列与阅读方向。上排用第 7 课的 Workflow 作参照。
+  function compare(id, alt, headings, rows) {
+    const wide = [], narrow = [];
+    wide.push(rule(8, 5, 1152), rule(8, 58, 1152),
+      ...headings.map((name,i) => detail([92, 335, 674, 1014][i], 31, name, 'ink', 22)));
+    rows.forEach(([start, note, focus, sub, result, role], i) => {
+      const name = i ? 'Agent' : 'Workflow', y = 134+150*i;
+      const split = Array.isArray(result);
+      wide.push(label(92, y, name, 'ink', 28), label(335, y-17, start, 'ink', 26),
+        detail(335, y+20, note), edge(465,y,527,y),
+        block(674, y, 274, focus, role, sub),
+        split ? result.map((v,j) => {
+          const end = y + (j ? 33 : -33);
+          return [edge(811,y,915,end,role,{via:[861,y,861,end],head:'open'}), label(1014,end,v)];
+        }) : [edge(811,y,887,y,role), label(1014,y,result,'ink',26)],
+        rule(8,y+75,1152));
+      const t = i*251;
+      narrow.push(rule(6,t+2,448), label(230,t+36,name),
+        detail(230,t+84,start+' · '+note,'ink',21),
+        block(121,t+172,224,focus,role,sub,23),
+        split ? result.map((v,j) => {
+          const end = t+(j ? 206 : 138);
+          return [edge(233,t+172,321,end,role,{via:[277,t+172,277,end],head:'open'}),label(390,end,v,'ink',23)];
+        }) : [edge(233,t+172,275,t+172,role),label(370,t+172,result,'ink',22)]);
+    });
+    return plate(id, alt, wide, narrow, rows.length*251);
   }
+
+  function decisions(step) {
+    const rows = [
+      ['安排主要步骤', '预设分支规则', '模型作出判断', '核查证据、建议纠错', '程序按规则推进', 'agent'],
+    ];
+    if (step) rows.push(['划定选择范围', '指定可用工具', '模型选择下一步', '依据目标和反馈', ['请求工具','给出答复'], 'agent']);
+    return compare('decisions-'+step, '第 7 课的模型在指定步骤作判断，程序按规则推进。' +
+      (step ? '在 Agent 中，模型还可以根据目标和反馈选择请求工具或直接回答。' : ''),
+      ['系统','开发者的安排','模型的职责','后续动作'], rows);
+  }
+
+  // 先展示工具的实现，再按时序分开工具说明、调用请求与执行。
+  function toolAccess(step) {
+    if (step) return requestSequence();
+    const features = ['Python 函数', '数据库访问', '外部服务 API', '文件读写'];
+    const featureList = (x,y,w,h) => [
+      box(x,y,w,4*h,'ink'),
+      ...features.map((v,i) => [
+        detail(x,y+(i-1.5)*h,v,'ink',25),
+        i < features.length-1 ? rule(x-w/2+15,y+(i-1)*h,w-30) : '',
+      ]),
+    ];
+    const alt = '开发者通过函数、数据库、服务 API 或文件读写实现功能，把允许模型请求的操作封装成工具。';
+    return plate('tools', alt, [
+      label(114,185,'开发者','ink',31),
+      edge(190,185,336,185), detail(263,153,'实现或接入'),
+      featureList(471,185,260,72),
+      edge(601,185,817,185,'tool'), detail(716,153,'选择并封装','tool'),
+      box(980,185,316,208,'tool'),
+      label(980,128,'工具  Tool','tool',30), rule(853,165,254),
+      detail(980,204,'允许模型请求的操作','tool',24),
+      detail(980,250,'名称 · 用途 · 参数','tool'),
+    ], [
+      label(230,34,'开发者实现或接入的功能'),featureList(230,189,372,58),
+      edge(230,315,230,406,'tool'),detail(315,359,'选择并封装','tool'),
+      box(230,503,396,174,'tool'),label(230,454,'工具  Tool','tool'),
+      detail(230,505,'允许模型请求的操作','tool',24),
+      detail(230,553,'名称 · 用途 · 参数','tool'),
+    ], 605);
+  }
+
+  function requestSequence() {
+    const actors = [['模型','agent'],['程序','ink'],['工具','tool']];
+    const plot = small => {
+      const [m,p,t] = small ? [57,232,403] : [120,624,1048];
+      const l = (m+p)/2, r = (p+t)/2;
+      const a = small ? 150 : 145, b = small ? 275 : 224, c = small ? 426 : 320;
+      return [
+        ...actors.map(([name,role],i) => {
+          const x = [m,p,t][i];
+          return [block(x,39,small?106:202,name,role),
+            `<path class="cs-life" d="M${x} 70V${c+26}"/>`];
+        }),
+        edge(p,a,m+3,a), detail(l,a-29,'提供工具说明','ink',small?21:25),
+        box(p,(b+c)/2,12,c-b+22,'ink',{radius:1}),
+        edge(m,b,p-7,b,'agent'),
+        label(l,b-30,small?'调用请求':'函数调用请求  Function Calling','agent',small?23:24),
+        detail(l,b+27,'函数名和参数','agent',small?20:23),
+        edge(p+6,c,t-3,c,'tool'),
+        label(r,c-30,small?'检查后调用':'检查通过后调用工具','tool',small?22:24),
+        detail(r,c+26,'行动  Action','tool',small?20:22),
+      ];
+    };
+    return plate('tool-request','程序提供工具说明。模型用函数名和参数提出请求，程序检查通过后调用工具。',
+      plot(false),plot(true),484);
+  }
+
+  function feedback(step) {
+    if (step) return cycle(false);
+    return compare('results','第 7 课由程序按预设规则安排后续。这里把结果反馈给模型，让模型选择下一步。',
+      ['系统','收到执行结果后','后续决策','下一步'], [
+        ['模型核查证据','给出判断或建议', '程序选择分支','依据预设规则','进入指定步骤','ink'],
+        ['模型核查证据','对照目标看进展', '模型再次决策','依据新的观察','请求工具或答复','agent'],
+      ]);
+  }
+  // 第六镜和第九镜共用同一个循环。新增的设计工作以引线标注，不参与执行顺序。
+  function cycle(design) {
+    const alt = '模型根据用户目标作决策，可以给出答复或请求工具。程序调用工具，模型收到反馈后再次选择。' +
+      (design ? '开发者设计工具、组织上下文，通过运行控制检查权限、校验参数和执行停止规则。' : '');
+    const boundary = (w,h) => box(w/2,h/2,w-10,h-10,'ink',{mark:true,dash:true,radius:9});
+    const controls = '权限检查  ·  参数校验  ·  停止条件';
+    const steps = (small) => [
+      block(small?230:584,small?157:97,small?188:268,'模型决策','agent','Decision'),
+      block(small?114:318,small?377:250,small?184:264,'程序执行工具','tool','行动  Action',small?24:26),
+      block(small?346:850,small?377:250,small?184:264,'模型收到反馈','ctx','观察  Observation',small?24:26),
+    ];
+    return plate(design ? 'support' : 'cycle', alt, [
+      label(155,97,'用户目标'), edge(240,97,445,97),
+      edge(718,97,925,97), label(1013,97,'给出答复'),
+      steps(false),
+      edge(508,144,318,198,'tool',{via:[508,186,318,155]}),
+      detail(286,150,'请求工具','tool'),
+      edge(450,250,713,250,'ctx'),detail(584,223,'程序回传结果','ctx'),
+      edge(850,203,660,149,'ctx',{via:[850,161,660,194],dash:true}),
+      detail(882,150,'再次决策','ctx'),
+      design ? [
+        boundary(1168,370),
+        label(584,27,'上下文工程','agent',22),
+        label(85,250,'工具设计','tool',23), rule(145,250,36),
+        rule(22,311,1124),label(421,337,'运行控制','ink',23),detail(681,337,controls),
+      ] : label(584,338,'Agent Loop','ink',26),
+    ], [
+      label(81,49,'用户目标','ink',23),edge(145,49,188,105,'ink',{via:[188,49]}),
+      edge(272,110,315,49,'ink',{via:[272,49]}),label(378,49,'给出答复','ink',23),
+      steps(true),
+      edge(181,204,114,325,'tool',{via:[181,265,114,258]}),
+      detail(83,240,'请求工具','tool',21),
+      edge(206,377,249,377,'ctx'),
+      detail(230,301,'回传结果','ctx',20),
+      edge(346,330,279,209,'ctx',{via:[346,258,279,265],dash:true}),
+      detail(377,240,'再次决策','ctx',21),
+      design ? [
+        boundary(460,587),
+        label(66,157,['上下文','工程'],'agent',21),rule(108,157,24),
+        label(114,456,'工具设计','tool',22),rule(20,488,420),
+        label(230,514,'运行控制','ink',23), detail(230,552,controls,'ink',21),
+      ] : label(230,473,'Agent Loop'),
+    ], design?587:505);
+  }
+
+  function inputs(step) {
+    if (!step) return compare('progress',
+      '第 7 课按步骤提供信息，模型完成当前判断。Agent 还要让模型看到任务进展，供它选择下一步。',
+      ['系统','信息范围','模型的判断依据','任务'], [
+        ['当前步骤','按步骤准备输入','本步所需信息','当前要核查的证据','完成本步判断','agent'],
+        ['整个任务','按进展更新输入','目标与任务进展','已做的事、可选行动','选择下一步','agent'],
+      ]);
+    const groups = [
+      ['目标与要求','用户目标、任务指令'],
+      ['执行历史','已有行动、执行反馈'],
+      ['当前条件','可用工具、运行限制'],
+    ];
+    const alt = '程序从目标与要求、执行历史和当前条件中选择并组织信息，构成本轮送给模型的上下文。';
+    return plate('context-inputs',alt,[
+      ...groups.map(([name,sub],i) => {
+        const y = 58+i*127;
+        return [block(163,y,292,name,'ink',sub),
+          edge(309,y,457,185+34*(i-1),'ctx',{via:[384,y,384,185+34*(i-1)]})];
+      }),
+      block(584,185,242,'程序选择并组织','ink','上下文工程'),
+      edge(705,185,802,185,'agent'),
+      block(978,185,340,'本轮上下文','agent','模型这一轮的输入'),
+      detail(584,270,'Context Engineering','ink',22),
+    ],[
+      ...groups.map(([name,sub],i) => {
+        const y = 53+113*i;
+        return [block(150,y,286,name,'ink',sub,24),segment(293,y,376,y)];
+      }),
+      segment(376,53,376,375),edge(376,375,343,375),
+      label(201,375,'程序选择并组织','ink',24),detail(201,415,'上下文工程','ink',21),
+      edge(201,444,201,493,'agent'),
+      block(201,545,315,'本轮上下文','agent','模型这一轮的输入'),
+    ],605);
+  }
+
+  function support(step) {
+    if (!step) return cycle(true);
+    const alt = '开发者分析运行记录，结合结果评测，验证设计是否有效，再决定是否调整 Agent Harness。';
+    const system = (x,y,w) => [
+      box(x,y,w,190,'ink',{mark:true,dash:true,radius:9}),
+      label(x,y-56,'Agent Harness','ink',28),rule(x-w/2+18,y-22,w-36),
+      label(x-76,y+16,'工具设计','tool',22),label(x+61,y+16,'上下文工程','agent',22),
+      detail(x,y+61,'运行控制'),
+    ];
+    return plate('assessment',alt,[
+      system(188,144,342),
+      edge(359,95,562,95), detail(462,67,'运行记录'),
+      edge(359,211,562,211), detail(462,183,'任务结果'),
+      block(695,95,254,'行为分析','ink','依据、新证据与代价'),
+      block(695,211,254,'结果评测','ink','沿用第 7 课的评测集'),
+      edge(822,95,929,133,'ink',{via:[875,95,875,133]}),
+      edge(822,211,929,173,'ink',{via:[875,211,875,173]}),
+      block(1041,153,212,'验证设计','tool','对用户的帮助'),
+      segment(1041,200,1041,321),segment(1041,321,188,321),
+      edge(188,321,188,244,'ink'),
+      detail(615,292,'开发者根据证据决定是否调整'),
+    ],[
+      system(230,104,400),
+      edge(124,199,124,290),detail(65,242,'运行记录','ink',21),
+      edge(325,199,325,290),detail(388,242,'任务结果','ink',21),
+      block(110,342,208,'行为分析','ink','决策依据与代价',23),
+      block(330,342,208,'结果评测','ink','第 7 课评测集',23),
+      edge(110,389,169,447,'ink',{via:[110,430]}),
+      edge(330,389,271,447,'ink',{via:[330,430]}),
+      block(220,482,189,'验证设计','tool',undefined,24),
+      detail(219,552,'开发者根据证据决定是否调整','ink',22),
+      segment(220,512,220,524),segment(220,524,451,524),segment(451,524,451,104),edge(451,104,433,104),
+    ],582);
+  }
+
 
   function handoff(card, scene, {el, locator}) {
     const link = el('a', 'stage-link', '进入 8.2 →');
@@ -399,10 +559,89 @@
     card.querySelector('.handoff').append(link);
   }
 
-  const diagrams = {choice, autonomy, loop, harness, evaluation};
+  function threeQuestions(step) {
+    const items = [
+      ['一 · 可以自己决定什么？', '开放选择权 · 划定执行边界（运行控制）', 'agent'],
+      ['二 · 想做的事靠什么做到？', '程序把可执行操作封装成工具（Tool）', 'tool'],
+      ['三 · 凭什么选好下一步？', '按需组织每轮决策信息（上下文工程）', 'ctx'],
+    ];
+    const shown = items.slice(0, step + 1);
+    const alt = shown.map(([q, a]) => q + a).join(' ');
+    const ys = [68, 178, 288];
+    const wide = [
+      drawing('model', 26, 86, 168),
+      text(110, 282, '模型自主决策', title(26, 'agent')),
+      ...shown.map(([q, a, role], i) => {
+        const y = ys[i];
+        return [
+          edge(204, 178, 316, y, role, {via: [262, 178, 262, y], head: 'open'}),
+          box(714, y, 764, 88, role),
+          label(714, y - 16, q, role, 28),
+          detail(714, y + 20, a, 'ink', 22),
+        ];
+      }),
+    ];
+    const narrow = shown.map(([q, a, role], i) => {
+      const y = 70 + i * 138;
+      return [
+        box(230, y, 428, 112, role),
+        label(230, y - 18, q, role, 24),
+        detail(230, y + 20, a, 'ink', 19),
+      ];
+    });
+    return plate('three-questions-' + step, alt, wide, narrow, shown.length * 138 + 20);
+  }
+
+  function harnessOverview() {
+    const pillars = [
+      ['选择与运行控制', '权限 · 参数校验 · 停止边界', 'agent'],
+      ['工具设计', '封装程序能力，供模型按需调用', 'tool'],
+      ['上下文工程', '组织目标、进展与反馈作为依据', 'ctx'],
+    ];
+    const alt = '开发者用 Agent Harness 支持和约束模型自主行动，包括选择与运行控制、工具设计、上下文工程，并通过运行记录与评测验证效果。';
+    const ys = [68, 178, 288];
+    const wide = [
+      box(196, 178, 312, 172, 'ink', {mark: true, dash: true, radius: 9}),
+      label(196, 152, 'Agent Harness', 'agent', 32),
+      detail(196, 200, '支持并约束模型自主行动', 'ink', 22),
+      ...pillars.map(([name, sub, role], i) => {
+        const y = ys[i];
+        return [
+          edge(352, 178, 444, y, role, {via: [398, 178, 398, y], head: 'open'}),
+          box(646, y, 396, 86, role),
+          label(646, y - 15, name, role, 26),
+          detail(646, y + 20, sub, 'ink', 20),
+          edge(844, y, 916, 178, 'ink', {via: [880, y, 880, 178], head: 'open'}),
+        ];
+      }),
+      box(1028, 178, 220, 156, 'tool'),
+      label(1028, 154, '证据验证', 'tool', 28),
+      detail(1028, 196, '运行记录 · 评测', 'ink', 21),
+    ];
+    const narrow = [
+      box(230, 58, 420, 92, 'ink', {mark: true, dash: true, radius: 9}),
+      label(230, 44, 'Agent Harness', 'agent', 28),
+      detail(230, 78, '支持并约束模型自主行动', 'ink', 20),
+      ...pillars.map(([name, sub, role], i) => {
+        const y = 176 + i * 102;
+        return [
+          box(230, y, 420, 82, role),
+          label(230, y - 14, name, role, 24),
+          detail(230, y + 18, sub, 'ink', 19),
+        ];
+      }),
+      edge(230, 422, 230, 464, 'tool'),
+      box(230, 506, 420, 76, 'tool'),
+      label(230, 494, '证据验证', 'tool', 24),
+      detail(230, 524, '用运行记录与评测检验是否选得更好', 'ink', 19),
+    ];
+    return plate('harness-overview', alt, wide, narrow, 560);
+  }
+
+  const diagrams = {choice, autonomy, decisions, toolAccess, feedback, inputs, support, threeQuestions, harnessOverview};
   window.renderAgentIntro = (card, scene, cue, step, ui) => {
-    // 对照页的终帧包含前面所有行。阅读模式只保留完整对照，Harness 则保留三个例子。
-    if (scene.view !== 'harness' && step < scene.steps.length - 1) card.classList.add('increment');
+    // 逐步补齐的对照只读末步。第六段后四页的两张图各自承载不同的信息。
+    if (!['toolAccess', 'feedback', 'inputs', 'support'].includes(scene.view) && step < scene.steps.length - 1) card.classList.add('increment');
     if (scene.view === 'task') task(card, cue, ui);
     else if (cue.source) paths(card, scene, cue, step, ui);
     else if (scene.view === 'handoff') handoff(card, scene, ui);

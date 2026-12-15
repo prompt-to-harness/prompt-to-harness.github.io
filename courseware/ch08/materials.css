@@ -26,7 +26,15 @@ small { color: #586474; }
 .station .agent { color: #5a51d1; }
 .station > a { display: inline-block; margin-bottom: 1em; }
 .instruction { display: grid; grid-template-columns: 5.4em 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid #d2cfc3; }
-.instruction p { margin: 0; }
+.instruction p { margin: 0; overflow-wrap: anywhere; }
+.instruction p + p { margin-top: .7em; }
+.terminal-item header { gap: 6px 16px; font-size: 16px; }
+.terminal-item header a:first-child { flex-basis: 100%; font-size: 19px; font-weight: 600; }
+.terminal-item header a:last-child { margin-left: 0; }
+.terminal-source small { display: block; margin-top: .2em; }
+.terminal-source[aria-current] { border-left: 3px solid #09695f; padding-left: .7em; }
+#terminal-state { color: #46534c; font-size: 17px; }
+.station .instruction > div { min-width: 0; }
 .station footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0 24px; }
 .station footer a:last-child {
   margin-left: auto; padding: 10px 20px; color: #fff; background: #243042;

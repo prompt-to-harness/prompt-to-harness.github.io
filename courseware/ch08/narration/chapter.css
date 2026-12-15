@@ -1,25 +1,84 @@
-.entry-links { font-size: 14px; line-height: 1.8; }
+/* 第 8 课逐字稿页强制沿用第 7 课（dfd6650:ch07.css + ch07-script-box.css）的极简「画面 + 单框可编辑逐字稿」规范。 */
+.entry-links { font-size: 13px; line-height: 1.8; }
+.overview { white-space: pre-line; }
 .location { font-weight: 600; }
 .operation ol { list-style: none; padding: 0; }
 .script p { white-space: pre-wrap; }
 .preview iframe { height: min(70vh, 650px); }
+
 .edit-banner {
   padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  background: var(--operation);
+  border-left: 3px solid #2b6a5b;
+  background: #eef5f2;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+/* 画面定位条：左侧色条 + 类型标签 + 源 ID 直达链接 */
+.object-cue {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 9px 14px;
+  margin: 16px 0 8px;
+  border-left: 3px solid var(--cue-edge);
+  border-radius: 3px;
+  background: var(--cue-fill);
+  color: #46534c;
   font-size: 14px;
   line-height: 1.6;
 }
-.script-editable .narration {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  cursor: text;
+.object-cue + .object-cue { margin-top: 6px; }
+.object-cue-ppt { --cue-edge: #728da2; --cue-fill: #edf2f5; }
+.object-cue-web, .object-cue-browser { --cue-edge: #779881; --cue-fill: #edf3ee; }
+.object-cue-terminal, .object-cue-spec { --cue-edge: #93829f; --cue-fill: #f1eef4; }
+.object-cue-label { flex: 0 0 48px; font-weight: 600; }
+.object-cue-content { min-width: 0; overflow-wrap: anywhere; }
+.object-cue-content a {
+  color: inherit;
+  font: 600 14px/1.6 ui-monospace, "PingFang SC", monospace;
+  text-underline-offset: 3px;
 }
-.script-editable .narration:focus { outline: 2px solid var(--accent); }
-.narration[data-state="saving"] { opacity: .55; }
-.narration[data-state="saved"] { box-shadow: inset 3px 0 var(--accent); }
-.narration[data-state="error"] { outline: 2px dashed #b84a39; }
+
+/* 一个录制停留点只为主讲逐字稿绘制一个外框；自然段保留独立编辑坐标 */
+.segment > .script {
+  border: 1px solid #c9d2cc;
+  border-radius: 6px;
+}
+.source-paragraph { margin: 0 0 12px; }
+.source-paragraph:last-child { margin-bottom: 0; }
+.script-editable .script p.narration {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.script-editable .script p.narration:focus {
+  outline: 0;
+  background: transparent;
+  text-decoration: underline dotted #789589;
+  text-underline-offset: .2em;
+}
+.script-editable .segment > .script:has(p.narration):hover {
+  border-color: #2b6a5b;
+}
+.script-editable .segment > .script:focus-within {
+  outline: 2px solid #2b6a5b;
+  outline-offset: 1px;
+}
+.script-editable .script p.narration[data-state="saving"] { opacity: .55; }
+.script-editable .script p.narration[data-state="saved"] { box-shadow: none; }
+.script-editable .script p.narration[data-state="error"] {
+  outline: 0;
+  text-decoration: underline dotted #b84a39;
+}
+.script-editable .segment > .script:has(p.narration[data-state="error"]) {
+  border: 1px dashed #b84a39;
+}
+
 @media (max-width: 520px) {
   .preview iframe { height: 250px; }
   .ppt-plan { display: block; overflow-x: auto; }
