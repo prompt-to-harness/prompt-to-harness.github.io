@@ -1,4 +1,4 @@
-"""打开 8.2 的四个讲师终端。已打开的实验只切回原窗口。"""
+"""8.2 的现场窗口可切回，课前记录每次在新终端里从指定停点打开。"""
 import hashlib
 import json
 import os
@@ -11,7 +11,10 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = {f'8.2-terminal-{number}': number for number in range(1, 5)}
+LIVE = {f'8.2-terminal-{number}': number for number in range(1, 5)}
+Q2_STEPS = ('e2', 'e3', 'e4')
+BACKUPS = {f'8.2-backup-{name}': name for name in (*Q2_STEPS, 'e5', 'q3-03', 'q3-04')}
+ENTRIES = LIVE.keys() | BACKUPS.keys()
 SNAPSHOT = 'a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb'
 LOCK = threading.Lock()
 
@@ -56,6 +59,15 @@ def launch(entry):
     """Return a user-facing error or None. Never accept paths, questions or commands from HTTP."""
     if sys.platform != 'darwin':
         return '本机快捷启动适用于 macOS。其他设备可按讲师备查从终端运行。'
+    if entry in BACKUPS:
+        # 由 Terminal 自己打开固定文件，不依赖现场窗口、Apple 事件或模型配置。
+        path = ROOT / 'tools/ch08-backups' / (BACKUPS[entry] + '.command')
+        try:
+            subprocess.run(['/usr/bin/open', '-b', 'com.apple.Terminal', str(path)],
+                           capture_output=True, check=True, timeout=5)
+        except (OSError, subprocess.SubprocessError):
+            return '未能打开课前记录，请检查本机终端和备份文件。'
+        return None
     with LOCK:
         try:
             folder = experiment_dir()
@@ -122,7 +134,40 @@ def run_demo(folder, number, tmp):
     return subprocess.run([sys.executable, '-B', 'present.py', *args], cwd=folder, env=env).returncode
 
 
+def replay(name):
+    """只输出原程序的终端文本。Q2 可从任一停点走到同次运行的结尾。"""
+    steps = Q2_STEPS[Q2_STEPS.index(name):] if name in Q2_STEPS else (name,)
+    try:
+        for step in steps:
+            text = (ROOT / 'courseware/ch08/terminal-output' / (step + '.txt')).read_text(encoding='utf-8')
+            if any(c != '\n' and not c.isprintable() for c in text):
+                raise ValueError('意外的终端控制字符')
+            if sys.stdout.isatty():
+                label = ('Q2-01 · ' if step in Q2_STEPS else '') + step.upper()
+                sys.stdout.write(f'\033]0;8.2 · 课前回放 · {label}\007')
+                if step == name:
+                    sys.stdout.write('\033[2J\033[H')
+                else:
+                    sys.stdout.write('\n')
+            for line in text.splitlines(keepends=True):
+                sys.stdout.write(line)
+                if line.startswith(('回车进入 E3（', '回车进入 E4（', '回车查看下一条事件，')):
+                    if input():
+                        return 0
+        # 保持最后一屏，直到讲师按回车释放窗口。
+        if sys.stdin.isatty():
+            input()
+    except (EOFError, KeyboardInterrupt):
+        return 0
+    except (OSError, ValueError):
+        print('无法读取本步的课前终端记录。')
+        return 1
+    return 0
+
+
 def present(entry):
+    if entry in BACKUPS:
+        return replay(BACKUPS[entry])
     status = 1
     try:
         print('\033[2J\033[H', end='', flush=True)
@@ -131,7 +176,7 @@ def present(entry):
             print('缺少 productbuild 工作树中的演示入口。')
         else:
             with tempfile.TemporaryDirectory(prefix='ch08-') as tmp:
-                status = run_demo(folder, ENTRIES[entry], tmp)
+                status = run_demo(folder, LIVE[entry], tmp)
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
         print('演示准备失败。可打开本步备份画面，另行检查实验配置、快照和原问表。')
     try:
@@ -143,5 +188,5 @@ def present(entry):
 
 if __name__ == '__main__':
     if len(sys.argv) != 2 or sys.argv[1] not in ENTRIES:
-        sys.exit('请选择 8.2-terminal-1 至 8.2-terminal-4')
+        sys.exit('请使用 8.2 已登记的现场或备份编号')
     sys.exit(present(sys.argv[1]))

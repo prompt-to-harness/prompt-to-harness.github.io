@@ -61,6 +61,7 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .query-dialog .stage-link { white-space: normal; }
 .handoff { position: relative; }
 .handoff .stage-link { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); }
+.handoff-next { text-align: center; margin-top: 8px; }
 
 /* 一条记录一张展开的纸。每次只加入一行，前面的位置不变。 */
 .trace-lanes {

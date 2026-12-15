@@ -1,0 +1,8 @@
+[E3 · 第 1 轮] tool_input
+  请求标识 tool_call_id = call_function_g9hxxbz6re1r_1
+  执行 search_datasets {"keyword": "FineART"}
+
+[E3 · 第 1 轮] tool_output
+  请求标识 tool_call_id = call_function_g9hxxbz6re1r_1
+    {"id": "lerobot/FineART", "robot_type": "aloha", "fps": 30.0, "total_episodes": 40543, "license": "cc-by-4.0"}
+回车进入 E4（回传结果），输入其他内容即停止

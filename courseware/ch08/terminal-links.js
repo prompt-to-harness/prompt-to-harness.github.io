@@ -15,6 +15,13 @@
   };
   if (!local) return;
 
+  const backups = new Map();
+  for (const row of rows) {
+    for (const {backup} of row.sources) {
+      if (backup) backups.set(new URL(backup.url, location.href).href, backup.id);
+    }
+  }
+
   // 从课件或逐字稿打开失败时，留在原页并保留当前步骤。
   function showError(message, url, backup) {
     const dialog = document.createElement('dialog');
@@ -23,6 +30,7 @@
     dialog.innerHTML = '<b>未能打开终端</b><p></p><a target="_blank" rel="noopener">查看演示说明 ↗</a>　<button type="button">关闭</button>';
     dialog.querySelector('p').textContent = message;
     dialog.querySelector('a').href = url.href;
+    if (backups.has(url.href)) dialog.querySelector('a').textContent = '查看终端原文 ↗';
     if (backup) dialog.querySelector('a').before(window.ch08BackupLink(backup), '　');
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.addEventListener('keydown', event => event.stopPropagation());
@@ -33,21 +41,28 @@
 
   document.addEventListener('click', async event => {
     const anchor = event.target.closest('a[href]');
-    if (!anchor || anchor.closest('dialog') || event.defaultPrevented || !event.isTrusted || event.button !== 0 ||
+    if (!anchor || event.defaultPrevented || !event.isTrusted || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const url = new URL(anchor.href);
-    if (url.origin !== location.origin || url.pathname !== new URL('materials.html', location.href).pathname) return;
-    const id = url.searchParams.get('src');
-    const row = rows.find(item => item.id === url.searchParams.get('story'));
-    const source = row?.sources.find(src => src.id === id);
-    if (row?.screenType !== 'terminal' || !source) return;
+    const replay = backups.get(url.href);
+    // 现场报错的弹窗仍能直接打开回放。回放报错时保留原文链接。
+    if (anchor.closest('dialog') && !anchor.classList.contains('terminal-backup')) return;
+    const id = replay || url.searchParams.get('src');
+    let source;
+    if (!replay) {
+      if (url.origin !== location.origin || url.pathname !== new URL('materials.html', location.href).pathname) return;
+      const row = rows.find(item => item.id === url.searchParams.get('story'));
+      source = row?.sources.find(src => src.id === id);
+      if (row?.screenType !== 'terminal' || !source) return;
+    }
 
     event.preventDefault();
     if (pending.has(id)) return;
     pending.add(id);
     anchor.setAttribute('aria-busy', 'true');
     const notice = document.getElementById('terminal-state');
-    let message = '本机终端未连接。可用讲师课件服务打开实验，或查看本步演示说明。';
+    let message = replay ? '本机终端未连接。可双击 tools/ch08-backups 中的对应文件，或查看原文。'
+      : '本机终端未连接。可用讲师课件服务打开实验，或查看本步演示说明。';
     try {
       const response = await fetch('/__ch08/terminal', {
         method: 'POST',
@@ -57,7 +72,8 @@
       });
       const result = await response.json();
       if (response.ok && result.ok) {
-        if (notice) notice.textContent = '已打开或切回 ' + id + '。';
+        if (replay) anchor.closest('dialog')?.close();
+        if (notice) notice.textContent = replay ? '已在终端打开课前回放。' : '已打开或切回 ' + id + '。';
         return;
       }
       if (typeof result.error === 'string') message = result.error;
@@ -67,7 +83,10 @@
       pending.delete(id);
       anchor.removeAttribute('aria-busy');
     }
-    if (notice) notice.textContent = message;
-    else showError(message, url, source.backup);
+    if (notice && !replay) notice.textContent = message;
+    else {
+      anchor.closest('dialog')?.close();
+      showError(message, url, source?.backup);
+    }
   });
 })();

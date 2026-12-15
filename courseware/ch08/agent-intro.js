@@ -597,89 +597,82 @@
   function threeQuestions(step) {
     const items = [
       ['一 · 可以自己决定什么？', '开放选择权 · 划定执行边界（运行控制）', 'agent'],
-      ['二 · 想做的事靠什么做到？', '程序把可执行操作封装成工具（Tool）', 'tool'],
+      ['二 · 想做的事靠什么做到？', '把可执行操作封装成工具（工具设计）', 'tool'],
       ['三 · 凭什么选好下一步？', '按需组织每轮决策信息（上下文工程）', 'ctx'],
     ];
-    const shown = items.slice(0, step + 1);
-    const alt = shown.map(([q, a]) => q + a).join(' ');
-    const ys = [68, 178, 288];
+    const shown = items.slice(0, Math.min(step + 1, items.length));
+    const complete = step >= 3;
+    const alt = shown.map(([q, a]) => q + a).join(' ')
+      + (complete ? ' 三类机制合拢为 Agent Harness，并通过运行记录与评测验证效果。' : '');
+    const ys = [82, 166, 250];
     const wide = [
-      drawing('model', 26, 86, 168),
-      text(110, 282, '模型自主决策', title(26, 'agent')),
+      complete ? [
+        box(528, 155, 556, 294, 'ink', {mark: true, dash: true, radius: 10}),
+        label(528, 28, 'Agent Harness · 支持并约束模型自主行动', 'agent', 21),
+      ] : [],
+      drawing('model', 18, 92, 136),
+      text(86, 254, '模型自主决策', title(24, 'agent')),
       ...shown.map(([q, a, role], i) => {
         const y = ys[i];
         return [
-          edge(204, 178, 316, y, role, {via: [262, 178, 262, y], head: 'open'}),
-          box(714, y, 764, 88, role),
-          label(714, y - 16, q, role, 28),
-          detail(714, y + 20, a, 'ink', 22),
+          edge(166, 166, 260, y, role, {via: [212, 166, 212, y], head: 'open'}),
+          box(528, y, 516, 72, role),
+          label(528, y - 12, q, role, 24),
+          detail(528, y + 18, a, 'ink', 19),
         ];
       }),
+      complete ? [
+        edge(808, 166, 888, 166, 'tool', {head: 'open'}),
+        box(1018, 166, 244, 148, 'tool'),
+        label(1018, 144, '证据验证', 'tool', 26),
+        detail(1018, 184, '运行记录 · 评测', 'ink', 20),
+      ] : [],
     ];
-    const narrow = shown.map(([q, a, role], i) => {
-      const y = 70 + i * 138;
-      return [
-        box(230, y, 428, 112, role),
-        label(230, y - 18, q, role, 24),
-        detail(230, y + 20, a, 'ink', 19),
-      ];
-    });
-    return plate('three-questions-' + step, alt, wide, narrow, shown.length * 138 + 20);
-  }
-
-  function harnessOverview() {
-    const pillars = [
-      ['选择与运行控制', '权限 · 参数校验 · 停止边界', 'agent'],
-      ['工具设计', '封装程序能力，供模型按需调用', 'tool'],
-      ['上下文工程', '组织目标、进展与反馈作为依据', 'ctx'],
-    ];
-    const alt = '开发者用 Agent Harness 支持和约束模型自主行动，包括选择与运行控制、工具设计、上下文工程，并通过运行记录与评测验证效果。';
-    const ys = [68, 178, 288];
-    const wide = [
-      box(196, 178, 312, 172, 'ink', {mark: true, dash: true, radius: 9}),
-      label(196, 152, 'Agent Harness', 'agent', 32),
-      detail(196, 200, '支持并约束模型自主行动', 'ink', 22),
-      ...pillars.map(([name, sub, role], i) => {
-        const y = ys[i];
-        return [
-          edge(352, 178, 444, y, role, {via: [398, 178, 398, y], head: 'open'}),
-          box(646, y, 396, 86, role),
-          label(646, y - 15, name, role, 26),
-          detail(646, y + 20, sub, 'ink', 20),
-          edge(844, y, 916, 178, 'ink', {via: [880, y, 880, 178], head: 'open'}),
-        ];
-      }),
-      box(1028, 178, 220, 156, 'tool'),
-      label(1028, 154, '证据验证', 'tool', 28),
-      detail(1028, 196, '运行记录 · 评测', 'ink', 21),
-    ];
+    const narrowYs = [96, 206, 316];
     const narrow = [
-      box(230, 58, 420, 92, 'ink', {mark: true, dash: true, radius: 9}),
-      label(230, 44, 'Agent Harness', 'agent', 28),
-      detail(230, 78, '支持并约束模型自主行动', 'ink', 20),
-      ...pillars.map(([name, sub, role], i) => {
-        const y = 176 + i * 102;
+      complete ? [
+        box(230, 194, 432, 368, 'ink', {mark: true, dash: true, radius: 10}),
+        label(230, 30, 'Agent Harness · 支持并约束模型自主行动', 'agent', 19),
+      ] : [],
+      ...shown.map(([q, a, role], i) => {
+        const y = narrowYs[i];
         return [
-          box(230, y, 420, 82, role),
-          label(230, y - 14, name, role, 24),
-          detail(230, y + 18, sub, 'ink', 19),
+          box(230, y, 404, 94, role),
+          label(230, y - 15, q, role, 22),
+          detail(230, y + 18, a, 'ink', 18),
         ];
       }),
-      edge(230, 422, 230, 464, 'tool'),
-      box(230, 506, 420, 76, 'tool'),
-      label(230, 494, '证据验证', 'tool', 24),
-      detail(230, 524, '用运行记录与评测检验是否选得更好', 'ink', 19),
+      complete ? [
+        edge(230, 380, 230, 418, 'tool'),
+        box(230, 466, 404, 84, 'tool'),
+        label(230, 452, '证据验证', 'tool', 23),
+        detail(230, 484, '用运行记录与评测检验是否选得更好', 'ink', 18),
+      ] : [],
     ];
-    return plate('harness-overview', alt, wide, narrow, 560);
+    const narrowHeight = complete ? 526 : 48 + shown.length * 110 + 12;
+    return responsive(
+      svg('three-questions-' + step, alt, ['<g class="schema">', wide, '</g>'], {width: 1160, height: 310}),
+      svg('three-questions-' + step + '-small', alt, ['<g class="schema">', narrow, '</g>'], {width: 460, height: narrowHeight})
+    );
   }
 
-  const diagrams = {choice, autonomy, decisions, toolAccess, feedback, inputs, support, threeQuestions, harnessOverview};
+  const diagrams = {choice, autonomy, decisions, toolAccess, feedback, inputs, support, threeQuestions};
   window.renderAgentIntro = (card, scene, cue, step, ui) => {
     // 逐步补齐的对照只读末步。第六段后四页的两张图各自承载不同的信息。
     if (!['toolAccess', 'feedback', 'inputs', 'support'].includes(scene.view) && step < scene.steps.length - 1) card.classList.add('increment');
     if (scene.view === 'task') task(card, cue, ui);
     else if (cue.source) paths(card, scene, cue, step, ui);
     else if (scene.view === 'handoff') handoff(card, scene, ui);
-    else card.innerHTML = diagrams[scene.view](step);
+    else {
+      card.innerHTML = diagrams[scene.view](step);
+      if (scene.skipTo && step === scene.steps.length - 1) {
+        const nav = ui.el('div', 'handoff-next');
+        const link = ui.el('a', 'stage-link', '进入 8.2 →');
+        link.href = ui.locator.href(scene.skipTo);
+        link.dataset.skipTo = scene.skipTo;
+        nav.append(link);
+        card.append(nav);
+      }
+    }
   };
 })();
