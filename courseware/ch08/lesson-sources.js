@@ -1,119 +1,75 @@
-// 原问见 queries.json。首页跳过未配置的附加页，其余空地址打开该步预演页。
+// 原问见 queries.json。8.1 内容源按 8.1-html-1～6 同名登记；未填入真实地址前，点击自动落到干净的纯文字说明页。
+const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.location?.hostname)
+  || window.location?.protocol === "file:";
 window.lessonSources = {
+  "8.1-html-1": {
+    "title": "8.1-html-1 · Workflow 空白产品页",
+    "task": "8.1 · 本机产品（①）",
+    "need": "启动本机 Workflow 服务后打开空白产品页，确认输入框为空、模型调用为 0，再粘贴 Q1 提交并查看侧栏。",
+    "url": localLessonPreview ? "http://127.0.0.1:8863/" : null
+  },
+  "8.1-html-2": {
+    "title": "8.1-html-2 · Agent 空白产品页",
+    "task": "8.1 · 产品现场（②）",
+    "need": "等 Agent 产品 P4 网页与侧栏验收确定后接入（离线模拟样例参考本机 127.0.0.1:8865）。提交 Q1 后核对答复与侧栏一步行动，保留页面不刷新。",
+    "url": null
+  },
+  "8.1-html-3": {
+    "title": "8.1-html-3 · Agent Q1 同题重跑快照 #1",
+    "task": "8.1 · 同题重跑（③）",
+    "need": "等产品确定后补跑快照 HTML（同名保存为 snapshots/8.1-html-3.html 或填地址），与 ② 对照首次差异或一致到停止。",
+    "url": null
+  },
+  "8.1-html-4": {
+    "title": "8.1-html-4 · Agent Q1 同题重跑快照 #2（预设）",
+    "task": "8.1 · 同题重跑（预设）",
+    "need": "预设重跑位置，等产品确定后按需补跑快照 HTML。",
+    "url": null
+  },
+  "8.1-html-5": {
+    "title": "8.1-html-5 · Agent Q2 帧率换题快照 #1",
+    "task": "8.1 · 换题观察（④）",
+    "need": "等产品确定后补跑 Q2 帧率题快照 HTML，对照不同任务下所需证据与运行链路的变化。",
+    "url": null
+  },
+  "8.1-html-6": {
+    "title": "8.1-html-6 · Agent Q3 比较换题快照 #2（预设）",
+    "task": "8.1 · 换题观察（⑤ 预设）",
+    "need": "预设换题位置，等产品确定后按需补跑 Q3 比较题快照 HTML。",
+    "url": null
+  },
   "comparison": {
     "title": "Workflow 检索助手",
     "task": "8.1 · 本机产品",
-    "need": "启动本机 Workflow 服务后打开空白产品页。确认输入框为空、模型调用为 0，再粘贴杯子题并发送。Agent 和课前回放地址待补。",
-    "url": ["127.0.0.1", "localhost", "[::1]"].includes(window.location?.hostname) || window.location?.protocol === "file:"
-      ? "http://127.0.0.1:8863/" : null,
+    "need": "启动本机 Workflow 服务后打开空白产品页。Agent 与回放快照见 8.1-html-2～6，未接入前点「网页演示分镜」打开干净的纯文字说明页。",
+    "url": localLessonPreview ? "http://127.0.0.1:8863/" : null,
     "additionalPages": [
-      {"title": "Agent · 现场提问", "url": null},
-      {"title": "Agent · 杯子题回放", "url": null},
-      {"title": "Agent · 帧率题回放", "url": null},
-      {"title": "Agent · 同一发布者比较题回放", "url": null}
+      {"title": "8.1-html-2 · Agent 现场提问", "url": null},
+      {"title": "8.1-html-3 · Agent Q1 同题重跑 #1", "url": null},
+      {"title": "8.1-html-4 · Agent Q1 同题重跑 #2", "url": null},
+      {"title": "8.1-html-5 · Agent Q2 帧率换题", "url": null},
+      {"title": "8.1-html-6 · Agent Q3 比较换题", "url": null}
     ]
   },
-  "liveWorkflow": {
-    "title": "现场 · Workflow",
-    "task": "T6 · 现场",
-    "need": "用网页任务编号、原问和版本定位同一次运行。补齐完整路径、答复和停止原因，展开准备证据时的原文判断和程序安排。",
-    "url": null
+  "8.2-terminal-1": {
+    "title": "Q2 工具调用实验",
+    "task": "E2–E4 · 同一次运行",
+    "need": "现场输入一次 Q2。依次停在模型提出请求、程序拿到记录、结果进入下一次输入的位置。三次都沿用同一终端与请求编号。"
   },
-  "liveAgent": {
-    "title": "现场 · Agent",
-    "task": "T6 · 现场",
-    "need": "核对网页任务与运行编号。补齐实际路径、答复和停止原因，选一次行动，对照反馈、可选做法、模型请求和程序执行。仅有执行记录时保留选择权疑问。",
-    "url": null
+  "8.2-terminal-2": {
+    "title": "最小 Agent 的循环代码",
+    "task": "E5 · 只读代码",
+    "need": "打开实验的自动循环，定位模型调用、两处退出条件和历史更新。此处只读代码，不重跑帧率题。"
   },
-  "inspectFps": {
-    "title": "帧率题",
-    "task": "T6 · 课前换题",
-    "need": "保留同一版 Agent 的原问、版本、运行编号、模块、工具和参数、实际执行与停止原因。核对按 ID 排序后第三条记录的 ID 和帧率，缺少依据时标明缺口。",
-    "url": null
+  "8.2-terminal-3": {
+    "title": "Q3 第一次独立运行",
+    "task": "E6 · 回放一",
+    "need": "待讲师指定第一份 Q3 回放。先遮住下一步回复，核对输入中的证据和可用工具，另查程序剩余额度。"
   },
-  "inspectCup": {
-    "title": "杯子题",
-    "task": "T6 · 课前换题",
-    "need": "另取同一版 Agent 的课前记录，标明原问、版本、运行编号、模块、工具调用顺序和停止原因。定位动作原文或缺口，与现场记录分开。",
-    "url": null
-  },
-  "inspectRepeat": {
-    "title": "同题 · 第一次运行",
-    "task": "独立重跑 · 课前",
-    "need": "固定 Q3 比较题、版本、快照、模型配置、预算和初始上下文。另起会话，单独登记运行编号，和 T6 单次评测分开。从第一条请求追到停止位置。保留运行编号、模块、调用顺序和返回内容。",
-    "url": null
-  },
-  "inspectRepeat2": {
-    "title": "同题 · 第二次运行",
-    "task": "独立重跑 · 课前",
-    "need": "固定 Q3 比较题、版本、快照、模型配置、预算和初始上下文。另起会话，单独登记运行编号，和 T6 单次评测分开。与第一次对齐共同步骤。比较请求参数、程序实际执行和返回内容，定位首次差异或一致到停止的位置。",
-    "url": null
-  },
-  "inspectRepeat3": {
-    "title": "同题 · 第三次运行",
-    "task": "独立重跑 · 课前",
-    "need": "固定 Q3 比较题、版本、快照、模型配置、预算和初始上下文。另起会话，单独登记运行编号，和 T6 单次评测分开。与前两次对齐，核对首次差异或共同路径和停止位置。即使三次一致也保留记录。",
-    "url": null
-  },
-  "noTool": {
-    "title": "单次请求",
-    "task": "T2 · E1",
-    "need": "只发原问的完整输入和响应，标出是否包含任何本地事实。",
-    "url": null
-  },
-  "toolDefinition": {
-    "title": "工具定义",
-    "task": "T2 · E2",
-    "need": "可用工具的真实定义、参数约束、返回范围和增加工具后的请求。",
-    "url": null
-  },
-  "toolCall": {
-    "title": "调用请求",
-    "task": "T2 · E2",
-    "need": "模型实际响应、工具调用名、参数和调用标识。若未调用，保留现场，另需获准的完整往返记录。",
-    "url": null
-  },
-  "execute": {
-    "title": "工具执行",
-    "task": "T2 · E3",
-    "need": "同一请求对应的程序校验、只读查询、实际参数与执行状态。",
-    "url": null
-  },
-  "returned": {
-    "title": "工具返回",
-    "task": "T2 · E3",
-    "need": "返回原文与字段、顺序、截断情况及工具标识，保留空结果情形。",
-    "url": null
-  },
-  "feedback": {
-    "title": "回传与回答",
-    "task": "T2 · E4",
-    "need": "前后两次模型输入、调用标识配对、回传内容和最终回答，标出遗漏或裁剪的字段。",
-    "url": null
-  },
-  "auto": {
-    "title": "自动循环",
-    "task": "T2 · E5",
-    "need": "同题另起运行，准备最小循环代码、模型请求和工具执行序列，注明调用次数与退出条件。",
-    "url": null
-  },
-  "initial": {
-    "title": "比较任务",
-    "task": "T2 · E6",
-    "need": "Q3 待补跑。每次新开对话，保留完整原问、工具定义、首次请求和返回。核对第三条记录所属的发布者。",
-    "url": null
-  },
-  "decision": {
-    "title": "决策前输入",
-    "task": "T2 · E6",
-    "need": "对齐同条件独立运行中的可比决策点，保留完整历史、可用工具、余量和已回传证据。核对能否确认该发布者名下按完整 ID 升序排列的首条记录。",
-    "url": null
-  },
-  "nextChoice": {
-    "title": "行动与停止",
-    "task": "T2 · E6",
-    "need": "核对模型选择、程序执行、停止原因及两条记录的帧率差。相同路径照实保留。只有对齐了决策前的输入，才能比较当时的选择。",
-    "url": null
+  "8.2-terminal-4": {
+    "title": "Q3 第二次独立运行",
+    "task": "E6 · 回放二",
+    "need": "待讲师指定第二份 Q3 回放。核对两次的原问、版本和条件，对读请求、执行和停止原因。路径一致也如实呈现。"
   },
   "cupTask": {
     "title": "杯子任务",

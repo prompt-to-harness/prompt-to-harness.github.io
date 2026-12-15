@@ -1,0 +1,65 @@
+/* 8.2 共用 8.1 的图形、角色色与 1168 × 370 正文区。 */
+.harness-loop :is(.scene-kicker,h2), .agent-loop :is(.scene-kicker,h2) { font-family: var(--font-body); }
+body.ch08[data-mode="slides"] .harness-loop .scene-content { top: 262px; height: 370px; }
+.harness-loop .intro-ink { stroke: var(--ink); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.harness-loop .pen-fine { stroke-width: 1.35; }
+.harness-figure {
+  position: relative; display: grid; align-items: center; grid-template-columns: 1.62fr 1fr;
+  margin-top: 18px; padding: 24px 24px 18px; gap: 28px;
+  border: 2px solid #828a94; border-radius: 20px; color: var(--ink);
+}
+.harness-name { position: absolute; left: 34px; top: -21px; background: var(--paper, #f4f2eb); padding: 0 14px; font: 700 28px/40px var(--font-body); }
+.harness-core {
+  background: var(--p-card, #fffdf7); border: 2px dashed #827ac9; border-radius: 15px;
+  text-align: center; padding: 10px 8px; color: var(--agent); font-size: 27px;
+}
+.loop-narrow { display: none; }
+.harness-design { margin: 0; display: grid; gap: 8px; }
+.harness-design div { border-left: 5px solid var(--c); padding: 8px 12px 8px 18px; }
+.harness-design dt { font: 700 24px/1.5 var(--font-body); color: var(--ct); }
+.harness-design dd { margin: 0; font: 21px/1.55 var(--font-body); }
+.harness-design .in-focus { background: var(--cl); }
+.cycle-focus .harness-design { opacity: .58; }
+.cycle-focus .harness-core { border-style: solid; border-color: var(--agent); }
+.loop-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+body.ch08[data-mode="slides"] .loop-actions .stage-copy { min-width: 154px; }
+body.ch08[data-mode="slides"] .loop-actions,
+body.ch08[data-mode="slides"] .harness-loop .stage-copy { position: absolute; top: -56px; left: 0; }
+body.ch08[data-mode="slides"] .agent-loop .stage-copy { position: static; }
+body.ch08[data-mode="slides"] :is(.loop-reading,.recap-question) { display: none; }
+body.ch08[data-mode="scroll"] p.recap-question { margin: 24px 0 14px; font: 18px/1.7 var(--font-body); }
+body.ch08[data-mode="scroll"] .harness-loop .story-frame:not(:last-of-type) { display: none; }
+body.ch08[data-mode="scroll"] #p03ea .story-frame:first-of-type { display: block; }
+body.ch08[data-mode="scroll"] #p03ea .cycle-focus { display: none; }
+body.ch08[data-mode="scroll"] :is(.harness-loop,.agent-loop) .scene-content { container-type: inline-size; }
+body.ch08[data-mode="scroll"] .harness-loop .p-refs a { white-space: normal; }
+body.ch08[data-mode="scroll"] .agent-loop .story-frame { overflow: visible; }
+body.ch08[data-mode="scroll"] .loop-pan { overflow-x: auto; }
+body.ch08[data-mode="scroll"] .loop-actions { margin: 16px 0; }
+.loop-reading { font: 18px/1.8 var(--font-body); }
+.loop-reading h3 { font: 700 22px/1.5 var(--font-body); margin: 30px 0 10px; }
+.loop-reading p { margin: 10px 0; }
+body.ch08[data-mode="scroll"] .loop-reading blockquote { border-left: 3px solid var(--teal); margin: 12px 0; padding: 4px 14px; font: inherit; }
+body.ch08[data-mode="scroll"] .loop-reading pre { font: 16px/1.65 var(--font-code); white-space: pre; overflow-x: auto; padding: 16px; background: #fffcf5; }
+.loop-reading a { color: var(--teal); font-size: 16px; }
+@container (max-width: 1060px) {
+  .harness-design dt { font-size: 20px; }
+  .harness-design dd { font-size: 17px; }
+}
+@container (max-width: 840px) {
+  .harness-figure { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 10px 12px; }
+  .harness-core { font-size: 20px; padding: 5px; }
+  .harness-name { font-size: 21px; left: 14px; padding: 0 6px; }
+  .harness-design dt { font-size: 18px; }
+  .harness-design dd { font-size: 16px; }
+  .harness-design div { padding: 4px 12px; }
+  body[data-mode="scroll"] .harness-loop .course-sketch { min-width: 0; }
+}
+@container (max-width: 759px) {
+  .loop-pan::before { content: '左右滑动查看完整循环图'; display: block; font: 15px/2.2 var(--font-body); color: var(--muted); }
+}
+@container (max-width: 539px) {
+  .loop-wide { display: none; }
+  .loop-narrow { display: block; max-width: 360px; margin-inline: auto; }
+  .loop-reading { overflow-wrap: anywhere; }
+}

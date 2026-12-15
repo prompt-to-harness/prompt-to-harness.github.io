@@ -26,11 +26,11 @@ P（产品开发）、E（知识实验）、T（教学材料）分别编号。�
 | 材料 | 用在何处 | 来源、版本与下一步 |
 | --- | --- | --- |
 | T1 讲述顺序与大页 | 全课 | 按[各节内容设计](../outline/ch08-discussion.md#sections)和[课件交验约定](courseware-workflow.md#lesson-preview)取材，机制实验与具体讲法并行准备 |
-| T2 最小循环与路径对照 | 8.2 | [实验工程已有候选记录](lesson-8-experiments.md#experiments)。讲师指定材料后，按[讲解案例](../outline/ch08-02-narrative.md#t2-cases)核对取材，复核[实验与产品的对应关系](../outline/ch08-02-narrative.md#experiment-to-product)及[接入 8.3 的问题](../outline/ch08-02-narrative.md#mechanism-to-harness) |
+| T2 最小循环与路径对照 | 8.2 | [实验工程已有候选记录](lesson-8-experiments.md#experiments)。讲师指定材料后，按[讲解案例](../outline/ch08-02-narrative.md#t2-cases)核对取材，复核[实验与产品的对应关系](lesson-8-experiments.md#experiment-to-product)及[接入 8.3 的问题](../outline/ch08-02-narrative.md#mechanism-to-harness) |
 | T3 工具与上下文的实现依据 | 8.3 | 从 [P2–P4](lesson-8-agent-build.md#product) 取同一设计的证据。P2 说明取舍，P3 提供工具独立测试，P4 提供消息组装检查和真实行动记录 |
 | T4 评价一次决策 | 8.4 | 用 P5 [整批结果](lesson-8-agent-build.md#decision-frequency)简述表现和现象分布，从正确题和错题中选一例。P6 对照判分和轨迹区分事实、假设与结论。需要区分不同解释时再用 E 做对照 |
 | T5 改动及去留依据 | 8.4，按需 | 只选能说明设计取舍的 P7 片段。核对 T4 原题、局部检查和全量复测，说明保留或撤回的理由。没有改动也可说明现有证据支持什么 |
-| T6 Workflow 与 Agent 同题对照 | 8.1 开场 | 讲师通过 P8、冻结 Agent Final 后，由助手按 [T6 独立对照](#t6)组织评测，由讲师指定可用的同题记录。另核对[网页任务与 Inspect AI 记录的对应关系](../outline/ch08-01-narrative.md#evidence-check)。同题重跑单独取材 |
+| T6 Workflow 与 Agent 同题对照 | 8.1 开场 | 讲师通过 P8、冻结 Agent Final 后，由助手按 [T6 独立对照](#t6)组织评测，由讲师指定可用的同题记录。另核对[8.1 核心分镜](../outline/ch08-01-narrative.md#ch08-81-ppt)与 Inspect AI 记录的对应关系。同题重跑单独取材 |
 | T7 工程边界的检查片段 | 8.3、8.4 | 从 P3 检查和 P4 回放核对可选行动、实际反馈、程序干预和停止原因 |
 | T8 小结素材 | 随节使用 | 只回指刚才讲过的设计和证据，定稿前按 P8 终版复核设计与结论，已有回放能说明时省去总结画布 |
 

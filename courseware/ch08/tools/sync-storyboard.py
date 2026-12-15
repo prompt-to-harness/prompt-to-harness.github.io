@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""从第 8 课各节的分镜表生成 storyboard-8-X.js。
+
+自动扫描 docs/outline/ch08-0[1-4]-narrative.md 中带 storyboard:start 围栏的小节，
+只读取围栏内的 8 列分镜表，围栏外内容全部忽略，确保不会干扰透传。
+
+用法：
+  python3 courseware/ch08/tools/sync-storyboard.py          # 同步生成并核对 PPT 清单
+  python3 courseware/ch08/tools/sync-storyboard.py --check  # 只核对不写文件
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+CH08_DIR = Path(__file__).resolve().parents[1]
+REPO = CH08_DIR.parents[1]
+STORYBOARD_SCRIPTS = CH08_DIR / 'storyboard-scripts.json'
+LESSON_JS = CH08_DIR / 'lesson.js'
+CANDIDATE_SECTIONS = ('8.1', '8.2', '8.3', '8.4')
+SOURCE_RE = re.compile(r'`([^`]+)`(?:（([^）]+)）)?')
+
+
+def discover_sections() -> list[str]:
+    found = []
+    for section in CANDIDATE_SECTIONS:
+        path = REPO / f'docs/outline/ch08-0{section[-1]}-narrative.md'
+        if path.exists() and f'storyboard:start section={section}' in path.read_text():
+            found.append(section)
+    if not found:
+        raise ValueError('未找到任何带 storyboard:start 围栏的第 8 课分节稿')
+    return found
+
+
+def strip_code(text: str) -> str:
+    return text.strip().strip('`').strip()
+
+
+def clean_md(text: str) -> str:
+    text = text.strip()
+    if text in ('—', '-', ''):
+        return ''
+    text = re.sub(r'\*\*([^*]+)\*\*', r'\1', text)
+    return re.sub(r'`([^`]+)`', r'\1', text)
+
+
+def parse_sources(cell: str, section: str, screen_type: str) -> list[dict]:
+    items = []
+    prefix = 'html' if screen_type == 'web' else screen_type
+    for part in re.split(r'<br\s*/?>', cell):
+        part = part.strip()
+        if not part:
+            continue
+        m = SOURCE_RE.search(part)
+        if not m or not re.fullmatch(rf'{re.escape(section)}-{prefix}-[1-9]\d*', m[1]):
+            raise ValueError(f'{section} 内容源编号与画面类型不匹配：{part}')
+        src_id = m.group(1).strip()
+        note = clean_md(m.group(2) or '')
+        item = {'id': src_id, 'label': note or src_id}
+        if screen_type == 'ppt' and note:
+            item['pptId'] = strip_code(note)
+        items.append(item)
+    if not items or len({s['id'] for s in items}) != len(items):
+        raise ValueError(f'同一分镜中内容源缺失或重复：{cell}')
+    return items
+
+
+def parse_table(markdown: str, section: str) -> list[dict]:
+    tables = re.findall(
+        rf'<!--\s*storyboard:start\s+section={re.escape(section)}\s*-->(.*?)<!--\s*storyboard:end\s*-->',
+        markdown, re.DOTALL,
+    )
+    if len(tables) != 1:
+        raise ValueError(f'{section} 必须有且仅有一张围栏分镜表')
+    lines = [line.strip() for line in tables[0].splitlines() if line.strip().startswith('|')]
+    if len(lines) < 3:
+        raise ValueError('围栏内未找到有效的 Markdown 表格')
+    rows = []
+    for line in lines[2:]:
+        cells = [c.strip() for c in line.strip('|').split('|')]
+        if len(cells) != 8:
+            raise ValueError(f'分镜表必须有 8 列：{line}')
+        story_id = strip_code(cells[0])
+        if not re.fullmatch(rf'{re.escape(section)}-[1-9]\d*', story_id) or any(r['id'] == story_id for r in rows):
+            raise ValueError(f'{section} 分镜 ID 无效或重复：{story_id}')
+        segment = clean_md(cells[1])
+        theme = clean_md(cells[2])
+        raw_type = strip_code(cells[3])
+        screen_type = {'PPT': 'ppt', '网页': 'web', '终端': 'terminal'}.get(raw_type)
+        if not screen_type:
+            raise ValueError(f'分镜 {story_id} 的画面类型须为 PPT、网页或终端，实际为 {raw_type!r}')
+        sources = parse_sources(cells[4], section, screen_type)
+        points = clean_md(cells[5])
+        supplement = clean_md(cells[6])
+        status = clean_md(cells[7])
+        entry = {
+            'id': story_id,
+            'segment': segment,
+            'theme': theme,
+            'screenType': screen_type,
+            'sources': sources,
+            'points': points,
+            'supplement': supplement,
+            'status': status,
+        }
+        if screen_type == 'ppt':
+            ppt_ids = [s['pptId'] for s in sources if 'pptId' in s]
+            if len(sources) != 1 or len(ppt_ids) != 1:
+                raise ValueError(f'PPT 分镜 {story_id} 必须绑定唯一页面 ID，实际为 {sources}')
+            entry['pptId'] = ppt_ids[0]
+        rows.append(entry)
+    return rows
+
+
+def verify_speaker_spec() -> None:
+    """强制校验 speaker.html 遵循第 7 课极简「画面 + 单框可编辑逐字稿」规范。"""
+    css = (CH08_DIR / 'narration' / 'chapter.css').read_text()
+    for token in ('.object-cue', '.segment > .script', '.script-editable .segment > .script:focus-within'):
+        if token not in css:
+            raise ValueError(f'narration/chapter.css 缺少第 7 课规范样式：{token}')
+    adapter = (CH08_DIR / 'narration' / 'adapter.js').read_text()
+    if 'enableScriptEditing' not in adapter:
+        raise ValueError('narration/adapter.js 必须接入 enableScriptEditing 自动保存')
+    m = re.search(r'function storyGroups\(pages, rows\)\s*\{(.*?)\n  \}', adapter, re.DOTALL)
+    if not m:
+        raise ValueError('narration/adapter.js 缺少 storyGroups')
+    body = m.group(1)
+    for forbidden in ("type: 'operation'", "type: 'materials'", "type: 'prompt'", "type: 'preview'"):
+        if forbidden in body:
+            raise ValueError(f'分镜逐字稿禁止包含多余模块：{forbidden}（仅允许画面 location + 逐字稿 script）')
+
+
+def verify_ppt_alignment(rows: list[dict], section: str) -> None:
+    raw = LESSON_JS.read_text().removeprefix('window.lesson = ').strip().removesuffix(';')
+    lesson = json.loads(raw)
+    lesson_ppt_ids = [
+        s['id'] for s in lesson['scenes'] if s.get('segment', '').startswith(section + ' ')
+    ]
+    story_ppt_ids = [r['pptId'] for r in rows if r['screenType'] == 'ppt']
+    if lesson_ppt_ids != story_ppt_ids:
+        raise ValueError(
+            f'lesson.js 中的 {section} PPT 页面 {lesson_ppt_ids} 与分镜表 {story_ppt_ids} 不一致'
+        )
+
+
+def build_output(section: str) -> tuple[str, list[dict]]:
+    source = f'docs/outline/ch08-0{section[-1]}-narrative.md'
+    rows = parse_table((REPO / source).read_text(), section)
+    storyboard_scripts = json.loads(STORYBOARD_SCRIPTS.read_text()) if STORYBOARD_SCRIPTS.exists() else {}
+    registered = set(re.findall(r'^\s*"([\d.]+-(?:html|terminal)-\d+)"\s*:', (CH08_DIR / 'lesson-sources.js').read_text(), re.M))
+    queries = json.loads((CH08_DIR / 'queries.json').read_text())
+    for row in rows:
+        if row['screenType'] != 'ppt':
+            for src in row['sources']:
+                if src['id'] not in registered:
+                    raise ValueError(f'lesson-sources.js 未登记 {src["id"]}')
+            ws = storyboard_scripts.get(row['id'])
+            if not isinstance(ws, dict) or not ws:
+                raise ValueError(f'storyboard-scripts.json 缺少分镜 {row["id"]} 的逐字稿')
+            row['promptKey'] = ws.get('promptKey', '')
+            if row['promptKey'] and row['promptKey'] not in queries:
+                raise ValueError(f'{row["id"]} 的原问 {row["promptKey"]} 未登记')
+            row['action'] = ws.get('action', '')
+            row['paragraphs'] = ws.get('paragraphs', [])
+            if row['screenType'] == 'terminal' and (
+                not row['action'] or not row['promptKey']
+                or not isinstance(row['paragraphs'], list) or not row['paragraphs']
+                or any(not isinstance(p, str) or not p.strip() for p in row['paragraphs'])
+            ):
+                raise ValueError(f'终端分镜 {row["id"]} 缺少操作提示、原问或可编辑的逐字稿')
+    header = f'// 由 courseware/ch08/tools/sync-storyboard.py 从 {source} 自动生成，不要手改。\n'
+    text = (
+        header
+        + 'window.ch08Storyboard = window.ch08Storyboard || {};\n'
+        + f'window.ch08Storyboard["{section}"] = '
+        + json.dumps(rows, ensure_ascii=False, indent=2)
+        + ';\n'
+    )
+    return text, rows
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    try:
+        verify_speaker_spec()
+        outputs = {}
+        for section in discover_sections():
+            text, rows = build_output(section)
+            verify_ppt_alignment(rows, section)
+            output = CH08_DIR / f'storyboard-{section.replace(".", "-")}.js'
+            outputs[output] = text
+        for output, text in outputs.items():
+            if output.exists() and output.read_text() == text:
+                continue
+            if args.check:
+                raise ValueError(f'{output.relative_to(REPO)} 与分镜表不一致，请运行 sync-storyboard.py')
+            output.write_text(text)
+            print(f'已同步 {output.relative_to(REPO)}')
+    except (ValueError, OSError, json.JSONDecodeError) as err:
+        print(f'sync-storyboard error: {err}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
