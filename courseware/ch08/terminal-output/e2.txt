@@ -1,0 +1,16 @@
+[E2 · 第 1 轮] start
+  {"mode": "live", "at": "2026-12-15T12:38:38.019178+00:00", "auto": false, "max_turns": 2, "timeout_s": 90}
+
+[E2 · 第 1 轮] model_input
+  发送给 MiniMax-M4
+  可用工具 tools search_datasets(keyword)
+    在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。
+  user
+    FineART 这个数据集的帧率是多少？
+
+[E2 · 第 1 轮] model_output
+  模型 MiniMax-M4  finish_reason = tool_calls
+  assistant
+    工具请求 tool_calls search_datasets {"keyword": "FineART"}
+    id = call_function_g9hxxbz6re1r_1
+回车进入 E3（执行查询），输入其他内容即停止

@@ -88,15 +88,17 @@
 
 ### T2.2 · FineART 现场与备份
 
-**先现场运行。** 从[讲师页](../../courseware/ch08/speaker.html#8.2-3)按分镜打开或切回终端，遇到失败先指出实际停点，再点同一行的备份。备份为课前记录的独立摘录，打开不启动终端或调用模型。
+**先现场运行。** 从[讲师页](../../courseware/ch08/speaker.html#8.2-3)按分镜打开或切回终端，遇到失败先指出实际停点，再点同一行的备份。本机课件服务会用 macOS「终端」另开课前回放，保留现场。可直接双击[同名文件](../../tools/ch08-backups/)预开。回放只读终端输出，不连接模型、数据库或现场进程。静态链接可查看纯文本。
 
 | 分镜 | 现场 | 相邻的备份画面 |
 | --- | --- | --- |
-| 8.2-3 至 8.2-5 | 终端 1 输入一次 Q2，两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-snapshot.html#e2)、[E3 结果](../../courseware/ch08/terminal-snapshot.html#e3)、[E4 第二次输入与答复](../../courseware/ch08/terminal-snapshot.html#e4) |
-| 8.2-6 | 终端 2 只读循环 | [E5 源码](../../courseware/ch08/terminal-snapshot.html#e5)，同版 `agent.py` 第 197–208 行 |
-| 8.2-7 | 终端 3、4 各回车确认一次相同的 Q3，独立运行 | [Q3-03](../../courseware/ch08/terminal-snapshot.html#q3-03) 和 [Q3-04](../../courseware/ch08/terminal-snapshot.html#q3-04) 都从收到候选的输入开始。先对读，再逐份展开 |
+| 8.2-3 至 8.2-5 | 终端 1 输入一次 Q2，两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-output/e2.txt)、[E3 结果](../../courseware/ch08/terminal-output/e3.txt)、[E4 第二次输入与答复](../../courseware/ch08/terminal-output/e4.txt) |
+| 8.2-6 | 终端 2 只读循环 | [E5 源码](../../courseware/ch08/terminal-output/e5.txt)，同版 `agent.py` 第 197–208 行 |
+| 8.2-7 | 终端 3、4 各回车确认一次相同的 Q3，独立运行 | [Q3-03](../../courseware/ch08/terminal-output/q3-03.txt) 和 [Q3-04](../../courseware/ch08/terminal-output/q3-04.txt) 都从收到候选的输入开始。先对读，再各按一次回车看下一条事件 |
 
-**新入口联调。** 2026-12-15 用伪终端逐个执行四个入口，8 次模型请求和回执均为 `MiniMax-M4`。终端 1 在同一回复里查了 `FineART` 和 `fine`，回传两条结果后答对 30 fps。终端 2 的源码与备份一致。终端 3 第三次回复提出 5 项请求，程序拒绝整批，未完成推荐。终端 4 推荐的三份都合格，但把同类型总数和其中帧率更高的数量说成 4 和 3，独立核库分别是 28 和 18。此轮与下表分开计数。两批逐条核验与完整画面见私有区 `t-terminal-backups-r1/archive/index.html`。
+**终端取材。** E2、E3、E4 分别取 Q2-01 终端第 6–21、24–31、34–55 行，沿同一编号按回车推进。E5 取同版 `present.py 2` 的标准输出。Q3 两次留存了事件日志，用同版 `present.py 3` 和 `present.py 4` 回放，分别取第 10–12、10–20 条事件的终端输出。记录显示的 `live` 是当时的运行模式。回放保留答复原文，核库结果由讲师另讲。
+
+**新入口联调。** 2026-12-15 用伪终端逐个执行四个入口，8 次模型请求和回执均为 `MiniMax-M4`。终端 1 在同一回复里查了 `FineART` 和 `fine`，回传两条结果后答对 30 fps。终端 2 的源码与备份一致。终端 3 第三次回复提出 5 项请求，程序拒绝整批，未完成推荐。终端 4 推荐的三份都合格，但把同类型总数和其中帧率更高的数量说成 4 和 3，独立核库分别是 28 和 18。此轮与下表分开计数。两批逐条核验见私有区 `t-terminal-backups-r1`，终端取材和逐屏对照见 `t-terminal-original-r1`。
 
 **备份取证。** 以下为换题阶段的原始实跑，按请求编号核对调用和反馈。两次运行间的编号可以不同。
 

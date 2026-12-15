@@ -72,8 +72,8 @@
 
       if (item.screenType === 'terminal') {
         const notice = el('p', window.ch08LocalTerminals
-          ? '点终端编号打开或切回现场。点备份直接看本步记录，不会发起模型调用。'
-          : '现场实验由讲师在本机运行。可直接打开本步备份。');
+          ? '点终端编号打开或切回现场。点备份另开终端，按回车看课前记录，不调用模型。'
+          : '现场实验由讲师在本机运行。点备份可查看终端原文。');
         notice.id = 'terminal-state';
         notice.setAttribute('role', 'status');
         main.append(notice);

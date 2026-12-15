@@ -12,7 +12,6 @@ import argparse
 import json
 import re
 import sys
-from html import unescape
 from pathlib import Path
 
 CH08_DIR = Path(__file__).resolve().parents[1]
@@ -62,12 +61,13 @@ def parse_sources(cell: str, section: str, screen_type: str) -> list[dict]:
         # 同一终端可跨镜复用，备份按每一镜、每个入口分别登记。
         if section == '8.2' and screen_type == 'terminal':
             backup = re.fullmatch(
-                r'\s*\[([^\]]+)\]\(\.\./\.\./courseware/ch08/terminal-snapshot\.html#([a-z0-9-]+)\)',
+                r'\s*\[([^\]]+)\]\(\.\./\.\./courseware/ch08/terminal-output/([a-z0-9-]+)\.txt\)',
                 part[m.end():],
             )
             if not backup:
                 raise ValueError(f'{src_id} 缺少有效的备份画面：{part}')
-            item['backup'] = {'label': backup[1], 'url': 'terminal-snapshot.html#' + backup[2]}
+            item['backup'] = {'label': backup[1], 'id': '8.2-backup-' + backup[2],
+                              'url': f'terminal-output/{backup[2]}.txt'}
         if screen_type == 'ppt' and note:
             item['pptId'] = strip_code(note)
         items.append(item)
@@ -154,6 +154,31 @@ def verify_ppt_alignment(rows: list[dict], section: str) -> None:
         )
 
 
+def verify_backups(rows: list[dict], queries: dict) -> None:
+    sources = [s for row in rows if row['screenType'] == 'terminal' for s in row['sources']]
+    expected = [(1, 'e2'), (1, 'e3'), (1, 'e4'), (2, 'e5'), (3, 'q3-03'), (4, 'q3-04')]
+    if [(s['id'], s['backup']['id']) for s in sources] != [
+            (f'8.2-terminal-{n}', f'8.2-backup-{name}') for n, name in expected]:
+        raise ValueError('8.2 现场终端和课前回放未按分镜一一对应')
+    for src, (_, name) in zip(sources, expected):
+        command = REPO / 'tools/ch08-backups' / f'{name}.command'
+        if not command.is_file() or not command.stat().st_mode & 0o111:
+            raise ValueError(f'{name} 缺少可执行的终端回放入口')
+        text = (CH08_DIR / src['backup']['url']).read_text(encoding='utf-8')
+        if any(c != '\n' and not c.isprintable() for c in text):
+            raise ValueError(f'{name} 的终端原文含有控制字符')
+        if name.startswith('q3'):
+            valid = (text.startswith('[E6 · 第 3 轮] model_input') and queries['Q3']['text'] in text
+                     and text.count('回车查看下一条事件，') == (2 if name == 'q3-03' else 10))
+        elif name == 'e5':
+            valid = text.startswith('E5 · ') and 'history.extend(execute(reply))' in text
+        else:
+            valid = (text.startswith(f'[{name.upper()} · ') and
+                     (name == 'e3' or queries['Q2']['text'] in text))
+        if not valid:
+            raise ValueError(f'{name} 的终端内容、原问或停点不符，请重新核对实跑记录')
+
+
 def build_output(section: str) -> tuple[str, list[dict]]:
     source = f'docs/outline/ch08-0{section[-1]}-narrative.md'
     rows = parse_table((REPO / source).read_text(), section)
@@ -161,16 +186,7 @@ def build_output(section: str) -> tuple[str, list[dict]]:
     registered = set(re.findall(r'^\s*"([\d.]+-(?:html|terminal)-\d+)"\s*:', (CH08_DIR / 'lesson-sources.js').read_text(), re.M))
     queries = json.loads((CH08_DIR / 'queries.json').read_text())
     if section == '8.2':
-        # 备份要保留实跑时的原问，换题后不能自动套用旧结果。
-        snapshot = (CH08_DIR / 'terminal-snapshot.html').read_text()
-        anchors = re.findall(r'<article id="([a-z0-9-]+)"', snapshot)
-        links = [s['backup']['url'].split('#')[1] for row in rows
-                 if row['screenType'] == 'terminal' for s in row['sources']]
-        if links != anchors or len(links) != len(set(links)):
-            raise ValueError('8.2 终端分镜与备份画面缺失、重复或顺序不一致')
-        for key in ('Q2', 'Q3'):
-            if queries[key]['text'] not in unescape(snapshot):
-                raise ValueError(f'8.2 备份与 {key} 原问不一致，请重新核对实跑记录')
+        verify_backups(rows, queries)
     for row in rows:
         if row['screenType'] != 'ppt':
             for src in row['sources']:
