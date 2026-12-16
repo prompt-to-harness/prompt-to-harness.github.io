@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """6.3 页面源。每次展开对应 script.json 中的一段讲述。"""
 import sys
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from lessonkit import Lesson, ref  # noqa: E402
+from lessonkit import Lesson, pop, ref  # noqa: E402
 
 lesson = Lesson(
     __file__, "6.3", "怎样判断这条 GSD 流程符合预期",
     summary="接着上节的讨论排任务，对照原需求审计划，看看有哪些遗漏，哪里需要停下来让人判断。",
     prep=[
-        "沿用 6.2 的 JSON Crack 项目。先核对 01-CONTEXT.md 和 docs/specs/ 的四个新案例。在项目根目录用 Codex 运行 $gsd-plan-phase 1，生成计划后停下，不执行开发任务。",
-        "按实际任务编号整理 CH06_QUALITY_REPORT.md 初稿，把原验收和新增四例逐条对到检查方法和任务。看是否按预期分成至多三个任务、是否逐项修改、何时停下让人检查。用 git status 和差异核对源码及锁文件，不在本节改产品代码。",
-        "p24 保留审查问题，待本节实操后再补画面、结论和口播。记录能否开始开发、理由、待补项，以及一处需要人看界面的地方。",
+        "6.3 共 13 页。沿用 6.2 的 JSON Crack 项目。p21 第二步的两行文字可分别点开导入结果和排任务前的 ROADMAP.md 截图，按 Esc 回到原处。另备好 docs/specs/ACCEPTANCE.md、PLAN.md 第 8 节和 .planning/phases/01-cr-01-diff/01-CONTEXT.md。",
+        "p21 在项目根目录的 Codex 对话里发规划命令。确认没有开启自动执行。只排任务，遇到提问按已确认的规范和讨论记录回答。等待期间讲 p22 至 p23b。若规划未完成，暂停录制，拿到计划再接 p24。",
+        "p24 用本页的请求整理 CH06_QUALITY_REPORT.md 初稿。录制时把验收文档、报告、实际的 *-PLAN.md 并排打开。对照任务原文核实编号与检查步骤。缺项先标出，别替计划补答案。",
+        "p24a 回看计划的文件清单和人工确认步骤，用 git status、git diff 和提交记录检查本次改动。发现越界或遗漏，先修订计划、复查，再记录能否开工及理由。保留计划、报告和审阅结果给 6.4。本节不写测试、不改功能。",
+        "p21 用上节实录，p22、p25 至 p28、p30 是举例。p24、p24a 的任务编号、实际发现和结论等本次实操后补入讲述页。p31 最后用 6.2 的原图提问。",
     ],
 )
 
@@ -79,48 +82,83 @@ def screen(errors, notice=True, graph=True):
         content += (f'<g transform="translate({x} 56)" stroke="{color}">'
                     f'<path d="M-36 0h18M18 0h18"/><path d="{mark}"/></g>')
     if graph:
-        content += GRAPH
+        content += f'<g transform="translate(0 12)">{GRAPH}</g>'
     if notice:
-        content += '<path d="M68 132h104" stroke="#edab31" stroke-width="8"/>'
+        content += '<path d="M68 73h104" stroke="#edab31" stroke-width="8"/>'
     return content
 
 
-def path(pictures, *items):
+def path(pictures, *items, together=False):
     parts = []
     assert len(pictures) == len(items)
     for i, (picture, (number, title, detail)) in enumerate(zip(pictures, items)):
-        parts.append(f'<div data-reveal="{i}">{ARROW if i else ""}{art(picture)}'
+        parts.append(f'<div data-reveal="{0 if together else i}">{ARROW if i else ""}{art(picture)}'
                      f'<strong><i>{number}</i>{title}</strong>{detail}</div>')
     return '<div class="r-route">' + ''.join(parts) + '</div>'
 
 
-def compare(pictures, *pairs, quiz=False):
-    assert len(pictures) == len(pairs)
-    return ''.join(
-        f'<div class="r-row" data-reveal="{0 if quiz else i}">{art(picture)}<span>{left}</span>'
-        f'<b data-reveal="{i + 1 if quiz else i}">{ARROW}{right}</b></div>'
-        for i, (picture, (left, right)) in enumerate(zip(pictures, pairs))
-    )
-
+# 上节的假设漏了中间一步。先让学员看见这一步，再查实际项目进度。
+HALF_FIXED = screen((1, 0)) + """<path d="M190 41Q214 54 190 70Q149 82 143 56Q145 34 184 40"
+ stroke="#b96824" stroke-width="3.5"/>"""
+AGE = """
+<g transform="rotate(-5 48 80)">
+  <path d="M10 46L82 44 84 116 11 117Z" fill="#deedff" stroke="#5081bf"/>
+  <text x="47" y="94" text-anchor="middle" font-size="39" fill="#344a65" stroke="none">20</text>
+</g>
+<path d="M95 83Q117 77 143 82M131 71L144 82 129 92" stroke="#90521d" stroke-width="4"/>
+<g transform="rotate(4 193 80)">
+  <path d="M156 46L229 44 231 116 158 117Z" fill="#d6f5e8" stroke="#16816f"/>
+  <text x="193" y="94" text-anchor="middle" font-size="39" fill="#126958" stroke="none">21</text>
+</g>"""
 
 page("p21", "为什么要检查", "怎样判断这条 GSD 流程符合预期？",
-     "拿原需求对照计划，看每条要求有没有人做、有没有办法检查",
-     path([DOC + PEN, CHECK + LENS, CODE],
-          ("6.2", "定好要求和做法", "只修好右边，旧图提示还在"),
-          ("6.3", "排任务、审计划", '<div class="p-term" data-copy="$gsd-plan-phase 1">$gsd-plan-phase 1</div>'),
-          ("6.4", "按计划开发", "检查通过后，先写测试")),
-     ["回看讨论结果", "排出任务，对照四个案例", "何时开始写测试"], layout="lesson-cover")
+     "把“只修好右边”写进了要求，哪项任务会测它？",
+     path([HALF_FIXED, DOC + LENS, CHECK + PEN],
+          ("1", "例子里漏了哪一步？", "只修好右边，旧图提示还得留着"),
+          ("2", "上节的项目进度",
+           '<a class="r-progress" href="external/phase-1-items.png"><code>14/14</code> 已分到第一阶段</a>'
+           '<a class="r-progress" href="external/roadmap-before-planning.png"><code>Plans: TBD</code>　还没排任务</a>'),
+          ("3", "让 GSD 排任务", '<div class="p-term" data-copy="$gsd-plan-phase 1">$gsd-plan-phase 1</div>')),
+     ["找出漏掉的操作", "看 14 项的来历，再查路线图", "生成计划，先不执行"], layout="lesson-cover")
 
-page("p22", "为什么要检查", "AI 说计划做好了，为什么还要检查？",
-     "计划写完了，也可能漏掉一条需求",
-     f"""
-     <div class="r-duo">
-       <div data-reveal="0">{art(CHECK)}<strong>示例 · AI 的回复</strong>“计划已经写好了。”</div>
-       <div data-reveal="1">{ARROW}{art(MISSING)}<strong>计划里列了三种情况</strong>
-         ① 一边输错<br>② 两边都错，只修好一边<br>③ 两边都修好，重新比较</div>
-     </div>
-     <div class="wf-banner" data-reveal="2"><b class="wf-error">漏了第 ④ 种</b>　新开页面，第一次就输错</div>""",
-     ["示例回复", "三种情况的共同点", "从来没有旧图"])
+
+def missing_case():
+    # 先补上示例中的一步，再用 6.2 同一组输入的两张实测截图揭示另一处遗漏。
+    shots = "../02-build-workflow/external/json-diff"
+    return f"""
+    <div class="w-recap">
+      <div>
+        <h3>上节课的示例 · 先用两份正确的 JSON 比一次</h3>
+        <div class="r-route">
+          <div data-reveal="1">{art(screen((0, 1)))}
+            <strong>右边输错</strong>保留旧图，显示提示</div>
+          <div data-reveal="0"><span data-reveal="1">{ARROW}</span>{art(HALF_FIXED)}
+            <strong>两边都错，<span class="r-added">只修好右边</span></strong>左边还错着，提示得留着</div>
+          <div data-reveal="1">{ARROW}{art(screen((0, 0), notice=False))}
+            <strong>两边都修好</strong>重新比完，提示消失</div>
+        </div>
+        <div class="wf-banner" data-reveal="1">还漏了哪种情况？</div>
+      </div>
+      <div data-reveal="2">
+        <h3>上节课的实测 · 同样的输入，为什么一次有图，一次没图？</h3>
+        <div class="r-history">
+          <div><strong>第一种 · 比过一次，再把右边改错</strong>
+            <a href="{shots}/02-after-invalid.png" title="查看完整截图">
+              <img src="{shots}/02-after-invalid-detail.png" width="670" height="248"
+                   alt="右边报错，仍显示上次比较的 1 处差异"></a></div>
+          <div><strong><span class="wf-error">漏掉的第四种</span> · 新开页面，第一次就输错</strong>
+            <a href="{shots}/06-first-invalid.png" title="查看完整截图">
+              <img src="{shots}/06-first-invalid-detail.png" width="670" height="248"
+                   alt="右边报错，结果区显示 Nothing to compare yet"></a></div>
+        </div>
+        <div class="wf-banner" data-reveal="3">拿到计划，怎么查有没有遗漏？</div>
+      </div>
+    </div>"""
+
+
+page("p22", "为什么要检查", "补上刚才那一步，就测全了吗？",
+     "第一次就输错，页面只该报错，不该提示有旧图",
+     missing_case(), ["给上节的示例补一步", "从头走一遍，停两秒", "对照第一次就输错的页面", "引出审计划的方法"])
 
 page("p23", "怎么检查", "检查一份计划，主要看什么？",
      "看需求有没有变、检查有没有漏、能改哪里、什么时候要停",
@@ -133,14 +171,14 @@ page("p23", "怎么检查", "检查一份计划，主要看什么？",
 
 def result_strip():
     cases = [
-        ("一边输错", (0, 1), "保留旧图和摘要", "提示：上次有效结果"),
-        ("两边都错，只修好一边", (1, 0), "旧图和摘要还在", "提示：上次有效结果"),
-        ("两边改成相同的值", (0, 0), "重新比较，结果相同", "旧图提示消失"),
-        ("新开页面，首次就输错", (0, 1), "只报错，没有旧图和提示", "示例计划漏了这条"),
+        ("比过一次，右边输错", (0, 1), "只报右边的错", "旧图和提示都在"),
+        ("两边都错，只修右边", (1, 0), "只剩左边的错", "旧图和提示还在"),
+        ("左边也改成 2", (0, 0), "重新比较，结果相同", "旧图提示消失"),
+        ("新开页面，右边输错", (0, 1), "只报错，没有旧图和提示", "示例漏了这条"),
     ]
     frames = []
     for i, (action, errors, outcome, note) in enumerate(cases):
-        drawing = screen(errors, notice=False, graph=i < 2)
+        drawing = screen(errors, notice=i < 2, graph=i < 2)
         if i == 2:
             drawing += """<text x="120" y="110" text-anchor="middle" font-size="24"
                           fill="#157864" stroke="none">0 处差异</text>"""
@@ -168,37 +206,79 @@ def folder(allowed):
       <path d="{mark}" stroke="{ink}" stroke-width="7"/>""")
 
 
-page("p23a", "怎么检查", "怎么知道 AI 有没有误解或漏掉需求？",
-     "从原需求出发，逐条找出计划里要检查的结果",
+page("p23a", "怎么检查", "提示该出现，页面上就一定有吗？",
+     "前三步在同一页接着做，最后一次另开新页面",
      result_strip()
-     + '<div class="wf-note" data-reveal="4">程序查：提示出现了吗？　人看：能一眼认出这是旧图吗？</div>',
-     ["旧图还在", "只修好一边", "重新比较", "补上第四条", "人看什么"])
+     + '<div class="r-checks" data-reveal="4"><div><b>程序测</b>　这时该不该提示？</div>'
+       '<div><b>打开页面看</b>　提示写对了吗？能看清吗？</div></div>',
+     ["先有旧图", "只修好右边", "两边都改对", "第一次就输错", "分清程序能测什么、还得亲眼看什么"])
 
-page("p23b", "怎么检查", "怎么防止 AI 改了不该改的地方？",
-     "写清楚允许改的文件，超出范围就停下来问人",
+page("p23b", "怎么检查", "哪些文件能改，哪些得先问？",
+     "让 AI 列出每项任务要改的文件，逐个看理由",
      f"""<div class="r-scope">
-       <div data-reveal="0"><q>完善提示功能</q>{folder(True)}
-         <strong>只改这两处</strong>结果区的提示和对应测试</div>
-       <div data-reveal="1"><q>顺便优化一下</q>{folder(False)}
-         <strong>这次不动</strong>比较算法和项目依赖</div>
-       <div data-reveal="2"><q>还要改其他文件呢？</q>{art(STOP)}
-         <strong>先停下来</strong>说清原因，等我确认再改</div>
+       <div data-reveal="0"><q>两边都错，只报一边</q>{folder(True)}
+         <strong>这次要改</strong>左右两边各报各的错<br>加旧图提示，补测试</div>
+       <div data-reveal="1"><q>顺便改改比较算法</q>{folder(False)}
+         <strong>这次不动</strong>比较算法、测试数据<br>项目依赖和锁文件</div>
+       <div data-reveal="2"><q>还要动别的文件呢？</q>{art(STOP)}
+         <strong>先停下来</strong>说明要改哪里、为什么改<br>等人确认再继续</div>
      </div>""",
-     ["允许改什么", "不改什么", "何时等人确认"])
+     ["从漏报找到要改的地方", "划掉无关改动", "约好何时暂停"])
 
-page("p24", "怎么检查", "刚排出来的计划，符合这些要求吗？", "",
-     '<div class="wf-banner" data-reveal="0">对照原需求找任务和检查方法　→　标出要人看的地方　→　判断能否开工</div>',
-     ["现场核对计划"])
+
+REPORT_PROMPT = """请把第一阶段的计划整理成一张验收核对表，写入项目根目录的 CH06_QUALITY_REPORT.md，保留已有记录。
+
+按 docs/specs/ACCEPTANCE.md 里的 23 条原验收和 4 条新验收，逐条查第一阶段的 01-CONTEXT.md 和 *-PLAN.md。
+
+每条列出验收编号、预期结果、计划中的检查方法、对应的计划文件和任务编号。区分程序测试和浏览器人工检查。沿用原有检查的，注明由哪项任务复查。
+
+找不到就写“计划未列出”，不要编造任务或把尚未执行的检查写成通过。只改这份报告，不改计划、规范和代码。
+
+最后列出漏项、超出范围的改动和需要人确认的步骤，停下来等我审阅。"""
+
+
+def report_request():
+    text = escape(REPORT_PROMPT)
+    return pop("整理验收核对表", "查看并复制请求",
+               f'<div class="p-term r-request" data-copy="{text}">{text}</div>')
+
+
+page("p24", "实操审计划", "哪项任务会测“只修好右边”？",
+     "拿一条新要求和一条老要求，回到计划里看具体怎么测",
+     path([DOC + PEN, HALF_FIXED, AGE],
+          ("1", "先列核对表", "原有 23 条，新增 4 条"),
+          ("2", "新要求 · AC-CR01-2", "只剩左边报错<br>旧图不变，提示还在"),
+          ("3", "老要求 · AC-03", "只查 changed 够吗？<br>还得对上原值和新值"))
+     + report_request(),
+     ["按实际任务编号整理核对表", "对照只修好右边的步骤", "核对年龄的两个数"])
+
+page("p24a", "实操审计划", "看完计划，现在能开工吗？",
+     "看完改动范围和执行顺序，把判断写进质量报告",
+     f"""<div class="r-decision">
+       <div data-reveal="0">{art(CODE + LENS)}
+         <strong><i>1</i>查文件</strong>为什么要改 useDiff？</div>
+       <div data-reveal="1">{ARROW}{art(STOP)}
+         <strong><i>2</i>查顺序</strong>测试没过，谁来确认原因？</div>
+       <div data-reveal="2" class="r-verdict">
+         <svg viewBox="0 0 90 200" fill="none" stroke="#90521d" stroke-width="3.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+           <path d="M6 99Q35 97 34 64T82 18M68 8L82 18 67 28M6 99Q33 98 34 137T82 181M67 170L82 181 67 191"/>
+         </svg>
+         <div>{art(MISSING)}<div><strong>还缺一步</strong>先补计划，再查一遍</div></div>
+         <div>{art(CHECK)}<div><strong>逐项核对无误</strong>写下理由，可以开工</div></div>
+       </div>
+     </div>""",
+     ["逐项看文件", "找到人工确认的地方", "记录能否开工和理由"])
 
 page("p25", "发现问题怎么办", "AI 做偏了，继续加要求有用吗？",
      "方向错了，先停下来纠正目标。顺着错路反复改，就是钻牛角尖",
      path([WINDOW + f'<text x="120" y="102" text-anchor="middle" stroke="none" fill="#ad4230" '
                     f'font-size="{size}">{label}</text>'
            for size, label in [(18, "没有结果"), (18, "结果已清空"), (34, "结果已清空")]],
-          ("1", "AI 的提议", "“输入出错就清空旧图。”"),
-          ("2", "我接着说", "“那就加一句说明。”"),
-          ("3", "我又说", "“再把字放大。”"))
-     + """<div class="wf-banner" data-reveal="3">回到原需求：<b>保留旧图</b>，告诉用户这是上次的结果</div>""",
+          ("1", "AI 的提议", "“输错就清空旧图”"),
+          ("2", "我接着说", "“那就加一句说明”"),
+          ("3", "我又说", "“再把字放大”"))
+     + """<div class="wf-banner" data-reveal="3"><b>留下旧图</b>，告诉用户这是上次的结果</div>""",
      ["假设清空旧图", "补一句话", "放大文字", "纠正目标"])
 
 page("p26", "发现问题怎么办", "为什么 AI 照我说的做了，问题还在？",
@@ -206,10 +286,10 @@ page("p26", "发现问题怎么办", "为什么 AI 照我说的做了，问题�
      f"""
      <div class="r-duo">
        <div data-reveal="0">{art(WINDOW + '<text x="120" y="108" text-anchor="middle" stroke="none" fill="#5385c0" font-size="52">A → A⁺</text>')}<strong>我问的是办法 Y</strong>“怎么把提示字调大？”</div>
-       <div data-reveal="1">{ARROW}{art(screen((1, 0), False) + LENS)}<strong>我想解决的问题 X</strong>“用户把旧图当成了这次的结果。”</div>
+       <div data-reveal="1">{ARROW}{art(screen((1, 0), False) + LENS)}<strong>我想解决的问题 X</strong>“用户以为图已经更新了”</div>
      </div>
-     <div class="wf-banner" data-reveal="2">换个问法：输入错了，图还在。<b>怎么让用户知道这是上次的结果？</b></div>
-     <div class="wf-note" data-reveal="3">只问 Y，没说 X，这就叫 X-Y problem</div>""",
+     <div class="wf-banner" data-reveal="2">输入错了，图还在。<b>怎么让用户知道这是上次的结果？</b></div>
+     <div class="wf-note" data-reveal="3">只问 Y，没说 X，就是 X-Y problem</div>""",
      ["字号", "误认旧图", "换个问法", "给现象起名"],
      refs=[ref("The XY Problem", "https://xyproblem.info/")])
 
@@ -225,9 +305,9 @@ page("p27", "发现问题怎么办", "发现结果不对，先做什么？",
 
 EXTRA_FIX = """<path d="M85 48C56 34 31 53 49 68S107 61 82 46"
  stroke="#bb422c" stroke-width="3.5"/>"""
-MISSING_NOTICE = """<path d="M65 132Q120 130 175 132" stroke="#bf4129"
+MISSING_NOTICE = """<path d="M65 73Q120 71 175 73" stroke="#bf4129"
  stroke-width="6" stroke-dasharray="7 7"/>
- <path d="M185 127l10 10m0-10-10 10" stroke="#bf4129"/>"""
+ <path d="M185 68l10 10m0-10-10 10" stroke="#bf4129"/>"""
 
 page("p28", "发现问题怎么办", "该补计划、改测试，还是查代码？",
      "计划漏了就补，测试做错了就改。两项都对，提示却消失了，再查代码",
@@ -241,24 +321,63 @@ page("p28", "发现问题怎么办", "该补计划、改测试，还是查代码
          <strong>改测试</strong>保留左边的错误，再检查提示</div>
        <div data-reveal="3">③ 测试只修了右边，提示却没了
          {art(screen((1, 0), False) + MISSING_NOTICE)}
-         <strong>查代码</strong>到 6.4 查提示为什么提前消失</div>
+         <strong>查代码</strong>看程序怎么判断，页面怎么显示</div>
      </div>""",
      ["对照原需求", "漏了这一步", "测试多修了一边", "提示提前消失"])
 
-page("p30", "发现问题怎么办", "这份开发计划，哪三处需要改？",
-     "先核对需求，再按需求写测试，最后还要让人看实际页面",
-     compare([CODE, CHECK, WINDOW + GRAPH + LENS],
-             ("① 直接改提示", "先核对四种情况，别漏掉第一次就输错"),
-             ("② 照着改好的代码补测试", "先按需求写测试，检查只修好一边时的提示"),
-             ("③ 测试全过就算完成", "打开页面，看看能不能一眼认出旧图"), quiz=True),
-     ["先看三行计划", "先检查", "测试按什么写", "人还要看什么"])
 
-page("p31", "何时开始开发", "什么时候可以让 AI 开始改代码？",
-     "需求对得上、检查没遗漏、改动范围清楚、知道何时停下来问人，就可以开始",
-     path([DOC + PEN, CHECK, CODE + LENS],
-          ("6.2", "定好要求和做法", "原来的要求和新增的四种情况"),
-          ("6.3", "写下检查结果", "能否开工？还缺什么？哪一步要人看？"),
-          ("6.4", "通过后再开发", "先写测试，再改代码，最后看页面")),
-     ["原需求和新要求", "记录判断理由", "从测试开始"])
+page("p30", "发现问题怎么办", "为什么要先写测试，再改代码？",
+     "测试里写的预期结果，得从验收案例里找",
+     f"""
+     <div class="r-expect">
+       <div class="r-bug" data-reveal="0">
+         <strong>假设只修好了右边</strong>
+         {art(screen((1, 0), False) + MISSING_NOTICE)}
+         程序却判断<b class="wf-error">“不用提示”</b>
+       </div>
+       <div class="r-trial" data-reveal="1">
+         {art(CODE)}
+         <div><strong>先改代码，照着结果补测试</strong>测试里也写<b class="wf-error">“不用提示”</b></div>
+         {ARROW}
+         <div><strong class="r-pass">✓ 测试通过</strong>错误没被发现</div>
+       </div>
+       <div class="r-trial" data-reveal="2">
+         {art(DOC + PEN)}
+         <div><strong>先按验收案例写测试</strong>测试里写<b>“保留提示”</b></div>
+         {ARROW}
+         <div><strong class="wf-error">✗ 测试失败</strong>发现提示撤早了</div>
+       </div>
+     </div>
+     <div class="wf-banner" data-reveal="3">改好代码　→　再跑同一条测试　→　<b>测试通过</b></div>""",
+     ["接着查旧图提示为什么没了", "照抄错误结果，测试也能过", "按验收案例写，测试能抓住错误", "改好代码，用同一条测试复查"])
+
+# 同一页三次切换。阅读时保留三组内容，放映时复用 6.2 小结的切换方式。
+def recap():
+    work = path([DOC, CHECK + LENS, CHECK + PEN],
+                ("1", "让 GSD 排任务", "先补测试，再改功能"),
+                ("2", "拿验收案例查计划", "每条要求由哪项任务来测？"),
+                ("3", "把判断写进质量报告", "能开工吗？还缺什么？"), together=True)
+    cleared = WINDOW + """<text x="120" y="91" text-anchor="middle" stroke="none"
+        fill="#ad4230" font-size="31">结果已清空</text>
+        <path d="M186 125Q175 100 73 115M87 102L71 115 91 124" stroke="#90521d" stroke-width="4"/>"""
+    tips = [
+        (cleared, "AI 做偏了，先对照原需求", "说好保留旧图，怎么清空了？"),
+        (DOC + LENS, "先说遇到了什么麻烦", "用户把旧图当成了新图"),
+        (MISSING, "出错就照原样再试一次", "查计划、查测试，再查代码"),
+    ]
+    tricks = "".join(f'<div>{art(pic)}<strong>{title}</strong>{example}</div>'
+                     for pic, title, example in tips)
+    src = "../02-build-workflow/external/json-diff/03-both-invalid-detail.png"
+    return (f'<div class="w-recap"><div><h3>这节课，咱们做了哪几件事？</h3>{work}</div>'
+            f'<div data-reveal="1"><h3>下次可以用这三招</h3><div class="r-route">{tricks}</div></div>'
+            '<div data-reveal="2"><h3>两边都只输入了一个左花括号</h3>'
+            f'<div class="r-last"><div><a href="{src}"><img src="{src}" alt="两边都只输入了一个左花括号，只有 Before 报错"></a><strong>上节实测，只有左边报错</strong></div>'
+            f'<div>{ARROW}</div><div>{art(screen((1, 1)))}<strong>按要求，两边都该报错</strong></div></div>'
+            '<div class="wf-banner">6.4　先写个测试，能发现右边没报错吗？</div></div></div>')
+
+
+page("p31", "本节小结", "怎么判断一份计划能不能用？",
+     "拿验收案例逐条对，看看会漏掉什么、哪些地方得人来判断",
+     recap(), ["回顾排任务和审计划", "下次能用的三招", "从两边输错引出 6.4"])
 
 lesson.write()
