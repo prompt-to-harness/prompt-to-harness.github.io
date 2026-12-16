@@ -126,9 +126,9 @@ def parse_table(markdown: str, section: str) -> list[dict]:
 def verify_speaker_spec() -> None:
     """强制校验 speaker.html 遵循第 7 课极简「画面 + 单框可编辑逐字稿」规范。"""
     css = (CH08_DIR / 'narration' / 'chapter.css').read_text()
-    for token in ('.object-cue', '.segment > .script', '.script-editable .segment > .script:focus-within'):
+    for token in ('.object-cue', '.object-cue-shot', '.segment > .script', '.script-editable .segment > .script:focus-within'):
         if token not in css:
-            raise ValueError(f'narration/chapter.css 缺少第 7 课规范样式：{token}')
+            raise ValueError(f'narration/chapter.css 缺少第 8 课规范样式：{token}')
     adapter = (CH08_DIR / 'narration' / 'adapter.js').read_text()
     if 'enableScriptEditing' not in adapter:
         raise ValueError('narration/adapter.js 必须接入 enableScriptEditing 自动保存')

@@ -175,12 +175,18 @@
       let el;
       switch (block.type) {
         case 'location':
-          if (block.kind && block.url) {
+          if (block.kind) {
             el = node('div', undefined, 'object-cue object-cue-' + block.kind);
+            el.contentEditable = 'false';
+            el.dataset.readonlyCue = 'true';
             el.append(node('strong', block.label || '', 'object-cue-label'));
             const content = node('div', undefined, 'object-cue-content');
-            content.append(externalLink(block.text + ' ↗', block.url));
-            if (block.backup) content.append(externalLink(block.backup.label + ' ↗', block.backup.url));
+            if (block.url) {
+              content.append(externalLink(block.text + ' ↗', block.url));
+              if (block.backup) content.append(externalLink(block.backup.label + ' ↗', block.backup.url));
+            } else {
+              content.append(node('span', block.text || ''));
+            }
             el.append(content);
           } else {
             el = node('div', block.text, 'location'); pptLocation(el, block.ppt);
