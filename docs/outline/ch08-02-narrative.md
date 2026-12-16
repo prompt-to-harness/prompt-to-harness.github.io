@@ -32,8 +32,8 @@
 | 分镜 ID | 讲述段（目录） | 分镜主题（本条讲什么） | 画面类型 | 对应内容源 | 要点展开 | 补充说明（非出镜完整逻辑） | 状态与备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `8.2-1` | 第一段 · 核心关系 | Agent Loop 是 Agent Harness 的核心逻辑 | `PPT` | `8.2-ppt-1`（`p03ea`） | 只做“定位 + 学习动机”：承接上节的 Agent Harness 外框（不再复述三项机制定义），直接把镜头推向里面的核心引擎 **Agent Loop**（OpenAI 称其为 Codex 运行框架的核心逻辑）；点明 AI Coding 视角下的学习目的——真实开发可交给 Codex，先拆懂最小版本是为了能审查方案、定位问题。 | 不在本页展开决策/行动/观察细节，留到下一页用帧率题一次讲透。 | 2 步，关系图在第六段复用 |
-| `8.2-2` | 第二段 · 理解循环 | 模型收到工具反馈后可以再次选择 | `PPT` | `8.2-ppt-2`（`p03f`） | 站在第 7 课基础上直接看完整闭环：先把杯子题动作方向判断放一放，用查 FineART 帧率拆开一次来回。对比第 7 课程序写死查库，点出 Agent 的关键差异——模型自己**决策**提请求、程序执行**行动**拿到记录（此时模型还看不到）、程序更新上下文再调模型形成**观察**并再次选择。 | 1 步完整闭环，不再从零铺垫“模型不知道帧率”，讲完直接把“程序查到”与“模型看到”两步切到终端验证。 | 1 步，可复制 Q2、打开终端 1 或 E2 备份 |
-| `8.2-3` | 第三段 · 工具往返 | E2 从手动查询到模型提出请求 | `终端` | `8.2-terminal-1`（准备工具与 Q2 请求） [E2 备份](../../courseware/ch08/terminal-output/e2.txt) | 6 镜推进：从第 7 课的 Workflow 回到查询函数 → 人工查 coffee → 在源码看 TOOL 定义（只开放 keyword）→ 看 ask 如何随问题发工具说明 → 提 Q2 核对首份 model_input（不含 coffee）→ 对读 model_output 的 tool_calls 讲清 Function Calling，归纳「决策」与「工具设计」。 | 已执行的是人工示例。推荐左右分屏（左 VS Code、右终端 1）。若首次回复直接作答或提出多项请求，先读现场结果再决定是否切备份。 | 停点一，模型提出的 FineART 查询还没执行 |
+| `8.2-2` | 第二段 · 理解循环 | 模型收到工具反馈后可以再次选择 | `PPT` | `8.2-ppt-2`（`p03f`） | 站在第 7 课基础上直接看完整闭环：承接最简版本，用查 FineART 帧率拆开一次来回，点透“用户只提一次问题，程序可以多次调用模型”。对比第 7 课程序写死查库，点出 Agent 的关键差异——模型自己**决策**提请求、程序执行**行动**拿到记录（此时模型还看不到）、程序更新上下文再调模型形成**观察**并再次选择。 | 1 步完整闭环，不再从零铺垫“模型不知道帧率”，讲完直接把“程序查到”与“模型看到”两步切到终端验证。 | 1 步，可复制 Q2、打开终端 1 或 E2 备份 |
+| `8.2-3` | 第三段 · 工具往返 | E2 从手动查询到模型提出请求 | `终端` | `8.2-terminal-1`（准备工具与 Q2 请求） [E2 备份](../../courseware/ch08/terminal-output/e2.txt) | 6 镜推进：从查询函数开始 → 人工查 coffee → 在源码看给模型的 TOOL 定义（模型不直接跑代码，只开放 keyword，程序拼合固定 db）→ 看 ask 如何随问题发工具说明 → 提 Q2 核对首份 model_input（不含 coffee）→ 对读 model_output 的 tool_calls 讲清 Function Calling，归纳「决策」与「工具设计」。 | 已执行的是人工示例。推荐左右分屏（左 VS Code、右终端 1）。若首次回复直接作答或提出多项请求，先读现场结果再决定是否切备份。 | 停点一，模型提出的 FineART 查询还没执行 |
 | `8.2-4` | 第三段 · 工具往返 | E3 程序查到 FineART 的帧率 | `终端` | `8.2-terminal-1`（Q2 执行查询） [E3 备份](../../courseware/ch08/terminal-output/e3.txt) | 5 镜推进：在 execute 看接收 tool_calls 与数量上限 → 看工具名与参数校验（多填 db 会被拦下）→ 定位真正查库的 search_datasets(db, word) → 回车执行并核对 tool_input 请求编号 → 在 tool_output 先认 lerobot/FineART 再读 fps=30，归纳「行动」与「运行控制」，确认结果尚在程序手里。 | 请求编号认出是哪次查询，数据集 ID 认出是哪份数据。回看第一次请求，确认模型此时还没收到这条记录。 | 停点二，程序拿到结果，还没发给模型 |
 | `8.2-5` | 第三段 · 工具往返 | E4 模型在下一次调用时看到结果 | `终端` | `8.2-terminal-1`（Q2 回传结果） [E4 备份](../../courseware/ch08/terminal-output/e4.txt) | 5 镜推进：看 tool_output 打印与 results.append 两条去处 → 并排读两次 ask → 回车回传并在第二次 model_input 找回记录 → 对读两份 model_input（变化对应「观察」与「上下文工程」，不变的 tools 对应「再决策」）→ 揭晓答复与停止原因，从两次回车引到自动循环。 | 停止原因和答案依据分开核对；只数 Q2 为一次提问、两次模型调用。最小 Agent Harness 的完整定名与退出上限留到 E5。 | 停点三，核对回复和停止原因，切到终端 2 看代码 |
 | `8.2-6` | 第四段 · 最小 Harness | E5 循环代码把工具、上下文和退出规则连起来 | `终端` | `8.2-terminal-2`（循环代码） [E5 源码备份](../../courseware/ch08/terminal-output/e5.txt) | 将手动推进的动作对应到循环代码。程序调用模型、检查并执行工具、更新消息历史。没有新请求时正常退出，最后一轮仍有请求时在执行前停下。这段循环连同查询工具、消息历史和退出规则，构成了一个最小 Harness。明确代码不用背，以后审查 Codex 实现时要能找回行动选择、可见信息和程序限制这几个位置。 | 代码规定了怎样继续、何时停止，并核对剩余次数是否送给了模型。哪一行规定了下一次必须查什么？ | 只读代码，不另跑一遍 Q2 |
@@ -94,7 +94,7 @@
 
 **第一段 · 终端 1 追踪一次工具往返。** 在[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)复制 [Q2](../../courseware/ch08/materials.html#query-Q2)。E2、E3、E4 共用同一进程，沿同一个工具请求编号核对；录屏优先固定左右分屏（左 VS Code 看 `agent.py`、右终端 1 跑实验）以减少切窗。下列三个停点内有 6、5、5 个镜头（共 16 镜），每个镜头的画面、操作和口播见对应素材页。
 
-1. **[E2 提出请求](../../courseware/ch08/materials.html?story=8.2-3)（6 镜）。** 从 Workflow 回到查询函数 → 在 `>>>` 手动查 `coffee` → 看源码 `TOOL`（只开放 `keyword`）→ 看 `ask` 如何随问题发送 `tools` → 在单个 `>` 粘贴 Q2，回滚核对首份 `model_input`（不含 `coffee`）→ 对读 `model_output` 的 `tool_calls` 讲清 Function Calling、决策与工具设计，停在执行前。
+1. **[E2 提出请求](../../courseware/ch08/materials.html?story=8.2-3)（6 镜）。** 从查询函数开始 → 在 `>>>` 手动查 `coffee` → 看源码 `TOOL`（模型不直接跑代码，只开放 `keyword`，程序拼合固定 `db`）→ 看 `ask` 如何随问题发送 `tools` → 在单个 `>` 粘贴 Q2，回滚核对首份 `model_input`（不含 `coffee`）→ 对读 `model_output` 的 `tool_calls` 讲清 Function Calling、决策与工具设计，停在执行前。
 2. **[E3 执行查询](../../courseware/ch08/materials.html?story=8.2-4)（5 镜）。** 先在源码看 `execute` 接住 `tool_calls` 及单轮数量上限 → 看工具名与参数校验（多填 `db` 会被拒绝）→ 定位 `search_datasets(db, word)` → 发题后第一次回车，回滚核对 `tool_input` 请求编号 → 在 `tool_output` 先认 `lerobot/FineART` 再读 `fps=30`，归纳行动与运行控制，确认结果尚在程序手里。
 3. **[E4 回传结果](../../courseware/ch08/materials.html?story=8.2-5)（5 镜）。** 先在源码对照打印输出与 `results.append` 两条去处 → 并排读两次 `ask` → 发题后第二次回车，回滚在第二次 `model_input` 找回记录 → 对读两次 `model_input`（优先用现场自动落盘 JSON 开 VS Code 原生 Diff；新增消息对应观察与上下文工程，不变的 `tools` 对应再决策）→ 揭晓答复与停止原因，从两次回车引到 E5 自动循环。若模型又提出请求，记录为 `next_call_pending`，这条新请求尚未执行，可直接转 E5。
 
@@ -102,9 +102,9 @@
 
 | 停点 | 镜号与标题 | 画面与代码/终端定位 | 这一镜要看清什么 |
 | --- | --- | --- | --- |
-| E2（8.2-3） | ① 从 Workflow 回到查询函数 | VS Code · `agent.py` `search_datasets` | 查库本身还是熟悉的 Python 函数（`db`, `keyword`, `LIMIT 5`） |
+| E2（8.2-3） | ① 从查询函数开始 | VS Code · `agent.py` `search_datasets` | 查库本身还是熟悉的 Python 函数（`db`, `keyword`, `LIMIT 5`） |
 | E2（8.2-3） | ② 人工查一次 coffee | 终端 1 · `>>>` 手动查 `coffee` | 一个词可命中多条不同帧率；此时要不要查、查什么都由人决定 |
-| E2（8.2-3） | ③ 看开发者给模型的工具定义 | VS Code · `agent.py` `TOOL` 与函数签名对照 | 只开放 `keyword`，`db` 由程序指定（工具设计） |
+| E2（8.2-3） | ③ 在源码里看给模型的工具定义 | VS Code · `agent.py` `TOOL` 与函数签名对照 | 模型不直接运行代码；只开放 `keyword`，程序拼合固定 `db` 调函数（工具设计） |
 | E2（8.2-3） | ④ 工具说明怎样跟着问题发出去 | VS Code · `agent.py` `ask(history)` | `messages` 与 `tools` 一起发给模型，查库代码留在程序侧 |
 | E2（8.2-3） | ⑤ 提交帧率题，看第一次输入 | 终端 1 · 提交 Q2 → 回滚首份 `model_input` | 只有原问和 `tools`，没有刚才查过的 `coffee` 和 FineART 记录 |
 | E2（8.2-3） | ⑥ Function Calling 与首次决策 | 终端 1 · `model_output`（`tool_calls`） | 模型主动提议先查 FineART（决策）；此时尚未执行 |
