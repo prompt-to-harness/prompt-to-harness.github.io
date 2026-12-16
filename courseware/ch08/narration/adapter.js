@@ -59,20 +59,38 @@
           return {type: 'location', kind: item.screenType, label, text: labelText, url, backup: src.backup};
         });
         const lines = item.paragraphs?.length ? item.paragraphs : (item.points ? [item.points] : []);
-        const stops = item.shots?.length
-          ? Object.fromEntries(item.shots.map((shot, i) => {
-              const num = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'[i] || `${i + 1}.`;
-              const label = shot.cue ? `${num} ${shot.title}｜${shot.cue}` : `${num} ${shot.title}`;
-              return [shot.start, label];
-            }))
-          : undefined;
-        const scriptBlock = lines.length
-          ? {type: 'script', scene: item.id, step: 0, paragraphs: lines, partBase: 0, ...(stops ? {stops} : {})}
-          : {type: 'script'};
+        const segments = item.shots?.length && item.paragraphs?.length
+          ? item.shots.map((shot, i) => {
+              const nextStart = item.shots[i + 1]?.start ?? item.paragraphs.length;
+              const slice = item.paragraphs.slice(shot.start, nextStart);
+              const num = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'[i] || `${i + 1}`;
+              const shotCue = {
+                type: 'location',
+                kind: 'shot',
+                label: `镜头 ${num}`,
+                text: shot.cue ? `${shot.title}｜${shot.cue}` : shot.title,
+              };
+              const scriptBlock = slice.length
+                ? {type: 'script', scene: item.id, step: 0, offset: shot.start, paragraphs: slice, partBase: 0}
+                : {type: 'script'};
+              return {
+                id: i === 0 ? `${item.id}-step-1` : `${item.id}-shot-${i + 1}`,
+                blocks: [...(i === 0 ? cueBlocks : []), shotCue, scriptBlock],
+              };
+            })
+          : [{
+              id: item.id + '-step-1',
+              blocks: [
+                ...cueBlocks,
+                lines.length
+                  ? {type: 'script', scene: item.id, step: 0, paragraphs: lines, partBase: 0}
+                  : {type: 'script'},
+              ],
+            }];
         screen = {
           id: item.id,
           title: `${item.id} · ${item.theme}`,
-          segments: [{id: item.id + '-step-1', blocks: [...cueBlocks, scriptBlock]}],
+          segments,
         };
       }
 

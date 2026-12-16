@@ -2,18 +2,6 @@
 .entry-links { font-size: 13px; line-height: 1.8; }
 .overview { white-space: pre-line; }
 .location { font-weight: 600; }
-.script .location {
-  margin: 16px 0 8px;
-  padding-top: 10px;
-  border-top: 1px dashed #d8dfd9;
-  color: #4a5d54;
-  font-size: 13px;
-}
-.script .location:first-child {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
 .operation ol { list-style: none; padding: 0; }
 .script p { white-space: pre-wrap; }
 .preview iframe { height: min(70vh, 650px); }
@@ -45,6 +33,14 @@
 .object-cue-ppt { --cue-edge: #728da2; --cue-fill: #edf2f5; }
 .object-cue-web, .object-cue-browser { --cue-edge: #779881; --cue-fill: #edf3ee; }
 .object-cue-terminal, .object-cue-spec { --cue-edge: #93829f; --cue-fill: #f1eef4; }
+.object-cue-shot {
+  --cue-edge: #6f8a7d;
+  --cue-fill: #f2f5f3;
+  user-select: none;
+  cursor: default;
+}
+.object-cue-shot .object-cue-label { flex: 0 0 auto; color: #365044; }
+.object-cue-shot .object-cue-content { font-weight: 600; color: #2f4038; }
 .object-cue-label { flex: 0 0 48px; font-weight: 600; }
 .object-cue-content { min-width: 0; overflow-wrap: anywhere; }
 .object-cue-terminal .object-cue-content { display: flex; flex-wrap: wrap; gap: 4px 20px; }
