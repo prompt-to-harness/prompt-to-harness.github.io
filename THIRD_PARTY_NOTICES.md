@@ -44,3 +44,11 @@
 3.3 方法模块使用 [Agent Skills 创建指南](https://agentskills.io/skill-creation/best-practices#start-from-real-expertise)和 [OpenAI 创建说明](https://learn.chatgpt.com/docs/build-skills#create-a-skill)的局部原文截图，用于说明任务材料与内置创建工具。英文原文归各自权利人所有；中文解释及三次演示安排由本课程编写，不将课程安排称为官方分类或效果排名，不复制第三方全文。
 
 3.3 三个创建方法模块中的 `external/agentskills-*.png` 和 `external/openai-create-skill.png` 是上述官方公开页面的局部截图，用于讲解任务经验、项目资料与内置创建工具。截图保留原文，页面显示来源名称；原文与复现命令登记在 [第三章外部材料索引](courseware/ch03/materials/external/README.md)。
+
+## 6.5 AI Working 学员提问与公开原文截图
+
+开场的 `question-*.png` 为匿名处理后的学员提问节选，仅用于本节教学答疑。原文归相应作者所有，不纳入本仓库的 MIT 授权。
+
+p70 的 Qwen、Qoder、DeepSeek、DeepSeek Harness、豆包和千问标志，以及 p71 的 ChatGPT、OpenAI、Claude Code、Claude、Antigravity 和 Gemini 标志，仅用于辨认课程所述的模型和应用。相关商标和图标归各自权利人所有，不纳入本仓库的 MIT 授权。
+
+6.5 节选今日头条作者算法万花筒、腾讯云开发者社区作者小机学AI的文章标题与正文，以及 Anthropic 报告局部段落、阿里巴巴集团公告标题，用于教学评论。原文和标识归各自权利人所有，不纳入本仓库的 MIT 授权。[第六章素材登记](courseware/ch06/materials/external/README.md#ai-working)列出原文链接与截图范围。

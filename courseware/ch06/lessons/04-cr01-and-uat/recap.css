@@ -1,0 +1,121 @@
+/* 6.4 第二部分。共用前六页的纸色、手绘图元和分步播放器。 */
+.rc-ask, .rc-cases, .rc-spec, .rc-scope, .rc-six, .rc-stops, .rc-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 3%;
+}
+.rc-ask { grid-template-columns: 34% 20% 38%; justify-content: center; }
+.rc-ask > .cr-art { width: 100%; transform: translateY(20px); }
+.rc-evidence a, .rc-spec a { display: block; margin: 16px auto; width: fit-content; max-width: 100%; }
+.rc-evidence img, .rc-spec img { display: block; max-width: 100%; border-radius: 5px; box-shadow: 2px 4px 9px #24304220; }
+.rc-evidence img { width: 345px; }
+.rc-evidence a { position: relative; }
+.rc-evidence a::after {
+  content: ""; position: absolute; inset: 12% 3% 42% 0%; border: 3px solid #ac3615;
+  transform: rotate(-1deg); border-radius: 45% 46% 42% 44% / 39% 44% 48% 42%;
+}
+.rc-say > div:first-child { position: relative; padding: 20px 16px 46px; margin: 0 auto 10px; }
+.rc-say svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rc-say strong { position: relative; font-size: 32px; line-height: 1.4; }
+.rc-cases, .rc-scope { align-items: start; }
+.rc-cases .cr-art, .rc-scope .cr-art { width: 185px; margin: 12px auto 14px; }
+.rc-cases b, .rc-scope b { display: block; margin-top: 5px; }
+.rc-cases > div:nth-child(3) strong, .rc-scope > div:nth-child(2) strong, .rc-sdd strong {
+  width: fit-content; margin-inline: auto; padding-inline: 4px;
+  background: linear-gradient(178deg,transparent 44%,#ffe5a0 46% 88%,transparent 90%);
+}
+.rc-spec { grid-template-columns: 32% 24% 38%; font-size: 21px; }
+.rc-spec img { width: 365px; }
+.rc-write { position: relative; }
+.rc-write .cr-arrow { position: absolute; top: 24%; left: -8%; width: 26%; }
+.rc-write .cr-arrow:last-of-type { left: auto; right: -8%; }
+.rc-write .cr-art { width: 156px; }
+.rc-list { font-size: 20px; }
+.rc-list strong { margin-bottom: 18px; }
+.rc-list > [data-reveal] > div { display: grid; grid-template-columns: 32px 6.2em 36px auto; align-items: center; text-align: left; gap: 6px; padding: 6px 0; }
+.rc-list span {
+  text-align: center; font: 20px/28px 'Course Mono', monospace; color: #6e6043;
+  border: 2px solid #9c8b66; border-radius: 48% 52% 49% 55%; background: #fffefa;
+}
+.rc-list i { font-style: normal; color: #98631c; }
+.rc-list b { display: block; font-size: 19px; margin: 4px auto 8px; background: #fff1bf; border-radius: 3px 9px; padding: 3px; }
+.rc-six { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1%; align-items: start; }
+.rc-six > div { position: relative; }
+.rc-six .cr-art { width: 128px; }
+.rc-six .cr-arrow { position: absolute; top: 20%; left: -16%; width: 24%; }
+.rc-six code { font: 20px/1.5 var(--font-code); color: #0b6b5f; white-space: nowrap; }
+.rc-stops { margin-top: 10px; font-size: 21px; }
+.rc-stops svg, .rc-sdd svg { display: block; width: 93%; height: 25px; margin: 0 auto 10px; }
+.rc-scope strong { margin-bottom: 16px; }
+.rc-takeaway .cr-art { width: 114px; }
+.rc-takeaway .rc-six strong { font-size: 24px; }
+.rc-takeaway .rc-six .cr-arrow { top: 23%; }
+.rc-takeaway .rc-tool { display: none; }
+body[data-mode=slides] .rc-takeaway .rc-tool:has(+ .step-hidden) { display: block; margin-top: 7px; }
+.rc-tool + .step-hidden { display: none; }
+.rc-chapters { margin-top: 24px; gap: 0; font-size: 21px; }
+.rc-chapters span { display: block; font: 25px/1.5 'Course Title', sans-serif; color: #0b6b5f; }
+.rc-sdd svg { margin: 8px auto; }
+.rc-sdd strong { font-size: 30px; margin-block: 4px; }
+@container (max-width: 1080px) {
+  .rc-spec { grid-template-columns: 29% 25% 42%; gap: 2%; font-size: 19px; }
+  .rc-list { font-size: 18px; }
+  .rc-list > [data-reveal] > div { grid-template-columns: 32px 5.6em 24px auto; }
+  .rc-list b { font-size: 17px; }
+  .rc-six code { font-size: 16px; }
+  .rc-six .cr-art { max-width: 70%; }
+  .rc-six strong, .rc-takeaway .rc-six strong { font-size: 21px; }
+  .rc-chapters, .rc-stops, .rc-scope, .rc-cases { font-size: 19px; }
+  .rc-stops svg { margin-bottom: 8px; }
+}
+@container (max-width: 900px) {
+  .rc-ask, .rc-spec, .rc-scope, .rc-cases, .rc-chapters {
+    grid-template-columns: minmax(0,1fr); gap: 20px; justify-items: center;
+  }
+  .rc-ask > .cr-art { width: 145px; transform: none; }
+  .rc-say { width: min(100%, 410px); }
+  .rc-say strong { font-size: 26px; }
+  .rc-say > div:first-child { padding: 13px 10px 34px; }
+  .rc-write .cr-arrow { display: none; }
+  .rc-list { width: min(100%,440px); }
+  .rc-six { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px 1%; }
+  .rc-six > div:nth-child(4) .cr-arrow { display: none; }
+  .rc-stops { grid-template-columns: minmax(0,1fr); gap: 18px; margin-top: 20px; }
+  .rc-stops svg { display: none; }
+  .rc-sdd { font-size: 19px; }
+}
+@container (max-width: 550px) {
+  .rc-list > [data-reveal] > div { grid-template-columns: 30px 5em 1em auto; font-size: 16px; gap: 4px; }
+  .rc-list span { font-size: 16px; line-height: 25px; }
+  .rc-list b { font-size: 16px; }
+  .rc-cases strong, .rc-spec strong, .rc-scope strong, .rc-sdd strong { font-size: 23px; }
+  .rc-six { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 3%; }
+  .rc-six > div:nth-child(4) .cr-arrow { display: block; }
+  .rc-six > div:nth-child(odd) .cr-arrow { display: none; }
+  .rc-six code { font-size: min(16px, 5.9cqw); }
+  .rc-takeaway .rc-six strong { font-size: 18px; }
+}
+
+/* 回顾时，同一位置先提问再显示答案。阅读页保留例子和最后的归纳。 */
+.rc-sample, .rc-puzzle { display: none; }
+body[data-mode=slides] .rc-sample:has(+ .step-hidden) {
+  display: grid; align-items: center; height: 229px; color: #6e6043;
+  font: 26px/1.6 'Course Title', sans-serif;
+}
+.rc-sample + .step-hidden, .rc-puzzle + .step-hidden { display: none; }
+.rc-takeaway .rc-puzzle { display: none; }
+body[data-mode=slides] .rc-takeaway .rc-puzzle:has(+ .step-hidden) { display: block; }
+.rc-transfer { margin-block: 26px; }
+body[data-mode=slides] .rc-transfer { display: none; }
+body[data-mode=slides] .rc-transfer:has(+ .step-hidden) {
+  display: grid; align-content: center; height: 207px; margin: 0;
+}
+body[data-mode=slides] .rc-takeaway > .step-hidden { display: none; }
+.rc-try { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 20px; }
+.rc-try .cr-arrow { margin: 0; }
+@container (max-width: 900px) {
+  .rc-try { flex-direction: column; gap: 12px; font-size: 18px; }
+  .rc-try .cr-arrow { width: 40px; transform: rotate(90deg); }
+  .rc-transfer strong { font-size: 22px; }
+}

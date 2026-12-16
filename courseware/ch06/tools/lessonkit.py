@@ -16,7 +16,7 @@ from html import escape
 from pathlib import Path
 
 CHAPTER = "第 6 章 · 社区 SDD"
-SECTIONS = [("6.1", "定位 SDD 与 GSD"), ("6.2", "构建工作流"), ("6.3", "验收流程"), ("6.4", "完成 CR-01"), ("6.5", "应用招数")]
+SECTIONS = [("6.1", "定位 SDD 与 GSD"), ("6.2", "构建工作流"), ("6.3", "验收流程"), ("6.4", "完成 CR-01"), ("6.5", "AI Working")]
 EXTERNAL = Path(__file__).resolve().parents[1] / "materials/external"
 
 # 阅读模式窄屏下，代码讲解（p-walk）、正反对照（p-claim）与主栏加侧栏（p-aside）改为单列，代码行允许折行
