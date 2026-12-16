@@ -107,19 +107,38 @@
       srcWrap.append(sourceList);
       main.append(srcWrap);
 
-      const mkBlock = (label, text) => {
+      const mkBlock = (label, content) => {
         const box = el('div');
         box.className = 'instruction';
-        box.append(el('strong', label), el('p', text));
+        box.append(el('strong', label), typeof content === 'string' ? el('p', content) : content);
         return box;
       };
       const preview = previewSource(item);
       main.append(mkBlock(preview ? '录制目标' : '本步讲什么', item.points));
       const terminal = item.screenType === 'terminal';
-      if (item.supplement) main.append(mkBlock(terminal ? '补充说明' : '补充说明（完整逻辑）', item.supplement));
+      if (item.supplement && !item.shots) main.append(mkBlock(terminal ? '补充说明' : '补充说明（完整逻辑）', item.supplement));
       const status = preview?.need || item.status;
-      if (status) main.append(mkBlock('当前状态', status));
+      if (status && !item.shots) main.append(mkBlock('当前状态', status));
       if (item.action) main.append(mkBlock('操作提示', item.action));
+
+      const promptBox = promptDetailsByKey(item.promptKey);
+      if (item.shots) {
+        // 镜头只标记段落起点。逐字稿页保存后，这里始终使用同一份口播。
+        if (promptBox) main.append(promptBox);
+        item.shots.forEach(({title, frame, start}, i) => {
+          const shot = el('section');
+          shot.className = 'shot';
+          shot.id = 'shot-' + (i + 1);
+          const heading = el('h2', title);
+          heading.prepend(el('small', '镜头 ' + (i + 1)));
+          const voice = el('div');
+          const end = item.shots[i + 1]?.start;
+          for (const line of item.paragraphs.slice(start, end)) voice.append(el('p', line));
+          shot.append(heading, mkBlock('画面与操作', frame), mkBlock('口播', voice));
+          main.append(shot);
+        });
+        main.append(mkBlock('停点', item.status), mkBlock('讲师提示', item.supplement));
+      }
 
       const controls = el('footer');
       if (prev) controls.append(link(`← 上一分镜 · ${prev.id}`, `materials.html?story=${encodeURIComponent(prev.id)}`));
@@ -127,9 +146,8 @@
       if (resume) controls.append(link(`${resumeLabel}（${locator.label(resume.pptId) || resume.pptId}）`, locator.href(resume.pptId, 0)));
       main.append(controls);
 
-      const promptBox = promptDetailsByKey(item.promptKey);
-      if (promptBox) main.append(promptBox);
-      if (item.paragraphs?.length) {
+      if (promptBox && !item.shots) main.append(promptBox);
+      if (item.paragraphs?.length && !item.shots) {
         const details = el('details');
         details.append(el('summary', '本步口播参考'));
         item.paragraphs.forEach(p => details.append(el('p', p)));

@@ -20,7 +20,7 @@
 | 观察点 | 增加的操作 | 停下来核对什么 |
 | --- | --- | --- |
 | E1 | 直接调用一次模型 | 不提供工具时，模型实际收到了什么、返回了什么 |
-| E2 | 给同一问题加一个可选工具 | 是否请求工具，名称和参数是什么。此时程序尚未查库 |
+| E2 | 手动试查 coffee，再给 Q2 加一个可选工具 | 模型有没有提出请求，函数、参数和编号是什么。人工查询已完成，模型提出的查询尚未执行 |
 | E3 | 手动执行请求 | 数据库实际返回什么。此时模型尚未收到结果 |
 | E4 | 把结果交回模型 | 请求标识是否对应，消息历史与下一次输出怎样变化 |
 | E5 | 从原问另起，自动循环 | 每轮请求、执行、回传和实际停止原因 |
@@ -92,11 +92,13 @@
 
 | 分镜 | 现场 | 相邻的备份画面 |
 | --- | --- | --- |
-| 8.2-3 至 8.2-5 | 终端 1 输入一次 Q2，两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-output/e2.txt)、[E3 结果](../../courseware/ch08/terminal-output/e3.txt)、[E4 第二次输入与答复](../../courseware/ch08/terminal-output/e4.txt) |
+| 8.2-3 至 8.2-5 | 终端 1 先手动查 coffee、看工具定义，再输入一次 Q2。发题后两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-output/e2.txt)、[E3 结果](../../courseware/ch08/terminal-output/e3.txt)、[E4 第二次输入与答复](../../courseware/ch08/terminal-output/e4.txt) |
 | 8.2-6 | 终端 2 只读循环 | [E5 源码](../../courseware/ch08/terminal-output/e5.txt)，同版 `agent.py` 第 197–208 行 |
 | 8.2-7 | 终端 3、4 各回车确认一次相同的 Q3，独立运行 | [Q3-03](../../courseware/ch08/terminal-output/q3-03.txt) 和 [Q3-04](../../courseware/ch08/terminal-output/q3-04.txt) 都从收到候选的输入开始。先对读，再各按一次回车看下一条事件 |
 
-**终端取材。** E2、E3、E4 分别取 Q2-01 终端第 6–21、24–31、34–55 行，沿同一编号按回车推进。E5 取同版 `present.py 2` 的标准输出。Q3 两次留存了事件日志，用同版 `present.py 3` 和 `present.py 4` 回放，分别取第 10–12、10–20 条事件的终端输出。记录显示的 `live` 是当时的运行模式。回放保留答复原文，核库结果由讲师另讲。
+**终端取材。** 开场用 P0 只读副本实际执行一次 coffee 查询。进入 Q2 后，E2、E3、E4 分别由新版展示函数读取 Q2-01 第 1–3、4–5、6–9 条事件，配上同版 `agent.py` 源码。两次模型请求只调整 JSON 缩进。回复展示公开的 assistant 消息，保留原有类型、调用编号和参数字符串。E5 取同版 `present.py 2` 的标准输出。Q3 两次留存了事件日志，用同版 `present.py 3` 和 `present.py 4` 回放，分别取第 10–12、10–20 条事件的终端输出。记录显示的 `live` 是当时的运行模式。回放保留答复原文，核库结果由讲师另讲。
+
+**工具往返详讲。** 2026-12-15 用终端 1 的 `--walkthrough` 入口另跑一次 Q2。课前试查 coffee 返回 2 条，帧率分别为 30、50。模型的两份请求均不含 coffee，第一次请求与 Q2-01 相同。两次请求和回执均为 MiniMax-M4。一项 FineART 请求，执行一次，第二次输入的工具消息与查询结果逐字段相同，模型答出 30 fps，以 `stop` 结束。记录见私有区 `e-roundtrip-r1/run/live01`。本次联调单列，不并入换题统计。
 
 **新入口联调。** 2026-12-15 用伪终端逐个执行四个入口，8 次模型请求和回执均为 `MiniMax-M4`。终端 1 在同一回复里查了 `FineART` 和 `fine`，回传两条结果后答对 30 fps。终端 2 的源码与备份一致。终端 3 第三次回复提出 5 项请求，程序拒绝整批，未完成推荐。终端 4 推荐的三份都合格，但把同类型总数和其中帧率更高的数量说成 4 和 3，独立核库分别是 28 和 18。此轮与下表分开计数。两批逐条核验见私有区 `t-terminal-backups-r1`，终端取材和逐屏对照见 `t-terminal-original-r1`。
 
@@ -127,7 +129,7 @@ Q3 五次中只有 03、04 正常结束，两次都推荐先试 `lerobot/aloha_m
 
 **直接查实验程序。** 进入 `productbuild` 的 `products/lerobot-experiments/minimal-agent/`，使用 Python 3.9+。真实运行前在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL=MiniMax-M4` 和指向只读快照的 `DB`。每次请求超时 90 秒。
 
-- **Q2 分步运行**　执行 `python3 -B present.py 1`，粘贴一次 Q2，按提示分别回车执行查询、回传结果。日志自动单独保存。完整 E1–E5 仅备查，需另用 `python3 -B agent.py --db "$DB" "$Q2"`。
+- **Q2 分步运行**　执行 `python3 -B present.py --walkthrough`。在 `>>>` 输入 `pprint(search_datasets(db, keyword="coffee"), sort_dicts=False)` 或直接回车。这个演示入口仅接受固定命令。再回车看 TOOL，在单个 `>` 粘贴 Q2。之后按提示分别回车执行查询、回传结果。旧命令 `python3 -B present.py 1` 可跳过开场做简版检查。日志自动单独保存。完整 E1–E5 仅备查，需另用 `python3 -B agent.py --db "$DB" "$Q2"`。
 - **Q3 现场确认**　两个终端分别执行 `CH08_EXPECTED_Q3="$Q3" python3 -B present.py --live-q3`。回车才发送，输入其他内容可退出。程序各自新建日志。下面的数字 3、4 是手动翻阅原件的入口，与讲师页上的现场终端 3、4 分开。
 - **Q3 独立运行**　每次在私有材料区为 `RUN` 指定一个新建的运行目录，执行 `python3 -B agent.py --loop-only --max-turns 4 --db "$DB" "$Q3" > "$RUN/events.jsonl"`。保留异常退出的记录，按末行 `reason` 核对原因。
 - **只读复核**　`python3 -B present.py 2` 展示循环。回放时将 `CH08_EXPECTED_Q3` 设为完整 Q3，两份独立记录的路径分别设为 `CH08_REPLAY_1`、`CH08_REPLAY_2`，再分别执行 `python3 -B present.py 3` 和 `python3 -B present.py 4`。

@@ -122,7 +122,7 @@ def model_environment(env):
 def run_demo(folder, number, tmp):
     # 网页仅传终端编号。打开窗口后，讲师在终端确认才发题。
     env = os.environ.copy()
-    args = [str(number)]
+    args = ['--walkthrough'] if number == 1 else [str(number)]
     if number in (1, 3, 4):
         model_environment(env)
         env['DB'] = snapshot(folder, tmp)
@@ -150,8 +150,15 @@ def replay(name):
                 else:
                     sys.stdout.write('\n')
             for line in text.splitlines(keepends=True):
+                # 保留现场的两次输入位置。命令和原问已录入，回车仅展示下一段。
+                if step == 'e2' and line.startswith(('>>> ', '> ')):
+                    if input(line.rstrip('\n')):
+                        return 0
+                    if not sys.stdin.isatty():
+                        print()
+                    continue
                 sys.stdout.write(line)
-                if line.startswith(('回车进入 E3（', '回车进入 E4（', '回车查看下一条事件，')):
+                if line.startswith(('回车查看 TOOL，', '回车进入 E3（', '回车进入 E4（', '回车查看下一条事件，')):
                     if input():
                         return 0
         # 保持最后一屏，直到讲师按回车释放窗口。
