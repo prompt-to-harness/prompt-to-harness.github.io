@@ -59,8 +59,15 @@
           return {type: 'location', kind: item.screenType, label, text: labelText, url, backup: src.backup};
         });
         const lines = item.paragraphs?.length ? item.paragraphs : (item.points ? [item.points] : []);
+        const stops = item.shots?.length
+          ? Object.fromEntries(item.shots.map((shot, i) => {
+              const num = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'[i] || `${i + 1}.`;
+              const label = shot.cue ? `${num} ${shot.title}｜${shot.cue}` : `${num} ${shot.title}`;
+              return [shot.start, label];
+            }))
+          : undefined;
         const scriptBlock = lines.length
-          ? {type: 'script', scene: item.id, step: 0, paragraphs: lines, partBase: 0}
+          ? {type: 'script', scene: item.id, step: 0, paragraphs: lines, partBase: 0, ...(stops ? {stops} : {})}
           : {type: 'script'};
         screen = {
           id: item.id,
