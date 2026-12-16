@@ -160,6 +160,7 @@ def verify_backups(rows: list[dict], queries: dict) -> None:
     if [(s['id'], s['backup']['id']) for s in sources] != [
             (f'8.2-terminal-{n}', f'8.2-backup-{name}') for n, name in expected]:
         raise ValueError('8.2 现场终端和课前回放未按分镜一一对应')
+    q2 = {}
     for src, (_, name) in zip(sources, expected):
         command = REPO / 'tools/ch08-backups' / f'{name}.command'
         if not command.is_file() or not command.stat().st_mode & 0o111:
@@ -173,10 +174,34 @@ def verify_backups(rows: list[dict], queries: dict) -> None:
         elif name == 'e5':
             valid = text.startswith('E5 · ') and 'history.extend(execute(reply))' in text
         else:
-            valid = (text.startswith(f'[{name.upper()} · ') and
-                     (name == 'e3' or queries['Q2']['text'] in text))
+            q2[name] = text
+            valid = text.startswith(f'{name.upper()} · agent.py')
         if not valid:
             raise ValueError(f'{name} 的终端内容、原问或停点不符，请重新核对实跑记录')
+    # 同一条 Q2 请求须从工具选择、程序执行一直对到第二次输入。
+    def event(key, kind):
+        marker = f'[{key.upper()}] {kind}\n'
+        _, _, body = q2[key].partition(marker)
+        if kind == 'model_output':
+            body = body.partition('\n')[2]
+        return json.JSONDecoder().raw_decode(body)[0]
+
+    first, second = event('e2', 'model_input'), event('e4', 'model_input')
+    reply = event('e2', 'model_output')
+    sent, result = event('e3', 'tool_input'), event('e3', 'tool_output')
+    call, = reply['tool_calls']
+    if not ('>>> pprint(search_datasets(db, keyword="coffee")' in q2['e2']
+            and '回车查看 TOOL，' in q2['e2'] and '\n> ' + queries['Q2']['text'] + '\n' in q2['e2']
+            and '回车进入 E3（' in q2['e2'] and '回车进入 E4（' in q2['e3']
+            and first['messages'] == [{'role': 'user', 'content': queries['Q2']['text']}]
+            and first['tools'] == second['tools']
+            and call['function']['name'] == sent['name'] == first['tools'][0]['function']['name']
+            and json.loads(call['function']['arguments']) == sent['arguments']
+            and second['messages'][:2] == [first['messages'][0], reply]
+            and len(second['messages']) == 3 and second['messages'][2]['role'] == 'tool'
+            and call['id'] == sent['tool_call_id'] == result['tool_call_id'] == second['messages'][2]['tool_call_id']
+            and result['rows'] == json.loads(second['messages'][2]['content'])):
+        raise ValueError('Q2 备份的原问、停点、工具调用或回传结果不一致')
 
 
 def build_output(section: str) -> tuple[str, list[dict]]:
@@ -200,6 +225,17 @@ def build_output(section: str) -> tuple[str, list[dict]]:
                 raise ValueError(f'{row["id"]} 的原问 {row["promptKey"]} 未登记')
             row['action'] = ws.get('action', '')
             row['paragraphs'] = ws.get('paragraphs', [])
+            if 'shots' in ws:
+                shots = ws['shots']
+                previous = -1
+                for shot in shots:
+                    start = shot['start']
+                    if not (previous < start < len(row['paragraphs']) and shot['title'].strip() and shot['frame'].strip()):
+                        raise ValueError(f'{row["id"]} 的镜头起点或画面说明无效')
+                    previous = start
+                if not shots or shots[0]['start'] != 0:
+                    raise ValueError(f'{row["id"]} 的镜头须从第一段口播开始')
+                row['shots'] = shots
             if row['screenType'] == 'terminal' and (
                 not row['action'] or not row['promptKey']
                 or not isinstance(row['paragraphs'], list) or not row['paragraphs']
@@ -236,7 +272,7 @@ def main() -> int:
                 raise ValueError(f'{output.relative_to(REPO)} 与分镜表不一致，请运行 sync-storyboard.py')
             output.write_text(text)
             print(f'已同步 {output.relative_to(REPO)}')
-    except (ValueError, OSError, json.JSONDecodeError) as err:
+    except (ValueError, OSError, KeyError, IndexError, TypeError) as err:
         print(f'sync-storyboard error: {err}', file=sys.stderr)
         return 1
     return 0

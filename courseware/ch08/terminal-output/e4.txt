@@ -1,19 +1,65 @@
-[E4 · 第 1 轮] model_input
-  发送给 MiniMax-M4
-  可用工具 tools search_datasets(keyword)
-    在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。
-  user
-    FineART 这个数据集的帧率是多少？
-  assistant
-    工具请求 tool_calls search_datasets {"keyword": "FineART"}
-    id = call_function_g9hxxbz6re1r_1
-  工具结果 tool · 请求标识 tool_call_id = call_function_g9hxxbz6re1r_1
-    {"id": "lerobot/FineART", "robot_type": "aloha", "fps": 30.0, "total_episodes": 40543, "license": "cc-by-4.0"}
+E4 · agent.py 中的回传
 
-[E4 · 第 1 轮] model_output
-  模型 MiniMax-M4  finish_reason = stop
-  assistant
-    FineART（`lerobot/FineART`）数据集的帧率是 **30 fps**。
+followup = ask([user, reply, *results])
+
+[E4] model_input
+{
+  "model": "MiniMax-M4",
+  "messages": [
+    {
+      "role": "user",
+      "content": "FineART 这个数据集的帧率是多少？"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_function_g9hxxbz6re1r_1",
+          "type": "function",
+          "function": {
+            "name": "search_datasets",
+            "arguments": "{\"keyword\": \"FineART\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_function_g9hxxbz6re1r_1",
+      "content": "[{\"id\": \"lerobot/FineART\", \"robot_type\": \"aloha\", \"fps\": 30.0, \"total_episodes\": 40543, \"license\": \"cc-by-4.0\"}]"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_datasets",
+        "description": "在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
+
+[E4] model_output
+模型 MiniMax-M4  finish_reason = stop
+{
+  "role": "assistant",
+  "content": "FineART（`lerobot/FineART`）数据集的帧率是 **30 fps**。"
+}
 
 [E4 · 第 1 轮] manual_end
   {"mode": "live", "reason": "stop"}
