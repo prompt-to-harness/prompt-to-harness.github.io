@@ -2,6 +2,18 @@
 .entry-links { font-size: 13px; line-height: 1.8; }
 .overview { white-space: pre-line; }
 .location { font-weight: 600; }
+.script .location {
+  margin: 16px 0 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #d8dfd9;
+  color: #4a5d54;
+  font-size: 13px;
+}
+.script .location:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .operation ol { list-style: none; padding: 0; }
 .script p { white-space: pre-wrap; }
 .preview iframe { height: min(70vh, 650px); }
