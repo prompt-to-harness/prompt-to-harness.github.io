@@ -15,6 +15,8 @@
     return a;
   }
   const entries = scenes.flatMap(scene => scene.cues.map((cue, step) => ({scene, cue, step})));
+  const legacy = entries.find(({cue}) => cue.frame.legacyCue === params.get('cue'));
+  if (legacy) params.set('cue', legacy.cue.id);
   const {queries} = window.lesson;
   const {copyButton} = window.storyboard;
   const queryId = key => 'query-' + key;

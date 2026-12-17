@@ -72,14 +72,14 @@
   },
   "groups": [
     {
-      "label": "从整批选题",
+      "label": "8.4 验证与改进 Agent Harness",
       "stories": [
         {
           "id": "8.4-p15",
           "kind": "ppt",
           "slide": {
             "id": "p15",
-            "title": "答对了，最后一步就选对了吗？",
+            "title": "8.4 验证与改进 Agent Harness",
             "lead": "",
             "steps": [
               {
@@ -110,30 +110,14 @@
                     "text": "从这里开始，我们换到评测记录，单独看一道题。原问、回答、评分、运行过程，要能用题号和这一次运行的编号对起来。下面我用一个问题说明怎么判断。假设用户要的是满足条件的数据集总数，还有一条原文没判，能不能停？"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "复核答案",
-      "stories": [
-        {
-          "id": "8.4-p18",
-          "kind": "ppt",
-          "slide": {
-            "id": "p18",
-            "title": "现有证据能支持结论吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p18-step1",
                 "place": "PPT",
                 "frame": {
                   "source": "gradedAnswer",
-                  "promptKey": "total"
+                  "promptKey": "total",
+                  "legacyCue": "p18-step-1"
                 },
                 "action": "对照原问、回答与判分标准。",
                 "paragraphs": [
@@ -144,10 +128,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p18-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "candidateEvidence"
+                  "source": "candidateEvidence",
+                  "legacyCue": "p18-step-2"
                 },
                 "action": "打开评分所用原文，区分事后可见和当时可见的证据。",
                 "paragraphs": [
@@ -156,30 +141,14 @@
                     "text": "上一节假设有一份数据集，前二十四条都不符合。如果最后一条是把杯子放到桌上，总数就得加一。如果前面已经找到一条符合的，最后一条即使也符合，这份数据集还是只算一次。我们现在可以翻原文复核，但当时的模型手里有没有这些信息？"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "评价选择",
-      "stories": [
-        {
-          "id": "8.4-p20",
-          "kind": "ppt",
-          "slide": {
-            "id": "p20",
-            "title": "只看当时的消息，有依据结束吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p20-step1",
                 "place": "PPT",
                 "frame": {
                   "source": "beforeDecision",
-                  "promptKey": "total"
+                  "promptKey": "total",
+                  "legacyCue": "p20-step-1"
                 },
                 "action": "只显示决策前的输入，先判断一种合理的下一步。",
                 "paragraphs": [
@@ -190,10 +159,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p20-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "stopEvents"
+                  "source": "stopEvents",
+                  "legacyCue": "p20-step-2"
                 },
                 "action": "展开请求与退出，核实是否出现程序干预。",
                 "paragraphs": [
@@ -204,9 +174,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p20-step3",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p20-step-3"
+                },
                 "action": "回到原问，分别看新证据、消除的疑问和代价。",
                 "paragraphs": [
                   {
@@ -214,29 +186,13 @@
                     "text": "假如再判一条，结果仍然不符合，这一步算白费吗？如果这正是剩下的最后一条，我们终于可以排除这份数据集了。现在可以把新增证据、消除的不确定性和多花的一次调用放在一起判断。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "查明原因",
-      "stories": [
-        {
-          "id": "8.4-p21",
-          "kind": "ppt",
-          "slide": {
-            "id": "p21",
-            "title": "怎样查明模型提前结束的原因？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p21-step1",
                 "place": "PPT",
                 "frame": {
-                  "source": "stateMessage"
+                  "source": "stateMessage",
+                  "legacyCue": "p21-step-1"
                 },
                 "action": "对照状态与整份请求，检查其他消息中是否有同义信息。",
                 "paragraphs": [
@@ -247,11 +203,12 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p21-step2",
                 "place": "PPT",
                 "frame": {
                   "source": "feedbackTest",
-                  "promptKey": "total"
+                  "promptKey": "total",
+                  "legacyCue": "p21-step-2"
                 },
                 "action": "核对两组的唯一改动，先看第一次选择，再看执行与结果。",
                 "paragraphs": [
@@ -262,9 +219,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p21-step3",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p21-step-3"
+                },
                 "action": "有改动材料按下一步。否则点击「跳到本节小结」。",
                 "paragraphs": [
                   {
@@ -272,29 +231,13 @@
                     "text": "能确认进度信息没送到，和能证明这次遗漏导致了提前结束，是两种强度的结论。前者可以靠对照消息查清，后者还要验证对行动的影响。证据不足的时候，先把需要补查的地方写清楚。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "验证改动",
-      "stories": [
-        {
-          "id": "8.4-p24",
-          "kind": "ppt",
-          "slide": {
-            "id": "p24",
-            "title": "怎样验证改动是否有效？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p24-step1",
                 "place": "PPT",
                 "frame": {
-                  "source": "feedbackDiff"
+                  "source": "feedbackDiff",
+                  "legacyCue": "p24-step-1"
                 },
                 "action": "打开变更，只保留与已定位原因相关的部分。",
                 "paragraphs": [
@@ -305,10 +248,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p24-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "messageChecks"
+                  "source": "messageChecks",
+                  "legacyCue": "p24-step-2"
                 },
                 "action": "分别检查尚有一条未判和刚好判完的情况。",
                 "paragraphs": [
@@ -319,10 +263,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p24-step3",
                 "place": "PPT",
                 "frame": {
-                  "source": "retestBatch"
+                  "source": "retestBatch",
+                  "legacyCue": "p24-step-3"
                 },
                 "action": "对齐原题、整批数据、退步题和代价，说明保留或撤回的依据。",
                 "paragraphs": [
@@ -331,28 +276,13 @@
                     "text": "即使原题答对了，也得回头看看别的题有没有退步。有些任务多查了一次，排除了关键候选。另一些题也多查一次，却只是重复读同一条。把这些代价放回整批里，再决定留下改动还是先保留原版。即使看到退步，也要先排查运行波动。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "本节小结",
-      "stories": [
-        {
-          "id": "8.4-p26",
-          "kind": "ppt",
-          "slide": {
-            "id": "p26",
-            "title": "回到开场，谁决定了下一步？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p26-step1",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p26-step-1"
+                },
                 "action": "回看开场的补查问题，依次指出模型和程序各自的责任。",
                 "paragraphs": [
                   {
@@ -362,10 +292,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p26-step2",
                 "place": "PPT",
                 "frame": {
-                  "promptKey": "handoff"
+                  "promptKey": "handoff",
+                  "legacyCue": "p26-step-2"
                 },
                 "action": "指出缺少的验收证据，演示复制补查请求。",
                 "paragraphs": [

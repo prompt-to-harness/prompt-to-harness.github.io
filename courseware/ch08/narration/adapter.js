@@ -6,6 +6,7 @@
   function group(scene) {
     const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url, frame}, step) => ({
       id,
+      aliases: frame.legacyCue ? [...new Set([frame.legacyCue, frame.legacyCue.replace(/-step-1$/, '')])] : [],
       blocks: [
         {type: 'location', text: place, ppt: {id: scene.id, step}},
         {type: 'operation', text: action},

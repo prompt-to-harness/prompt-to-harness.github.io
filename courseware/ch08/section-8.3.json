@@ -78,14 +78,14 @@
   },
   "groups": [
     {
-      "label": "找证据",
+      "label": "8.3 设计 Agent Harness",
       "stories": [
         {
           "id": "8.3-p11",
           "kind": "ppt",
           "slide": {
             "id": "p11",
-            "title": "怎样判断证据是否充分？",
+            "title": "8.3 设计 Agent Harness",
             "lead": "",
             "steps": [
               {
@@ -126,28 +126,13 @@
                     "text": "现在倒回到只查过 cup 的时候。模型可以猜，另一种常见表达是 mug，先补查这个词。它也可以直接读那些还没核对的原文，这样就算我们想不到某个词，仍然有机会找到证据。这两种查法各有代价。真正需要固定的是用户要找什么。至于怎么查，我们可以把选择留给模型。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "工具划分",
-      "stories": [
-        {
-          "id": "8.3-p30",
-          "kind": "ppt",
-          "slide": {
-            "id": "p30",
-            "title": "怎样划分工具的职责？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p30-step1",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p30-step-1"
+                },
                 "action": "先看合并方案的两次调用，指出哪些参数只在第二次有用",
                 "paragraphs": [
                   {
@@ -157,10 +142,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p30-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "toolSketch"
+                  "source": "toolSketch",
+                  "legacyCue": "p30-step-2"
                 },
                 "action": "打开「接口草图」，对照拆分后如何传递范围 S",
                 "paragraphs": [
@@ -171,10 +157,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p30-step3",
                 "place": "PPT",
                 "frame": {
-                  "source": "toolComparison"
+                  "source": "toolComparison",
+                  "legacyCue": "p30-step-3"
                 },
                 "action": "对齐两个方案的失败条件，选定后续示例用的方案。有对照材料时打开「工具划分对照」",
                 "paragraphs": [
@@ -183,29 +170,13 @@
                     "text": "后面我用拆开的方案演示，因为它能让我们单独检查范围有没有传对。要是换成合并方案，我会多看模型有没有混用参数。以后真要比较两种方案，就让它们在相同的数据和权限下完成同一批任务，既核对参数和纠错次数，也看最后的答案。光数工具有几个，回答不了哪种划分更好用。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "离线检查",
-      "stories": [
-        {
-          "id": "8.3-p30a",
-          "kind": "ppt",
-          "slide": {
-            "id": "p30a",
-            "title": "怎样验证工具是否遵守查询范围？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p30a-step1",
                 "place": "PPT",
                 "frame": {
-                  "source": "scopeFixture"
+                  "source": "scopeFixture",
+                  "legacyCue": "p30a-step-1"
                 },
                 "action": "打开「三条样本」，先圈定 R 的范围，再标记含 mug 的行",
                 "paragraphs": [
@@ -216,10 +187,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p30a-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "scopeTest"
+                  "source": "scopeTest",
+                  "legacyCue": "p30a-step-2"
                 },
                 "action": "打开「补查测试」，逐项核对返回行、证据和调用次数",
                 "paragraphs": [
@@ -230,10 +202,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p30a-step3",
                 "place": "PPT",
                 "frame": {
-                  "source": "scopeErrors"
+                  "source": "scopeErrors",
+                  "legacyCue": "p30a-step-3"
                 },
                 "action": "打开「反例测试」，逐项对照空结果、缺范围和改目标三种响应",
                 "paragraphs": [
@@ -242,28 +215,13 @@
                     "text": "再看三种表面上都没有命中的情况。范围正确，搜 glass 没有结果，说明这张小表的指定范围里没找到这个词。漏掉范围编号，查询根本就不该执行。第三个请求更容易看漏，它在补词时顺手把条件改成了移动杯子。按我们刚才的设计，读原文的工具应该拒绝这个字段。后两种情况都得明确说出拒绝原因，否则模型收到一个空列表，可能误以为已经查过了。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "执行边界",
-      "stories": [
-        {
-          "id": "8.3-p12",
-          "kind": "ppt",
-          "slide": {
-            "id": "p12",
-            "title": "模型要求再查一次，程序能照做吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p12-step1",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p12-step-1"
+                },
                 "action": "保持请求不变，只改变剩余的查询次数",
                 "paragraphs": [
                   {
@@ -273,10 +231,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p12-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "quotaStop"
+                  "source": "quotaStop",
+                  "legacyCue": "p12-step-2"
                 },
                 "action": "打开停止记录，先查最后的请求，再查程序的退出依据。",
                 "paragraphs": [
@@ -285,28 +244,13 @@
                     "text": "页面停下来了，能说明模型觉得查完了吗？看最后一次请求，再看程序当时的额度。如果模型还想补查，程序却已经没有额度，用户看到的就应该是已核实的部分。我们不能把打算要查的内容当成已经看过的证据。接下来要考虑，怎么让模型在做决定前就知道这些限制。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "筛选信息",
-      "stories": [
-        {
-          "id": "8.3-p31",
-          "kind": "ppt",
-          "slide": {
-            "id": "p31",
-            "title": "下一次请求里，哪些信息值得留下？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p31-step1",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p31-step-1"
+                },
                 "action": "回到 D1，比较只有计数和带有原文的两种输入",
                 "paragraphs": [
                   {
@@ -316,9 +260,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p31-step2",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p31-step-2"
+                },
                 "action": "把任务从判读 D1 切换成决定下一步，保持检索结果不变",
                 "paragraphs": [
                   {
@@ -328,10 +274,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p31-step3",
                 "place": "PPT",
                 "frame": {
-                  "source": "contextInputs"
+                  "source": "contextInputs",
+                  "legacyCue": "p31-step-3"
                 },
                 "action": "打开「两份消息」，定位完整记录里没有送给模型的内容",
                 "paragraphs": [
@@ -340,28 +287,13 @@
                     "text": "产品还得留住完整记录，方便我们以后追查。可是每次都把过去的所有输出原样贴进去，会重复消耗输入空间。比如上次请求的耗时需要留档，判断杯子的方向却用不上。核对本轮输入时，我会优先找关键原文、未读范围和可用次数。至于精简以后模型会不会选得更好，我们得另做对照。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "判断进度",
-      "stories": [
-        {
-          "id": "8.3-p32",
-          "kind": "ppt",
-          "slide": {
-            "id": "p32",
-            "title": "读完所有原文，就能下结论吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p32-step1",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p32-step-1"
+                },
                 "action": "停在 D7 的两项计数上，对照已读和已判",
                 "paragraphs": [
                   {
@@ -371,9 +303,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p32-step2",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p32-step-2"
+                },
                 "action": "保持读取数和判读数不变，把其中一条判词改为符合",
                 "paragraphs": [
                   {
@@ -383,9 +317,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p32-step3",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p32-step-3"
+                },
                 "action": "把目标改为「每一条都符合」，先看已有反例，再看没有反例的情形",
                 "paragraphs": [
                   {
@@ -393,29 +329,13 @@
                     "text": "我们把用户的问题换成每一条任务都要把杯子放到桌上。刚才那二十四条里已经有反例，马上就能排除 D7。要是前二十四条全符合呢？最后一条就又变得关键了。可以看到，剩余一条到底重不重要，取决于用户要求什么，以及前面已经确认了什么。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "检查消息",
-      "stories": [
-        {
-          "id": "8.3-p32a",
-          "kind": "ppt",
-          "slide": {
-            "id": "p32a",
-            "title": "模型能看到程序记录的进度吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p32a-step1",
                 "place": "PPT",
                 "frame": {
-                  "source": "feedbackPair"
+                  "source": "feedbackPair",
+                  "legacyCue": "p32a-step-1"
                 },
                 "action": "打开「反馈对照」，对照两组共用的后台状态",
                 "paragraphs": [
@@ -426,10 +346,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p32a-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "messageCheck"
+                  "source": "messageCheck",
+                  "legacyCue": "p32a-step-2"
                 },
                 "action": "打开「消息测试」，把断言逐项对应到模型最终会收到的内容",
                 "paragraphs": [
@@ -440,9 +361,11 @@
                 ]
               },
               {
-                "id": "step3",
+                "id": "p32a-step3",
                 "place": "PPT",
-                "frame": {},
+                "frame": {
+                  "legacyCue": "p32a-step-3"
+                },
                 "action": "回到 PPT，分别指出能用固定输入检查的内容和需要模型运行记录的内容",
                 "paragraphs": [
                   {
@@ -450,30 +373,14 @@
                     "text": "把这些信息组合起来，模型可以要求看最后一条，也可以在无法继续时说明限制。我们能用刚才的测试确认，它有机会看到还有一条没判。可它收到这条信息以后会不会继续查，还是得看一次实际行动。接下来，我们要把程序里的状态、送出去的消息和收到的请求放到同一份记录里核对。"
                   }
                 ]
-              }
-            ],
-            "layout": "title-only"
-          }
-        }
-      ]
-    },
-    {
-      "label": "试用记录",
-      "stories": [
-        {
-          "id": "8.3-p14",
-          "kind": "ppt",
-          "slide": {
-            "id": "p14",
-            "title": "模型提出的行动，程序照做了吗？",
-            "lead": "",
-            "steps": [
+              },
               {
-                "id": "step1",
+                "id": "p14-step1",
                 "place": "PPT",
                 "frame": {
                   "source": "trialInspect",
-                  "promptKey": "scoped"
+                  "promptKey": "scoped",
+                  "legacyCue": "p14-step-1"
                 },
                 "action": "打开试用 Inspect，只看工具返回和下一条模型输入。",
                 "paragraphs": [
@@ -484,10 +391,11 @@
                 ]
               },
               {
-                "id": "step2",
+                "id": "p14-step2",
                 "place": "PPT",
                 "frame": {
-                  "source": "trialAction"
+                  "source": "trialAction",
+                  "legacyCue": "p14-step-2"
                 },
                 "action": "沿同一事件核对请求、执行和下一轮输入。",
                 "paragraphs": [
