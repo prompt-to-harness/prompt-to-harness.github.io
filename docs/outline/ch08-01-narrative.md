@@ -2,7 +2,7 @@
 
 # 8.1 备课讲述 · 从 Workflow 到 Agent，模型可以根据反馈选择下一步
 
-> 2026-12-15 · 本文件以第二节[核心分镜与内容源](#ch08-81-ppt)的结构化表格为唯一前置源，通过 `courseware/ch08/tools/sync-storyboard.py` 透传生成 PPT 出镜清单、`speaker.html` 目录与纯文字说明模块，以及 `materials.html` 跳转页。围栏外内容不参与透传。
+> 2026-12-17 · 本节的分镜、PPT、逐字稿和素材入口统一维护在 [section-8.1.json](../../courseware/ch08/section-8.1.json)。保存后自动生成本稿和课件。[核心分镜与内容源](#ch08-81-ppt)表用于查阅和核对。改稿见[操作说明](../../tools/ch08_sync/README.md)。
 
 [第 8 课备课入口](ch08-discussion.md#teaching) · [本节目标与边界](#design) · [核心分镜与内容源](#ch08-81-ppt)
 
@@ -20,9 +20,9 @@
 <a id="knowledge-map"></a>
 <a id="reading-order"></a>
 
-## 二、核心分镜与内容源（唯一透传源）
+## 二、核心分镜与内容源
 
-> **命名与透传规则**：分镜 ID（`8.1-1`～`8.1-7`）按教学意图切分，透传为 [逐字稿](../../courseware/ch08/speaker.html) 的目录与模块键；`画面类型 = PPT` 绑定 `8.1-ppt-N`，仅这 3 页进入 [PPT 播放器](../../courseware/ch08/index.html?mode=slides#p01)；`画面类型 = 网页` 绑定 `8.1-html-N`，在 [素材清单](../../courseware/ch08/lesson-sources.js) 中同名登记（未接入前点击跳到干净的纯文字说明页，接入真实产品或快照 HTML 后自动直达）。
+> **分镜与素材的对应关系**　分镜 ID（`8.1-1`～`8.1-7`）按教学意图划分，用于[逐字稿](../../courseware/ch08/speaker.html)的目录和模块定位。PPT 分镜对应 `8.1-ppt-N`，只有这 3 页进入 [PPT 播放器](../../courseware/ch08/index.html?mode=slides#p01)。网页分镜按 `8.1-html-N` 引用本节内容源中登记的素材。[素材清单](../../courseware/ch08/materials.html#section-8.1)在素材待补时显示文字说明，接入后直达产品页或快照。
 
 <!-- storyboard:start section=8.1 -->
 | 分镜 ID | 讲述段（目录） | 分镜主题（本条讲什么） | 画面类型 | 对应内容源 | 要点展开 | 补充说明（非出镜完整逻辑） | 状态与备注 |
