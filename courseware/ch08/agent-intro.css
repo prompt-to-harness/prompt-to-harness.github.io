@@ -1,21 +1,15 @@
 /* 8.1 的标题和图分别占一个区域，讲师提示在逐字稿中。 */
-body.ch08[data-mode="slides"] .agent-intro h2 { top: 108px; width: 872px; font-size: 46px; text-wrap: balance; }
 body.ch08[data-mode="slides"] #p01 h2 { font: 56px/1.2 'Course Cover', var(--font-body); }
-body.ch08[data-mode="slides"] :is(#p01a, #p03b, #p03c, #p03ca, #p03d, #p03da) h2 { font-size: 42px; }
-body.ch08[data-mode="slides"] .agent-intro .scene-content { top: 262px; height: 370px; }
 body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .agent-intro .story-frame { color: var(--ink); font-size: 23px; }
-.agent-intro .intro-ink {
+.intro-ink {
   stroke: var(--ink); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; fill: none;
 }
-.agent-intro .pen-fine { stroke-width: 1.35; }
-.agent-intro .pen-stroke { fill: var(--cm); opacity: .65; }
-.agent-intro .pen-stroke[data-role="ctx"] { fill: #eec359; }
+.intro-ink .pen-fine { stroke-width: 1.35; }
+.course-sketch .pen-stroke { fill: var(--cm); opacity: .65; }
+.course-sketch .pen-stroke[data-role="ctx"] { fill: #eec359; }
 
-/* 第六段的技术图沿用课程角色色、正文字体和连线。 */
-:is(#p03b, #p03c, #p03ca, #p03d, #p03da) :is(.scene-kicker, h2) { font-family: var(--font-body); }
-:is(#p03b, #p03c, #p03ca, #p03d, #p03da) h2 { font-weight: 700; text-wrap: balance; }
-.schema .cs-title { font-family: var(--font-body); font-weight: 700; }
+/* 8.1、8.2 的技术图沿用相同的角色色和连线。 */
 .schema [data-role="ctx"] { --c: #ae681b; --ct: #874c09; --cl: #fcf0da; }
 .schema .cs-shape { stroke-width: 1.9; }
 .schema .cs-shape[data-role="ink"] { stroke: #828a94; }
@@ -29,7 +23,7 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
     max-width: 10.2em;
     text-wrap: wrap;
   }
-  body[data-mode="scroll"] #p03da h2 {
+  body[data-mode="scroll"] :is(#p03b, #p03da) h2 {
     font-size: min(7vw, 31px);
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -43,13 +37,13 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .cup-task { display: grid; grid-template-columns: 1.61fr 1fr; gap: 20px; align-items: center; }
 .cup-task img { width: 100%; max-width: 440px; }
 .task-actions { display: flex; flex-wrap: wrap; gap: 22px 36px; justify-content: center; padding-left: 90px; }
-.task-actions .demo-note { flex-basis: 100%; font: 18px/1.4 var(--font-body); color: var(--muted); text-align: center; }
 .agent-intro .stage-copy, .agent-intro .stage-link, .trace-link, .trace-query {
   background: none; border: 0; border-radius: 0; color: var(--ink); font: 27px/1.4 var(--p-title);
   cursor: pointer; text-decoration: none; position: relative; display: inline-block; padding: 4px 2px;
 }
 .agent-intro .stage-link, .trace-link { color: var(--teal); }
-.agent-intro :is(.stage-copy, .stage-link, .trace-link, .trace-query)::after {
+.agent-intro :is(.stage-copy, .stage-link, .trace-link, .trace-query)::after,
+body.ch08[data-mode="slides"] :is(.harness-loop, .agent-loop) :is(.stage-copy, .stage-link, button[aria-pressed=true])::after {
   content: ""; position: absolute; bottom: -6px; left: 0; right: 0; height: 10px;
   background: currentColor;
   clip-path: polygon(0 34%, 30% 10%, 65% 0, 100% 16%, 98% 35%, 67% 26%, 25% 47%, 3% 63%, 9% 31%, 85% 61%, 88% 78%, 46% 57%, 12% 62%);
@@ -125,7 +119,6 @@ body[data-mode="scroll"] .agent-intro .scene-content { container-type: inline-si
   .cup-task img { max-width: 280px; justify-self: center; }
   .task-actions { gap: 18px; }
   .task-actions .stage-copy, .task-actions .stage-link { font-size: 19px; }
-  .task-actions .demo-note { font-size: 15px; }
   .trace-lane { grid-template-columns: 44px 1fr auto; gap: 9px; }
   .trace-heading { flex-wrap: wrap; gap: 6px; }
   .trace-heading b, .trace-link { font-size: 19px; }

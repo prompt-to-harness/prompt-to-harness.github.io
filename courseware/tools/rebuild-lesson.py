@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """按每节的 script.json 重建 lesson.js。
 
-口播的唯一来源是各节目录下的 script.json（按页面 id 存每页的口播数组）：
+8.2 由 tools/ch08-edit.py 管理，其余口播的来源是各节目录下的 script.json（按页面 id 存每页的口播数组）：
 - 有 tools/build-lesson.py 的节：重跑构建脚本，它自己读 script.json。
 - 手写 lesson.js 的节：合并 script.json 和可选的 queries.json，核对画面引用的原问。
 
@@ -73,6 +73,14 @@ def run(command):
 
 def rebuild(lesson_dir, check=False):
     """返回 True 表示生成物已是最新；check=False 时先更新再返回。"""
+    if lesson_dir == COURSEWARE / 'ch08':
+        sys.path.insert(0, str(REPO / 'tools'))
+        from ch08_sync import store
+        if check:
+            store.check()
+            return merged_text(lesson_dir) == (lesson_dir / 'lesson.js').read_text()
+        store.rebuild_other_lessons(merged_text)
+        return True
     builder = lesson_dir / 'tools' / 'build-lesson.py'
     if builder.exists():
         if check:
@@ -99,7 +107,7 @@ def main():
         try:
             if not rebuild(lesson_dir, args.check):
                 stale.append(lesson_dir)
-        except (ValueError, RuntimeError, OSError) as error:
+        except (ValueError, RuntimeError, OSError, TypeError, KeyError, IndexError) as error:
             print(f'{lesson_dir.relative_to(REPO)}: {error}', file=sys.stderr)
             return 1
     for lesson_dir in stale:

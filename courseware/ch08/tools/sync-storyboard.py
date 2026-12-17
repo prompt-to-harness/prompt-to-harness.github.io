@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从第 8 课各节的分镜表生成 storyboard-8-X.js。
+"""核对第 8 课 8.2 节源，从其余各节的分镜表生成 storyboard-8-X.js。
 
 自动扫描 docs/outline/ch08-0[1-4]-narrative.md 中带 storyboard:start 围栏的小节，
 只读取围栏内的 8 列分镜表，围栏外内容全部忽略，确保不会干扰透传。
@@ -204,10 +204,11 @@ def verify_backups(rows: list[dict], queries: dict) -> None:
         raise ValueError('Q2 备份的原问、停点、工具调用或回传结果不一致')
 
 
-def build_output(section: str) -> tuple[str, list[dict]]:
+def build_output(section: str, storyboard_scripts=None) -> tuple[str, list[dict]]:
     source = f'docs/outline/ch08-0{section[-1]}-narrative.md'
     rows = parse_table((REPO / source).read_text(), section)
-    storyboard_scripts = json.loads(STORYBOARD_SCRIPTS.read_text()) if STORYBOARD_SCRIPTS.exists() else {}
+    if storyboard_scripts is None:
+        storyboard_scripts = json.loads(STORYBOARD_SCRIPTS.read_text()) if STORYBOARD_SCRIPTS.exists() else {}
     registered = set(re.findall(r'^\s*"([\d.]+-(?:html|terminal)-\d+)"\s*:', (CH08_DIR / 'lesson-sources.js').read_text(), re.M))
     queries = json.loads((CH08_DIR / 'queries.json').read_text())
     if section == '8.2':
@@ -258,9 +259,29 @@ def main() -> int:
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     try:
+        sys.path.insert(0, str(REPO / 'tools'))
+        from ch08_sync.store import Store, check
+        if args.check:
+            check()
+            return sync_sections(args)
+        with Store().locked():
+            check()
+            return sync_sections(args)
+    except (ValueError, OSError, KeyError, IndexError, TypeError) as err:
+        print(f'sync-storyboard error: {err}', file=sys.stderr)
+        return 1
+
+
+def sync_sections(args):
+    try:
         verify_speaker_spec()
         outputs = {}
-        for section in discover_sections():
+        sections = discover_sections()
+        if '8.2' not in sections:
+            raise ValueError('缺少已迁移的 8.2 分镜')
+        for section in sections:
+            if section == '8.2':
+                continue  # 已由统一节源逐字节核对，禁止从旧坐标回写。
             text, rows = build_output(section)
             verify_ppt_alignment(rows, section)
             output = CH08_DIR / f'storyboard-{section.replace(".", "-")}.js'
