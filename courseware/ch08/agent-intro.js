@@ -34,7 +34,8 @@
       const open = el('button', 'stage-link', '打开两版产品 ↗');
       open.type = 'button';
       open.dataset.demoSource = story;
-      open.title = '在浏览器中打开 Workflow 和 Agent，保留当前 PPT。';
+      const preview = pages.find(page => page.previewLabel);
+      if (preview) open.setAttribute('aria-description', preview.previewLabel + '（只读）');
       actions.append(open);
     }
     const webStory = el('a', 'stage-link', '网页演示分镜 ↗');
@@ -42,8 +43,6 @@
     webStory.target = '_blank';
     webStory.rel = 'noopener';
     actions.append(webStory);
-    const preview = pages.find(page => page.previewLabel);
-    if (preview) actions.append(el('small', 'demo-note', 'Workflow 可提问 · ' + preview.previewLabel + '（只读）'));
   }
 
   // 只打开双版同题分镜的两页。后续分镜即使补齐快照，也不会在开场一起打开。
@@ -222,12 +221,10 @@
       arrow(99, 347, 99, 409),
       text(327, 158, 'Agent', title(28, 'agent')),
       text(327, 218, '模型选择', center(23, 'agent')),
-      arrow(327, 243, 276, 284, {role: 'agent', via: [288,243], head: 'open'}),
-      arrow(327, 243, 384, 284, {role: 'agent', via: [370,243], head: 'open', dash: true}),
-      node(224, 296, 104, 54, '继续读', {role: 'agent', size: 24}),
-      text(384, 323, '换词查', center(23)),
-      arrow(276, 358, 276, 408),
-      text(352, 383, '程序放行', center(21)),
+      arrow(262, 243, 262, 408, {role: 'agent'}),
+      arrow(262, 243, 308, 275, {role: 'agent', via: [276,275], head: 'open', dash: true}),
+      text(371, 276, '换个检索词', center(21)),
+      text(349, 352, '程序校验后执行', center(21)),
     ], {width: 430, height: 500});
   }
 
@@ -277,13 +274,10 @@
       step < 2 ? hidden(248) : [
         arrow(416, 248, 473, 248, {head: 'open'}),
         text(537, 248, '模型选择', title(30, 'agent')),
-        arrow(615, 248, 685, 248, {role: 'agent'}),
-        arrow(615, 248, 685, 331, {role: 'agent', dash: true, via: [655,248,645,331], head: 'open'}),
-        underline(704, 264, 114, 'agent'),
-        text(761, 248, '继续读', title(30, 'agent')),
-        text(761, 331, '换词查', title(26)),
-        arrow(837, 248, 928, 248, {head: 'open'}),
-        text(877, 214, '程序放行', center(19)),
+        arrow(615, 248, 928, 248, {role: 'agent'}),
+        text(793, 218, '程序校验后执行', center(23)),
+        arrow(615, 248, 705, 331, {role: 'agent', dash: true, via: [668,248,643,331], head: 'open'}),
+        text(804, 331, '换个检索词', title(26)),
       ],
       end(248),
     ]);
@@ -594,65 +588,64 @@
     card.querySelector('.handoff').append(link);
   }
 
+  // 三项设计平行展开。最后一镜收起例子，把两份验证依据放在设计旁边。
   function threeQuestions(step) {
     const items = [
-      ['一 · 可以自己决定什么？', '开放选择权 · 划定执行边界（运行控制）', 'agent'],
-      ['二 · 想做的事靠什么做到？', '把可执行操作封装成工具（工具设计）', 'tool'],
-      ['三 · 凭什么选好下一步？', '按需组织每轮决策信息（上下文工程）', 'ctx'],
+      ['lock', 'agent', '运行控制', '检查权限和参数，规定何时停止'],
+      ['program', 'tool', '工具设计', '把查库、读写文件等操作封装成工具'],
+      ['workflow', 'ctx', '上下文工程', '为模型组织用户目标、查询结果和限制'],
     ];
-    const shown = items.slice(0, Math.min(step + 1, items.length));
-    const complete = step >= 3;
-    const alt = shown.map(([q, a]) => q + a).join(' ')
-      + (complete ? ' 三类机制合拢为 Agent Harness，并通过运行记录与评测验证效果。' : '');
-    const ys = [82, 166, 250];
+    const shown = items.slice(0, step + 1);
+    const complete = step === items.length;
+    const alt = shown.map(([, , name, example]) => name + '，' + example + '。').join('')
+      + (complete ? '这三项构成 Agent Harness，用运行记录和评测验证设计。' : '');
     const wide = [
-      complete ? [
-        box(528, 155, 556, 294, 'ink', {mark: true, dash: true, radius: 10}),
-        label(528, 28, 'Agent Harness · 支持并约束模型自主行动', 'agent', 21),
-      ] : [],
-      drawing('model', 18, 92, 136),
-      text(86, 254, '模型自主决策', title(24, 'agent')),
-      ...shown.map(([q, a, role], i) => {
-        const y = ys[i];
+      drawing('model', 13, 68, 176),
+      label(101, 278, '模型自主决策', 'agent', 29),
+      ...shown.map(([symbol, role, name, example], i) => {
+        const y = 175 + (i - (shown.length - 1) / 2) * (complete ? 86 : 114);
         return [
-          edge(166, 166, 260, y, role, {via: [212, 166, 212, y], head: 'open'}),
-          box(528, y, 516, 72, role),
-          label(528, y - 12, q, role, 24),
-          detail(528, y + 18, a, 'ink', 19),
+          arrow(203, 175, 338, y, {role, via: [272, 175, 260, y], head: 'none'}),
+          drawing(symbol, 351, y - 42, 84),
+          label(548, y, name, role, 34),
+          !complete && i === step ? underline(548 - name.length * 17, y + 18, name.length * 34, role) : [],
+          complete ? [] : text(682, y, example, {size: 26}),
         ];
       }),
       complete ? [
-        edge(808, 166, 888, 166, 'tool', {head: 'open'}),
-        box(1018, 166, 244, 148, 'tool'),
-        label(1018, 144, '证据验证', 'tool', 26),
-        detail(1018, 184, '运行记录 · 评测', 'ink', 20),
+        rect(312, 10, 365, 305, {mark: true, dash: true, radius: 18}),
+        label(494, 29, 'Agent Harness', 'agent', 27),
+        arrow(696, 169, 826, 169, {head: 'open'}),
+        detail(762, 138, '验证设计', 'ink', 24),
+        drawing('inspect', 854, 50, 96),
+        label(1054, 98, '运行记录', 'ink', 32),
+        drawing('count', 854, 191, 96),
+        label(1054, 239, '任务评测', 'ink', 32),
       ] : [],
     ];
-    const narrowYs = [96, 206, 316];
     const narrow = [
-      complete ? [
-        box(230, 194, 432, 368, 'ink', {mark: true, dash: true, radius: 10}),
-        label(230, 30, 'Agent Harness · 支持并约束模型自主行动', 'agent', 19),
-      ] : [],
-      ...shown.map(([q, a, role], i) => {
-        const y = narrowYs[i];
+      ...shown.map(([symbol, role, name, example], i) => {
+        const y = 64 + 107 * i;
         return [
-          box(230, y, 404, 94, role),
-          label(230, y - 15, q, role, 22),
-          detail(230, y + 18, a, 'ink', 18),
+          drawing(symbol, 15, y - 42, 76),
+          text(111, y - 23, name, {kind: 'title', size: 29, role}),
+          text(111, y + 18, example, {size: 20}),
         ];
       }),
       complete ? [
-        edge(230, 380, 230, 418, 'tool'),
-        box(230, 466, 404, 84, 'tool'),
-        label(230, 452, '证据验证', 'tool', 23),
-        detail(230, 484, '用运行记录与评测检验是否选得更好', 'ink', 18),
+        arrow(230, 339, 230, 396, {head: 'open'}),
+        detail(309, 369, '验证设计', 'ink', 22),
+        drawing('inspect', 34, 407, 65),
+        label(159, 441, '运行记录', 'ink', 25),
+        drawing('count', 256, 407, 65),
+        label(385, 441, '任务评测', 'ink', 25),
       ] : [],
     ];
-    const narrowHeight = complete ? 526 : 48 + shown.length * 110 + 12;
+    const diagram = (suffix, parts, size) => svg('three-questions-' + step + suffix, alt,
+      ['<g class="schema">', parts, '</g>'], size);
     return responsive(
-      svg('three-questions-' + step, alt, ['<g class="schema">', wide, '</g>'], {width: 1160, height: 310}),
-      svg('three-questions-' + step + '-small', alt, ['<g class="schema">', narrow, '</g>'], {width: 460, height: narrowHeight})
+      diagram('', wide, {width: 1168, height: complete ? 320 : 370}),
+      diagram('-small', narrow, {width: 460, height: complete ? 484 : 20 + shown.length * 107})
     );
   }
 

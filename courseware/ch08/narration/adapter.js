@@ -1,4 +1,4 @@
-// PPT 口播按页面与步骤写回 script.json，非 PPT 分镜口播按分镜 ID 写回 storyboard-scripts.json。
+// 8.2 按稳定段落标识写回节源。其余小节仍使用页面或分镜坐标。
 (() => {
   const {section, scenes, sections, pptCodes} = window.lesson;
   const ppt = {section, pages: scenes, codes: pptCodes};
@@ -151,8 +151,32 @@
       return wrap;
     },
     async enableEditing(article) {
+      // 在开放编辑前核对整节。旧页面或加载到不同版本的资源时，不回退到坐标写入。
+      const {instance, map} = window.ch08Edit || {};
+      const pptIds = new Set(scenes.filter(s => s.segment.startsWith('8.2 ')).map(s => s.id));
+      const paragraphs = [...article.querySelectorAll('p.narration')].filter(({dataset}) =>
+        pptIds.has(dataset.scene) || dataset.scene?.startsWith('8.2-'));
+      const matched = new Set();
+      const valid = instance && map && paragraphs.length > 0 && paragraphs.length === Object.keys(map).length
+        && paragraphs.every(p => {
+          const {scene, step, part} = p.dataset;
+          const [ref, version, text] = map[[scene, step, part].join('/')] || [];
+          if (!ref?.startsWith('8.2-') || !version || text !== p.textContent || matched.has(ref)) return false;
+          matched.add(ref);
+          Object.assign(p.dataset, {sourceRef: ref, version});
+          return true;
+        });
+      if (!valid) {
+        for (const p of paragraphs) p.dataset.frozen = 'true';
+        if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+          const warning = document.createElement('p');
+          warning.className = 'warning';
+          warning.textContent = '未能核对 8.2 的段落版本，本节只读。请检查本机服务并刷新。';
+          document.querySelector('aside h1').after(warning);
+        }
+      }
       const editor = await import('../../shared/script-editor.js');
-      await editor.enableScriptEditing(article, {commentsEnabled: false});
+      await editor.enableScriptEditing(article, {commentsEnabled: false, sourceInstance: instance});
     },
   };
 })();

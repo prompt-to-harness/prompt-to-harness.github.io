@@ -53,18 +53,16 @@
       window.harnessLoop.relation(card, scene, step, copyButton);
       return card;
     }
+    if (scene.layout === 'agent-loop') {
+      window.harnessLoop.walkthrough(card, scene, cue, copyButton);
+      return card;
+    }
     if (frame.diagram) {
       const image = el('img', 'story-diagram');
       image.src = frame.diagram;
       image.alt = frame.alt;
-      if (scene.layout === 'agent-loop') {
-        const diagram = el('div', 'loop-pan');
-        diagram.append(image);
-        card.append(diagram);
-      } else card.append(image);
-      if (scene.layout === 'agent-loop' && cue.prompt) {
-        window.harnessLoop.experiment(card, copyButton(frame.promptKey));
-      } else if (cue.prompt) card.append(copyButton(frame.promptKey));
+      card.append(image);
+      if (cue.prompt) card.append(copyButton(frame.promptKey));
       return card;
     }
     if (scene.layout === 'agent-intro') {
