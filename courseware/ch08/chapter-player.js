@@ -2,14 +2,34 @@
 (() => {
   const {scenes, sections, pptCodes} = window.lesson;
   const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
+  const oldCues = new Map();
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
+    scene.frames.forEach(({legacyCue}, step) => {
+      if (legacyCue) oldCues.set(legacyCue, {id: scene.id, step});
+    });
     scene.singleStop = scene.layout === 'title-only';
     scene.seconds = scene.singleStop ? 1 : scene.steps.length;
     scene.html = scene.singleStop ? '' : scene.cues.map((cue, step) =>
       window.storyboard.render(scene, cue, step, locator).outerHTML
     ).join('');
   }
+  // 旧备课链接仍定位到原口播，页码和目录只使用合并后的节标题页。
+  function resolveOldSlide() {
+    const url = new URL(location.href);
+    const id = url.hash.slice(1);
+    if (!id || scenes.some(scene => scene.id === id)) return;
+    // 只换锚点可能带着上一页的步数，越界时落在旧页的第一段。
+    const prefix = id + '-step-';
+    const target = oldCues.get(prefix + (Number(url.searchParams.get('step')) + 1)) || oldCues.get(prefix + 1);
+    if (!target) return;
+    url.hash = target.id;
+    url.searchParams.set('step', target.step);
+    history.replaceState(history.state, '', url);
+  }
+  resolveOldSlide();
+  window.addEventListener('hashchange', resolveOldSlide);
+
   // 预排阶段按停留点分配进度条宽度，试讲后再按时长调整。
   const sectionSegments = {};
   window.lesson.segments = [];

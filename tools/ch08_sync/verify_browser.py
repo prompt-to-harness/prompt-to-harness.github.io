@@ -417,6 +417,7 @@ def exercise(dest, url, ctx):
             expect(active).to_have_id(slide["id"])
             if title_only:
                 expect(active.locator("h2")).to_have_text(slide["title"])
+                expect(active.locator(".scene-kicker")).to_be_hidden()
                 expect(active.locator(".scene-content")).to_be_empty()
                 expect(active.locator(".lede")).to_be_empty()
                 expect(active.locator(".segment-bar")).to_be_hidden()
@@ -437,7 +438,17 @@ def exercise(dest, url, ctx):
         if i:
             b.keyboard.press("ArrowLeft")
             expect(b.locator(".scene:visible")).to_have_id(slides[i-1]["id"])
-        break
+        # 合并前的链接仍应命中这一页及对应的口播，不增加可翻到的页面。
+        for n, item in enumerate(slide["steps"]):
+            old_cue = item["frame"].get("legacyCue")
+            if not old_cue:
+                continue
+            old_id, old_step = old_cue.rsplit("-step-", 1)
+            b.goto(f"{base}index.html?mode=slides&step={int(old_step)-1}#{old_id}")
+            expect(b.locator(".scene:visible")).to_have_id(slide["id"])
+            check(b.locator(".script-link").get_attribute("href").endswith(
+                f"#{slide['id']}-step-{n+1}"
+            ), f"旧链接 {old_cue} 没有定位到合并后的口播")
     cli(dest, "check")
     verify()
 
