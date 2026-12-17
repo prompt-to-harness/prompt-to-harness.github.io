@@ -12,6 +12,9 @@ body.ch08[data-mode="slides"] .step-status { display: none; }
 body.ch08[data-mode="slides"] .scene h2 { top: 82px; font-size: 39px; width: 890px; }
 body.ch08[data-mode="slides"] .scene .lede { top: 162px; width: 880px; font-size: 23px; display: block; }
 body.ch08[data-mode="slides"] .scene-content { top: 254px; height: 407px; }
+body.ch08[data-mode] .scene.title-only :is(.lede, .scene-content, .segment-bar) { display: none; }
+body.ch08[data-mode="slides"] .title-only .scene-kicker { top: 270px; }
+body.ch08[data-mode="slides"] .title-only h2 { top: 324px; width: 1168px; font-size: 54px; }
 .story-frame { min-width: 0; line-height: 1.45; }
 .story-diagram { display: block; width: 100%; height: auto; }
 /* 8.1 与 8.2 同页共用标题，画面里的手绘标注随讲述推进。 */

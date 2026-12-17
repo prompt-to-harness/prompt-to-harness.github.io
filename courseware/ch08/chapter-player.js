@@ -2,6 +2,14 @@
 (() => {
   const {scenes, sections, pptCodes} = window.lesson;
   const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
+  // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
+  for (const scene of scenes) {
+    scene.singleStop = scene.layout === 'title-only';
+    scene.seconds = scene.singleStop ? 1 : scene.steps.length;
+    scene.html = scene.singleStop ? '' : scene.cues.map((cue, step) =>
+      window.storyboard.render(scene, cue, step, locator).outerHTML
+    ).join('');
+  }
   // 预排阶段按停留点分配进度条宽度，试讲后再按时长调整。
   const sectionSegments = {};
   window.lesson.segments = [];
@@ -10,17 +18,11 @@
     const topics = [];
     for (const scene of pages) {
       const previous = topics[topics.length - 1];
-      if (previous?.label === scene.topic) previous.seconds += scene.steps.length;
-      else topics.push({label: scene.topic, seconds: scene.steps.length});
+      if (previous?.label === scene.topic) previous.seconds += scene.seconds;
+      else topics.push({label: scene.topic, seconds: scene.seconds});
     }
     sectionSegments[label] = topics;
-    window.lesson.segments.push({label, seconds: pages.reduce((sum, page) => sum + page.steps.length, 0)});
-  }
-  for (const scene of scenes) {
-    scene.seconds = scene.steps.length;
-    scene.html = scene.cues.map((cue, step) =>
-      window.storyboard.render(scene, cue, step, locator).outerHTML
-    ).join('');
+    window.lesson.segments.push({label, seconds: pages.reduce((sum, page) => sum + page.seconds, 0)});
   }
   // 通过现有目录跳转，保留专注演示状态，并从目标页第一步开始。
   document.addEventListener('click', event => {
@@ -63,7 +65,7 @@
   let position;
 
   function updateProgress({current, step, mode}) {
-    if (mode !== 'slides') return;
+    if (mode !== 'slides' || scenes[current].singleStop) return;
     const scene = scenes[current];
     const bar = document.getElementById(scene.id).querySelector(':scope > .segment-bar');
     if (!bar) return;
@@ -115,7 +117,7 @@
     updateSectionButtons(scene, mode);
     const docLink = document.querySelector('.script-link');
     if (docLink) docLink.hash = scene.cues[step].id;
-    const page = locator.label(scene.id, mode === 'slides' ? step : undefined);
+    const page = locator.label(scene.id, mode === 'slides' && !scene.singleStop ? step : undefined);
     document.querySelector('#page-badge').textContent = page;
     document.querySelector('#position').textContent = `${page} · ${scene.title}`;
     if (mode === 'scroll') {
