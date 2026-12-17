@@ -1,6 +1,6 @@
 # 第 8 课 · Agent 版检索助手
 
-> 2026-12-16 · 整课教学设计与备课决策。具体案例、制作与交验情况见[当前进度](#teaching)。产品效果尚未验证，尚未试讲。
+> 2026-12-17 · 整课教学设计与备课决策。具体案例、制作与交验情况见[当前进度](#teaching)。产品效果尚未验证，尚未试讲。
 
 [四节内容](#sections) · [教学决策](#decisions) · [当前进度](#teaching) · [相关文档](#sources)
 
@@ -160,7 +160,7 @@
 | --- | --- | --- |
 | [8.1](ch08-01-narrative.md) | 分节稿与课件页面骨架已建好，入口见[课件播放](../../courseware/ch08/index.html?mode=slides#p01)、[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)、[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)与[素材清单](../../courseware/ch08/materials.html#section-8.1) | 同步部分 PPT 画面重画；等产品 P4 确定后接入完整网页运行与重跑/换题快照，并按录制顺序核对逐字稿与连续预演 |
 | [8.2](ch08-02-narrative.md) | 分节稿、核心图示与终端入口已建好，入口见[关系图](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)、[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)、[终端演示](ch08-02-narrative.md#terminal-proposal)与[收束图](../../courseware/ch08/index.html?mode=slides&step=0#p07b)。最小实验仍在调整题目与补跑，详情见[实验候选记录](../agents/lesson-8-experiments.md#experiments) | 待实验题目与多步回放由讲师定稿后，按录制顺序在讲师机试走终端切换 |
-| [8.3](ch08-03-narrative.md) | 8.3 的不可变原则与分镜弹性区已在 Discussion 定下；四项专题调研与初版（R4·V0）本地实验材料核对已全部完成，见[调研索引](../research/README.md)。[分节稿](ch08-03-narrative.md)仍为早期推演稿，暂未写入新版分镜 | 遵循 Discussion 硬底线并在弹性区内按实排节奏优化，重写 8.3 分节稿与 8 列围栏分镜表，再推进课件与脱敏素材接入 |
+| [8.3](ch08-03-narrative.md) | 8.3 的不可变原则与分镜弹性区已在 Discussion 定下；四项专题调研已完成，见[调研索引](../research/README.md)。**2026-12-17 结论**：当前冻结的 `R4 · SPEC 04 · V0` 不符合 8.3 教学交付与社区 V0 最佳实践标准，详见[8.3 V0 教学交付需求与交接](../agents/lesson-8-v0-requirements.md)。[分节稿](ch08-03-narrative.md)仍为早期推演稿，暂未写入新版分镜 | 按[8.3 V0 交接需求](../agents/lesson-8-v0-requirements.md)完成新 V0 最小改造并冻结后，再跑 8.3 上对照实验、更新 8.3 节源与分镜表 |
 | [8.4](ch08-04-narrative.md) | 整课规划已在 Discussion 明确（聚焦答案分与决策质量分离、遮住结局剖析、观察→假设→验证、收束衔接第 9 课）。[分节稿](ch08-04-narrative.md)保留假设案例，暂未做分镜 | 待产品跑过 P5–P6 后，根据整批基线和真实轨迹选题，判断哪些结论需独立对照验证，再更新分节稿与分镜 |
 
 **学员跟做试跑**　从需求和数据出发完成方案审查、工具、循环与网页验收，再用现成评测入口分析一条决策。试跑时将全量评测和多轮改进列为选做。标准产品通过终验后，由备课方[试跑 S0–S5](../agents/lesson-8-agent-build.md#student-run)，再根据结果确定跟做范围与起点。
@@ -170,6 +170,6 @@
 ## 七、相关文档入口
 
 - <a id="prep-workflow"></a>**课程与维护**　[平台大纲](../course-outline.md#ch08) · [内部大纲](course-outline-internal.md#ch08) · [Discussion 维护原则](README.md#discussion) · [文档职责](../agents/sources-of-truth.md#lesson-8) · [8.3 四幕专项调研与材料核对](../research/README.md) · [备课调研：从最小 Harness 到用 AI Coding 开发 Agent](../research/notes/第8课如何讲清Agent与Harness/从最小Harness到AI协作开发Agent的备课对话.md)
-- **产品开发 P**　[产品规程与当前状态](../agents/lesson-8-agent-build.md#handoff) · [设计取舍](../agents/lesson-8-agent-build.md#tradeoffs)
+- **产品开发 P**　[产品规程与当前状态](../agents/lesson-8-agent-build.md#handoff) · [设计取舍](../agents/lesson-8-agent-build.md#tradeoffs) · [8.3 V0 教学交付需求与交接](../agents/lesson-8-v0-requirements.md)
 - **知识实验 E**　[实验指南和候选记录](../agents/lesson-8-experiments.md#experiments) · [工具粒度对照](../agents/lesson-8-experiments.md#tool-granularity) · <a id="context-validation"></a>[反馈信息对照](../agents/lesson-8-experiments.md#context-validation)
 - **教学材料 T**　[取材清单与两版对照](../agents/lesson-8-teaching.md) · [实际课件](../../courseware/ch08/index.html?mode=slides#p01) · [逐字稿](../../courseware/ch08/speaker.html) · [素材清单](../../courseware/ch08/materials.html)
