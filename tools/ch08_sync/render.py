@@ -1,4 +1,4 @@
-"""由 8.2 节源构建课件。混合文件只取未迁移小节和播放器模板。"""
+"""第 8 课统一生成。每份节源只负责本节，整章组装时核对跨节引用。"""
 
 import json
 import re
@@ -8,15 +8,29 @@ from pathlib import Path
 from . import evidence
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = "section-8.2.json"
 CH = Path("courseware/ch08")
-MD = Path("docs/outline/ch08-02-narrative.md")
-BOARD = "storyboard-8-2.js"
+SECTIONS = ("8.1", "8.2", "8.3", "8.4")
+SOURCES = {s: f"section-{s}.json" for s in SECTIONS}
+OUTLINES = {s: f"ch08-0{s[-1]}-narrative.md" for s in SECTIONS}
+BOARDS = {s: "storyboard-" + s.replace(".", "-") + ".js" for s in ("8.1", "8.2")}
+SOURCE_PREFIX = """// 原问见 queries.json。网页地址只按分镜里的内容源编号登记，PPT、逐字稿与素材清单共用。
+// previewLabel 标明当前只能预演。正式现场页交付后再移除，并核对分镜所需的记录。
+const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.location?.hostname)
+  || window.location?.protocol === "file:";
+// 登记表保持标准 JSON，本机课件服务按分镜编号读取同一份产品地址。
+window.lessonSources = """
+SOURCE_SUFFIX = """;
+if (!localLessonPreview) {
+  for (const source of Object.values(window.lessonSources)) {
+    if (source.localOnly) source.url = null;
+  }
+}
+"""
 ARTIFACTS = (
     "lesson.js",
     "script.json",
     "storyboard-scripts.json",
-    BOARD,
+    *BOARDS.values(),
     "lesson-sources.js",
     "harness-loop.js",
 )
@@ -51,13 +65,6 @@ def fmt(x):
     return json.dumps(x, indent=2, ensure_ascii=False)
 
 
-def split_js(text, marker):
-    before, sep, rest = text.partition(marker)
-    ensure(sep, marker)
-    data, n = json.JSONDecoder(object_pairs_hook=unique).raw_decode(rest)
-    return before + sep, data, rest[n:]
-
-
 def table_row(cols):
     ensure(
         all("\n" not in item and "|" not in item for item in cols),
@@ -83,8 +90,38 @@ def keyed(items, label):
     return {i["id"]: i for i in items}
 
 
-def lines_of(node):
-    out = [p["text"] for p in keyed(node["paragraphs"], node["id"] + " 口播").values()]
+def voice_text(text, queries):
+    """引用完整原问，或只引用去掉句末问号的题干。"""
+
+    def expand(match):
+        kind, key = match.groups()
+        ensure(key in queries, "口播原问未登记 " + key)
+        raw = queries[key]["text"]
+        return raw.rstrip("？?") if kind == "queryStem" else raw
+
+    result = re.sub(r"\{\{(query|queryStem):([^{}]+)\}\}", expand, text)
+    ensure("{{query" not in result, "口播原问引用格式有误")
+    return result
+
+
+def voice_source(text, queries):
+    """编辑器展示实际文字。保留逐字引用，讲师主动改述的部分按普通口播保存。"""
+    original = text
+    ensure("{{query" not in text, "原问引用由整节编辑维护")
+    for key, q in queries.items():
+        raw = q["text"]
+        if raw.endswith(("？", "?")):
+            text = text.replace(raw, "{{query:" + key + "}}")
+            if raw[:-1]:
+                text = text.replace(raw[:-1] + "。", "{{queryStem:" + key + "}}。")
+    ensure(voice_text(text, queries) == original, "原问引用还原不一致")
+    return text
+
+
+def lines_of(node, queries):
+    out = [
+        voice_text(p["text"], queries) for p in keyed(node["paragraphs"], node["id"] + " 口播").values()
+    ]
     ensure(all(s.strip() and "\n\n" not in s for s in out), f"{node['id']} 段落为空或含分段符")
     return out
 
@@ -109,67 +146,99 @@ def voice_map(doc):
     return result
 
 
-def chapter_shell(ch, doc):
-    # 不从上次导入的快照回灌其他节。播放器既有顺序和未迁移的手写内容随工作区读取。
-    lesson = split_js(read(ch / "lesson.js"), "window.lesson = ")[1]
-    scripts = load(ch / "script.json")
-    voices = load(ch / "storyboard-scripts.json")
-    first, sources, last = split_js(read(ch / "lesson-sources.js"), "window.lessonSources = ")
-    harness = read(ch / "harness-loop.js")
-    a = harness.index("  const read = {")
-    b = harness.index("  function experiment(", a)
-    pages = {s["slide"]["id"] for s in stories(doc) if s["kind"] == "ppt"}
-    ensure(
-        pages == {p["id"] for p in lesson["scenes"] if p["segment"].startswith("8.2 ")},
-        "8.2 PPT 页面清单与节源不同，请先核对结构",
-    )
-    ensure(set(scripts) == {p["id"] for p in lesson["scenes"]}, "PPT 口播清单与页面不符")
-    shell = {
-        "lesson": {k: v for k, v in lesson.items() if k not in ("scenes", "queries")},
-        "before": [],
-        "after": [],
-        "otherScripts": {},
-        "otherVoice": {},
-        "sourcePrefix": first,
-        "sourceSuffix": last,
-        "sourcesBefore": {},
-        "sourcesAfter": {},
-        "readingTemplate": harness[:a] + "@@DATA@@" + harness[b:],
+def render_slide(doc, group, story, ch, queries):
+    p = story["slide"]
+    sid = story["id"]
+    topic = group["label"]
+    if doc["section"] in BOARDS:
+        topic = topic.split(" · ", 1)[-1]
+    scene = {
+        "id": p["id"],
+        "segment": doc["playerSection"],
+        "topic": topic,
+        "title": p["title"] if "title" in p else story["theme"],
+        "lead": p["lead"],
     }
-    side = "before"
-    for page in lesson["scenes"]:
-        if page["id"] in pages:
-            side = "after"
-        else:
-            shell[side].append(page)
-            shell["otherScripts"][page["id"]] = scripts[page["id"]]
-    shell["otherVoice"] = {k: v for k, v in voices.items() if not k.startswith("8.2-")}
-    source_side = "sourcesBefore"
-    for k, v in sources.items():
-        if k.startswith("8.2-"):
-            source_side = "sourcesAfter"
-        else:
-            shell[source_side][k] = v
-    return shell
+    ensure(scene["title"].strip() and isinstance(p["lead"], str), sid + " 缺少页标题或引导语")
+    for k in ("layout", "view"):
+        if k in p:
+            scene[k] = p[k]
+    scene["steps"] = [st["place"] for st in p["steps"]]
+    scene["frames"] = []
+    speech = []
+    for st in p["steps"]:
+        frame = dict(st["frame"])
+        if doc.get("cases"):
+            ensure("promptKey" not in frame, sid + " 请从案例派生题号")
+            frame = {
+                ("promptKey" if k == "case" else k): (doc["cases"][v] if k == "case" else v)
+                for k, v in frame.items()
+            }
+        ensure("case" not in frame, sid + " 未登记题目别名")
+        if "promptKey" in frame:
+            ensure(frame["promptKey"] in queries, sid + " 原问未登记")
+        if "diagram" in frame:
+            ensure((ch / frame["diagram"]).is_file(), sid + " 图示不存在")
+        scene["frames"].append(frame)
+        ensure(
+            st["action"].strip() and "\n" not in st["action"] and st["place"].strip(),
+            sid + " 缺操作或定位",
+        )
+        speech.append("\n\n".join(["【操作提示｜" + st["action"] + "】", *lines_of(st, queries)]))
+    for k in ("skipTo", "closing", "refs"):
+        if k in p:
+            scene[k] = p[k]
+    scene["script"] = speech
+    return scene
 
 
-def project(doc, bundle=ROOT):
-    """一次生成六个课件文件与分节稿候选。这里不写文件。"""
-    ensure(doc["schema"] == 1 and doc["section"] == "8.2", "节源格式错误，仅支持 8.2")
-    ch = bundle / CH
-    shell = chapter_shell(ch, doc)
-    legacy = runpy.run_path(str(ch / TOOL))
-    queries = load(ch / "queries.json")
-    cases = doc["cases"]
-    terms = doc["terminals"]
+def render_web(story, queries, sources, used):
+    sid = story["id"]
+    links = story["links"]
+    primary = links[0]["promptKey"]
+    refs = []
+    for link in links:
+        source = link["source"]
+        ensure(source in sources, sid + " 网页素材未登记 " + source)
+        used.add(source)
+        prompt = link.get("promptKey", primary)
+        ensure(prompt in queries, sid + " 网页原问未登记 " + prompt)
+        label = link["label"].replace("{{promptKey}}", prompt)
+        ensure(
+            label.strip() and all(key == prompt for key in re.findall(r"\bQ\d+\b", label)),
+            sid + " 网页原问与标注不同",
+        )
+        refs.append(f"`{source}`（{label}）")
+    ensure(story["action"].strip(), sid + " 缺操作")
+    return "<br>".join(refs), dict(
+        promptKey=primary, action=story["action"], paragraphs=lines_of(story, queries)
+    )
+
+
+def render_section(section, doc, ch, queries, parser):
+    ensure(
+        doc["schema"] == 1
+        and doc["section"] == section
+        and doc["playerSection"].startswith(section + " "),
+        "节源格式或节号错误 " + section,
+    )
+    voice_map(doc)
+    ids = {s["id"] for s in stories(doc)}
+    ensure(all(sid.startswith(section + "-") for sid in ids), "分镜标识超出 " + section)
+    drafts = doc.get("drafts", [])
+    ensure(isinstance(drafts, list), "草稿须为列表")
+    if drafts:
+        ensure(
+            isinstance(drafts, list) and all(isinstance(item, dict) and "id" in item for item in drafts),
+            "草稿须有标识",
+        )
+        ensure(not ids.intersection(keyed(drafts, "草稿")), "草稿与已用分镜 ID 重复")
+    cases = doc.get("cases", {})
+    terms = doc.get("terminals", {})
+    sources = doc.get("sources", {})
     ensure(all(q in queries for q in cases.values()), "原问未登记")
     ensure(all(re.fullmatch(r"8\.2-terminal-\d+", k) for k in terms), "终端标识超出 8.2")
     ensure(len(set(cases.values())) == len(cases), "不同实验题号意外重合")
-    for name in ("index.html", "speaker.html", "materials.html"):
-        html = read(ch / name)
-        ensure(html.count('src="' + BOARD + '"') == 1, f"{name} 分镜脚本缺失或重复")
-    voice_map(doc)
-    ensure(all(re.fullmatch(r"8\.2-\d+", s["id"]) for s in stories(doc)), "分镜标识超出 8.2")
     titles = {s["id"] + "/" + sh["id"]: sh["title"] for s in stories(doc) for sh in s.get("shots", [])}
 
     def expand(txt):
@@ -191,53 +260,28 @@ def project(doc, bundle=ROOT):
         for story in g["stories"]:
             sid = story["id"]
             kind = story["kind"]
-            ensure("promptKey" not in story and "case" not in story, sid + " 请从画面或终端引用题号")
+            ensure("promptKey" not in story and "case" not in story, sid + " 请从画面或素材引用题号")
+            if kind == "ppt":
+                scene = render_slide(doc, g, story, ch, queries)
+                slides.append(scene)
+                used.update(f["source"] for f in scene["frames"] if "source" in f)
+                if section not in BOARDS:
+                    ensure(sid == section + "-" + scene["id"], sid + " 与页面 ID 不匹配")
+                    continue
+            ensure(section in BOARDS, sid + " 未设置分镜表，请先保存在 drafts 中")
             points = expand(story["points"])
             status = story["status"]
             ensure(story["theme"].strip(), sid + " 缺标题")
             if kind == "ppt":
-                p = story["slide"]
                 code = story["pptCode"]
                 ensure(code not in codes, sid + " PPT 编号重复")
                 codes.add(code)
-                src = f"`{code}`（`{p['id']}`）"
-                status = status.replace("{{steps}}", str(len(p["steps"])))
-                scene = {
-                    "id": p["id"],
-                    "segment": doc["playerSection"],
-                    "topic": g["label"].split(" · ", 1)[1],
-                    "title": p.get("title", story["theme"]),
-                    "lead": p["lead"],
-                    "layout": p["layout"],
-                }
-                if "view" in p:
-                    scene["view"] = p["view"]
-                scene["steps"] = [st["place"] for st in p["steps"]]
-                scene["frames"] = []
-                speech = []
-                for st in p["steps"]:
-                    frame = dict(st["frame"])
-                    ensure("promptKey" not in frame, sid + " 请从案例派生题号")
-                    if "case" in frame:
-                        frame = {
-                            ("promptKey" if k == "case" else k): (cases[v] if k == "case" else v)
-                            for k, v in frame.items()
-                        }
-                    if "diagram" in frame:
-                        ensure((ch / frame["diagram"]).is_file(), sid + " 图示不存在")
-                    scene["frames"].append(frame)
-                    ensure(
-                        st["action"].strip() and "\n" not in st["action"] and st["place"].strip(),
-                        sid + " 缺操作或定位",
-                    )
-                    speech.append("\n\n".join(["【操作提示｜" + st["action"] + "】", *lines_of(st)]))
-                scene["closing"] = p["closing"]
-                if "refs" in p:
-                    scene["refs"] = p["refs"]
-                scene["script"] = speech
-                slides.append(scene)
+                src = f"`{code}`（`{scene['id']}`）"
+                status = status.replace("{{steps}}", str(len(scene["steps"])))
+            elif kind == "web":
+                src, voices[sid] = render_web(story, queries, sources, used)
             else:
-                ensure(kind == "terminal", f"{sid} 不在本次样本范围")
+                ensure(kind == "terminal", sid + " 无效画面类型")
                 refs = []
                 prompts = set()
                 for link in story["links"]:
@@ -305,14 +349,14 @@ def project(doc, bundle=ROOT):
                         voice["shots"].append(
                             {
                                 "title": sh["title"],
-                                "cue": legacy["clean_md"](sh["cue"]),
+                                "cue": parser["clean_md"](sh["cue"]),
                                 "frame": evidence.render(sh["frame"], ch),
                                 "start": len(voice["paragraphs"]),
                             }
                         )
-                        voice["paragraphs"].extend(lines_of(sh))
+                        voice["paragraphs"].extend(lines_of(sh, queries))
                 else:
-                    voice["paragraphs"] = lines_of(story)
+                    voice["paragraphs"] = lines_of(story, queries)
                 voices[sid] = voice
 
                 def js_quote(txt):
@@ -327,7 +371,7 @@ def project(doc, bundle=ROOT):
                         f"`{sid}`",
                         g["label"],
                         story["theme"],
-                        "`PPT`" if kind == "ppt" else "`终端`",
+                        "`PPT`" if kind == "ppt" else "`网页`" if kind == "web" else "`终端`",
                         src,
                         points,
                         story["supplement"],
@@ -335,10 +379,34 @@ def project(doc, bundle=ROOT):
                     ]
                 )
             )
-    ensure(used == set(terms), "有终端未被使用")
+    registered = {
+        **sources,
+        **{k: {n: v for n, v in term.items() if n != "case"} for k, term in terms.items()},
+    }
+    ensure(
+        used == set(registered), section + " 素材登记与引用不一致 " + str(sorted(used ^ set(registered)))
+    )
+    for k, item in registered.items():
+        ensure(item["title"].strip() and item["need"].strip(), k + " 缺少标题或素材说明")
+        if k in sources:
+            url = item["url"]
+            ensure(
+                url is None
+                or (
+                    isinstance(url, str)
+                    and url.strip()
+                    and re.match(r"^(?:https?://|[./a-zA-Z0-9_-]+/)", url)
+                ),
+                k + " 素材地址无效",
+            )
     overview = "\n".join([COLUMNS, table_row(["---"] * 8), *all_rows])
     detail = "\n".join([DETAIL, table_row(["---"] * 4), *detail])
     text = expand("\n".join(doc["teachingMarkdown"])) + "\n"
+    ensure(
+        text.count("{{overview}}") == int(section in BOARDS)
+        and text.count("{{detail}}") == int(bool(counts)),
+        section + " 分节稿表格占位不符",
+    )
     for marker, val in {
         "overview": overview,
         "detail": detail,
@@ -348,73 +416,115 @@ def project(doc, bundle=ROOT):
     }.items():
         text = text.replace("{{" + marker + "}}", val)
     ensure(
-        "{{" not in text and len(text.splitlines()) <= 300 and text.count(DETAIL) == 1,
-        "分节预览缺项、超长或有未解析字段",
+        "{{" not in text and text.strip() and len(text.splitlines()) <= 300,
+        section + " 分节预览缺项、超长或有未解析字段",
     )
-    # 复用旧表格解析和证据校验，分节稿也由同一次构建产生。
-    rows = legacy["parse_table"](text, "8.2")
-    ensure(len(rows) == len(all_rows), "分镜行数变化")
-    ensure(all(row["id"] == s["id"] for row, s in zip(rows, stories(doc))), "分镜顺序与节源不符")
-    legacy["verify_backups"](rows, queries)
-    for row in rows:
-        if row["screenType"] == "terminal":
-            v = voices[row["id"]]
-            for k in ("promptKey", "action", "paragraphs", "shots"):
-                if k in v:
-                    row[k] = v[k]
-    ensure([r["pptId"] for r in rows if "pptId" in r] == [p["id"] for p in slides], "PPT 顺序不同")
-    ppts = [*shell["before"], *slides, *shell["after"]]
+    # 解析本轮生成的 Markdown，确保读者看到的分镜可无损供播放器使用。
+    rows = []
+    if section in BOARDS:
+        rows = parser["parse_table"](text, section)
+        ensure([r["id"] for r in rows] == [s["id"] for s in stories(doc)], "分镜顺序与节源不符")
+        ensure([r["pptId"] for r in rows if "pptId" in r] == [p["id"] for p in slides], "PPT 顺序不同")
+        for row in rows:
+            if row["screenType"] != "ppt":
+                v = voices[row["id"]]
+                for k in ("promptKey", "action", "paragraphs", "shots"):
+                    if k in v:
+                        row[k] = v[k]
+        if section == "8.2":
+            parser["verify_backups"](rows, queries)
+    else:
+        ensure("storyboard:start" not in text, section + " 尚未启用分镜表")
+    return text, rows, slides, registered, voices, read_rows
+
+
+def check_chapter(ppts, boards):
     all_pages = keyed(ppts, "整课页面")
     for p in ppts:
         ensure("skipTo" not in p or p["skipTo"] in all_pages, p["id"] + " 页跳转失效")
     linked = {
-        r["sources"][0]["backup"]["url"]: r["promptKey"] for r in rows if r["screenType"] == "terminal"
+        r["sources"][0]["backup"]["url"]: r["promptKey"]
+        for r in boards["8.2"]
+        if r["screenType"] == "terminal"
     }
     ref = linked["terminal-output/e2.txt"]
     ensure(
         all(linked["terminal-output/e" + str(i) + ".txt"] == ref for i in (3, 4, 5)), "E2–E5 题号不一致"
     )
-    prompts = [f.get("promptKey") for s in slides if s["layout"] == "agent-loop" for f in s["frames"]]
+    prompts = [f.get("promptKey") for s in ppts if s.get("layout") == "agent-loop" for f in s["frames"]]
     ensure(set(prompts) == {ref}, "PPT 和终端题号不一致")
-    opener = [
-        f["promptKey"]
-        for s in shell["before"]
-        if s["id"] == "p01"
-        for f in s["frames"]
-        if "promptKey" in f
-    ]
+    opener = [f["promptKey"] for f in all_pages["p01"]["frames"] if "promptKey" in f]
     recap = [
-        f["promptKey"]
-        for s in slides
-        if s.get("view") == "recap"
-        for f in s["frames"]
-        if "promptKey" in f
+        f["promptKey"] for s in ppts if s.get("view") == "recap" for f in s["frames"] if "promptKey" in f
     ]
-    ensure(len(opener) == 1 and recap == opener, "收尾与 8.1 开场原问不一致")
-    script = {s["id"]: s["script"] for s in ppts}
-    ensure(all(script[k] == v for k, v in shell["otherScripts"].items()), "其他节的旧口播和页面不一致")
-    header = f"// 由 tools/ch08-edit.py 从 courseware/ch08/{SOURCE} 自动生成，不要手改。\n"
-    board = (
-        header
-        + 'window.ch08Storyboard = window.ch08Storyboard || {};\nwindow.ch08Storyboard["8.2"] = '
-        + fmt(rows)
-        + ";\n"
-    )
-    registered = {k: {n: val for n, val in term.items() if n != "case"} for k, term in terms.items()}
-    sources = {**shell["sourcesBefore"], **registered, **shell["sourcesAfter"]}
+    entry = [f.get("webStory") for f in all_pages["p01"]["frames"] if "webStory" in f]
+    ensure(entry == ["8.1-2"], "开场网页分镜引用有误")
+    product = [r["promptKey"] for r in boards["8.1"] if r["id"] in entry]
+    ensure(len(opener) == 1 and recap == opener == product, "收尾与 8.1 开场原问不一致")
+
+
+def reading_script(ch, read_rows):
+    # 手绘图和交互归播放器。仅替换其中的停点说明与代码，保留全部手写部分。
+    harness = read(ch / "harness-loop.js")
+    a = harness.index("  const read = {")
+    b = harness.index("  function experiment(", a)
     code = loop(ch)
     ensure("`" not in code and "$" + "{" not in code, "源码需要转义")
     reading = (
         "  const read = {\n" + "\n".join(read_rows) + "\n  };\n  const loopCode = `" + code + "`;\n"
     )
+    return harness[:a] + reading + harness[b:]
+
+
+def project(docs, bundle=ROOT, *, queries=None):
+    """从四份节源、原问和实跑证据生成整章候选，不写文件。"""
+    ensure(set(docs) == set(SECTIONS), "全课需要四份节源")
+    ch = bundle / CH
+    parser = runpy.run_path(str(ch / TOOL))
+    if queries is None:
+        queries = load(ch / "queries.json")
+    ensure(
+        isinstance(queries, dict)
+        and queries
+        and all(
+            re.fullmatch(r"[A-Za-z0-9_.-]+", k)
+            and isinstance(q, dict)
+            and all(isinstance(q.get(f), str) and q[f].strip() for f in ("title", "text"))
+            for k, q in queries.items()
+        ),
+        "原问标题或正文缺失",
+    )
+    for name in ("index.html", "speaker.html", "materials.html"):
+        html = read(ch / name)
+        for board in BOARDS.values():
+            ensure(html.count('src="' + board + '"') == 1, f"{name} 分镜脚本缺失或重复")
+    files, boards, sources, voices = {}, {}, {}, {}
+    ppts, reading = [], []
+    for section in SECTIONS:
+        text, rows, slides, items, lines, blocks = render_section(
+            section, docs[section], ch, queries, parser
+        )
+        files[OUTLINES[section]] = text
+        if section in BOARDS:
+            boards[section] = rows
+            files[BOARDS[section]] = (
+                f"// 由 tools/ch08-edit.py 从 courseware/ch08/{SOURCES[section]} 自动生成，不要手改。\n"
+                "window.ch08Storyboard = window.ch08Storyboard || {};\n"
+                f'window.ch08Storyboard["{section}"] = ' + fmt(rows) + ";\n"
+            )
+        ensure(not sources.keys() & items.keys(), section + " 有跨节重复登记的素材")
+        ppts.extend(slides)
+        sources.update(items)
+        voices.update(lines)
+        reading.extend(blocks)
+    check_chapter(ppts, boards)
+    title = "第 8 课 · Agent 版检索助手"
+    lesson = dict(title=title, chapter=title, section="8", scenes=ppts, queries=queries)
     return {
-        "lesson.js": "window.lesson = "
-        + fmt({**shell["lesson"], "scenes": ppts, "queries": queries})
-        + ";\n",
-        "script.json": fmt(script) + "\n",
-        "storyboard-scripts.json": fmt({**shell["otherVoice"], **voices}) + "\n",
-        BOARD: board,
-        "lesson-sources.js": shell["sourcePrefix"] + fmt(sources) + shell["sourceSuffix"],
-        "harness-loop.js": shell["readingTemplate"].replace("@@DATA@@", reading),
-        "outline-preview.md": text,
+        **files,
+        "lesson.js": "window.lesson = " + fmt(lesson) + ";\n",
+        "script.json": fmt({p["id"]: p["script"] for p in ppts}) + "\n",
+        "storyboard-scripts.json": fmt(voices) + "\n",
+        "lesson-sources.js": SOURCE_PREFIX + fmt(sources) + SOURCE_SUFFIX,
+        "harness-loop.js": reading_script(ch, reading),
     }

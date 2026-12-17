@@ -1,4 +1,4 @@
-// 由 courseware/ch08/tools/sync-storyboard.py 从 docs/outline/ch08-01-narrative.md 自动生成，不要手改。
+// 由 tools/ch08-edit.py 从 courseware/ch08/section-8.1.json 自动生成，不要手改。
 window.ch08Storyboard = window.ch08Storyboard || {};
 window.ch08Storyboard["8.1"] = [
   {

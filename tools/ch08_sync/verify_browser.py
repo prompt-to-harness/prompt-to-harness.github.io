@@ -34,7 +34,7 @@ def copy_inputs(dest):
         "tools/ch08-edit.py",
         "tools/serve-courseware.py",
         "courseware/tools/rebuild-lesson.py",
-        "docs/outline/ch08-0[12]-narrative.md",
+        "docs/outline/ch08-0[1-4]-narrative.md",
     ):
         for path in ROOT.glob(pattern):
             target = dest / path.relative_to(ROOT)
@@ -110,13 +110,13 @@ def saved(node, text):
     expect(node).to_have_text(text)
 
 
-def check_order(speaker, materials, shots, revision):
+def check_order(speaker, materials, shots, revision, shown):
     expect(speaker.locator('p.narration[data-source-ref^="8.2-3/"]').first).to_have_attribute(
         "contenteditable", "plaintext-only"
     )
-    check(speaker.evaluate("window.ch08Edit.revision") == revision, "段落映射与小节版本不符")
+    check(speaker.evaluate("window.ch08Edit.revision") == revision, "段落映射与整章版本不符")
     for page in (speaker, materials):
-        for name in ("lesson.js", "storyboard-8-2.js"):
+        for name in ("lesson.js", "storyboard-8-1.js", "storyboard-8-2.js"):
             expect(page.locator(f'script[src^="{name}"]')).to_have_attribute(
                 "src", f"{name}?rev={revision}"
             )
@@ -127,43 +127,87 @@ def check_order(speaker, materials, shots, revision):
         segment, card = segments.nth(i), materials.locator(f"#shot-{i + 1}")
         expect(segment.locator(".object-cue-shot")).to_contain_text(shot["title"])
         expect(card.locator("h2")).to_contain_text(shot["title"])
-        voices = [p["text"] for p in shot["paragraphs"]]
+        voices = [shown(p["text"]) for p in shot["paragraphs"]]
         expect(segment.locator(".narration")).to_have_text(voices)
         expect(card.locator(".instruction:last-child p")).to_have_text(voices)
         ids = segment.locator(".narration").evaluate_all("nodes => nodes.map(n => n.dataset.sourceRef)")
-        check(ids == [f"8.2-3/{shot['id']}/{p['id']}" for p in shot["paragraphs"]], "调序后段落标识错位")
+        check(
+            ids == [f"8.2-3/{shot['id']}/{p['id']}" for p in shot["paragraphs"]],
+            "调序后段落标识错位",
+        )
 
 
 def exercise(dest, url, ctx):
     ch = dest / "courseware/ch08"
-    source = ch / "section-8.2.json"
-    expected = json.loads(source.read_text(encoding="utf-8"))
-    refs = dict(fields(expected))
-    rows = {s["id"]: s for g in expected["groups"] for s in g["stories"]}
+    sources = {f"8.{n}": ch / f"section-8.{n}.json" for n in range(1, 5)}
+    previous = {section: p.read_bytes() for section, p in sources.items()}
+    expected = {section: json.loads(data) for section, data in previous.items()}
+    refs = {ref: item for doc in expected.values() for ref, item in fields(doc)}
+    rows = {s["id"]: s for doc in expected.values() for g in doc["groups"] for s in g["stories"]}
     page_data = rows["8.2-2"]["slide"]
     shots = rows["8.2-3"]["shots"]
     first_ref, second_ref = (f"8.2-3/{s['id']}/{s['paragraphs'][0]['id']}" for s in shots[:2])
     step = page_data["steps"][0]
     speech_ref = f"8.2-2/{step['id']}/{step['paragraphs'][0]['id']}"
     outlines = {p: p.read_bytes() for p in (dest / "docs/outline").glob("*.md")}
-    check(len(outlines) == 2, "缺少 8.1 或 8.2 分节稿")
+    check(len(outlines) == 4, "缺少第 8 课分节稿")
     errors, held = [], []
     hold = False
+
+    queries = json.loads((ch / "queries.json").read_text())
+
+    def shown(text):
+        for key, query in queries.items():
+            text = text.replace("{{query:" + key + "}}", query["text"]).replace(
+                "{{queryStem:" + key + "}}", query["text"].rstrip("？?")
+            )
+        return text
 
     def line(page, ref=first_ref):
         return page.locator(f'p.narration[data-source-ref="{ref}"]')
 
-    def verify(*changes):
+    def verify(*changes, reordered=False):
+        touched = {"8.2"} if reordered else set()
         for ref, text in changes:
             owner, key = refs[ref]
             owner[key] = text
-        check(json.loads(source.read_text(encoding="utf-8")) == expected, "节源丢失更新或修改了无关字段")
+            touched.add(ref.split("-")[0])
+        for section, path in sources.items():
+            raw = path.read_bytes()
+            check(json.loads(raw) == expected[section], f"{section} 丢失更新或修改了无关字段")
+            check(section in touched or raw == previous[section], f"意外改写了 {section} 的节源")
+            previous[section] = raw
         check(all(p.read_bytes() == old for p, old in outlines.items()), "编辑意外改写了分节稿")
+
+    def verify_speaker(page, editable=True):
+        # 每次按源中现有顺序推导标识，重排后不能复用旧位置。
+        voices = [
+            [ref, shown(obj[key])]
+            for doc in expected.values()
+            for ref, (obj, key) in fields(doc)
+            if key == "text"
+        ]
+        nodes = page.locator("article p.narration")
+        if editable:
+            expect(line(page)).to_have_attribute("contenteditable", "plaintext-only")
+            actual = nodes.evaluate_all(
+                "nodes => nodes.map(p => [p.isContentEditable && p.dataset.version && p.dataset.sourceRef, p.textContent])"
+            )
+            check(actual == voices, "逐字稿与四节的标识、顺序、可编辑状态或口播不一致")
+        else:
+            check(nodes.all_text_contents() == [text for _, text in voices], "只读逐字稿缺失或错序")
+            check(
+                not nodes.evaluate_all("nodes => nodes.some(p => p.isContentEditable)"),
+                "意外开放编辑",
+            )
 
     def read(ref):
         data = cli(dest, "read", ref)
         owner, key = refs[ref]
-        check(data["ref"] == ref and data["old"] == owner[key] and data["version"], "CLI 原文或版本不符")
+        check(
+            data["ref"] == ref and data["old"] == shown(owner[key]) and data["version"],
+            "CLI 原文或版本不符",
+        )
         return data
 
     def change(ref, text):
@@ -173,6 +217,8 @@ def exercise(dest, url, ctx):
     def route_request(route):
         request = route.request
         target = urlsplit(request.url)
+        if request.url.startswith(dest.resolve().as_uri() + "/"):
+            return route.continue_()
         if target.netloc != urlsplit(url).netloc or (
             request.method == "POST" and target.path != "/__script/edit"
         ):
@@ -187,10 +233,23 @@ def exercise(dest, url, ctx):
     ctx.on("page", lambda page: page.on("pageerror", lambda exc: errors.append(str(exc))))
     ctx.set_default_timeout(7000)
     base = url + "/courseware/ch08/"
+    static = ctx.new_page()
+    static.goto((ch / "speaker.html").resolve().as_uri())
+    verify_speaker(static, editable=False)
+    static.close()
+
+    # 映射缺失时保留整页阅读，绝不能退回旧的坐标写入。
+    missing = ctx.new_page()
+    missing.route(url + "/__ch08/bindings*", lambda route: route.fulfill(status=404, body=""))
+    missing.goto(base + "speaker.html")
+    expect(missing.locator("aside .warning")).to_contain_text("只读")
+    verify_speaker(missing, editable=False)
+    missing.close()
+
     a, b = ctx.new_page(), ctx.new_page()
     for page in (a, b):
         page.goto(base + "speaker.html#8.2-3")
-        expect(line(page)).to_have_attribute("contenteditable", "plaintext-only")
+        verify_speaker(page)
 
     # 网页先保存，过期命令必须返回当前值和版本。
     old = read(first_ref)
@@ -282,9 +341,9 @@ def exercise(dest, url, ctx):
     verify(*edits)
 
     # 从同一快照出发，暂停实际的网页请求，与独立 CLI 进程一起放行。
-    def race(browser_ref, browser_value, cli_ref, cli_value):
+    def race(cli_ref, cli_value, *browser_edits):
         payload = {**read(cli_ref), "new": cli_value}
-        with pause_edits((browser_ref, browser_value)):
+        with pause_edits(*browser_edits):
             with subprocess.Popen(
                 [*CLI, "save"],
                 cwd=dest,
@@ -298,45 +357,58 @@ def exercise(dest, url, ctx):
                     proc.stdin.write(json.dumps(payload, ensure_ascii=False) + "\n")
                     proc.stdin.close()
                     proc.stdin = None
-                    held.pop().continue_()
+                    while held:
+                        held.pop().continue_()
                     out, err = proc.communicate(timeout=20)
                     check(proc.returncode == 0, f"并发保存失败 {(err or out)[-500:]}")
                 finally:
                     if proc.poll() is None:
                         proc.kill()
-        verify((browser_ref, browser_value), (cli_ref, cli_value))
+        verify(*browser_edits, (cli_ref, cli_value))
 
     first, second = "先看函数如何查库。", "传入 coffee，观察两条结果。"
     voice, lead = "这次从 FineART 的帧率开始。", "一次提问可以触发多次模型调用"
-    race(first_ref, first, second_ref, second)
-    race(speech_ref, voice, "8.2-2/lead", lead)
+    race(second_ref, second, (first_ref, first))
+    race("8.2-2/lead", lead, (speech_ref, voice))
+
+    # 8.1 网页、8.3/8.4 PPT 与 CLI 的 8.2 口播从同一版本提交。四节的共享文件均要保留更新。
+    def paragraph(prefix):
+        return next(ref for ref, (_, key) in refs.items() if key == "text" and ref.startswith(prefix))
+
+    intro, web_ref, design, validation = map(paragraph, ("8.1-1/", "8.1-2/", "8.3-", "8.4-"))
+    web_text = "把同一题交给两个助手。"
+    race(
+        second_ref,
+        second + "比较帧率。",
+        (web_ref, web_text),
+        (design, "先划分模型和程序各自能做的决定。"),
+        (validation, "先分开看答案得分和决策依据。"),
+    )
+    # 旧标签仍可编辑另一节中未变过的段落。
+    intro_text = "上节课我们用 Workflow 做检索。"
+    write(line(a, intro), intro_text)
+    saved(line(a, intro), intro_text)
+    verify((intro, intro_text))
     for page in (a, b):
         page.reload()
-        expect(line(page)).to_have_attribute("contenteditable", "plaintext-only")
-        pairs = page.locator('p.narration[data-source-ref^="8.2-"]').evaluate_all(
-            "nodes => nodes.map(n => [n.dataset.sourceRef, n.textContent])"
-        )
-        voices = {ref: item[key] for ref, (item, key) in refs.items() if key == "text"}
-        check(len(pairs) == len(voices) and dict(pairs) == voices, "刷新后段落缺失、重复或错位")
-
-    # 8.1 的 PPT 和网页分镜仍按原入口保存，后续 8.2 更新不得破坏它们。
-    legacy = [("p01", "上节课我们用 Workflow 做检索。"), ("8.1-2", "把同一题交给两个助手。")]
-    for scene, text in legacy:
-        node = a.locator(f'p.narration[data-scene="{scene}"]').first
-        write(node, text)
-        saved(node, text)
-        verify()
-    change(second_ref, second + "比较帧率。")
-    a.reload()
-    expect(line(a)).to_have_attribute("contenteditable", "plaintext-only")
-    for scene, text in legacy:
-        expect(a.locator(f'p.narration[data-scene="{scene}"]').first).to_have_text(text)
+        verify_speaker(page)
+    a.goto(base + "materials.html?story=8.1-2")
+    expect(a.locator("main details:last-child p").first).to_have_text(web_text)
     a.goto(base + "materials.html?story=8.2-3")
     for i, value in enumerate((first, second + "比较帧率。"), 1):
         expect(a.locator(f"#shot-{i} .instruction:last-child p").first).to_have_text(value)
     slides = [s["slide"] for s in rows.values() if "slide" in s]
     b.goto(base + "index.html?mode=slides&step=0#" + slides[0]["id"])
+    actual = b.evaluate("window.lesson.scenes.map(s => [s.id, s.lead, s.script])")
+    check(len(actual) == len(slides), "PPT 页面数不符")
     for index, slide in enumerate(slides):
+        page_id, intro_line, script = actual[index]
+        texts = [[shown(p["text"]) for p in st["paragraphs"]] for st in slide["steps"]]
+        check(
+            page_id == slide["id"] and intro_line == slide["lead"],
+            f"{page_id} 页面顺序或引导语不符",
+        )
+        check([step.split("\n\n")[1:] for step in script] == texts, f"{page_id} 内嵌口播不一致")
         for n in range(len(slide["steps"])):
             if index or n:
                 b.keyboard.press("ArrowRight")
@@ -345,24 +417,27 @@ def exercise(dest, url, ctx):
             expect(active.locator(".story-frame:visible")).to_have_attribute("data-reveal", str(n))
             if slide is page_data and n == 0:
                 expect(active.locator(".lede")).to_have_text(lead)
-                data = b.evaluate("id => window.lesson.scenes.find(s => s.id === id)", slide["id"])
-                check(
-                    data["lead"] == lead and data["script"][0].split("\n\n")[1] == voice,
-                    "画面与口播未同步",
-                )
     cli(dest, "check")
     verify()
 
     # 只有这次调序会改临时副本的 8.2 分节稿。保留两个旧标签，验证同一版的映射和正文。
+    def versions():
+        return b.evaluate(
+            "Object.fromEntries(Object.values(window.ch08Edit.map).map(([ref, token]) => [ref, token]))"
+        )
+
     b.goto(base + "speaker.html#8.2-3")
+    verify_speaker(b)
+    before = versions()
+    revision = b.evaluate("window.ch08Edit.revision")
     batch = cli(dest, "read-shots", "8.2-3")
     check(batch["story"] == "8.2-3" and batch["shots"] == shots, "读出的镜头与节源不符")
-    check_order(b, a, shots, batch["rev"])
-    board = base + "storyboard-8-2.js?rev=" + batch["rev"]
+    check_order(b, a, shots, revision, shown)
+    board = base + "storyboard-8-2.js?rev=" + revision
     old_board = (ch / "storyboard-8-2.js").read_bytes()
     batch["shots"][0], batch["shots"][1] = batch["shots"][1], batch["shots"][0]
     cli(dest, "save-shots", "--update-narrative", data=batch)
-    check_order(b, a, shots, batch["rev"])
+    check_order(b, a, shots, revision, shown)
     pinned = ctx.request.get(board)
     check(
         pinned.ok and pinned.body() == old_board != (ch / "storyboard-8-2.js").read_bytes(),
@@ -372,7 +447,13 @@ def exercise(dest, url, ctx):
     narrative = dest / "docs/outline/ch08-02-narrative.md"
     check(narrative.read_bytes() != outlines[narrative], "镜头调序未同步到分节稿")
     outlines[narrative] = narrative.read_bytes()
-    verify()
+    verify(reordered=True)
+
+    # 8.2 结构已变化，但 8.4 同一旧页面上的段落和结构版本仍有效。
+    other_text = "对照轨迹核对证据和停止原因。"
+    write(line(b, validation), other_text)
+    saved(line(b, validation), other_text)
+    verify((validation, other_text))
 
     # 旧标签中的草稿可以手动复制，不能自动套到原位置或新位置。
     detached = "仅在旧版打开的草稿，请核对后再用。"
@@ -388,7 +469,16 @@ def exercise(dest, url, ctx):
     a.reload()
     current = cli(dest, "read-shots", "8.2-3")
     check(current["rev"] != batch["rev"] and current["shots"] == shots, "调序后版本或内容不符")
-    check_order(b, a, shots, current["rev"])
+    verify_speaker(b)
+    after = versions()
+    changed = {ref for ref in before if before[ref] != after[ref]}
+    check(
+        changed == {ref for ref in before if ref.startswith("8.2-")} | {validation},
+        "调序和跨节编辑错误地改变了其他段落版本",
+    )
+    latest = b.evaluate("window.ch08Edit.revision")
+    check(latest != revision, "整章版本未更新")
+    check_order(b, a, shots, latest, shown)
     b.get_by_text("旧版口播草稿（可复制）", exact=True).click()
     field = b.locator("aside label").filter(has_text=first_ref).locator("textarea[readonly]")
     expect(field).to_be_visible()
@@ -415,7 +505,7 @@ def main():
                 exercise(dest, url, context)
             finally:
                 browser.close()
-    print("8.2 浏览器检查通过，已核对并发修改、草稿恢复、历史、8.1 兼容、素材页、PPT 和镜头调序。")
+    print("第 8 课浏览器检查通过，已核对四节口播、跨节并发、草稿恢复、历史、素材页、PPT 和镜头调序。")
 
 
 if __name__ == "__main__":
