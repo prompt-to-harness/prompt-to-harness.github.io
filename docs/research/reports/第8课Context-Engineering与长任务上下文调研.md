@@ -8,22 +8,22 @@
 
 ## 一、一线工程共识：为什么从 Prompt Engineering 走向 Context Engineering
 
-综合 Anthropic 官方工程文章 *Effective context engineering for AI agents*（2025）的一线总结，核心概念可以凝练成初级开发者一眼就懂的 **1 个现象 + 1 组短会话起跑手法 + 3 种长任务手法**：
+综合 **Andrej Karpathy（LLM as OS，Context Window = RAM）**、**Drew Breunig（*How Contexts Fail*）**、**LangChain / Lance Martin（*Context Engineering for Agents*）**、**Manus（Peak Ji，*Lessons from Building Manus*）** 与 **Anthropic（*Effective context engineering for AI agents*）** 五方一线共识，上下文工程的核心图景可收敛为 **“为什么会失效 + 四个操作原语 + 两条反直觉实战经验”**：
 
-1. **核心现象：Context Rot（上下文腐化 / 注意力稀释）**
-   - 上下文窗口不是“越大就能全塞进去的无限硬盘”，而是模型的**稀缺注意力预算（Attention Budget）**。
-   - 即使窗口支持几十万甚至上百万 Token，随着冗长的工具原始输出和无关历史堆积，模型对关键硬条件和未决线索的注意力会被迅速稀释，表现反而退化。
-   - **目标**：在每一轮决策前，只把**最小的高信号信息集合（minimum high-signal token set）**放进模型视野。
+1. **为什么会失效：Context Rot 与四种失效模式（Anthropic / Drew Breunig）**
+   - 上下文窗口不是无限硬盘，而是类似操作系统内存（RAM）的**稀缺注意力预算（Attention Budget）**。
+   - 随着历史膨胀，会出现 **Context Rot（上下文腐化）**，Drew Breunig 将其细分为四种典型病症：**Context Poisoning（错误/幻觉进入历史后滚雪球）**、**Context Distraction（历史过长导致模型复读旧动作）**、**Context Confusion（塞入过多无关工具/内容干扰判断）**、**Context Clash（历史中出现互相矛盾的指令或数据）**。
+   - **目标**：每轮只把**最小的高信号信息集合（minimum high-signal token set）**放进模型视野。
 
-2. **短会话核心起跑手法：Just-in-time + Lightweight Identifiers + Progressive Disclosure**
-   - **按需加载（Just-in-time）**：不把所有数据提前塞进上下文，只在需要时动态加载。
-   - **轻量引用句柄（Lightweight Identifiers）**：把完整大结果留在程序外部，只把轻量的引用标识（如本课 V0 的集合句柄 `S1`、文件路径或查询 ID）放进上下文。
-   - **渐进披露（Progressive Disclosure）**：先给模型紧凑预览与范围/余量线索（如 V0 的“命中 214 份、展示前 3 份、剩 211 份”），由模型按需翻页或深查。
+2. **四个通用操作原语（LangChain / Lance Martin：Write / Select / Compress / Isolate）**
+   - **Write（写到外部）**：把大结果或中间进度存到外部状态/文件/内存句柄（对应 Anthropic 的 **Lightweight Identifiers**，如本课 V0 的集合句柄 `S1`），不常驻对话历史。
+   - **Select（按需挑选）**：只在需要时动态拉取关键片段（对应 Anthropic 的 **Just-in-time + Progressive Disclosure**，如 V0 先看命中 214 份的前 3 份预览与剩余 211 份线索）。
+   - **Compress（压缩历史）**：会话拉长后通过 **Compaction** 提炼摘要重启干净上下文。
+   - **Isolate（隔离噪音）**：用 **Sub-agent** 在独立上下文中完成高噪音探索，只把简短结论带回主循环。
 
-3. **长周期任务（Long-horizon Tasks）的 3 种经典手法**
-   - **Compaction（历史压缩）**：当会话接近上下文上限或跨过里程碑时，把此前的长历史提炼成结构化摘要（保留目标、关键决策、未决项），用干净的新上下文继续推进。
-   - **外部落盘与按需读取（Structured Note-taking / Offloading）**：不把大查询结果或长进度硬塞在聊天历史里，而是写到外部文件/结构化笔记（或像本课 V0 那样由程序保存结果集引用 `S1`），模型需要时再按引用/路径读取。
-   - **Sub-agent 隔离（Sub-agent Context Isolation）**：把需要大量试错和海量阅读的探索任务交给独立上下文的子 Agent，主 Agent 只接收提炼后的简短结论，防止主上下文被探索噪音污染。
+3. **两条极其重要的一线反直觉实战经验（Manus 团队）**
+   - **保留错误记录（Keep the Wrong Stuff In）**：不要为了“让上下文干净”把失败的工具调用和报错从历史里删掉——保留失败现场与报错反馈，模型才能从中自纠、避免死循环重踩同一个坑（直接呼应本课 V0 Q3 事件 12–17 的自纠过程）。
+   - **前缀稳定与目标复述（KV-Cache 优先 + Recitation）**：尽量保持系统前缀稳定、Append-only 以最大化 KV-Cache 命中率降本提速；长任务中可通过持续更新 `todo.md` 等外部清单把全局目标“复述”到近期注意力区，对抗目标漂移。
 
 ---
 

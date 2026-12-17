@@ -8,7 +8,10 @@
 
 ## 一、一线工程共识：怎么讲清 Tool Design 才不浅、不偏
 
-综合 Anthropic 官方工程文章 [*Writing effective tools for AI agents*](https://www.anthropic.com/engineering/writing-tools-for-agents)、OpenAI [*A Practical Guide to Building Agents*](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) 以及社区对 MCP / CLI / REST API 工具膨胀（Tool Bloat）的实践总结，面向初级开发者只需打透 **4 条能直接用于审查 Codex 方案的原则**：
+综合普林斯顿 **SWE-agent（ACI 概念提出者）**、Anthropic 官方工程文章 [*Writing effective tools for AI agents*](https://www.anthropic.com/engineering/writing-tools-for-agents) 与高级工具演进（Tool Search / Programmatic Tool Calling）、OpenAI [*A Practical Guide to Building Agents*](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) 以及社区对 MCP / CLI / Code Mode 工具膨胀（Tool Bloat）的实践总结，面向初级开发者只需打透 **4 条能直接用于审查 Codex 方案的原则**（并了解超大规模工具时的演进方向）：
+
+0. **理论源头：SWE-agent 的 Agent-Computer Interface（ACI）**
+   - 如同人类程序员需要 IDE 而不是对着原始字节敲代码，SWE-agent 实证表明：把原始混乱的底层命令/接口封装成面向模型认知习惯的结构化工具与简洁反馈（ACI），往往比盲目改 Prompt 收益大得多。
 
 1. **按任务意图定粒度，不要把底层 API 1:1 搬给模型**
    - 传统后端 API 追求原子化 CRUD，但把几十个细碎端点原样塞给模型，会带来“上下文税（Context Tax）”和选择退化（模型挑错工具、幻觉参数）。
@@ -45,10 +48,10 @@
 
 > “函数、API、CLI、MCP 只是工具的**接线方式**不同；不管怎么接，最后交到模型手里的都是同一件事——**工具描述 + 程序执行 + 受控返回**。所以接上 MCP 并不免检，前面那 4 条设计原则一条都不能省。”
 
-### 明确不展开的内容（防撑爆 8.3）
+### 明确不展开的内容（防撑爆 8.3，留作进阶索引）
 
 - 不讲 MCP 的 JSON-RPC 传输细节、Server/Client 搭建教程或鉴权配置；
-- 不展开动态工具加载（Two-Phase Tool Discovery / Tool Search）或 Multi-Agent 按工具域拆分的架构细节。
+- **超大规模工具的进阶解法（仅备课知晓、课堂点到为止）**：当系统真的必须接入上百个外部 API/MCP 时，一线演进出了两条路——**按需动态发现（如 Anthropic Tool Search Tool / 代理压缩）**与**代码编排调用（如 Anthropic Programmatic Tool Calling / Cloudflare Code Mode，让模型在沙箱里写代码批量调接口，避免中间结果塞爆上下文）**。本课聚焦单 Agent 少量工具，不展开这些进阶架构。
 
 ---
 
