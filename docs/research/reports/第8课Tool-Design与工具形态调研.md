@@ -59,6 +59,7 @@
 | 教学用途 | 核对的原始材料（私有区相对路径） | 实核结果 | 课堂使用建议 |
 | --- | --- | --- | --- |
 | **撞上接口取舍卡点** | `stage-2-r4/02/developer-response.md` 第一节 | 已核实。完整列出 3 种备选：直接写只读 SQL / 按维度拆多个专用工具 / 推荐“1 个通用只读查数入口 + 1 个提交回答入口”，并写明了风险与改选条件。 | 节选脱敏为 1 页对比卡片（3 个选项 + 核心取舍），不念原文。 |
+| **护栏源码（`Fix` vs `Stop`）** | `spec04-initial-r1/frozen-01/submission/engine.py`（第 14–27 行） | 已核实。仅 14 行代码清晰区分 `check` 抛 `Fix`（多余/缺字段提示修正）与 `guard` 抛 `Stop`（命中 `sql/path/url/pragma/command/write/attach/drop/execute` 直接硬拦停）。 | 与 `test_engine.py` 同屏在终端展示，直观呼应“双轨错误处理”。 |
 | **离线验证工具（0 模型、1 秒跑完）** | `spec04-initial-r1/frozen-01/submission/test_engine.py` | 已亲自运行 `python3 -B -m unittest test_engine.py -v`：**8 项测试 0.952s 全部通过**。明确覆盖：① 真实快照查询与分页余量（214 份、`limit=1/20`）及前后 SHA-256 只读指纹校验（`test_snapshot`）；② 越权查 `sqlite_master`、`*`、非法 SQL 直接抛 `Stop`（`test_limits`）；③ 普通参数错如 `within='S99'` 返回 `retry=True`（`test_limits`）；④ SQL 注入字符串按字面值查得 0 行。 | 现场终端直接跑 `test_engine.py`，重点指读 `test_snapshot`（正常+截断+只读）和 `test_limits`（普通错可重试 vs 越权直接停）。 |
 | **真机闭环呼应（供第四幕联动）** | `spec04-initial-r1/live/Q3/events.json` 事件 12–17 | 已核实原件。事件 12 模型把 `fold` 错放进 `where` 数组第 4 项；事件 13 程序返回 `{"error":"PARAM","reason":"where 需 [本表字段,操作,值]","retry":true}`；事件 15–17 模型把 `fold: true` 挪到顶层后立即查出 `S3`（3 集 6 条）。 | 第二幕离线验完“普通错返回 `retry=True`”后留一句伏笔，在第四幕 Q3 Trace 里用 15 秒现场呼应。 |
 
@@ -70,4 +71,6 @@
 2. **按下暂停键（PPT · 原则 + 拓展）**：
    - 第 1 页讲清“面向模型的 4 条工具设计原则”（按意图定粒度、描述即 Prompt、返回上限与线索、普通错可自纠 vs 越权硬拦停）；
    - 第 2 页亮出“函数 / API / CLI / MCP”四栏地图，1 句话收口“接入形态 ≠ 工具好用”。
-3. **回到现场验收（终端）**：拍板采用统一只读查询入口，快进编码，在接大模型前现场 1 秒跑完 `test_engine.py`（指读正常截断、只读指纹、越权 `Stop` 与普通错 `retry=True`）。确认工具稳了，自然推向第三幕——“把稳了的工具装进循环，看看模型下一轮到底收到什么。”
+3. **回到现场验收（终端）**：拍板采用统一只读查询入口（同时亮出 `developer-response.md` 里的“风险与改选条件”作为退路假设），快进编码，在接大模型前现场展示 14 行 `engine.py`（`Fix` vs `Stop`）源码并 1 秒跑完 `test_engine.py`。
+
+**本段带走物分层**：**硬底线（起步必守）**是接模型前必须离线验稳工具、绝不把后端端点 1:1 裸塞给模型、接 MCP 同样控数量与描述；**可调旋钮（留给 8.4）**是工具合拆粒度、参数描述与报错文案，视实测轨迹决定是否改选退路。
