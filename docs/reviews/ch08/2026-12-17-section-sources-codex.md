@@ -1,6 +1,6 @@
 # 第 8 课节源迁移检查 · 四节按同一流程编辑和生成
 
-2026-12-17，Codex 核对。以迁移前的 Git 提交 `64f0e9e` 为基线，初次迁移与后续两处改稿分开核对。参考[同步方案审查](2026-12-16-sync-plan-codex.md)、[8.2 接入记录](../../agents/lesson-8-content-source-prototype.md#migration)及[前次课件复查](2026-12-17-8.1-8.2-codex.md)。复验命令和回退说明见[改稿与恢复](../../../tools/ch08_sync/README.md)。
+2026-12-17，Codex 核对。以迁移前的 Git 提交 `64f0e9e` 为基线，初次迁移与后续两处改稿分开核对。参考[同步方案审查](2026-12-16-sync-plan-codex.md)、[8.2 接入记录](../../agents/lesson-8-content-source-prototype.md#migration)及[前次课件复查](2026-12-17-8.1-8.2-codex.md)。参见[回归测试](../../../tools/ch08_sync/README.md#tests)和[回退说明](../../../courseware/ch08/README.md#recovery)。
 
 ## 总体判断
 
