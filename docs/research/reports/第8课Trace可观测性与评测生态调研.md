@@ -8,12 +8,19 @@
 
 ## 一、一线工程共识：不管换什么观测平台，Agent Trace 永远看哪 4 件事
 
-对照 **OpenTelemetry GenAI Semantic Conventions（`gen_ai.*`）**、**Langfuse** 以及本课 8.4 使用的 **Inspect AI**，不同平台界面和存储格式各异，但对一次 Agent 运行的结构化抽象高度一致：
+对照 **OpenTelemetry GenAI Semantic Conventions（`gen_ai.*`）**、**Langfuse**、**Hamel Husain & Shreya Shankar 的一线 Evals 方法论**、**Anthropic *Demystifying evals for AI agents*** 以及本课 8.4 使用的 **Inspect AI**，一线对 Agent Trace 与评测的共识集中在两层：
+
+### A. 跨平台 Trace 的 4 个核心抽象（不管换什么工具都看这 4 件事）
 
 1. **层级树（Trace & Spans）**：把一次用户提问组织成父子嵌套的事件树，清晰拆开**模型调用（`chat`）**、**工具执行（`execute_tool`）**和**程序控制/校验步骤**，一眼看清谁发起、谁执行。
 2. **真实输入与输出（Actual Inputs & Outputs）**：记录每一轮**真正送给模型的完整消息**与**模型原始返回**，以及程序校验、改写或拒绝后的实际工具输入与结果——绝不只存最终答案。
 3. **资源与代价（Usage & Latency）**：逐轮与汇总记录 Input/Output Tokens、耗时、请求次数和估算费用，方便在后续评测中权衡“多查一步值不值”。
 4. **停止原因与状态边界（Stop Reason & Outcome）**：明确记录这次运行为何结束（正常完成、预算/轮数耗尽、参数超限还是异常中断），并把“循环正常停止”与“用户问题是否答全”分开核对。
+
+### B. 拿到 Trace 之后怎么用：Error Analysis First（Hamel Husain / Anthropic，直接衔接 8.4）
+
+1. **先人工读原始 Trace，不要一上来就拍脑袋写通用打分指标**：Hamel Husain 与 Shreya Shankar 强调“错误分析是评测中最重要的一步”——先拉一批真实 Trace 做 **Open Coding**（逐条记下**首个上游失败点**，不外包给通用 LLM 泛化总结），再做 **Axial Coding**（归类成自底向上的失败分类并统计频次，找出 80/20 主因）。
+2. **按失败类型选验证手段，且不按唯一路径判分**：结构化/确定性错误写低成本代码断言；语义错误才写针对性的二元 LLM-as-a-Judge。Anthropic *Demystifying evals for AI agents* 同样强调，Agent 路径不固定，评测必须结合轨迹与最终状态，避免按唯一固定调用顺序误判有效路径。
 
 ---
 
