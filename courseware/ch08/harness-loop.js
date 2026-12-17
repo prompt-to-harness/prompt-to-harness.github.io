@@ -1,196 +1,213 @@
-// 8.2 首尾复用同一张关系图。录制离开 PPT 的五个停点在阅读模式中按分镜表展开。
+// 8.2 首尾共用嵌套关系。开场看循环，收束时从最小实验过渡到产品设计。
 (() => {
-  const {svg, text, arrow, person, bubble} = window.CourseSketch;
-  const {drawing, icon, underline} = window.introInk;
+  const {svg, text, arrow, rect, person, bubble} = window.CourseSketch;
+  const {drawing, underline} = window.introInk;
   const terminalRows = window.ch08Storyboard['8.2'].filter(row => row.screenType === 'terminal');
   const center = (size, role = 'ink') => ({anchor: 'middle', size, role});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
   const design = [
-    ['program', 'tool', '工具设计', '按 ID 片段查属性', '读任务原文，分清放下和拿走'],
-    ['workflow', 'ctx', '上下文工程', '保留请求和查询结果', '已查范围、待核对的原文和剩余次数'],
-    ['lock', 'agent', '运行控制', '校验参数，限制调用次数', '限制轮数、耗时和费用，核对证据'],
+    {
+      role: 'tool', name: '工具设计', minimal: '调用只读工具查询数据',
+      question: '工具能取得所需的证据吗？', detail: '从任务目标反推工具要做什么、返回什么',
+    },
+    {
+      role: 'ctx', name: '上下文工程', minimal: '把请求和结果写入消息历史',
+      question: '模型凭什么选择下一步？', detail: '让模型看到目标、已有证据、待查范围和剩余额度',
+    },
+    {
+      role: 'agent', name: '运行控制', minimal: '校验请求，限制调用轮数',
+      question: '哪些限制必须由程序执行？', detail: '检查权限和参数，到限就停，核对答复依据',
+    },
   ];
   const phases = [
-    ['request', 'agent', '决策', 'model', '模型提出请求'],
-    ['result', 'tool', '行动', 'program', '程序检查并执行'],
-    ['feedback', 'ctx', '观察', 'inspect', '模型收到反馈'],
+    ['request', 'agent', '决策', '模型提出请求'],
+    ['result', 'tool', '行动', '程序检查并执行'],
+    ['feedback', 'ctx', '观察', '模型收到反馈'],
   ];
 
-  // 首镜和收束共用循环图。聚焦时只展开内圈，每个动作标出执行者。
-  function cycle(id, focus = false) {
-    const width = focus ? 1168 : 660;
-    const size = focus ? 154 : 92;
-    const gap = focus ? 407 : 225;
-    const top = focus ? 3 : 55;
-    const mid = top + size / 2;
-    const label = 'Agent Loop。模型提出请求，程序检查并执行，模型收到反馈后再选下一步。';
-    const base = focus ? 253 : 200;
-    return svg(id, label, [
-      focus ? [] : [
-        underline(238, 39, 184, 'agent'),
-        text(330, 21, 'Agent Loop', title(31, 'agent')),
-      ],
-      ...phases.map(([, role, name, kind, detail], i) => {
-        const x = width / 2 + gap * (i - 1);
-        const dx = size / 2 + 22;
+  // 讲师画面可以遮住外框右上角，文字和连线仍避开讲师区。
+  function harness(heading) {
+    return [
+      '<rect class="cs-wire" data-role="ink" x="4" y="5" width="1160" height="448" rx="22"/>',
+      text(36, 46, heading, {kind: 'title', size: 34}),
+    ];
+  }
+
+  function overview(id) {
+    return svg(id, 'Agent Harness 内部的 Agent Loop 由决策、行动、观察组成。工具设计、上下文工程和运行控制共同支持和约束循环。', [
+      harness('Agent Harness'),
+      '<g class="harness-core">',
+      rect(30, 87, 704, 335, {role: 'agent', radius: 19, dash: true}),
+      text(382, 136, 'Agent Loop', title(38, 'agent')),
+      ...phases.map(([, role, name, detail], i) => {
+        const x = 157 + i * 225;
         return [
-          drawing(kind, x - size / 2, top, size),
-          text(x, top + size + 24, name, title(focus ? 39 : 30, role)),
-          focus ? text(x, 223, detail, center(25)) : [],
-          i < 2 ? arrow(x + dx, mid, x + gap - dx, mid, {role, head: 'open'}) : [],
+          rect(x-90, 192, 180, 109, {role, radius: 14}),
+          text(x, 226, name, title(33, role)),
+          text(x, 270, detail, center(21)),
+          i < 2 ? arrow(x+95, 246, x+130, 246, {role, head: 'open'}) : [],
         ];
       }),
-      arrow(width/2 + gap, base, width/2 - gap, base, {
-        role: 'ctx', head: 'open', via: [width/2 + gap - 20, base + 105, width/2 - gap + 20, base + 105],
+      arrow(607, 310, 157, 310, {role: 'ctx', via: [590, 412, 174, 412], head: 'open'}),
+      text(382, 344, '再选下一步', title(24, 'ctx')),
+      '</g><g class="supporting-designs">',
+      ...design.map(({role, name}, index) => {
+        const y = 254 + (index-1)*98;
+        return [
+          text(1040, y, name, title(30, role)),
+          arrow(940, y, 878, 254, {role, via: [898, y, 929, 254], head: 'none'}),
+        ];
       }),
-      text(width/2, base + 46, '再选下一步', title(focus ? 30 : 24, 'ctx')),
-    ], {width, height: focus ? 370 : 290});
+      arrow(878, 254, 746, 254, {head: 'open'}),
+      text(810, 224, '支持与约束', center(22)),
+      '</g>',
+    ], {height: 460});
   }
 
-  function relation(card, scene, step, copyButton) {
-    const recap = scene.view === 'recap';
-    const focus = !recap && step === 1;
-    const id = scene.id + '-loop-' + step;
-    card.classList.add('schema', focus ? 'cycle-focus' : 'whole-harness');
-    if (focus) {
-      card.innerHTML = cycle(id, true);
-      return;
-    }
-    const heading = recap && step === 0 ? '最小 Agent Harness' : 'Agent Harness';
-    card.innerHTML = `<div class="harness-figure p-box" data-role="ink">
-      <b class="harness-name">${heading}</b>
-      <div class="harness-core">${cycle(id)}</div>
-      <dl class="harness-design">${design.map(([kind, role, name, minimal, product], index) => {
-        const current = recap && step === index + 1;
-        const detail = step > index ? product : minimal;
-        return `<div data-role="${role}" class="${current ? 'in-focus' : ''}">
-          <dt>${icon(kind)}${name}</dt>${recap ? `<dd>${detail}</dd>` : ''}
-        </div>`;
-      }).join('')}</dl>
+  function compactCycle(x, y) {
+    return [
+      `<g class="compact-cycle" transform="translate(${x} ${y})">`,
+      rect(0, 0, 274, 322, {role: 'agent', radius: 16, dash: true}),
+      text(137, 38, 'Agent Loop', title(30, 'agent')),
+      ...phases.map(([, role, name], i) => {
+        const mid = 99 + i*87;
+        return [
+          rect(50, mid-26, 123, 52, {role, radius: 10}),
+          text(111, mid, name, title(27, role)),
+          i < 2 ? arrow(111, mid+28, 111, mid+58, {role, head: 'open'}) : [],
+        ];
+      }),
+      arrow(179, 273, 179, 99, {role: 'ctx', via: [266, 268, 266, 104], head: 'open'}),
+      '</g>',
+    ];
+  }
+
+  // 从同一张关系图逐项展开设计问题。已讲的分支留在原位，末步也供独立阅读。
+  function recapMap(id, step) {
+    const label = design.map(({name, minimal, question, detail}, i) =>
+      name + '，' + (i < step ? question + detail : minimal)
+    ).join('。');
+    return svg(id, 'Agent Harness 内的 Agent Loop 与三项设计。' + label, [
+      harness(step ? 'Agent Harness' : '最小 Agent Harness'),
+      compactCycle(32, 90),
+      ...design.map(({role, name, minimal, question, detail}, i) => {
+        const y = 134 + i*116;
+        const focus = step === i+1;
+        return [
+          step && !focus ? '<g class="recap-muted">' : '<g>',
+          arrow(309, 250, 386, y, {role, via: [359, 250, 336, y], head: 'none'}),
+          focus ? underline(478-name.length*17, y+20, name.length*34, role) : [],
+          text(478, y, name, title(33, role)),
+          i < step ? [
+            text(616, y-19, question, {kind: 'title', size: 30, role}),
+            text(616, y+25, detail, {size: 23}),
+          ] : text(616, y, minimal, {size: 29}),
+          '</g>',
+        ];
+      }),
+    ], {height: 460});
+  }
+
+  // 窄屏按刚才的顺序读完内圈，再看三个并列的设计位置。
+  function narrowRelation(id, recap) {
+    const body = design.map(({role, name, question, detail}) =>
+      `<div data-role="${role}"><dt>${name}</dt>${recap ?
+        `<dd>${question}</dd><dd>${detail}</dd>` : ''}</div>`
+    ).join('');
+    return `<div class="harness-narrow p-box" data-role="ink">
+      <b>Agent Harness</b>
+      ${svg(id + '-small', 'Agent Loop。决策、行动、观察，再选下一步。', compactCycle(10, 4), {width:294, height:330})}
+      ${recap ? '' : '<p>三项设计共同支持和约束循环</p>'}
+      <dl>${body}</dl>
     </div>`;
-    if (recap && (scene.frames[step].promptKey || step === scene.frames.length - 1)) {
-      const key = scene.frames.find(frame => frame.promptKey).promptKey;
-      const copy = copyButton(key);
-      copy.textContent = '复制杯子题';
-      if (!scene.frames[step].promptKey) {
-        const question = document.createElement('p');
-        question.className = 'recap-question';
-        question.textContent = window.lessonPrompts[key];
-        card.append(question);
-        copy.classList.add('recap-question');
-      }
-      card.append(copy);
-    }
   }
 
-  function question(id, prompt) {
-    return svg(id, prompt, [
-      person(74, 51, {kind: 'developer', scale: 1.85}),
-      bubble(242, 57, 865, 185, '', {tail: 'left'}),
-      text(674, 149, prompt, title(46)),
-    ]);
+  function relation(card, scene, step) {
+    const recap = scene.view === 'recap';
+    const id = scene.id + '-loop-' + step;
+    card.classList.add('schema', !recap && step === 1 ? 'cycle-focus' : 'whole-harness');
+    const readingStep = recap ? scene.frames.length - 1 : 0;
+    card.innerHTML = `<div class="harness-wide">${recap ? recapMap(id, step) : overview(id)}</div>
+      ${step === readingStep ? narrowRelation(id, recap) : ''}`;
   }
 
-  function calls(id, prompt, lead) {
-    return svg(id, prompt + ' ' + lead, [
-      person(58, 112, {kind: 'developer', scale: 1.29}),
-      bubble(36, 6, 466, 73, '', {tail: 'bottom-left'}),
-      text(275, 42, prompt, center(25)),
-      drawing('program', 490, 95, 170),
-      drawing('model', 952, 95, 170),
-      text(100, 304, '用户', title(30)),
-      text(575, 304, '程序', title(30)),
-      text(1037, 304, '模型', title(30, 'agent')),
-      arrow(183, 193, 463, 193, {edge: 'user:program'}),
-      text(323, 162, '提问一次', title(28)),
-      ...[138, 246].map((y, i) => [
-        arrow(687, y, 925, y, {role: 'agent', edge: 'program:model'}),
-        text(806, y - 31, '第 ' + (i + 1) + ' 次调用', title(27, 'agent')),
-      ]),
-    ]);
-  }
-
-  // 演示时，每个阶段接住上一步最后一条消息。阅读时把消息串成完整时序。
-  function exchange(id, prompt, phase) {
-    const full = phase === 'all';
-    const ask = phase === 'request', act = phase === 'result', see = phase === 'feedback';
-    const tool = 122, program = 575, model = 1037;
+  // 画面只表达查询意图，完整原问仍由实验入口按题号复制。
+  function exchange(id, phase) {
+    const request = '帮我查一下这个数据集的属性。';
+    const onlyQuestion = phase === 'question';
+    const detailed = !onlyQuestion && phase !== 'calls';
+    const sent = phase === 'feedback';
+    const result = phase === 'result' || sent;
+    const program = 675, model = 1066, tool = 114;
     const label = [
-      (full || ask) && prompt + ' 程序第一次调用模型，模型请求查询 FineART。',
-      (full || act) && '程序校验并调用查询工具，记录先返回程序，模型还没看到。',
-      (full || see) && '第二次调用带上原问、请求和结果，模型可以继续查或直接答复。',
+      request,
+      !onlyQuestion && '用户只提问一次，这次程序调用模型两次。',
+      detailed && '第一次调用时模型提出工具请求。',
+      result && '程序校验并调用查询工具，记录先返回程序。',
+      phase === 'result' && '此时模型还没看到记录。',
+      sent && '程序带上原问、请求和结果再次调用模型。模型可以继续查或直接答复。',
     ].filter(Boolean).join(' ');
     const life = (x, start, end) => `<path class="cs-life" d="M${x} ${start} V${end}"/>`;
-    const actor = (x, name, role, kind, y = 0) => {
-      const size = full ? 55 : 94;
-      const offset = name.length * (full ? 12 : 16);
-      return [
-        drawing(kind, x - size/2 - offset - 7, y, size),
-        text(x + size/2 + 7, y + size/2, name, title(full ? 24 : 32, role)),
-      ];
-    };
+    const actor = (x, name, role, kind) => [
+      drawing(kind, x - 88, 3, 96),
+      text(x + 57, 52, name, title(32, role)),
+    ];
     const message = (from, to, y, value, role, edge, returned = false) => [
-      text((from + to) / 2, y - (full ? 21 : 29), value, center(full ? 23 : 26, role)),
+      text((from + to)/2, y - 24, value, center(23, role)),
       arrow(from, y, to, y, {role, edge, dash: returned}),
     ];
+    const call = (n, y, detail, role) => [
+      text(program + 81, y-24, `第 ${n} 次调用`, title(25, role)),
+      detail ? text(program + 259, y-24, detail, center(22, role)) : [],
+      arrow(program, y, model, y, {role, edge: 'program:model'}),
+    ];
+    const question = [
+      person(22, 1, {kind: 'developer', scale: .98}),
+      bubble(118, 12, 428, 85, '', {tail:'left'}),
+      text(332, 54, request, center(25)),
+    ];
+    if (onlyQuestion) return svg(id, label, question);
     return svg(id, label, [
+      question,
+      text(54, 143, '用户', title(28)),
       actor(program, '程序', 'ink', 'program'),
       actor(model, '模型', 'agent', 'model'),
-      life(program, full ? 60 : 99, see ? 258 : 346),
-      life(model, full ? 60 : 99, act ? 264 : see ? 245 : 334),
-      ask || full ? [
-        person(full ? 20 : 30, 0, {kind: 'developer', scale: full ? .62 : .82}),
-        text(full ? 40 : 137, full ? 99 : 47, '用户', title(full ? 22 : 32)),
-        full ? [] : life(100, 99, 183),
-        message(full ? 88 : 100, program, full ? 108 : 164, prompt, 'ink', 'user:program'),
-        message(program, model, full ? 132 : 242, '第 1 次调用　原问和工具说明', 'ink', 'program:model'),
+      life(program, 105, 330), life(model, 105, 330),
+      message(110, program, 146, '提问一次', 'ink', 'user:program'),
+      call(1, 165, detailed ? '原问和工具说明' : '', 'agent'),
+      detailed ? message(model, program, 225, '请求调用查询工具', 'agent', 'model:program', true) : [],
+      result ? [
+        rect(17, 210, 194, 123, {role: 'tool', radius: 14}),
+        text(tool, 271, '查询工具', title(30, 'tool')),
+        message(program, 211, 246, '校验通过后执行', 'tool', 'program:tool'),
+        message(211, program, 305, '返回查询结果', 'tool', 'tool:program', true),
       ] : [],
-      see ? [] : message(model, program, full ? 183 : ask ? 322 : 164,
-        '请求查询 FineART', 'agent', 'model:program', true),
-      ask ? [] : [
-        actor(tool, '查询工具', 'tool', 'inspect', full ? 138 : 0),
-        life(tool, full ? 196 : 99, full ? 301 : see ? 188 : 338),
-        see ? [] : message(program, tool, full ? 239 : 242, '校验通过后查库', 'tool', 'program:tool'),
-        message(tool, program, full ? 292 : see ? 164 : 322, '返回含帧率的记录', 'tool', 'tool:program', true),
-      ],
-      act ? [
-        underline(615, 330, 205, 'tool'),
-        text(718, 306, '程序拿到帧率', title(32, 'tool')),
-        text(model, 306, '模型还没看到', title(30)),
-      ] : [],
-      see || full ? message(program, model, full ? 311 : 240,
-        '第 2 次调用　原问、请求和结果', 'ctx', 'program:model') : [],
-      full ? text(model, 349, '继续查或直接答复', title(24, 'agent')) : [],
-      see ? [
-        arrow(model, 246, 824, 306, {role: 'agent', via: [1020, 281, 835, 258], head: 'open'}),
-        arrow(model, 246, 1081, 306, {role: 'agent', via: [1040, 275, 1081, 272], head: 'open'}),
-        text(824, 339, '继续查', title(31, 'agent')),
-        text(1081, 339, '直接答复', title(31, 'agent')),
-      ] : [],
+      // 先标出两次调用。逐段展开时，尚未发生的调用只保留淡色定位。
+      `<g class="second-call${!sent && detailed ? ' pending' : ''}">`,
+      call(2, 324, sent ? '原问、请求和结果' : '', sent ? 'ctx' : 'agent'),
+      '</g>',
     ]);
   }
 
   function walkthrough(card, scene, cue, copyButton) {
-    const {id, prompt, frame} = cue;
+    const {id, frame} = cue;
     card.classList.add('schema', 'loop-' + frame.view);
-    if (frame.view === 'question') {
-      card.innerHTML = question(id, prompt);
-    } else if (frame.view === 'calls') {
-      card.innerHTML = calls(id, prompt, scene.lead);
-    } else {
-      card.dataset.phase = phases[0][0];
-      card.innerHTML = `<div class="loop-phases" role="group" aria-label="查看工具往返的不同阶段">
-        ${phases.map(([phase, role, label], i) =>
-          `<button type="button" data-role="${role}" data-phase="${phase}" aria-pressed="${i === 0}">${label}</button>`
-        ).join('')}
-      </div>
-      <div aria-live="polite">
-        ${[...phases.map(([phase]) => phase), 'all'].map(phase => `<div class="loop-sequence" data-view="${phase}">
-          ${exchange(id + '-' + phase, prompt, phase)}
-        </div>`).join('')}
-      </div>`;
-      experiment(card, copyButton(frame.promptKey));
+    if (frame.view !== 'exchange') {
+      card.innerHTML = exchange(id, frame.view);
+      return;
     }
+    card.dataset.phase = phases[0][0];
+    card.innerHTML = `<div class="loop-phases" role="group" aria-label="查看工具往返的不同阶段">
+      ${phases.map(([phase, role, name], i) =>
+        `<button type="button" data-role="${role}" data-phase="${phase}" aria-pressed="${i === 0}">${name}</button>`
+      ).join('')}
+    </div>
+    <div aria-live="polite">
+      ${phases.map(([phase]) => `<div class="loop-sequence" data-view="${phase}">
+        ${exchange(id + '-' + phase, phase)}
+      </div>`).join('')}
+    </div>`;
+    experiment(card, copyButton(frame.promptKey));
   }
 
   document.addEventListener('click', event => {

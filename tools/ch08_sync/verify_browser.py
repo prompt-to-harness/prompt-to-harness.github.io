@@ -409,14 +409,35 @@ def exercise(dest, url, ctx):
             f"{page_id} 页面顺序或引导语不符",
         )
         check([step.split("\n\n")[1:] for step in script] == texts, f"{page_id} 内嵌口播不一致")
-        for n in range(len(slide["steps"])):
+        title_only = slide.get("layout") == "title-only"
+        for n in range(1 if title_only else len(slide["steps"])):
             if index or n:
                 b.keyboard.press("ArrowRight")
             active = b.locator(".scene:visible")
             expect(active).to_have_id(slide["id"])
+            if title_only:
+                expect(active.locator("h2")).to_have_text(slide["title"])
+                expect(active.locator(".scene-content")).to_be_empty()
+                expect(active.locator(".lede")).to_be_empty()
+                expect(active.locator(".segment-bar")).to_be_hidden()
+                continue
             expect(active.locator(".story-frame:visible")).to_have_attribute("data-reveal", str(n))
             if slide is page_data and n == 0:
                 expect(active.locator(".lede")).to_have_text(lead)
+    # 一页可保留多个口播停点。直达任一停点仍能回到对应的逐字稿段落。
+    for i, slide in enumerate(slides):
+        if slide.get("layout") != "title-only" or len(slide["steps"]) < 2:
+            continue
+        step = len(slide["steps"]) - 1
+        b.goto(f"{base}index.html?mode=slides&step={step}#{slide['id']}")
+        expect(b.locator(".scene:visible")).to_have_id(slide["id"])
+        check(b.locator(".script-link").get_attribute("href").endswith(
+            f"#{slide['id']}-step-{step+1}"
+        ), "占位页返回逐字稿时丢失停点")
+        if i:
+            b.keyboard.press("ArrowLeft")
+            expect(b.locator(".scene:visible")).to_have_id(slides[i-1]["id"])
+        break
     cli(dest, "check")
     verify()
 

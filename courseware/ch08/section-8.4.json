@@ -80,15 +80,13 @@
           "slide": {
             "id": "p15",
             "title": "答对了，最后一步就选对了吗？",
-            "lead": "沿用第 7 课的评分方法，再看这次行动帮用户查清了什么",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
-                "place": "PPT · 首评总览",
+                "place": "PPT",
                 "frame": {
-                  "focus": "先看这类选择有多常见",
-                  "source": "initialReport",
-                  "slot": "待补整批报告、有效样本范围和选题依据"
+                  "source": "initialReport"
                 },
                 "action": "打开首评总览，说明哪些题有机会补查或结束。",
                 "paragraphs": [
@@ -100,12 +98,10 @@
               },
               {
                 "id": "step2",
-                "place": "PPT · 单题记录",
+                "place": "PPT",
                 "frame": {
-                  "focus": "从总表进入同一道题",
                   "source": "selectedCase",
-                  "promptKey": "total",
-                  "slot": "待补原问、评分依据和对应运行编号"
+                  "promptKey": "total"
                 },
                 "action": "切到首评选定的题目，核对版本和编号。与上一节试用分开。",
                 "paragraphs": [
@@ -115,7 +111,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "layout": "title-only"
           }
         }
       ]
@@ -128,17 +125,15 @@
           "kind": "ppt",
           "slide": {
             "id": "p18",
-            "title": "“已确认一个”能回答“总共几个”吗？",
-            "lead": "先明确用户要一个例子，还是一个完整的统计结果",
+            "title": "现有证据能支持结论吗？",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
-                "place": "PPT · 回答与判分",
+                "place": "PPT",
                 "frame": {
-                  "focus": "把回答中的限定词圈出来",
                   "source": "gradedAnswer",
-                  "promptKey": "total",
-                  "slot": "待补所选题目的最终回答、判分及理由"
+                  "promptKey": "total"
                 },
                 "action": "对照原问、回答与判分标准。",
                 "paragraphs": [
@@ -150,11 +145,9 @@
               },
               {
                 "id": "step2",
-                "place": "PPT · 候选原文",
+                "place": "PPT",
                 "frame": {
-                  "focus": "用原始证据复核",
-                  "source": "candidateEvidence",
-                  "slot": "待补候选范围、原文、数据集编号与计数依据"
+                  "source": "candidateEvidence"
                 },
                 "action": "打开评分所用原文，区分事后可见和当时可见的证据。",
                 "paragraphs": [
@@ -164,7 +157,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "layout": "title-only"
           }
         }
       ]
@@ -178,16 +172,14 @@
           "slide": {
             "id": "p20",
             "title": "只看当时的消息，有依据结束吗？",
-            "lead": "先遮住结果，再检查模型提议、程序执行和实际代价",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
-                "place": "PPT · 决策前输入",
+                "place": "PPT",
                 "frame": {
-                  "focus": "先不看后续结果",
                   "source": "beforeDecision",
-                  "promptKey": "total",
-                  "slot": "待补行动前已送达的消息、工具与剩余额度"
+                  "promptKey": "total"
                 },
                 "action": "只显示决策前的输入，先判断一种合理的下一步。",
                 "paragraphs": [
@@ -199,11 +191,9 @@
               },
               {
                 "id": "step2",
-                "place": "PPT · 请求与退出",
+                "place": "PPT",
                 "frame": {
-                  "focus": "是谁让这次查询停下来的？",
-                  "source": "stopEvents",
-                  "slot": "待补行动请求、处理结果、预算与停止原因"
+                  "source": "stopEvents"
                 },
                 "action": "展开请求与退出，核实是否出现程序干预。",
                 "paragraphs": [
@@ -216,21 +206,7 @@
               {
                 "id": "step3",
                 "place": "PPT",
-                "frame": {
-                  "focus": "一次查询没有新增命中，也可能有价值",
-                  "rows": [
-                    [
-                      "获得什么",
-                      "新增命中，或排除了一个候选",
-                      "结论能说到哪一步？"
-                    ],
-                    [
-                      "付出什么",
-                      "额外的查询、判读与等待",
-                      "这些代价值不值得？"
-                    ]
-                  ]
-                },
+                "frame": {},
                 "action": "回到原问，分别看新证据、消除的疑问和代价。",
                 "paragraphs": [
                   {
@@ -239,7 +215,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "layout": "title-only"
           }
         }
       ]
@@ -252,16 +229,14 @@
           "kind": "ppt",
           "slide": {
             "id": "p21",
-            "title": "程序知道还有一条没判，模型也知道吗？",
-            "lead": "以提前结束为例，分开核对观察到的事实和仍需验证的原因",
+            "title": "怎样查明模型提前结束的原因？",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
-                "place": "PPT · 状态与消息",
+                "place": "PPT",
                 "frame": {
-                  "focus": "核查消息是否遗漏进度",
-                  "source": "stateMessage",
-                  "slot": "待补同一时刻的后台状态、历史和完整请求"
+                  "source": "stateMessage"
                 },
                 "action": "对照状态与整份请求，检查其他消息中是否有同义信息。",
                 "paragraphs": [
@@ -273,12 +248,10 @@
               },
               {
                 "id": "step2",
-                "place": "PPT · 反馈对照",
+                "place": "PPT",
                 "frame": {
-                  "focus": "只改变未判提示",
                   "source": "feedbackTest",
-                  "promptKey": "total",
-                  "slot": "待补独立对照的输入、首次选择和后续路径"
+                  "promptKey": "total"
                 },
                 "action": "核对两组的唯一改动，先看第一次选择，再看执行与结果。",
                 "paragraphs": [
@@ -291,21 +264,7 @@
               {
                 "id": "step3",
                 "place": "PPT",
-                "frame": {
-                  "focus": "证据够不够支持改动？",
-                  "rows": [
-                    [
-                      "可以直接核对",
-                      "模型实际收到了哪些信息",
-                      "查完整请求"
-                    ],
-                    [
-                      "仍需对照",
-                      "补上信息后，选择会改变吗？",
-                      "保留重复运行的差异"
-                    ]
-                  ]
-                },
+                "frame": {},
                 "action": "有改动材料按下一步。否则点击「跳到本节小结」。",
                 "paragraphs": [
                   {
@@ -315,7 +274,7 @@
                 ]
               }
             ],
-            "skipTo": "p26"
+            "layout": "title-only"
           }
         }
       ]
@@ -328,16 +287,14 @@
           "kind": "ppt",
           "slide": {
             "id": "p24",
-            "title": "补上一行提示，值得保留吗？",
-            "lead": "有实际修改时，先检查程序行为，再看回答质量与代价",
+            "title": "怎样验证改动是否有效？",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
-                "place": "PPT · 反馈改动",
+                "place": "PPT",
                 "frame": {
-                  "focus": "一次只改一个地方",
-                  "source": "feedbackDiff",
-                  "slot": "待补改动前后的代码差异及预期行为"
+                  "source": "feedbackDiff"
                 },
                 "action": "打开变更，只保留与已定位原因相关的部分。",
                 "paragraphs": [
@@ -349,11 +306,9 @@
               },
               {
                 "id": "step2",
-                "place": "PPT · 请求样本",
+                "place": "PPT",
                 "frame": {
-                  "focus": "固定程序状态，不调用模型",
-                  "source": "messageChecks",
-                  "slot": "待补修改前后的请求与边界测试"
+                  "source": "messageChecks"
                 },
                 "action": "分别检查尚有一条未判和刚好判完的情况。",
                 "paragraphs": [
@@ -365,11 +320,9 @@
               },
               {
                 "id": "step3",
-                "place": "PPT · 复测对照",
+                "place": "PPT",
                 "frame": {
-                  "focus": "把原题放回整批",
-                  "source": "retestBatch",
-                  "slot": "待补同条件复测、退步题、调用代价与去留依据"
+                  "source": "retestBatch"
                 },
                 "action": "对齐原题、整批数据、退步题和代价，说明保留或撤回的依据。",
                 "paragraphs": [
@@ -379,7 +332,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "layout": "title-only"
           }
         }
       ]
@@ -393,31 +347,12 @@
           "slide": {
             "id": "p26",
             "title": "回到开场，谁决定了下一步？",
-            "lead": "从检索助手回到自己和 Codex 合作的项目",
+            "lead": "",
             "steps": [
               {
                 "id": "step1",
                 "place": "PPT",
-                "frame": {
-                  "focus": "从一次决策读懂 Agent Harness",
-                  "rows": [
-                    [
-                      "选择前",
-                      "模型看到了什么？",
-                      "目标、工具、证据"
-                    ],
-                    [
-                      "执行时",
-                      "程序接受或改写了什么？",
-                      "请求、检查、实际行动"
-                    ],
-                    [
-                      "结束后",
-                      "答案能说到哪一步？",
-                      "证据、缺口、代价"
-                    ]
-                  ]
-                },
+                "frame": {},
                 "action": "回看开场的补查问题，依次指出模型和程序各自的责任。",
                 "paragraphs": [
                   {
@@ -430,20 +365,7 @@
                 "id": "step2",
                 "place": "PPT",
                 "frame": {
-                  "focus": "把判断带回 Codex",
-                  "promptKey": "handoff",
-                  "rows": [
-                    [
-                      "已有证据",
-                      "三个单元测试通过",
-                      "能确认的只有已测部分"
-                    ],
-                    [
-                      "仍需验收",
-                      "导出的文件能否打开、内容是否正确",
-                      "要求补查并交回证据"
-                    ]
-                  ]
+                  "promptKey": "handoff"
                 },
                 "action": "指出缺少的验收证据，演示复制补查请求。",
                 "paragraphs": [
@@ -453,7 +375,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "layout": "title-only"
           }
         }
       ]

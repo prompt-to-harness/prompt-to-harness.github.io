@@ -6,8 +6,10 @@
 | --- | --- | --- |
 | [8.1](../../courseware/ch08/section-8.1.json) | PPT、网页演示、总表、口播 | 网页 `links` 可引用多个素材。首个入口的 `promptKey` 是主问题，其余默认沿用，也能单独指定。如 8.1-5 依次用 Q2、Q3 |
 | [8.2](../../courseware/ch08/section-8.2.json) | PPT、终端、总表、镜头细表、口播及阅读说明 | 案例经 `cases` 取题号。实验回放仍取自实跑备份 |
-| [8.3](../../courseware/ch08/section-8.3.json) | 现有 PPT、口播、素材需求和备课正文 | 现有 PPT 分镜用节号和页 ID 定位，未定稿内容放在 `drafts` |
+| [8.3](../../courseware/ch08/section-8.3.json) | PPT 标题占位、口播、素材需求和备课正文 | 用节号和页 ID 定位，未定稿内容放在 `drafts` |
 | [8.4](../../courseware/ch08/section-8.4.json) | 现有 PPT、口播、素材需求和备课正文 | 同 8.3。空的素材地址保留为 `null`，用 `need` 写明待补证据 |
+
+8.3 和 8.4 的占位页使用 `slide.layout = "title-only"`。多个口播停点共用同一个标题画面，仍能按原链接往返。正式制图时逐页替换这个布局并填写相应的 `frame`，保留仍在使用的素材和题号引用。
 
 ## 讲师改口播
 
