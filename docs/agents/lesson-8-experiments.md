@@ -80,7 +80,7 @@
 
 ## 8.3 上半部分 · 工具篇实验设计（面向新 V0）
 
-> 2026-12-18 · 对应 [8.3 上半部分 10 镜分镜](../outline/ch08-03-narrative.md#ch08-83-upper)（工具篇），依据 [8.3 V0 教学交付需求与交接](lesson-8-v0-requirements.md)重写。仅锁定不随新 V0 具体实现变化的 5 项核心规格；实验代码独立存放于 `productbuild` 工作树的 `products/lerobot-experiments/`，严禁修改产品目录内任何文件，完整轨迹与原始对比记录归档至私有材料区 `LOG.md`。
+> 2026-12-18 · 对应 [8.3 上半部分 11 镜分镜](../outline/ch08-03-narrative.md#ch08-83-upper)（工具篇，含 `8.3-1a` 总装图），依据 [8.3 V0 教学交付需求与交接](lesson-8-v0-requirements.md)重写。仅锁定不随新 V0 具体实现变化的 5 项核心规格；实验代码独立存放于 `productbuild` 工作树的 `products/lerobot-experiments/`，严禁修改产品目录内任何文件，完整轨迹与原始对比记录归档至私有材料区 `LOG.md`。
 
 ### 一、基础条件（全局共用，不重复展开）
 
