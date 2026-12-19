@@ -6,6 +6,9 @@ from urllib.request import Request, urlopen
 
 from log_inspect import DEFAULT_LOG_DIR, Recorder, resolve_db
 
+DEFAULT_BASE_URL = "https://api.minimaxi.com/v1"
+DEFAULT_MODEL = "MiniMax-M4"
+
 TOOL = {
     "type": "function",
     "function": {
@@ -30,13 +33,16 @@ def search_datasets(db: Path, keyword: str) -> list[dict]:
 
 
 def call_llm(payload: dict) -> dict:
-    url = os.environ["LLM_BASE_URL"].rstrip("/")
+    api_key = os.getenv("MINIMAX_API_KEY") or os.getenv("LLM_API_KEY")
+    if not api_key:
+        raise SystemExit("缺少 API Key：请先设置环境变量 MINIMAX_API_KEY（或 LLM_API_KEY）。")
+    url = (os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
     if not url.endswith("/chat/completions"):
         url += "/chat/completions"
     req = Request(
         url,
         data=json.dumps(payload, ensure_ascii=False).encode(),
-        headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["LLM_API_KEY"]},
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + api_key},
     )
     with urlopen(req, timeout=90) as resp:
         return json.load(resp)
@@ -86,7 +92,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("question", help="要提问的自然语言问题")
     p.add_argument("--db", type=Path, default=None, help="只读 SQLite 路径（默认自动解压第 7 课 lerobot.db.gz）")
-    p.add_argument("--model", default=os.getenv("LLM_MODEL", "MiniMax-M4"))
+    p.add_argument("--model", default=os.getenv("LLM_MODEL") or DEFAULT_MODEL)
     p.add_argument("--max-turns", type=int, default=4)
     p.add_argument("--log-dir", type=Path, default=DEFAULT_LOG_DIR)
     args = p.parse_args()

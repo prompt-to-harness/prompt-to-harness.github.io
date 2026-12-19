@@ -7,12 +7,11 @@
 
 ## 在仓库根目录运行
 
-先设置模型环境变量（支持 OpenAI 兼容 Chat Completions 接口）：
+默认使用 MiniMax 接口（`https://api.minimaxi.com/v1`）与 `MiniMax-M4` 模型，只需设置密钥环境变量（与 0.2 课前准备一致，优先读 `MINIMAX_API_KEY`，也兼容第 7 课的 `LLM_API_KEY`；如需更换服务或模型，可另设 `LLM_BASE_URL`、`LLM_MODEL`）：
 
 ```sh
-export LLM_BASE_URL="你的接口地址"
-export LLM_API_KEY="你的密钥"
-export LLM_MODEL="MiniMax-M4"
+read -s "MINIMAX_API_KEY?MiniMax API key: "
+export MINIMAX_API_KEY
 ```
 
 运行 Q2（自动解压并使用第 7 课数据库，无需传 `--db`）：
