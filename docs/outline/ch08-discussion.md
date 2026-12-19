@@ -73,13 +73,13 @@
 <a id="t2-design"></a>
 <a id="t2-cases"></a>
 
-本节[承接 8.1 的 Agent Harness](ch08-02-narrative.md#t2-design)，开篇先定位 Agent Loop 是 Agent Harness 的核心逻辑并交代 AI Coding 视角下的学习目的（真实开发可交给 Codex，先拆懂最小版本是为了审查方案和排错），再用查 FineART 帧率任务具象拆开一次查询的来回。具体分镜、实验编号与终端操作见[8.2 分节稿](ch08-02-narrative.md#route)与[实验指南](../agents/lesson-8-experiments.md#experiments)，整体按五步推进：
+本节[承接 8.1 的 Agent Harness](ch08-02-narrative.md#t2-design)，开篇先定位 Agent Loop 是 Agent Harness 的核心逻辑并交代 AI Coding 视角下的学习目的（真实开发可交给 Codex，先拆懂最小版本是为了审查方案和排错），再用查 FineART 帧率任务在 PPT 上拆清一次往返与十几行核心循环代码，随后用仓库内置极简 `agent.py` 真机跑通并用 Inspect View 逐事件核对。具体分镜与运行命令见[8.2 分节稿](ch08-02-narrative.md#route)，整体按五步推进：
 
-1. **建立三个核心认知。** 通过循环图建立[决策、行动、观察](ch08-02-narrative.md#three-ideas)三个认知，交代模型仅凭原问能知道什么，并追踪一次查询结果如何从工具返回进入下一轮模型输入。
-2. **拆开一次工具往返。** 借助最小实验分步展示“模型按工具定义提出请求 → 程序校验并执行只读查询（结果先在程序手里） → 程序将结果回传、进入下一次模型输入”，说明用户只问一次，程序可以多次调用模型。
-3. **读懂自动循环与最小 Harness。** 将刚才分步推进的动作对应到循环代码：保存请求、执行工具、更新消息历史、再次调用模型，以及无新请求正常退出与达上限截停两类退出条件。指出循环连同只读工具、消息历史和退出规则构成最小 Harness，并核对剩余预算是否送达模型。明确代码不需要背，以后审查 Codex 实现时要能找回同样几个位置。
-4. **在多步自动运行中定位一次选择。** 观察需要多步查证的任务回放，先遮住后续回复，对齐决策前模型已收到的证据、可用工具和程序剩余额度，再看模型实际选择与程序执行，分开核对停止原因与任务完成情况。
-5. **对照缺口走向产品设计。** 回到关系图，对照最小 Harness 已有支持与完整产品检索需求的缺口，依次追问工具、上下文和运行控制。收尾明确：**教学上先看最小实验，真实开发不拿实验代码硬改**，下一节从真实需求和数据重新起步，把本节看懂的几个位置变成向 Codex 提设计要求和审查方案的依据。
+1. **建立三个核心认知。** 通过关系图与循环图建立[决策、行动、观察](ch08-02-narrative.md#three-ideas)三个认知，交代用户只问一次、程序为何可以多次调用模型，以及一次查询结果如何从工具返回进入下一轮模型输入。
+2. **拆读核心循环代码与最小 Harness。** 直接从极简 `agent.py` 拆出十几行核心 `for` 循环做成独立 PPT，分步高亮对应决策、行动与运行控制（两道硬退出门禁，达上限在执行工具前截停）、观察与上下文追加；合拢定名最小 Agent Harness，强调不背代码只认三个审查位置，并现场审出 `max_turns` 未送进消息历史给模型。
+3. **真机跑通单步往返并用 Inspect View 核对。** 浏览不到百行的极简 `agent.py` 全貌（只开放 `keyword` 藏住 `db`、白名单校验与循环），运行单步查询并在 Inspect View 依次核对第 1 次 `ModelEvent`（决策 / Function Calling）、`ToolEvent`（行动 / 结果先在程序手里）与第 2 次 `ModelEvent`（观察 / 新增消息与保留 `tools`、分开核对停止原因与证据）。
+4. **在多步自主运行中对照选择与边界。** 用同一段循环独立运行两次多步查证任务，在 Inspect View 切换两份 `.eval` 日志对照基准核对、候选字段、路径选择与停止原因，暴露单表截断与未透传剩余额度等最小版本短板。
+5. **对照缺口走向产品设计。** 回到关系图，对照最小 Harness 已有支持与完整产品检索需求的缺口，依次追问工具、上下文和运行控制，并顺势结合刚用过的 Inspect 日志补出可观测性。收尾明确：**教学上先看最小实验，真实开发不拿实验代码硬改**，下一节从真实需求和数据重新起步，把本节看懂的位置变成向 Codex 提设计要求和审查方案的依据。
 
 <a id="experiment-to-product"></a>
 <a id="mechanism-to-harness"></a>
@@ -161,7 +161,7 @@
 | 小节 | 已有内容与实际入口 | 下一步 |
 | --- | --- | --- |
 | [8.1](ch08-01-narrative.md) | 分节稿与课件页面骨架已建好，入口见[课件播放](../../courseware/ch08/index.html?mode=slides#p01)、[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)、[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)与[素材清单](../../courseware/ch08/materials.html#section-8.1) | 同步部分 PPT 画面重画；等产品 P4 确定后接入完整网页运行与重跑/换题快照，并按录制顺序核对逐字稿与连续预演 |
-| [8.2](ch08-02-narrative.md) | 分节稿、核心图示与终端入口已建好，入口见[关系图](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)、[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)、[终端演示](ch08-02-narrative.md#terminal-proposal)与[收束图](../../courseware/ch08/index.html?mode=slides&step=0#p07b)。最小实验仍在调整题目与补跑，详情见[实验候选记录](../agents/lesson-8-experiments.md#experiments) | 待实验题目与多步回放由讲师定稿后，按录制顺序在讲师机试走终端切换 |
+| [8.2](ch08-02-narrative.md) | 分节稿、四页 PPT 与极简 Agent 实操入口已建好，入口见[关系图](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)、[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)、[循环代码页](../../courseware/ch08/index.html?mode=slides&step=0#p03g)、[实操指南](../../courseware/ch08/materials.html?story=8.2-4)与[收束图](../../courseware/ch08/index.html?mode=slides&step=0#p07b)。已全面切至仓库内置 [minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) + Inspect View，旧版 `present.py` 终端分步脚本与静态文本备份已清理 | 录前在讲师机预跑 1 次 Q2 与 2 次 Q3 留存 `.eval` 兜底日志，按录制顺序试走 PPT、VS Code、终端与 Inspect View 切换 |
 | [8.3](ch08-03-narrative.md) | 8.3 的不可变原则与分镜弹性区已在 Discussion 定下；四项专题调研已完成，见[调研索引](../research/README.md)。**2026-12-19 选版决议（解除阻塞）**：正式采用极简版 **`a01/minimal-m3`（`2149b47`）** 作为 8.3 教学交付 V0 起跑线，确立“Start Simple、守底线、以实测为准”的核心教学观（原 R4 不达标诊断留档），详见[V0 审查与选版决议](../reviews/ch08/2026-12-19-8.3-v0-m3-review-and-decision.md)与[交接需求](../agents/lesson-8-v0-requirements.md#v0-decision-20261219)。8.3 上半部分（工具篇）11 镜完整分镜（含 `8.3-1a` 总装图）及配套实验规格已按 M3 决议同步至[分节稿](ch08-03-narrative.md#ch08-83-upper)与[实验指南](../agents/lesson-8-experiments.md#e7-e9)；播放器仍保留 `p11` 单页占位，8.3 下半部分分镜待结合 M3 细化 | ① 基于 `a01/minimal-m3` 直接跑通 `8.3-7` 与 `8.3-9` 离线硬门禁、导出 `8.3-5` 定义切片；② 对齐备选任务级工具集开跑 `8.3-3` 真机对照；③ 细化 8.3 下（上下文工程与 Trace）分镜并扩展 8.3 节源拆页接入播放器（`agent.py` 被拒原文落盘与 `sql` 参数描述留待 M4 顺手补齐，不阻塞当前推进） |
 | [8.4](ch08-04-narrative.md) | 整课规划已在 Discussion 明确（聚焦答案分与决策质量分离、遮住结局剖析、观察→假设→验证、收束衔接第 9 课）。[分节稿](ch08-04-narrative.md)保留假设案例，暂未做分镜 | 待产品跑过 P5–P6 后，根据整批基线和真实轨迹选题，判断哪些结论需独立对照验证，再更新分节稿与分镜 |
 

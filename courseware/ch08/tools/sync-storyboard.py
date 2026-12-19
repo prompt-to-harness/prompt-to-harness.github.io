@@ -40,16 +40,6 @@ def parse_sources(cell: str, section: str, screen_type: str) -> list[dict]:
         src_id = m.group(1).strip()
         note = clean_md(m.group(2) or '')
         item = {'id': src_id, 'label': note or src_id}
-        # 同一终端可跨镜复用，备份按每一镜、每个入口分别登记。
-        if section == '8.2' and screen_type == 'terminal':
-            backup = re.fullmatch(
-                r'\s*\[([^\]]+)\]\(\.\./\.\./courseware/ch08/terminal-output/([a-z0-9-]+)\.txt\)',
-                part[m.end():],
-            )
-            if not backup:
-                raise ValueError(f'{src_id} 缺少有效的备份画面：{part}')
-            item['backup'] = {'label': backup[1], 'id': '8.2-backup-' + backup[2],
-                              'url': f'terminal-output/{backup[2]}.txt'}
         if screen_type == 'ppt' and note:
             item['pptId'] = strip_code(note)
         items.append(item)
@@ -121,56 +111,6 @@ def verify_speaker_spec() -> None:
     for forbidden in ("type: 'operation'", "type: 'materials'", "type: 'prompt'", "type: 'preview'"):
         if forbidden in body:
             raise ValueError(f'分镜逐字稿禁止包含多余模块：{forbidden}（仅允许画面 location + 逐字稿 script）')
-
-
-def verify_backups(rows: list[dict], queries: dict) -> None:
-    sources = [s for row in rows if row['screenType'] == 'terminal' for s in row['sources']]
-    expected = [(1, 'e2'), (1, 'e3'), (1, 'e4'), (2, 'e5'), (3, 'q3-03'), (4, 'q3-04')]
-    if [(s['id'], s['backup']['id']) for s in sources] != [
-            (f'8.2-terminal-{n}', f'8.2-backup-{name}') for n, name in expected]:
-        raise ValueError('8.2 现场终端和课前回放未按分镜一一对应')
-    q2 = {}
-    for src, (_, name) in zip(sources, expected):
-        command = REPO / 'tools/ch08-backups' / f'{name}.command'
-        if not command.is_file() or not command.stat().st_mode & 0o111:
-            raise ValueError(f'{name} 缺少可执行的终端回放入口')
-        text = (CH08_DIR / src['backup']['url']).read_text(encoding='utf-8')
-        if any(c != '\n' and not c.isprintable() for c in text):
-            raise ValueError(f'{name} 的终端原文含有控制字符')
-        if name.startswith('q3'):
-            valid = (text.startswith('[E6 · 第 3 轮] model_input') and queries['Q3']['text'] in text
-                     and text.count('回车查看下一条事件，') == (2 if name == 'q3-03' else 10))
-        elif name == 'e5':
-            valid = text.startswith('E5 · ') and 'history.extend(execute(reply))' in text
-        else:
-            q2[name] = text
-            valid = text.startswith(f'{name.upper()} · agent.py')
-        if not valid:
-            raise ValueError(f'{name} 的终端内容、原问或停点不符，请重新核对实跑记录')
-    # 同一条 Q2 请求须从工具选择、程序执行一直对到第二次输入。
-    def event(key, kind):
-        marker = f'[{key.upper()}] {kind}\n'
-        _, _, body = q2[key].partition(marker)
-        if kind == 'model_output':
-            body = body.partition('\n')[2]
-        return json.JSONDecoder().raw_decode(body)[0]
-
-    first, second = event('e2', 'model_input'), event('e4', 'model_input')
-    reply = event('e2', 'model_output')
-    sent, result = event('e3', 'tool_input'), event('e3', 'tool_output')
-    call, = reply['tool_calls']
-    if not ('>>> pprint(search_datasets(db, keyword="coffee")' in q2['e2']
-            and '回车查看 TOOL，' in q2['e2'] and '\n> ' + queries['Q2']['text'] + '\n' in q2['e2']
-            and '回车进入 E3（' in q2['e2'] and '回车进入 E4（' in q2['e3']
-            and first['messages'] == [{'role': 'user', 'content': queries['Q2']['text']}]
-            and first['tools'] == second['tools']
-            and call['function']['name'] == sent['name'] == first['tools'][0]['function']['name']
-            and json.loads(call['function']['arguments']) == sent['arguments']
-            and second['messages'][:2] == [first['messages'][0], reply]
-            and len(second['messages']) == 3 and second['messages'][2]['role'] == 'tool'
-            and call['id'] == sent['tool_call_id'] == result['tool_call_id'] == second['messages'][2]['tool_call_id']
-            and result['rows'] == json.loads(second['messages'][2]['content'])):
-        raise ValueError('Q2 备份的原问、停点、工具调用或回传结果不一致')
 
 
 def main() -> int:
