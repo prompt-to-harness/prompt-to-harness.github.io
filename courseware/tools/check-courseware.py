@@ -189,4 +189,9 @@ for error in errors:
 print(f'{len(pages)} HTML pages, {scene_count} scenes, {checked} local references, {len(errors)} errors')
 import subprocess, sys
 editorial = subprocess.run([sys.executable, str(Path(__file__).with_name('check-editorial.py'))])
-raise SystemExit(bool(errors) or bool(editorial.returncode))
+# 本地 make check 与 Pages 工作流都经此入口。只核对，不在检查中修正漂移。
+chapter8 = courseware / 'ch08'
+storyboards = 0
+if root in (courseware,chapter8) or chapter8 in root.parents:
+    storyboards = subprocess.run([sys.executable, str(chapter8 / 'tools/sync-storyboard.py'), '--check']).returncode
+raise SystemExit(bool(errors) or bool(editorial.returncode) or bool(storyboards))
