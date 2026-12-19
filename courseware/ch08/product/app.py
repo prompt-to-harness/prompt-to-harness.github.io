@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import snapshot
+from lerobot_config import parse_model_settings
 from agent import EFFORT, MODEL, run
 from service import DEFAULT_BASE_URL, live
 from snapshot import Stop, catalog, encode
@@ -28,16 +29,15 @@ class Session:
         self.effort = (os.getenv("LLM_REASONING_EFFORT", EFFORT) if effort is None else effort).strip()
         self.ask = live(self.key, self.base_url) if self.key else None
 
-    def configure(self, key, base_url, model, effort):
+    def configure(self, payload):
         with self.lock:
             if self.running:
-                raise Stop("正在运行中，请先停止再修改配置")
-            new_key = (key or "").strip() or self.key
-            new_url = (base_url or "").strip() or DEFAULT_BASE_URL
-            new_model = (model or "").strip() or MODEL
-            new_effort = (effort or "").strip()
-            new_ask = live(new_key, new_url)
-            self.key, self.base_url, self.model, self.effort, self.ask = new_key, new_url, new_model, new_effort, new_ask
+                raise Stop("查询进行中，请结束后再修改配置")
+            base, key, model, effort = parse_model_settings(
+                payload, current_base=self.base_url, current_key=self.key, default_effort=self.effort,
+            )
+            ask = live(key, base)
+            self.base_url, self.key, self.model, self.effort, self.ask = base, key, model, effort, ask
 
     def start(self, question):
         with self.lock:
@@ -119,13 +119,8 @@ def serve(session, port):
                 return self.send_error(400)
             if self.path == "/config":
                 try:
-                    session.configure(
-                        payload.get("api_key", ""),
-                        payload.get("base_url", ""),
-                        payload.get("model", ""),
-                        payload.get("effort", ""),
-                    )
-                except Stop as e:
+                    session.configure(payload)
+                except (Stop, ValueError) as e:
                     return self.send({"error": str(e)}, code=400)
                 return self.send(session.state())
             try:

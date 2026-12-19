@@ -1,7 +1,7 @@
 "use strict";
 
 // 页面只掌握显示状态。适配器负责各自的会话校验、请求和日志。
-function createSearchUI({ask, configure, cancel, supportsEffort = false, keepKey = false}) {
+function createSearchUI({ask, cancel, configURL, configHeaders, onConfigured}) {
   const $ = selector => document.querySelector(selector);
   const input = $("#q"), dialog = $("#model-dialog"), key = $("#cfg-key");
   const examples = document.querySelectorAll("#examples button");
@@ -56,12 +56,14 @@ function createSearchUI({ask, configure, cancel, supportsEffort = false, keepKey
   }
 
   function update({configured, model: name, base_url, effort, running = false}) {
+    const first = !model.name;
     model = {configured, name, base_url, effort};
     $("#mode").textContent = configured ? [name, effort].filter(Boolean).join(" · ") : "未配置模型";
     $("#mode").classList.toggle("warn-pill", !configured);
     $("#hint").textContent = !configured ? "请先点击右上角「配置 API Key」" :
       running ? "正在处理…" : "问题与查询结果将发给模型";
     busy(running);
+    if (first && !configured && !running) openSettings();
   }
 
   for (const button of examples) {
@@ -91,13 +93,17 @@ function createSearchUI({ask, configure, cancel, supportsEffort = false, keepKey
     $("#toggle-log").setAttribute("aria-expanded", String(!collapsed));
   };
 
-  $("#reasoning").hidden = !supportsEffort;
-  function openSettings() {
-    key.required = !keepKey || !model.configured;
+  function requireKey() {
+    const base = $("#cfg-url").value.trim().replace(/\/+$/, "");
+    key.required = !model.configured || base !== (model.base_url || "").replace(/\/+$/, "");
     key.placeholder = key.required ? "输入 API Key" : "留空沿用当前 API Key";
+  }
+  $("#cfg-url").oninput = requireKey;
+  function openSettings() {
     $("#cfg-model").value = model.name || "";
     $("#cfg-url").value = model.base_url || "";
     $("#cfg-effort").value = model.effort ?? "high";
+    requireKey();
     $("#model-error").textContent = "";
     dialog.showModal();
   }
@@ -110,8 +116,17 @@ function createSearchUI({ask, configure, cancel, supportsEffort = false, keepKey
     $("#save-model").disabled = true;
     try {
       const settings = {api_key: key.value, model: $("#cfg-model").value, base_url: $("#cfg-url").value};
-      if (supportsEffort) settings.effort = $("#cfg-effort").value;
-      await configure(settings);
+      settings.effort = $("#cfg-effort").value;
+      const headers = configHeaders ? await configHeaders() : {};
+      if (!dialog.open) return;
+      const res = await fetch(configURL, {
+        method: "POST", headers: {"Content-Type": "application/json", ...headers},
+        body: JSON.stringify(settings), redirect: "error", signal: AbortSignal.timeout(15000),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "配置失败，请检查输入");
+      if (onConfigured) onConfigured(data);
+      else update(data);
       dialog.close();
       input.focus();
     } catch (error) {
@@ -124,5 +139,5 @@ function createSearchUI({ask, configure, cancel, supportsEffort = false, keepKey
   function snapshot(count) {
     $("#snapshot").textContent = "只读快照 · " + count + " 份数据集";
   }
-  return {update, snapshot, answer, showAnswer, busy, openSettings};
+  return {update, snapshot, answer, showAnswer, busy};
 }

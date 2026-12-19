@@ -518,17 +518,9 @@ async function sync(initial=false) {
 }
 
 const ui = createSearchUI({
-  supportsEffort: true, keepKey: true,
+  configURL: "/config",
+  onConfigured: render,
   cancel: () => api("/cancel", {}),
-  async configure(settings) {
-    const res = await fetch("/config", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(settings),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "配置失败，请检查输入");
-    render(data);
-  },
   async ask(question) {
     $("#evidence").hidden = true;
     $("#trace").hidden = true;

@@ -80,14 +80,14 @@
     <h2 id="model-dialog-title">配置模型与 API Key</h2>
     <p class="dialog-note">API Key 只保存在本机服务的内存中，停止服务后清空</p>
     <label for="cfg-key">API Key</label>
-    <input id="cfg-key" type="password" autocomplete="new-password" maxlength="4096">
+    <input id="cfg-key" type="password" autocomplete="new-password" maxlength="1000">
     <label for="cfg-model">模型名称</label>
     <input id="cfg-model" type="text" required maxlength="256">
     <label for="cfg-url">接口地址（Base URL）</label>
     <input id="cfg-url" maxlength="2048" type="url" required placeholder="https://api.minimaxi.com/v1">
-    <div id="reasoning" hidden>
+    <div id="reasoning">
       <label for="cfg-effort">推理档位（reasoning_effort，可留空）</label>
-      <input id="cfg-effort" type="text" placeholder="high / low">
+      <input id="cfg-effort" maxlength="64" type="text" placeholder="high / low">
     </div>
     <p id="model-error" role="alert"></p>
     <div class="model-actions">
