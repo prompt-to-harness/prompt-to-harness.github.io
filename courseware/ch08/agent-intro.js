@@ -54,11 +54,6 @@
       if (preview) open.setAttribute('aria-description', preview.previewLabel + '（只读）');
       actions.append(open);
     }
-    const webStory = el('a', 'stage-link', '网页演示分镜 ↗');
-    webStory.href = 'materials.html?story=' + story;
-    webStory.target = '_blank';
-    webStory.rel = 'noopener';
-    actions.append(webStory);
   }
 
   // 只打开双版同题分镜的两页。后续分镜即使补齐快照，也不会在开场一起打开。
