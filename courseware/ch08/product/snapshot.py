@@ -7,7 +7,9 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-FILE = Path(__file__).with_name("data") / "lerobot.db"
+CH07 = Path(__file__).resolve().parents[2] / "ch07"
+FILE = CH07 / "product" / "data" / "lerobot.db"
+ARCHIVE = CH07 / "materials" / "dataset" / "lerobot.db.gz"
 SHA256 = "a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb"
 TABLES = ("datasets", "cameras", "tasks")
 SCHEMA_HELP = "用 SELECT 查询 datasets、cameras、tasks 或 sqlite_schema，或用 PRAGMA table_info(表名) 核对字段。"
