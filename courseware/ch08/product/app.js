@@ -5,7 +5,7 @@ const node = (tag, text) => {
   if (text !== undefined) el.textContent = text;
   return el;
 };
-let datasets, state, idPattern, logView = "chain", activeTurn = null;
+let datasets, state, idPattern, logView = "chain", activeStep = null;
 const selected = new Set();
 
 async function api(path, data) {
@@ -248,7 +248,7 @@ function renderChain(s, events, end) {
     return;
   }
 
-  // 运行中 / 结束后：按轮次聚合为动态 ReAct 步进卡片
+  // 运行中 / 结束后：把每轮拆成独立的「思考与决策（模型）」与「工具查询（代码）」模块卡片
   const turns = [];
   const byTurn = new Map();
   for (const e of events) {
@@ -266,53 +266,117 @@ function renderChain(s, events, end) {
     }
   }
 
-  if (activeTurn === null || !byTurn.has(activeTurn)) {
-    activeTurn = turns.length ? turns[turns.length - 1].turn : null;
+  const cards = [];
+  turns.forEach((t, ti) => {
+    const isLastTurn = ti === turns.length - 1;
+    const isFinal = t.phase === "final";
+    const calls = t.reply?.body?.tool_calls || [];
+    const hasTools = calls.length > 0;
+    const isStoppedHere = isLastTurn && end?.kind === "stopped" && !t.queries.length;
+    const isDoneHere = isLastTurn && end?.kind === "done" && !hasTools && !!t.reply;
+    const isThinking = isLastTurn && s.running && !t.reply;
+
+    // 模块 A：思考与决策（模型）
+    let thinkTitle = `第 ${t.turn} 轮 · 思考与决策`;
+    let thinkSub = "";
+    let thinkBadge = "查看";
+    let thinkBadgeCls = "";
+    if (isStoppedHere) {
+      thinkTitle = `第 ${t.turn} 轮 · 思考与决策（已停止）`;
+      thinkSub = end.reason || "运行提前终止";
+      thinkBadge = "已停止";
+      thinkBadgeCls = " warn";
+    } else if (isFinal) {
+      thinkTitle = `第 ${t.turn} 轮 · 末轮回答（已关工具）`;
+      thinkSub = isDoneHere ? "模型 · 基于已有观察交付最终回答" : "模型 · 正在整理最终回答…";
+      thinkBadge = isDoneHere ? "已交付" : "进行中";
+      thinkBadgeCls = isDoneHere ? " done" : " running";
+    } else if (isThinking) {
+      thinkSub = "模型 · 正在阅读问题与已有观察，决定下一步…";
+      thinkBadge = "进行中";
+      thinkBadgeCls = " running";
+    } else if (hasTools) {
+      thinkSub = `模型 · 决定调用 query（${calls.length} 条 SQL）`;
+    } else if (isDoneHere) {
+      thinkTitle = `第 ${t.turn} 轮 · 思考与决策（交付回答）`;
+      thinkSub = "模型 · 判断证据充分，直接输出最终回答";
+      thinkBadge = "已交付";
+      thinkBadgeCls = " done";
+    } else {
+      thinkSub = "模型 · 已返回公开回复";
+    }
+    cards.push({
+      key: `t${t.turn}-think`,
+      kind: "think",
+      turn: t.turn,
+      title: thinkTitle,
+      sub: thinkSub,
+      badge: thinkBadge,
+      badgeCls: thinkBadgeCls,
+      stopped: isStoppedHere,
+      isRunning: isThinking,
+      arrowAfter: hasTools ? "↓ 模型提出只读 SQL 请求，交给代码执行" : "",
+      data: t,
+      calls,
+      end: isStoppedHere ? end : null,
+    });
+
+    // 模块 B：工具查询（代码）——只要模型发起了工具调用或已有查询返回，就单独成模块
+    if (hasTools || t.queries.length) {
+      const qRunning = isLastTurn && s.running && t.queries.length < calls.length;
+      const errCount = t.queries.filter(q => q.result?.error).length;
+      const totalHits = t.queries.filter(q => !q.result?.error).map(q => q.result.total ?? `≥${q.result.at_least}`);
+      const qStopped = isLastTurn && end?.kind === "stopped" && t.queries.length > 0;
+      let qSub = qRunning
+        ? `代码 · 正在执行只读 SQL（${t.queries.length}/${calls.length}）…`
+        : errCount
+          ? `代码 · 执行 ${t.queries.length} 条 SQL（含 ${errCount} 条报错反馈）`
+          : `代码 · 执行 ${t.queries.length} 条只读 SQL` + (totalHits.length ? `（命中 ${totalHits.join(" / ")} 行）` : "");
+      const nextTurn = turns[ti + 1];
+      let arrowAfter = "";
+      if (nextTurn) {
+        arrowAfter = nextTurn.phase === "final"
+          ? "↓ 已达 5 轮查询上限，程序关闭工具，进入第 6 轮总结"
+          : "↓ 观察结果送回模型，由模型决定下一步";
+      }
+      cards.push({
+        key: `t${t.turn}-tool`,
+        kind: "tool",
+        turn: t.turn,
+        title: `第 ${t.turn} 轮 · 工具查询` + (t.queries.length > 1 ? `（${t.queries.length} 条）` : ""),
+        sub: qSub,
+        badge: qRunning ? "执行中" : qStopped ? "已停止" : errCount ? "含报错" : "查看",
+        badgeCls: qRunning ? " running" : (qStopped || errCount) ? " warn" : "",
+        stopped: qStopped,
+        isRunning: qRunning,
+        arrowAfter,
+        data: t,
+        end: qStopped ? end : null,
+      });
+    }
+  });
+
+  if (activeStep === null || !cards.some(c => c.key === activeStep)) {
+    activeStep = cards.length ? cards[cards.length - 1].key : null;
   }
 
-  turns.forEach((t, idx) => {
-    const isLast = idx === turns.length - 1;
-    const isSelected = activeTurn === t.turn;
-    const isFinal = t.phase === "final";
-    const hasTools = !!(t.reply?.body?.tool_calls?.length);
-    const hasErr = t.queries.some(q => q.result?.error);
-    const isStopped = isLast && end?.kind === "stopped";
-    const isDone = isLast && end?.kind === "done" && !hasTools && !!t.reply;
-    const isRunning = isLast && s.running && !t.reply;
-
+  cards.forEach((c, idx) => {
+    const isSelected = activeStep === c.key;
     const card = node("div");
-    card.className = "react-card" + (isSelected ? " selected" : "") + (isStopped ? " stopped" : "");
-    card.onclick = () => { activeTurn = (activeTurn === t.turn ? null : t.turn); render(state); };
+    card.className = "react-card" + (isSelected ? " selected" : "") + (c.stopped ? " stopped" : "");
+    card.onclick = () => { activeStep = (activeStep === c.key ? null : c.key); render(state); };
 
     const head = node("div");
     head.className = "react-head";
-    const num = node("span", String(t.turn).padStart(2, "0"));
+    const num = node("span", String(idx + 1).padStart(2, "0"));
     num.className = "react-num";
 
     const copy = node("div");
     copy.className = "react-copy";
-    let title = `第 ${t.turn} 轮 · `;
-    let sub = "";
-    if (isStopped) {
-      title += "运行停止";
-      sub = end.reason || "运行提前终止";
-    } else if (isFinal) {
-      title += isDone ? "末轮总结与回答" : "末轮整理回答（已关工具）";
-      sub = "程序关闭 query 工具 · 模型基于已有观察交付最终回答";
-    } else if (hasTools) {
-      title += `决策调用 query（${t.queries.length || t.reply.body.tool_calls.length} 次）`;
-      sub = hasErr ? "模型写 SQL → 代码执行（含报错反馈）→ 返回观察" : "模型写 SQL → 代码只读执行 → 返回观察给模型";
-    } else if (isDone) {
-      title += "决定停止并交付回答";
-      sub = "模型判断已有证据充分，不再发起查询";
-    } else {
-      title += "思考与决策中…";
-      sub = "模型正在阅读问题与已有观察，决定下一步行动";
-    }
-    copy.append(node("strong", title), node("small", sub));
+    copy.append(node("strong", c.title), node("small", c.sub));
 
-    const pill = node("span", isRunning ? "进行中" : isStopped ? "已停止" : isDone ? "已交付" : isSelected ? "收起" : "查看");
-    pill.className = "react-pill" + (isRunning ? " running" : isStopped ? " warn" : isDone ? " done" : "");
+    const pill = node("span", isSelected && c.badge === "查看" ? "收起" : c.badge);
+    pill.className = "react-pill" + c.badgeCls;
     head.append(num, copy, pill);
     card.append(head);
 
@@ -321,58 +385,68 @@ function renderChain(s, events, end) {
       detail.className = "react-detail";
       detail.onclick = ev => ev.stopPropagation();
 
-      // 1. 模型决策部分
-      const thinkBox = node("div");
-      thinkBox.className = "react-sub";
-      const th = node("div");
-      th.className = "react-sub-head";
-      const mTag = node("span", isFinal ? "末轮回答 · 模型" : "思考与决策 · 模型");
-      mTag.className = "actor-tag model";
-      const meta = t.usage ? `${t.usage.seconds}s · 输入 ${t.usage.input} / 输出 ${t.usage.output}` : (isRunning ? "等待模型响应…" : "");
-      th.append(mTag, node("span", meta));
-      thinkBox.append(th);
-      if (t.reply?.body?.content) {
-        const preview = t.reply.body.content.length > 260 ? t.reply.body.content.slice(0, 260) + "…" : t.reply.body.content;
-        thinkBox.append(node("p", preview));
-      } else if (hasTools) {
-        thinkBox.append(node("p", `模型发起 ${t.reply.body.tool_calls.length} 条只读 SQL 查询，等待代码执行结果。`));
-      } else if (isStopped) {
-        thinkBox.append(node("p", `停止原因：${end.reason}`));
-      }
-      detail.append(thinkBox);
-
-      // 2. 代码执行与观察部分
-      t.queries.forEach((q, qi) => {
-        const r = q.result || {};
-        const qBox = node("div");
-        qBox.className = "react-sub";
-        const qh = node("div");
-        qh.className = "react-sub-head";
-        const cTag = node("span", r.error ? `执行报错 · 代码 #${qi + 1}` : `执行与观察 · 代码 #${qi + 1}`);
-        cTag.className = "actor-tag " + (r.error ? "err" : "code");
-        const qSummary = r.error ? (r.code || "error") : `命中 ${r.total ?? "至少 " + r.at_least} 行 · 展示 ${r.shown} 行`;
-        qh.append(cTag, node("span", qSummary));
-        qBox.append(qh, node("pre", q.sql ?? "参数格式有误"));
-        if (r.error) {
-          qBox.append(node("p", r.error));
-        } else if (r.rows?.length) {
-          const tblDetails = node("details");
-          tblDetails.append(node("summary", `查看返回明细（${r.rows.length} 行）`), grid(r.columns, r.rows, "行"));
-          qBox.append(tblDetails);
+      if (c.kind === "think") {
+        const t = c.data;
+        const box = node("div");
+        box.className = "react-sub";
+        const th = node("div");
+        th.className = "react-sub-head";
+        const tag = node("span", t.phase === "final" ? "末轮总结 · 模型" : "思考与决策 · 模型");
+        tag.className = "actor-tag model";
+        const meta = t.usage ? `${t.usage.seconds}s · 输入 ${t.usage.input} / 输出 ${t.usage.output}` : (c.isRunning ? "等待模型响应…" : "");
+        th.append(tag, node("span", meta));
+        box.append(th);
+        if (t.reply?.body?.content) {
+          const preview = t.reply.body.content.length > 320 ? t.reply.body.content.slice(0, 320) + "…" : t.reply.body.content;
+          box.append(node("p", preview));
         }
-        detail.append(qBox);
-      });
+        if (c.calls.length) {
+          c.calls.forEach((call, ci) => {
+            let sqlText = call.function?.arguments || "";
+            try { sqlText = JSON.parse(sqlText).sql ?? sqlText; } catch {}
+            const label = node("p", `决策请求 #${ci + 1}：query(sql)`);
+            box.append(label, node("pre", sqlText));
+          });
+        } else if (c.end) {
+          box.append(node("p", `停止原因：${c.end.reason}`));
+        }
+        detail.append(box);
+      } else {
+        const t = c.data;
+        t.queries.forEach((q, qi) => {
+          const r = q.result || {};
+          const qBox = node("div");
+          qBox.className = "react-sub";
+          const qh = node("div");
+          qh.className = "react-sub-head";
+          const cTag = node("span", r.error ? `报错反馈 · 代码 #${qi + 1}` : `只读查库 · 代码 #${qi + 1}`);
+          cTag.className = "actor-tag " + (r.error ? "err" : "code");
+          const qSummary = r.error ? (r.code || "error") : `命中 ${r.total ?? "至少 " + r.at_least} 行 · 展示 ${r.shown} 行`;
+          qh.append(cTag, node("span", qSummary));
+          qBox.append(qh, node("pre", q.sql ?? "参数格式有误"));
+          if (r.error) {
+            qBox.append(node("p", r.error));
+          } else if (r.rows?.length) {
+            const tblDetails = node("details");
+            tblDetails.append(node("summary", `查看返回明细（${r.rows.length} 行）`), grid(r.columns, r.rows, "行"));
+            qBox.append(tblDetails);
+          }
+          detail.append(qBox);
+        });
+        if (!t.queries.length && c.isRunning) {
+          const waitBox = node("div");
+          waitBox.className = "react-sub";
+          waitBox.append(node("p", "代码正在执行只读 SQL 查询…"));
+          detail.append(waitBox);
+        }
+      }
 
       card.append(detail);
     }
 
     wrap.append(card);
-
-    if (idx < turns.length - 1) {
-      const nextFinal = turns[idx + 1].phase === "final";
-      const arrow = node("div", nextFinal
-        ? "↓ 已达 5 轮查询上限，程序关闭工具，进入第 6 轮总结"
-        : "↓ 观察结果送回模型，由模型决定下一步");
+    if (c.arrowAfter) {
+      const arrow = node("div", c.arrowAfter);
       arrow.className = "react-arrow";
       wrap.append(arrow);
     }
@@ -470,7 +544,7 @@ $("form").onsubmit = async event => {
   $("#answer-empty").hidden = false;
   $("#answer-empty").textContent = "正在检索…";
   $("#status").textContent = "正在提交…";
-  activeTurn = null;
+  activeStep = null;
   try {
     await api("/ask", {question:$("textarea").value});
     selected.clear();
