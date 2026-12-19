@@ -29,18 +29,19 @@
 
 <a id="lesson-8"></a>
 
-## 第 8 课的文档职责与更新规则
+## 第 8 课与第 9 课的文档职责与更新规则
 
-第 8 课从 2026-12-13 开始准备，主题是 **Agent 版机器人数据集检索助手**。核对旧文档时，先确认它描述的产品、课次和版本。较早材料中的课序、任务和验收条件只有与当前大纲及讲师决定相符时才沿用。原始讨论、调研建议、历史审查和演示样稿只说明当时的情况。
+第 7–9 课已统一切换为 **LeRobot 机器人数据集检索助手**（第 7 课 Workflow 版 → 第 8 课 Agent 版与 Agent Harness → 第 9 课回到开发产品的 Coding Agent 用 Harness）。早期文档（包括尚未统一刷新的平台交付版 [course-outline.md](../course-outline.md)）中关于 `dependency-cruiser` 的第 7–9 章规划已废弃，**不再沿用**。
+
+第 8 课从 2026-12-13 开始准备，主题是 **Agent 版机器人数据集检索助手**。核对旧文档时，先确认它描述的产品、课次和版本。原始讨论、调研建议、历史审查和演示样稿只说明当时的情况。
 
 | 接手时要解决的问题 | 到哪里读、在哪里改 |
 | --- | --- |
 | 哪些规则始终适用 | [AGENTS.md](../../AGENTS.md) 管协作、公开边界和任务入口。课次进度留在对应 Discussion |
-| 对外讲什么、学员做什么 | [平台大纲](../course-outline.md#ch08) 管课程介绍、项目与对外范围。[内部大纲](../outline/course-outline-internal.md#ch08) 管目标、课序、演示、练习和验收 |
-| 整课为什么这样讲 | [Discussion 的四节设计](../outline/ch08-discussion.md#sections)保留知识主线、顺序、各节讲法与教学边界。单独授权修改分节稿时，不改总览 |
+| 整课目标、主线与四节设计 | [Discussion 的四节设计](../outline/ch08-discussion.md#sections)是第 8 课唯一教学主线源，保留知识主线、顺序、各节讲法与教学边界。单独授权修改分节稿时，不改总览 |
 | 本轮做到哪一步 | [制作进度与材料缺口](../outline/ch08-discussion.md#teaching)按节说明实际入口、检查范围、缺项和下一步 |
 | 每一段怎样讲、怎样看 | 查阅 [8.1](../outline/ch08-01-narrative.md)、[8.2](../outline/ch08-02-narrative.md)、[8.3](../outline/ch08-03-narrative.md)、[8.4](../outline/ch08-04-narrative.md) 的分节备课稿。各稿的目标边界和专项说明按[分节稿规范](courseware-workflow.md#ch08-storyboard-spec)组织 |
-| 同一道题在哪里改、怎样复制 | 见[原问维护与复制核对](../../courseware/ch08/README.md#queries)。8.1 [核心分镜](../outline/ch08-01-narrative.md#ch08-81-ppt)先用 Q1 比两版，再比同一版 Agent 的两次 Q1，随后换到 Q2，可选加 Q3。8.2 的 E1–E5 用 Q2，E6 用 Q3，收尾回到 Q1。产品和实验分别核对运行证据 |
+| 同一道题在哪里改、怎样复制 | 统一以 [queries.json](../../courseware/ch08/queries.json) 和各节节源（`section-8.X.json`）为准，维护流程见[原问维护与复制核对](../../courseware/ch08/README.md#queries) |
 | 第 8 课在哪里修改 | 按[维护指南](../../courseware/ch08/README.md)选择任务，参照[各节结构](../../courseware/ch08/README.md#sections)定位字段 |
 | 实际播放什么 | 用[课件入口](courseware-workflow.md#第-8-课的实际入口)核对展示效果。由页面追溯数据来源时查[文件架构](../../courseware/ch08/README.md#files) |
 | 哪些记录可以用 | [P 产品规程](lesson-8-agent-build.md#handoff) 管产品交验，[E 实验指南](lesson-8-experiments.md) 管机制实验，[T 教学材料指南](lesson-8-teaching.md#selection) 管取材与两版对照。只有讲师指定的记录才能接入课件 |
