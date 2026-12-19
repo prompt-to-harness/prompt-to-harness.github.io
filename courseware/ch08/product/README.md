@@ -4,7 +4,7 @@
 
 ## 在仓库根目录运行
 
-先配置 MiniMax API Key（与 0.2 和 8.2 一致，优先读 `MINIMAX_API_KEY`，也兼容 `LLM_API_KEY`）：
+默认使用 MiniMax 接口（`https://api.minimaxi.com/v1`）与 `MiniMax-M4`（`reasoning_effort=high`），支持任意 OpenAI 兼容服务（通过 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_REASONING_EFFORT`、`LLM_API_KEY` 配置；兼容 `MINIMAX_API_KEY` / `KIMI_API_KEY`）：
 
 ```sh
 read -s "MINIMAX_API_KEY?MiniMax API key: "
@@ -18,6 +18,15 @@ python3 courseware/ch08/product/app.py
 ```
 
 浏览器打开 `http://127.0.0.1:8865/` 即可提问，按 Ctrl+C 停止。
+
+## 批量评测（Inspect AI）
+
+直调 `agent.run()` 跑第 7 课 34 题开发集，结果输出到 `lab-runs/ch08-eval/`：
+
+```sh
+uv run python courseware/ch08/product/lerobot_eval.py
+uv run inspect view --log-dir lab-runs/ch08-eval
+```
 
 ## 核心结构
 

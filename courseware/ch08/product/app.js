@@ -207,7 +207,7 @@ function delivery(end, events) {
 function render(s) {
   state = s;
   const events = s.events, end = events.find(e => ["done","stopped"].includes(e.kind));
-  $("#mode").textContent = (s.model || "MiniMax-M4") + " · high";
+  $("#mode").textContent = [s.model || "MiniMax-M4", s.effort].filter(Boolean).join(" · ");
   $("textarea").readOnly = s.running;
   $("#go").disabled = s.running;
   $("#go").hidden = s.running;

@@ -36,6 +36,20 @@ class Loop(unittest.TestCase):
             self.assertEqual([t["function"]["name"] for t in events[0]["body"]["tools"]], ["query"])
             self.assertEqual(events[0]["body"]["max_completion_tokens"], OUTPUT)
 
+    def test_thinking_strip_and_passthrough(self):
+        ask, events = simulate(
+            reply("<think>step1</think>先查一下", [call("select count(*) from datasets")], reasoning_content="secret-r1"),
+            reply("<think>step2</think>共 350 份"),
+        )
+        self.assertEqual(ask.call_count, 2)
+        self.assertEqual(events[-1], dict(kind="done", text="共 350 份"))
+        # 公开事件流不泄露思考内容
+        self.assertNotIn("secret-r1", encode(events))
+        self.assertNotIn("step1", encode(events))
+        # 但发给模型的第二轮历史消息自动透传上一轮 reasoning_content
+        second_msgs = ask.call_args_list[1].args[0]["messages"]
+        self.assertEqual(second_msgs[2].get("reasoning_content"), "secret-r1")
+
     def test_follow_up(self):
         calls = [call("select avg(downloads) from datasets where fps=25")]
         second = call("select id from datasets where fps=25 and downloads>2385")
