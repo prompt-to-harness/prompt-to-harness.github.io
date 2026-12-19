@@ -11,7 +11,7 @@ from pathlib import Path
 
 import snapshot
 from agent import EFFORT, MODEL, run
-from service import live
+from service import DEFAULT_BASE_URL, live
 from snapshot import Stop, catalog, encode
 
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -19,15 +19,31 @@ STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascri
 
 
 class Session:
-    def __init__(self, ask):
-        self.ask = ask
+    def __init__(self, key="", base_url=None, model=None, effort=None):
         self.lock, self.cancel = threading.Lock(), threading.Event()
         self.events, self.question, self.running = [], "", False
+        self.key = key
+        self.base_url = (base_url or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).strip()
+        self.model = (model or os.getenv("LLM_MODEL") or MODEL).strip()
+        self.effort = (os.getenv("LLM_REASONING_EFFORT", EFFORT) if effort is None else effort).strip()
+        self.ask = live(self.key, self.base_url) if self.key else None
+
+    def configure(self, key, base_url, model, effort):
+        with self.lock:
+            if self.running:
+                raise Stop("正在运行中，请先停止再修改配置")
+            new_key = (key or "").strip() or self.key
+            new_url = (base_url or "").strip() or DEFAULT_BASE_URL
+            new_model = (model or "").strip() or MODEL
+            new_effort = (effort or "").strip()
+            new_ask = live(new_key, new_url)
+            self.key, self.base_url, self.model, self.effort, self.ask = new_key, new_url, new_model, new_effort, new_ask
 
     def start(self, question):
         with self.lock:
-            if self.running:
+            if self.running or self.ask is None:
                 return False
+            ask_fn, model, effort = self.ask, self.model, self.effort
             self.events, self.question, self.running = [], question, True
             self.cancel.clear()
             start = time.monotonic()
@@ -38,7 +54,7 @@ class Session:
 
             def work():
                 try:
-                    run(question, self.ask, emit, self.cancel.is_set)
+                    run(question, ask_fn, emit, self.cancel.is_set, model=model, reasoning_effort=effort)
                 finally:
                     with self.lock:
                         self.running = False
@@ -48,21 +64,21 @@ class Session:
 
     def state(self):
         with self.lock:
-            model = os.getenv("LLM_MODEL") or MODEL
-            effort = os.getenv("LLM_REASONING_EFFORT", EFFORT).strip()
-            return dict(model=model, effort=effort, running=self.running, question=self.question, events=self.events.copy())
+            return dict(configured=self.ask is not None, model=self.model, effort=self.effort,
+                        base_url=self.base_url, running=self.running, question=self.question,
+                        events=self.events.copy())
 
 
-def serve(session, port, key=""):
+def serve(session, port):
     items = catalog()
 
     class Page(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
-        def send(self, obj, mime="application/json"):
+        def send(self, obj, mime="application/json", code=200):
             data = obj if isinstance(obj, bytes) else encode(obj).encode()
-            self.send_response(200)
+            self.send_response(code)
             self.send_header("Content-Type", mime + "; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
@@ -96,10 +112,27 @@ def serve(session, port, key=""):
                 return self.send({})
             try:
                 n = int(self.headers.get("Content-Length", "0"))
-                if self.path != "/ask" or not 0 < n <= 8192:
+                if not 0 < n <= 8192:
                     raise ValueError
-                q = json.loads(self.rfile.read(n))["question"].strip()
-                if not q or len(q.encode()) > 6000 or (key and key in q):
+                payload = json.loads(self.rfile.read(n))
+            except (ValueError, TypeError):
+                return self.send_error(400)
+            if self.path == "/config":
+                try:
+                    session.configure(
+                        payload.get("api_key", ""),
+                        payload.get("base_url", ""),
+                        payload.get("model", ""),
+                        payload.get("effort", ""),
+                    )
+                except Stop as e:
+                    return self.send({"error": str(e)}, code=400)
+                return self.send(session.state())
+            try:
+                if self.path != "/ask":
+                    raise ValueError
+                q = payload["question"].strip()
+                if not q or len(q.encode()) > 6000 or (session.key and session.key in q):
                     raise ValueError
             except (ValueError, KeyError, AttributeError, TypeError):
                 return self.send_error(400)
@@ -136,9 +169,10 @@ if __name__ == "__main__":
     session = None
     try:
         ensure_db()
-        session = Session(live(key))
-        with serve(session, args.port, key) as server:
-            print(f"http://127.0.0.1:{server.server_port}/  {os.getenv('LLM_MODEL') or MODEL}", flush=True)
+        session = Session(key=key)
+        with serve(session, args.port) as server:
+            tag = session.model if session.ask else "未配置模型（可在网页右上角配置）"
+            print(f"http://127.0.0.1:{server.server_port}/  {tag}", flush=True)
             server.serve_forever()
     except Stop as e:
         raise SystemExit(str(e)) from None

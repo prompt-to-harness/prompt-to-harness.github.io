@@ -38,7 +38,30 @@ button:disabled { opacity: .45; cursor: default; }
 h1.brand { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .brand small { font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 13px; }
 .top .sp { flex: 1; }
-.pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; }
+.pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; background: transparent; }
+.pill.warn-pill { border-color: transparent; background: var(--warn-soft); color: var(--warn); }
+#configure-model { padding: 4px 12px; background: var(--panel); color: var(--ink); border: 1px solid var(--line2); }
+#configure-model:hover { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+
+/* 模型配置弹窗（对齐 Workflow） */
+#model-dialog {
+  width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.75rem); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line2); border-radius: 16px; box-shadow: 0 16px 60px #0004;
+}
+#model-dialog::backdrop { background: #101b19a6; }
+#model-dialog h2 { font-size: 18px; margin: 0; }
+.dialog-note { margin: .55rem 0 1rem; font-size: 13px; color: var(--muted); }
+#model-dialog label { display: block; margin: .75rem 0 .25rem; font-size: 13px; font-weight: 600; color: var(--ink2); }
+#model-dialog input {
+  width: 100%; padding: .55rem .75rem; font: inherit; font-size: 14px; color: var(--ink);
+  background: var(--raised); border: 1px solid var(--line2); border-radius: 8px;
+}
+#model-dialog input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#model-error { color: var(--bad); font-size: 13px; font-weight: 600; min-height: 1.2em; margin-top: .75rem; }
+.model-actions { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1rem; }
+.model-actions button { padding: .5rem .95rem; border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; }
+#cancel-model { border-color: var(--line2); background: var(--raised); color: var(--ink); font-weight: 500; }
 
 /* 左侧主区：左上提问 + 左下最终回答 */
 .wrap {
@@ -94,6 +117,15 @@ textarea::placeholder { color: var(--muted); }
   overflow-y: auto; overflow-wrap: anywhere;
 }
 .log-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.collapse-btn {
+  font-size: 12px; padding: 4px 10px; border-radius: 8px;
+  border: 1px solid var(--line2); background: var(--panel); color: var(--ink2); white-space: nowrap;
+}
+.collapse-btn:hover { border-color: var(--accent-line); color: var(--accent); }
+body.log-collapsed { grid-template-columns: minmax(0, 1fr) calc(68px + var(--gutter)); }
+body.log-collapsed .log-panel { padding: 16px 10px; overflow: hidden; }
+body.log-collapsed .log-top { flex-direction: column; margin: 0; gap: 10px; }
+body.log-collapsed .log-title-text, body.log-collapsed .log-body { display: none; }
 .log-status {
   font-size: 13px; color: var(--ink2); padding: 2px 0 2px 10px;
   border-left: 3px solid var(--ok); margin-bottom: 12px; white-space: pre-line;
