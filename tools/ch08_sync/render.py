@@ -71,23 +71,16 @@ def table_row(cols):
     return "| " + " | ".join(cols) + " |"
 
 
-def loop(ch):
-    lines = read(ch / "materials/minimal-agent/agent.py").splitlines()
-    start = lines.index('    messages = [{"role": "user", "content": question}]')
-    end = next(i for i in range(start, len(lines)) if lines[i].startswith("    answer = "))
-    out = []
-    for line in lines[start:end]:
-        if line.strip().startswith(("rec = ", "rec.record_", "t0 = ", "t1 = ")):
-            continue
-        out.append(line[4:] if line.startswith("    ") else line)
-    while out and not out[-1].strip():
-        out.pop()
-    code = "\n".join(out)
-    ensure(
-        "for turn in range(1, max_turns + 1):" in code and "if turn == max_turns:" in code,
-        "minimal-agent/agent.py 循环切片不完整",
-    )
-    return code
+# PPT 用伪代码展示决策、执行与观察。接口格式和末轮检查留到源码演示。
+LOOP_DEMO = """messages = [user_message(question)]
+for _ in range(max_turns):
+    reply = llm(messages, tools=[TOOL])
+    messages.append(reply)
+    if not reply.tool_calls:
+        break
+    for call in reply.tool_calls:
+        result = run_tool(call)
+        messages.append(tool_message(call, result))"""
 
 
 def keyed(items, label):
@@ -457,7 +450,7 @@ def reading_script(ch, read_rows):
     harness = read(ch / "harness-loop.js")
     a = harness.index("  const read = {")
     b = harness.index("  function experiment(", a)
-    code = loop(ch)
+    code = LOOP_DEMO
     ensure("`" not in code and "$" + "{" not in code, "源码需要转义")
     reading = (
         "  const read = {\n" + "\n".join(read_rows) + "\n  };\n  const loopCode = `" + code + "`;\n"

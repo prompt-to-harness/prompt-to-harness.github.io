@@ -39,7 +39,16 @@ body.ch08[data-mode="slides"] .recap-muted { opacity: .66; }
 .lc-demo { color: var(--teal); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .lc-demo:hover { text-decoration: underline; }
 .lc-notes { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-body.ch08[data-mode="slides"] .lc-notes { padding-top: 96px; }
+.lc-history { display: grid; gap: 7px; }
+.lc-history header {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px;
+  font: 700 16px/1.5 var(--font-body); color: var(--p-ink);
+}
+.lc-history header span { color: var(--teal); font-size: 14px; }
+.lc-result {
+  padding: 10px 14px; border: 1.5px dashed var(--teal); border-radius: 8px;
+  font: 600 15px/1.5 var(--font-body); color: var(--teal);
+}
 .lc-card {
   background: var(--p-card); border: 1.5px solid var(--p-rule); border-left: 4.5px solid var(--c);
   border-radius: 8px; padding: 8px 13px; min-width: 0;
@@ -48,7 +57,6 @@ body.ch08[data-mode="slides"] .lc-notes { padding-top: 96px; }
 .lc-card.is-muted { opacity: .45; }
 .lc-card h3 { margin: 0 0 2px; font: 700 17px/1.3 var(--font-body); color: var(--ct); }
 .lc-card p { margin: 0; font: 400 14.5px/1.38 var(--font-body); color: var(--p-ink); }
-.lc-card.is-audit { border-style: dashed; border-left-style: solid; }
 body.ch08[data-mode="scroll"] .loop-code .scene-content { container-type: inline-size; }
 body.ch08[data-mode="scroll"] .lc-grid { grid-template-columns: 1fr; }
 body.ch08[data-mode="scroll"] .lc-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -64,10 +72,7 @@ body.ch08[data-mode="scroll"] .lc-notes { display: grid; grid-template-columns: 
 }
 .loop-phases button[aria-pressed=true] { color: var(--ct); }
 .loop-phases button:hover { background: var(--cl); }
-.loop-sequence, body.ch08[data-mode="scroll"] .loop-phases { display: none; }
-body.ch08[data-mode="slides"] :is([data-phase="request"] [data-view="request"],
-  [data-phase="result"] [data-view="result"], [data-phase="feedback"] [data-view="feedback"]),
-body.ch08[data-mode="scroll"] .loop-sequence[data-view="feedback"] { display: block; }
+body.ch08[data-mode="scroll"] .loop-phases { display: none; }
 body.ch08[data-mode="scroll"] .agent-loop .course-sketch { min-width: 850px; }
 body.ch08[data-mode="scroll"] .agent-loop .diagram-scroll { overflow-x: auto; }
 body.ch08[data-mode="slides"] .loop-reading { display: none; }
