@@ -178,11 +178,14 @@ function delivery(end, events) {
   const root = $("#delivery"), text = $("#text"), mentions = $("#mentions");
   root.querySelector(":scope > details")?.remove();
   root.hidden = !end;
+  $("#answer-empty").hidden = !!end;
+  if (!end) $("#answer-empty").textContent = state?.running ? "正在检索…" : "暂无回答";
   mentions.hidden = true;
   if (!end) return;
   const stopped = end.kind === "stopped";
   root.classList.toggle("stopped", stopped);
-  $("#delivery h2").textContent = stopped ? "已停止 · " + end.reason : "回答";
+  $("#delivery > h3").textContent = stopped ? "已停止 · " + end.reason : "";
+  $("#delivery > h3").hidden = !stopped;
   const progress = events.filter(e => e.kind === "reply" && e.body.tool_calls && e.body.content).at(-1);
   const content = stopped ? (progress ? "中途说明，尚未确认\n" + progress.body.content + "\n\n" : "") +
     (events.some(e => e.kind === "query" && e.result.rows) ? "下方保留已查资料，尚未得到最终结论。" : "没有可核对的查询结果。") : end.text;
@@ -211,13 +214,13 @@ function render(s) {
   $("textarea").readOnly = s.running;
   $("#go").disabled = s.running;
   $("#go").hidden = s.running;
-  $("#go").textContent = "开始检索";
+  $("#go").textContent = "查询";
   $("#cancel").hidden = !s.running;
   $("#hint").textContent = s.running ? "正在处理，最多 6 次请求" : "问题与查询结果将发给模型";
   const usage = events.filter(e => e.kind === "usage");
   const sum = key => usage.reduce((n,e) => n+e[key], 0);
   const progress = events.some(e => e.phase === "final") ? "查询已结束，正在整理回答…" : "正在检索…";
-  $("#status").textContent = [s.running ? progress : end ? (end.kind === "done" ? "正常结束" : "未完成") + " · " + end.elapsed + " 秒" : "",
+  $("#status").textContent = [s.running ? progress : end ? (end.kind === "done" ? "正常结束" : "未完成") + " · " + end.elapsed + " 秒" : "等待提问",
     usage.length ? "已计量 " + usage.length + " 次 · 输入 " + sum("input") + " / 输出 " + sum("output") + " Token" : ""].filter(Boolean).join("　");
   delivery(end, events);
   const queries = events.filter(e => e.kind === "query");
@@ -263,7 +266,13 @@ async function sync(initial=false) {
 $("form").onsubmit = async event => {
   event.preventDefault();
   $("#go").disabled = true;
-  document.querySelectorAll("section").forEach(section => section.hidden = true);
+  $("#delivery").hidden = true;
+  $("#mentions").hidden = true;
+  $("#compare").hidden = true;
+  $("#evidence").hidden = true;
+  $("#trace").hidden = true;
+  $("#answer-empty").hidden = false;
+  $("#answer-empty").textContent = "正在检索…";
   $("#status").textContent = "正在提交…";
   try {
     await api("/ask", {question:$("textarea").value});
