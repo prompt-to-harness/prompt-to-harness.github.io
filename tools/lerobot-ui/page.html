@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeRobot 数据集检索 · {{name}}</title>
+  <link rel="icon" href="data:,">
+{{assets}}
+  <link rel="stylesheet" href="style.css">
+  <script src="{{script}}" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 20h8"/><path d="M9 20v-5l5-5"/><circle cx="9" cy="15" r="1.6"/><circle cx="14" cy="10" r="1.6"/>
+      <path d="M14 10l3-4"/><path d="M17 6l2 1M17 6l-.5 2.2"/>
+    </svg>
+  </div>
+  <h1 class="brand">LeRobot 数据集检索 <small>{{name}}</small></h1>
+  <div class="sp"></div>
+  <span class="pill" id="snapshot">正在读取快照…</span>
+  <span class="pill" id="mode"></span>
+  <button type="button" class="pill" id="configure-model">配置 API Key</button>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="card-panel" aria-labelledby="question-title">
+    <h2 id="question-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8m-8 4h5"/></svg>
+      提问
+    </h2>
+    <form class="ask" id="ask">
+      <textarea aria-label="检索问题" rows="2" required id="q" maxlength="{{limit}}" placeholder="输入想查找的数据集、机器人或任务条件"></textarea>
+      <div class="ask-actions">
+        <button type="button" id="cancel" hidden>停止</button>
+        <button id="go" disabled>查询</button>
+      </div>
+    </form>
+    <div id="examples" role="group" aria-label="示例问题">
+      <button type="button">下载量最高的 5 个数据集</button>
+      <button type="button">RoboCOIN 一共发布了多少个数据集？</button>
+      <button type="button">LeRobot 怎么安装？</button>
+    </div>
+    <p id="hint" role="status" class="sub-hint"></p>
+  </section>
+
+  <section class="card-panel" id="answer-panel" aria-labelledby="answer-title">
+    <h2 id="answer-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 12h8M8 16h5"/></svg>
+      最终回答
+    </h2>
+    <p id="answer-empty" class="empty-note">暂无回答</p>
+    <div id="delivery" hidden><h3></h3><div id="text"></div></div>
+    <div id="mentions" hidden></div>
+    <div id="compare" hidden></div>
+  </section>
+</main>
+
+<aside class="log-panel" aria-label="运行日志">
+  <div class="log-top">
+    <h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="5" cy="12" r="1.5"/><path d="M10 5h10M10 12h10M10 19h7"/></svg>
+      <span class="log-title-text">运行日志</span>
+    </h2>
+    <button type="button" class="collapse-btn" id="toggle-log" aria-expanded="true">收起</button>
+  </div>
+  <div class="log-body">
+{{log}}
+  </div>
+</aside>
+
+<dialog id="model-dialog" aria-labelledby="model-dialog-title">
+  <form id="model-form" method="dialog">
+    <h2 id="model-dialog-title">配置模型与 API Key</h2>
+    <p class="dialog-note">仅保存在当前本机进程内存中，关闭服务后清空，不会写入磁盘。</p>
+    <label for="cfg-key">API Key</label>
+    <input id="cfg-key" type="password" autocomplete="new-password" maxlength="4096">
+    <label for="cfg-model">模型名称</label>
+    <input id="cfg-model" type="text" required maxlength="256">
+    <label for="cfg-url">接口地址（Base URL）</label>
+    <input id="cfg-url" maxlength="2048" type="url" required placeholder="https://api.minimaxi.com/v1">
+    <div id="reasoning" hidden>
+      <label for="cfg-effort">推理档位（reasoning_effort，可留空）</label>
+      <input id="cfg-effort" type="text" placeholder="high / low">
+    </div>
+    <p id="model-error" role="alert"></p>
+    <div class="model-actions">
+      <button type="button" id="cancel-model">取消</button>
+      <button type="submit" id="save-model">保存配置</button>
+    </div>
+  </form>
+</dialog>
+{{extras}}
+</body>
+</html>
