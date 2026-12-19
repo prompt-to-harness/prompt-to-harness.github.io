@@ -141,7 +141,7 @@
     const program = 675, model = 1066, tool = 114;
     const label = [
       request,
-      !onlyQuestion && '用户只提问一次，这次程序调用模型两次。',
+      detailed ? '用户只提问一次，这次程序调用模型两次。' : !onlyQuestion && '用户只提问一次，程序先发起第 1 次调用。',
       detailed && '第一次调用时模型提出工具请求。',
       result && '程序校验并调用查询工具，记录先返回程序。',
       phase === 'result' && '此时模型还没看到记录。',
@@ -182,10 +182,12 @@
         message(program, 211, 246, '校验通过后执行', 'tool', 'program:tool'),
         message(211, program, 305, '返回查询结果', 'tool', 'tool:program', true),
       ] : [],
-      // 先标出两次调用。逐段展开时，尚未发生的调用只保留淡色定位。
-      `<g class="second-call${!sent && detailed ? ' pending' : ''}">`,
-      call(2, 324, sent ? '原问、请求和结果' : '', sent ? 'ctx' : 'agent'),
-      '</g>',
+      // 第 2 步只画到第 1 次调用；第 3 步逐段展开时，尚未发生的第 2 次调用保留淡色定位。
+      detailed ? [
+        `<g class="second-call${!sent ? ' pending' : ''}">`,
+        call(2, 324, sent ? '原问、请求和结果' : '', sent ? 'ctx' : 'agent'),
+        '</g>',
+      ] : [],
     ]);
   }
 
