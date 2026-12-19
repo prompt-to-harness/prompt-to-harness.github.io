@@ -1,12 +1,15 @@
 """单机本地网页，回放只读最近一问的公开事件。"""
 import argparse
+import gzip
 import json
 import os
+import shutil
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import snapshot
 from agent import run
 from service import EXAMPLE, demo, live
 from snapshot import Stop, catalog, encode
@@ -110,16 +113,49 @@ def serve(session, port, key=""):
     return ThreadingHTTPServer(("127.0.0.1", port), Page)
 
 
+def resolve_db(explicit=None):
+    if explicit:
+        path = explicit.expanduser().resolve()
+        if not path.is_file():
+            raise Stop(f"找不到数据库：{path}")
+        return path
+    local = snapshot.FILE
+    if local.is_file():
+        return local
+    parents = Path(__file__).resolve().parents
+    if len(parents) >= 3:
+        ch_root = parents[2]
+        ch07_db = ch_root / "ch07" / "product" / "data" / "lerobot.db"
+        if ch07_db.is_file():
+            return ch07_db
+        ch07_gz = ch_root / "ch07" / "materials" / "dataset" / "lerobot.db.gz"
+        if ch07_gz.is_file():
+            local.parent.mkdir(parents=True, exist_ok=True)
+            tmp = local.with_suffix(".db.tmp")
+            print("正在从第 7 课随附快照解压只读数据库...", flush=True)
+            try:
+                with gzip.open(ch07_gz, "rb") as src, tmp.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                tmp.replace(local)
+            except BaseException:
+                tmp.unlink(missing_ok=True)
+                raise
+            return local
+    raise Stop(f"找不到数据库：{local}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--replay", type=Path)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--db", type=Path, help="指定已有只读快照 lerobot.db")
     parser.add_argument("--port", type=int, default=8769)
     args = parser.parse_args()
     key = os.environ.pop("LLM_API_KEY", "") if args.live else ""
     try:
+        snapshot.FILE = resolve_db(args.db)
         if args.replay:
             log = json.loads(args.replay.read_bytes())
             session = Session(None, "replay")

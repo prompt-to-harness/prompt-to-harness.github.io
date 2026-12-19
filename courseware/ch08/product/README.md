@@ -1,11 +1,11 @@
 # LeRobot 数据集检索助手 · A01 极简版
 
-本地试用版，使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。把单独取得的快照放在本目录的 `data/lerobot.db`。启动时会核对 SHA-256。
+本地试用版，使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。直接从仓库根目录启动即可；若本目录缺少 `data/lerobot.db`，会自动复用第 7 课已解压的数据库或从 `courseware/ch07/materials/dataset/lerobot.db.gz` 解压，启动时会核对 SHA-256。也可用 `--db /path/to/lerobot.db` 指定已有快照。
 
-在本目录运行以下命令，打开 [本地网页](http://127.0.0.1:8769/)。
+在仓库根目录运行以下命令，打开 [本地网页](http://127.0.0.1:8769/)（加 `--port 8865` 可对齐 8.1 对比页端口）：
 
 ```sh
-uv run python app.py
+python3 -B courseware/ch08/product/app.py
 ```
 
 默认只演示一道固定问题。模型回复由本地程序模拟，SQL 在快照上真实执行。按 Ctrl+C 停止。
@@ -13,7 +13,7 @@ uv run python app.py
 要自由提问，先在终端环境中配置 `LLM_API_KEY`，确认问题与查询结果可以发给 MiniMax，再启动真实模式。每次点击检索都会产生模型费用。
 
 ```sh
-uv run python app.py --live
+python3 -B courseware/ch08/product/app.py --live --port 8865
 ```
 
 每问独立。前 5 次请求中，模型可以随时直接回答，也可以通过 `query` 执行只读 SQL。模型提前答完，程序就结束。若第 5 次仍需查询，程序执行完这一轮查询后，在第 6 次请求中关闭工具，保留原问题、此前的公开消息和查询结果，提示模型依据已有资料作答，说明未能确认的部分及其影响。运行记录会标出这次最终回答请求。
