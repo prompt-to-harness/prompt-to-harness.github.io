@@ -82,6 +82,8 @@
   let current = Math.max(0, scenes.findIndex(scene => `#${scene.id}` === location.hash));
   const hasSteps = scenes.some(scene => scene.steps?.length);
   const lastStep = index => Math.max(0, (scenes[index].steps?.length || 1) - 1);
+  // 多段口播可以共用一个静态画面。直达链接仍按口播定位，翻页按画面前进。
+  const lastStop = index => scenes[index].singleStop ? 0 : lastStep(index);
   let currentStep = Math.max(0, Math.min(lastStep(current), Math.trunc(Number(new URLSearchParams(location.search).get('step')) || 0)));
   let observer;
   let resume = null;
@@ -113,7 +115,9 @@
   });
   protectLinks(document);
   new MutationObserver(() => protectLinks(document)).observe(lesson, {childList: true, subtree: true});
-  nav.innerHTML = scenes.map((scene, index) => (index === 0 || scenes[index - 1].segment !== scene.segment ? `<p class="nav-group">${scene.segment}</p>` : '')
+  const showGroup = (scene, index) => (index === 0 || scenes[index - 1].segment !== scene.segment)
+    && !(scene.singleStop && scene.label === scene.segment);
+  nav.innerHTML = scenes.map((scene, index) => (showGroup(scene, index) ? `<p class="nav-group">${scene.segment}</p>` : '')
     + `<a href="#${scene.id}" data-index="${index}">${window.lesson.navNumbers === false ? '' : `<span>${pptLocator?.label(scene.id) ?? String(index + 1).padStart(2, '0')}</span>`}${scene.label}</a>`).join('');
   const sections = [...lesson.querySelectorAll('.scene')];
 
@@ -150,8 +154,8 @@
       pageBadge.textContent = `${page}/${total}`;
       if (hasSteps && mode === 'slides') position.textContent += ` · ${currentStep + 1}/${lastStep(current) + 1} 步`;
     }
-    document.querySelector('#previous').disabled = mode === 'slides' ? current === 0 && currentStep === 0 : !adjacentLessons.previous;
-    document.querySelector('#next').disabled = mode === 'slides' ? current === scenes.length - 1 && currentStep === lastStep(current) : !adjacentLessons.next;
+    document.querySelector('#previous').disabled = mode === 'slides' ? current === 0 && (currentStep === 0 || scenes[current].singleStop) : !adjacentLessons.previous;
+    document.querySelector('#next').disabled = mode === 'slides' ? current === scenes.length - 1 && currentStep >= lastStop(current) : !adjacentLessons.next;
     document.querySelector('#previous').textContent = mode === 'slides' ? (hasSteps ? '← 上一步' : '← 上一页') : adjacentLessons.previous?.textContent.trim() || '← 上一节';
     document.querySelector('#next').textContent = mode === 'slides' ? (hasSteps ? '下一步 →' : '下一页 →') : adjacentLessons.next?.textContent.trim() || '下一节 →';
     for (const id of ['previous', 'next']) {
@@ -177,9 +181,9 @@
     });
   }
   function advance(direction) {
-    if (mode === 'slides' && direction > 0 && currentStep < lastStep(current)) go(current, false, currentStep + 1);
-    else if (mode === 'slides' && direction < 0 && currentStep > 0) go(current, false, currentStep - 1);
-    else if (direction < 0 && current > 0) go(current - 1, false, mode === 'slides' ? lastStep(current - 1) : 0);
+    if (mode === 'slides' && direction > 0 && currentStep < lastStop(current)) go(current, false, currentStep + 1);
+    else if (mode === 'slides' && direction < 0 && currentStep > 0 && !scenes[current].singleStop) go(current, false, currentStep - 1);
+    else if (direction < 0 && current > 0) go(current - 1, false, mode === 'slides' ? lastStop(current - 1) : 0);
     else if (direction > 0 && current < scenes.length - 1) go(current + 1);
   }
   function watchScroll() {
@@ -336,7 +340,7 @@
       if (['ArrowRight', 'PageDown'].includes(event.key) || (event.key === ' ' && !interactive)) { event.preventDefault(); advance(1); }
       if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); advance(-1); }
       if (event.key === 'Home') { event.preventDefault(); go(0); }
-      if (event.key === 'End') { event.preventDefault(); go(scenes.length - 1, false, lastStep(scenes.length - 1)); }
+      if (event.key === 'End') { event.preventDefault(); go(scenes.length - 1, false, lastStop(scenes.length - 1)); }
     }
   });
   window.addEventListener('hashchange', () => {

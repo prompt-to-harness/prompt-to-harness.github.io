@@ -84,6 +84,9 @@ ROOT_INDEX = """<!doctype html>
 
 
 def wanted(path: Path, rel: Path) -> bool:
+    # 第 8 课目前是讲师预演稿，页面包含切换窗口和取材提示。
+    if rel.parts[0] == 'ch08':
+        return False
     if rel.parts[0] == 'ch07':
         return ch07_in_release(rel)
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
