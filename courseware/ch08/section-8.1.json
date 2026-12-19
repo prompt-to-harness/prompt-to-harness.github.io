@@ -69,7 +69,7 @@
                   "promptKey": "Q1",
                   "webStory": "8.1-2"
                 },
-                "action": "点「复制 Prompt」，再点「打开两版产品」。Workflow 可提问，Agent 仅供离线预演。点「网页演示分镜」查看各步说明。",
+                "action": "点「复制 Prompt」，再点「打开两版产品」。Workflow 可提问，Agent 仅供离线预演。",
                 "paragraphs": [
                   {
                     "id": "v01",
