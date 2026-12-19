@@ -5,7 +5,7 @@
   const center = (size, role) => ({size, role, anchor: 'middle'});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
 
-  function task(card, cue, {el, copyButton}) {
+  function task(card, cue, {el}) {
     const goal = '找出符合条件的数据集';
     const question = '谁决定下一步？';
     const label = `把同一个检索目标交给 Workflow 和 Agent。${question}`;
@@ -45,7 +45,6 @@
     const actions = card.querySelector('.task-actions');
     const story = cue.frame.webStory;
     const pages = demoPages(story);
-    actions.append(copyButton(cue.frame.promptKey));
     if (pages.length === 2) {
       const open = el('button', 'stage-link', '打开两版产品 ↗');
       open.type = 'button';

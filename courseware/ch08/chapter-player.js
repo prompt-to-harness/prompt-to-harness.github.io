@@ -2,6 +2,17 @@
 (() => {
   const {scenes, sections, pptCodes} = window.lesson;
   const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
+  const launchCommands = [
+    ['Workflow', 'uv run --no-project --python 3.12 python courseware/ch07/product/start.py'],
+    ['Agent', 'uv run --no-project --python 3.12 python courseware/ch08/product/app.py'],
+  ];
+  scenes.find(scene => scene.id === 'p01').repro = {
+    label: '启动两版产品',
+    steps: [{text: '在仓库根目录打开两个终端，各运行一条命令。'}],
+    html: launchCommands.map(([name, command]) =>
+      `<p>${name}</p><div class="p-term" data-copy="${command}">${command}</div>`
+    ).join('') + '<p>两个服务就绪后，点「打开两版产品」。结束时在两个终端分别按 Ctrl+C。</p>',
+  };
   const oldCues = new Map();
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
