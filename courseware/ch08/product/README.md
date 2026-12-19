@@ -1,6 +1,6 @@
 # LeRobot 数据集检索助手 · A01 极简版
 
-本地试用版，使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。直接从仓库根目录启动即可；若本目录缺少 `data/lerobot.db`，会自动复用第 7 课已解压的数据库或从 `courseware/ch07/materials/dataset/lerobot.db.gz` 解压，启动时会核对 SHA-256。也可用 `--db /path/to/lerobot.db` 指定已有快照。
+本地试用版，使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。直接从仓库根目录启动即可，默认复用第 7 课数据库 `courseware/ch07/product/data/lerobot.db`；若尚未解压，启动时会自动从 `courseware/ch07/materials/dataset/lerobot.db.gz` 解压到第 7 课目录并核对 SHA-256，全仓只保留这一份数据库。
 
 在仓库根目录运行以下命令，打开 [本地网页](http://127.0.0.1:8769/)（加 `--port 8865` 可对齐 8.1 对比页端口）：
 
