@@ -1,4 +1,4 @@
-"""真实服务仅从环境取密钥。离线示例与真实请求共用循环及数据库。"""
+"""真实模型服务调用，仅从环境变量读取 API Key。"""
 import http.client
 import json
 import os
@@ -13,7 +13,7 @@ from snapshot import Stop, encode
 
 def live(key):
     if not re.fullmatch(r"[!-~]{12,1000}", key) or os.getenv("LLM_MODEL", MODEL) != MODEL:
-        raise Stop("请检查 LLM_API_KEY 和模型设置")
+        raise Stop("请检查 MINIMAX_API_KEY（或 LLM_API_KEY）和模型设置")
 
     def ask(request, cancelled):
         body = encode(request).encode()
@@ -61,24 +61,3 @@ def live(key):
         raise TimeoutError()
 
     return ask
-
-
-EXAMPLE = "帧率为 25 fps 的数据集有几份，占全库多少？按下载量从高到低列出 ID 和下载量。"
-
-
-def demo(request, cancelled):
-    """单个离线演示，查询真实执行。模型替身只在显式示例模式使用。"""
-    last = request["messages"][-1]
-    if last["role"] == "user":
-        sql = "SELECT id, downloads FROM datasets WHERE fps=25 ORDER BY downloads DESC, id"
-        call = dict(id="example", type="function", function=dict(name="query", arguments=encode({"sql": sql})))
-        choice = dict(finish_reason="tool_calls", message=dict(tool_calls=[call]))
-    else:
-        data = json.loads(last["content"])
-        if data.get("unseen") != 0:
-            raise Stop("示例数据不完整")
-        n = data["total"]
-        details = "\n".join(f"{i}. {name}  ·  {count:,} 次" for i, (name, count) in enumerate(data["rows"], 1))
-        text = f"快照中有 {n} 份数据集的帧率为 25 fps，占全部 350 份的 {n/350:.2%}。\n按下载量从高到低排列如下。\n\n{details}"
-        choice = dict(finish_reason="stop", message=dict(content=text))
-    return dict(model=MODEL, choices=[choice])

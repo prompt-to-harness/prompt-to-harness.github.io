@@ -207,14 +207,13 @@ function delivery(end, events) {
 function render(s) {
   state = s;
   const events = s.events, end = events.find(e => ["done","stopped"].includes(e.kind));
-  $("#mode").textContent = {demo:"离线示例 · 模拟回复",live:"MiniMax-M4 · high",replay:"本地回放"}[s.mode];
-  $("textarea").readOnly = s.running || s.locked || s.mode !== "live";
-  $("#go").disabled = s.running || s.locked;
-  $("#go").hidden = s.locked || s.running;
-  $("#go").textContent = s.mode === "demo" ? "运行示例" : "开始检索";
+  $("#mode").textContent = (s.model || "MiniMax-M4") + " · high";
+  $("textarea").readOnly = s.running;
+  $("#go").disabled = s.running;
+  $("#go").hidden = s.running;
+  $("#go").textContent = "开始检索";
   $("#cancel").hidden = !s.running;
-  $("#hint").textContent = s.mode === "demo" ? "固定问题，查询真实快照" : s.mode === "replay" ? s.note || "仅回看已保存的记录" :
-    s.running ? "正在处理，最多 6 次请求" : s.locked ? "本次单问已结束，可回看记录" : "问题与查询结果将发给模型";
+  $("#hint").textContent = s.running ? "正在处理，最多 6 次请求" : "问题与查询结果将发给模型";
   const usage = events.filter(e => e.kind === "usage");
   const sum = key => usage.reduce((n,e) => n+e[key], 0);
   const progress = events.some(e => e.phase === "final") ? "查询已结束，正在整理回答…" : "正在检索…";
@@ -251,7 +250,7 @@ function render(s) {
 async function sync(initial=false) {
   try {
     const s = await api("/state");
-    if (initial) $("textarea").value = s.question || s.example;
+    if (initial && s.question) $("textarea").value = s.question;
     if (s.running && state && state.events.length === s.events.length && state.question === s.question) return;
     render(s);
   } catch {
