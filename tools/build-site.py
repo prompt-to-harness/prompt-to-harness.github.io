@@ -153,21 +153,11 @@ def prepare_ch07_release(out: Path):
     guide_url = registry['product_recording_url']
     download = Path(registry['product_download_url']).name
     package_ch07_product(source, chapter / registry['product_download_url'])
-    preview = (source / 'product/site/index.html').read_text(encoding='utf-8')
-    preview = re.sub(r'\s*<!-- local-model-config -->.*?<!-- /local-model-config -->',
-                     '', preview, flags=re.S)
-    preview = (preview.replace('href="product.css"', 'href="site/product.css"')
-               .replace('href="integration.css"', 'href="site/integration.css"')
-               .replace('href="workflow-panel.css"', 'href="backend/static/workflow-panel.css"')
-               .replace('src="workflow-panel.js"', 'src="backend/static/workflow-panel.js"')
-               .replace('正在连接后端', '实时查询使用本机服务')
-               .replace('<div class="examples" id="examples"></div>',
-                        f'<p><a href="{download}" download>下载本地版（ZIP）</a> · '
-                        f'<a href="index.html#r5-start">启动说明</a> · '
-                        f'<a href="{live}">打开本机 R5 产品</a></p>')
-               .replace('<script src="live.js" defer></script>',
-                        "<script>addEventListener('DOMContentLoaded', () => "
-                        "new WorkflowPanel(document.querySelector('#workflow-panel')));</script>"))
+    preview = (source / 'product/preview.html.in').read_text(encoding='utf-8')
+    preview = preview.replace('<div class="examples" id="examples"></div>',
+                              f'<p><a href="{download}" download>下载本地版（ZIP）</a> · '
+                              f'<a href="index.html#r5-start">启动说明</a> · '
+                              f'<a href="{live}">打开本机 R5 产品</a></p>')
     (chapter / public).write_text(preview, encoding='utf-8')
     guide = chapter / guide_url
     guide_html = re.sub(r'\s*<details data-local-recording>.*?</details>', '',
