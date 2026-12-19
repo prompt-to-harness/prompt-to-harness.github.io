@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeRobot · 数据集检索</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9 16 2 29 9 16 16Z M3 16 16 23 29 16 M3 23 16 30 29 23"/></svg>LeRobot</strong>
+  <span id="mode"></span>
+</div></header>
+<main class="wrap">
+  <div class="bar"><h1>数据集检索</h1><span id="snapshot"></span></div>
+  <form>
+    <textarea aria-label="检索问题" rows="3" required maxlength="1600" placeholder="描述你需要的机器人、任务或统计条件…"></textarea>
+    <div class="bar"><span id="hint"></span><button type="button" id="cancel" hidden>停止</button><button id="go" disabled>开始检索</button></div>
+  </form>
+  <p role="status" id="status"></p>
+  <section id="delivery" hidden><h2></h2><div id="text"></div></section>
+  <section id="mentions" hidden></section>
+  <section id="compare" hidden></section>
+  <section id="evidence" hidden></section>
+  <section id="trace" hidden>
+    <div class="bar"><h2>运行记录</h2><button id="save">保存回放</button></div>
+    <div id="steps"></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+:root {font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#182d30;background:#f6f8f7;--teal:#066657;--muted:#526a6b;--line:#dbe5e2}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p {margin:0}
+.wrap {width:min(990px,92%);margin:auto}
+.bar,.brand {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {background:white;border-bottom:1px solid var(--line);padding:17px 0}
+.brand {font:700 21px/1.2 system-ui;letter-spacing:-.7px}
+svg {width:28px;fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round}
+#mode {background:#e5f3ee;border-radius:30px;color:#095f51;font-size:13px;padding:3px 12px}
+main.wrap {margin:36px auto 88px}
+h1 {font-size:28px;letter-spacing:1px}
+h2 {font-size:18px;margin-bottom:12px}
+.bar h2 {margin:0}
+span,small,#status,p {font-size:14px;color:var(--muted)}
+form,section {background:white;border:1px solid var(--line);border-radius:14px;padding:21px 24px;margin:16px 0}
+form {box-shadow:0 4px 14px #193f3607}
+form:focus-within {border-color:var(--teal)}
+textarea {font:inherit;font-size:17px;padding:0;width:100%;border:0;outline:0;resize:vertical;color:inherit;background:transparent}
+form .bar {border-top:1px solid #edf1ef;padding-top:14px}
+button,summary,input {cursor:pointer}
+button {font:inherit;font-size:14px;font-weight:550;padding:8px 18px;background:var(--teal);color:white;border:0;border-radius:8px;white-space:nowrap}
+button:hover {filter:brightness(1.12)}
+button:disabled {opacity:.6;cursor:default}
+#cancel,.warn {color:#a5380b;background:#fff2de}
+#save,#clear {background:#eef5f2;color:var(--teal);padding:5px 12px}
+#status {min-height:1em;white-space:pre-line}
+#delivery {border-left:4px solid var(--teal)}
+#delivery.stopped {border-left-color:#dc8b41}
+#text,pre {white-space:pre-wrap;overflow-wrap:anywhere}
+#text {line-height:1.9;font-size:16px}
+a {color:#006655;text-underline-offset:3px}
+pre {font:13px/1.65 ui-monospace,monospace;padding:14px;background:#f5f8f7;border-radius:7px;max-height:420px;overflow:auto}
+.scroll {overflow:auto;max-height:430px;margin:14px 0}
+table {border-collapse:separate;border-spacing:0;font-size:14px;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th {padding:10px 12px;border-bottom:1px solid var(--line);min-width:62px;max-width:435px;overflow-wrap:anywhere;vertical-align:top}
+td:has(a) {min-width:min(305px,55vw)}
+th {background:#eef5f2;white-space:nowrap;position:sticky;top:0}
+th button {padding:0;background:none;color:#365855}
+tr:hover td {background:#f6faf8}
+input {accent-color:var(--teal);width:16px;height:16px;vertical-align:middle}
+b {color:var(--teal)}
+details {border-top:1px solid var(--line);padding:12px 0}
+#steps,.query {margin-top:14px}
+summary {overflow-wrap:anywhere}
+summary::marker {color:var(--teal)}
+#compare td {min-width:128px}
+#compare tr:first-child td {min-width:210px}
+@media(max-width:620px){
+  main.wrap {margin-top:21px}
+  h1 {font-size:23px}
+  form,section {padding:16px}
+  #hint,#snapshot {font-size:12px}
+  #mode {font-size:12px}
+  .bar {gap:8px}
+  textarea {min-height:120px;font-size:16px}
+  button {padding:8px 12px}
+  td,th {padding:9px 7px}
+}
+#text h3 {font-size:17px;line-height:1.5;margin:10px 0 0}
+#text h3:first-child {margin-top:0}
+#text table {white-space:normal}
+#text td {max-width:none}
+#delivery details {margin-top:16px;padding-bottom:0;color:var(--muted)}
