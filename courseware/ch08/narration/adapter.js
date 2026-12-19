@@ -114,7 +114,7 @@
     title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '点击页码查看对应画面。在讲师机上，8.1 首页可同时打开 Workflow 与 Agent 离线模拟。8.2 在循环图后切到终端，前三个停点共用一次查询。终端准备和操作提示见素材清单。',
+      status: '点击页码查看对应画面。在讲师机上，8.1 首页可同时打开 Workflow 与 Agent 两版产品。8.2 在循环图后切到终端，前三个停点共用一次查询。终端准备和操作提示见素材清单。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),

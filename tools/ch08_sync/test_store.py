@@ -296,7 +296,7 @@ class JointEditing(unittest.TestCase):
             with self.subTest(key=key):
                 payload = copy.deepcopy(original)
                 story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.1-5")
-                self.assertEqual([link["promptKey"] for link in story["links"]], ["Q2", "Q3"])
+                self.assertEqual([link["promptKey"] for link in story["links"]], ["D04", "install"])
                 story["links"][1][key] = "unregistered"
                 with self.assertRaises(ValueError):
                     self.store.edit(payload, cli=True, section=True, update_narrative=True)

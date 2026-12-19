@@ -5,42 +5,41 @@ const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.l
 // 登记表保持标准 JSON，本机课件服务按分镜编号读取同一份产品地址。
 window.lessonSources = {
   "8.1-html-1": {
-    "title": "8.1-html-1 · Workflow 空白产品页",
+    "title": "8.1-html-1 · Workflow 检索助手",
     "task": "8.1 · 本机产品（①）",
-    "need": "空白页应显示 0 次模型调用。提交问题会请求模型。",
+    "need": "本机实跑页，默认端口 8863。与 Agent 共用双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
     "localOnly": true,
     "url": "http://127.0.0.1:8863/"
   },
   "8.1-html-2": {
     "title": "8.1-html-2 · Agent 检索助手",
-    "task": "8.1 · 本机预演（②）",
-    "previewLabel": "Agent 离线模拟",
-    "need": "Agent 仅提供 5 个只读模拟样例，不能现场提问。样例不含 Q1、Q2、Q3，不能用作同题对照或换题回放。",
+    "task": "8.1 · 本机产品（②）",
+    "need": "本机实跑页，默认端口 8865。与 Workflow 共用同一份数据集快照、双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
     "localOnly": true,
     "url": "http://127.0.0.1:8865/"
   },
   "8.1-html-3": {
-    "title": "8.1-html-3 · Agent Q1 同题重跑快照 #1",
+    "title": "8.1-html-3 · Agent 同题重跑快照 #1（预设）",
     "task": "8.1 · 同题重跑（③）",
-    "need": "等产品确定后补跑快照 HTML（同名保存为 snapshots/8.1-html-3.html 或填地址），与 ② 对照首次差异或一致到停止。",
+    "need": "现场可直接在 Agent 网页重跑 D01 或 D04；如需离线对照可另存重跑快照 HTML。",
     "url": null
   },
   "8.1-html-4": {
-    "title": "8.1-html-4 · Agent Q1 同题重跑快照 #2（预设）",
+    "title": "8.1-html-4 · Agent 同题重跑快照 #2（预设）",
     "task": "8.1 · 同题重跑（预设）",
-    "need": "预设重跑位置，等产品确定后按需补跑快照 HTML。",
+    "need": "预设重跑位置，按需补跑快照 HTML。",
     "url": null
   },
   "8.1-html-5": {
-    "title": "8.1-html-5 · Agent Q2 查 FineART 帧率",
+    "title": "8.1-html-5 · D04 统计计数对照快照（预设）",
     "task": "8.1 · 换题观察（④）",
-    "need": "等产品确定后补跑 Q2，保留 Agent 查到 FineART 帧率的网页快照。",
+    "need": "现场可直接点击两版网页的 D04 示例；如需离线回放可另存快照 HTML。",
     "url": null
   },
   "8.1-html-6": {
-    "title": "8.1-html-6 · Agent Q3 推荐替代数据集（预设）",
+    "title": "8.1-html-6 · LeRobot 安装无关题对照快照（预设）",
     "task": "8.1 · 换题观察（⑤ 预设）",
-    "need": "等产品确定后按需补跑 Q3，保留核对机器人类型、比较帧率和给出推荐的网页快照。",
+    "need": "现场可直接点击两版网页的「LeRobot 怎么安装？」示例；如需离线回放可另存快照 HTML。",
     "url": null
   },
   "8.2-terminal-1": {
