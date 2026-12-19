@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import snapshot
-from agent import MODEL, run
+from agent import EFFORT, MODEL, run
 from service import live
 from snapshot import Stop, catalog, encode
 
@@ -48,7 +48,9 @@ class Session:
 
     def state(self):
         with self.lock:
-            return dict(model=MODEL, running=self.running, question=self.question, events=self.events.copy())
+            model = os.getenv("LLM_MODEL") or MODEL
+            effort = os.getenv("LLM_REASONING_EFFORT", EFFORT).strip()
+            return dict(model=model, effort=effort, running=self.running, question=self.question, events=self.events.copy())
 
 
 def serve(session, port, key=""):
@@ -129,13 +131,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8865, help="本机服务端口（默认 8865）")
     args = parser.parse_args()
-    key = os.environ.pop("MINIMAX_API_KEY", "") or os.environ.pop("LLM_API_KEY", "")
+    key = (os.environ.pop("LLM_API_KEY", "") or os.environ.pop("MINIMAX_API_KEY", "")
+           or os.environ.pop("KIMI_API_KEY", ""))
     session = None
     try:
         ensure_db()
         session = Session(live(key))
         with serve(session, args.port, key) as server:
-            print(f"http://127.0.0.1:{server.server_port}/  {MODEL}", flush=True)
+            print(f"http://127.0.0.1:{server.server_port}/  {os.getenv('LLM_MODEL') or MODEL}", flush=True)
             server.serve_forever()
     except Stop as e:
         raise SystemExit(str(e)) from None

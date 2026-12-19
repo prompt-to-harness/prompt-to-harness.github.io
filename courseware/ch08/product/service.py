@@ -1,4 +1,4 @@
-"""真实模型服务调用，仅从环境变量读取 API Key。"""
+"""标准 OpenAI 兼容模型调用，仅从环境变量读取接口地址与密钥。"""
 import http.client
 import json
 import os
@@ -6,14 +6,28 @@ import queue
 import re
 import threading
 import time
+from urllib.parse import urlparse
 
-from agent import MODEL, TIMEOUT
+from agent import TIMEOUT
 from snapshot import Stop, encode
 
+DEFAULT_BASE_URL = "https://api.minimaxi.com/v1"
 
-def live(key):
-    if not re.fullmatch(r"[!-~]{12,1000}", key) or os.getenv("LLM_MODEL", MODEL) != MODEL:
-        raise Stop("请检查 MINIMAX_API_KEY（或 LLM_API_KEY）和模型设置")
+
+def live(key=None, base_url=None):
+    key = key if key is not None else (
+        os.getenv("LLM_API_KEY") or os.getenv("MINIMAX_API_KEY") or os.getenv("KIMI_API_KEY") or ""
+    )
+    if not re.fullmatch(r"[!-~]{12,1000}", key):
+        raise Stop("请检查 API Key（LLM_API_KEY / MINIMAX_API_KEY / KIMI_API_KEY）")
+    raw_url = (base_url or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    if not raw_url.endswith("/chat/completions"):
+        raw_url += "/chat/completions"
+    parsed = urlparse(raw_url)
+    if parsed.scheme not in ("https", "http") or not parsed.hostname:
+        raise Stop("请检查 LLM_BASE_URL 配置")
+    conn_cls = http.client.HTTPSConnection if parsed.scheme == "https" else http.client.HTTPConnection
+    path = parsed.path + (f"?{parsed.query}" if parsed.query else "")
 
     def ask(request, cancelled):
         body = encode(request).encode()
@@ -21,14 +35,14 @@ def live(key):
             raise Stop("请求含敏感内容")
         deadline = time.monotonic() + TIMEOUT
         result = queue.Queue()
-        conn = http.client.HTTPSConnection("api.minimaxi.com", timeout=TIMEOUT)
+        conn = conn_cls(parsed.hostname, parsed.port, timeout=TIMEOUT)
 
         def send():
             try:
                 conn.connect()
                 if cancelled() or time.monotonic() >= deadline:
                     return
-                conn.request("POST", "/v1/chat/completions", body,
+                conn.request("POST", path, body,
                              {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
                 with conn.getresponse() as r:
                     if r.status != 200:
