@@ -44,7 +44,7 @@ Agent → tools/ch08-edit.py ───┘
 ├─ 读取 courseware/ch08/ 下的输入，合入本次修改
 │  ├─ section-8.1.json、section-8.2.json、section-8.3.json、section-8.4.json
 │  ├─ queries.json       跨节原问，按题号引用
-│  └─ terminal-output/   实跑备份，只读取证
+│  └─ materials/minimal-agent/agent.py   8.2 极简 Agent 循环源码（自动同步到循环代码 PPT）
 │
 └─ 临时生成、校验引用与版本、核对权限，写回变动的源和生成结果
    ├─ courseware/ch08/
@@ -61,7 +61,7 @@ Agent → tools/ch08-edit.py ───┘
 | --- | --- |
 | [Discussion](../../docs/outline/ch08-discussion.md)、[产品开发](../../docs/agents/lesson-8-agent-build.md)、[知识实验](../../docs/agents/lesson-8-experiments.md)、[教学材料](../../docs/agents/lesson-8-teaching.md) | 分别记录整课设计、产品、实验、取材。保存节源不会改写它们 |
 | [四份节源](#sections)与[原问表](queries.json) | 口播、画面说明、教学要点可以分开写，复用同一句原问时引用题号 |
-| [终端备份](terminal-output/)和[回放入口](../../tools/ch08-backups/) | 保留当时的实际输入和结果。改题后重新核对证据，不能改写旧记录来通过检查 |
+| [极简 Agent](materials/minimal-agent/agent.py) | 8.2 实操与循环代码页的唯一源码来源，运行后自动落盘 Inspect AI `.eval` 日志 |
 | [PPT](index.html)、[逐字稿](speaker.html)、[素材清单](materials.html) | 页面读取上图的生成数据。在浏览器核对结果，改教学内容回到对应节源 |
 | [分节稿目录](../../docs/outline/) | 分节稿用于阅读、审查和定位。正文来自 `teachingMarkdown`，表格按节源字段生成。改稿时按[整节流程](#section-edit)操作 |
 
@@ -95,7 +95,7 @@ section-8.X.json
 | 节源与分节稿 | 如何定位和修改 |
 | --- | --- |
 | [8.1 节源](section-8.1.json) · [分节稿](../../docs/outline/ch08-01-narrative.md) | PPT 用 `pptCode` 关联分镜与页面。网页用 `links[].source` 引用 `sources`。第一条链接的 `promptKey` 是主问题，其他链接默认沿用，也可单独指定。`8.1-5` 的两个入口分别引用 Q2、Q3 |
-| [8.2 节源](section-8.2.json) · [分节稿](../../docs/outline/ch08-02-narrative.md) | PPT 的 `frame.case` 和终端的 `terminals[编号].case` 经 `cases` 查题号，如 `fps → Q2`。`links[].terminal` 指向终端，`backup` 对应实跑备份。`8.2-3` 至 `8.2-5` 分微镜头，`8.2-6`、`8.2-7` 用整段口播 |
+| [8.2 节源](section-8.2.json) · [分节稿](../../docs/outline/ch08-02-narrative.md) | PPT 的 `frame.case` 和终端的 `terminals[编号].case` 经 `cases` 查题号，如 `fps → Q2`。`links[].terminal` 指向终端命令清单。`8.2-4` 分微镜头，`8.2-5` 用整段口播 |
 | [8.3 节源](section-8.3.json) · [分节稿](../../docs/outline/ch08-03-narrative.md) | 分镜 ID 用 `节号-页ID`。例如 `8.3-p11` 对应页 `p11`，第一步的 `frame.source` 引用 `sources.cupTask`，`frame.promptKey` 引用 `scoped` |
 | [8.4 节源](section-8.4.json) · [分节稿](../../docs/outline/ch08-04-narrative.md) | 沿用 `节号-页ID`。例如 `8.4-p15` 第一步引用 `sources.initialReport`。补材料时查 `need`，填入经核对的 `url`，保留原来的素材 ID |
 
@@ -105,9 +105,9 @@ section-8.X.json
 | --- | --- |
 | 8.1、8.2 的 `teachingMarkdown` | `{{overview}}` 插入分镜总表。8.2 另用 `{{detail}}` 插入镜头细表 |
 | PPT 分镜的 `status` | `{{steps}}` 取当前页的步骤数 |
-| 8.2 微镜头分镜的 `points` | `{{count}}` 取本组镜头数。`{{title:8.2-3/function}}` 取指定镜头的标题 |
-| 8.2 微镜头分镜的 `action` | `8.2-4` 的 `{{shot:request}}` 取本组 `request` 镜头的序号。换组时先核对该组的镜头 ID |
-| 8.2 的 `teachingMarkdown` | `{{count:8.2-3}}` 取指定分镜的镜头数，`{{counts}}` 列出各组镜头数，`{{total}}` 取合计。也可复用镜头标题 |
+| 8.2 微镜头分镜的 `points` | `{{count}}` 取本组镜头数。`{{title:8.2-4/code}}` 取指定镜头的标题 |
+| 8.2 微镜头分镜的 `action` | `8.2-4` 的 `{{shot:decision}}` 取本组 `decision` 镜头的序号。换组时先核对该组的镜头 ID |
+| 8.2 的 `teachingMarkdown` | `{{count:8.2-4}}` 取指定分镜的镜头数，`{{counts}}` 列出各组镜头数，`{{total}}` 取合计。也可复用镜头标题 |
 
 <a id="drafts"></a>
 
@@ -161,7 +161,7 @@ PY
 
 ```sh
 python3 tools/ch08-edit.py read 8.1-2/body/v01
-python3 tools/ch08-edit.py read 8.2-3/function/v01
+python3 tools/ch08-edit.py read 8.2-4/code/v01
 python3 tools/ch08-edit.py read 8.3-p11/step1/v01
 python3 tools/ch08-edit.py read 8.4-p15/step1/v01
 ```
@@ -170,7 +170,7 @@ python3 tools/ch08-edit.py read 8.4-p15/step1/v01
 
 ```sh
 work=$(mktemp -d)
-python3 tools/ch08-edit.py read 8.2-3/function/v01 > "$work/field.json"
+python3 tools/ch08-edit.py read 8.2-4/code/v01 > "$work/field.json"
 cat "$work/field.json"
 ```
 
@@ -215,7 +215,7 @@ python3 tools/ch08-edit.py save-section < "$work/section.json"
 
 ```sh
 work=$(mktemp -d)
-python3 tools/ch08-edit.py read-shots 8.2-3 > "$work/shots.json"
+python3 tools/ch08-edit.py read-shots 8.2-4 > "$work/shots.json"
 ```
 
 保留 `story` 和 `rev`，只增删、移动 `shots` 内的整镜。新增镜头按同组对象补齐 `id`、`title`、`cue`、`focus`、`frame` 和 `paragraphs`。调序时保留原镜头全部内容。核对分节稿授权后执行 `python3 tools/ch08-edit.py save-shots --update-narrative < "$work/shots.json"`。
@@ -249,7 +249,7 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 
 | 要排查的问题 | 看哪些文件 |
 | --- | --- |
-| PPT 布局、翻页、手绘图 | [chapter-player.js](chapter-player.js)、[storyboard.js](storyboard.js)、[agent-intro.js](agent-intro.js)、[harness-loop.js](harness-loop.js) 和对应 CSS。`harness-loop.js` 的 `read` 与 `loopCode` 分别由节源和 E5 备份生成，手改图示时避开这两块 |
+| PPT 布局、翻页、手绘图 | [chapter-player.js](chapter-player.js)、[storyboard.js](storyboard.js)、[agent-intro.js](agent-intro.js)、[harness-loop.js](harness-loop.js) 和对应 CSS。`harness-loop.js` 的 `read` 与 `loopCode` 分别由节源和 `materials/minimal-agent/agent.py` 生成，手改图示时避开这两块 |
 | 逐字稿定位、编辑或素材展示 | [逐字稿适配](narration/adapter.js)、[共用编辑器](../shared/script-editor.js)、[素材页](materials.js) |
 | 页面加载旧版脚本、段落映射或保存异常 | 从[程序入口](../../tools/ch08_sync/README.md#modules)追踪页面与保存服务的调用关系 |
 

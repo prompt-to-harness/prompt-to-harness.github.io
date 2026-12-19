@@ -196,7 +196,7 @@
     ]);
   }
 
-  function walkthrough(card, scene, cue, copyButton) {
+  function walkthrough(card, scene, cue) {
     const {id, frame} = cue;
     card.classList.add('schema', 'loop-' + frame.view);
     if (frame.view !== 'exchange') {
@@ -214,7 +214,89 @@
         ${exchange(id + '-' + phase, phase)}
       </div>`).join('')}
     </div>`;
-    experiment(card, copyButton(frame.promptKey));
+  }
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[ch]));
+  }
+
+  const loopSteps = [
+    {
+      focus: 'decision',
+      lines: {5: 'agent', 6: 'agent', 7: 'agent', 9: 'agent', 10: 'agent', 11: 'agent'},
+      cards: [0],
+    },
+    {
+      focus: 'control',
+      lines: {2: 'gate', 4: 'gate', 12: 'gate', 13: 'gate', 14: 'tool', 15: 'tool'},
+      cards: [1],
+    },
+    {
+      focus: 'context',
+      lines: {1: 'ctx', 5: 'ctx', 8: 'ctx', 16: 'ctx', 17: 'ctx', 18: 'ctx'},
+      cards: [2],
+    },
+    {
+      focus: 'review',
+      allBright: true,
+      lines: {4: 'gate', 5: 'ctx'},
+      cards: [0, 1, 2, 3],
+    },
+  ];
+  const loopCards = [
+    {
+      role: 'agent',
+      title: '决策 · 下一步谁选的？',
+      body: '发给模型 messages 与 [TOOL]，由模型返回 tool_calls 或直接作答。',
+    },
+    {
+      role: 'tool',
+      title: '行动与运行控制 · 在哪把关与叫停？',
+      body: 'run_tool 校验并锁死 db；无请求正常 stop，达 max_turns 执行前截停。',
+    },
+    {
+      role: 'ctx',
+      title: '观察与上下文 · 模型看到了什么？',
+      body: '把请求与工具结果追加回 messages，下一轮 llm() 才进入模型视野。',
+    },
+    {
+      role: 'gate',
+      title: '现场一审 · max_turns 没送进 messages',
+      body: '循环知道上限、到点能硬叫停，但 payload 里没告诉模型还剩几次机会。',
+    },
+  ];
+
+  function code(card, scene, cue, step) {
+    const spec = loopSteps[Math.min(step, loopSteps.length - 1)];
+    const lines = loopCode.split('\n');
+    const first = terminalRows[0];
+    const codeRows = lines.map((line, i) => {
+      const n = i + 1;
+      const role = spec.lines[n];
+      const cls = ['lc-line', role ? 'is-hit' : spec.allBright ? 'is-clear' : 'is-dim'].join(' ');
+      const attr = role ? ` data-role="${role}"` : '';
+      return `<div class="${cls}"${attr}><span class="lc-num" aria-hidden="true">${n}</span><span class="lc-text">${line ? escapeHtml(line) : ' '}</span></div>`;
+    }).join('');
+    const showAudit = step >= 3;
+    const cardsHtml = loopCards.map((item, idx) => {
+      if (idx === 3 && !showAudit) return '';
+      const active = spec.cards.includes(idx);
+      const cls = ['lc-card', active ? 'is-active' : 'is-muted', idx === 3 ? 'is-audit' : ''].filter(Boolean).join(' ');
+      return `<section class="${cls}" data-role="${item.role}"><h3>${item.title}</h3><p>${item.body}</p></section>`;
+    }).join('');
+    const demoLink = first
+      ? `<a class="lc-demo" href="materials.html?story=${first.id}" target="_blank" rel="noopener">8.2 实操指南 ↗</a>`
+      : '';
+    card.classList.add('loop-code-frame');
+    card.dataset.focus = spec.focus;
+    card.innerHTML = `<div class="lc-grid">
+      <div class="lc-panel">
+        <div class="lc-code" role="region" aria-label="最小 Agent Loop 核心代码">${codeRows}</div>
+        <div class="lc-foot"><span>courseware/ch08/materials/minimal-agent/agent.py · 省略日志计时</span>${demoLink}</div>
+      </div>
+      <div class="lc-notes">${cardsHtml}</div>
+    </div>`;
+    if (step === scene.steps.length - 1) experiment(card);
   }
 
   document.addEventListener('click', event => {
@@ -229,67 +311,58 @@
   });
 
   const read = {
-    '8.2-3': '同一个 search_datasets 函数，先由人填入 coffee 直接查询，再由程序通过 tools 把用法告诉模型。数据库由程序指定，模型只需提供 keyword。在这次回复的 tool_calls 里，模型选了这个函数，填入 FineART。这就是函数调用（Function Calling）中模型提出请求的一步。此时程序只查过 coffee。',
-    '8.2-4': '程序检查函数名和参数，把模型填的检索词交给同一个只读函数。沿 tool_call_id 找到这次查询的结果，再用数据集 ID 找到 lerobot/FineART。该行的 fps 是 30，即每秒 30 帧。此时结果在程序手里。',
-    '8.2-5': '第一次输入的 messages 只有原问。第二次还带上模型的请求和程序返回的工具消息。用 tool_call_id 对上原请求的 id，在这条消息的 content 中找到 lerobot/FineART 和 30 fps。程序调用了两次模型，用户只问了一次。',
-    '8.2-6': '每次调用模型，程序都检查回复。没有新的工具请求就正常退出。若最后一次调用仍有请求，程序在执行前就停下。循环写明了如何推进，检索词由模型选择。次数上限保存在程序里，实验没有把剩余次数发给模型。',
-    '8.2-7': 'FineART 的机器人类型是 aloha，帧率是 30 fps。要推荐另一份数据集，还要核对候选的 robot_type 和 fps。例如 lerobot/aloha_mobile_cabinet 的类型是 aloha，帧率为 50 fps，两项都符合。ID 里有 aloha 只能提供检索线索。看到合格候选后，模型可以答复，也可以再查。对照两次运行，分别检查程序为什么停、推荐有没有依据。',
+    '8.2-4': '在仓库根目录运行 minimal-agent/agent.py 提问 Q2，脚本自动解压第 7 课只读数据库并将每轮调用落盘为 Inspect AI 的 .eval 日志。打开 Inspect View，可依次核对第 1 次 ModelEvent（输入只有原问与 TOOL，模型返回 search_datasets 请求）、ToolEvent（程序校验并查回 lerobot/FineART、30 fps）和第 2 次 ModelEvent（输入新增请求与工具消息、tools 仍在，模型作答且 stop_reason 为 stop）。',
+    '8.2-5': '同一段 agent.py 独立运行两次 Q3，每次从空白历史起步、最多 4 轮。FineART 的机器人类型是 aloha、帧率 30 fps，核对替代候选必须同时对照同一条记录里的 robot_type 和 fps（ID 含 aloha 只是检索线索）。在 Inspect View 切换两份 .eval 日志，可观察模型看到合格候选后既可以直接推荐、也可以继续补查，同时能清楚看到单表 LIMIT 5 静默截断（看不到全库共有多少份合格记录）与 max_turns 未透传给模型的局限。',
   };
-  const loopCode = `history = [user]
+  const loopCode = `messages = [{"role": "user", "content": question}]
+reason = "max_turns"
+
 for turn in range(1, max_turns + 1):
-    reply = ask(history)
+    payload = {"model": model, "messages": list(messages), "tools": [TOOL]}
+    resp = llm(payload)
+    reply = resp["choices"][0]["message"]
+    messages.append(reply)
     if not reply.get("tool_calls"):
         reason = "stop"
         break
     if turn == max_turns:
-        reason = "max_turns"
         break
-    history.append(reply)
-    history.extend(execute(reply))`;
-  function experiment(card, copy) {
-    const first = terminalRows[0];
-    const actions = document.createElement('div');
-    actions.className = 'loop-actions';
-    actions.append(copy);
-    const open = document.createElement('a');
-    open.className = 'stage-link';
-    open.href = `materials.html?story=${first.id}&src=${first.sources[0].id}`;
-    open.target = '_blank';
-    open.rel = 'noopener';
-    open.textContent = '工具调用实验 ↗';
-    actions.append(open);
-    const backup = window.ch08BackupLink(first.sources[0].backup);
-    backup.classList.add('stage-link');
-    actions.append(backup);
-    card.append(actions);
+    for call in reply["tool_calls"]:
+        result = run_tool(db, call)
+        messages.append({
+            "role": "tool", "tool_call_id": call["id"], "content": result,
+        })`;
+  function experiment(card) {
     const notes = document.createElement('div');
     notes.className = 'loop-reading';
+    const sources = window.lessonSources || {};
     for (const row of terminalRows) {
       const heading = document.createElement('h3');
       heading.textContent = row.theme;
       notes.append(heading);
-      if (row === first || row.promptKey === 'Q3') {
+      if (row.promptKey && window.lessonPrompts[row.promptKey]) {
         const prompt = document.createElement('blockquote');
         prompt.textContent = window.lessonPrompts[row.promptKey];
         notes.append(prompt);
-        if (row.promptKey === 'Q3') notes.append(window.storyboard.copyButton(row.promptKey));
+        notes.append(window.storyboard.copyButton(row.promptKey));
       }
       const detail = document.createElement('p');
       detail.textContent = read[row.id] || row.points;
       notes.append(detail);
-      if (row.id === '8.2-5' || row.id === '8.2-6') {
-        const code = document.createElement('pre');
-        code.textContent = row.id === '8.2-6' ? loopCode :
-          'reply = ask([user])\nresults = execute(reply)\nfollowup = ask([user, reply, *results])';
-        notes.append(code);
+      for (const src of row.sources) {
+        const commands = sources[src.id]?.commands;
+        if (commands?.length) {
+          const pre = document.createElement('pre');
+          pre.textContent = commands.join('\n\n');
+          notes.append(pre);
+        }
       }
       const link = document.createElement('a');
       link.href = 'materials.html?story=' + row.id;
-      link.textContent = '查看本步演示说明 ↗';
+      link.textContent = '查看本步实操说明与镜头 ↗';
       notes.append(link);
-      for (const src of row.sources) notes.append('　', window.ch08BackupLink(src.backup));
     }
     card.append(notes);
   }
-  window.harnessLoop = {relation, walkthrough};
+  window.harnessLoop = {relation, walkthrough, code};
 })();

@@ -149,23 +149,16 @@ flowchart LR
 
 每次保留实验编号与轮次、代码版本、复现方法、输入与对照条件、逐步输出、失败和未测项。真实运行、离线模拟和历史回放分开标注。完整日志与审核原件留在私有材料区，向[教学材料负责人](lesson-8-teaching.md#selection)提供经核对的片段位置、可说明的现象和局限。
 
-### T2.2 · FineART 现场与备份
+### T2.2 · FineART 现场与极简 Agent 核对
 
-**先现场运行。** 从[讲师页](../../courseware/ch08/speaker.html#8.2-3)按分镜打开或切回终端，遇到失败先指出实际停点，再点同一行的备份。本机课件服务会用 macOS「终端」另开课前回放，保留现场。可直接双击[同名文件](../../tools/ch08-backups/)预开。回放只读终端输出，不连接模型、数据库或现场进程。静态链接可查看纯文本。
+**2026-12-19 更新。** 8.2 现场演示已完全切换至仓库内置的 [courseware/ch08/materials/minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) + Inspect View（详见同目录 [README.md](../../courseware/ch08/materials/minimal-agent/README.md) 与 [8.2 分节稿](../outline/ch08-02-narrative.md#terminal-launch)），旧版 `present.py` 终端分步脚本、`tools/ch08-backups/` 与 `courseware/ch08/terminal-output/*.txt` 静态文本备份已清理。录前用新脚本预跑 1 次 Q2 与 2 次 Q3，Inspect View 同目录自动留存 `.eval` 兜底日志。
 
-| 分镜 | 现场 | 相邻的备份画面 |
+| 分镜 | 现场入口 | Inspect View 核对重点 |
 | --- | --- | --- |
-| 8.2-3 至 8.2-5 | 终端 1 先手动查 coffee、看工具定义，再输入一次 Q2。发题后两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-output/e2.txt)、[E3 结果](../../courseware/ch08/terminal-output/e3.txt)、[E4 第二次输入与答复](../../courseware/ch08/terminal-output/e4.txt) |
-| 8.2-6 | 终端 2 只读循环 | [E5 源码](../../courseware/ch08/terminal-output/e5.txt)，同版 `agent.py` 第 197–208 行 |
-| 8.2-7 | 终端 3、4 各回车确认一次相同的 Q3，独立运行 | [Q3-03](../../courseware/ch08/terminal-output/q3-03.txt) 和 [Q3-04](../../courseware/ch08/terminal-output/q3-04.txt) 都从收到候选的输入开始。先对读，再各按一次回车看下一条事件 |
+| `8.2-4` | 仓库根目录运行 `minimal-agent/agent.py` 提问 Q2 | `ModelEvent #1`（决策）→ `ToolEvent`（行动，30 fps）→ `ModelEvent #2`（观察与 `stop_reason=stop`） |
+| `8.2-5` | 仓库根目录独立运行两次 `minimal-agent/agent.py` 提问 Q3 | 切换两份 `.eval` 对照 FineART 基准、候选字段、路径异同、`stop_reason` 与 `LIMIT 5` 静默截断 |
 
-**终端取材。** 开场用 P0 只读副本实际执行一次 coffee 查询。进入 Q2 后，E2、E3、E4 分别由新版展示函数读取 Q2-01 第 1–3、4–5、6–9 条事件，配上同版 `agent.py` 源码。两次模型请求只调整 JSON 缩进。回复展示公开的 assistant 消息，保留原有类型、调用编号和参数字符串。E5 取同版 `present.py 2` 的标准输出。Q3 两次留存了事件日志，用同版 `present.py 3` 和 `present.py 4` 回放，分别取第 10–12、10–20 条事件的终端输出。记录显示的 `live` 是当时的运行模式。回放保留答复原文，核库结果由讲师另讲。
-
-**工具往返详讲。** 2026-12-15 用终端 1 的 `--walkthrough` 入口另跑一次 Q2。课前试查 coffee 返回 2 条，帧率分别为 30、50。模型的两份请求均不含 coffee，第一次请求与 Q2-01 相同。两次请求和回执均为 MiniMax-M4。一项 FineART 请求，执行一次，第二次输入的工具消息与查询结果逐字段相同，模型答出 30 fps，以 `stop` 结束。记录见私有区 `e-roundtrip-r1/run/live01`。本次联调单列，不并入换题统计。
-
-**新入口联调。** 2026-12-15 用伪终端逐个执行四个入口，8 次模型请求和回执均为 `MiniMax-M4`。终端 1 在同一回复里查了 `FineART` 和 `fine`，回传两条结果后答对 30 fps。终端 2 的源码与备份一致。终端 3 第三次回复提出 5 项请求，程序拒绝整批，未完成推荐。终端 4 推荐的三份都合格，但把同类型总数和其中帧率更高的数量说成 4 和 3，独立核库分别是 28 和 18。此轮与下表分开计数。两批逐条核验见私有区 `t-terminal-backups-r1`，终端取材和逐屏对照见 `t-terminal-original-r1`。
-
-**备份取证。** 以下为换题阶段的原始实跑，按请求编号核对调用和反馈。两次运行间的编号可以不同。
+**历史取材归档（旧版 `present.py` 实跑数据参考）。** 以下为 2026-12-15 换题阶段的原始实跑核对记录（原静态备份已随 8.2 切换清理，原始 JSONL 留存在私有区 `e-fineart-live-r1/runs/`）：
 
 按[终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)核对。2026-12-15 用 [P0 快照](lesson-8-agent-build.md#handoff)和同版实验代码实跑 Q2 三次、Q3 五次。23 次模型请求和回执均为 `MiniMax-M4`，共提出 46 项工具请求，实际执行 28 项。下表行号对应私有区 `e-fineart-live-r1/runs/` 下各运行编号的 JSONL。完整核对见该轮 `audit/verified.json` 和 `ANSWERS.md`。[录制记录由讲师指定](lesson-8-teaching.md#selection)。
 
@@ -184,28 +177,23 @@ Q3 五次中只有 03、04 正常结束，两次都推荐先试 `lerobot/aloha_m
 
 ## 8.2 实验复核备查（从分节稿下沉）
 
-### 原实验脚本与终端取值
+### 8.2 极简 Agent 运行命令（现行）
 
-录制用 [8.2 专项制作要求](../outline/ch08-02-narrative.md#terminal-launch)中的四个入口。复核时从课件工作树根目录设 `QUERIES="$PWD/courseware/ch08/queries.json"`，用 `Q2=$(jq -er '.Q2.text' "$QUERIES")` 和 `Q3=$(jq -er '.Q3.text' "$QUERIES")` 取值，执行 `printf '%s\n' "$Q2" "$Q3"` 核对两道完整原问。
+详见 [courseware/ch08/materials/minimal-agent/README.md](../../courseware/ch08/materials/minimal-agent/README.md) 与 [8.2 专项制作要求](../outline/ch08-02-narrative.md#terminal-launch)。在仓库根目录配置 `MINIMAX_API_KEY` 后直接运行：
 
-**讲师入口。** macOS 自动切窗不可用时，可在课件工作树手动执行 `python3 -B tools/ch08_terminal.py 8.2-terminal-3`，按需将末位改为 1 至 4。入口会核对快照并为现场 Q3 取原问。模型地址和凭据优先使用终端环境。若两者都未设置，可选用权限为 600 的本机 `~/.config/lerobot-experiments/ch08.json`。其中 `workspace` 为课件工作树绝对路径，`base_url` 为模型服务地址，`key_file` 指向已有的私有环境文件。只读取其中的 `LLM_API_KEY`，不执行文件内容。不要将本机配置或凭据写进课件。
-
-**直接查实验程序。** 进入 `productbuild` 的 `products/lerobot-experiments/minimal-agent/`，使用 Python 3.9+。真实运行前在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL=MiniMax-M4` 和指向只读快照的 `DB`。每次请求超时 90 秒。
-
-- **Q2 分步运行**　执行 `python3 -B present.py --walkthrough`。在 `>>>` 输入 `pprint(search_datasets(db, keyword="coffee"), sort_dicts=False)` 或直接回车。这个演示入口仅接受固定命令。再回车看 TOOL，在单个 `>` 粘贴 Q2。之后按提示分别回车执行查询、回传结果。旧命令 `python3 -B present.py 1` 可跳过开场做简版检查。日志自动单独保存。完整 E1–E5 仅备查，需另用 `python3 -B agent.py --db "$DB" "$Q2"`。
-- **Q3 现场确认**　两个终端分别执行 `CH08_EXPECTED_Q3="$Q3" python3 -B present.py --live-q3`。回车才发送，输入其他内容可退出。程序各自新建日志。下面的数字 3、4 是手动翻阅原件的入口，与讲师页上的现场终端 3、4 分开。
-- **Q3 独立运行**　每次在私有材料区为 `RUN` 指定一个新建的运行目录，执行 `python3 -B agent.py --loop-only --max-turns 4 --db "$DB" "$Q3" > "$RUN/events.jsonl"`。保留异常退出的记录，按末行 `reason` 核对原因。
-- **只读复核**　`python3 -B present.py 2` 展示循环。回放时将 `CH08_EXPECTED_Q3` 设为完整 Q3，两份独立记录的路径分别设为 `CH08_REPLAY_1`、`CH08_REPLAY_2`，再分别执行 `python3 -B present.py 3` 和 `python3 -B present.py 4`。
+- **Q2 单步运行**：`uv run python courseware/ch08/materials/minimal-agent/agent.py "FineART 这个数据集的帧率是多少？"`
+- **Q3 多步对照**：`uv run python courseware/ch08/materials/minimal-agent/agent.py "我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？"`（独立运行两次）
+- **Inspect View 查看轨迹**：`uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs`
 
 <a id="e5"></a>
 <a id="q3"></a>
 <a id="data-check"></a>
 
-### Q2 / E5 / Q3 数据与代码核对要点
+### Q2 / 循环代码 / Q3 数据与代码核对要点
 
 - **Q2 帧率**　350 条快照中，按 ID 片段查 `FineART` 只命中 `lerobot/FineART`，`robot_type` 为 `aloha`，帧率 30 fps。
 - **Q3 推荐**　给出一条有依据的推荐即可。逐条核对推荐的 ID 是否实际回传，`robot_type` 是否为 `aloha`，`fps` 是否严格大于 30。工具只按 ID 片段查，一次最多返回五条。查 `aloha` 的前两条类型为空、帧率 25 fps，后三条 `lerobot/aloha_mobile_cabinet`、`lerobot/aloha_mobile_shrimp`、`lerobot/aloha_mobile_wipe_wine` 均为 `aloha`、50 fps。全库数量由独立核对得到，模型不能凭这五条断言查全。
-- **E5 循环代码核对**：`agent.py` 中 `history = [user]` → `for turn in range(1, max_turns + 1)` → `ask(history)` → 无 `tool_calls` 时 `stop` 退出 / `turn == max_turns` 时 `max_turns` 退出（新请求未执行）→ `history.append(reply)`、`history.extend(execute(reply))`。
+- **核心循环代码核对**：[minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) 中 `messages = [{"role": "user", "content": question}]` → `for turn in range(1, max_turns + 1)` → `llm(payload)` → 无 `tool_calls` 时 `reason = "stop"` 退出 / `turn == max_turns` 时直接 `break`（最后一次新请求未执行）→ `run_tool(db, call)` 并将 `role="tool"` 消息追加回 `messages`。
 
 <a id="experiment-to-product"></a>
 

@@ -57,6 +57,10 @@
       window.harnessLoop.walkthrough(card, scene, cue, copyButton);
       return card;
     }
+    if (scene.layout === 'loop-code') {
+      window.harnessLoop.code(card, scene, cue, step);
+      return card;
+    }
     if (frame.diagram) {
       const image = el('img', 'story-diagram');
       image.src = frame.diagram;

@@ -43,8 +43,27 @@
   }
   function terminalLink(item, src) {
     const href = 'materials.html?' + new URLSearchParams({story: item.id, src: src.id});
-    const prefix = window.ch08LocalTerminals ? '打开终端' : '终端说明';
-    return link(`${prefix} · ${src.id}（${src.label}）`, href);
+    return link(`${src.id}（${src.label}）`, href);
+  }
+  function copyTextButton(label, text) {
+    const button = el('button', label);
+    button.type = 'button';
+    button.className = 'stage-copy cmd-copy';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const input = el('textarea');
+        input.className = 'copy-buffer';
+        input.value = text;
+        document.body.append(input);
+        input.select();
+        try { document.execCommand('copy'); } finally { input.remove(); }
+      }
+      button.textContent = '已复制';
+      setTimeout(() => { button.textContent = label; }, 1700);
+    });
+    return button;
   }
   // 兼容从原 PPT 步骤地址进入的书签。
   const storyId = params.get('story') || entries.find(({cue}) => cue.id === params.get('cue'))?.cue.frame.webStory;
@@ -73,9 +92,7 @@
       );
 
       if (item.screenType === 'terminal') {
-        const notice = el('p', window.ch08LocalTerminals
-          ? '点终端编号打开或切回现场。点备份另开终端，按回车看课前记录，不调用模型。'
-          : '现场实验由讲师在本机运行。点备份可查看终端原文。');
+        const notice = el('p', '在仓库根目录运行下列命令，并打开 Inspect View 查看每轮模型输入、工具调用与返回。');
         notice.id = 'terminal-state';
         notice.setAttribute('role', 'status');
         main.append(notice);
@@ -88,10 +105,17 @@
         const reg = sources[src.id];
         const line = el('p');
         if (item.screenType === 'terminal') {
-          if (window.ch08LocalTerminals) line.append(terminalLink(item, src));
-          else line.append(el('span', src.id + ' · ' + src.label));
-          if (src.backup) line.append(window.ch08BackupLink(src.backup));
+          line.append(el('span', src.id + ' · ' + src.label));
           line.append(el('small', reg.need));
+          if (reg.commands?.length) {
+            for (const cmd of reg.commands) {
+              const row = document.createElement('div');
+              row.className = 'cmd-box';
+              const pre = el('pre', cmd);
+              row.append(pre, copyTextButton('复制命令', cmd));
+              line.append(row);
+            }
+          }
           line.className = 'terminal-source';
           if (src.id === focusSrc) line.setAttribute('aria-current', 'true');
         } else if (reg?.url) {
@@ -236,7 +260,7 @@
   }
 
   main.append(el('h1','第 8 课 · 素材清单'),
-    el('p','按讲述顺序登记。8.2 可从终端编号旁直接打开本步备份。待补项仅用于预演。'));
+    el('p','按讲述顺序登记。8.2 使用仓库内置的 minimal-agent/agent.py 与 Inspect View 命令。待补项仅用于预演。'));
   for (const [label, pages] of sections) {
     const title = el('h2', label);
     const secNum = label.split(' ')[0];
@@ -255,11 +279,7 @@
         for (const src of item.sources) {
           const reg = sources[src.id];
           if (item.screenType === 'terminal') {
-            const pair = el('span');
-            pair.className = 'terminal-pair';
-            pair.append(terminalLink(item, src));
-            if (src.backup) pair.append(window.ch08BackupLink(src.backup));
-            heading.append(pair);
+            heading.append(terminalLink(item, src));
           } else if (reg?.url) {
             const a = link(src.id + (reg.previewLabel ? '（' + reg.previewLabel + '）' : '') + ' ↗', reg.url);
             a.target = '_blank';

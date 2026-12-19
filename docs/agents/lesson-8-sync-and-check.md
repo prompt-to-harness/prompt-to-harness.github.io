@@ -57,9 +57,9 @@ flowchart LR
 
 | 维度 | 现有工具与已覆盖能力 | 当前缺口 |
 | --- | --- | --- |
-| **PPT 逐字稿同步与检查** | `courseware/tools/rebuild-lesson.py` 负责合并 `script.json` + `queries.json` → `lesson.js`；`check-editorial.py` 会跑 `rebuild-lesson.py --check` | 需单独传参 `courseware/ch08`，无第 8 课一键同步入口 |
+| **PPT 逐字稿同步与检查** | `courseware/tools/rebuild-lesson.py` 负责合并 `script.json` + `queries.json` → `lesson.js`；`check-courseware.py` 会跑 `rebuild-lesson.py --check` | 需单独传参 `courseware/ch08`，无第 8 课一键同步入口 |
 | **分镜透传与结构检查** | `courseware/ch08/tools/sync-storyboard.py` 已检查：`storyboard-8-X.js` 与上游同步、PPT 页清单与 `lesson.js` 对齐、`lesson-sources.js` 与 `queries.json` 登记、`shots[].start` 递增且从 0 开始、6 个 `.command` 入口与 Q2 同一 `tool_call_id` 贯穿 E2/E3/E4 备份 | **① 未接入 `Makefile` 的 `make check`（CI 不跑）**<br>**② 未检查 `ch08-02-narrative.md` 的 16 镜定位表与 `storyboard-scripts.json` 的镜数/标题是否一致**<br>**③ 未检查 `shots[].frame` 里标注的备份行号是否超出 `terminal-output/*.txt` 总行数** |
-| **HTML 与静态资源检查** | `courseware/tools/check-courseware.py` 检查本地链接、锚点、播放器外壳、字体子集缺字并串联 `check-editorial.py` | 不会调用第 8 课专属的 `sync-storyboard.py --check` |
+| **HTML 与静态资源检查** | `courseware/tools/check-courseware.py` 检查本地链接、锚点、播放器外壳、字体子集缺字与源/生成物同步 | 不会调用第 8 课专属的 `sync-storyboard.py --check` |
 | **本机终端环境与源码行号** | `tools/ch08_terminal.py` 运行时检查 `productbuild` 工作树、`lerobot.db` SHA-256 和 `~/.config/lerobot-experiments/ch08.json` | 缺少**录前一键静态体检命令**；`agent.py` 源码行号引用（如“约第 16–28 行”）无自动核对；`present.py` 未提交到 git 时无提醒 |
 | **语义一致性（散文概括）** | 无专门机制 | 逐字稿改完后，分节稿里同 ID 那一行分镜表的“要点展开”容易残留旧说法 |
 
@@ -113,7 +113,7 @@ sync-ch08:
 	uv run courseware/tools/check-courseware.py --chapter courseware/ch08
 ```
 
-- **执行顺序**：先重建 `lesson.js`（因 `sync-storyboard.py` 会读取 `lesson.js` 校验 PPT 页面清单），再透传生成 `storyboard-8-X.js`，最后跑第 8 课的 `check-courseware.py`（含本地引用、锚点、字体缺字与 `check-editorial.py`）。
+- **执行顺序**：先重建 `lesson.js`（因 `sync-storyboard.py` 会读取 `lesson.js` 校验 PPT 页面清单），再透传生成 `storyboard-8-X.js`，最后跑第 8 课的 `check-courseware.py`（含本地引用、锚点、字体缺字与源/生成物同步）。
 - **边界**：只更新生成物 `courseware/ch08/lesson.js` 和 `courseware/ch08/storyboard-8-*.js`，不自动改写 Markdown 备课稿，也不自动触发耗时的字体子集重建（仅在缺字时由 `check-courseware.py` 明确提示）。
 
 ---
@@ -152,7 +152,7 @@ check-ch08-local:
 	uv run courseware/ch08/tools/sync-storyboard.py --check --local
 ```
 
-`--local` 仅在显式开启时执行，复用 [tools/ch08_terminal.py](../../tools/ch08_terminal.py) 的定位与校验逻辑：
+`--local` 仅在显式开启时执行，原设计曾计划复用 `tools/ch08_terminal.py`（已于 8.2 切至 `minimal-agent/agent.py` + Inspect View 后清理）的定位与校验逻辑：
 1. **工作树与入口检查**：定位 `productbuild` 工作树下的 `products/lerobot-experiments/minimal-agent/`，确认 `agent.py`、`present.py` 存在；若 `git status -s` 显示有未跟踪或未提交文件（如 `present.py`），打印明确提示（warning，不阻塞）。
 2. **快照完整性检查**：确认 `lerobot-agent/data/lerobot.db` 存在且 SHA-256 等于 `ch08_terminal.SNAPSHOT`。
 3. **凭据可读性检查**：调用 `ch08_terminal.model_environment()` 确认 `LLM_BASE_URL` 与 `LLM_API_KEY` 可加载（仅检查非空，绝不输出凭据内容，不发起网络请求）。

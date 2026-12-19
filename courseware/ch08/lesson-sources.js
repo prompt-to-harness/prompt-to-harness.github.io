@@ -43,24 +43,22 @@ window.lessonSources = {
     "url": null
   },
   "8.2-terminal-1": {
-    "title": "Q2 工具调用实验",
-    "task": "E2–E4 · 同一次运行",
-    "need": "先手动查 coffee，再输入一次 Q2。三个停点共用终端 1。备份的模型请求、工具执行和答复都取自 Q2-01，在回放终端按回车继续。"
+    "title": "Q2 最小 Agent 与 Inspect 核对",
+    "task": "单步闭环 · minimal-agent/agent.py + Inspect View",
+    "need": "在仓库根目录配置 MINIMAX_API_KEY 后运行最小 Agent 查 FineART 帧率，再打开 Inspect View 核对两次 ModelEvent 与一次 ToolEvent。",
+    "commands": [
+      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"FineART 这个数据集的帧率是多少？\"",
+      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+    ]
   },
   "8.2-terminal-2": {
-    "title": "最小 Agent 的循环代码",
-    "task": "E5 · 只读代码",
-    "need": "只读自动循环，定位模型调用、退出条件和历史更新。备份保留程序打印的同版 agent.py 第 197–208 行。"
-  },
-  "8.2-terminal-3": {
-    "title": "Q3 第一次独立运行",
-    "task": "E6 · 现场一",
-    "need": "回车确认 Q3 后自动执行。先保留本次结果或停止原因。备份一从 Q3-03 第三次模型输入开始。"
-  },
-  "8.2-terminal-4": {
-    "title": "Q3 第二次独立运行",
-    "task": "E6 · 现场二",
-    "need": "再次确认同一句 Q3，独立运行。备份二从 Q3-04 的相同证据开始。先看两份输入，再在两个终端各按一次回车。"
+    "title": "Q3 多步自主运行对照",
+    "task": "独立跑两次 · minimal-agent/agent.py + Inspect View",
+    "need": "在仓库根目录独立运行两次 Q3，随后在 Inspect View 中切换两份 .eval 日志，对照 FineART 基准、候选字段、决策路径、停止原因与最小版本局限。",
+    "commands": [
+      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？\"",
+      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+    ]
   },
   "cupTask": {
     "title": "杯子任务",

@@ -19,7 +19,7 @@ class JointEditing(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        for folder in (CH, Path("tools/ch08-backups"), Path("tools/ch08_sync")):
+        for folder in (CH, Path("tools/ch08_sync")):
             shutil.copytree(
                 ROOT / folder, self.root / folder, ignore=shutil.ignore_patterns("__pycache__")
             )
@@ -31,7 +31,7 @@ class JointEditing(unittest.TestCase):
             (self.root / p.parent).mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / p, self.root / p)
         self.store = store.Store(self.root)
-        self.ref = "8.2-3/function/v01"
+        self.ref = "8.2-4/code/v01"
         self.request = dict(self.store.read(self.ref), new="验证实际修改。")
         self.original = self.snapshot()
 
@@ -71,18 +71,16 @@ class JointEditing(unittest.TestCase):
         self.assertEqual(self.store.edit(self.request)[0], 412)
         store.check(self.root)
 
-    def test_bad_queries_and_evidence_drift_are_rejected(self):
+    def test_bad_queries_are_rejected(self):
         original = self.store.read_queries()
-        for key in ("Q2", "Q3", "total", "scoped", None):
+        for key in ("total", "scoped", None):
             payload = copy.deepcopy(original)
             if key is None:
                 payload["queries"] = None
             elif key == "total":
                 del payload["queries"][key]
-            elif key == "scoped":
-                payload["queries"][key]["title"] = " "
             else:
-                payload["queries"][key]["text"] += "改变证据中的原问。"
+                payload["queries"][key]["title"] = " "
             with self.assertRaises(ValueError):
                 self.store.edit_queries(payload)
             self.assertFalse(self.changes())
@@ -91,7 +89,7 @@ class JointEditing(unittest.TestCase):
         query = self.store.read_queries()["queries"]["Q2"]["text"]
         for ref, marker in (
             ("8.2-2/step1/v01", "{{query:Q2}}"),
-            ("8.2-3/input/v01", "{{queryStem:Q2}}"),
+            ("8.2-4/decision/v01", "{{queryStem:Q2}}"),
         ):
             payload = self.store.read(ref)
             self.assertIn(query[:-1], payload["old"])
@@ -128,7 +126,7 @@ class JointEditing(unittest.TestCase):
 
     def test_preview_then_update_title(self):
         payload = self.store.read_section()
-        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.2-3")
+        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.2-4")
         story["shots"][0]["title"] = "新标题"
         code, info = self.store.edit(payload, cli=True, section=True, preview=True)
         self.assertEqual(code, 200)
@@ -145,10 +143,10 @@ class JointEditing(unittest.TestCase):
 
     def test_action_ref_follows_reordered_shot(self):
         shots = self.store.read("8.2-4", True)
-        shots["shots"][-2:] = reversed(shots["shots"][-2:])
+        shots["shots"][:2] = reversed(shots["shots"][:2])
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         story = load(self.root / CH / "storyboard-scripts.json")["8.2-4"]
-        self.assertIn("镜 ⑤", story["action"])
+        self.assertIn("镜 ①", story["action"])
         store.check(self.root)
 
     def test_authorized_outline_edits_keep_other_sections_current(self):
@@ -338,14 +336,14 @@ class JointEditing(unittest.TestCase):
         store.check(self.root)
 
     def test_overlapping_edits_are_refused(self):
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         shots["shots"].reverse()
         self.store.edit(self.request)
         self.assertEqual(self.store.edit(shots, cli=True, shots=True, update_narrative=True)[0], 409)
         self.assertTrue(self.changes().isdisjoint(OUTLINES.values()))
 
     def test_structure_authorization_and_old_page(self):
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         extra = copy.deepcopy(shots["shots"][-1])
         extra.update(id="new-shot", title="补充一镜")
         shots["shots"].append(extra)
@@ -355,7 +353,7 @@ class JointEditing(unittest.TestCase):
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         self.assertEqual(self.store.edit(self.request)[0], 412)
         store.check(self.root)
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         shots["shots"].pop()
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         self.assertFalse(self.changes())
@@ -438,7 +436,7 @@ s.edit(json.load(sys.stdin))
             (
                 "storyboard-scripts.json",
                 ["courseware/ch08/tools/sync-storyboard.py"],
-                ("8.1-2", "8.2-3"),
+                ("8.1-2", "8.2-4"),
             ),
         ):
             path = self.root / CH / name

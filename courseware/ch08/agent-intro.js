@@ -601,9 +601,9 @@
   // 三项设计平行展开。最后一镜收起例子，把两份验证依据放在设计旁边。
   function threeQuestions(step) {
     const items = [
-      ['agent', '运行控制', '检查权限和参数，规定何时停止'],
       ['tool', '工具设计', '把查库、读写文件等操作封装成工具'],
       ['ctx', '上下文工程', '为模型组织用户目标、查询结果和限制'],
+      ['agent', '运行控制', '检查权限和参数，规定何时停止'],
     ];
     const shown = items.slice(0, step + 1);
     const complete = step === items.length;

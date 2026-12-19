@@ -53,13 +53,9 @@ def bindings(docs, meta, queries):
 
 
 def dependency_paths(root):
-    for name in ("index.html", "speaker.html", "materials.html", render.TOOL):
+    for name in ("index.html", "speaker.html", "materials.html", render.TOOL, "materials/minimal-agent/agent.py"):
         yield CH / name
-    for pattern in (
-        "courseware/ch08/terminal-output/*.txt",
-        "courseware/ch08/*.svg",
-        "tools/ch08-backups/*.command",
-    ):
+    for pattern in ("courseware/ch08/*.svg",):
         for p in sorted(root.glob(pattern)):
             yield p.relative_to(root)
 

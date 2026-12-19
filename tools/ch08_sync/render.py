@@ -5,8 +5,6 @@ import re
 import runpy
 from pathlib import Path
 
-from . import evidence
-
 ROOT = Path(__file__).resolve().parents[2]
 CH = Path("courseware/ch08")
 SECTIONS = ("8.1", "8.2", "8.3", "8.4")
@@ -74,9 +72,22 @@ def table_row(cols):
 
 
 def loop(ch):
-    txt = read(ch / "terminal-output/e5.txt")
-    start = txt.index("history = [user]")
-    return txt[start:].rstrip("\n")
+    lines = read(ch / "materials/minimal-agent/agent.py").splitlines()
+    start = lines.index('    messages = [{"role": "user", "content": question}]')
+    end = next(i for i in range(start, len(lines)) if lines[i].startswith("    answer = "))
+    out = []
+    for line in lines[start:end]:
+        if line.strip().startswith(("rec = ", "rec.record_", "t0 = ", "t1 = ")):
+            continue
+        out.append(line[4:] if line.startswith("    ") else line)
+    while out and not out[-1].strip():
+        out.pop()
+    code = "\n".join(out)
+    ensure(
+        "for turn in range(1, max_turns + 1):" in code and "if turn == max_turns:" in code,
+        "minimal-agent/agent.py 循环切片不完整",
+    )
+    return code
 
 
 def keyed(items, label):
@@ -286,23 +297,11 @@ def render_section(section, doc, ch, queries, parser):
                 prompts = set()
                 for link in story["links"]:
                     t = link["terminal"]
-                    k = link["backup"]
                     ensure(t in terms, sid + " 终端未登记")
                     used.add(t)
-                    ensure(
-                        re.fullmatch("[a-z0-9-]+", k) and (ch / f"terminal-output/{k}.txt").is_file(),
-                        sid + " 备份不存在",
-                    )
                     q = cases[terms[t]["case"]]
                     prompts.add(q)
-                    if k == "e2" or k.startswith("q3-"):
-                        ensure(
-                            queries[q]["text"] in read(ch / f"terminal-output/{k}.txt"),
-                            f"{sid} 所选 {q} 与 {k} 证据原问不符",
-                        )
-                    refs.append(
-                        f"`{t}`（{link['label']}） [{link['caption']}](../../courseware/ch08/terminal-output/{k}.txt)"
-                    )
+                    refs.append(f"`{t}`（{link['label']}）")
                 ensure(len(prompts) == 1, sid + " 两个终端的原问不一致")
                 src = "<br>".join(refs)
                 ensure(story["reading"].strip() and story["action"].strip(), sid + " 缺少阅读说明或操作")
@@ -327,19 +326,17 @@ def render_section(section, doc, ch, queries, parser):
                     counts[sid] = len(shots)
                     voice["shots"] = []
                     voice["paragraphs"] = []
-                    stage = story["links"][0]["backup"].upper()
+                    stage = story.get("stage") or sid
                     for i, sh in enumerate(shots):
                         ensure("start" not in sh, sid + " 起点应由段落派生")
                         ensure(
                             all(sh[k].strip() for k in ["title", "cue", "focus", "frame"]),
                             sid + " 缺少镜头字段",
                         )
-                        for step in re.findall(r"\{\{e([234]):", sh["frame"]):
-                            ensure(int(step) <= int(stage[1:]), sid + " 提前引用尚未发生的备份事件")
                         detail.append(
                             table_row(
                                 [
-                                    f"{stage}（{sid}）",
+                                    f"{stage}（{sid}）" if stage != sid else sid,
                                     SYMBOLS[i] + " " + sh["title"],
                                     sh["cue"],
                                     sh["focus"],
@@ -350,7 +347,7 @@ def render_section(section, doc, ch, queries, parser):
                             {
                                 "title": sh["title"],
                                 "cue": parser["clean_md"](sh["cue"]),
-                                "frame": evidence.render(sh["frame"], ch),
+                                "frame": sh["frame"],
                                 "start": len(voice["paragraphs"]),
                             }
                         )
@@ -431,8 +428,6 @@ def render_section(section, doc, ch, queries, parser):
                 for k in ("promptKey", "action", "paragraphs", "shots"):
                     if k in v:
                         row[k] = v[k]
-        if section == "8.2":
-            parser["verify_backups"](rows, queries)
     else:
         ensure("storyboard:start" not in text, section + " 尚未启用分镜表")
     return text, rows, slides, registered, voices, read_rows
@@ -442,15 +437,9 @@ def check_chapter(ppts, boards):
     all_pages = keyed(ppts, "整课页面")
     for p in ppts:
         ensure("skipTo" not in p or p["skipTo"] in all_pages, p["id"] + " 页跳转失效")
-    linked = {
-        r["sources"][0]["backup"]["url"]: r["promptKey"]
-        for r in boards["8.2"]
-        if r["screenType"] == "terminal"
-    }
-    ref = linked["terminal-output/e2.txt"]
-    ensure(
-        all(linked["terminal-output/e" + str(i) + ".txt"] == ref for i in (3, 4, 5)), "E2–E5 题号不一致"
-    )
+    terminals = [r for r in boards["8.2"] if r["screenType"] == "terminal"]
+    ensure(terminals, "8.2 缺少终端实操分镜")
+    ref = terminals[0]["promptKey"]
     prompts = [f.get("promptKey") for s in ppts if s.get("layout") == "agent-loop" for f in s["frames"]]
     ensure(set(prompts) == {ref}, "PPT 和终端题号不一致")
     opener = [f["promptKey"] for f in all_pages["p01"]["frames"] if "promptKey" in f]
