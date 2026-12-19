@@ -83,7 +83,16 @@ async function resumeJob(){const saved=sessionStorage.getItem('lerobot-current-j
 $('#scrim').onclick=()=>document.body.classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
 window.addEventListener('workflow-record-loaded',event=>{render(event.detail);$('#hint').textContent='已导入保存记录；没有重新调用模型。'});
 
+function showConfig(config) {
+  ui.update(config);
+  if (!Object.hasOwn(config, 'effort')) {
+    $('#hint').textContent = '请重启 Workflow 服务以启用新默认模型和推理档位。';
+    $('#reasoning').hidden = true;
+  }
+}
+
 const ui = createSearchUI({
+  supportsEffort: true,
   ask,
   async configure(settings) {
     const session = await requestJSON('api/session');
@@ -93,7 +102,7 @@ const ui = createSearchUI({
       headers: {'Content-Type':'application/json', 'X-Session-Token':session.token},
       body: JSON.stringify(settings),
     });
-    ui.update(config);
+    showConfig(config);
   },
 });
 
@@ -101,7 +110,7 @@ async function initializeModel() {
   try {
     const config = await requestJSON('api/config');
     ui.snapshot(config.snapshot_datasets);
-    ui.update(config);
+    showConfig(config);
     if (config.configured) await resumeJob();
     else ui.openSettings();
   } catch {
