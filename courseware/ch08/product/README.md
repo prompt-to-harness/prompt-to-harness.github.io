@@ -1,45 +1,33 @@
-# LeRobot 数据集检索助手 · A01 极简版
+# LeRobot 数据集检索助手 · 第 8 课 Agent 版
 
-本地试用版，使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。直接从仓库根目录启动即可，默认复用第 7 课数据库 `courseware/ch07/product/data/lerobot.db`；若尚未解压，启动时会自动从 `courseware/ch07/materials/dataset/lerobot.db.gz` 解压到第 7 课目录并核对 SHA-256，全仓只保留这一份数据库。
+使用 Python 3.12 标准库和[原需求](REQUIREMENT.md)指定的只读快照。默认直接复用第 7 课唯一数据库 `courseware/ch07/product/data/lerobot.db`；若尚未解压，启动时会自动从 `courseware/ch07/materials/dataset/lerobot.db.gz` 解压到第 7 课目录并核对 SHA-256。
 
-在仓库根目录运行以下命令，打开 [本地网页](http://127.0.0.1:8769/)（加 `--port 8865` 可对齐 8.1 对比页端口）：
+## 在仓库根目录运行
 
-```sh
-python3 -B courseware/ch08/product/app.py
-```
-
-默认只演示一道固定问题。模型回复由本地程序模拟，SQL 在快照上真实执行。按 Ctrl+C 停止。
-
-要自由提问，先在终端环境中配置 `LLM_API_KEY`，确认问题与查询结果可以发给 MiniMax，再启动真实模式。每次点击检索都会产生模型费用。
+先配置 MiniMax API Key（与 0.2 和 8.2 一致，优先读 `MINIMAX_API_KEY`，也兼容 `LLM_API_KEY`）：
 
 ```sh
-python3 -B courseware/ch08/product/app.py --live --port 8865
+read -s "MINIMAX_API_KEY?MiniMax API key: "
+export MINIMAX_API_KEY
 ```
 
-每问独立。前 5 次请求中，模型可以随时直接回答，也可以通过 `query` 执行只读 SQL。模型提前答完，程序就结束。若第 5 次仍需查询，程序执行完这一轮查询后，在第 6 次请求中关闭工具，保留原问题、此前的公开消息和查询结果，提示模型依据已有资料作答，说明未能确认的部分及其影响。运行记录会标出这次最终回答请求。
+启动本机网页（默认端口 `8865`，可通过 `--port` 修改）：
 
-模型正常结束、没有工具调用且返回非空公开正文时，页面直接展示回答并保留原文。排序仅改变表格视图。勾选数据集可比较快照字段。
+```sh
+python3 courseware/ch08/product/app.py
+```
 
-## 只读查询和错误反馈
+浏览器打开 `http://127.0.0.1:8865/` 即可提问，按 Ctrl+C 停止。
 
-`query` 每次接收一条 SQL。可以读取三张业务表，或用以下方式核对当前快照的结构。
+## 核心结构
 
-| 要查的内容 | 查询示例 |
-|---|---|
-| 业务表清单 | `PRAGMA table_list` |
-| 表名、建表定义和索引记录 | `SELECT type, name, sql FROM sqlite_schema`，也可使用 `sqlite_master` |
-| 字段和类型 | `PRAGMA table_info(cameras)` 或 `PRAGMA table_xinfo(cameras)` |
-| 索引名称和组成 | 先查 `PRAGMA index_list(cameras)`，再用返回的名称查 `PRAGMA index_info(索引名)` 或 `PRAGMA index_xinfo(索引名)` |
+- `snapshot.py`：只读 SQLite 授权器、行数/字节限流（80 行 / 约 10 KB）、不静默截断计数、可行动错误提示与 SHA-256 校验。
+- `agent.py`：原生 Function Calling 循环，每问最多 6 次模型请求（前 5 轮可调 `query`，第 6 轮关闭工具强制基于已有证据总结）。
+- `service.py`：模型 HTTP 调用（默认 `MiniMax-M4`、`reasoning_effort=high`、单次超时 180 秒）。
+- `app.py` + `index.html` / `app.js` / `style.css`：单机本地网页，实时展示答复、查询依据、时间线并支持导出运行记录 JSON。
 
-工具仅开放上述结构查询及允许的只读操作。修改数据、表结构或配置、加载扩展、连接其他数据库等操作会被拒绝。查询无匹配时返回空行集。操作被拒绝、字段无法解析、SQL 写错或查询超时时，工具返回错误类别、原因和可行的下一步。列名无法解析时还会附上快照的实际字段，便于检查别名和作用域。
+## 离线单元测试
 
-这些反馈和先前的成功结果一起进入后续请求，模型可改查或直接作答。程序不代替模型重试，也不增加请求次数。用户取消、模型服务中断、快照校验或读取异常仍会停止运行。
-
-## 运行限制
-
-- 真实模式使用 MiniMax-M4 high。每问至多 6 次模型请求，含最终回答。单次输出上限 8192 Token，等待上限 180 秒。最多 5 轮查询，每轮至多 8 条，每条 5 秒。末次若仍要求查询，程序拒绝执行。空正文、截断或超时也会停止，保留已有资料，不自动重试。
-- 单条 SQL 最多展示 80 行、约 10 KB。结果超过 5000 行时仅报告行数下界。聚合在 SQL 指定的范围内完成。工具反馈原样进入后续请求，长问题仍可能触及服务上下文限制。
-- 取消、模型请求超时、超限会显示停止原因，已发送的请求可能仍计费。网页仅保留最近一问。点击“保存回放”可导出公开消息、查询结果和用量，文件含用户问题和数据，保存在仓库外。
-- 加 `--once` 限本次启动只接受一问，`--port` 可改端口。用 `uv run python app.py --replay /path/to/lerobot-replay.json` 仅在本机查看自己的回放，无须密钥。
-
-离线自测运行 `uv run python -m unittest -v`。真实回答需要另行核对，正常结束本身不能证明答案正确。
+```sh
+python3 -m unittest discover -s courseware/ch08/product -v
+```

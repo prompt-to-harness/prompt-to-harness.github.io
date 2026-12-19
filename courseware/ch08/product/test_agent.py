@@ -6,7 +6,6 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from agent import FINAL_PROMPT, MODEL, OUTPUT, REQUESTS, run
-from service import EXAMPLE, demo
 from snapshot import Stop, catalog, encode, query
 
 
@@ -36,12 +35,6 @@ class Loop(unittest.TestCase):
             self.assertNotIn("private", encode(events))
             self.assertEqual([t["function"]["name"] for t in events[0]["body"]["tools"]], ["query"])
             self.assertEqual(events[0]["body"]["max_completion_tokens"], OUTPUT)
-
-    def test_demo(self):
-        events = []
-        run(EXAMPLE, demo, lambda k, **v: events.append((k,v)))
-        self.assertEqual([k for k,v in events], ["request","reply","query","request","reply","done"])
-        self.assertIn("1.14%", events[-1][1]["text"])
 
     def test_follow_up(self):
         calls = [call("select avg(downloads) from datasets where fps=25")]

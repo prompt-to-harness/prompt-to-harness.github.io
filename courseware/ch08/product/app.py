@@ -1,4 +1,4 @@
-"""单机本地网页，回放只读最近一问的公开事件。"""
+"""单机本地网页服务：接收提问，驱动 Agent 循环并实时展示运行轨迹。"""
 import argparse
 import gzip
 import json
@@ -10,8 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import snapshot
-from agent import run
-from service import EXAMPLE, demo, live
+from agent import MODEL, run
+from service import live
 from snapshot import Stop, catalog, encode
 
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -19,17 +19,14 @@ STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascri
 
 
 class Session:
-    def __init__(self, ask, mode, once=False):
-        self.ask, self.mode, self.once = ask, mode, once
+    def __init__(self, ask):
+        self.ask = ask
         self.lock, self.cancel = threading.Lock(), threading.Event()
         self.events, self.question, self.running = [], "", False
-        self.note = ""
 
     def start(self, question):
         with self.lock:
-            if self.running or (self.once and self.question) or self.mode == "replay":
-                return False
-            if self.mode == "demo" and question != EXAMPLE:
+            if self.running:
                 return False
             self.events, self.question, self.running = [], question, True
             self.cancel.clear()
@@ -51,9 +48,7 @@ class Session:
 
     def state(self):
         with self.lock:
-            return dict(mode=self.mode, running=self.running, question=self.question, note=self.note,
-                        example=EXAMPLE if self.mode == "demo" else "", events=self.events.copy(),
-                        locked=self.mode == "replay" or bool(self.once and self.question))
+            return dict(model=MODEL, running=self.running, question=self.question, events=self.events.copy())
 
 
 def serve(session, port, key=""):
@@ -131,29 +126,19 @@ def ensure_db():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--live", action="store_true")
-    mode.add_argument("--replay", type=Path)
-    parser.add_argument("--once", action="store_true")
-    parser.add_argument("--port", type=int, default=8769)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8865, help="本机服务端口（默认 8865）")
     args = parser.parse_args()
-    key = os.environ.pop("LLM_API_KEY", "") if args.live else ""
+    key = os.environ.pop("MINIMAX_API_KEY", "") or os.environ.pop("LLM_API_KEY", "")
+    session = None
     try:
         ensure_db()
-        if args.replay:
-            log = json.loads(args.replay.read_bytes())
-            session = Session(None, "replay")
-            session.question, session.events = log["question"], log["events"]
-            session.note = log.get("note", "")
-        elif args.live:
-            session = Session(live(key), "live", args.once)
-        else:
-            session = Session(demo, "demo")
+        session = Session(live(key))
         with serve(session, args.port, key) as server:
-            print(f"http://127.0.0.1:{server.server_port}/  {session.mode}", flush=True)
+            print(f"http://127.0.0.1:{server.server_port}/  {MODEL}", flush=True)
             server.serve_forever()
     except Stop as e:
         raise SystemExit(str(e)) from None
     except KeyboardInterrupt:
-        session.cancel.set()
+        if session:
+            session.cancel.set()
