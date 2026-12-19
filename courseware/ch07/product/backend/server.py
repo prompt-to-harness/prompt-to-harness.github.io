@@ -14,38 +14,13 @@ import urllib.parse
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from lerobot_config import parse_model_settings
 from model import DEFAULT_MODEL, Model, default_effort
 from workflow import ask, DEFAULT_DB
 
 STATIC=Path(__file__).parent/'static'
 MODEL_ENV = ('LLM_BASE_URL', 'LLM_API_KEY', 'LLM_MODEL')
 DEFAULT_BASE_URL = 'https://api.minimaxi.com/v1'
-
-
-def parse_model_settings(payload):
-    base, key, model = [
-        value.strip() if isinstance(value, str) else ''
-        for value in (payload.get('base_url'), payload.get('api_key'), payload.get('model'))
-    ]
-    if not re.fullmatch(r'[!-~]{1,4096}', key):
-        raise ValueError('请输入有效的 API Key')
-    if not model or len(model) > 256 or any(character.isspace() for character in model):
-        raise ValueError('请输入服务商提供的模型名称')
-    try:
-        address = urllib.parse.urlsplit(base)
-        address.port  # Reject invalid port numbers before accepting the address.
-    except ValueError:
-        raise ValueError('请输入有效的 Base URL') from None
-    local_model = address.scheme == 'http' and address.hostname in {'127.0.0.1', 'localhost', '::1'}
-    if (not address.hostname or (address.scheme != 'https' and not local_model)
-            or not re.fullmatch(r'[!-~]{1,2048}', base)
-            or address.username is not None or '?' in base or '#' in base
-            or address.path.rstrip('/').endswith('/chat/completions')):
-        raise ValueError('请输入服务商的 HTTPS Base URL，末尾无需填写 /chat/completions')
-    effort = payload.get('effort', default_effort(model))
-    if not isinstance(effort, str) or len(effort) > 64:
-        raise ValueError('请输入有效的推理档位')
-    return base.rstrip('/'), key, model, effort.strip()
 
 
 class Server(ThreadingHTTPServer):
@@ -138,11 +113,14 @@ class Handler(BaseHTTPRequestHandler):
     raise ValueError
   except ValueError: return self.send(400,{'error':'JSON 不合法'})
   if self.path == '/api/config':
-   try:
-    settings = parse_model_settings(payload)
-   except ValueError as exc:
-    return self.send(400, {'error': str(exc)})
    with self.server.lock:
+    if self.server.busy:
+     return self.send(409, {'error': '查询进行中，请结束后再修改配置'})
+    base, key, _, effort = self.server.model_settings
+    try:
+     settings = parse_model_settings(payload, current_base=base, current_key=key, default_effort=effort)
+    except ValueError as exc:
+     return self.send(400, {'error': str(exc)})
     self.server.model_settings = settings
    return self.send(200, {'configured': True, 'base_url': settings[0], 'model': settings[2], 'effort': settings[3]})
   question = payload.get('question')

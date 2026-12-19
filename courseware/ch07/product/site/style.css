@@ -60,7 +60,7 @@ h1.brand { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 }
 #model-dialog input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 #model-error { color: var(--bad); font-size: 13px; font-weight: 600; min-height: 1.2em; margin-top: .75rem; }
-.model-actions { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1rem; }
+.model-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; margin-top: 1rem; }
 .model-actions button { padding: .5rem .95rem; border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; }
 #cancel-model { border-color: var(--line2); background: var(--raised); color: var(--ink); font-weight: 500; }
 

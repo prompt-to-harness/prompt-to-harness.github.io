@@ -92,17 +92,12 @@ function showConfig(config) {
 }
 
 const ui = createSearchUI({
-  supportsEffort: true,
   ask,
-  async configure(settings) {
+  configURL: 'api/config',
+  onConfigured: showConfig,
+  async configHeaders() {
     const session = await requestJSON('api/session');
-    if (!$('#model-dialog').open) return;
-    const config = await requestJSON('api/config', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json', 'X-Session-Token':session.token},
-      body: JSON.stringify(settings),
-    });
-    showConfig(config);
+    return {'X-Session-Token': session.token};
   },
 });
 
@@ -112,7 +107,6 @@ async function initializeModel() {
     ui.snapshot(config.snapshot_datasets);
     showConfig(config);
     if (config.configured) await resumeJob();
-    else ui.openSettings();
   } catch {
     $('#mode').textContent = '后端未连接';
     $('#hint').textContent = '请用启动命令打开本机产品页。';
