@@ -84,9 +84,13 @@ ROOT_INDEX = """<!doctype html>
 
 
 def wanted(path: Path, rel: Path) -> bool:
-    # 第 8 课目前是讲师预演稿，页面包含切换窗口和取材提示。
+    # 第 8 课只发布播放器。公开数据从节选的展示页生成。
     if rel.parts[0] == 'ch08':
-        return False
+        return len(rel.parts) == 2 and path.name in {
+            'index.html', 'chapter.css', 'agent-intro.css', 'harness-loop.css',
+            'chapter.js', 'agent-ink.js', 'agent-intro.js', 'harness-loop.js',
+            'storyboard.js', 'chapter-player.js',
+        }
     if rel.parts[0] == 'ch07':
         return ch07_in_release(rel)
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
@@ -142,6 +146,25 @@ def package_ch07_product(source: Path, target: Path):
         for notice in sorted((dataset / 'LICENSES').rglob('*')):
             if notice.is_file():
                 archive.write(notice, f'ch07-r5-local/dataset/{notice.relative_to(dataset).as_posix()}')
+
+
+def prepare_ch08_release(out: Path):
+    chapter = out / 'courseware/ch08'
+    page = chapter / 'index.html'
+    html = page.read_text(encoding='utf-8')
+    html = re.sub(r'  <script src="(?:lesson-sources|storyboard-8-[12]|product-launch)\.js" defer></script>\n', '', html)
+    html = re.sub(r'<a class="material-index"[^>]*>.*?</a>', '', html)
+    page.write_text(html, encoding='utf-8')
+
+    lesson = read_lesson(ROOT / 'courseware/ch08/lesson.js')
+    lesson['publicSlides'] = True
+    lesson['scenes'] = [scene for scene in lesson['scenes']
+                        if scene['segment'].split()[0] in {'8.1', '8.2'}]
+    for scene in lesson['scenes']:
+        del scene['script']
+        scene['steps'] = [scene['title']] * len(scene['frames'])
+    data = json.dumps(lesson, ensure_ascii=False)
+    (chapter / 'lesson.js').write_text(f'window.lesson = {data};\n', encoding='utf-8')
 
 
 def prepare_ch07_release(out: Path):
@@ -407,6 +430,7 @@ def main():
     copied = copy_sources(out)
     prepare_memory_release(out)
     prepare_ch07_release(out)
+    prepare_ch08_release(out)
     stripped = strip_speaker_links(out)
     strip_local_inspect_routes(out)
     strip_unreleased_courseware_links(out)

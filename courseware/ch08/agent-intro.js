@@ -57,7 +57,7 @@
 
   // 只打开双版同题分镜的两页。后续分镜即使补齐快照，也不会在开场一起打开。
   function demoPages(story) {
-    const row = window.ch08Storyboard['8.1'].find(item => item.id === story && item.screenType === 'web');
+    const row = window.ch08Storyboard?.['8.1']?.find(item => item.id === story && item.screenType === 'web');
     const pages = row?.sources.map(src => window.lessonSources[src.id]) || [];
     return pages.every(page => page?.url) ? pages : [];
   }

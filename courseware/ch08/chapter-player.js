@@ -6,7 +6,7 @@
     ['Workflow', 'uv run --no-project --python 3.12 python courseware/ch07/product/start.py'],
     ['Agent', 'uv run --no-project --python 3.12 python courseware/ch08/product/app.py'],
   ];
-  scenes.find(scene => scene.id === 'p01').repro = {
+  if (!window.lesson.publicSlides) scenes.find(scene => scene.id === 'p01').repro = {
     label: '启动两版产品',
     steps: [{text: '在仓库根目录打开两个终端，各运行一条命令。'}],
     html: launchCommands.map(([name, command]) =>

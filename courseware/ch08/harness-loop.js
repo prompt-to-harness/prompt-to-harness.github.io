@@ -2,7 +2,7 @@
 (() => {
   const {svg, text, arrow, rect, person, bubble} = window.CourseSketch;
   const {drawing, underline} = window.introInk;
-  const terminalRows = window.ch08Storyboard['8.2'].filter(row => row.screenType === 'terminal');
+  const terminalRows = (window.ch08Storyboard?.['8.2'] || []).filter(row => row.screenType === 'terminal');
   const center = (size, role = 'ink') => ({anchor: 'middle', size, role});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
   const design = [
