@@ -93,6 +93,9 @@ textarea::placeholder { color: var(--muted); }
 .ask-actions { display: flex; gap: 8px; flex: none; }
 #go { padding: 8px 19px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
 #cancel { padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-weight: 600; white-space: nowrap; }
+#examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#examples button { padding: 6px 12px; font-size: 14px; border: 1px solid var(--line2); border-radius: 18px; background: var(--raised); color: var(--ink2); }
+#examples button:enabled:is(:hover, :focus-visible) { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
 .sub-hint { font-size: 13px; color: var(--muted); }
 
 /* 最终回答区 */
