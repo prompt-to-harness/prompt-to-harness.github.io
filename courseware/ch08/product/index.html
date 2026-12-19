@@ -56,9 +56,21 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="5" cy="12" r="1.5"/><path d="M10 5h10M10 12h10M10 19h7"/></svg>
       运行日志
     </h2>
-    <button type="button" id="save" disabled>保存回放</button>
   </div>
   <p role="status" id="status" class="log-status">等待提问</p>
+  <div class="log-metrics" id="metrics">
+    <span>0 次模型调用</span>
+    <span>0 次工具查询</span>
+    <span>轮次 0 / 6</span>
+  </div>
+  <div class="log-toolbar">
+    <div class="log-tabs" role="tablist" aria-label="日志视图">
+      <button type="button" class="tab-btn" id="tab-chain" aria-pressed="true">运行链路</button>
+      <button type="button" class="tab-btn" id="tab-timeline" aria-pressed="false">时间线</button>
+    </div>
+    <button type="button" id="save" class="link-btn" disabled>保存回放</button>
+  </div>
+  <div id="chain"></div>
   <div id="trace" hidden>
     <div id="steps"></div>
   </div>

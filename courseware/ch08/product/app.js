@@ -5,7 +5,7 @@ const node = (tag, text) => {
   if (text !== undefined) el.textContent = text;
   return el;
 };
-let datasets, state, idPattern;
+let datasets, state, idPattern, logView = "chain", activeTurn = null;
 const selected = new Set();
 
 async function api(path, data) {
@@ -207,6 +207,180 @@ function delivery(end, events) {
   }
 }
 
+function renderChain(s, events, end) {
+  const host = $("#chain");
+  host.replaceChildren();
+  const wrap = node("div");
+  wrap.className = "react-chain";
+
+  // 提问前：展示 Agent 的 ReAct 循环骨架（与 Workflow 固定 01-05 业务阶段形成直观对照）
+  if (!events.length) {
+    const skeleton = [
+      {num: "01", title: "思考与决策", sub: "模型 · 读问题与已有观察 → 选工具写 SQL 或直接作答", badge: "模型"},
+      {num: "02", title: "执行工具", sub: "代码 · SQLite 只读授权校验与执行（限 80 行 / 10 KB）", badge: "代码"},
+      {num: "03", title: "观察与反馈", sub: "代码 → 模型 · 返回结果计数或可行动报错，进入下一轮", badge: "反馈"},
+    ];
+    skeleton.forEach((step, idx) => {
+      const card = node("div");
+      card.className = "react-card" + (idx === 0 ? " selected" : "");
+      const head = node("div");
+      head.className = "react-head";
+      const num = node("span", step.num);
+      num.className = "react-num";
+      const copy = node("div");
+      copy.className = "react-copy";
+      copy.append(node("strong", step.title), node("small", step.sub));
+      const pill = node("span", step.badge);
+      pill.className = "react-pill";
+      head.append(num, copy, pill);
+      card.append(head);
+      wrap.append(card);
+      if (idx < skeleton.length - 1) {
+        const arrow = node("div", idx === 0 ? "↓ 模型提出 query(sql) 请求 · 若证据已够则直接结束" : "↓ 只读查库结果与截断/报错信息送回模型");
+        arrow.className = "react-arrow";
+        wrap.append(arrow);
+      }
+    });
+    const loop = node("div", "↺ 循环：没有预设业务流程，每轮由模型根据观察决定下一步（最多 5 轮查询，第 6 轮关工具总结）");
+    loop.className = "react-arrow loop-note";
+    wrap.append(loop);
+    host.append(wrap);
+    return;
+  }
+
+  // 运行中 / 结束后：按轮次聚合为动态 ReAct 步进卡片
+  const turns = [];
+  const byTurn = new Map();
+  for (const e of events) {
+    if (e.turn) {
+      if (!byTurn.has(e.turn)) {
+        const item = {turn: e.turn, phase: "explore", request: null, usage: null, reply: null, queries: []};
+        byTurn.set(e.turn, item);
+        turns.push(item);
+      }
+      const item = byTurn.get(e.turn);
+      if (e.kind === "request") { item.request = e; item.phase = e.phase || "explore"; }
+      else if (e.kind === "usage") item.usage = e;
+      else if (e.kind === "reply") item.reply = e;
+      else if (e.kind === "query") item.queries.push(e);
+    }
+  }
+
+  if (activeTurn === null || !byTurn.has(activeTurn)) {
+    activeTurn = turns.length ? turns[turns.length - 1].turn : null;
+  }
+
+  turns.forEach((t, idx) => {
+    const isLast = idx === turns.length - 1;
+    const isSelected = activeTurn === t.turn;
+    const isFinal = t.phase === "final";
+    const hasTools = !!(t.reply?.body?.tool_calls?.length);
+    const hasErr = t.queries.some(q => q.result?.error);
+    const isStopped = isLast && end?.kind === "stopped";
+    const isDone = isLast && end?.kind === "done" && !hasTools && !!t.reply;
+    const isRunning = isLast && s.running && !t.reply;
+
+    const card = node("div");
+    card.className = "react-card" + (isSelected ? " selected" : "") + (isStopped ? " stopped" : "");
+    card.onclick = () => { activeTurn = (activeTurn === t.turn ? null : t.turn); render(state); };
+
+    const head = node("div");
+    head.className = "react-head";
+    const num = node("span", String(t.turn).padStart(2, "0"));
+    num.className = "react-num";
+
+    const copy = node("div");
+    copy.className = "react-copy";
+    let title = `第 ${t.turn} 轮 · `;
+    let sub = "";
+    if (isStopped) {
+      title += "运行停止";
+      sub = end.reason || "运行提前终止";
+    } else if (isFinal) {
+      title += isDone ? "末轮总结与回答" : "末轮整理回答（已关工具）";
+      sub = "程序关闭 query 工具 · 模型基于已有观察交付最终回答";
+    } else if (hasTools) {
+      title += `决策调用 query（${t.queries.length || t.reply.body.tool_calls.length} 次）`;
+      sub = hasErr ? "模型写 SQL → 代码执行（含报错反馈）→ 返回观察" : "模型写 SQL → 代码只读执行 → 返回观察给模型";
+    } else if (isDone) {
+      title += "决定停止并交付回答";
+      sub = "模型判断已有证据充分，不再发起查询";
+    } else {
+      title += "思考与决策中…";
+      sub = "模型正在阅读问题与已有观察，决定下一步行动";
+    }
+    copy.append(node("strong", title), node("small", sub));
+
+    const pill = node("span", isRunning ? "进行中" : isStopped ? "已停止" : isDone ? "已交付" : isSelected ? "收起" : "查看");
+    pill.className = "react-pill" + (isRunning ? " running" : isStopped ? " warn" : isDone ? " done" : "");
+    head.append(num, copy, pill);
+    card.append(head);
+
+    if (isSelected) {
+      const detail = node("div");
+      detail.className = "react-detail";
+      detail.onclick = ev => ev.stopPropagation();
+
+      // 1. 模型决策部分
+      const thinkBox = node("div");
+      thinkBox.className = "react-sub";
+      const th = node("div");
+      th.className = "react-sub-head";
+      const mTag = node("span", isFinal ? "末轮回答 · 模型" : "思考与决策 · 模型");
+      mTag.className = "actor-tag model";
+      const meta = t.usage ? `${t.usage.seconds}s · 输入 ${t.usage.input} / 输出 ${t.usage.output}` : (isRunning ? "等待模型响应…" : "");
+      th.append(mTag, node("span", meta));
+      thinkBox.append(th);
+      if (t.reply?.body?.content) {
+        const preview = t.reply.body.content.length > 260 ? t.reply.body.content.slice(0, 260) + "…" : t.reply.body.content;
+        thinkBox.append(node("p", preview));
+      } else if (hasTools) {
+        thinkBox.append(node("p", `模型发起 ${t.reply.body.tool_calls.length} 条只读 SQL 查询，等待代码执行结果。`));
+      } else if (isStopped) {
+        thinkBox.append(node("p", `停止原因：${end.reason}`));
+      }
+      detail.append(thinkBox);
+
+      // 2. 代码执行与观察部分
+      t.queries.forEach((q, qi) => {
+        const r = q.result || {};
+        const qBox = node("div");
+        qBox.className = "react-sub";
+        const qh = node("div");
+        qh.className = "react-sub-head";
+        const cTag = node("span", r.error ? `执行报错 · 代码 #${qi + 1}` : `执行与观察 · 代码 #${qi + 1}`);
+        cTag.className = "actor-tag " + (r.error ? "err" : "code");
+        const qSummary = r.error ? (r.code || "error") : `命中 ${r.total ?? "至少 " + r.at_least} 行 · 展示 ${r.shown} 行`;
+        qh.append(cTag, node("span", qSummary));
+        qBox.append(qh, node("pre", q.sql ?? "参数格式有误"));
+        if (r.error) {
+          qBox.append(node("p", r.error));
+        } else if (r.rows?.length) {
+          const tblDetails = node("details");
+          tblDetails.append(node("summary", `查看返回明细（${r.rows.length} 行）`), grid(r.columns, r.rows, "行"));
+          qBox.append(tblDetails);
+        }
+        detail.append(qBox);
+      });
+
+      card.append(detail);
+    }
+
+    wrap.append(card);
+
+    if (idx < turns.length - 1) {
+      const nextFinal = turns[idx + 1].phase === "final";
+      const arrow = node("div", nextFinal
+        ? "↓ 已达 5 轮查询上限，程序关闭工具，进入第 6 轮总结"
+        : "↓ 观察结果送回模型，由模型决定下一步");
+      arrow.className = "react-arrow";
+      wrap.append(arrow);
+    }
+  });
+
+  host.append(wrap);
+}
+
 function render(s) {
   state = s;
   const events = s.events, end = events.find(e => ["done","stopped"].includes(e.kind));
@@ -217,37 +391,59 @@ function render(s) {
   $("#go").textContent = "查询";
   $("#cancel").hidden = !s.running;
   $("#hint").textContent = s.running ? "正在处理，最多 6 次请求" : "问题与查询结果将发给模型";
+
   const usage = events.filter(e => e.kind === "usage");
+  const queries = events.filter(e => e.kind === "query");
+  const reqCount = events.filter(e => e.kind === "request").length;
+  const errCount = queries.filter(e => e.result?.error).length;
   const sum = key => usage.reduce((n,e) => n+e[key], 0);
   const progress = events.some(e => e.phase === "final") ? "查询已结束，正在整理回答…" : "正在检索…";
-  $("#status").textContent = [s.running ? progress : end ? (end.kind === "done" ? "正常结束" : "未完成") + " · " + end.elapsed + " 秒" : "等待提问",
-    usage.length ? "已计量 " + usage.length + " 次 · 输入 " + sum("input") + " / 输出 " + sum("output") + " Token" : ""].filter(Boolean).join("　");
+
+  const st = $("#status");
+  st.className = "log-status" + (s.running ? " running" : end?.kind === "stopped" ? " warning" : "");
+  st.textContent = [s.running ? progress : end ? (end.kind === "done" ? "正常结束" : "未完成") + " · " + end.elapsed + " 秒" : "等待提问",
+    usage.length ? "输入 " + sum("input") + " / 输出 " + sum("output") + " Token" : ""].filter(Boolean).join("　");
+
+  $("#metrics").replaceChildren(
+    node("span", `${usage.length || reqCount} 次模型调用`),
+    node("span", `${queries.length} 次工具查询` + (errCount ? `（${errCount} 报错）` : "")),
+    node("span", `轮次 ${reqCount} / 6`)
+  );
+
   delivery(end, events);
-  const queries = events.filter(e => e.kind === "query");
-  $("#evidence").hidden = !queries.length;
-  $("#evidence").replaceChildren(node("h2", "查询依据"));
-  queries.forEach((e,i) => {
-    const r = e.result, title = node("div");
-    title.className = "query";
-    const status = r.code === "denied" ? "权限拒绝" : r.code === "timeout" ? "查询超时" : "参数或查询错误";
-    title.append(node("b", "查询 " + (i+1)), node("span", r.error ? "　" + status :
-      "　该 SQL 返回 " + (r.total ?? "至少 " + r.at_least) + " 行，展示 " + r.shown + " 行"));
-    $("#evidence").append(title, node("pre", e.sql ?? "参数格式有误"));
-    if (r.error) $("#evidence").append(node("p", r.error));
-    else $("#evidence").append(grid(r.columns,r.rows,"原序号"));
-  });
-  $("#trace").hidden = !events.length;
+
+  $("#tab-chain").setAttribute("aria-pressed", String(logView === "chain"));
+  $("#tab-timeline").setAttribute("aria-pressed", String(logView === "timeline"));
+  $("#chain").hidden = logView !== "chain";
+  $("#trace").hidden = logView !== "timeline" || !events.length;
+  $("#evidence").hidden = logView !== "timeline" || !queries.length;
   $("#save").disabled = !end;
-  const labels = {request:"模型请求",usage:"模型服务回执",reply:"模型公开回复",query:"查询返回",done:"正文交付",stopped:"运行停止"};
-  const open = [...$("#steps").children].map(x => x.open);
-  $("#steps").replaceChildren();
-  events.forEach((e,i) => {
-    const detail = node("details");
-    detail.open = !!open[i];
-    const label = e.phase === "final" ? "最终回答请求 · 查询工具已关闭" : labels[e.kind];
-    detail.append(node("summary", (i+1) + "　" + label + " · " + e.elapsed + " 秒"), node("pre", JSON.stringify(e,null,2)));
-    $("#steps").append(detail);
-  });
+
+  if (logView === "chain") {
+    renderChain(s, events, end);
+  } else {
+    $("#evidence").replaceChildren(node("h2", "查询依据"));
+    queries.forEach((e,i) => {
+      const r = e.result, title = node("div");
+      title.className = "query";
+      const status = r.code === "denied" ? "权限拒绝" : r.code === "timeout" ? "查询超时" : "参数或查询错误";
+      title.append(node("b", "查询 " + (i+1)), node("span", r.error ? "　" + status :
+        "　该 SQL 返回 " + (r.total ?? "至少 " + r.at_least) + " 行，展示 " + r.shown + " 行"));
+      $("#evidence").append(title, node("pre", e.sql ?? "参数格式有误"));
+      if (r.error) $("#evidence").append(node("p", r.error));
+      else $("#evidence").append(grid(r.columns,r.rows,"原序号"));
+    });
+    const labels = {request:"模型请求",usage:"模型服务回执",reply:"模型公开回复",query:"查询返回",done:"正文交付",stopped:"运行停止"};
+    const open = [...$("#steps").children].map(x => x.open);
+    $("#steps").replaceChildren();
+    events.forEach((e,i) => {
+      const detail = node("details");
+      detail.open = !!open[i];
+      const label = e.phase === "final" ? "最终回答请求 · 查询工具已关闭" : labels[e.kind];
+      detail.append(node("summary", (i+1) + "　" + label + " · " + e.elapsed + " 秒"), node("pre", JSON.stringify(e,null,2)));
+      $("#steps").append(detail);
+    });
+  }
 }
 
 async function sync(initial=false) {
@@ -274,6 +470,7 @@ $("form").onsubmit = async event => {
   $("#answer-empty").hidden = false;
   $("#answer-empty").textContent = "正在检索…";
   $("#status").textContent = "正在提交…";
+  activeTurn = null;
   try {
     await api("/ask", {question:$("textarea").value});
     selected.clear();
@@ -286,6 +483,8 @@ $("form").onsubmit = async event => {
     $("#go").disabled = false;
   }
 };
+$("#tab-chain").onclick = () => { logView = "chain"; if (state) render(state); };
+$("#tab-timeline").onclick = () => { logView = "timeline"; if (state) render(state); };
 $("#cancel").onclick = () => api("/cancel", {});
 $("#save").onclick = () => {
   const a = node("a");
