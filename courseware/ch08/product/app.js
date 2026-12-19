@@ -458,13 +458,16 @@ function renderChain(s, events, end) {
 function render(s) {
   state = s;
   const events = s.events, end = events.find(e => ["done","stopped"].includes(e.kind));
-  $("#mode").textContent = [s.model || "MiniMax-M4", s.effort].filter(Boolean).join(" · ");
+  const modeEl = $("#mode");
+  modeEl.textContent = s.configured ? [s.model || "MiniMax-M4", s.effort].filter(Boolean).join(" · ") : "未配置模型";
+  modeEl.classList.toggle("warn-pill", !s.configured);
   $("textarea").readOnly = s.running;
-  $("#go").disabled = s.running;
+  $("#go").disabled = s.running || !s.configured;
   $("#go").hidden = s.running;
   $("#go").textContent = "查询";
   $("#cancel").hidden = !s.running;
-  $("#hint").textContent = s.running ? "正在处理，最多 6 次请求" : "问题与查询结果将发给模型";
+  $("#hint").textContent = !s.configured ? "请先点击右上角「配置 API Key」" :
+    s.running ? "正在处理，最多 6 次请求" : "问题与查询结果将发给模型";
 
   const usage = events.filter(e => e.kind === "usage");
   const queries = events.filter(e => e.kind === "query");
@@ -559,6 +562,45 @@ $("form").onsubmit = async event => {
 };
 $("#tab-chain").onclick = () => { logView = "chain"; if (state) render(state); };
 $("#tab-timeline").onclick = () => { logView = "timeline"; if (state) render(state); };
+$("#toggle-log").onclick = () => {
+  const collapsed = document.body.classList.toggle("log-collapsed");
+  $("#toggle-log").textContent = collapsed ? "展开" : "收起";
+  $("#toggle-log").setAttribute("aria-expanded", String(!collapsed));
+};
+$("#configure-model").onclick = () => {
+  $("#cfg-key").value = "";
+  $("#cfg-model").value = state?.model || "MiniMax-M4";
+  $("#cfg-url").value = state?.base_url || "https://api.minimaxi.com/v1";
+  $("#cfg-effort").value = state?.effort ?? "high";
+  $("#model-error").textContent = "";
+  $("#model-dialog").showModal();
+};
+$("#cancel-model").onclick = () => $("#model-dialog").close();
+$("#model-form").onsubmit = async event => {
+  event.preventDefault();
+  $("#model-error").textContent = "";
+  $("#save-model").disabled = true;
+  try {
+    const res = await fetch("/config", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        api_key: $("#cfg-key").value,
+        model: $("#cfg-model").value,
+        base_url: $("#cfg-url").value,
+        effort: $("#cfg-effort").value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "配置失败，请检查输入");
+    $("#model-dialog").close();
+    render(data);
+  } catch (e) {
+    $("#model-error").textContent = e.message;
+  } finally {
+    $("#save-model").disabled = false;
+  }
+};
 $("#cancel").onclick = () => api("/cancel", {});
 $("#save").onclick = () => {
   const a = node("a");
