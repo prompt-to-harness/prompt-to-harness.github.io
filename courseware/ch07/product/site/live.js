@@ -69,7 +69,7 @@ async function ask(question){
 async function resumeJob(){const saved=sessionStorage.getItem('lerobot-current-job');if(!saved)return;try{const job=JSON.parse(saved);$('#q').value=job.question;$('#ask button').disabled=true;panel.reset(job.question);const session=await requestJSON('api/session');await observeJob(job.jobId,{'X-Session-Token':session.token},job.started)}catch(e){$('#request-status').textContent='上次请求无法恢复：'+e.message;sessionStorage.removeItem('lerobot-current-job');panel.fail(e.message)}finally{$('#ask button').disabled=false}}
 $('#ask').addEventListener('submit',e=>{e.preventDefault();ask($('#q').value.trim())});$('#scrim').onclick=()=>document.body.classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
 // Prompt suggestions are input shortcuts only. No precomputed answers are loaded.
-for(const text of ['我要训练一个叠毛巾的策略，有哪些数据集能用？','想把几份 SO-100 / SO-101 的数据合起来训练，哪些是 30 fps、带手腕摄像头的？']){const b=node('button',text,'chip');b.type='button';b.onclick=()=>{$('#q').value=text;$('#q').focus()};$('#examples').append(b)}
+for(const text of ['下载量最高的 5 个数据集', 'RoboCOIN 一共发布了多少个数据集？']){const b=node('button',text,'chip');b.type='button';b.onclick=()=>{$('#q').value=text;$('#q').focus()};$('#examples').append(b)}
 window.addEventListener('workflow-record-loaded',event=>{render(event.detail);$('#request-status').textContent='已导入保存记录；没有重新调用模型。'});
 const modelDialog = $('#model-dialog');
 const modelKey = $('#model-key');

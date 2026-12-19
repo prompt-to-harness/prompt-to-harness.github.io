@@ -462,6 +462,7 @@ function render(s) {
   modeEl.textContent = s.configured ? [s.model || "MiniMax-M4", s.effort].filter(Boolean).join(" · ") : "未配置模型";
   modeEl.classList.toggle("warn-pill", !s.configured);
   $("textarea").readOnly = s.running;
+  for (const button of examples) button.disabled = s.running;
   $("#go").disabled = s.running || !s.configured;
   $("#go").hidden = s.running;
   $("#go").textContent = "查询";
@@ -534,6 +535,15 @@ async function sync(initial=false) {
   } finally {
     if (state?.running) setTimeout(sync, 700);
   }
+}
+
+const examples = document.querySelectorAll("#examples button");
+for (const button of examples) {
+  button.onclick = () => {
+    const input = $("textarea");
+    input.value = button.textContent;
+    input.focus();
+  };
 }
 
 $("form").onsubmit = async event => {
