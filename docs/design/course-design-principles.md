@@ -133,13 +133,13 @@ Software Engineering 短讲采用“内容独立、教学时机相关”的方�
 
 ### 7. 录制形态与公开材料
 
-HTML 讲述页、App/CLI 实操和讲解全文可以分开录制，再按“问题 → HTML 解释 → App/CLI 实操 → HTML 复盘”连接。面向学员的是公开站点上的课件页面：站点默认打开阅读模式，它是演示模式的超集，多出的上下文和逻辑转换写给自己读页面的学员；讲解全文（各节 `speaker.html`）是讲师的逐字稿，含操作提示，不发布到站点（2026-10-11 讲师确认）；屏幕文案的标点等编辑规则见[编辑规范](../production/editorial-checklist.md)。讲师小窗位置、会议工具、导出画质和具体 Starter Repo 属于制作试验，不在这里承诺未经验证的组合。演示页的画布分区、视觉基调与页型目录见[演示页视觉设计规范](../production/visual-design-system.md)，同样属于待实录验证的制作规范。
+HTML 讲述页、App/CLI 实操和讲解全文可以分开录制，再按“问题 → HTML 解释 → App/CLI 实操 → HTML 复盘”连接。面向学员的是公开站点上的课件页面：站点默认打开阅读模式，它是演示模式的超集，多出的上下文和逻辑转换写给自己读页面的学员；讲解全文（各节 `speaker.html`）是讲师的逐字稿，含操作提示，不发布到站点（2026-10-11 讲师确认）；屏幕文案与口播的写作原则见[编辑约定](../agents/editing-conventions.md)。讲师小窗位置、会议工具、导出画质和具体 Starter Repo 属于制作试验，不在这里承诺未经验证的组合。演示页的画布分区、视觉基调与页型目录见[演示页视觉设计规范](../production/visual-design-system.md)，同样属于待实录验证的制作规范。
 
-**PPT 与现场演示**（2026-10-25 讲师确认，全课适用）：PPT（课件页面）事先做好，自包含，这一节想讲的东西基本都在里面，证据来自排练记录并标明是哪一次；离开现场也能讲通，页序按故事逻辑排，不按现场的等待时间穿插。录制时每段先讲 PPT，再切到现场演示，讲当天和 PPT 相同的地方、不同的地方。当天的交互题、计划、耗时、数字和结果与 PPT 不同是正常的，口播按现场说，不替换 PPT。故事线只押在机制和稳定现象上，某一次运行的细节只作 PPT 里的例子，分法见编辑规范 ED-020。
+**PPT 与现场演示**（2026-10-25 讲师确认，全课适用）：PPT（课件页面）事先做好，自包含，这一节想讲的东西基本都在里面，证据来自排练记录并标明是哪一次；离开现场也能讲通，页序按故事逻辑排，不按现场的等待时间穿插。录制时每段先讲 PPT，再切到现场演示，讲当天和 PPT 相同的地方、不同的地方。当天的交互题、计划、耗时、数字和结果与 PPT 不同是正常的，口播按现场说，不替换 PPT。故事线只押在机制和稳定现象上，某一次运行的细节只作 PPT 里的例子，见[编辑约定](../agents/editing-conventions.md)。
 
-逐字稿按“操作提示 + 口播”的录制稿来写（2026-10-11 讲师确认，以第 1 章为范本，第 0、2、3 章同步采用）：每一步先写一条 `【操作提示｜…】`，空一行再写口播正文。操作提示只给录制的讲师看，不念出来，写清停在课件哪一页哪一步、切到哪个窗口或标签页、运行什么命令、打开什么文件或地址、实际结果和预期不同时怎么处理、什么时候回到课件；口播正文只写要念的话。这样讲师照稿就能录，不必在折叠备注里找操作，剪辑也能按提示对齐画面。写法细则见[制作手册“讲稿与转场”](../production/lesson-authoring-playbook.md#讲稿与转场)，检查见编辑规范 ED-013。
+逐字稿按“操作提示 + 口播”的录制稿来写（2026-10-11 讲师确认，以第 1 章为范本，第 0、2、3 章同步采用）：每一步先写一条 `【操作提示｜…】`，空一行再写口播正文。操作提示只给录制的讲师看，不念出来，写清停在课件哪一页哪一步、切到哪个窗口或标签页、运行什么命令、打开什么文件或地址、实际结果和预期不同时怎么处理、什么时候回到课件；口播正文只写要念的话。这样讲师照稿就能录，不必在折叠备注里找操作，剪辑也能按提示对齐画面。写法细则见[制作手册“讲稿与转场”](../production/lesson-authoring-playbook.md#讲稿与转场)，工程检查由 `check-courseware.py` 执行。
 
-逐字稿要能一字不改地照着念下来，听的人也不觉得别扭（2026-10-25 讲师确认，2.1 录制后）。念着别扭的句子要改写或删掉，不留给讲师临场改口：写给编辑看的限定和免责（如“这条帖子只是帮我们确定一个角度，并不是它的结论”）不进口播；学员需要知道的边界，说成一句有用的话；其余放进讲师提示，或者直接删掉。检查方式是照稿连读，见编辑规范 ED-002。
+逐字稿要能一字不改地照着念下来，听的人也不觉得别扭（2026-10-25 讲师确认，2.1 录制后）。念着别扭的句子要改写或删掉，不留给讲师临场改口：写给编辑看的限定和免责（如“这条帖子只是帮我们确定一个角度，并不是它的结论”）不进口播；学员需要知道的边界，说成一句有用的话；其余放进讲师提示，或者直接删掉。检查方式是照稿连读，见[编辑约定](../agents/editing-conventions.md)。
 
 录播要讲出信息，也要讲出讲师的观点（2026-10-25 讲师确认）。讲到一个点，就说清它是什么、我们怎么看，观点要说明是我们的看法；不说“只是有这种可能，并不是说……”这类把刚说的话又收回去的句子。拿不准、也给不出观点的点，就不讲。事实部分照旧按核实过的写，不把观点说成工具的行为。
 
@@ -151,7 +151,7 @@ HTML 讲述页、App/CLI 实操和讲解全文可以分开录制，再按“问�
 
 录制前由非作者仅按配套材料走查，检查隐藏前置、跳步、误导性答案和继续路径。内部走查不等于真实用户研究，不等待招生才开始制作。
 
-备稿核对解释使用 ED-002、ED-004、ED-007、ED-008、ED-019，口播补 ED-010、ED-012，操作补 ED-013，运行结论补 ED-020；用 `python3 tools/read-editorial-rules.py ED-编号 ...` 取得完整正文。整节试讲按 course-prep 录制核对方法列出的对象补齐规则；局部修改不默认通读规范。
+备稿与口播写作统一遵循[编辑约定](../agents/editing-conventions.md)；整节试讲按 course-prep 录制核对方法执行。
 
 稳定概念、工具操作和时效内容分开录制；发现版本变化时可替换局部。发布前必须修复错误/危险指引和核心路径阻断。发布后按安全与正确性、学习阻断、表达改进区分勘误，不悄悄用新录屏替换旧结果而不标版本。
 
@@ -177,4 +177,4 @@ Software Engineering 0.5 线不做完整术语大全、设计模式大全或人�
 
 最终课数/发布节奏；Project 主题、数量、语言与必做边界；核心与扩展的实际分配；正式评价和服务；环境成本；引用权限；代码地图与 Harness 的具体产物。Software Engineering 0.5 线还需从候选问题池中确定最终 10–12 个短讲，并制作 Coupling / Refactoring / Idempotency 三类 prototype。
 
-相关文档：[定位](course-positioning.md) · [Project 约束](course-project-plan.md) · [编辑规范](../production/editorial-checklist.md) · [工具参考](course-tools-and-methods.md) · [Software Engineering 0.5 线](../software-engineering/software-engineering-thread.md) · [SE 候选问题池](../software-engineering/software-engineering-problem-pool.md) · [SE 内容模板](../software-engineering/software-engineering-content-template.md) · [SE Classic Lens](../software-engineering/software-engineering-classics.md) · [软件工程试讲卡](../software-engineering/pilots/README.md)。
+相关文档：[定位](course-positioning.md) · [Project 约束](course-project-plan.md) · [编辑约定](../agents/editing-conventions.md) · [工具参考](course-tools-and-methods.md) · [Software Engineering 0.5 线](../software-engineering/software-engineering-thread.md) · [SE 候选问题池](../software-engineering/software-engineering-problem-pool.md) · [SE 内容模板](../software-engineering/software-engineering-content-template.md) · [SE Classic Lens](../software-engineering/software-engineering-classics.md) · [软件工程试讲卡](../software-engineering/pilots/README.md)。
