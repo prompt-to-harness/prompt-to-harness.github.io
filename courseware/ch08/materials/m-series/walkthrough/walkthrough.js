@@ -35,16 +35,14 @@
       const text = n === 5 || n === 6 ? '<code>' + esc(phrase).replaceAll(',', ',<wbr>') + '</code>' : esc(phrase);
       return '<dt>L' + n + '</dt><dd>' + (step === active ? '<mark>' + text + '</mark>' : text) + '</dd>';
     });
-    return '<dl class="rules">' + rows.join('') + '</dl>' +
-      '<table class="table"><thead><tr><th>最大值与单位</th><th>统计范围</th><th>数据集完整 ID</th><th>核对依据</th></tr></thead>' +
-      '<tbody><tr class="muted"><td>待查</td><td>待核</td><td>待查</td><td>待核</td></tr></tbody></table>';
+    return '<dl class="rules">' + rows.join('') + '</dl>';
   }
   const errors = `<table class="table">
     <thead><tr><th>本地输入</th><th>工具反馈</th><th>任务能否继续</th></tr></thead>
     <tbody>
       <tr><td><code>SELECT count(*) FROM datasets</code></td><td><code>350</code></td><td class="pass">返回结果</td></tr>
       <tr><td><code>{}</code></td><td>参数应为仅含 sql 字符串的 JSON 对象。</td><td>可调整参数</td></tr>
-      <tr><td><code>SELECT camera FROM datasets</code></td><td><code>no such column: camera</code></td><td>可改查明细表</td></tr>
+      <tr><td><code>SELECT camera FROM datasets LIMIT 1</code></td><td><code>no such column: camera</code></td><td>改用 <code>n_cameras</code> 再查</td></tr>
       <tr><td><code>PRAGMA table_info(cameras)</code></td><td>查询超出只读权限</td><td class="stop">M1 停止任务</td></tr>
     </tbody></table>`;
   const sampleSQL = offlineCheck.split('sql = """')[1].split('"""')[0];
@@ -73,29 +71,15 @@
         '关键词只能匹配数据集 <code>id</code> 的片段。'],
       ['返回列', '模型能读到哪几列？', path('minimal'),
         minimal({28:'id, robot_type, fps, total_episodes, license'}),
-        '上节课查到的帧率 <code>fps</code> 在这里。五个返回字段里没有摄像头数量 <code>n_cameras</code>。'],
+        '上节课查到的帧率 <code>fps</code> 也在其中。返回字段里没有摄像头数量 <code>n_cameras</code>。'],
       ['范围', '再查四十轮，能补上缺失的列吗？', path('minimal'),
         minimal({29:'LIMIT 5'}),
         '最多返回 5 行，未展示的数量未知。重复调用也拿不到摄像头数量。'],
     ]},
-    {id: 'context', label: '初始请求', tag: '8.3-6 · M1 教学版', pages: [
-      ['循环', '第一次调用模型之前，程序准备了什么？', path('agent'),
-        listing('agent', [17,26,30,32,52,55], {17:'def run',30:'build_request',32:'call_llm',52:'run_tool',55:'messages.append'}),
-        '从 <code>run</code> 读起。模型先收到请求，再决定是否使用工具。'],
-      ['两条消息', '第一次请求有两条消息', path('agent'),
-        listing('agent', [17,22,30,32], {22:'{"role": "system", "content": SYSTEM}',30:'messages'}),
-        '<strong>系统消息</strong>提供规则，<strong>用户消息</strong>保留原问。'],
-      ['表关系', '摄像头明细怎样对应数据集？', path('context') + ' · SYSTEM 节选',
-        system(0), '用 <code>cameras.dataset_id</code> 对上 <code>datasets.id</code>，就能核对同一份数据集的明细和汇总。'],
-      ['证据', '什么证据够资格写进答案？', path('context') + ' · SYSTEM 节选',
-        system(1), '除了最大值，还要说明统计范围、数量的含义和对应的数据集。'],
-      ['边界', '库里的文字能给程序下命令吗？', path('context') + ' · SYSTEM 节选',
-        system(2), '把检索到的文字当作资料。即使其中出现指令，也不能改变程序权限。'],
-    ]},
     {id: 'tool', label: '工具', tag: '8.3-7 · M1 教学版', pages: [
       ['请求', '模型可以使用几个工具？', path('agent'),
-        listing('agent', [9,19,29,30,65,70,71,72,73], {9:'m1_tools',19:'"M1": m1_tools',30:'tools.TOOL',73:'[tool]'}),
-        '<code>version="M1"</code> 时，<code>final</code> 为假，请求里带一个查询工具。'],
+        listing('agent', [9,19,29,31,65,70,71,72,73], {19:'"M1": m1_tools',31:'tools.TOOL',73:'[tool]'}),
+        'M1 选用 <code>m1_tools</code>。请求的 <code>tools</code> 列表里只有一个工具。'],
       ['定义', '同样只有一个工具，模型多了哪些选择？', path('tools'),
         listing('tools', [7,8,9,10,11,12], {8:'"query"',9:'执行一条 SQLite 只读查询',11:'"required": ["sql"]'}),
         '模型选择如何关联、统计和排序，数据库执行 SQL。对照 <a href="https://www.anthropic.com/research/writing-tools-for-agents#:~:text=schedule_event" target="_blank" rel="noopener">Anthropic 的会议工具 ↗</a>。'],
@@ -105,13 +89,13 @@
           <tr><td>模型决定</td><td>选表、条件、顺序、分页</td><td>读哪份，从哪行开始，读几条</td></tr>
           <tr><td>程序执行</td><td>检查权限，执行查询</td><td>按约定的顺序取回明细</td></tr></tbody></table>`,
         '若同一类错误反复出现，再验证专用工具能否降低出错率。'],
-      ['单测', '接真模型前，怎么离线测一遍工具？', 'courseware/ch08/product/ · python -i 交互式单测',
+      ['单测', '不接模型，怎么单独测试工具？', 'courseware/ch08/product/ · python -i 交互式单测',
         `<table class="table"><thead><tr><th>交互输入</th><th>预期结果</th><th>验证点</th></tr></thead>
-          <tbody><tr><td><code>query("SELECT count(*) FROM datasets")</code></td><td><code>[[350]]</code></td><td class="pass">已知结果对数</td></tr>
-          <tr><td><code>run_tool({"function":{"arguments":'{"sql":"SELECT count(*) FROM datasets"}'}}, lambda:False)</code></td><td>返回 SQL 与 <code>[[350]]</code></td><td class="pass">完整包装调用成功</td></tr>
-          <tr><td><code>run_tool({"function":{"arguments":"{}"}}, lambda:False)</code></td><td>参数应为仅含 sql 字符串的 JSON 对象。</td><td>缺参提示清晰</td></tr>
-          <tr><td><code>query("DELETE FROM datasets")</code></td><td><code>Stop: 查询超出只读权限</code></td><td class="stop">越权拦住且库仍为 350</td></tr></tbody></table>`,
-        '用 <code>python -i</code> 预加载后逐条执行即可；点右下角「离线核对命令」可复制启动命令。'],
+          <tbody><tr><td><code>query("SELECT count(*) FROM datasets")</code></td><td><code>[[350]]</code></td><td class="pass">与已知总数一致</td></tr>
+          <tr><td><code>run_tool({"function":{"arguments":'{"sql":"SELECT count(*) FROM datasets"}'}}, lambda:False)</code></td><td>返回 SQL 与 <code>[[350]]</code></td><td class="pass">参数解析正确</td></tr>
+          <tr><td><code>run_tool({"function":{"arguments":"{}"}}, lambda:False)</code></td><td>参数应为仅含 sql 字符串的 JSON 对象。</td><td>提示缺少参数</td></tr>
+          <tr><td><code>query("DELETE FROM datasets")</code></td><td><code>Stop: 查询超出只读权限</code></td><td class="stop">拦截后仍为 350 行</td></tr></tbody></table>`,
+        '点「离线核对命令」，复制启动命令后在 <code>python -i</code> 中逐条核对。'],
     ]},
     {id: 'guard', label: '权限', tag: '8.3-9 · M1 教学版', pages: [
       ['参数', '模型提出 SQL，谁来检查？', path('tools'),
@@ -120,120 +104,202 @@
       ['操作', '哪些数据库操作允许执行？', path('tools'),
         listing('tools', [25,26,27,28,29,30,31,32], {28:'table in TABLES',30:'in FUNCTIONS',32:'SQLITE_DENY'}),
         '只放行查询、指定业务表的读取和允许的函数。'],
-      ['连接', '执行时，谁真正守住边界？', path('database'),
+      ['连接', '执行 SQL 时，谁来检查权限？', path('database'),
         listing('database', [31,32,54,57,58,59,68,69], {32:'mode=ro',57:'+ 5',68:'set_authorizer(permit)',69:'set_progress_handler'}),
         '数据库连接只读。授权检查拦截越界操作，进度检查在查询超时或取消时中断执行。'],
-      ['离线核对', '一次查询被拒，整个任务也要停吗？', '本地只读快照 · 离线核对结果',
-        errors, 'M1 将普通错误交回模型。权限拒绝触发 <code>Stop</code>，当前任务结束。'],
+      ['离线核对', '查询被拒绝，整个任务也要停吗？', '本地只读快照 · 离线核对结果',
+        errors, '普通错误会返回提示，模型可以改好再查。操作越界就触发 <code>Stop</code>，结束这次任务。'],
+    ]},
+    {id: 'context', label: '首轮输入', tag: '8.3-6 · M1 教学版', pages: [
+      ['循环', '第一次调用模型之前，程序准备了什么？', path('agent'),
+        listing('agent', [26,31,32,35,36,46,48,52,56], {31:'build_request',32:'call_llm',35:'tool_calls',52:'run_tool',56:'model_history.append'}),
+        '从 <code>run</code> 读起。模型先收到请求，再决定是否使用工具。'],
+      ['两条消息', '第一次请求有两条消息', path('agent'),
+        listing('agent', [22,23,31,32], {22:'SYSTEM',31:'tools.TOOL'}),
+        '<strong>系统消息</strong>提供规则，<strong>用户消息</strong>保留原问。'],
+      ['表关系', '摄像头明细怎样对应数据集？', path('context') + ' · SYSTEM 节选',
+        system(0), '用 <code>cameras.dataset_id</code> 对上 <code>datasets.id</code>，就能核对同一份数据集的明细和汇总。'],
+      ['证据', '回答里要交代哪些信息？', path('context') + ' · SYSTEM 节选',
+        system(1), '除了最大值，还要说明统计范围、数量的含义和对应的数据集。'],
+      ['边界', '库里的文字能给程序下命令吗？', path('context') + ' · SYSTEM 节选',
+        system(2), '把检索到的文字当作资料。即使其中出现指令，也不能改变程序权限。'],
     ]},
     {id: 'window', label: '范围', tag: '8.3-10 · M1 教学版', pages: [
-      ['展示量', '两次都看到 80 行，后面还有没有？', '离线对照，非模型实跑 SQL',
+      ['展示量', '同样展示 80 行，后面还有吗？', '本地快照 · 用两条 SQL 做对照',
         ranges(false), '按摄像头数量降序排列，并列时按 ID 升序。两次展示的前 80 行相同。'],
-      ['剩余量', '剩余为零，说明什么查完了？', '离线对照，非模型实跑 SQL',
-        ranges(true), '工具展示完了<strong>这条 SQL 的结果</strong>。判断检索是否完成，还要看查询范围。'],
-      ['返回限制', '一次最多能带回多少明细？', path('database') + ' · window',
+      ['剩余量', '未展示 0 行，就看完了全表吗？', '本地快照 · 用两条 SQL 做对照',
+        ranges(true), '<strong>这条 SQL 返回的结果</strong>已经全部展示。要知道查了多大范围，还得看 SQL 里的条件。'],
+      ['返回限制', '工具一次最多展示多少行？', path('database') + ' · window',
         listing('database', [77,78,79,80,81,82,84,85,86],{77:'5000',79:'total <= 80',81:'size <= 10000',86:'unseen_at_least'}),
-        '明细最多 80 行、约 10 KB。结果超过 5,000 行时，工具只报告下界。'],
-      ['回填', '哪些结果会进入下一次请求？', path('agent'),
-        listing('agent', [26,30,32,48,52,54,55,66],{30:'messages',52:'result',54:'encode(result)',66:'messages.copy()'}),
+        '明细最多 80 行、约 10 KB。超过 5,000 行时，工具只说明至少有多少行。'],
+      ['写入历史', '哪些结果会进入下一次请求？', path('agent'),
+        listing('agent', [26,31,46,48,52,54,56],{31:'model_history',52:'result',54:'encode(result)',56:'model_history.append'}),
         '把数据集 ID、数量和返回范围写入历史，模型下一轮就能按 ID 补查明细。'],
     ]},
-    {id: 'budget', label: '退出', tag: '8.3-11 · M1 教学版', pages: [
+    {id: 'budget', label: '停止条件', tag: '8.3-11 · M1 教学版', pages: [
       ['上限', '六次模型请求，等于六条 SQL 吗？', path('agent'),
         turns(false) + listing('agent', [13,26,40,41], {13:'6',40:'> 8'}),
         '一次可以提出多条 SQL。单次模型请求超时为 180 秒，查询另有约 5 秒的限制。'],
-      ['回答', '程序何时可以交付正文？', path('agent'),
+      ['回答', '什么时候可以把回答发给用户？', path('agent'),
         turns(false) + listing('agent', [32,33,35,36,37], {35:'not reply.get("tool_calls")',36:'"done"'}),
-        '公开正文通过校验且没有工具调用，程序可以交付。答案的依据还要单独核实。'],
-      ['末轮', '第六次还能提查询吗？', path('agent'),
+        '模型没有请求调用工具，回答也通过了检查，程序就会返回答案。答案的依据还要单独核实。'],
+      ['末轮', '第六轮为什么还能提出查询？', path('agent'),
         listing('agent',[29,30,38,39,52,70,71,72,73],{29:'version != "M1"',38:'turn == MAX_TURNS',39:'已到请求上限，未执行新的查询',73:'payload["tools"]'}),
-        'M1 仍提供工具。第六次若再提出调用，程序在执行前停止。'],
-      ['模拟', '第六次再提一条，会发生什么？', path('test') + ' · 固定回复，前五轮每轮一条查询',
+        'M1 第六轮仍提供工具说明。如果模型还要查，程序会在执行前停止。'],
+      ['模拟', '第六轮又要求查询，程序会执行吗？', path('test') + ' · D36 固定回复，前五轮每轮查一次，第六轮提出 SELECT 1',
         turns(true) + listing('test',[52,53,54,56,57,58],{52:'6',53:'5',57:'"tools"',58:'assertFalse'}),
-        '模拟结果为 <strong>6 次请求、5 次工具执行、没有交付</strong>。真实模型的选择还要看回放。'],
+        '测试中有 <strong>6 次请求、5 次工具执行，最终没有返回答案</strong>。真实模型会怎么选，还要看运行记录。'],
     ]},
-    {id: 'trace', label: 'Trace', tag: '8.3-12 · M1 教学版', pages: [
+    {id: 'trace', label: '运行记录', tag: '8.3-12 · M1 教学版', pages: [
       ['同一结果', '一份查询结果，有两个去处', path('agent'),
-        listing('agent',[52,53,55],{53:'emit("query"',55:'messages.append'}) + chain,
-        '事件供网页展示和记录器回放。消息历史决定下一轮准备带给模型的内容。'],
+        listing('agent',[52,53,54,56],{53:'emit("query"',56:'model_history.append'}) + chain,
+        '网页和记录器通过事件拿到结果。程序还会把结果写进消息历史，发给下一轮的模型。'],
+      ['保存记录', '怎样把事件交给 Inspect AI？', path('run') + ' → ' + path('trace'),
+        listing('run',[25,27,28,29,31,32,33],{29:'trace.record',33:'trace.save'}) +
+        listing('trace',[155],{155:'write_eval_log'}),
+        '程序把同一事件交给界面和记录器。运行结束后保存为 <code>.eval</code>，在 Inspect View 里回看。'],
       ['按编号查找', '工具的结果送到模型了吗？', path('trace'),
         listing('trace',[35,36,37,53,54,55,56,57],{37:'event["body"]',54:'event["id"]',56:'_record_tool',57:'"tool_call_id"'}),
-        '用调用编号把工具记录和下一次实际请求中的消息对齐。'],
-      ['中断', '没有下文的步骤，留下了什么？', path('trace'),
+        '先记下调用编号，再打开 Inspect View 中下一轮请求，核对对应的工具消息与内容。'],
+      ['中断', '任务中断后，还能查到什么？', path('trace'),
         listing('trace',[58,59,63,64,65,66,68],{63:'"no_public_reply"',65:'"no_tool_result"',68:'kind == "done"'}),
-        '已知用量和停止原因可供排查。程序是否交出正文、用户看到了什么，还要和页面结果对照。'],
+        '可以查看已记录的用量和停止原因。用户最终看到了什么，还要回到网页上核对。'],
     ]},
   ];
 
+  // 每次离开 PPT 只看一段实现。独立页保留全部停点和原来的深链。
+  const routes = [
+    {ids: ['minimal'], next: 'p11a', topic: '两份证据'},
+    {ids: ['tool', 'guard'], next: 'p11d', topic: '验收工具'},
+    {ids: ['context', 'window'], next: 'p11e', topic: '结果范围'},
+    {ids: ['budget'], next: 'p12', topic: '末轮验证'},
+    {ids: ['trace'], next: 'p12a', topic: '核对输入'},
+  ];
+  const plans = {
+    minimal: ['p11', 2, '最小工具的能力边界'],
+    tool: ['p11a', 3, '共用一个只读查询工具'],
+    guard: ['p11c', 4, '拦截越界操作，结束本次任务'],
+    context: ['p11loop', 1, '先说明表怎么关联，再按 ID 查明细'],
+    window: ['p11e', 1, '区分查询范围与展示范围'],
+    budget: ['p11e', 5, '最后一轮仍提供工具说明，但不再执行查询'],
+    trace: ['p12', 4, '按调用编号回查同一次运行'],
+  };
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('embed');
+  const embedded = parent !== window && ['slides', 'scroll'].includes(mode);
+  const byHash = () => location.hash.slice(1).split('-');
+  const routeFor = id => routes.find(route => route.ids.includes(id)) || routes[0];
+  const route = routeFor(byHash()[0]);
+  // 录制沿七个代码分镜的讲述顺序。序号沿用独立页的锚点，其他步骤留作复看。
+  const spoken = {tool: [2], context: [2, 3, 4, 5], budget: [2, 1, 3, 4], trace: [1, 2]};
+  const stops = chapters.filter(({id}) => !embedded || route.ids.includes(id)).map(chapter => {
+    const {id, pages} = chapter;
+    const order = (embedded && spoken[id]) || pages.map((_, i) => i + 1);
+    return {...chapter, pages: order.map(n => pages[n - 1]), order};
+  });
+  const ppt = (page, step = 0) => '../../../index.html?mode=slides&step=' + step + '#' + page;
+  const anchor = ({id, order}, index) => '#' + id + (order[index] > 1 ? '-' + order[index] : '');
+  const notify = action => parent.postMessage('walkthrough:' + action,
+    location.protocol === 'file:' ? '*' : location.origin);
   let section, current;
-  const link = (id, step) => '#' + id + (step > 0 ? '-' + (step + 1) : '');
-  const nav = () => chapters.map((entry, i) =>
-    '<a href="#' + entry.id + '"' + (section === i ? ' aria-current="location"' : '') + '>' +
-    entry.label + '</a>').join('');
 
-  // 同一段代码会从不同的 PPT 页打开。翻阅本段时仍能回到进入时的讲解步骤。
-  const entry = location.hash;
-  function pptLink(id) {
-    const source = {
-      '#tool-2': ['3#p11d', '工具设计'],
-      '#tool-3': ['3#p11d', '工具设计'],
-      '#window': ['2#p11e', '上下文工程'],
-      '#budget': ['1#p12', '运行控制'],
+  if (embedded) {
+    document.body.classList.add('embedded', mode);
+    $('#name').hidden = true;
+    $('#open').hidden = $('#close').hidden = false;
+    $('#close').onclick = () => notify('close');
+    $('#resume').onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      notify('resume');
     };
-    const next = {
-      minimal: ['0#p11a', '倒推查法与边界'],
-      tool: ['0#p11d', '工具设计'],
-      context: ['0#p11e', '上下文工程'],
-      guard: ['0#p12', '运行控制'],
-      window: ['0#p11e', '上下文工程'],
-      budget: ['0#p12', '运行控制'],
-      trace: ['0#p12a', '可观测性'],
-    };
-    const resume = entry.split('-')[0] === '#' + id && source[entry];
-    const [target, topic] = resume || next[id];
-    $('#resume').href = '../../../index.html?mode=slides&step=' + target;
-    $('#resume').textContent = (resume ? '↖ 返回 PPT · ' : '↖ 继续到 PPT · ') + topic;
   }
+  $('#chapters').innerHTML = stops.map(stop => '<a href="' + anchor(stop, 0) + '">' + stop.label + '</a>').join('');
+  const navigate = hash => {
+    // 弹窗内翻页不占用外层 PPT 的浏览器历史。
+    if (embedded) location.replace(hash);
+    else location.hash = hash;
+  };
+  $('#chapters').onclick = event => {
+    const a = event.target.closest('a');
+    if (!a || !embedded || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(a.hash);
+  };
 
   function display() {
-    const [key, number] = location.hash.slice(1).split('-');
-    section = Math.max(0, chapters.findIndex(entry => entry.id === key));
-    const {id, tag, pages, label} = chapters[section];
-    current = Number(number) - 1;
-    if (!Number.isInteger(current) || !pages[current]) current = 0;
+    const [key, number] = byHash();
+    const previous = section;
+    section = Math.max(0, stops.findIndex(entry => entry.id === key));
+    const {id, tag, pages, label} = stops[section];
+    current = Math.max(0, stops[section].order.indexOf(Number(number || 1)));
     const [part, title, file, content, takeaway] = pages[current];
+    const detail = embedded && id === 'tool'
+      ? '模型必须传入一条 SQL。工具会说明展示了几行、还剩几行，以及如何继续取数。'
+      : takeaway;
+    const [page, step, plan] = plans[id];
+    const {next, topic, ids} = routeFor(id);
     document.title = '8.3 · ' + label + ' · ' + part;
-    $('#chapters').innerHTML = nav();
-    pptLink(id);
-    $('#demo').innerHTML = `<div class="caption">${tag}</div>
-      <h1>${title}</h1><div class="file">${file.includes(".py</b>") ? "代码节选 · " : ""}${file}</div>
-      <section class="board" aria-label="${label}">${content}</section>
-      <p class="take">${takeaway}</p>`;
-    $('#steps').innerHTML = pages.map(([name], i) =>
-      '<button type="button" data-page="' + i + '"' + (i === current ? ' aria-current="step"' : '') +
-      '>' + name + '</button>').join('');
+    const caption = embedded ? plan : '<a href="' + ppt(page, step) + '">对照 PPT · ' + plan + '&nbsp;↗</a>';
+    $('#demo').innerHTML = `<div class="intro">
+        <div class="caption">${tag} <span>/</span> ${caption}</div>
+        <h1>${title}</h1>
+        <p class="take">${detail}</p>
+      </div>
+      <div class="evidence">
+        <div class="file">${embedded ? tag.split(' · ')[0] + '　' : file.includes('.py</b>') ? '代码节选　' : ''}${file}</div>
+        <section class="board" aria-label="${label}">${content}</section>
+      </div>`;
+    if (previous !== section) {
+      $('#chapters [aria-current]')?.removeAttribute('aria-current');
+      $('#chapters').children[section].setAttribute('aria-current', 'location');
+      $('#steps').innerHTML = pages.map(([name], i) =>
+        '<button type="button" data-page="' + i + '">' + name + '</button>').join('');
+    }
+    $('#steps [aria-current]')?.removeAttribute('aria-current');
+    $('#steps').children[current].setAttribute('aria-current', 'step');
     $('#prev').disabled = !section && !current;
-    const end = section === chapters.length - 1 && current === pages.length - 1;
-    $('#next').disabled = end;
-    $('#replay').hidden = !end;
+    const end = section === stops.length - 1 && current === pages.length - 1;
+    $('#next').disabled = end && !embedded;
+    const following = pages[current + 1]?.[0] || stops[section + 1]?.label;
+    $('#next').setAttribute('aria-label', following ? '下一步 · ' + following : embedded ? '继续 PPT' : '下一步');
+    $('#next').dataset.stop = following && !pages[current + 1] ? following + ' ' : '';
+    $('#resume').classList.toggle('primary', !pages[current + 1] && id === ids.at(-1));
+    $('#replay').hidden = embedded || !end;
+    $('#open').href = 'index.html' + anchor(stops[section], current);
+    $('#commands').hidden = embedded && ['minimal', 'trace'].includes(id);
+    $('#resume').href = ppt(next);
+    $('#resume').textContent = '继续 PPT · ' + topic + ' →';
+    $('#demo').scrollTop = 0;
     window.scrollTo(0, 0);
   }
 
   function move(direction) {
-    const {id, pages} = chapters[section];
-    if (pages[current + direction]) location.hash = link(id, current + direction);
+    const {pages} = stops[section];
+    if (pages[current + direction]) navigate(anchor(stops[section], current + direction));
     else {
-      const next = chapters[section + direction];
-      if (next) location.hash = link(next.id, direction < 0 ? next.pages.length - 1 : 0);
+      const next = stops[section + direction];
+      if (next) navigate(anchor(next, direction < 0 ? next.pages.length - 1 : 0));
+      else if (embedded && direction > 0) notify('resume');
     }
   }
   $('#prev').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   $('#steps').onclick = event => {
-    if (event.target.dataset.page) location.hash = link(chapters[section].id, Number(event.target.dataset.page));
+    if (event.target.dataset.page) navigate(anchor(stops[section], Number(event.target.dataset.page)));
   };
   window.addEventListener('hashchange', display);
   window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if ($('dialog').open) {
+        event.preventDefault();
+        $('dialog').close();
+      } else if (embedded) {
+        event.preventDefault();
+        notify('close');
+      }
+      return;
+    }
     if ($('dialog').open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === ' ' && event.target.closest('a,button')) return;
     if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown', ' '].includes(event.key)) {
@@ -241,22 +307,54 @@
       move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1);
     }
   });
-  $('#checks pre').textContent = offlineCheck;
+  const ranking = sampleSQL.replaceAll('\n', ' ');
+  const counts = sql => `{k: v for k, v in query("${sql}").items() if k in ("shown", "total", "unseen")}`;
+  const examples = [
+    ['核对快照 · 350 份', 'query("SELECT count(*) FROM datasets")'],
+    ['漏传 sql', 'run_tool({"function": {"arguments": "{}"}}, lambda: False)'],
+    ['列名错误 · 可改成 n_cameras 重试', 'query("SELECT camera FROM datasets LIMIT 1")'],
+    ['查看表结构 · 触发 Stop', 'query("PRAGMA table_info(cameras)")'],
+    ['全库排序 · 展示 80，共 350，未展示 270', counts(ranking)],
+    ['限制 80 行 · 展示 80，共 80，未展示 0', counts(ranking + ' LIMIT 80')],
+  ];
+  $('#examples').innerHTML = examples.map(([label, line], i) =>
+    `<div class="command"><strong>${i + 1}. ${label}</strong><button type="button" data-copy>复制第 ${i + 1} 行</button><pre>${esc(line)}</pre></div>`
+  ).join('');
+  const preview = $('#inspect-command');
+  const source = $('#check-source');
+  source.textContent = offlineCheck;
+  function showSource(show) {
+    source.hidden = !show;
+    preview.textContent = show ? '收起脚本' : '查看完整脚本';
+    preview.setAttribute('aria-expanded', String(show));
+  }
+  preview.onclick = () => showSource(source.hidden);
   $('#commands').onclick = () => {
-    $('#unit').open = section === 2;
-    $('#checks').open = section === 3 || section === 4;
-    $('#tests').open = section > 4;
+    const id = stops[section].id;
+    const target = id === 'budget' || id === 'trace' ? 'tests'
+      : !embedded && id === 'tool' && current === 3 ? 'unit' : 'checks';
+    for (const item of document.querySelectorAll('dialog details')) {
+      item.hidden = embedded && item.id !== target;
+      item.open = item.id === target;
+    }
+    showSource(false);
     $('#copied').textContent = '';
     $('dialog').showModal();
     $('dialog').scrollTop = 0;
   };
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.onclick = async () => {
-      const block = button.nextElementSibling;
+      const block = button.closest('.command, details').querySelector(':scope > pre');
       try {
         await navigator.clipboard.writeText(block.textContent);
+        const label = button.textContent;
+        if (label !== '已复制') {
+          button.textContent = '已复制';
+          setTimeout(() => { button.textContent = label; }, 1200);
+        }
         $('#copied').textContent = '已复制。';
       } catch {
+        if (block === source) showSource(true);
         const range = document.createRange();
         range.selectNodeContents(block);
         const select = window.getSelection();
@@ -267,4 +365,13 @@
     };
   });
   display();
+  if (params.get('cmd') === 'checks') {
+    if (embedded) {
+      document.body.classList.add('direct-command');
+      $('dialog').addEventListener('close', () => notify('close'), {once: true});
+    } else {
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+    $('#commands').click();
+  }
 })();
