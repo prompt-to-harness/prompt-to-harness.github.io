@@ -12,24 +12,29 @@
 <body>
   <div class="sheet">
     <header>
-      <a id="resume" href="../../../index.html?mode=slides&amp;step=0#p11a">↖ 返回 PPT</a>
+      <strong id="name">8.3 · 代码导读</strong>
+      <button id="close" hidden type="button">← 返回图示 <kbd>Esc</kbd></button>
       <nav id="chapters" aria-label="代码停点"></nav>
+      <a id="open" hidden target="_blank" rel="noopener">独立打开 ↗</a>
     </header>
     <main id="demo" aria-live="polite" aria-atomic="true"></main>
     <footer>
-      <button id="prev" type="button" aria-label="上一步">←</button>
-      <nav id="steps" aria-label="当前停点的步骤"></nav>
-      <button id="next" type="button" aria-label="下一步">→</button>
+      <div class="paging">
+        <button id="prev" type="button" aria-label="上一步">←</button>
+        <nav id="steps" aria-label="当前停点的步骤"></nav>
+        <button id="next" type="button" aria-label="下一步">→</button>
+      </div>
       <button id="commands" type="button" aria-haspopup="dialog">离线核对命令</button>
-      <a id="replay" hidden href="../replay/index.html#start">MiniMax 回放 →</a>
+      <a id="replay" hidden href="../replay/index.html#start">MiniMax 回放 ↗</a>
+      <a id="resume" href="../../../index.html?mode=slides&amp;step=0#p11a">继续 PPT →</a>
     </footer>
   </div>
   <dialog aria-labelledby="command-title">
     <form method="dialog"><button>关闭</button></form>
-    <h2 id="command-title">在仓库根目录运行</h2>
-    <p>需要课程代码和 uv。三项检查都使用本地快照，首次使用会解压数据库。没有模型调用。</p>
+    <h2 id="command-title">M1 离线核对</h2>
+    <p>在课程仓库根目录打开 zsh 或 bash，确保已安装 uv。首次运行会解压快照，无需模型密钥。</p>
     <details id="unit">
-      <summary>工具离线交互单测 · 8.3-21</summary>
+      <summary>工具离线交互单测 · 8.3-9 备选</summary>
       <button type="button" data-copy>复制单测命令</button>
       <pre>cd courseware/ch08/product
 uv run --locked python -i -c "from app import ensure_db; ensure_db(); from tools_m1 import query, run_tool"
@@ -46,13 +51,19 @@ query("SELECT count(*) FROM datasets")["rows"]</pre>
     </details>
     <details id="checks">
       <summary>工具授权与返回范围 · 8.3-9、8.3-10</summary>
-      <button type="button" data-copy>复制核对命令</button>
-      <pre></pre>
+      <p>先运行一次启动命令。看到 <code>&gt;&gt;&gt;</code> 后，每次复制一行，按回车查看结果。也可以改写 SQL 再试。</p>
+      <div class="command"><button type="button" data-copy>复制启动命令</button><pre>uv run --locked python -B -i -c 'import sys; sys.path.insert(0, "courseware/ch08/product"); from app import ensure_db; ensure_db(); from tools_m1 import query, run_tool'</pre></div>
+      <div id="examples"></div>
+      <p>第 4 行会触发 <code>Stop</code>。当前调用被拦截后，仍可在 <code>&gt;&gt;&gt;</code> 下继续查询。输入 <code>exit()</code> 退出。</p>
+      <button type="button" data-copy>复制整段脚本（退出 Python 后运行）</button>
+      <button type="button" id="inspect-command" aria-expanded="false" aria-controls="check-source">查看完整脚本</button>
+      <pre id="check-source" hidden></pre>
     </details>
     <details id="tests">
       <summary>固定模型回复，回读 Inspect 日志 · 8.3-11、8.3-12</summary>
+      <p>D36 使用固定回复。运行后看到 OK，再核对 M1 的断言。</p>
       <button type="button" data-copy>复制测试命令</button>
-      <pre>uv run --locked python courseware/ch08/product/test_trace.py</pre>
+      <pre>uv run --locked python courseware/ch08/product/test_trace.py TraceTest.test_last_request -v</pre>
     </details>
     <p id="copied" role="status"></p>
   </dialog>

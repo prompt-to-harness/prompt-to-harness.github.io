@@ -17,9 +17,11 @@ const sourceFiles = {
       "18": "        *, version=\"M3\", strict=False):",
       "19": "    tools = {\"M1\": m1_tools, \"M2\": m1_tools, \"M3\": m3_tools}[version]",
       "22": "    messages = [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": question}]",
+      "23": "    model_history = [msg.copy() for msg in messages]",
       "26": "        for turn in range(1, MAX_TURNS + 1):",
       "29": "            final = version != \"M1\" and turn == MAX_TURNS",
       "30": "            public_req = build_request(messages, tools.TOOL, final, target_model, effort)",
+      "31": "            model_req = build_request(model_history, tools.TOOL, final, target_model, effort)",
       "32": "            reply, raw_msg = call_llm(public_req, model_req, ask, emit, turn, cancelled, strict=strict)",
       "33": "            messages.append(reply)",
       "35": "            if not reply.get(\"tool_calls\"):",
@@ -29,11 +31,13 @@ const sourceFiles = {
       "39": "                raise Stop(\"最终回答阶段不再执行查询\" if final else \"已到请求上限，未执行新的查询\")",
       "40": "            if len(reply[\"tool_calls\"]) > 8:",
       "41": "                raise Stop(\"单轮查询超过 8 条，未执行这一批\")",
+      "46": "            model_history.append(model_reply)",
       "48": "            for call in reply[\"tool_calls\"]:",
       "52": "                sql, result = tools.run_tool(call, cancelled)",
       "53": "                emit(\"query\", turn=turn, id=call[\"id\"], sql=sql, result=result, seconds=monotonic() - start)",
       "54": "                tool_msg = {\"role\": \"tool\", \"tool_call_id\": call[\"id\"], \"content\": encode(result)}",
       "55": "                messages.append(tool_msg)",
+      "56": "                model_history.append(tool_msg)",
       "65": "def build_request(messages, tool, final, model, effort):",
       "66": "    payload = dict(model=model, messages=messages.copy(), stream=False, max_completion_tokens=OUTPUT)",
       "70": "    if final:",
@@ -128,7 +132,20 @@ const sourceFiles = {
       "64": "            if self.calls:",
       "65": "                self._info(\"no_tool_result\", call_ids=list(self.calls))",
       "66": "            self._info(kind, **event)",
-      "68": "            self.delivered = kind == \"done\""
+      "68": "            self.delivered = kind == \"done\"",
+      "155": "        write_eval_log(eval_log, str(out_path))"
+    }
+  },
+  "run": {
+    "file": "product/run.py",
+    "lines": {
+      "25": "    trace = Trace(question, version, model, sample_id, log_dir)",
+      "27": "    def publish(kind, **event):",
+      "28": "        emit(kind, **event)",
+      "29": "        trace.record(kind, **event)",
+      "31": "    run(question, ask, publish, cancelled, model=model, reasoning_effort=reasoning_effort,",
+      "32": "        version=version, strict=strict)",
+      "33": "    return trace.save()"
     }
   }
 };
