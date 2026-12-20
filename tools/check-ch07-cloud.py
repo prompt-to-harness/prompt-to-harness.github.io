@@ -173,13 +173,14 @@ def check_course_index(page, board, published):
     chapter = page.locator('section[aria-labelledby="ch07-title"]')
     stops = ('P1-p01', 'P3-ppreview', 'P4-pbase', 'P5-pharness')
     _, sections = load_chapter()
+    open_page(page, index)
+    expect(chapter.get_by_role("link", name="全课 PPT")).to_have_count(1)
+    expect(chapter.get_by_role("link", name="讲解全文")).to_have_count(0 if published else 5)
+    expect(chapter.get_by_role("link", name="学员数据与评测集")).to_have_attribute(
+        "href", "https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/"
+                "courseware/ch07/materials/dataset/README.md")
     for link, stop in enumerate(stops):
         open_page(page, index)
-        expect(chapter.get_by_role("link", name="全课 PPT")).to_have_count(1)
-        expect(chapter.get_by_role("link", name="讲解全文")).to_have_count(0 if published else 1)
-        expect(chapter.get_by_role("link", name="学员数据与评测集")).to_have_attribute(
-            "href", "https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/"
-                    "courseware/ch07/materials/dataset/README.md")
         card = chapter.locator(".section-card").nth(link)
         expect(card.locator("p")).not_to_be_empty()
         card.get_by_role("link", name="阅读与演示", exact=True).click()
@@ -205,7 +206,7 @@ def check_course_index(page, board, published):
     expect(page.locator('.scene:not([hidden])')).to_have_id(stops[0])
     if not published:
         open_page(page, index)
-        chapter.get_by_role("link", name="讲解全文").click()
+        chapter.locator(':scope > p').get_by_role("link", name="讲解全文").click()
         expect(page.locator('article #P5')).to_be_attached()
         old = urljoin(board, "../../docs/outline/proposals/harness-board/")
         page.goto(old + "index.html#P3")
