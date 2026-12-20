@@ -17,11 +17,10 @@ SHARED = (
     'case-snapshots/build.py', 'case-snapshots/product-replay.js',
     'case-snapshots/product-replay.css', 'case-snapshots/build-p3-practice-replay.py',
 )
+# 共享字体子集随全课文字更新，缺字由 check-courseware.py 检查。
 PRESENTATION = (
     'app.js', 'presentation.js', 'presentation.css', 'styles.css', 'tokens.css',
     'evidence.css', 'script-editor.js', 'parts/parts.css', 'parts/parts.js', 'assets/ph_logo.png',
-    'fonts/title.woff2', 'fonts/cover.woff2', 'fonts/sans.woff2',
-    'fonts/sans-bold.woff2', 'fonts/mono.woff2', 'fonts/mono-bold.woff2',
 )
 
 

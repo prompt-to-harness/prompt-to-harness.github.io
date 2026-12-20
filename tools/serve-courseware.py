@@ -233,7 +233,7 @@ def product_urls(story_id):
 
 class Handler(SimpleHTTPRequestHandler):
     def guess_type(self, path):
-        if Path(path).suffix.lower() == '.md' or Path(path).parent == COURSEWARE / 'ch08/terminal-output':
+        if Path(path).suffix.lower() == '.md':
             return 'text/plain; charset=utf-8'
         return super().guess_type(path)
 
@@ -343,21 +343,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': '未能打开两版产品，请核对本机服务与内容源登记。'})
         self.send_json(HTTPStatus.OK, {'ok': True})
 
-    def open_terminal(self):
-        from ch08_terminal import ENTRIES, launch
-        entry = self.ch08_entry(ENTRIES, '8.2 终端')
-        if not entry:
-            return
-        error = launch(entry)
-        if error:
-            return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': error})
-        self.send_json(HTTPStatus.OK, {'ok': True})
-
     def do_POST(self):
         if self.path == '/__ch08/products':
             return self.open_products()
-        if self.path == '/__ch08/terminal':
-            return self.open_terminal()
         if self.path not in {EDIT_PATH, COMMENTS_PATH, INSTALL_DEMO_PATH}:
             return self.send_error(HTTPStatus.NOT_FOUND)
         if not self.local_request():

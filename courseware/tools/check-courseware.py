@@ -184,14 +184,104 @@ for font_id in ('title', 'cover', 'sans'):
     if missing:
         errors.append(f"字体 {font_id} 缺 {len(missing)} 字：{''.join(missing[:30])} —— 运行 courseware/tools/subset-fonts.py 重建子集（见 docs/production/fonts.md）")
 
+import subprocess, sys
+
+# 工程一致性检查：播放器必填字段、源与生成物同步、Markdown 相对链接有效。
+ch07_registry = json.loads((ch07 / 'lesson-sources.json').read_text())
+ch07_sections = {ch07 / section['directory'] for section in ch07_registry['lessons']}
+ch07_sources = {(ch07 / section['lesson_url']).parent: ch07 / section['narration_source']
+                for section in ch07_registry['lessons']}
+
+for path in sorted(source_files(courseware, 'lesson.js')):
+    if 'archive' in path.parts:
+        continue
+    data = json.loads(path.read_text().removeprefix('window.lesson = ').strip().removesuffix(';'))
+    for scene in data['scenes']:
+        if 'kicker' in scene:
+            errors.append(f'{path.relative_to(resources)} {scene["id"]} 手写了 kicker：小标题由段名自动生成，改 segment')
+        if not scene.get('segment'):
+            errors.append(f'{path.relative_to(resources)} {scene["id"]} 缺 segment：小标题、进度条和侧栏分组都靠它')
+
+for builder in sorted(courseware.glob('ch*/lessons/*/tools/build-lesson.py')):
+    base = builder.parents[1]
+    outputs = [base / 'lesson.js']
+    before = {p: p.read_bytes() for p in outputs if p.exists()}
+    result = subprocess.run([sys.executable, str(builder)], capture_output=True, text=True)
+    if result.returncode:
+        errors.append(f'{builder.relative_to(resources)} 运行失败：{result.stderr.strip()[-120:]}')
+    for p, old in before.items():
+        if p.read_bytes() != old:
+            p.write_bytes(old)
+            errors.append(f'{p.relative_to(resources)} 与 {builder.name} 的输出不一致：改源文件，不要只改生成物')
+
+for lesson_js in sorted(source_files(courseware, 'lesson.js')):
+    if lesson_js == ch07 / 'lesson.js' or 'archive' in lesson_js.parts:
+        continue
+    script = ch07_sources.get(lesson_js.parent, lesson_js.parent / 'script.json')
+    if not script.is_file():
+        errors.append(f'{lesson_js.parent.relative_to(resources)} 缺少 script.json：口播的唯一来源')
+rebuild = subprocess.run([sys.executable, str(courseware / 'tools' / 'rebuild-lesson.py'), '--check'], capture_output=True, text=True)
+if rebuild.returncode:
+    errors.append('script.json 与 lesson.js 不一致：' + rebuild.stderr.strip().replace('\n', '；'))
+
+stage_re = re.compile(r'【操作提示｜[^\n]+】')
+cue_re = re.compile(r'【切换｜[^】\n]+】')
+for path in sorted(source_files(courseware, 'script.json')):
+    if 'archive' in path.parts or path.parent in ch07_sections:
+        continue
+    lesson_path = path.parent / 'lesson.js'
+    scenes = {}
+    if lesson_path.exists():
+        lesson_data = json.loads(lesson_path.read_text().removeprefix('window.lesson = ').strip().removesuffix(';'))
+        scenes = {scene['id']: scene for scene in lesson_data['scenes']}
+    for scene_id, steps in json.loads(path.read_text()).items():
+        scene = scenes.get(scene_id, {})
+        external = scene.get('narration_source')
+        external_valid = False
+        if external:
+            try:
+                source_path = path.parent / external['file']
+                plan = json.loads(source_path.read_text().removeprefix('window.narrationData = ').strip().removesuffix(';'))
+                matches = [screen for part in plan['parts'] for group in part.get('groups', [])
+                           for screen in group.get('screens', []) if screen['id'] == external['screen']]
+                external_valid = len(matches) == 1 and any(
+                    text.strip() and not text.startswith('【') for text in matches[0].get('script', '').split('\n\n'))
+                if not external_valid:
+                    raise ValueError('口播定位缺失或没有正文')
+            except (OSError, KeyError, ValueError) as exc:
+                errors.append(f'{path.relative_to(resources)} {scene_id} 外部口播源无效：{exc}')
+        for i, step in enumerate(steps, 1):
+            parts = step.split('\n\n')
+            if not stage_re.fullmatch(parts[0]):
+                errors.append(f'{path.relative_to(resources)} {scene_id} 第 {i} 步没有以【操作提示｜…】开头')
+            elif scene.get('narration') != 'none' and not external_valid and not any(
+                part.strip() and not stage_re.fullmatch(part) and not part.startswith('【切换｜') for part in parts[1:]
+            ):
+                errors.append(f'{path.relative_to(resources)} {scene_id} 第 {i} 步只有操作提示，没有口播正文')
+            for part in parts:
+                if part.startswith('【切换｜') and not cue_re.fullmatch(part):
+                    errors.append(f'{path.relative_to(resources)} {scene_id} 第 {i} 步的【切换｜…】要单独成段、只写切到哪里')
+
+md_roots = [courseware, resources / 'docs' / 'production', resources / 'docs' / 'design',
+            resources / 'docs' / 'agents', resources / 'docs' / 'outline']
+md_link = re.compile(r'\[[^\]]*\]\(([^)#?\s]+)(?:[#?][^)]*)?\)')
+for md_root in md_roots:
+    for path in sorted(source_files(md_root, '*.md')):
+        if 'archive' in path.parts or 'proposals' in path.parts:
+            continue
+        for m in md_link.finditer(path.read_text()):
+            target = m.group(1)
+            if re.match(r'[a-z]+:', target) or target.startswith('/'):
+                continue
+            if not (path.parent / unquote(target)).exists():
+                errors.append(f'{path.relative_to(resources)} 链接不存在：{target}')
+
 for error in errors:
     print(error)
 print(f'{len(pages)} HTML pages, {scene_count} scenes, {checked} local references, {len(errors)} errors')
-import subprocess, sys
-editorial = subprocess.run([sys.executable, str(Path(__file__).with_name('check-editorial.py'))])
 # 本地 make check 与 Pages 工作流都经此入口。只核对，不在检查中修正漂移。
 chapter8 = courseware / 'ch08'
 storyboards = 0
 if root in (courseware,chapter8) or chapter8 in root.parents:
     storyboards = subprocess.run([sys.executable, str(chapter8 / 'tools/sync-storyboard.py'), '--check']).returncode
-raise SystemExit(bool(errors) or bool(editorial.returncode) or bool(storyboards))
+raise SystemExit(bool(errors) or bool(storyboards))

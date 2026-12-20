@@ -4,40 +4,43 @@ import gzip
 import json
 import os
 import shutil
+import sqlite3 as db
 import threading
 import time
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import snapshot
+import database
 from agent import EFFORT, MODEL, run
+from database import Stop, encode
+from lerobot_config import parse_model_settings
 from service import DEFAULT_BASE_URL, live
-from snapshot import Stop, catalog, encode
 
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css")}
 
 
 class Session:
-    def __init__(self, key="", base_url=None, model=None, effort=None):
+    def __init__(self, key="", base_url=None, model=None, effort=None, *, runner=run):
         self.lock, self.cancel = threading.Lock(), threading.Event()
         self.events, self.question, self.running = [], "", False
+        self.runner = runner
         self.key = key
         self.base_url = (base_url or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).strip()
         self.model = (model or os.getenv("LLM_MODEL") or MODEL).strip()
         self.effort = (os.getenv("LLM_REASONING_EFFORT", EFFORT) if effort is None else effort).strip()
         self.ask = live(self.key, self.base_url) if self.key else None
 
-    def configure(self, key, base_url, model, effort):
+    def configure(self, payload):
         with self.lock:
             if self.running:
-                raise Stop("正在运行中，请先停止再修改配置")
-            new_key = (key or "").strip() or self.key
-            new_url = (base_url or "").strip() or DEFAULT_BASE_URL
-            new_model = (model or "").strip() or MODEL
-            new_effort = (effort or "").strip()
-            new_ask = live(new_key, new_url)
-            self.key, self.base_url, self.model, self.effort, self.ask = new_key, new_url, new_model, new_effort, new_ask
+                raise Stop("查询进行中，请结束后再修改配置")
+            base, key, model, effort = parse_model_settings(
+                payload, current_base=self.base_url, current_key=self.key, default_effort=self.effort,
+            )
+            ask = live(key, base)
+            self.base_url, self.key, self.model, self.effort, self.ask = base, key, model, effort, ask
 
     def start(self, question):
         with self.lock:
@@ -54,7 +57,7 @@ class Session:
 
             def work():
                 try:
-                    run(question, ask_fn, emit, self.cancel.is_set, model=model, reasoning_effort=effort)
+                    self.runner(question, ask_fn, emit, self.cancel.is_set, model=model, reasoning_effort=effort)
                 finally:
                     with self.lock:
                         self.running = False
@@ -67,6 +70,18 @@ class Session:
             return dict(configured=self.ask is not None, model=self.model, effort=self.effort,
                         base_url=self.base_url, running=self.running, question=self.question,
                         events=self.events.copy())
+
+
+def catalog():
+    database.schema_info()
+    with closing(database.open_db()) as conn:
+        conn.row_factory = db.Row
+        items = {}
+        for row in conn.execute("SELECT id, robot_type, fps, n_cameras, codebase_version, license FROM datasets"):
+            cameras = [r[0] for r in conn.execute(
+                "SELECT DISTINCT camera FROM cameras WHERE dataset_id=? ORDER BY camera", (row["id"],))]
+            items[row["id"]] = dict(row, cameras=cameras)
+        return items
 
 
 def serve(session, port):
@@ -119,13 +134,8 @@ def serve(session, port):
                 return self.send_error(400)
             if self.path == "/config":
                 try:
-                    session.configure(
-                        payload.get("api_key", ""),
-                        payload.get("base_url", ""),
-                        payload.get("model", ""),
-                        payload.get("effort", ""),
-                    )
-                except Stop as e:
+                    session.configure(payload)
+                except (Stop, ValueError) as e:
                     return self.send({"error": str(e)}, code=400)
                 return self.send(session.state())
             try:
@@ -144,17 +154,17 @@ def serve(session, port):
 
 
 def ensure_db():
-    if snapshot.FILE.is_file():
+    if database.FILE.is_file():
         return
-    if not snapshot.ARCHIVE.is_file():
-        raise Stop(f"找不到数据库压缩包：{snapshot.ARCHIVE}")
-    snapshot.FILE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = snapshot.FILE.with_suffix(".db.tmp")
-    print(f"正在解压第 7 课只读快照至 {snapshot.FILE}...", flush=True)
+    if not database.ARCHIVE.is_file():
+        raise Stop(f"找不到数据库压缩包：{database.ARCHIVE}")
+    database.FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = database.FILE.with_suffix(".db.tmp")
+    print(f"正在解压第 7 课只读快照至 {database.FILE}...", flush=True)
     try:
-        with gzip.open(snapshot.ARCHIVE, "rb") as src, tmp.open("wb") as dst:
+        with gzip.open(database.ARCHIVE, "rb") as src, tmp.open("wb") as dst:
             shutil.copyfileobj(src, dst)
-        tmp.replace(snapshot.FILE)
+        tmp.replace(database.FILE)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
@@ -163,16 +173,19 @@ def ensure_db():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8865, help="本机服务端口（默认 8865）")
+    parser.add_argument("--version", type=str.upper, choices=("M1", "M2", "M3"), default="M3",
+                        help="运行版本：M1 / M2 / M3（默认 M3）")
     args = parser.parse_args()
     key = (os.environ.pop("LLM_API_KEY", "") or os.environ.pop("MINIMAX_API_KEY", "")
            or os.environ.pop("KIMI_API_KEY", ""))
     session = None
     try:
         ensure_db()
-        session = Session(key=key)
+        runner = (lambda *inputs, **settings: run(*inputs, version=args.version, **settings))
+        session = Session(key=key, runner=runner)
         with serve(session, args.port) as server:
             tag = session.model if session.ask else "未配置模型（可在网页右上角配置）"
-            print(f"http://127.0.0.1:{server.server_port}/  {tag}", flush=True)
+            print(f"{args.version}  http://127.0.0.1:{server.server_port}/  {tag}", flush=True)
             server.serve_forever()
     except Stop as e:
         raise SystemExit(str(e)) from None

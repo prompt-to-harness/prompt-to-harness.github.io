@@ -66,25 +66,29 @@ def run(question: str, db: Path, model: str, max_turns: int = 4, log_dir: Path =
     rec = Recorder(question=question, model=model, tools=[TOOL], log_dir=log_dir)
     reason = "max_turns"
 
-    for _ in range(max_turns):
+    for turn in range(1, max_turns + 1):
         payload = {"model": model, "messages": list(messages), "tools": [TOOL]}
         t0 = time.monotonic()
         resp = llm(payload)
         reply = resp["choices"][0]["message"]
         rec.record_model(payload, resp, reply, time.monotonic() - t0)
         messages.append(reply)
-
         if not reply.get("tool_calls"):
             reason = "stop"
+            break
+        if turn == max_turns:
             break
         for call in reply["tool_calls"]:
             t1 = time.monotonic()
             result = run_tool(db, call)
             rec.record_tool(call, result, time.monotonic() - t1)
-            messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+            messages.append({
+                "role": "tool", "tool_call_id": call["id"], "content": result,
+            })
 
+    answer = messages[-1].get("content") or "" if reason == "stop" else "（达到最大轮数上限，未生成最终回答）"
     log_path = rec.save(messages=messages, reason=reason)
-    print(f"\n[完成] reason={reason}\n[回答] {messages[-1].get('content') or ''}\n[Inspect 日志] {log_path}")
+    print(f"\n[完成] reason={reason}\n[回答] {answer}\n[Inspect 日志] {log_path}")
     return log_path
 
 

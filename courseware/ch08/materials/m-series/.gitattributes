@@ -1,0 +1,4 @@
+# 文件指纹按 LF 计算，跨平台检出差异与逐题数据时保持一致。
+*.diff text eol=lf
+*.csv text eol=lf
+*.json text eol=lf

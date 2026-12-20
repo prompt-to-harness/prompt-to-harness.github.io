@@ -2,6 +2,17 @@
 (() => {
   const {scenes, sections, pptCodes} = window.lesson;
   const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
+  const launchCommands = [
+    ['Workflow', 'uv run --no-project --python 3.12 python courseware/ch07/product/start.py'],
+    ['Agent', 'uv run --no-project --python 3.12 python courseware/ch08/product/app.py'],
+  ];
+  if (!window.lesson.publicSlides) scenes.find(scene => scene.id === 'p01').repro = {
+    label: '启动两版产品',
+    steps: [{text: '在仓库根目录打开两个终端，各运行一条命令。'}],
+    html: launchCommands.map(([name, command]) =>
+      `<p>${name}</p><div class="p-term" data-copy="${command}">${command}</div>`
+    ).join('') + '<p>两个服务就绪后，点「打开两版产品」。结束时在两个终端分别按 Ctrl+C。</p>',
+  };
   const oldCues = new Map();
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
@@ -10,6 +21,7 @@
     });
     scene.singleStop = scene.layout === 'title-only';
     scene.seconds = scene.singleStop ? 1 : scene.steps.length;
+    scene.stepTopics = scene.singleStop ? [scene.topic] : scene.frames.map(frame => frame.topic || scene.topic);
     scene.html = scene.singleStop ? '' : scene.cues.map((cue, step) =>
       window.storyboard.render(scene, cue, step, locator).outerHTML
     ).join('');
@@ -36,10 +48,10 @@
   for (const [label, pages] of sections) {
     // 同一话题可以跨几页，只画一条进度。
     const topics = [];
-    for (const scene of pages) {
+    for (const label of pages.flatMap(scene => scene.stepTopics)) {
       const previous = topics[topics.length - 1];
-      if (previous?.label === scene.topic) previous.seconds += scene.seconds;
-      else topics.push({label: scene.topic, seconds: scene.seconds});
+      if (previous?.label === label) previous.seconds++;
+      else topics.push({label, seconds: 1});
     }
     sectionSegments[label] = topics;
     window.lesson.segments.push({label, seconds: pages.reduce((sum, page) => sum + page.seconds, 0)});
@@ -92,14 +104,15 @@
     const elapsed = new Map();
     for (let index = sectionStarts.get(scene.segment); index <= current; index++) {
       const slide = scenes[index];
-      const fraction = index === current ? (step + 1) / Math.max(1, slide.steps.length) : 1;
-      elapsed.set(slide.topic, (elapsed.get(slide.topic) ?? 0) + slide.seconds * fraction);
+      const active = index === current ? slide.stepTopics.slice(0, step + 1) : slide.stepTopics;
+      for (const topic of active) elapsed.set(topic, (elapsed.get(topic) ?? 0) + 1);
     }
     const topics = sectionSegments[scene.segment].map(({label, seconds, shortLabel = label}) => {
       const topic = document.createElement('div');
       topic.className = 'section-topic';
-      topic.style.flex = seconds;
-      if (label === scene.topic) topic.setAttribute('aria-current', 'step');
+      // 8.3 的代码与网页演示在 PPT 外展开，各段等宽以免短标题被截断。
+      topic.style.flex = scene.layout === 'harness-design' ? 1 : seconds;
+      if (label === scene.stepTopics[step]) topic.setAttribute('aria-current', 'step');
       const name = document.createElement('span');
       name.textContent = shortLabel;
       name.title = label;

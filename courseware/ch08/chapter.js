@@ -9,6 +9,12 @@
   for (const scene of lesson.scenes) {
     if (!sections.has(scene.segment)) sections.set(scene.segment, []);
     sections.get(scene.segment).push(scene);
+    if (lesson.publicSlides) {
+      scene.cues = scene.frames.map((frame, step) => ({
+        id: scene.id + '-step-' + (step + 1), frame, prompt: window.lessonPrompts[frame.promptKey],
+      }));
+      continue;
+    }
     if (scene.steps.length !== scene.script.length || scene.frames.length !== scene.steps.length) {
       throw new Error(`${scene.id} 的展示步骤与讲述段数不一致`);
     }

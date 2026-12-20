@@ -108,13 +108,13 @@ body[data-mode="scroll"] .agent-intro .scene-content { container-type: inline-si
   .trace-fields { flex-wrap: wrap; }
   .trace-link .intro-icon { width: 42px; }
   .task-actions { gap: 24px; }
-  .task-actions .stage-copy, .task-actions .stage-link { font-size: 22px; }
+  .task-actions .stage-link { font-size: 22px; }
   .handoff { text-align: center; }
   .handoff .stage-link { position: static; transform: none; margin-top: 20px; }
 }
 @container (max-width: 640px) {
   .task-actions { gap: 18px; }
-  .task-actions .stage-copy, .task-actions .stage-link { font-size: 19px; }
+  .task-actions .stage-link { font-size: 19px; }
   .trace-lane { grid-template-columns: 44px 1fr auto; gap: 9px; }
   .trace-heading { flex-wrap: wrap; gap: 6px; }
   .trace-heading b, .trace-link { font-size: 19px; }

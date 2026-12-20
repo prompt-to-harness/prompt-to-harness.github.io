@@ -1,0 +1,10 @@
+
+/* 旧版阶段图也供独立预览使用。嵌入公共日志栏时由外层负责标题、滚动与折叠。 */
+#workflow-panel { height: auto; overflow: visible; padding: 0; border: 0; scrollbar-gutter: auto; }
+#workflow-panel .wf-top { display: none; }
+#text .grid, #text .card { white-space: normal; }
+#text .grid { margin-top: 0; }
+#text .card { padding: 14px 0; border: 0; box-shadow: none; }
+#text .tablewrap { margin: 0; padding: 0; }
+#text .answer { font-size: inherit; font-weight: inherit; white-space: pre-wrap; }
+#text .compat { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }

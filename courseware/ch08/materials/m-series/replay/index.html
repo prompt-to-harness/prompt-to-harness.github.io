@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D15 · M1 检索助手实测回放</title>
+  <link rel="stylesheet" href="../../../../shared/tokens.css">
+  <link rel="stylesheet" href="../../../../shared/parts/parts.css">
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="replay.js"></script>
+</head>
+<body class="p-root d15">
+  <header class="mast">
+    <strong>M1 <span>/</span> D15</strong>
+    <span>Inspect 实测摘录 · 第 3 次</span>
+    <span>MiniMax-M4 high</span>
+    <time datetime="2026-12-20">2026-12-20</time>
+    <a id="course" href="../../../index.html?mode=slides&amp;step=0#p12a">返回 PPT ↗</a>
+  </header>
+
+  <main aria-label="D15 实测回放" aria-live="polite">
+    <article id="start" data-role="agent">
+      <p class="event">第 1 轮 <code>request → tool_calls</code></p>
+      <h1>模型从哪里开始查？</h1>
+      <p class="lead">先看用户原问，再看模型拿到的表结构和工具。</p>
+      <div class="panel request">
+        <div data-role="us">
+          <h2>用户原问 <code>user</code></h2>
+          <p class="question">摄像头最多的数据集有几个摄像头？</p>
+        </div>
+        <div data-role="ctx">
+          <h2>表结构摘录 <code>system</code></h2>
+          <p><code>datasets(id, …, n_cameras, …)</code><br><code>cameras(dataset_id, camera, feature_key)</code></p>
+        </div>
+        <div data-role="tool">
+          <h2>可用工具 <code>tools</code></h2>
+          <p><code>query(sql)</code>　执行一条 SQLite 只读查询，可筛选、计算和排序。</p>
+        </div>
+      </div>
+      <p class="note">模型向同一个工具提出两次调用　<strong>1.1 查最大值</strong>　<strong>1.2 按数量排序</strong></p>
+    </article>
+
+    <article hidden id="range" data-role="tool">
+      <p class="event">第 1 轮 <code>query(sql) → result</code></p>
+      <h1>只列出前 20 份，怎么知道全库最大值？</h1>
+      <p class="lead">两条 SQL 都查 <code>datasets</code>，左边做全库统计，右边取排名靠前的数据集。</p>
+      <div class="panel calls">
+        <div>
+          <h2>1.1　统计全库</h2>
+          <pre>SELECT <mark>MAX(n_cameras)</mark> AS max_n,
+       COUNT(*) AS cnt_with_value,
+       COUNT(n_cameras) AS nonnull
+FROM datasets</pre>
+          <p>最大值 <b>23</b>　共 350 份，350 份有值</p>
+        </div>
+        <div>
+          <h2>1.2　按数量排序</h2>
+          <pre>SELECT id, author, robot_type,
+       n_cameras, codebase_version
+FROM datasets
+ORDER BY n_cameras DESC, id ASC <mark>LIMIT 20</mark></pre>
+          <p><code>shown</code> <b>20</b>　<code>total</code> 20　<code>unseen</code> 0</p>
+        </div>
+      </div>
+      <p class="note"><code>unseen = 0</code> 只说明 1.2 返回的 20 行全部展示了。全库最大值来自 <strong>1.1</strong>。</p>
+    </article>
+
+    <article hidden id="ids" data-role="ctx">
+      <p class="event">第 1 轮 → 第 2 轮 <code>tool_call_id → tool_calls</code></p>
+      <h1>第二轮为什么查这两个 ID？</h1>
+      <p class="lead">在第 2 轮请求中，沿 <code>tool_call_id …labvcdo_2</code> 找回 1.2 的结果。</p>
+      <div class="panel handover">
+        <div>
+          <h2>1.2　模型收到的前两行 · 摘录</h2>
+          <table>
+            <thead><tr><th>id</th><th>n_cameras</th></tr></thead>
+            <tbody>
+              <tr><td><code>Voxel51/trex-dataset-23ep</code></td><td>23</td></tr>
+              <tr><td><code>zekaiwang/trex_dataset</code></td><td>23</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-role="agent">
+          <h2>2.2　模型提出的明细查询</h2>
+          <pre>SELECT dataset_id, camera, feature_key
+FROM cameras
+WHERE dataset_id IN (
+  <mark>'Voxel51/trex-dataset-23ep'</mark>,
+  <mark>'zekaiwang/trex_dataset'</mark>)
+ORDER BY dataset_id, camera</pre>
+        </div>
+      </div>
+      <p class="note">同一轮，模型还提出了 <strong>2.1</strong>，按 <code>n_cameras</code> 分组，统计每一档有几份数据集。</p>
+    </article>
+
+    <article hidden id="details" data-role="tool">
+      <p class="event">第 2 轮 → 第 3 轮 <code>query → request.messages</code></p>
+      <h1>46 条明细都送到模型了吗？</h1>
+      <p class="lead">2.1 的分组结果中，<code>n_cameras = 23</code> 的有 2 份。再沿 2.2 的调用编号核对明细。</p>
+      <div class="panel">
+        <div class="transfer">
+          <code>id <mark>…5jymug3_2</mark></code>
+          <span aria-hidden="true">→</span>
+          <code>tool_call_id <mark>…5jymug3_2</mark></code>
+        </div>
+        <table>
+          <thead><tr><th>第 3 轮收到的行号</th><th>dataset_id</th><th>camera 摘录</th></tr></thead>
+          <tbody>
+            <tr><td>1–23</td><td><code>Voxel51/trex-dataset-23ep</code></td><td><code>head_left</code> 等 23 条</td></tr>
+            <tr><td>24–46</td><td><code>zekaiwang/trex_dataset</code></td><td><code>head_left</code> 等 23 条</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">第 3 轮的工具消息中，<code>shown = 46</code>，<code>total = 46</code>，<code>unseen = 0</code>。</p>
+    </article>
+
+    <article hidden id="meaning" data-role="ctx">
+      <p class="event">第 3 轮输入 <code>2.2 · camera</code></p>
+      <h1>23 路图像，就有 23 台摄像头吗？</h1>
+      <p class="lead">两份数据集的通道名称相同。下面按名称归类，只看其中一份。</p>
+      <div class="panel channel-groups">
+        <div data-role="tool">
+          <h2>常规视觉通道</h2>
+          <strong>3 路</strong>
+          <p><code>head_left</code>、<code>left_wrist</code>、<code>right_wrist</code></p>
+        </div>
+        <div data-role="agent">
+          <h2>触觉图像通道</h2>
+          <strong>20 路</strong>
+          <p>左右手各 5 指，每指两路。以左手食指为例<br>
+            <code>tactile_left_<mark>deform</mark>_index</code>　<code>tactile_left_<mark>raw</mark>_index</code></p>
+        </div>
+      </div>
+      <p class="note">快照记录的是通道名称。仅凭这些名称，无法确认实际安装了多少台摄像头。</p>
+    </article>
+
+    <article hidden id="answer" data-role="ok">
+      <p class="event">第 3 轮 <code>reply → done</code></p>
+      <h1>模型交出了什么答案？</h1>
+      <p class="lead">这次回复没有请求调用工具，程序将回答正文交给调用方。</p>
+      <div class="panel transcript">
+        <h2>回答原文摘录</h2>
+        <p><strong>最多 23 个摄像头通道</strong>，共 2 个数据集达到该值。</p>
+        <p>所以「23」是按图像通道口径的最大值；若只算非触觉的视觉相机，最多的数据集需另行统计，本回答不把该口径当作已确认结论。</p>
+      </div>
+      <p class="note">3 次模型请求　　4 次工具调用　　<code>finish_reason = stop</code>　　程序记录 <strong>done</strong></p>
+    </article>
+  </main>
+
+  <footer>
+    <button id="prev" type="button" aria-keyshortcuts="ArrowLeft">← 上一步</button>
+    <nav aria-label="回放停点">
+      <a href="#start">首轮输入</a>
+      <a href="#range">结果范围</a>
+      <a href="#ids">关联 ID</a>
+      <a href="#details">明细回填</a>
+      <a href="#meaning">通道含义</a>
+      <a href="#answer">最终回答</a>
+    </nav>
+    <output id="counter" aria-label="当前步骤"></output>
+    <button id="next" type="button" aria-keyshortcuts="ArrowRight">下一步 →</button>
+  </footer>
+</body>
+</html>

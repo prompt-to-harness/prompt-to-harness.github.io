@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D36 · M1 检索助手实测回放</title>
+  <link rel="stylesheet" href="../../../../shared/tokens.css">
+  <link rel="stylesheet" href="../../../../shared/parts/parts.css">
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="replay.js"></script>
+</head>
+<body class="p-root">
+  <header class="mast">
+    <strong>M1-E01 <span>/</span> D36</strong>
+    <span>Inspect 实测 · 脱敏摘录</span>
+    <span>MiniMax-M4 high</span>
+    <time datetime="2026-12-18">2026-12-18</time>
+    <a id="course" href="../../../index.html?mode=slides&amp;step=0#p12">返回 PPT ↗</a>
+  </header>
+
+  <main aria-label="D36 脱敏回放" aria-live="polite">
+    <article id="start" data-role="agent">
+      <p class="event">第 1 轮 <code>request.body</code></p>
+      <h1>模型从哪里开始查？</h1>
+      <p class="lead">先看发给模型的第一份请求。</p>
+      <div class="panel request">
+        <div data-role="us">
+          <h2>用户原问 <code>user</code></h2>
+          <p class="question">弗兰卡机械臂上叠毛巾的数据有哪些</p>
+        </div>
+        <div data-role="ctx">
+          <h2>判断依据 <code>system</code></h2>
+          <p>任务默认至少一条原文语义符合，引用原文及所属 ID。<br>关键词只能找线索，注意遗漏，否定和全称须检查覆盖。</p>
+        </div>
+        <div data-role="tool">
+          <h2>可用工具 <code>tools</code></h2>
+          <p><code>query(sql)</code>　执行一条 SQLite 只读查询，可筛选、计算和排序。</p>
+        </div>
+      </div>
+    </article>
+    <article hidden id="start-sql" data-role="agent">
+      <p class="event">第 1 轮 <code>reply.body.tool_calls → query</code></p>
+      <h1>先找机械臂，再看库里的写法</h1>
+      <p class="lead">程序依次执行两条 SQL。第一条省略列名，保留了模型写的重复条件。</p>
+      <div class="panel calls">
+        <div>
+          <h2>1.1　按类型查找</h2>
+          <pre>SELECT … FROM datasets
+WHERE lower(robot_type) LIKE <mark>'%franka%'</mark>
+   OR lower(robot_type) LIKE '%franka%'
+ORDER BY downloads DESC LIMIT 80</pre>
+          <p data-role="tool"><b>31</b> 行数据集记录</p>
+        </div>
+        <div>
+          <h2>1.2　统计类型分布</h2>
+          <pre>SELECT DISTINCT robot_type, COUNT(*) AS n
+FROM datasets
+<mark>GROUP BY robot_type</mark>
+ORDER BY n DESC LIMIT 60</pre>
+          <p data-role="tool"><b>60</b> 组机器人类型</p>
+        </div>
+      </div>
+    </article>
+    <article hidden id="lookup" data-role="tool">
+      <p class="event">第 2–3 轮 <code>query.result</code></p>
+      <h1>第一次取原句，再估计命中范围</h1>
+      <p class="lead">按调用位置追踪结果。比如 2.1 代表第 2 轮的第 1 条查询。</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>调用</th><th>查询条件摘录</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>2.1</td><td>继续读机器人类型 <code>OFFSET 60</code></td><td>另有 7 组</td></tr>
+            <tr><td>2.2</td><td><code>towel</code> 或“毛巾”</td><td><mark>80 行任务原文</mark></td></tr>
+            <tr><td>3.1</td><td><code>towel</code>、毛巾、<code>cloth</code> 或抹布</td><td>93,460 条，来自 69 份数据集</td></tr>
+            <tr><td>3.2</td><td><code>fold</code>、叠或折</td><td>17,173 条，来自 58 份数据集</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">第三轮把对象和动作分开统计。还要查这两类条件能否在同一条任务中成立。</p>
+    </article>
+
+    <article hidden id="range" data-role="tool">
+      <p class="event">第 4 轮 · 第 2 条 <code>query.result</code></p>
+      <h1>看到剩余为零，能说查完了吗？</h1>
+      <p class="lead">这次的检索同时用到了机械臂类型和任务原文。</p>
+      <dl class="panel metrics">
+        <div><dt>已展示 <code>shown</code></dt><dd>80</dd></div>
+        <div><dt>本条查询返回 <code>total</code></dt><dd>80</dd></div>
+        <div data-role="gate"><dt>未展示 <code>unseen</code></dt><dd>0</dd></div>
+      </dl>
+      <p class="note">是谁决定只看 80 行的？</p>
+    </article>
+    <article hidden id="range-sql" data-role="tool">
+      <p class="event">第 4 轮 · 第 2 条 <code>query.sql</code></p>
+      <h1>模型自己写了 <code>LIMIT 80</code></h1>
+      <p class="lead">同一条调用　<code>shown = 80</code>　<code>total = 80</code>　<code>unseen = 0</code></p>
+      <pre class="panel sql">SELECT DISTINCT t.task, t.dataset_id, t.task_index, t.source_file, t.source_row
+FROM tasks t JOIN datasets d ON d.id=t.dataset_id
+WHERE (lower(d.robot_type) LIKE '%franka%' OR lower(d.robot_type) LIKE '%panda%')
+  AND (lower(t.task) LIKE '%towel%' <mark>OR</mark> t.task LIKE '%毛巾%'
+    <mark>OR</mark> lower(t.task) LIKE '%fold%' <mark>OR</mark> t.task LIKE '%叠%')
+<mark data-role="gate">LIMIT 80</mark></pre>
+      <p class="note">任务条件命中任意一项就能入选。“零”只说明这条 SQL 返回的结果全部展示了。</p>
+    </article>
+
+    <article hidden id="sentences" data-role="ctx">
+      <p class="event">第 4 轮 → 第 5 轮 <code>query → request.body.messages</code></p>
+      <h1>原句真的送到模型了吗？</h1>
+      <p class="lead">调用编号末七位　<code>id …47a27b7</code>　→　<code>tool_call_id …47a27b7</code></p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>返回行</th><th><code>task_index</code></th><th>第 5 轮收到的 <code>task</code> 原文</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>10</td><td>Fold the yellow towel twice from left to right.</td></tr>
+            <tr><td>9</td><td>127</td><td>Unfold the towel</td></tr>
+            <tr><td>31</td><td>449</td><td>Fold the paper towel on the table</td></tr>
+            <tr><td>47</td><td>662</td><td>Unfold the towel then fold it again</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">同一数据集　<code>DAVIAN-Robotics/droid_v3</code>　·　从第 4 轮第 1 条取到 <code>robot_type = Franka</code></p>
+    </article>
+
+    <article hidden id="coverage" data-role="tool">
+      <p class="event">第 5 轮 · 第 1 条 <code>query.result</code></p>
+      <h1>按数据集归并，找到 14 个候选</h1>
+      <p class="lead"><code>GROUP BY t.dataset_id</code>　每行代表一份数据，按原查询的下载量降序排列。</p>
+      <ol class="panel ids"></ol>
+      <p class="note">这一条返回 ID、机器人类型和匹配计数等字段，没有任务原文。</p>
+    </article>
+    <article hidden id="coverage-input" data-role="ctx">
+      <p class="event">第 6 轮 <code>request.body.messages</code></p>
+      <h1>哪几条消息里有任务原文？</h1>
+      <p class="lead">按调用编号找回 10 条 <code>role = tool</code> 消息，只标出带 <code>task</code> 列的结果。</p>
+      <div class="panel">
+        <table class="input">
+          <thead><tr><th>轮次</th><th>第 1 条结果</th><th>第 2 条结果</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>机器人记录 · 31 行</td><td>类型统计 · 60 组</td></tr>
+            <tr><td>2</td><td>类型统计 · 7 组</td><td><mark>2.2　任务原文 · 80 行</mark></td></tr>
+            <tr><td>3</td><td>对象词计数 · 1 行</td><td>动作词计数 · 1 行</td></tr>
+            <tr><td>4</td><td>按数据集统计 · 43 行</td><td><mark>4.2　任务原文 · 80 行</mark></td></tr>
+            <tr><td>5</td><td>候选清单 · 14 行</td><td>类型缺失或未知 · 34 行</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+    <article hidden id="coverage-match" data-role="ctx">
+      <p class="event">第 6 轮 <code>dataset_id</code> 对照</p>
+      <h1>160 行原文，覆盖了几个候选？</h1>
+      <p class="lead">分别对两批原文的 ID 去重，再与第 5 轮查到的候选集合求交集。</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>调用</th><th>原文</th><th>全部来自这个数据集</th><th>在 14 个候选里？</th></tr></thead>
+          <tbody>
+            <tr><td>2.2</td><td>80 行</td><td><code>Biscue5/egoscaler-v2</code></td><td>否</td></tr>
+            <tr><td>4.2</td><td>80 行</td><td><code>DAVIAN-Robotics/droid_v3</code></td><td><mark data-role="tool">是</mark></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result">原文覆盖 <strong>1 / 14</strong>　<span>还有 13 个候选没有原句可以核对。</span></p>
+      <p class="note">这里只能核实送到了哪些原句，无法据此判断模型实际读过哪些内容。</p>
+    </article>
+
+    <article hidden id="last" data-role="agent">
+      <p class="event">第 6 轮 <code>request.body.tools</code></p>
+      <h1>程序知道到了最后一轮，模型呢？</h1>
+      <p class="lead">先看本轮请求，再核对教学版 M1 循环里的执行条件。</p>
+      <div class="panel calls">
+        <div>
+          <h2>模型收到的工具</h2>
+          <pre>"type": "function"
+"name": <mark>"query"</mark>
+"required": ["sql"]</pre>
+          <p>消息里没有明确提示剩余查询机会。</p>
+        </div>
+        <div data-role="gate">
+          <h2>教学版 <code>agent.py</code> · M1 分支摘录</h2>
+          <pre>MAX_TURNS = 6
+…
+if <mark>turn == MAX_TURNS</mark>:
+    raise Stop(…)</pre>
+          <p>提出新查询时，程序会先检查轮数。</p>
+        </div>
+      </div>
+    </article>
+    <article hidden id="last-calls" data-role="agent">
+      <p class="event">第 6 轮 <code>reply.body.tool_calls</code></p>
+      <h1>模型又提出两条查询</h1>
+      <p class="lead">以下是回复中的 SQL 片段。程序执行了吗？</p>
+      <div class="panel calls">
+        <div>
+          <h2>6.1　按数据集检查展开动作</h2>
+          <pre>SUM(CASE WHEN lower(t.task)
+    LIKE <mark>'%unfold%'</mark>
+    THEN 1 ELSE 0 END) AS unfold_rows
+…
+GROUP BY t.dataset_id</pre>
+        </div>
+        <div>
+          <h2>6.2　核对四个 ID 的元数据</h2>
+          <pre>FROM datasets WHERE id IN (
+    'brandonyang/artem-fold-towel',
+    'sriramsk/droid_lerobot',
+    'Voxel51/droid-3d-rgb-68ep',
+    'lerobot/droid_100')</pre>
+        </div>
+      </div>
+    </article>
+    <article hidden id="last-stop" data-role="gate">
+      <p class="event">第 6 轮 <code>stopped → webpage</code></p>
+      <h1>已到请求上限，未执行新的查询</h1>
+      <p class="lead">最后一次公开回复后，记录中没有新的 <code>query</code> 事件。</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>模型请求</th><th>提出查询</th><th>程序执行</th><th>后续事件</th></tr></thead>
+          <tbody>
+            <tr><td>前五次合计</td><td>10 条</td><td>10 条</td><td>结果进入下一次请求</td></tr>
+            <tr><td>第六次</td><td>2 条</td><td><mark>0 条</mark></td><td>任务停止</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result">网页状态　<strong>未完成</strong>　<span>中途说明，尚未确认</span></p>
+      <p class="note">当时的页面保留了查询资料，用户没有收到最终清单。</p>
+    </article>
+    <article hidden id="last-cost" data-role="gate">
+      <p class="event">第 1 轮与第 6 轮 <code>usage</code></p>
+      <h1>最后一轮花了多少？</h1>
+      <p class="lead">新的 SQL 没有执行，模型请求本身已经发生。</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>模型请求</th><th>输入 Token</th><th>输出 Token</th><th>请求耗时</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 次</td><td>887</td><td>209</td><td>5.47 秒</td></tr>
+            <tr><td>第 6 次</td><td>13,325</td><td>574</td><td><mark>6.51 秒</mark></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result">网页状态　<strong>未完成</strong>　<span>本次仅列用量和耗时，未换算金额。</span></p>
+      <p class="note">输入变长与未交付同时出现。单次运行无法证明两者的因果关系。</p>
+    </article>
+
+    <article hidden id="answer" data-role="tool">
+      <p class="event">评测核对 <code>5.1 · dataset_id ↔ D36 · expected</code></p>
+      <h1>14 个 ID 和参考集合全部对上了</h1>
+      <p class="lead">逐个比对完整 ID，忽略顺序。参考集合只在评测时使用，未放进模型请求。</p>
+      <ol class="panel ids matched" aria-label="第 5 轮候选中命中参考集合的 ID"></ol>
+      <p class="note">候选与参考一致　<strong>14 份</strong>　　有原文可核对　<strong>1 份</strong>　　用户收到最终清单　<strong data-role="gate">否</strong></p>
+    </article>
+  </main>
+
+  <footer>
+    <button id="prev" type="button" aria-keyshortcuts="ArrowLeft">← 上一步</button>
+    <nav aria-label="回放停点">
+      <a href="#start">首次请求</a>
+      <a href="#range">结果范围</a>
+      <a href="#sentences">任务原文</a>
+      <a href="#coverage">证据覆盖</a>
+      <a href="#last">末次请求</a>
+      <a href="#answer">集合核对</a>
+    </nav>
+    <output id="counter" aria-label="当前步骤"></output>
+    <button id="next" type="button" aria-keyshortcuts="ArrowRight">下一步 →</button>
+  </footer>
+</body>
+</html>

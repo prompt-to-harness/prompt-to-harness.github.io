@@ -11,6 +11,7 @@ viewers:
 	uv run courseware/tools/tracekit.py courseware/ch02/lessons/01-request/trace/evidence.json courseware/ch02/lessons/02-iteration/trace/evidence.json courseware/ch02/lessons/03-review/trace/evidence.json courseware/ch02/lessons/04-publish/trace/evidence.json
 
 check: viewers
+	python3 tools/lerobot-ui/build.py --check
 	uv run --locked python tools/ch07_presentation.py --check
 	uv run --locked python tools/check-ch07-l72-freeze.py
 	uv run --locked python tools/check-ch07-l74-freeze.py

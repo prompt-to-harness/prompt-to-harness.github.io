@@ -22,8 +22,8 @@ DEFAULT_LOGS = REPO / "lab-runs" / "ch08-eval"
 sys.path.insert(0, str(ROOT))
 import agent  # noqa: E402
 import app  # noqa: E402
+import database  # noqa: E402
 import service  # noqa: E402
-import snapshot  # noqa: E402
 
 
 def dev_queries():
@@ -118,7 +118,7 @@ def agent_solver():
 
 @scorer(metrics=[accuracy(), stderr(), grouped(accuracy(), "kind", all=False)])
 def auto_scorer():
-    valid_ids = set(snapshot.catalog().keys())
+    valid_ids = set(app.catalog())
     qmap = dev_queries()
 
     async def score(state: TaskState, target: Target) -> Score:
@@ -186,7 +186,7 @@ def lerobot_agent_dev(ids=None):
             "model": os.getenv("LLM_MODEL") or agent.MODEL,
             "base_url": os.getenv("LLM_BASE_URL") or service.DEFAULT_BASE_URL,
             "reasoning_effort": os.getenv("LLM_REASONING_EFFORT", agent.EFFORT),
-            "snapshot_sha256": snapshot.SHA256,
+            "snapshot_sha256": database.SHA256,
         },
     )
 
@@ -199,7 +199,7 @@ def main():
     args = parser.parse_args()
 
     app.ensure_db()
-    snapshot.schema_info()
+    database.schema_info()
     args.log_dir.mkdir(parents=True, exist_ok=True)
     model = os.getenv("LLM_MODEL") or agent.MODEL
     base_url = os.getenv("LLM_BASE_URL") or service.DEFAULT_BASE_URL

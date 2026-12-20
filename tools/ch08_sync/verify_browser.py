@@ -25,7 +25,7 @@ def check(ok, message):
 
 
 def copy_inputs(dest):
-    for folder in ("tools/ch08-backups", "courseware/ch08", "courseware/shared"):
+    for folder in ("courseware/ch08", "courseware/shared"):
         shutil.copytree(
             ROOT / folder, dest / folder, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
         )
@@ -33,6 +33,8 @@ def copy_inputs(dest):
         "tools/ch08_sync/*.py",
         "tools/ch08-edit.py",
         "tools/serve-courseware.py",
+        "tools/course_install_demo.py",
+        "tools/script_comments.py",
         "courseware/tools/rebuild-lesson.py",
         "docs/outline/ch08-0[1-4]-narrative.md",
     ):
@@ -111,16 +113,16 @@ def saved(node, text):
 
 
 def check_order(speaker, materials, shots, revision, shown):
-    expect(speaker.locator('p.narration[data-source-ref^="8.2-3/"]').first).to_have_attribute(
+    expect(speaker.locator('p.narration[data-source-ref^="8.2-4/"]').first).to_have_attribute(
         "contenteditable", "plaintext-only"
     )
     check(speaker.evaluate("window.ch08Edit.revision") == revision, "段落映射与整章版本不符")
     for page in (speaker, materials):
-        for name in ("lesson.js", "storyboard-8-1.js", "storyboard-8-2.js"):
+        for name in ("lesson.js", "storyboard-8-1.js", "storyboard-8-2.js", "storyboard-8-3.js"):
             expect(page.locator(f'script[src^="{name}"]')).to_have_attribute(
                 "src", f"{name}?rev={revision}"
             )
-    segments = speaker.locator('article [id="8.2-3"] .segment')
+    segments = speaker.locator('article [id="8.2-4"] .segment')
     expect(segments).to_have_count(len(shots))
     expect(materials.locator(".shot")).to_have_count(len(shots))
     for i, shot in enumerate(shots):
@@ -132,7 +134,7 @@ def check_order(speaker, materials, shots, revision, shown):
         expect(card.locator(".instruction:last-child p")).to_have_text(voices)
         ids = segment.locator(".narration").evaluate_all("nodes => nodes.map(n => n.dataset.sourceRef)")
         check(
-            ids == [f"8.2-3/{shot['id']}/{p['id']}" for p in shot["paragraphs"]],
+            ids == [f"8.2-4/{shot['id']}/{p['id']}" for p in shot["paragraphs"]],
             "调序后段落标识错位",
         )
 
@@ -145,8 +147,8 @@ def exercise(dest, url, ctx):
     refs = {ref: item for doc in expected.values() for ref, item in fields(doc)}
     rows = {s["id"]: s for doc in expected.values() for g in doc["groups"] for s in g["stories"]}
     page_data = rows["8.2-2"]["slide"]
-    shots = rows["8.2-3"]["shots"]
-    first_ref, second_ref = (f"8.2-3/{s['id']}/{s['paragraphs'][0]['id']}" for s in shots[:2])
+    shots = rows["8.2-4"]["shots"]
+    first_ref, second_ref = (f"8.2-4/{s['id']}/{s['paragraphs'][0]['id']}" for s in shots[:2])
     step = page_data["steps"][0]
     speech_ref = f"8.2-2/{step['id']}/{step['paragraphs'][0]['id']}"
     outlines = {p: p.read_bytes() for p in (dest / "docs/outline").glob("*.md")}
@@ -248,7 +250,7 @@ def exercise(dest, url, ctx):
 
     a, b = ctx.new_page(), ctx.new_page()
     for page in (a, b):
-        page.goto(base + "speaker.html#8.2-3")
+        page.goto(base + "speaker.html#8.2-4")
         verify_speaker(page)
 
     # 网页先保存，过期命令必须返回当前值和版本。
@@ -394,7 +396,7 @@ def exercise(dest, url, ctx):
         verify_speaker(page)
     a.goto(base + "materials.html?story=8.1-2")
     expect(a.locator("main details:last-child p").first).to_have_text(web_text)
-    a.goto(base + "materials.html?story=8.2-3")
+    a.goto(base + "materials.html?story=8.2-4")
     for i, value in enumerate((first, second + "比较帧率。"), 1):
         expect(a.locator(f"#shot-{i} .instruction:last-child p").first).to_have_text(value)
     slides = [s["slide"] for s in rows.values() if "slide" in s]
@@ -458,12 +460,12 @@ def exercise(dest, url, ctx):
             "Object.fromEntries(Object.values(window.ch08Edit.map).map(([ref, token]) => [ref, token]))"
         )
 
-    b.goto(base + "speaker.html#8.2-3")
+    b.goto(base + "speaker.html#8.2-4")
     verify_speaker(b)
     before = versions()
     revision = b.evaluate("window.ch08Edit.revision")
-    batch = cli(dest, "read-shots", "8.2-3")
-    check(batch["story"] == "8.2-3" and batch["shots"] == shots, "读出的镜头与节源不符")
+    batch = cli(dest, "read-shots", "8.2-4")
+    check(batch["story"] == "8.2-4" and batch["shots"] == shots, "读出的镜头与节源不符")
     check_order(b, a, shots, revision, shown)
     board = base + "storyboard-8-2.js?rev=" + revision
     old_board = (ch / "storyboard-8-2.js").read_bytes()
@@ -499,7 +501,7 @@ def exercise(dest, url, ctx):
     verify()
     b.reload()
     a.reload()
-    current = cli(dest, "read-shots", "8.2-3")
+    current = cli(dest, "read-shots", "8.2-4")
     check(current["rev"] != batch["rev"] and current["shots"] == shots, "调序后版本或内容不符")
     verify_speaker(b)
     after = versions()
