@@ -61,7 +61,7 @@ window.ch08Storyboard["8.3"] = [
   {
     "id": "8.3-5",
     "segment": "第一段 · 定交付条件",
-    "theme": "给 Codex 的第一个开发任务",
+    "theme": "第一版先做什么，怎么验收？",
     "screenType": "ppt",
     "sources": [
       {
@@ -70,9 +70,9 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p11c"
       }
     ],
-    "points": "先让 Codex 交付一个能单独测试的只读工具。程序必须拦住越界操作，拦下之后还可以选择是否让模型重试。",
-    "supplement": "课堂任务示例，按交付顺序读已准备的 M1。",
-    "status": "7 步",
+    "points": "先单独测试只读工具，确认越界操作会被拦住。接上模型后，用全库统计和通道明细核对答案。",
+    "supplement": "按开发顺序检查已准备好的 M1，先单独验证只读工具。",
+    "status": "6 步",
     "pptId": "p11c"
   },
   {
