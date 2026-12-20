@@ -109,6 +109,32 @@
 
 <a id="offline"></a>
 
+### 8.3-21（P4 第 4 步）· 工具离线交互单测
+
+在 VS Code 集成终端切进 `courseware/ch08/product/` 启动交互式 Python，预加载数据库与 M1 工具（无需额外脚手架脚本）：
+
+```sh
+cd courseware/ch08/product
+uv run --locked python -i -c "from app import ensure_db; ensure_db(); from tools_m1 import query, run_tool"
+```
+
+讲到 P4 第 4 步「接入模型前先单测」时，在终端依次执行（或用 VS Code `Shift+Enter` 逐条发送）四条交互用例，对照已知查询、`run_tool` 正常调用、缺参提示与越权拦截：
+
+```python
+# 1. 已知结果对数（预期 rows: [[350]]）
+query("SELECT count(*) FROM datasets")
+
+# 2. run_tool 成功案例（返回 SQL 与结果对象）
+run_tool({"function": {"arguments": '{"sql": "SELECT count(*) FROM datasets"}'}}, lambda: False)
+
+# 3. 故意漏传参数（提示参数应为仅含 sql 字符串的 JSON 对象）
+run_tool({"function": {"arguments": "{}"}}, lambda: False)
+
+# 4. 越权写操作拦截，再查行数确认数据库未改（预期抛出 Stop: 查询超出只读权限，行数仍为 [[350]]）
+query("DELETE FROM datasets")
+query("SELECT count(*) FROM datasets")["rows"]
+```
+
 ### 第 09–12 镜的离线核对
 
 从仓库根目录运行。第一段只读第 7 课快照，首次使用可能解压数据库。一次备好结果，录制时第 09 镜看错误处理，第 10 镜只揭开两行范围，无需打开数据库客户端。

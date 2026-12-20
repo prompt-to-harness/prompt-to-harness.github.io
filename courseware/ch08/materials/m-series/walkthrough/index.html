@@ -27,7 +27,23 @@
   <dialog aria-labelledby="command-title">
     <form method="dialog"><button>关闭</button></form>
     <h2 id="command-title">在仓库根目录运行</h2>
-    <p>需要课程代码和 uv。两项检查都使用本地快照，首次使用会解压数据库。没有模型调用。</p>
+    <p>需要课程代码和 uv。三项检查都使用本地快照，首次使用会解压数据库。没有模型调用。</p>
+    <details id="unit">
+      <summary>工具离线交互单测 · 8.3-21</summary>
+      <button type="button" data-copy>复制单测命令</button>
+      <pre>cd courseware/ch08/product
+uv run --locked python -i -c "from app import ensure_db; ensure_db(); from tools_m1 import query, run_tool"
+
+# 1. 已知结果对数
+query("SELECT count(*) FROM datasets")
+# 2. run_tool 成功案例
+run_tool({"function": {"arguments": '{"sql": "SELECT count(*) FROM datasets"}'}}, lambda: False)
+# 3. 故意漏传参数
+run_tool({"function": {"arguments": "{}"}}, lambda: False)
+# 4. 越权写操作拦截，再查行数确认数据库未改
+query("DELETE FROM datasets")
+query("SELECT count(*) FROM datasets")["rows"]</pre>
+    </details>
     <details id="checks">
       <summary>工具授权与返回范围 · 8.3-9、8.3-10</summary>
       <button type="button" data-copy>复制核对命令</button>
