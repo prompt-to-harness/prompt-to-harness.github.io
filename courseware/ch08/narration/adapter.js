@@ -1,4 +1,4 @@
-// 8.2 按稳定段落标识写回节源。其余小节仍使用页面或分镜坐标。
+// 各节按稳定段落标识和版本保存。页面坐标只用于核对本次加载的口播。
 (() => {
   const {section, scenes, sections, pptCodes} = window.lesson;
   const ppt = {section, pages: scenes, codes: pptCodes};
@@ -6,6 +6,7 @@
   function group(scene) {
     const segments = scene.cues.map(({id, place, action, paragraphs, source, prompt, url, frame}, step) => ({
       id,
+      aliases: frame.legacyCue ? [...new Set([frame.legacyCue, frame.legacyCue.replace(/-step-1$/, '')])] : [],
       blocks: [
         {type: 'location', text: place, ppt: {id: scene.id, step}},
         {type: 'operation', text: action},
@@ -151,28 +152,36 @@
       return wrap;
     },
     async enableEditing(article) {
-      // 在开放编辑前核对整节。旧页面或加载到不同版本的资源时，不回退到坐标写入。
-      const {instance, map} = window.ch08Edit || {};
-      const pptIds = new Set(scenes.filter(s => s.segment.startsWith('8.2 ')).map(s => s.id));
-      const paragraphs = [...article.querySelectorAll('p.narration')].filter(({dataset}) =>
-        pptIds.has(dataset.scene) || dataset.scene?.startsWith('8.2-'));
-      const matched = new Set();
-      const valid = instance && map && paragraphs.length > 0 && paragraphs.length === Object.keys(map).length
-        && paragraphs.every(p => {
-          const {scene, step, part} = p.dataset;
-          const [ref, version, text] = map[[scene, step, part].join('/')] || [];
-          if (!ref?.startsWith('8.2-') || !version || text !== p.textContent || matched.has(ref)) return false;
-          matched.add(ref);
-          Object.assign(p.dataset, {sourceRef: ref, version});
-          return true;
-        });
-      if (!valid) {
-        for (const p of paragraphs) p.dataset.frozen = 'true';
-        if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const {instance, map, revision} = window.ch08Edit || {};
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+        // 有分镜表时以表中的对应关系为准，只有 PPT 的小节按节号和页 ID 标识分镜。
+        const stories = new Map(scenes.map(s => [s.id, `${s.segment.split(' ')[0]}-${s.id}`]));
+        for (const rows of Object.values(window.ch08Storyboard || {})) {
+          for (const row of rows) stories.set(row.pptId || row.id, row.id);
+        }
+        const paragraphs = Array.from(article.querySelectorAll('p.narration'));
+        const matched = new Map();
+        const valid = instance && revision && map && paragraphs.length > 0
+          && paragraphs.length === Object.keys(map).length && paragraphs.every(p => {
+            const {scene, step, part} = p.dataset;
+            const binding = map[[scene, step, part].join('/')];
+            if (!Array.isArray(binding)) return false;
+            const [ref, version, text] = binding;
+            if (typeof ref !== 'string' || ref.split('/')[0] !== stories.get(scene) || matched.has(ref)
+                || typeof version !== 'string' || !version || text !== p.textContent) return false;
+            matched.set(ref, {p, version});
+            return true;
+          });
+        if (!valid) {
           const warning = document.createElement('p');
           warning.className = 'warning';
-          warning.textContent = '未能核对 8.2 的段落版本，本节只读。请检查本机服务并刷新。';
+          warning.textContent = '未能核对段落版本，逐字稿只读。请检查本机服务并刷新。';
           document.querySelector('aside h1').after(warning);
+          return;
+        }
+        // 通过整页核对才允许保存，不向旧版服务提交没有标识的段落。
+        for (const [sourceRef, {p, version}] of matched) {
+          Object.assign(p.dataset, {sourceRef, version});
         }
       }
       const editor = await import('../../shared/script-editor.js');

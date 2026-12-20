@@ -12,9 +12,11 @@ courseware/ and starters/ are served to other machines, read-only: the repositor
 holds private and unpublished material, and editing / ping answer loopback clients only.
 """
 import argparse
+import hashlib
 import importlib.util
 import ipaddress
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -24,10 +26,13 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
+from ch08_sync import web
+from ch08_sync.store import Store
 from course_install_demo import launch_install_demo
 from script_comments import CommentError, lesson_for, load_comments, mutate_comment, prune_orphan_comments
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]
 COURSEWARE = ROOT / 'courseware'
 REBUILD = COURSEWARE / 'tools' / 'rebuild-lesson.py'
 EDIT_PATH = '/__script/edit'
@@ -66,6 +71,8 @@ def apply_edit(payload):
         return apply_ch07_edit(payload)
     page = (ROOT / payload['page'].lstrip('/')).resolve()
     lesson_dir = page.parent
+    if lesson_dir.is_relative_to(COURSEWARE / 'ch08'):
+        raise EditError('第 8 课已按段落标识和版本保存。请先复制草稿，再刷新逐字稿核对。')
     path = lesson_dir / 'script.json'
     if COURSEWARE not in lesson_dir.parents or not path.exists():
         raise EditError('找不到这一页对应的 script.json')
@@ -206,9 +213,27 @@ def apply_intro_edit(lesson_dir, index, old, new):
     return {'source': str(path.relative_to(ROOT)), 'text': new}
 
 
+def product_urls(story_id):
+    """从同一版本读取分镜和入口，不执行 JS，也不接受浏览器传来的 URL。"""
+    def read_data(filename, assignment):
+        text = (version / filename).read_text(encoding='utf-8')
+        return json.JSONDecoder().raw_decode(text.partition(assignment)[2].lstrip())[0]
+
+    with Store().session() as (_, _, version, _):
+        board = read_data('storyboard-8-1.js', 'window.ch08Storyboard["8.1"] =')
+        sources = read_data('lesson-sources.js', 'window.lessonSources =')
+    story = next(row for row in board if row['id'] == story_id and row['screenType'] == 'web')
+    urls = [sources[ref['id']]['url'] for ref in story['sources'] if sources[ref['id']].get('localOnly')]
+    if len(urls) != 2 or len(set(urls)) != 2 or not all(
+        re.fullmatch(r'http://127\.0\.0\.1:[1-9]\d{0,4}/', url) and urlsplit(url).port for url in urls
+    ):
+        raise ValueError('需要两个独立的本机产品首页')
+    return urls
+
+
 class Handler(SimpleHTTPRequestHandler):
     def guess_type(self, path):
-        if Path(path).suffix.lower() == '.md':
+        if Path(path).suffix.lower() == '.md' or Path(path).parent == COURSEWARE / 'ch08/terminal-output':
             return 'text/plain; charset=utf-8'
         return super().guess_type(path)
 
@@ -240,7 +265,18 @@ class Handler(SimpleHTTPRequestHandler):
             # 只有本机能编辑；别的机器 ping 不通，逐字稿页就保持只读
             if not self.loopback_client():
                 return self.send_error(HTTPStatus.NOT_FOUND)
-            return self.send_json(HTTPStatus.OK, {'ok': True, 'comments': True, 'installDemo': True})
+            return self.send_json(HTTPStatus.OK, {'ok': True, 'comments': True, 'installDemo': True, 'ch08Source': 2, 'workspace': WORKSPACE})
+        if self.path == '/__ch08/product-bridge' and sys.platform == 'darwin' and self.loopback_client():
+            # 文件课件的来源为 null。只允许本地文件嵌入，不向不透明来源开放 POST。
+            page = b'<!doctype html><meta charset="utf-8"><script src="/courseware/ch08/product-launch.js"></script>'
+            self.send_response(HTTPStatus.OK)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Security-Policy', "frame-ancestors file:; default-src 'self'")
+            self.send_header('Content-Length', str(len(page)))
+            self.end_headers()
+            return self.wfile.write(page)
+        if Path(self.translate_path(self.path)).resolve().is_relative_to(ROOT / '.cache/ch08-sync'):
+            return self.send_error(HTTPStatus.NOT_FOUND)
         if urlsplit(self.path).path == COMMENTS_PATH:
             if not self.loopback_client():
                 return self.send_error(HTTPStatus.NOT_FOUND)
@@ -252,6 +288,17 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(HTTPStatus.OK, data)
         if not self.loopback_client() and not self.remote_readable():
             return self.send_error(HTTPStatus.NOT_FOUND)
+        try:
+            result = web.asset(self.path)
+        except (ValueError, KeyError, TypeError, OSError, IndexError) as exc:
+            return self.send_json(HTTPStatus.CONFLICT, {'error': f'第 8 课版本不一致，{exc}'})
+        if result:
+            mime, data = result
+            self.send_response(HTTPStatus.OK)
+            self.send_header('Content-Type', mime + '; charset=utf-8')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            return self.wfile.write(data)
         super().do_GET()
 
     def do_HEAD(self):
@@ -265,7 +312,52 @@ class Handler(SimpleHTTPRequestHandler):
         origin = urlsplit(self.headers.get('Origin', '')).hostname
         return self.loopback_client() and origin in LOCAL_HOSTS and self.headers.get('Content-Type', '').startswith('application/json')
 
+    def ch08_entry(self, allowed, label):
+        port = self.server.server_port
+        hosts = {f'{host}:{port}' for host in LOCAL_HOSTS}
+        host = self.headers.get('Host')
+        if (not self.loopback_client() or host not in hosts or self.headers.get('Origin') != 'http://' + host or
+                self.headers.get_content_type() != 'application/json'):
+            return self.send_json(HTTPStatus.FORBIDDEN, {'error': '只接受当前本机课件页的请求'})
+        try:
+            size = int(self.headers.get('Content-Length', 0))
+            if not 0 < size <= 128:
+                raise ValueError
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict) or set(data) != {'id'} or data['id'] not in allowed:
+                raise ValueError
+        except (TypeError, ValueError):
+            return self.send_json(HTTPStatus.BAD_REQUEST, {'error': f'无效的 {label}编号'})
+        return data['id']
+
+    def open_products(self):
+        story = self.ch08_entry({'8.1-2'}, '8.1 产品分镜')
+        if not story:
+            return
+        if sys.platform != 'darwin':
+            return self.send_json(HTTPStatus.NOT_IMPLEMENTED, {'error': '本机双开需要 macOS'})
+        try:
+            urls = product_urls(story)
+            subprocess.run(['/usr/bin/open', *urls], capture_output=True, check=True, timeout=5)
+        except (OSError, ValueError, TypeError, KeyError, StopIteration, subprocess.SubprocessError):
+            return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': '未能打开两版产品，请核对本机服务与内容源登记。'})
+        self.send_json(HTTPStatus.OK, {'ok': True})
+
+    def open_terminal(self):
+        from ch08_terminal import ENTRIES, launch
+        entry = self.ch08_entry(ENTRIES, '8.2 终端')
+        if not entry:
+            return
+        error = launch(entry)
+        if error:
+            return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': error})
+        self.send_json(HTTPStatus.OK, {'ok': True})
+
     def do_POST(self):
+        if self.path == '/__ch08/products':
+            return self.open_products()
+        if self.path == '/__ch08/terminal':
+            return self.open_terminal()
         if self.path not in {EDIT_PATH, COMMENTS_PATH, INSTALL_DEMO_PATH}:
             return self.send_error(HTTPStatus.NOT_FOUND)
         if not self.local_request():
@@ -282,6 +374,13 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_json(HTTPStatus.FORBIDDEN, {'error': '只接受同源页面请求'})
                 result = launch_install_demo(payload)
                 return self.send_json(HTTPStatus.OK, result)
+            if self.path == EDIT_PATH and not payload.get('chapter7') and ('version' in payload or 'ref' in payload):
+                host = self.headers.get('Host')
+                if (host not in {f'{h}:{self.server.server_port}' for h in LOCAL_HOSTS}
+                        or self.headers.get('Origin') != 'http://' + host):
+                    return self.send_json(HTTPStatus.FORBIDDEN, {'error': '仅接受当前本机页面的请求'})
+                status, result = Store().edit(payload)
+                return self.send_json(status, result)
             with EDIT_LOCK:
                 result = mutate_comment(payload) if self.path == COMMENTS_PATH else apply_edit(payload)
         except EditConflict as error:
@@ -328,6 +427,9 @@ def main():
     args = parser.parse_args()
     handler = partial(Handler, directory=str(ROOT))
     with ThreadingHTTPServer(('0.0.0.0' if args.lan else '127.0.0.1', args.port), handler) as server:
+        if (COURSEWARE / 'ch08').is_dir():
+            with Store().locked():
+                pass  # 启动时仅恢复未完成的事务，普通浏览不写教学文件。
         port = server.server_port
         print(f'Courseware: http://127.0.0.1:{port}/courseware/', flush=True)
         print('讲述页（speaker.html）支持修改已有口播和评论，分别保存到 script.json 与 comments.json。', flush=True)

@@ -6,26 +6,42 @@
   const title = (size, role) => ({...center(size, role), kind: 'title'});
 
   function task(card, cue, {el, copyButton}) {
-    card.innerHTML = `
-      <div class="cup-task">
-        <div>
-          ${responsive(svg('cup-question', '找一个包含“把杯子放到桌上”这项任务的数据集', [
-            person(14, 57, {kind: 'developer', scale: 1.24}),
-            bubble(151, 14, 531, 172, '', {tail: 'left'}),
-            text(412, 57, '找一个包含这项任务的数据集', center(25)),
-            underline(213, 146, 382, 'ctx'),
-            text(412, 122, '把杯子放到桌上', title(55)),
-          ], {width: 708, height: 220}), svg('cup-small', '找一个包含“把杯子放到桌上”这项任务的数据集', [
-            person(2, 31, {kind: 'developer', scale: .9}),
-            bubble(94, 9, 357, 138, '', {tail: 'left'}),
-            text(269, 49, '找一个包含这项任务的数据集', center(23)),
-            underline(126, 116, 290, 'ctx'),
-            text(269, 96, '把杯子放到桌上', title(41)),
-          ], {width: 462, height: 166}))}
-          <div class="task-actions"></div>
-        </div>
-        <img src="cup-task.svg" alt="机器人把杯子放到桌上">
-      </div>`;
+    const goal = '找出符合条件的数据集';
+    const question = '谁决定下一步？';
+    const label = `把同一个检索目标交给 Workflow 和 Agent。${question}`;
+    const approaches = [['workflow', 'Workflow', 'ink'], ['model', 'Agent', 'agent']];
+    const wide = svg('shared-goal', label, [
+      person(12, 71, {kind: 'developer', scale: 1.17}),
+      bubble(128, 84, 328, 110, '', {tail: 'left'}),
+      text(292, 139, goal, center(28)),
+      ...approaches.map(([kind, name, role], i) => {
+        const y = 62 + i*154;
+        return [
+          arrow(460, 139, 532, y, {via: [505,139,487,y], role, head: 'open'}),
+          drawing(kind, 547, y-54, 102),
+          text(729, y, name, title(34, role)),
+        ];
+      }),
+      '<path class="cs-wire" data-role="ink" d="M816 36 Q834 36 834 53 V113 Q834 139 855 139 Q834 139 834 164 V224 Q834 242 816 242"/>',
+      underline(878, 163, 264),
+      text(1015, 138, question, title(40)),
+    ], {height: 282});
+    const narrow = svg('shared-goal-small', label, [
+      person(12, 7, {kind: 'developer', scale: .84}),
+      bubble(95, 14, 327, 83, '', {tail: 'left'}),
+      text(258, 55, goal, center(27)),
+      ...approaches.map(([kind, name, role], i) => {
+        const x = 112 + 213*i;
+        return [
+          arrow(218, 102, x, 154, {via: [218,136,x,117], role, head: 'open'}),
+          drawing(kind, x-49, 164, 98),
+          text(x, 281, name, title(31, role)),
+        ];
+      }),
+      underline(99, 367, 231),
+      text(218, 344, question, title(36)),
+    ], {width: 436, height: 388});
+    card.innerHTML = responsive(wide, narrow) + '<div class="task-actions"></div>';
     const actions = card.querySelector('.task-actions');
     const story = cue.frame.webStory;
     const pages = demoPages(story);
@@ -118,7 +134,7 @@
     header.append(el('span', '', subject), heading, el('span', '', '运行记录'));
     lanes.append(header);
     lanes.style.setProperty('--runs', scene.cues.length);
-    const symbols = scene.view === 'versions' ? ['workflow', 'model'] : ['cup', 'count'];
+    const symbols = scene.view === 'versions' ? ['workflow', 'model'] : ['inspect', 'count'];
     for (const [index, cue] of visible.entries()) {
       const {frame, source} = cue;
       const data = source.trace || {};
@@ -286,7 +302,7 @@
 
   function autonomy(step) {
     const rule = ['必须再查一次', '检索词由模型自选'];
-    const answer = ['模型不能取消', '“杯子”或“放到桌上”'];
+    const answer = ['模型不能取消', '模型可以换词'];
     const label = rule.join('，') + (step ? '。' + answer.join('，') : '');
     const wide = svg('permission-' + step, label, [
       person(52, 22, {kind: 'developer', scale: 1.38}),
@@ -591,25 +607,24 @@
   // 三项设计平行展开。最后一镜收起例子，把两份验证依据放在设计旁边。
   function threeQuestions(step) {
     const items = [
-      ['lock', 'agent', '运行控制', '检查权限和参数，规定何时停止'],
-      ['program', 'tool', '工具设计', '把查库、读写文件等操作封装成工具'],
-      ['workflow', 'ctx', '上下文工程', '为模型组织用户目标、查询结果和限制'],
+      ['agent', '运行控制', '检查权限和参数，规定何时停止'],
+      ['tool', '工具设计', '把查库、读写文件等操作封装成工具'],
+      ['ctx', '上下文工程', '为模型组织用户目标、查询结果和限制'],
     ];
     const shown = items.slice(0, step + 1);
     const complete = step === items.length;
-    const alt = shown.map(([, , name, example]) => name + '，' + example + '。').join('')
+    const alt = shown.map(([, name, example]) => name + '，' + example + '。').join('')
       + (complete ? '这三项构成 Agent Harness，用运行记录和评测验证设计。' : '');
     const wide = [
       drawing('model', 13, 68, 176),
       label(101, 278, '模型自主决策', 'agent', 29),
-      ...shown.map(([symbol, role, name, example], i) => {
+      ...shown.map(([role, name, example], i) => {
         const y = 175 + (i - (shown.length - 1) / 2) * (complete ? 86 : 114);
         return [
-          arrow(203, 175, 338, y, {role, via: [272, 175, 260, y], head: 'none'}),
-          drawing(symbol, 351, y - 42, 84),
-          label(548, y, name, role, 34),
-          !complete && i === step ? underline(548 - name.length * 17, y + 18, name.length * 34, role) : [],
-          complete ? [] : text(682, y, example, {size: 26}),
+          arrow(203, 175, 365, y, {role, via: [292, 175, 284, y], head: 'none'}),
+          label(495, y, name, role, 36),
+          !complete && i === step ? underline(495 - name.length * 18, y + 20, name.length * 36, role) : [],
+          complete ? [] : text(635, y, example, {size: 27}),
         ];
       }),
       complete ? [
@@ -624,12 +639,11 @@
       ] : [],
     ];
     const narrow = [
-      ...shown.map(([symbol, role, name, example], i) => {
+      ...shown.map(([role, name, example], i) => {
         const y = 64 + 107 * i;
         return [
-          drawing(symbol, 15, y - 42, 76),
-          text(111, y - 23, name, {kind: 'title', size: 29, role}),
-          text(111, y + 18, example, {size: 20}),
+          text(230, y - 23, name, title(29, role)),
+          text(230, y + 18, example, center(22)),
         ];
       }),
       complete ? [
