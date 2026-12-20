@@ -1,4 +1,4 @@
-"""第 8 课的三类编辑。口播、PPT 引导语按字段比较，镜头结构按小节比较。"""
+"""8.2 的三类编辑。口播、PPT 引导语按字段比较，镜头结构按小节比较。"""
 
 import copy
 
@@ -17,12 +17,11 @@ def fields(doc):
     }
 
 
-def read_field(doc, meta, ref, queries):
+def read_field(doc, meta, ref):
     targets = fields(doc)
     ensure(ref in targets, "未找到对应口播或 PPT 引导语")
     obj, key = targets[ref]
-    old = render.voice_text(obj[key], queries) if key == "text" else obj[key]
-    return dict(ref=ref, old=old, version=meta["tokens"][ref])
+    return dict(ref=ref, old=obj[key], version=meta["tokens"][ref])
 
 
 def text_ok(s):
@@ -99,13 +98,9 @@ def change_shots(doc, payload):
 
 def allowed_outputs(doc, changed, structural=False):
     if structural:
-        return {
-            render.BOARDS[doc["section"]],
-            "storyboard-scripts.json",
-            render.OUTLINES[doc["section"]],
-        }
+        return {render.BOARD, "storyboard-scripts.json", "outline-preview.md"}
     if changed in leads(doc):
         return {"lesson.js"}
     if next(s["kind"] == "ppt" for s in render.stories(doc) if s["id"] == changed.split("/")[0]):
         return {"script.json", "lesson.js"}
-    return {render.BOARDS[doc["section"]], "storyboard-scripts.json"}
+    return {render.BOARD, "storyboard-scripts.json"}

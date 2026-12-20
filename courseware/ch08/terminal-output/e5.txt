@@ -1,0 +1,14 @@
+E5 · agent.py 中 E5 和 E6 共用的循环
+
+# E5 和 E6 共用循环。每次从一条用户消息开始。
+history = [user]
+for turn in range(1, max_turns + 1):
+    reply = ask(history)
+    if not reply.get("tool_calls"):
+        reason = "stop"
+        break
+    if turn == max_turns:
+        reason = "max_turns"
+        break
+    history.append(reply)
+    history.extend(execute(reply))

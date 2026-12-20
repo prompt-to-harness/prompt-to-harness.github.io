@@ -37,7 +37,7 @@ git status --short
 | 操作 | 工作目录 | 命令或入口 |
 | --- | --- | --- |
 | 展示课件 | `prompt-to-harness.github.io/` | `python3 tools/serve-courseware.py` |
-| 打开课件 | 浏览器 | <http://127.0.0.1:8881/courseware/> |
+| 打开课件 | 浏览器 | <http://127.0.0.1:8841/courseware/> |
 | 执行课堂任务 | 自己的练习项目根目录 | 在此打开编码工具 |
 | 显示实际环境页 | 同一练习项目根目录 | `python3 -m http.server 4174 --bind 127.0.0.1` |
 | 查看实际环境页 | 浏览器 | <http://localhost:4174/setup-check/> |
@@ -46,7 +46,7 @@ git status --short
 
 课件默认内嵌 `starters/personal-homepage/setup-check/index.html` 的原始离线预览。点击“连接练习副本”才切换到 4174 服务；核对服务与编码工具操作的是同一份文件。修改练习项目不会改变原始预览。
 
-8881 服务以课程仓库为根，无需对外暴露同级项目目录。1.1 的环境页用 Python 服务或直接打开 HTML；1.5 的 React 应用用 Vite 服务。
+8841 服务以课程仓库为根，无需对外暴露同级项目目录。1.1 的环境页用 Python 服务或直接打开 HTML；1.5 的 React 应用用 Vite 服务。
 
 ## 维护边界
 

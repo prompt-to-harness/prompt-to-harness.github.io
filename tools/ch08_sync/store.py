@@ -1,11 +1,11 @@
-"""第 8 课的讲师页与命令行共用写锁、版本校验与恢复日志。"""
+"""8.2 正式节源。讲师页和命令行共用一个锁、输入快照、版本校验与恢复日志。"""
 
 import copy
-import difflib
 import fcntl
 import hashlib
 import os
 import re
+import runpy
 import shutil
 import tempfile
 import threading
@@ -14,14 +14,11 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import edits, fixed_paths, render
-from .render import CH, OUTLINES, ROOT, SECTIONS, SOURCES, ensure, fmt, load, read
+from .render import CH, ROOT, SOURCE, ensure, fmt, load, read
 
-QUERIES = "queries.json"
-INPUTS = (*SOURCES.values(), QUERIES)
-MAPPING = {
-    **{name: str(CH / name) for name in (*INPUTS, *render.ARTIFACTS)},
-    **{name: str(Path("docs/outline") / name) for name in OUTLINES.values()},
-}
+OUTLINE = "outline-preview.md"
+LEGACY_BOARD = "storyboard-8-1.js"
+MAPPING = {**fixed_paths.DEFAULT_MAPPING, LEGACY_BOARD: str(CH / LEGACY_BOARD)}
 STATE = Path(".cache/ch08-sync")
 LOCK = threading.RLock()
 
@@ -30,42 +27,43 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def documents(folder):
-    return {s: load(folder / name) for s, name in SOURCES.items()}
-
-
-def bindings(docs, meta, queries):
+def bindings(doc, meta):
     result = {}
-    for section, doc in docs.items():
-        tokens = meta["sections"][section]["tokens"]
-        for s in render.stories(doc):
-            ppt = s["kind"] == "ppt"
-            scene = s["slide"]["id"] if ppt else s["id"]
-            offset = 0
-            for i, u in enumerate(render.units(s)):
-                for j, p in enumerate(u["paragraphs"]):
-                    ref = "/".join([s["id"], u["id"] if u is not s else "body", p["id"]])
-                    pos = f"{scene}/{i if ppt else 0}/{j + 1 if ppt else offset + j}"
-                    ensure(pos not in result, "段落坐标重复")
-                    result[pos] = [ref, tokens[ref], render.voice_text(p["text"], queries)]
-                offset += len(u["paragraphs"])
+    for s in render.stories(doc):
+        ppt = s["kind"] == "ppt"
+        scene = s["slide"]["id"] if ppt else s["id"]
+        offset = 0
+        for i, u in enumerate(render.units(s)):
+            for j, p in enumerate(u["paragraphs"]):
+                ref = "/".join([s["id"], u["id"] if u is not s else "body", p["id"]])
+                pos = f"{scene}/{i if ppt else 0}/{j + 1 if ppt else offset + j}"
+                ensure(pos not in result, "段落坐标重复")
+                result[pos] = [ref, meta["tokens"][ref], p["text"]]
+            offset += len(u["paragraphs"])
     return dict(instance=meta["instance"], revision=meta["revision"], map=result)
 
 
 def dependency_paths(root):
-    for name in ("index.html", "speaker.html", "materials.html", render.TOOL, "materials/minimal-agent/agent.py"):
+    # 模板的手写部分与生成部分混在一起，另由 MAPPING 逐字节校验。
+    for name in ("queries.json", "index.html", "speaker.html", "materials.html", render.TOOL):
         yield CH / name
-    for pattern in ("courseware/ch08/*.svg",):
+    for pattern in (
+        "courseware/ch08/terminal-output/*.txt",
+        "courseware/ch08/*.svg",
+        "tools/ch08-backups/*.command",
+        "docs/outline/ch08-01-narrative.md",
+    ):
         for p in sorted(root.glob(pattern)):
             yield p.relative_to(root)
 
 
-def fingerprint(root):
+def fingerprint(root, *, section_only=False):
     return digest(
         fmt(
             [
                 (str(p), digest((root / p).read_bytes()), (root / p).stat().st_mode & 0o111)
                 for p in dependency_paths(root)
+                if not section_only or p.parts[0] != "docs"
             ]
         ).encode()
     )
@@ -86,31 +84,15 @@ def frozen(root):
         yield snapshot, start
 
 
-def outputs(docs, root, queries=None):
-    result = (
-        render.project(docs, root) if queries is None else render.project(docs, root, queries=queries)
-    )
-    ensure(result.keys() == set(MAPPING) - set(INPUTS), "第 8 课生成项不全")
+def outputs(doc, root):
+    result = render.project(doc, root)
+    ensure(result.keys() == set(render.ARTIFACTS) | {OUTLINE}, "8.2 生成项不全")
     return result
 
 
 def compare(root, files):
     changed = [key for key, text in files.items() if (root / MAPPING[key]).read_bytes() != text.encode()]
-    ensure(not changed, "第 8 课节源与下列文件不一致，已停止写入，请先核对差异：" + "、".join(changed))
-
-
-def describe(doc):
-    slides = [s["slide"] for s in render.stories(doc) if s["kind"] == "ppt"]
-    sources = doc.get("sources", doc.get("terminals", {}))
-    return dict(
-        stories=len(render.stories(doc)),
-        pages=len(slides),
-        steps=sum(len(p["steps"]) for p in slides),
-        paragraphs=len(render.voice_map(doc)),
-        materials=len(sources),
-        pending=[k for k, v in sources.items() if "url" in v and v["url"] is None],
-        drafts=[s["id"] for s in doc.get("drafts", [])],
-    )
+    ensure(not changed, "8.2 源与下列文件不一致，已停止写入，请先核对差异：" + "、".join(changed))
 
 
 def check(root=ROOT):
@@ -119,52 +101,26 @@ def check(root=ROOT):
     state = root / STATE
     ensure(not (state / fixed_paths.JOURNAL).exists(), "有未完成的保存，请先执行 recover")
     with frozen(root) as (snapshot, stamp):
-        docs = documents(snapshot / CH)
-        result = outputs(docs, snapshot)
+        doc = load(snapshot / CH / SOURCE)
+        result = outputs(doc, snapshot)
         compare(snapshot, result)
         verify_inputs(root, snapshot, stamp)
-        return dict(sections={s: describe(doc) for s, doc in docs.items()}, outputs=len(result))
+        return dict(
+            section="8.2",
+            stories=len(render.stories(doc)),
+            paragraphs=len(render.voice_map(doc)),
+            outputs=len(result),
+        )
 
 
 def verify_inputs(root, snapshot, stamp):
-    ensure(fingerprint(root) == stamp, "生成过程中终端备份或模板发生变化，请重新核对")
-    for key, rel in MAPPING.items():
-        label = "原问" if key == QUERIES else "文件"
-        ensure((root / rel).read_bytes() == (snapshot / rel).read_bytes(), f"{label}被外部改写：{rel}")
+    ensure(fingerprint(root) == stamp, "生成过程中原问、终端备份或模板发生变化，请重新核对")
+    for rel in MAPPING.values():
+        ensure((root / rel).read_bytes() == (snapshot / rel).read_bytes(), f"文件被外部改写：{rel}")
 
 
 def uid():
     return uuid.uuid4().hex
-
-
-def fresh_section(doc):
-    epoch = uid()
-    return dict(revision=uid(), epoch=epoch, tokens={k: epoch + "." + uid() for k in edits.fields(doc)})
-
-
-def section_of(ref):
-    ensure(isinstance(ref, str), "分镜标识须为字符串")
-    section = ref.partition("-")[0]
-    ensure(section in SECTIONS, "未知小节")
-    return section
-
-
-def make_preview(old, files, changed):
-    return dict(
-        changed=changed,
-        requires_narrative=bool(set(OUTLINES.values()).intersection(changed)),
-        diff={
-            k: "".join(
-                difflib.unified_diff(
-                    read(old / k).splitlines(True),
-                    files[k].splitlines(True),
-                    fromfile=MAPPING[k],
-                    tofile=MAPPING[k],
-                )
-            )
-            for k in changed
-        },
-    )
 
 
 class Store:
@@ -210,39 +166,44 @@ class Store:
         return path
 
     def current(self, snapshot, stamp):
-        docs = documents(snapshot / CH)
-        files = {name: (snapshot / rel).read_bytes().decode() for name, rel in MAPPING.items()}
+        doc = load(snapshot / CH / SOURCE)
+        files = {name: read(snapshot / rel) for name, rel in MAPPING.items()}
         old = self.active()
         meta = load(old / "meta.json") if old else {}
-        compatible = (
-            old and set(meta.get("sections", {})) == set(SECTIONS) and meta.get("inputs") == stamp
-        )
-        if compatible and all((old / k).read_bytes() == v.encode() for k, v in files.items()):
+        if (
+            old
+            and meta["inputs"] == stamp
+            and all((old / k).read_bytes() == v.encode() for k, v in files.items())
+        ):
             ensure(meta["revision"] == old.name, "本机版本索引异常")
-            return docs, meta, old
-        # 首次使用、升级、切换分支或外部修改。只接纳可完整重建的工作区。
-        compare(snapshot, outputs(docs, snapshot))
+            return doc, meta, old
+        # 初次使用、git 切换、未迁移章节更新。只有完整重建一致才可接纳。
+        compare(snapshot, outputs(doc, snapshot))
         verify_inputs(self.root, snapshot, stamp)
-        shared = compatible and (old / QUERIES).read_bytes() == files[QUERIES].encode()
-        sections = {}
-        for s, doc in docs.items():
-            name = SOURCES[s]
-            if shared and (old / name).read_bytes() == files[name].encode():
-                sections[s] = meta["sections"][s]
-            else:
-                sections[s] = fresh_section(doc)
-        meta = dict(
-            instance=meta.get("instance", uid()), revision=uid(), inputs=stamp, sections=sections
+        section_stamp = fingerprint(snapshot, section_only=True)
+        fresh = (
+            not old
+            or meta.get("section_inputs") != section_stamp
+            or (old / SOURCE).read_bytes() != files[SOURCE].encode()
         )
+        if fresh:
+            epoch = uid()
+            meta = dict(
+                instance=meta.get("instance", uid()),
+                epoch=epoch,
+                inputs=stamp,
+                tokens={k: epoch + "." + uid() for k in edits.fields(doc)},
+            )
+        meta.update(revision=uid(), inputs=stamp, section_inputs=section_stamp)
         active = self.stage(files, meta)
         self.switch(active)
-        return docs, meta, active
+        return doc, meta, active
 
     @contextmanager
     def session(self):
         with self.locked(), frozen(self.root) as (snapshot, stamp):
-            docs, meta, old = self.current(snapshot, stamp)
-            yield docs, meta, old, snapshot
+            doc, meta, old = self.current(snapshot, stamp)
+            yield doc, meta, old, snapshot
 
     def publish(self, old, meta, files, snapshot):
         new = self.stage(files, meta)
@@ -262,141 +223,173 @@ class Store:
                 shutil.rmtree(path, ignore_errors=True)
 
     def read(self, ref, shots=False):
-        section = section_of(ref)
-        with self.session() as (docs, meta, old, _):
-            state = meta["sections"][section]
-            if shots:
-                return edits.read_shots(docs[section], state, ref)
-            return edits.read_field(docs[section], state, ref, load(old / QUERIES))
+        with self.session() as (doc, meta, _, __):
+            return edits.read_shots(doc, meta, ref) if shots else edits.read_field(doc, meta, ref)
 
-    def read_section(self, section="8.2"):
-        ensure(section in SECTIONS, "未知小节")
-        with self.session() as (docs, meta, _, __):
-            return dict(rev=meta["sections"][section]["revision"], section=docs[section])
-
-    def read_queries(self):
-        with self.session() as (_, meta, old, __):
-            return dict(rev=meta["revision"], queries=load(old / QUERIES))
-
-    def edit_queries(self, payload, *, preview_only=False):
-        ensure(isinstance(payload, dict) and set(payload) == {"rev", "queries"}, "原问提交格式错误")
-        with self.session() as (docs, meta, old, snapshot):
-            if payload["rev"] != meta["revision"]:
-                return 409, dict(error="全课已有其他修改，请重新核对原问及引用")
-            queries = payload["queries"]
-            ensure(isinstance(queries, dict), "原问提交格式错误")
-            previous = load(old / QUERIES)
-            if queries == previous:
-                queries = previous
-            result = outputs(docs, snapshot, queries)
-            changed = [k for k, v in result.items() if (old / k).read_bytes() != v.encode()]
-            ensure(
-                set(changed)
-                <= {"lesson.js", "script.json", "storyboard-scripts.json", *render.BOARDS.values()},
-                "原问变更涉及额外文件，请检查素材",
-            )
-            if queries != previous:
-                result[QUERIES] = fmt(queries) + "\n"
-                changed.append(QUERIES)
-            if preview_only:
-                return 200, make_preview(old, result, changed)
-            if changed:
-                meta.update(revision=uid(), sections={s: fresh_section(doc) for s, doc in docs.items()})
-                self.publish(
-                    old,
-                    meta,
-                    {**{name: (old / name).read_bytes().decode() for name in INPUTS}, **result},
-                    snapshot,
-                )
-            return 200, dict(revision=meta["revision"], changed=changed)
+    def read_section(self):
+        with self.session() as (doc, meta, _, __):
+            return dict(rev=meta["revision"], section=doc)
 
     def edit(
         self, payload, *, cli=False, shots=False, section=False, preview=False, update_narrative=False
     ):
         if shots or section:
             ensure(cli and isinstance(payload, dict), "只有命令行可以调整镜头结构")
-            if section:
-                ensure(
-                    set(payload) == {"rev", "section"} and isinstance(payload["section"], dict),
-                    "节源提交格式错误",
-                )
-                key = payload["section"].get("section")
-                ensure(key in SECTIONS, "未知小节")
-                ref = None
-            else:
-                ref = payload.get("story")
-                key = section_of(ref)
         else:
             edits.validate_field(payload, cli)
-            ref = payload["ref"]
-            key = section_of(ref)
-        with self.session() as (docs, meta, old, snapshot):
-            doc = docs[key]
-            state = meta["sections"][key]
+        with self.session() as (doc, meta, old, snapshot):
+            rev = uid()
             if shots or section:
-                if payload.get("rev") != state["revision"]:
+                if payload.get("rev") != meta["revision"]:
                     return 409, dict(error="小节已有其他修改，请重新读取分镜后核对")
                 if section:
+                    ensure(
+                        set(payload) == {"rev", "section"} and isinstance(payload["section"], dict),
+                        "节源提交格式错误",
+                    )
                     candidate = payload["section"]
                     ensure(
                         candidate.keys() == doc.keys()
                         and candidate["playerSection"] == doc["playerSection"],
                         "仅接受同一小节的完整节源",
                     )
+                    ref = None
                 else:
                     candidate = edits.change_shots(doc, payload)
+                    ref = payload["story"]
             else:
-                if payload["version"].partition(".")[0] != state["epoch"]:
+                ref = payload["ref"]
+                if payload["version"].partition(".")[0] != meta["epoch"]:
                     return 412, dict(error="分镜结构、节源或依赖已变化，请先复制草稿，再刷新页面核对")
-                queries = load(old / QUERIES)
-                field = edits.read_field(doc, state, ref, queries)
+                field = edits.read_field(doc, meta, ref)
                 if payload["old"] != field["old"] or payload["version"] != field["version"]:
                     return 409, dict(
                         current=field["old"], version=field["version"], error="这段内容已有新版本"
                     )
                 candidate = copy.deepcopy(doc)
-                obj, name = edits.fields(candidate)[ref]
-                obj[name] = (
-                    render.voice_source(payload["new"], queries) if name == "text" else payload["new"]
-                )
+                obj, key = edits.fields(candidate)[ref]
+                obj[key] = payload["new"]
             changed = []
             if candidate != doc:
-                result = outputs({**docs, key: candidate}, snapshot)
+                result = outputs(candidate, snapshot)
                 changed = [k for k, v in result.items() if (old / k).read_bytes() != v.encode()]
                 if not section:
+                    expected = edits.allowed_outputs(doc, ref, shots)
                     ensure(
-                        set(changed) == edits.allowed_outputs(doc, ref, shots),
+                        set(changed) == expected,
                         "意外的变更范围，请核对生成器与现有稿件：" + str(changed),
                     )
-                affected = set(OUTLINES.values()).intersection(changed)
-                ensure(affected <= {OUTLINES[key]}, "不得修改其他小节的分节稿")
-                if section:
-                    result[SOURCES[key]] = fmt(candidate) + "\n"
-                    changed.append(SOURCES[key])
                 if preview:
-                    return 200, make_preview(old, result, changed)
+                    import difflib
+
+                    return 200, dict(
+                        changed=changed,
+                        requires_narrative=OUTLINE in changed,
+                        diff={
+                            k: "".join(
+                                difflib.unified_diff(
+                                    read(old / k).splitlines(True),
+                                    result[k].splitlines(True),
+                                    fromfile=MAPPING[k],
+                                    tofile=MAPPING[k],
+                                )
+                            )
+                            for k in changed
+                        },
+                    )
                 ensure(
-                    not affected or ((shots or section) and update_narrative),
+                    OUTLINE not in changed or ((shots or section) and update_narrative),
                     "本次会更新分节稿，须获得相应授权后使用 --update-narrative",
                 )
-                meta["revision"] = uid()
+                meta["revision"] = rev
                 if shots or section:
-                    state = meta["sections"][key] = fresh_section(candidate)
+                    meta["epoch"] = uid()
+                    meta["tokens"] = {k: meta["epoch"] + "." + rev for k in edits.fields(candidate)}
                 else:
-                    state["revision"] = uid()
-                    state["tokens"][ref] = state["epoch"] + "." + uid()
-                files = {
-                    **{name: (old / name).read_bytes().decode() for name in INPUTS},
-                    **result,
-                    SOURCES[key]: fmt(candidate) + "\n",
-                }
+                    meta["tokens"][ref] = meta["epoch"] + "." + rev
+                files = {**result, SOURCE: fmt(candidate) + "\n", LEGACY_BOARD: read(old / LEGACY_BOARD)}
                 self.publish(old, meta, files, snapshot)
-            elif preview:
-                return 200, make_preview(old, {}, [])
             return 200, dict(
-                source=str(CH / SOURCES[key]),
+                source=str(CH / SOURCE),
                 text=payload.get("new"),
-                version=state["tokens"].get(ref),
+                version=meta["tokens"].get(ref),
                 revision=meta["revision"],
                 changed=changed,
             )
+
+    def edit_legacy(self, payload):
+        """同章旧小节仍按原坐标修改。只在临时副本调用原生成器，避免绕锁和半写入。"""
+        with self.session() as (doc, meta, old, snapshot):
+            ch = snapshot / CH
+            scene = payload["scene"]
+            ensure(
+                isinstance(scene, str)
+                and not scene.startswith("8.2-")
+                and scene not in {s["slide"]["id"] for s in render.stories(doc) if s["kind"] == "ppt"},
+                "8.2 已切换为按段落版本保存，请重新打开逐字稿",
+            )
+            new = " ".join(payload["new"].split())
+            ensure(new and payload.get("intro") is None, "请核对稿件与口播")
+            part = payload["part"]
+            files = {k: read(old / k) for k in MAPPING}
+            page = load(ch / "script.json")
+            if scene in page:
+                step = payload["step"]
+                ensure(0 <= step < len(page[scene]), "步骤不存在")
+                parts = page[scene][step].split("\n\n")
+                ensure(
+                    0 <= part < len(parts) and parts[part] == payload["old"], "原文已变化，请刷新后核对"
+                )
+                parts[part] = new
+                page[scene][step] = "\n\n".join(parts)
+                name = "script.json"
+                files[name] = fmt(page) + "\n"
+                lesson = render.split_js(files["lesson.js"], "window.lesson = ")[1]
+                next(s for s in lesson["scenes"] if s["id"] == scene)["script"] = page[scene]
+                files["lesson.js"] = "window.lesson = " + fmt(lesson) + ";\n"
+            else:
+                name = "storyboard-scripts.json"
+                voices = load(ch / name)
+                ensure(scene.startswith("8.1-") and scene in voices, "分镜不存在")
+                parts = voices[scene].setdefault("paragraphs", [])
+                if not parts and part == 0:
+                    parts.append(new)
+                else:
+                    ensure(
+                        0 <= part < len(parts) and parts[part] == payload["old"],
+                        "原文已变化，请刷新后核对",
+                    )
+                    parts[part] = new
+                files[name] = fmt(voices) + "\n"
+                legacy = runpy.run_path(str(ch / render.TOOL))
+                files[LEGACY_BOARD] = legacy["build_output"]("8.1", voices)[0]
+            meta["revision"] = uid()
+            self.publish(old, meta, files, snapshot)
+            return dict(source=str(CH / name), text=new)
+
+
+def rebuild_other_lessons(merged_text):
+    """旧工具只能合并 8.2 以外的口播、以及核实过的共享原问。"""
+    store = Store()
+    with store.locked(), frozen(store.root) as (snapshot, stamp):
+        ch = snapshot / CH
+        path = ch / "lesson.js"
+        before = path.read_bytes()
+        result = merged_text(ch).encode()
+        if before != result:
+            old = render.split_js(before.decode(), "window.lesson = ")[1]
+            new = render.split_js(result.decode(), "window.lesson = ")[1]
+
+            def section(obj):
+                return [s for s in obj["scenes"] if s["segment"].startswith("8.2 ")]
+
+            ensure(
+                section(old) == section(new),
+                "8.2 口播不能再由 script.json 写回，请用 tools/ch08-edit.py",
+            )
+            path.write_bytes(result)
+        compare(snapshot, outputs(load(ch / SOURCE), snapshot))
+        if before != result:
+            path.write_bytes(before)
+            verify_inputs(store.root, snapshot, stamp)
+            fixed_paths._put(store.root / CH / "lesson.js", before, result)

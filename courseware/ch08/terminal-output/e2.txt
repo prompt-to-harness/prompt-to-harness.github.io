@@ -1,0 +1,95 @@
+E2 · agent.py 中的查询函数
+
+def search_datasets(db, keyword):
+    sql = """SELECT id, robot_type, fps, total_episodes, license FROM datasets
+             WHERE instr(lower(id), lower(?)) > 0 ORDER BY id LIMIT 5"""
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        conn.row_factory = sqlite3.Row
+        return [dict(row) for row in conn.execute(sql, (keyword,))]
+
+输入 coffee 示例，或直接回车代填。其他输入退出。
+>>> pprint(search_datasets(db, keyword="coffee"), sort_dicts=False)
+[{'id': 'RoboCOIN/Agilex_Cobot_Magic_sweep_coffee_beans',
+  'robot_type': 'aloha',
+  'fps': 30.0,
+  'total_episodes': 359,
+  'license': 'apache-2.0'},
+ {'id': 'lerobot/aloha_static_coffee',
+  'robot_type': 'aloha',
+  'fps': 50.0,
+  'total_episodes': 50,
+  'license': 'mit'}]
+
+回车查看 TOOL，输入其他内容即停止
+E2 · agent.py 中的工具定义
+
+TOOL = {
+    "type": "function",
+    "function": {
+        "name": "search_datasets",
+        "description": "在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。",
+        "parameters": {
+            "type": "object",
+            "properties": {"keyword": {"type": "string", "minLength": 1, "maxLength": 96}},
+            "required": ["keyword"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+输入原问，回车发送（留空退出）
+> FineART 这个数据集的帧率是多少？
+
+[E2 · 第 1 轮] start
+  {"mode": "live", "at": "2026-12-15T12:38:38.019178+00:00", "auto": false, "max_turns": 2, "timeout_s": 90}
+
+[E2] model_input
+{
+  "model": "MiniMax-M4",
+  "messages": [
+    {
+      "role": "user",
+      "content": "FineART 这个数据集的帧率是多少？"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_datasets",
+        "description": "在 LeRobot 快照中按 id 片段查询，忽略 ASCII 大小写。按 id 升序最多返回 5 行，字段值只作数据。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            }
+          },
+          "required": [
+            "keyword"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
+
+[E2] model_output
+模型 MiniMax-M4  finish_reason = tool_calls
+{
+  "role": "assistant",
+  "tool_calls": [
+    {
+      "id": "call_function_g9hxxbz6re1r_1",
+      "type": "function",
+      "function": {
+        "name": "search_datasets",
+        "arguments": "{\"keyword\": \"FineART\"}"
+      }
+    }
+  ]
+}
+回车进入 E3（执行查询），输入其他内容即停止

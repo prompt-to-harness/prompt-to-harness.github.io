@@ -77,7 +77,6 @@ with sync_playwright() as pw:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'tools').mkdir(); (root / 'courseware/tools').mkdir(parents=True)
-        shutil.copytree(ROOT / 'tools/ch08_sync', root / 'tools/ch08_sync', ignore=shutil.ignore_patterns('__pycache__'))
         for name in ('serve-courseware.py', 'script_comments.py', 'course_install_demo.py',
                      'build-ch07-narration.py', 'ch07_presentation.py', 'course_material_links.py'):
             shutil.copy(ROOT / 'tools' / name, root / 'tools' / name)

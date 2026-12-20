@@ -7,24 +7,13 @@ import time
 import urllib.error
 import urllib.request
 
-DEFAULT_MODEL = 'MiniMax-M4'
-
-
-def default_effort(model):
- default = ''
- if model.lower() == DEFAULT_MODEL.lower(): default = 'high'
- elif model.lower().startswith('minimax-m3'): default = 'medium'
- return os.getenv('LLM_REASONING_EFFORT', default).strip()
-
-
 class Halt(Exception): pass
 class RateLimited(Halt): pass
 
 class Model:
  parallel_safe = True
- def __init__(self, call_limit=None, total_seconds=None, settings=None, effort=None):
+ def __init__(self, call_limit=None, total_seconds=None, settings=None):
   self.settings = settings
-  self.effort = effort
   self.limit = int(call_limit if call_limit is not None else os.getenv('LLM_CALL_LIMIT','48'))
   self.deadline = time.monotonic()+float(total_seconds if total_seconds is not None else os.getenv('REQUEST_TIMEOUT_SECONDS','300'))
   self.calls = 0
@@ -49,7 +38,7 @@ class Model:
   start = time.monotonic()
   try:
    body={'model':model,'messages':messages,'temperature':0.1}
-   effort=default_effort(model) if self.effort is None else self.effort
+   effort=os.getenv('LLM_REASONING_EFFORT') or ('medium' if model.lower().startswith('minimax-m3') else None)
    if effort: body['reasoning_effort']=effort
    record['request_parameters']={k:v for k,v in body.items() if k!='messages'}
    request = urllib.request.Request(base.rstrip('/')+'/chat/completions', data=json.dumps(body).encode(), headers={'Content-Type':'application/json'})

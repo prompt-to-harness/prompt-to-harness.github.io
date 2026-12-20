@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """按每节的 script.json 重建 lesson.js。
 
-第 8 课由 tools/ch08-edit.py 管理，此入口对该课仅执行只读校验。
-其余课次的口播来源是各节目录下的 script.json（按页面 id 存每页的口播数组）：
+8.2 由 tools/ch08-edit.py 管理，其余口播的来源是各节目录下的 script.json（按页面 id 存每页的口播数组）：
 - 有 tools/build-lesson.py 的节：重跑构建脚本，它自己读 script.json。
 - 手写 lesson.js 的节：合并 script.json 和可选的 queries.json，核对画面引用的原问。
 
@@ -74,10 +73,13 @@ def run(command):
 
 def rebuild(lesson_dir, check=False):
     """返回 True 表示生成物已是最新；check=False 时先更新再返回。"""
-    if lesson_dir.resolve() == COURSEWARE / 'ch08':
+    if lesson_dir == COURSEWARE / 'ch08':
         sys.path.insert(0, str(REPO / 'tools'))
         from ch08_sync import store
-        store.check()
+        if check:
+            store.check()
+            return merged_text(lesson_dir) == (lesson_dir / 'lesson.js').read_text()
+        store.rebuild_other_lessons(merged_text)
         return True
     builder = lesson_dir / 'tools' / 'build-lesson.py'
     if builder.exists():
@@ -99,12 +101,7 @@ def main():
     parser.add_argument('dirs', nargs='*', type=Path)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    dirs = [d.resolve() for d in args.dirs]
-    if not dirs:
-        chapters = {p.parent for p in COURSEWARE.glob('**/script.json') if 'archive' not in p.parts}
-        if (COURSEWARE / 'ch08').is_dir():
-            chapters.add(COURSEWARE / 'ch08')  # 派生的 script.json 遗失时也必须核对。
-        dirs = sorted(chapters)
+    dirs = [d.resolve() for d in args.dirs] or sorted(p.parent for p in COURSEWARE.glob('**/script.json') if 'archive' not in p.parts)
     stale = []
     for lesson_dir in dirs:
         try:

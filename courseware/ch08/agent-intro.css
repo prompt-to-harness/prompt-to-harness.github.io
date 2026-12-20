@@ -33,8 +33,10 @@ body[data-mode="scroll"] .agent-intro .increment { display: none; }
 .agent-intro .intro-icon { display: block; width: 100%; }
 .agent-intro .intro-icon text { font: 60px var(--p-title); fill: var(--agent); }
 
-/* 开场画面只讲共同目标，演示用的原问从题库复制。 */
-.task-actions { display: flex; flex-wrap: wrap; gap: 22px 46px; justify-content: center; margin-top: 20px; }
+/* 开场原话和跳转入口 */
+.cup-task { display: grid; grid-template-columns: 1.61fr 1fr; gap: 20px; align-items: center; }
+.cup-task img { width: 100%; max-width: 440px; }
+.task-actions { display: flex; flex-wrap: wrap; gap: 22px 36px; justify-content: center; padding-left: 90px; }
 .agent-intro .stage-copy, .agent-intro .stage-link, .trace-link, .trace-query {
   background: none; border: 0; border-radius: 0; color: var(--ink); font: 27px/1.4 var(--p-title);
   cursor: pointer; text-decoration: none; position: relative; display: inline-block; padding: 4px 2px;
@@ -107,14 +109,16 @@ body[data-mode="scroll"] .agent-intro .scene-content { container-type: inline-si
   .trace-plot { min-height: 106px; }
   .trace-fields { flex-wrap: wrap; }
   .trace-link .intro-icon { width: 42px; }
-  .task-actions { gap: 24px; }
-  .task-actions .stage-link { font-size: 22px; }
+  .task-actions { padding: 0; gap: 24px; }
+  .task-actions .stage-copy, .task-actions .stage-link { font-size: 22px; }
   .handoff { text-align: center; }
   .handoff .stage-link { position: static; transform: none; margin-top: 20px; }
 }
 @container (max-width: 640px) {
+  .cup-task { grid-template-columns: 1fr; }
+  .cup-task img { max-width: 280px; justify-self: center; }
   .task-actions { gap: 18px; }
-  .task-actions .stage-link { font-size: 19px; }
+  .task-actions .stage-copy, .task-actions .stage-link { font-size: 19px; }
   .trace-lane { grid-template-columns: 44px 1fr auto; gap: 9px; }
   .trace-heading { flex-wrap: wrap; gap: 6px; }
   .trace-heading b, .trace-link { font-size: 19px; }

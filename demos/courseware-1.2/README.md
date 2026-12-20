@@ -2,7 +2,7 @@
 
 [打开 demo](index.html) · [原版课件](../../courseware/ch01/lessons/02-agent/index.html) · [视觉参考](../visual-system/index.html)
 
-可直接打开 `index.html`，或使用仓库服务访问 <http://127.0.0.1:8881/demos/courseware-1.2/>。
+可直接打开 `index.html`，或使用仓库服务访问 <http://127.0.0.1:8841/demos/courseware-1.2/>。
 
 ## 操作
 

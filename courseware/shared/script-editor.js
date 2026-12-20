@@ -1,7 +1,8 @@
 // Shared editor: source coordinates stay on the original paragraph nodes.
-export async function enableScriptEditing(root, {commentsEnabled = true, renderParagraph, sourceInstance} = {}) {
+export async function enableScriptEditing(root, {commentsEnabled = true, renderParagraph} = {}) {
   const commentsModule = new URL('speaker-comments.js', import.meta.url);
-  // 只有 tools/serve-courseware.py 提供写入，预览与离线页面保持只读。
+  // 口播存在本节 script.json。只有 tools/serve-courseware.py（sh tools/edit-courseware.sh 启动）提供
+  // /__script/edit，写回后由 rebuild-lesson.py 重建 lesson.js；其他打开方式保持只读。
   async function enableEditing() {
     if (!['localhost', '127.0.0.1'].includes(location.hostname)) {
       if (location.protocol !== 'file:') enableReader();
@@ -17,9 +18,9 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
       if (['localhost', '127.0.0.1'].includes(location.hostname)) addBanner('当前是只读页面。要改口播，运行 sh tools/edit-courseware.sh，从打开的浏览器进入逐字稿页。');
       return;
     }
-    makeEditable(async ({ ref, version, intro, scene, screen, step, part, old, text, onDraft, onLatest, strict = false }) => {
+    makeEditable(async ({ ref, intro, scene, screen, step, part, old, text, onDraft, strict = false }) => {
       while (true) {
-        const body = version ? {ref, version, old, new: text} : ref
+        const body = ref
           ? { chapter7: true, ref, old, new: text }
           : { page: location.pathname, intro, scene, screen, step, part, old, new: text };
         const response = await fetch('/__script/edit', {
@@ -28,11 +29,6 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
         });
         const result = await response.json();
         if (response.status === 409 && typeof result.current === 'string') {
-          if (version) {
-            if (!result.version) throw new Error('缺少最新段落版本，请刷新后核对');
-            onLatest(result.current, result.version);
-            version = result.version;
-          }
           if (strict) throw new Error('源文件已在别处修改，未执行撤销或重做；请刷新后核对');
           const merged = await resolveConflict(result.current, text, onDraft);
           if (merged.cancelled) {
@@ -45,8 +41,7 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
           continue; // 再次比较最新值；对照期间发生的更新也不能被覆盖。
         }
         if (!response.ok) throw new Error(result.error);
-        if (version && !result.version) throw new Error('未收到保存后的段落版本，请刷新后核对');
-        return { text: result.text, before: old, previous: version, version: result.version, note: `已写回 ${result.source}` };
+        return { text: result.text, before: old, note: `已写回 ${result.source}` };
       }
     }, '逐字稿可点击修改。Shift+Enter 换行，Enter 或点别处自动保存，Esc 撤销当前修改。');
     if (comments && commentsEnabled) {
@@ -140,8 +135,7 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
   function makeEditable(save, bannerText) {
     document.body.classList.add('script-editable');
     addBanner(bannerText);
-    const historyKey = sourceInstance ? 'script-history-v2:' + sourceInstance : 'script-history-v1:' + location.pathname;
-    const draftPrefix = 'script-draft:v2:' + sourceInstance + ':';
+    const historyKey = 'script-history-v1:' + location.pathname;
     let history = {undo: [], redo: []};
     try {
       const stored = JSON.parse(sessionStorage.getItem(historyKey));
@@ -174,29 +168,16 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
       }
       const entry = history[direction].at(-1), editor = editors.get(entry.key);
       const expected = direction === 'undo' ? entry.after : entry.before;
-      if (!editor || editor.value() !== expected || entry.version !== editor.node.dataset.version) {
+      if (!editor || editor.value() !== expected) {
         status.textContent = '这段口播已变化，请核对后再操作'; return;
       }
       replaying = true; updateHistory();
-      // 撤销期间不接受另一段的修改，防止异步保存改变栈顶。
-      for (const value of editors.values()) value.node.inert = true;
-      try {
-        if (!await editor.commit(direction === 'undo' ? entry.before : entry.after, true)) return;
-        history[direction].pop();
-        if (entry.version) {
-          entry.version = editor.node.dataset.version;
-          // 只接续同一标签页连续修改的历史，不能跨过其他人的修改。
-          const next = history[direction].findLast(h => h.key === entry.key);
-          if (next && (direction === 'undo' ? entry.parent === next.id : next.parent === entry.id)) {
-            next.version = entry.version;
-          }
-        }
-        history[direction === 'undo' ? 'redo' : 'undo'].push(entry);
+      const ok = await editor.commit(direction === 'undo' ? entry.before : entry.after, true);
+      if (ok) {
+        history[direction].pop(); history[direction === 'undo' ? 'redo' : 'undo'].push(entry);
         status.textContent = (direction === 'undo' ? '已撤销：' : '已重做：') + editor.label;
-      } finally {
-        for (const value of editors.values()) value.node.inert = false;
-        replaying = false; updateHistory();
       }
+      replaying = false; updateHistory();
     }
     // 点击历史按钮不先触发输入框失焦保存，避免撤销目标在点击过程中变化。
     for (const button of [undo, redo]) button.addEventListener('mousedown', event => event.preventDefault());
@@ -240,18 +221,11 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
         }
       };
       let saving = false, nativeHistory = false;
-      const versioned = Boolean(sourceInstance && p.dataset.sourceRef && p.dataset.version);
-      let latest = {text: saved, version: p.dataset.version};
-      // 版本的第一段对应讲稿结构。结构变动后仅供复制，不能把草稿自动填到另一段。
-      const draftKey = versioned ? draftPrefix + p.dataset.version.split('.')[0] + ':' + p.dataset.sourceRef
-        : p.dataset.sourceRef
+      const draftKey = p.dataset.sourceRef
         ? 'script-draft:' + location.pathname + ':' + p.dataset.sourceRef
         : 'script-draft:' + location.pathname + ':' + JSON.stringify([p.dataset.intro, p.dataset.scene, p.dataset.screen, p.dataset.step, p.dataset.part]);
       const keepDraft = () => {
-        try {
-          sessionStorage.setItem(draftKey, JSON.stringify({old: saved, text: readText(), version: p.dataset.version}));
-          return true;
-        } catch { return false; }
+        try { sessionStorage.setItem(draftKey, JSON.stringify({old: saved, text: readText()})); } catch { /* 仍保留页面文字 */ }
       };
       const clearDraft = () => { try { sessionStorage.removeItem(draftKey); } catch {} };
       try {
@@ -259,7 +233,6 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
         if (draft && draft.text !== saved) {
           showingRenderedText = false;
           p.textContent = draft.text; saved = draft.old;
-          if (versioned) p.dataset.version = draft.version;
           p.dataset.state = 'error'; p.title = '已恢复未保存草稿，编辑后按 Enter 保存；Esc 撤销';
         } else if (draft) clearDraft();
       } catch { /* 无可恢复草稿 */ }
@@ -274,18 +247,13 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
       });
       p.addEventListener('keydown', event => {
         if (event.isComposing || event.keyCode === 229) return;
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          if (versioned) { saved = latest.text; p.dataset.version = latest.version; }
-          p.textContent = saved; clearDraft(); p.blur();
-        }
+        if (event.key === 'Escape') { event.preventDefault(); p.textContent = saved; clearDraft(); p.blur(); }
         if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); p.blur(); }
       });
       async function commit(text, replay = false) {
         if (saving) return false;
         if (normalize(text) === normalize(saved)) {
-          if (versioned) { saved = latest.text; p.dataset.version = latest.version; }
-          if (hasSource || versioned) showSaved();
+          if (hasSource) showSaved();
           nativeHistory = false; clearDraft(); delete p.dataset.state;
           return true;
         }
@@ -295,27 +263,11 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
         p.contentEditable = 'false';
         p.dataset.state = 'saving';
         try {
-          const result = await save({
-            ref: p.dataset.sourceRef, version: versioned ? p.dataset.version : undefined,
-            intro, scene: p.dataset.scene, screen: p.dataset.screen, step: Number(p.dataset.step),
-            part: Number(p.dataset.part), old: saved, text, strict: replay,
-            onLatest: (text, version) => { latest = {text, version}; },
-            onDraft: draft => { p.textContent = draft; keepDraft(); },
-          });
+          const result = await save({ ref: p.dataset.sourceRef, intro, scene: p.dataset.scene, screen: p.dataset.screen, step: Number(p.dataset.step), part: Number(p.dataset.part), old: saved, text, strict: replay, onDraft: draft => { p.textContent = draft; keepDraft(); } });
           if (!replay && result.text !== result.before) {
-            const entry = {key: draftKey, before: result.before, after: result.text};
-            if (versioned) {
-              const prev = history.undo.findLast(h => h.key === draftKey);
-              entry.version = entry.id = result.version;
-              entry.parent = prev?.version === result.previous ? prev.id : null;
-            }
-            history.undo.push(entry);
+            history.undo.push({key: draftKey, before: result.before, after: result.text});
             history.undo = history.undo.slice(-100); history.redo = [];
             status.textContent = '已保存，可撤销';
-          }
-          if (versioned) {
-            latest = {text: result.text, version: result.version};
-            p.dataset.version = result.version;
           }
           saved = result.text; nativeHistory = false;
           showSaved();
@@ -329,10 +281,9 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
             status.textContent = error.message; return false;
           }
           if (typeof error.draft === 'string') p.textContent = error.draft;
-          const kept = keepDraft();
+          keepDraft();
           p.dataset.state = 'error'; p.title = error.message;
-          const tip = kept ? '草稿保留在本标签页，刷新后可核对。' : '无法保留草稿，请先复制文字再刷新。';
-          alert(`保存未确认。${error.message}\n\n${tip}`);
+          alert(`没有保存：${error.message}\n\n页面上保留了你的改动，刷新后也会恢复草稿，可再次编辑后保存。`);
         } finally {
           saving = false;
           pending--; updateHistory();
@@ -344,27 +295,6 @@ export async function enableScriptEditing(root, {commentsEnabled = true, renderP
         dirty: () => value() !== normalize(saved), nativePending: () => nativeHistory, commit});
       p.addEventListener('blur', () => commit(value()));
     });
-    if (sourceInstance) showDetachedDrafts(draftPrefix, editors);
-  }
-
-  function showDetachedDrafts(prefix, editors) {
-    const group = document.createElement('details');
-    const title = document.createElement('summary');
-    title.textContent = '旧版口播草稿（可复制）';
-    group.append(title);
-    try {
-      for (const key of Object.keys(sessionStorage)) {
-        if (!key.startsWith(prefix) || editors.has(key)) continue;
-        const draft = JSON.parse(sessionStorage.getItem(key));
-        const label = document.createElement('label');
-        label.textContent = key.slice(key.lastIndexOf(':') + 1);
-        const field = document.createElement('textarea');
-        field.readOnly = true; field.value = draft.text;
-        field.rows = 5; field.style.width = '100%';
-        label.append(field); group.append(label);
-      }
-    } catch { /* 浏览器可能禁用会话存储。 */ }
-    if (group.childElementCount > 1) document.querySelector('aside h1')?.after(group);
   }
 
   await enableEditing();

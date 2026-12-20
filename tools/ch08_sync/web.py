@@ -4,11 +4,11 @@ import json
 from urllib.parse import parse_qs, urlsplit
 
 from . import render
-from .store import Store, bindings, documents
+from .store import LEGACY_BOARD, Store, bindings
 
 BASE = "/courseware/ch08/"
 PAGES = {"index.html", "speaker.html", "materials.html"}
-SCRIPTS = {name for name in render.ARTIFACTS if name.endswith(".js")}
+SCRIPTS = {name for name in (*render.ARTIFACTS, LEGACY_BOARD) if name.endswith(".js")}
 BIND = "/__ch08/bindings"
 
 
@@ -30,9 +30,7 @@ def asset(url):
     if req.path == BIND or (req.path.startswith(BASE) and page in SCRIPTS and rev):
         path = store.version(rev or "")
         if req.path == BIND:
-            data = bindings(
-                documents(path), render.load(path / "meta.json"), render.load(path / "queries.json")
-            )
+            data = bindings(render.load(path / render.SOURCE), render.load(path / "meta.json"))
             return "application/javascript", ("window.ch08Edit = " + json.dumps(data) + ";\n").encode()
         return "application/javascript", (path / page).read_bytes()
     return None

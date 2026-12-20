@@ -2,11 +2,11 @@
 
 # 8.2 备课讲述 · Agent Loop 是 Agent Harness 的核心逻辑
 
-> 2026-12-19 · [核心分镜与内容源](#ch08-82-ppt)是本节出镜顺序、画面定位和逐字稿目录的唯一来源。全程使用仓库内置的 [minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) 与 Inspect View（替代旧版 `present.py` 终端分步脚本与静态文本备份），尚未试讲。
+> 2026-12-15 · [核心分镜与内容源](#ch08-82-ppt)是本节出镜顺序、画面定位和逐字稿目录的唯一来源。[FineART 实验](../agents/lesson-8-experiments.md#experiments)已核对。Q2、Q3 先现场跑，点备份在另一个终端回看本步原始输出。四个入口已用伪终端联调，尚未试讲。
 
-[第 8 课备课入口](ch08-discussion.md#teaching) · [目标与边界](#t2-design) · [五段六镜](#route) · [专项制作要求](#recording-proposal)
+[第 8 课备课入口](ch08-discussion.md#teaching) · [目标与边界](#t2-design) · [六段八镜](#route) · [专项制作要求](#recording-proposal) · [实验备查](../agents/lesson-8-experiments.md#setup)
 
-[开场 PPT](../../courseware/ch08/index.html?mode=slides&step=0#p03ea) · [循环代码 PPT](../../courseware/ch08/index.html?mode=slides&step=0#p03g) · [逐字稿](../../courseware/ch08/speaker.html#p03ea-step-1) · [实操入口](../../courseware/ch08/materials.html?story=8.2-4) · [独立阅读](../../courseware/ch08/index.html?mode=scroll#p03ea)
+[开场 PPT](../../courseware/ch08/index.html?mode=slides&step=0#p03ea) · [逐字稿](../../courseware/ch08/speaker.html#p03ea-step-1) · [终端演示](../../courseware/ch08/materials.html?story=8.2-3) · [独立阅读](../../courseware/ch08/index.html?mode=scroll#p03ea)
 
 <a id="design"></a>
 <a id="t2-design"></a>
@@ -14,10 +14,10 @@
 ## 一、本节目标与边界
 
 - **明确 AI Coding 视角下的学习动机。** 实际开发中，我们可以把需求和数据库直接交给 Codex 去设计和实现 Agent。但当 Codex 交回一份方案、或者 Agent 跑偏时，开发者凭什么判断设计是否合理、该让它查哪里？本节先把 Agent 缩小到最简形式，看清它怎样运转，为后续审查方案和排查问题建立坐标系。
-- **承接 8.1 的 Agent Harness。** [上节结尾](ch08-01-narrative.md#ch08-81-ppt)立起了 Agent Harness 的框架并留下疑问：在一次具体查询里，这套机制怎样运转？本节先在 PPT 上拆清 Agent Loop 的三步闭环与几行核心循环代码，再用仓库内置的极简 `agent.py` 真机跑通 Q2 与 Q3，并在 Inspect View 中逐事件核对每轮输入、工具执行与返回。
-- **讲清核心关系。** Agent Harness 是支持和约束模型自主行动的运行框架。它的核心逻辑是 Agent Loop（Agent 循环）。模型根据当前信息选择下一步，程序检查请求、执行工具并把结果送回模型，模型据此再次选择。把循环、只读查询工具、消息历史和退出规则放在一起，就构成了本节的最小 Harness。
-- **学员能做什么（学习深度边界）。** 不要求背诵循环代码。换一段陌生的 Agent 实现或运行记录，能回答三个判断问题：① 下一步行动是谁选的？② 模型做选择前实际看到了什么？③ 程序怎样执行、限制或拒绝这个选择？能分开解释循环为何停止、证据能否支持答复，并说出回到真实产品检索需求还缺什么。
-- **讲到哪里就停（两条顺序的边界）。** 讲师演示机制，学员能读懂并用于判断即可。知识讲解从最小实验起步，产品开发从真实需求和数据起步，两者代码独立，8.3 不拿最小实验代码硬改。[8.3](ch08-03-narrative.md)带着本节建立的判断依据，从需求和数据重新出发，与 Codex 讨论、审查并实现检索助手的工具、上下文、运行控制与可观测性，[8.4](ch08-04-narrative.md)再用产品记录判断实际效果。
+- **承接 8.1 的 Agent Harness。** [上节结尾](ch08-01-narrative.md#ch08-81-ppt)立起了 Agent Harness 的框架并留下疑问：在一次具体查询里，这套机制怎样运转？本节先把镜头推进里面的核心引擎 Agent Loop，再用查 FineART 帧率的任务拆开一次查询的来回，看清程序何时拿到数据、模型何时看到结果，以及用户只问了一次、程序为什么会多次调用模型。
+- **讲清核心关系。** Agent Harness 是支持和约束模型自主行动的运行框架。它的核心逻辑是 Agent Loop（Agent 循环）。模型根据当前信息选择下一步，程序检查请求、执行工具并把结果送回模型，模型据此再次选择。把循环、可用的查询工具、消息历史和退出规则放在一起，就有了本节的最小 Harness。
+- **学员能做什么（学习深度边界）。** 不要求背诵循环代码。换一段陌生的 Agent 实现或运行记录，能回答三个判断问题：① 下一步行动是谁选的？② 模型做选择前实际看到了什么？③ 程序怎样执行、限制或拒绝这个选择？能分开解释循环为何停止、证据能否支持答复，并说出回到杯子题还缺什么。
+- **讲到哪里就停（两条顺序的边界）。** 讲师演示机制，学员能读懂并用于判断即可。知识讲解从最小实验起步，产品开发从真实需求和数据起步，两者代码独立，8.3 不拿最小实验代码硬改。[8.3](ch08-03-narrative.md)带着本节建立的判断依据，从需求和数据重新出发，与 Codex 讨论、审查并实现检索助手的工具、上下文与运行控制，[8.4](ch08-04-narrative.md)再用产品记录判断实际效果。
 
 <a id="walkthrough"></a>
 <a id="ch08-82-ppt"></a>
@@ -26,87 +26,146 @@
 
 ## 二、核心分镜与内容源
 
-分镜按教学意图编号。本节由 4 页 PPT 与 2 段实操（`minimal-agent/agent.py` + Inspect View）组成。下表由 `courseware/ch08/tools/sync-storyboard.py` 读取。
+分镜按教学意图编号。同一画面可以分步展开，同一次终端运行也可以停下来讲三个问题。下表由 `courseware/ch08/tools/sync-storyboard.py` 读取。围栏外的操作依据和讲师备查不进入分镜目录。
 
 <!-- storyboard:start section=8.2 -->
 | 分镜 ID | 讲述段（目录） | 分镜主题（本条讲什么） | 画面类型 | 对应内容源 | 要点展开 | 补充说明（非出镜完整逻辑） | 状态与备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `8.2-1` | 第一段 · 核心关系 | Agent Loop 是 Agent Harness 的核心逻辑 | `PPT` | `8.2-ppt-1`（`p03ea`） | 承接 8.1 的 Agent Harness，顺着图先指清左侧 Agent Loop（决策→行动→观察→再选下一步）与右侧三项支持约束的关系，再聚焦左圈讲明 AI Coding 视角下的学习目的——真实开发可交给 Codex，先拆懂最小版本是为了审查方案、定位问题。 | 第 1 步认清循环和三项支持约束。第 2 步聚焦左圈，呼应第 2 课的“一句话，几次请求”，指向 OpenAI 原文，追问工具结果怎样回到模型。 | 2 步，关系图在第五段复用 |
-| `8.2-2` | 第二段 · 理解循环 | 模型收到工具反馈后可以再次选择 | `PPT` | `8.2-ppt-2`（`p03f`） | 站在第 7 课基础上直接看完整闭环：用查 FineART 帧率拆开一次来回，点透“用户只提一次问题，程序可以多次调用模型”。对比第 7 课程序写死查库，点出 Agent 的关键差异——模型自己**决策**提请求、程序执行**行动**拿到记录（此时模型还看不到）、程序更新上下文再调模型形成**观察**并再次选择。 | 沿 Q2 追踪 30 fps。行动时结果先回到程序，观察时第 2 次调用才带上这个数值。随后翻到循环代码页。 | 5 步，讲完翻至循环代码页 |
-| `8.2-3` | 第三段 · 循环代码 | 九行伪代码看懂最小 Agent Harness | `PPT` | `8.2-ppt-3`（`p03g`） | 从精简版 `minimal-agent/agent.py` 拆出核心 `for` 循环，13 步展开：决策（`llm(messages, tools=[TOOL])` 与无 `tool_calls` 正常 `stop`）→ 行动与运行控制（用 range(max_turns) 限制轮数、`run_tool` 校验并执行请求）→ 观察与上下文（请求和工具结果追加回 `messages` 再进下一轮）→ 合拢定名最小 Agent Harness，归纳三个审查问题 → 用九步展示 FineART 查询中 messages 的变化。 | 教学伪代码隐藏接口格式，省略末轮工具检查、`Recorder` 与计时代码，完整可运行版就在 `courseware/ch08/materials/minimal-agent/agent.py`。讲完直接切到 VS Code 与终端跑真机并用 Inspect View 核对。 | 13 步，讲完切终端跑 Q2 与 Inspect View |
-| `8.2-4` | 第四段 · 实操核对 | 用 Q2 跑通最小 Agent，在 Inspect View 核对一次完整往返 | `终端` | `8.2-terminal-1`（运行 Q2 与 Inspect View） | 4 镜推进：快扫 agent.py 全貌 → 运行 Q2，核对第一次模型决策 → 核对工具执行与 30 fps 结果 → 核对第二次输入变化与正常结束，把刚拆过的循环代码与真实运行记录一一对上。 | 全程使用仓库内置的 `courseware/ch08/materials/minimal-agent/agent.py` 与 `uv run inspect view`。若现场网络异常或模型未调工具，先如实说明现场停点，再打开课前在同目录跑出的 `.eval` 日志继续核对。 | 核对单步闭环的两次 ModelEvent 与一次 ToolEvent |
-| `8.2-5` | 第四段 · 实操核对 | 用 Q3 独立跑两次，在 Inspect View 对照多步自主运行 | `终端` | `8.2-terminal-2`（独立运行两次 Q3 与 Inspect 对照） | 用同一段 `agent.py` 独立运行两次 Q3，在 Inspect View 里切换两份 `.eval` 日志：先核对 FineART 基准（`aloha`、30 fps）再核对候选字段；对照两次运行在同一任务下的选择异同；分开核对 `stop_reason` 与推荐依据；点出单表 `LIMIT 5` 静默截断的最小版本短板，自然回到关系图。 | 每次运行都会生成独立的 `.eval` 文件，彼此不共享历史。若现场某次触发 `max_turns` 截停，回指源码中的末轮判断，再对照另一份正常结束的记录。 | 每次独立起步，最多 4 轮，对照两份 Inspect 日志 |
-| `8.2-6` | 第五段 · 走向产品 | 对照真实产品需求，看最小 Harness 还缺什么 | `PPT` | `8.2-ppt-4`（`p07b`） | 回到开场关系图指认最小 Agent Harness 的循环与三项最小实现；对照真实产品的多条件检索需求（排名、统计与任务原文核对），依次指出工具、上下文、运行控制的缺口，并结合刚用过的 Inspect 日志顺势补出可观测性，收束最小实验、转入 8.3。 | 画面保持三项设计图，末步口播结合刚演示的 Inspect 日志顺势补上“可观测性”，自然承接 8.3 的四个工程关口。 | 4 步，依次回到关系图、工具、上下文、运行控制 |
+| `8.2-1` | 第一段 · 核心关系 | Agent Loop 是 Agent Harness 的核心逻辑 | `PPT` | `8.2-ppt-1`（`p03ea`） | 只做“定位 + 学习动机”：承接上节的 Agent Harness 外框（不再复述三项机制定义），直接把镜头推向里面的核心引擎 **Agent Loop**（OpenAI 称其为 Codex 运行框架的核心逻辑）；点明 AI Coding 视角下的学习目的——真实开发可交给 Codex，先拆懂最小版本是为了能审查方案、定位问题。 | 不在本页展开决策/行动/观察细节，留到下一页用帧率题一次讲透。 | 2 步，关系图在第六段复用 |
+| `8.2-2` | 第二段 · 理解循环 | 模型收到工具反馈后可以再次选择 | `PPT` | `8.2-ppt-2`（`p03f`） | 站在第 7 课基础上直接看完整闭环：承接最简版本，用查 FineART 帧率拆开一次来回，点透“用户只提一次问题，程序可以多次调用模型”。对比第 7 课程序写死查库，点出 Agent 的关键差异——模型自己**决策**提请求、程序执行**行动**拿到记录（此时模型还看不到）、程序更新上下文再调模型形成**观察**并再次选择。 | 1 步完整闭环，不再从零铺垫“模型不知道帧率”，讲完直接把“程序查到”与“模型看到”两步切到终端验证。 | 3 步，可复制 Q2、打开终端 1 或 E2 备份 |
+| `8.2-3` | 第三段 · 工具往返 | E2 从手动查询到模型提出请求 | `终端` | `8.2-terminal-1`（准备工具与 Q2 请求） [E2 备份](../../courseware/ch08/terminal-output/e2.txt) | 6 镜推进：从查询函数开始 → 人工查 coffee → 给模型看的工具定义（模型不直接跑代码，只开放 keyword，程序拼合固定 db）→ 看 ask 如何随问题发工具说明 → 提 Q2 核对首份 model_input（不含 coffee）→ 对读 model_output 的 tool_calls 讲清 Function Calling，归纳「决策」与「工具设计」。 | 已执行的是人工示例。推荐左右分屏（左 VS Code、右终端 1）。若首次回复直接作答或提出多项请求，先读现场结果再决定是否切备份。 | 停点一，模型提出的 FineART 查询还没执行 |
+| `8.2-4` | 第三段 · 工具往返 | E3 程序查到 FineART 的帧率 | `终端` | `8.2-terminal-1`（Q2 执行查询） [E3 备份](../../courseware/ch08/terminal-output/e3.txt) | 5 镜推进：在 execute 看接收 tool_calls 与数量上限（第一道硬安检）→ 看工具名与参数白名单校验（第二道硬安检，多填 db 会被拦下）→ 定位真正查库的 search_datasets(db, word) → 回车执行并核对 tool_input 请求编号 → 在 tool_output 先认 lerobot/FineART 再读 fps=30，归纳「行动」与「运行控制」，强调“程序查到了”不等于“模型看到了”。 | 请求编号认出是哪次查询，数据集 ID 认出是哪份数据。回看第一次请求，确认模型此时还没收到这条记录。 | 停点二，程序拿到结果，还没发给模型 |
+| `8.2-5` | 第三段 · 工具往返 | E4 模型在下一次调用时看到结果 | `终端` | `8.2-terminal-1`（Q2 回传结果） [E4 备份](../../courseware/ch08/terminal-output/e4.txt) | 5 镜推进：看同一份结果的两条去处（show 与 results.append）→ 第二次调用拼入完整上下文（归纳「上下文工程」）→ 发出第二次调用确认送达 → 用 Diff 核对变化（「观察」与上下文边界）与不变（tools 保留、继续把选择权留给模型）→ 揭晓答复与停止原因，引出自动循环。 | 停止原因和答案依据分开核对；只数 Q2 为一次提问、两次模型调用。最小 Agent Harness 的完整定名与退出上限留到 E5。 | 停点三，核对回复和停止原因，切到终端 2 看代码 |
+| `8.2-6` | 第四段 · 最小 Harness | E5 循环代码把工具、上下文和退出规则连起来 | `终端` | `8.2-terminal-2`（循环代码） [E5 源码备份](../../courseware/ch08/terminal-output/e5.txt) | 将手动推进的动作放进 for 循环：调用模型、两道退出判断（无新请求正常退出、达上限在执行前停下）、保存请求并执行工具追加历史。合拢定名最小 Agent Harness；明确代码不用背，审查 Codex 实现时找回三个位置，并顺着第二个位置现场审出 max_turns 未送给模型；换一步查不完的题引出 E6。 | 代码规定了怎样继续、何时停止，没有写死下一步必须查什么。 | 只读代码，不另跑一遍 Q2 |
+| `8.2-7` | 第五段 · 自主运行 | E6 有了合格候选，模型可以推荐，也可以补查 | `终端` | `8.2-terminal-3`（Q3 现场一） [备份一 · Q3-03](../../courseware/ch08/terminal-output/q3-03.txt)<br>`8.2-terminal-4`（Q3 现场二） [备份二 · Q3-04](../../courseware/ch08/terminal-output/q3-04.txt) | 在两个独立窗口跑同一条 Q3，先看 FineART 基准（aloha、30 fps）再按同条记录核对候选字段；并排对比两次运行在同一批候选下的不同选择（直接推荐 vs 继续补查）；分开核对停止原因与推荐依据，点出“每次最多返回 5 条、把 3 份说成全部（实有 18 份）”的边界，自然回到关系图。 | 若现场没能完成推荐或需要对齐同一批候选，说明停点后切两份课前备份并停在第三次输入，各按一次回车对比。 | 每次独立起步，最多调用模型 4 次。现场和备份分开讲 |
+| `8.2-8` | 第六段 · 走向产品 | 检索助手还需要查原文、跟踪进度和控制运行 | `PPT` | `8.2-ppt-3`（`p07b`） | 回到开场关系图快速指认最小 Agent Harness；拿 8.1 开场的 Q1 杯子题照镜子，依次指出工具（缺原文读取）、上下文（串联 E5 剩余次数未送达与 E6 返回上限截断）、运行控制与证据边界（硬叫停、防局部当全局）的缺口。收尾点明不拿实验代码硬改，8.3 从真实需求和数据重新起步，把控制权、工具、上下文和可观测性作为向 Codex 提要求与审方案的依据。 | 承接新版 8.3“V0 搭建暗线 + 4 个核心知识关口”的定位，不再以单一指定机器人条件作切口。 | 4 步，依次回到关系图、工具、上下文、运行控制 |
 <!-- storyboard:end -->
 
 <a id="recording-proposal"></a>
 
 ## 三、专项制作要求
 
-[三张开场与机制图](#loop-overview) · [极简 Agent 运行与 Inspect 准备](#terminal-launch) · [实操停点与异常处理](#terminal-proposal) · [回到关系图](#loop-recap) · [录制与独立阅读](#reading-order)
+[两张图的分工](#loop-overview) · [讲师机一键启动](#terminal-launch) · [终端停点与异常处理](#terminal-proposal) · [回答与展示格式](#terminal-format) · [回到关系图](#loop-recap) · [录制与独立阅读](#reading-order)
 
 <a id="opening"></a>
 <a id="loop-overview"></a>
 <a id="three-ideas"></a>
+<a id="e1"></a>
+<a id="to-e1"></a>
 
-### 三张图完成“概念 → 往返 → 代码”三级推进
+### 两张图回答不同的问题
 
-1. **[关系图（p03ea）](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)**：第 1 步全亮指认外框 Agent Harness、左侧 Agent Loop 与右侧三项支持约束；第 2 步聚焦左圈，呼应第 2 课“一句话，几次请求”。指向页底的 [OpenAI 循环原图所在文章](https://openai.com/zh-Hans-CN/index/unrolling-the-codex-agent-loop/)，从使用 Codex 转到开发检索助手，追问工具调用后那根回到模型的箭头里，程序做了什么。
-2. **[循环图（p03f）](../../courseware/ch08/index.html?mode=slides&step=0#p03f)**：气泡复用 Q2 原问。用户只问一次，程序两次调用模型。用右方向键依次推进「决策」「行动」「观察」，左方向键可逐步回看，先看模型提出查询请求，再看 30 fps 沿绿色箭头回到程序，最后看同一数值随第 2 次调用进入模型输入。
-3. **[循环代码页（p03g）](../../courseware/ch08/index.html?mode=slides&step=0#p03g)**：直接从 [agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) 提炼核心循环，略去日志、计时和末轮工具检查，左栏代码、右栏三卡分步高亮——决策（紫）→ 行动与运行控制（绿/橙红，用 range(max_turns) 限制轮数）→ 观察与上下文（暖棕）→ 合拢定名最小 Harness → 用 FineART 查询示例联动代码和消息历史，两次模型回复和工具结果都先单独展示，再追加到消息历史，第二轮调用时模型才读到工具结果。
+**[关系图](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)只交代循环在 Harness 中的位置与学习动机。** 承接上节的 Agent Harness 外框（不复述三项机制定义），把镜头推进里面的核心引擎 Agent Loop，突出它协调模型与工具往返的作用，并说明先拆最小版本是为了后续审查 Codex 方案与排错。这三类设计贯穿同一轮，画图时不要画成循环结束后才执行的三个阶段。
 
-| 认知 | 在循环图与代码页指哪里 | 学员要能说清什么 |
+**[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)站在第 7 课基础上一次讲清完整闭环。** 不再从零铺垫“模型不查库不知道帧率”，直接用 Q2 查 FineART 帧率对比第 7 课的 Workflow，一次点透决策（模型提请求）、行动（程序查库拿到数据）与观察（结果回传进下一次输入、模型再选下一步），随后直接切入终端 1 验证。
+
+| 认知 | 图上指哪里 | 学员要能说清什么 |
 | --- | --- | --- |
-| **决策（Decision）** | 紫色模型节点 / `llm(messages, tools=[TOOL])` 与无 `tool_calls` 退出 | 模型根据 `messages` 与 `[TOOL]` 决定继续查还是直接答；循环里不写死下一步查什么 |
-| **行动（Action）** | 绿色查询分支 / `run_tool(call)` 与 range(max_turns) | 程序限制循环轮数，校验通过后用只读工具 执行查询；结果先回到程序手里 |
-| **观察（Observation）** | 橙色回线 / `messages.append(...)` 回到下一轮模型调用 | 程序把请求和带 `tool_call_id` 的工具结果追加回历史，下一轮调用才真正进入模型视野 |
+| **决策（Decision）** | 紫色模型节点和两个出口 | 模型根据目标和当前信息，可以答复，也可以提出查询、选择查询词。运行记录里看实际请求和答复 |
+| **行动（Action）** | 绿色查询分支 | 模型发出请求，程序检查通过后调用工具。工具返回时，先拿到记录的是程序 |
+| **观察（Observation）** | 橙色回线 | 工具结果是这次行动产生的反馈。程序把它放进下一次输入，模型才有了可以用来补查、换词或作答的新证据 |
 
 <a id="terminal-launch"></a>
 
-### 极简 Agent 运行与 Inspect View 准备
+### 讲师机一键启动与四个终端的预置状态
 
-- **代码与数据位置。** 直接使用仓库内置的 [courseware/ch08/materials/minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py)（约 100 行，详见同目录 [README.md](../../courseware/ch08/materials/minimal-agent/README.md)）。首次运行自动解压第 7 课只读数据库 `courseware/ch07/materials/dataset/lerobot.db.gz` 到 `lab-runs/ch08-minimal-agent/lerobot.db`，日志自动写入 `lab-runs/ch08-minimal-agent/logs/`（已在 `.gitignore` 忽略）。
-- **录前环境。** 在仓库根目录的终端里配置 `MINIMAX_API_KEY`（或 `LLM_API_KEY`），默认模型为 `MiniMax-M4`（避免在镜头中暴露密钥）。录前先预跑 1 次 Q2 与 2 次 Q3 留作同目录课前 `.eval` 兜底日志，并预先确认 `uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs` 可在浏览器正常打开。
+**录前准备。** 在 macOS 讲师机的课件工作树根目录运行 `sh tools/edit-courseware.sh`，从本机服务打开[素材清单](../../courseware/ch08/materials.html#section-8.2)。若旧版服务仍在运行，可用 `sh tools/edit-courseware.sh 8872` 另开端口。首次打开时检查 macOS 对“终端”的自动化权限。按分镜打开四个窗口，检查是否停在下表的起点。重复点同一入口会切回仍在演示的窗口。演示结束后，按提示回车释放窗口，下次再点将重新开始。公开页面只提供演示说明，不启动本机进程。四个窗口的连续切换仍需在讲师机试走。
 
-| 实操入口 | 仓库根目录命令 | Inspect View 核对重点 |
+**运行位置。** 四个入口都在 `productbuild` 工作树的 `products/lerobot-experiments/minimal-agent/` 下调用 `present.py`。先用[逐字稿](../../courseware/ch08/speaker.html#8.2-3)或[素材清单](../../courseware/ch08/materials.html#section-8.2)打开现场。终端 1 先手动查 coffee、看工具定义，再粘贴 Q2，终端 2 只读源码，终端 3、4 各自显示 Q3，回车才发送。在本机课件服务中，点现场链接旁的备份，另开一个 macOS 终端，保留现场窗口。窗口标题标着“课前回放”和记录编号。原文里的 `mode: live` 指课前那次实跑，回放只读本地文本。
+
+| 入口与命令 | 打开后应停在哪里 | 录前检查 |
 | --- | --- | --- |
-| [Q2 单步闭环](../../courseware/ch08/materials.html?story=8.2-4) | `uv run python courseware/ch08/materials/minimal-agent/agent.py "FineART 这个数据集的帧率是多少？"` | `ModelEvent #1`（只有原问 + `tools`，发出 `tool_calls`）→ `ToolEvent`（`lerobot/FineART`、`fps=30.0`）→ `ModelEvent #2`（新增两条消息、`tools` 仍在、`stop_reason=stop`） |
-| [Q3 多步对照](../../courseware/ch08/materials.html?story=8.2-5) | `uv run python courseware/ch08/materials/minimal-agent/agent.py "我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？"`（独立跑两次） | 切换两份 `.eval`：核对 FineART 基准（`aloha`、30 fps）与候选记录、观察选择异同、分开核对 `stop_reason` 与推荐依据、指出 `LIMIT 5` 静默截断短板 |
+| [终端 1 · 工具调用实验](../../courseware/ch08/materials.html?story=8.2-3) · `python3 -B present.py --walkthrough` | 展示查询函数，停在 `>>>` | 回车执行固定的 coffee 示例，再回车看工具定义。出现单个 `>` 才粘贴 Q2。发题后两次回车分别控制执行和回传 |
+| [终端 2 · 循环代码](../../courseware/ch08/materials.html?story=8.2-6) · `python3 -B present.py 2` | 展示 `agent.py` 中 E5 和 E6 共用的循环源码 | 文字清晰，能同时看见历史消息、两处退出判断和末尾两行。只读代码，无需输入 Q2 |
+| [终端 3 · Q3 现场一](../../courseware/ch08/materials.html?story=8.2-7&src=8.2-terminal-3) · `python3 -B present.py --live-q3` | 显示完整 Q3，等待回车 | 回车后自动运行到停止。保留原答复或停止原因，对照[备份一](../../courseware/ch08/terminal-output/q3-03.txt) |
+| [终端 4 · Q3 现场二](../../courseware/ch08/materials.html?story=8.2-7&src=8.2-terminal-4) · `python3 -B present.py --live-q3` | 显示同一条 Q3，等待单独确认 | 核对是新进程和独立日志，起点不含上次结果。需要时看[备份二](../../courseware/ch08/terminal-output/q3-04.txt) |
+
+**环境与留档。** 录前确认新打开的终端能读取所需变量，避免在镜头里输入或展示凭据、服务地址和私人路径。
+
+- 终端 1、3、4 预设 `LLM_BASE_URL` 和 `LLM_API_KEY`，现场模型固定为 `MiniMax-M4`。本机入口默认从 `productbuild` 的 P0 快照准备独立只读副本，也可预设 `DB` 指向已备好的副本。入口会核对 SHA-256，确认与 P0 登记的 350 个数据集版本一致。查询直接读 SQLite，无需启动产品网页服务。手动运行时先确认 `DB` 可用。
+- 每次现场运行的日志单独保存到私有目录。可用 `CH08_LOG_DIR` 指定位置，默认目录为 `~/.local/state/lerobot-experiments`。保留运行文件名、代码版本和原问，不向公开仓库提交原始记录。
+- 本机入口直接从 `queries.json` 读取 Q3。手动执行时先按[终端取值说明](../agents/lesson-8-experiments.md#setup)设置 `CH08_EXPECTED_Q3`。每次 Q3 最多调用模型 4 次，单次回复最多执行 4 项查询。无须为备份配置回放文件。
+- 录前可从[本地备份目录](../../tools/ch08-backups/)双击同名 `.command` 预开六个终端。E2、E3、E4 可单独定位。E2 备份中的命令和原问已填好，按回车依次看 coffee 结果、工具定义和 Q2-01 的第一次请求与回复，再按两次回车走到 E3 和 E4。E5 停在源码。Q3-03、Q3-04 都停在第三次模型输入，按回车逐条看事件。最后一屏再按回车退出。原文、行号和判断边界见[实验核验](../agents/lesson-8-experiments.md#experiments)。
 
 <a id="terminal-proposal"></a>
+<a id="to-terminal"></a>
 
-### 实操停点与异常处理
+### 终端三段的停点与异常处理
 
-**Q2 单步闭环（4 镜画面定位表）：**
+**第一段 · 终端 1 追踪一次工具往返。** 在[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)复制 [Q2](../../courseware/ch08/materials.html#query-Q2)。E2、E3、E4 共用同一进程，沿同一个工具请求编号核对；录屏优先固定左右分屏（左 VS Code 看 `agent.py`、右终端 1 跑实验）以减少切窗。下列三个停点内有 6、5、5 个镜头（共 16 镜），每个镜头的画面、操作和口播见对应素材页。
+
+1. **[E2 提出请求](../../courseware/ch08/materials.html?story=8.2-3)（6 镜）。** 从查询函数开始 → 在 `>>>` 手动查 `coffee` → 看源码 `TOOL`（模型不直接跑代码，只开放 `keyword`，程序拼合固定 `db`）→ 看 `ask` 如何随问题发送 `tools` → 在单个 `>` 粘贴 Q2，回滚核对首份 `model_input`（不含 `coffee`）→ 对读 `model_output` 的 `tool_calls` 讲清 Function Calling、决策与工具设计，停在执行前。
+2. **[E3 执行查询](../../courseware/ch08/materials.html?story=8.2-4)（5 镜）。** 先在源码看 `execute` 接住 `tool_calls` 及单轮数量上限 → 看工具名与参数校验（多填 `db` 会被拒绝）→ 定位 `search_datasets(db, word)` → 发题后第一次回车，回滚核对 `tool_input` 请求编号 → 在 `tool_output` 先认 `lerobot/FineART` 再读 `fps=30`，归纳行动与运行控制，确认结果尚在程序手里。
+3. **[E4 回传结果](../../courseware/ch08/materials.html?story=8.2-5)（5 镜）。** 先在源码对照打印输出与 `results.append` 两条去处 → 并排读两次 `ask` → 发题后第二次回车，回滚在第二次 `model_input` 找回记录 → 对读两次 `model_input`（优先用现场自动落盘 JSON 开 VS Code 原生 Diff；新增消息对应观察与上下文工程，不变的 `tools` 对应再决策）→ 揭晓答复与停止原因，从两次回车引到 E5 自动循环。若模型又提出请求，记录为 `next_call_pending`，这条新请求尚未执行，可直接转 E5。
+
+**第三段 16 镜画面定位表**（停点内细分画面，同步在逐字稿框内以行内定位标签呈现）：
 
 | 停点 | 镜号与标题 | 画面与代码/终端定位 | 这一镜要看清什么 |
 | --- | --- | --- | --- |
-| Q2（8.2-4） | ① 快扫 agent.py 全貌 | VS Code · `minimal-agent/agent.py`（约 100 行） | 只认三处：`TOOL` 只开放 `keyword` 藏住 `db`、`run_tool` 做白名单校验、`run` 就是刚才的循环加日志落盘 |
-| Q2（8.2-4） | ② 运行 Q2，核对第一次模型决策 | 终端运行 Q2 → Inspect View `ModelEvent #1` | 首轮输入只有原问与 `tools`；模型通过 Function Calling 主动返回 `tool_calls`（决策） |
-| Q2（8.2-4） | ③ 核对工具执行与 30 fps 结果 | Inspect View · `ToolEvent`（FineART / 30.0） | 核对 `tool_call_id`、数据集 ID 与 `fps=30`，强调“程序查到了 ≠ 模型看到了” |
-| Q2（8.2-4） | ④ 核对第二次输入变化与正常结束 | Inspect View · `ModelEvent #2` 与 `stop_reason` | 输入新增 `assistant` 请求与 `tool` 返回（观察/上下文）；`tools` 仍在；分开核对 `stop` 与证据 |
+| E2（8.2-3） | ① 从查询函数开始 | VS Code · `agent.py` `search_datasets` | 查库本身还是熟悉的 Python 函数（`db`, `keyword`, `LIMIT 5`） |
+| E2（8.2-3） | ② 人工查一次 coffee | 终端 1 · `>>>` 手动查 `coffee` | 一个词可命中多条不同帧率；此时要不要查、查什么都由人决定 |
+| E2（8.2-3） | ③ 给模型看的工具定义 | VS Code · `agent.py` `TOOL` 与函数签名对照 | 模型不直接运行代码；只开放 `keyword`，程序拼合固定 `db` 调函数（工具设计） |
+| E2（8.2-3） | ④ 工具说明怎样跟着问题发出去 | VS Code · `agent.py` `ask(history)` | `messages` 与 `tools` 一起发给模型，查库代码留在程序侧 |
+| E2（8.2-3） | ⑤ 提交帧率题，查看第一次模型输入 | 终端 1 · 提交 Q2 → 首份 `model_input` | 只有原问和 `tools`，没有刚才查过的 `coffee` 和 FineART 记录 |
+| E2（8.2-3） | ⑥ 从 Function Calling 看模型的第一次决策 | 终端 1 · `model_output`（`tool_calls`） | 模型主动提议先查 FineART（决策）；此时尚未执行 |
+| E3（8.2-4） | ① 谁来接住模型的请求 | VS Code · `execute` 接收 `tool_calls` 与数量上限 | 说明书只是引导，动库前装第一道硬安检：一次最多 4 项，超限整批拒绝 |
+| E3（8.2-4） | ② 模型想换个数据库，行不行 | VS Code · `execute` 工具名与参数校验 | 第二道硬安检：只允许 `keyword`，多填 `db` 会被 `invalid_arguments` 拦下 |
+| E3（8.2-4） | ③ 真正查库的是哪一行 | VS Code · `rows = search_datasets(db, word)` | `db` 由程序锁死，`word` 来自模型请求，拼合后查库 |
+| E3（8.2-4） | ④ 执行一次，先核对工具输入 | 终端 1 · 第 1 次回车 → `tool_input` | 核对 `tool_call_id`（取餐号）与传入词 `FineART` |
+| E3（8.2-4） | ⑤ 读出 30 fps，分清谁已经看到了它 | 终端 1 · `tool_output`（FineART / 30.0） | 归纳「行动」与「运行控制」；“程序查到了”不等于“模型看到了” |
+| E4（8.2-5） | ① 同一份结果的两条去处 | VS Code · `show(tool_output)` 与 `results.append` | 打印给人看 vs 装进带请求编号的 `tool` 消息准备交给模型 |
+| E4（8.2-5） | ② 第二次调用拼入完整上下文 | VS Code · `manual` 两次 `ask` 调用 | 拼入原问、请求与工具结果，归纳「上下文工程」 |
+| E4（8.2-5） | ③ 发出第二次调用，确认送达 | 终端 1 · 第 2 次回车 → 第二次 `model_input` | 用同一编号对上 `assistant` 与 `tool`，确认 30 帧已到模型眼前 |
+| E4（8.2-5） | ④ 用 Diff 核对变化与不变 | VS Code Diff · 两次 `model_input` 对比 | 新增记录=「观察」与上下文边界；`tools` 仍在=把选择权继续留给模型 |
+| E4（8.2-5） | ⑤ 揭晓答复，引出自动循环 | 终端 1 · `model_output` 与停止原因 → 切终端 2 | 分开核对 `stop` 与证据；由硬写两次调用引到 E5 自动循环 |
 
-**Q3 多步对照与现场异常兜底。** 两次运行各自生成独立 `.eval` 文件，绝不把两次运行拼成一次讲。若现场某次运行触发 `max_turns`，回指源码中的末轮判断，并如实说明未生成最终回答；若遇到网络异常、模型未调工具或需要对照更清晰的路径差异，先说明现场停点，再在 Inspect View 里切到课前同命令跑出的 `.eval` 日志继续核对。
+**第二段 · 终端 2 读[循环代码](../agents/lesson-8-experiments.md#e5)。** 将刚才两次回车对应到 `execute(reply)` 和更新历史后的下一次 `ask`。看两处退出判断，归纳出最小 Harness 后，明确告诉学员这段代码不需要背：以后 Codex 给出的实现可能复杂得多、甚至换了框架，审查时只要能找到同样几个位置（谁选下一步、模型看到什么、程序在哪儿检查和叫停）就够了。再问程序有没有把剩余额度送给模型，用实际输入核实。代码规定的上限可以在程序侧生效，模型只有收到相应信息才有依据安排剩下几次调用。
+
+**第三段 · 终端 3 和 4 对照[自主运行](../agents/lesson-8-experiments.md#e6)。** 两次都从 [Q3](../../courseware/ch08/materials.html#query-Q3) 独立开始。分别回车提交，自动运行期间无需按键。现场先看发生了什么，再沿记录往回找。
+
+1. 从 `model_input` 中找出 FineART 的 `robot_type=aloha`、`fps=30`。这足以回答 Q2。要满足 Q3，还缺哪条记录？若根本没查到，指出缺口。
+2. 对照候选的类型和帧率。ID 含有 aloha 只能提供检索线索。先在每份记录内按编号对齐请求与结果，再比较两次输入的工具与消息历史，另查程序剩余调用次数。若路径相同，如实说明。若路径不同，找出首次差异，不把不同输入说成相同。
+3. 看模型一次回复里有几项请求、程序执行了几项、返回的结果增加了哪些合格候选。最后对照 `end.reason` 和推荐依据。一次模型回复可以有多个查询。程序正常停止，答复也可能说过了头。
+
+**现场失败或需要补充对照时，怎样切换。**
+
+- 先保留并解释现场结果。可直接说“这一次停在这里。下面换到课前用同一道题跑的记录，看看那次走到了哪一步。”换记录要重新指明运行编号和已有证据。不要把两次运行剪成一条。
+- **Q2。** 未请求工具、未查到目标、网络异常或回传失败时，点当前终端旁的备份。要重讲完整往返，从 [E2](../../courseware/ch08/terminal-output/e2.txt) 开始，沿 Q2-01 的同一编号走到 [E3](../../courseware/ch08/terminal-output/e3.txt) 和 [E4](../../courseware/ch08/terminal-output/e4.txt)。若 E4 又提出请求，指出尚未执行。终端 2 无法打开时，直接看 [E5 源码](../../courseware/ch08/terminal-output/e5.txt)。
+- **Q3。** 若为 `invalid_call_count`，数出单轮超限的请求，说明该批没有执行。若为 `max_turns`，指出最后一次回复的新请求仍未执行。若现场没有可比输入或没有完成推荐，切到课前两份备份。先并排核对第三次输入收到的共同证据，再分别按一次回车。[记录一](../../courseware/ch08/terminal-output/q3-03.txt)直接推荐，[记录二](../../courseware/ch08/terminal-output/q3-04.txt)补查三次后推荐，未新增合格候选。记录一把三份说成了全部，独立核库有 18 份。不要把这句当成正确结论。
+- 终端 1 在 `>>>` 留空会运行 coffee 示例，在单个 `>` 留空才退出，分步提示处输入其他内容会中止。终端 3、4 在确认处输入其他内容可取消。凭据、网络、模型或快照有问题时，先用备份讲完，保留错误记录，另开运行再试。结束后回到[关系图](#loop-recap)。
+
+<a id="terminal-format"></a>
+
+### 模型回答格式与终端展示格式分别定稿
+
+**模型回答格式。** 先按原问核对模型给出的内容。Q2 核对 FineART 的帧率。Q3 至少给出一份有证据支持的替代数据集，列出多份就逐一检查。找到三份合格候选，不能据此断言整个快照只有三份。保留模型实际给出的顺序、措辞和证据不足说明。若要让模型改用表格、固定字段或其他回答形式，先保留现有版本。调整原问、指令或调用参数后，另行运行并重新取证。新的回答要求可能影响模型是否请求工具、查什么和何时停止。旧记录只能说明当时的输入条件。
+
+**终端展示格式。** 现场和备份都录终端原屏。录前只调终端字号和窗口宽度，长输出在终端中回滚对读。Q2 展示实际函数源码、缩进后的请求 JSON 和公开答复。备份的手动示例在同版快照单独执行，模型部分用 Q2-01 的实跑事件回放。E5 显示原程序打印的源码，Q3 用同版程序从事件记录还原输出。保留原始编号、缩进、答复和停止原因。模型说错的地方由讲师指出。
+
+**定稿时机。** 结合录制窗口和语速再确认这两种格式。先确认模型回答要求，若有变化先补跑并重新选材。随后用同一份日志逐项核对终端画面、逐字稿和独立阅读材料。只调整显示方式时，用原记录复核即可。
 
 <a id="loop-recap"></a>
 <a id="mechanism-to-harness"></a>
 
-### [回到关系图（p07b）](../../courseware/ch08/index.html?mode=slides&step=0#p07b)，把四个关口交给 8.3
+### [回到关系图](../../courseware/ch08/index.html?mode=slides&step=0#p07b)，把三个问题交给 8.3
 
-| 画面 | 从最小实验带回来什么 | 回到真实产品检索需求要追问什么 |
+| 画面 | 从最小实验带回来什么 | 回到 [Q1 杯子题](../../courseware/ch08/materials.html#query-Q1)要追问什么 |
 | --- | --- | --- |
-| 关系图 | 循环代码与 Inspect 轨迹完整走通了决策、行动、观察与再选下一步 | 把轮数翻倍，单表 `LIMIT 5` 最小工具能完成排名、统计和任务原文核对吗？ |
-| 工具 | 只能按 ID 片段查 `datasets` 单表，最多返回 5 行且静默截断 | 怎样从真实任务目标反推工具能力与返回契约？ |
-| 上下文 | 请求和工具结果追加回 `messages`，但工具没有说明还有多少条未展示 | 截断或未查完时，下一轮怎样看到已查范围和未查部分？ |
-| 运行控制（+可观测性） | 白名单校验参数、锁死只读 `db`、限制轮数上限，并用 Inspect 记录每轮事件 | 哪些约束必须写死在程序里？怎样让 Trace 从 V0 起就完整可查？ |
+| 关系图 | 从模型发出请求走到程序执行、结果回传和再次选择 | 如果把轮数翻倍，哪一列能证明杯子是放到桌上，还是从桌上拿走？ |
+| 工具 | 只能按 ID 片段查询，返回 ID、机器人类型和帧率等属性 | 怎样取得任务原文，并把它和数据集 ID 对上？ |
+| 上下文 | 程序将请求和工具结果追加到历史中 | 下一轮怎样看出已查的范围、已判读的原文和仍待核对的候选？ |
+| 运行控制 | 程序检查请求并限制模型调用轮数 | 什么时候允许再查？怎样限制轮数、耗时和成本？如果先用完额度，答复能说到哪一步？ |
 
-进入 [8.3](ch08-03-narrative.md) 后，不再拿不到一百行的最小实验代码硬改，而是回到真实的多条件自然语言检索需求与只读数据结构，在控制权边界、工具设计、上下文工程与可观测性四个关口与 Codex 讨论并审查方案。
+进入 [8.3](ch08-03-narrative.md) 后，不再拿最小实验代码硬改，而是回到真实的多条件自然语言检索需求与只读数据结构，在控制权边界、工具设计、上下文工程与可观测性四个关口与 Codex 讨论并审查方案。实验的轮数上限只能说明一种控制方式，其他限制以产品规格和运行证据为准。
+
+收束时明确交代两条顺序的分界：最小实验的任务到此结束，它帮大家看懂了机制；真正做产品不会拿这段十几行的代码硬改，下一节会回到真实需求和数据，把本节看懂的几个位置变成向 Codex 提设计要求和审查方案的依据。
 
 <a id="reading-order"></a>
 <a id="depth"></a>
 
-### 录制、逐字稿与独立阅读衔接
+### 区分录制、逐字稿与独立阅读
 
-- **录制。** PPT 出镜 `p03ea`、`p03f`、`p03g`、`p07b` 四页，中间切 VS Code / 终端 / Inspect View 完成 Q2 与 Q3 实操，无须额外 `productbuild` 工作树或独立回放脚本。
-- **逐字稿与素材页。** 目录按五段六镜组织；`8.2-4` 与 `8.2-5` 的可复制命令、原问与逐镜说明均集中在 [素材清单](../../courseware/ch08/materials.html#section-8.2)。
-- **独立阅读。** 复用同一套四页 PPT；阅读模式下 `p03g` 末帧直接展示完整高亮循环代码与 Q2/Q3 运行命令，学员可按仓库内置的 `agent.py` 自行复现并用 Inspect View 查看调用轨迹。
+- **录制。** PPT 只出镜 `p03ea`、`p03f`、`p07b` 三页，中间以现场终端为主，需要时切到对应的课前备份。以讲清楚机制为目标，不设固定分钟限制；按录制顺序在讲师机试走切屏与终端切换即可。
+- **逐字稿。** 目录按六段八镜组织。每个停点只保留画面定位和一框可编辑口播。终端行先列现场，再列可直接打开的本步备份。操作提示与逐字稿正文分开，原问、启动方式和取材状态放在素材页。PPT 按页和步骤定位，终端按分镜定位，三个停点各有讲述。
+- **独立阅读。** 复用同一套分镜 PPT（不再单设录制跳过页），本机讲师服务可打开同一份终端回放。静态课件链接直接指向对应的纯文本，方便离线核对。
+- **知识深度。** [第 2 课](../../courseware/ch02/lessons/02-iteration/script.json)已展示 Codex 下一次请求中的工具调用与工具返回。这次自己读函数、工具定义和原始请求，重点看调用参数由谁填写、结果怎样送达。保留完整字段，省去 API 配置、SQL 语法和逐项讲解 JSON 格式。原实验命令、Q2/Q3 数据核对、旧题备用记录与实验—产品对应表统一维护在[知识实验指南](../agents/lesson-8-experiments.md#setup)。
