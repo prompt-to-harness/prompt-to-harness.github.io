@@ -91,6 +91,14 @@ for path in sorted(p for directory in content_roots for p in source_files(direct
     # 对照阅读页的定位与材料链接由 screen-plan 动态插入。
     screen_plan = path.parent / 'screen-plan.json'
     script_paths = {urlsplit(script).path for script in page.scripts}
+    # 第 8 课逐字稿由播放器按分镜 ID 动态定位，逐一核对节源中的实际 ID。
+    if path == courseware / 'ch08/speaker.html' and 'narration/viewer.js' in script_paths:
+        for section_file in path.parent.glob('section-8.*.json'):
+            section = json.loads(section_file.read_text())
+            if "storyboard-" + section['section'].replace('.', '-') + ".js" not in script_paths:
+                continue
+            for group in section['groups']:
+                page.ids.update(story['id'] for story in group['stories'])
     if 'speaker-screen.js' in script_paths and screen_plan.is_file():
         plan = json.loads(screen_plan.read_text())
         for frame in plan['frames'] + plan.get('authoring', {}).get('frames', []):
