@@ -10,7 +10,7 @@
 python3 tools/serve-courseware.py
 ```
 
-访问 <http://127.0.0.1:8841/courseware/>，再进入本章。服务以课程仓库为根，确保跨目录的 Starter 模板预览可以加载。字体、脚本和样式在 `courseware/shared/`，无需 npm 安装。外部文档和实际 CLI/模型操作需要相应环境。
+访问 <http://127.0.0.1:8881/courseware/>，再进入本章。服务以课程仓库为根，确保跨目录的 Starter 模板预览可以加载。字体、脚本和样式在 `courseware/shared/`，无需 npm 安装。外部文档和实际 CLI/模型操作需要相应环境。
 
 | 小节 | 演示 |
 | --- | --- |

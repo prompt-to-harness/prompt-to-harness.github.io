@@ -30,7 +30,7 @@ cd prompt-to-harness.github.io
 python3 tools/serve-courseware.py
 ```
 
-然后打开 <http://127.0.0.1:8841/courseware/>。工作目录与练习项目的关系见 [WORKSPACE.md](WORKSPACE.md)。
+然后打开 <http://127.0.0.1:8881/courseware/>。工作目录与练习项目的关系见 [WORKSPACE.md](WORKSPACE.md)。
 
 ## 站点如何发布
 

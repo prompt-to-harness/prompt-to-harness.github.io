@@ -1,23 +1,15 @@
-/* 外框和内圈合为一张图，收束时每次只改正在讲的那一项。 */
-.harness-figure {
-  display: grid; grid-template-columns: 1.5fr 1fr; align-items: center;
-  margin-top: 24px; padding: 26px 24px 18px; gap: 36px;
+/* 外框标题从页标题下方开始，右侧图形从讲师区下方开始。 */
+body.ch08[data-mode="slides"] .harness-loop .scene-content { top: 172px; height: 460px; }
+.harness-narrow { display: none; }
+.harness-core > rect:first-child, .compact-cycle > rect:first-child {
+  fill: var(--p-card); stroke: var(--cm); stroke-width: 2.5;
 }
-.harness-figure::before { background: transparent; }
-.harness-name {
-  position: absolute; left: 32px; top: -22px; padding: 0 13px;
-  background: var(--p-paper); font: 32px/44px var(--p-title);
+.cycle-focus .harness-core > rect:first-child {
+  stroke: var(--c); stroke-width: 4; stroke-dasharray: none; fill: #f4f2ff;
 }
-.harness-core { min-width: 0; }
-.harness-design { margin: 0; display: grid; gap: 18px; }
-.harness-design div { padding: 3px 4px 3px 84px; position: relative; min-height: 76px; align-content: center; }
-.harness-design dt { font: 29px/1.36 var(--p-title); color: var(--ct); }
-.harness-design .intro-icon { position: absolute; width: 66px; left: 5px; top: 50%; transform: translateY(-50%); }
-.harness-design dd { margin: 3px 0 0; font: 20px/1.4 var(--font-body); }
-.harness-design .in-focus::before {
-  content: ""; position: absolute; inset: 0 -4px; background: var(--cl); z-index: -1;
-  border-radius: 7px 12px 8px 12px; filter: url(#p-rough);
-}
+.cycle-focus .supporting-designs { opacity: .57; }
+body.ch08[data-mode="slides"] .recap-muted { opacity: .66; }
+.second-call.pending { opacity: .23; }
 
 /* 三步共用标题。最后一步把操作入口放在阶段选择旁，给时序图留出空间。 */
 .loop-phases { position: absolute; top: -102px; left: 0; display: flex; align-items: center; gap: 27px; }
@@ -31,18 +23,16 @@
 body.ch08[data-mode="slides"] .loop-exchange:not([data-phase="feedback"]) .loop-actions { display: none; }
 body.ch08[data-mode="slides"] :is([data-phase="request"] [data-view="request"],
   [data-phase="result"] [data-view="result"], [data-phase="feedback"] [data-view="feedback"]),
-body.ch08[data-mode="scroll"] .loop-sequence[data-view="all"] { display: block; }
+body.ch08[data-mode="scroll"] .loop-sequence[data-view="feedback"] { display: block; }
 body.ch08[data-mode="scroll"] .agent-loop .course-sketch { min-width: 850px; }
 body.ch08[data-mode="scroll"] .agent-loop .diagram-scroll { overflow-x: auto; }
 .loop-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 body.ch08[data-mode="slides"] .loop-actions { position: absolute; top: -94px; left: 402px; gap: 32px; }
-body.ch08[data-mode="slides"] :is(.loop-actions, .harness-loop) :is(.stage-copy, .stage-link) {
+body.ch08[data-mode="slides"] .loop-actions :is(.stage-copy, .stage-link) {
   position: relative; border: 0; padding: 4px 2px; font: 23px/1.4 var(--p-title);
 }
 body.ch08[data-mode="slides"] .loop-actions .stage-copy { min-width: 120px; color: var(--ink); }
-body.ch08[data-mode="slides"] .harness-loop .stage-copy { position: absolute; top: -88px; left: 0; }
-body.ch08[data-mode="slides"] :is(.loop-reading,.recap-question) { display: none; }
-body.ch08[data-mode="scroll"] p.recap-question { margin: 24px 0 14px; font: 18px/1.7 var(--font-body); }
+body.ch08[data-mode="slides"] .loop-reading { display: none; }
 body.ch08[data-mode="scroll"] .harness-loop .story-frame:not(:last-of-type) { display: none; }
 body.ch08[data-mode="scroll"] #p03ea .story-frame:first-of-type { display: block; }
 body.ch08[data-mode="scroll"] #p03ea .cycle-focus { display: none; }
@@ -57,21 +47,16 @@ body.ch08[data-mode="scroll"] .loop-actions .terminal-backup { display: none; }
 body.ch08[data-mode="scroll"] .loop-reading blockquote { border-left: 3px solid var(--teal); margin: 12px 0; padding: 4px 14px; font: inherit; }
 body.ch08[data-mode="scroll"] .loop-reading pre { font: 16px/1.65 var(--font-code); white-space: pre; overflow-x: auto; padding: 16px; background: #fffcf5; }
 .loop-reading a { color: var(--teal); font-size: 16px; }
-@container (max-width: 1060px) {
-  .harness-design dt { font-size: 24px; }
-  .harness-design dd { font-size: 17px; }
-  .harness-design div { padding-left: 62px; }
-  .harness-design .intro-icon { width: 46px; }
-}
-@container (max-width: 920px) {
-  .harness-figure { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 10px 12px; }
-  .harness-core { width: min(100%, 610px); margin-inline: auto; }
-  .harness-name { font-size: 24px; left: 14px; padding: 0 6px; }
-  .harness-design { gap: 7px; }
-  .harness-design dt { font-size: 21px; }
-  .harness-design dd { font-size: 16px; }
-  .harness-design div { min-height: 52px; }
-  body[data-mode="scroll"] .harness-loop .course-sketch { min-width: 0; }
+@container (max-width: 879px) {
+  .harness-wide { display: none; }
+  .harness-narrow { display: block; max-width: 520px; margin-inline: auto; }
+  .harness-narrow b { font: 27px var(--p-title); }
+  body[data-mode="scroll"] .harness-narrow .course-sketch {
+    min-width: 0; max-width: 250px; margin: 10px auto;
+  }
+  .harness-narrow dl { display: grid; gap: 14px; margin: 16px 0 0; }
+  .harness-narrow dt { font: 23px var(--p-title); color: var(--ct); }
+  .harness-narrow dd { font: 16px/1.5 var(--font-body); margin: 5px 0; }
 }
 @container (max-width: 849px) {
   .loop-sequence::before { content: '左右滑动查看完整时序图'; display: block; font: 15px/2.2 var(--font-body); color: var(--muted); }

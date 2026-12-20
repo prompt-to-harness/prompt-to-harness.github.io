@@ -57,3 +57,9 @@
 ## 验证
 
 推送前运行 `make check`（具体检查见 `Makefile`，CI 跑同样的检查）；首次使用先运行 `make setup` 安装浏览器检查依赖。2.1 的静态查看器是生成物、不提交：`make viewers` 重新生成（`make check` 已包含），不要手改或提交 `*.html` 查看器。
+
+## 第 8 课
+
+- **权限与无 skill 试行**：第 8 课的 Discussion 和各节备课稿默认只读，只改讲师[明确授权的文档与内容](docs/outline/README.md#write-permission)；第 8 课试行无 skill 备课，不加载或调用任何 skill，直接用仓库文档、原始资料和检查脚本核对留档。
+- **入口与推进**：先读 [Discussion](docs/outline/ch08-discussion.md) 主线与四节设计，再查[文档职责](docs/agents/sources-of-truth.md#lesson-8)。维护课件先看[本课写入规则](courseware/ch08/AGENTS.md)，按[维护指南](courseware/ch08/README.md)选择操作。
+- 按依赖并行推进 [P 产品](docs/agents/lesson-8-agent-build.md)、[E 实验](docs/agents/lesson-8-experiments.md)、[T 教学材料](docs/agents/lesson-8-teaching.md)（查[各节进度](docs/outline/ch08-discussion.md#teaching)）。产品与实验代码只在 `productbuild` 独立工作树开发。

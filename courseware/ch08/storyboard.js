@@ -50,7 +50,7 @@
     const card = el('article', 'story-frame');
     card.dataset.reveal = step;
     if (scene.layout === 'harness-loop') {
-      window.harnessLoop.relation(card, scene, step, copyButton);
+      window.harnessLoop.relation(card, scene, step);
       return card;
     }
     if (scene.layout === 'agent-loop') {
