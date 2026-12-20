@@ -167,7 +167,7 @@ def prepare_ch08_release(out: Path):
     lesson = read_lesson(ROOT / 'courseware/ch08/lesson.js')
     lesson['publicSlides'] = True
     lesson['scenes'] = [scene for scene in lesson['scenes']
-                        if scene['segment'].split()[0] in {'8.1', '8.2', '8.3'}]
+                        if scene['segment'].split()[0] in {'8.1', '8.2', '8.3', '8.4'}]
     for scene in lesson['scenes']:
         del scene['script']
         scene['steps'] = [scene['title']] * len(scene['frames'])
