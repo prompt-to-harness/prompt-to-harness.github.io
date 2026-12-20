@@ -242,16 +242,9 @@
     ];
   }
 
-  // P3：先向 Codex 追问，再把边界写进第一份能单独测试的开发请求。
-  function design(step, prompt) {
-    if (step === 4) return assembly(0);
-    if (step === 3) return [
-      question('可以直接发给 Codex 的提示词  ·  教学示例'),
-      icon('program', 117, 208, 146), t(117, 334, '先不接模型', 'tool', 27),
-      rect(247, 80, 901, 311, {clean: true, role: 'ink', radius: 15}),
-      mark(282, 132, 143),
-      ...prompt.map((row, i) => label(289, 130 + i * 53, row, 25)),
-    ];
+  // P3：确定第一版的范围、测试顺序和验收依据。
+  function design(step) {
+    if (step === 3) return assembly(0);
     if (step === 2) return [
       question('提示词里写了“只读”，谁来把关？'),
       icon('model', 192, 187, 157), t(192, 326, '模型提出 SQL'),
@@ -267,7 +260,7 @@
       ['inspect', '怎么验收？', '再问一次摄像头那道题', '查统计范围和计数单位'],
     ];
     return [
-      question(step ? '把第一版的范围说清楚' : '假设 Codex 还建议加缓存、做自动重试……'),
+      question(step ? '把第一版的范围说清楚' : '模型和工具一起跑，查不出结果怎么排查？'),
       ...rows.map(([pic, ask, what, next], i) => {
         const x = 200 + 384 * i;
         return [
@@ -468,7 +461,7 @@
 
   const views = {gap, evidence, design, tools, connect, context, control, trace, channels, delivery};
 
-  function render(card, scene, cue, step, {el, copyButton}) {
+  function render(card, scene, cue, step, {el}) {
     const {view, frames} = scene;
     card.classList.add('schema', 'hd-frame', 'hd-' + view);
     const {frame} = cue;
@@ -487,7 +480,7 @@
     const sketch = el('div', 'hd-sketch');
     // 新增的决策步骤有独立的图，不占后面代码、实验和运行流程图的展开编号。
     const part = frames.slice(0, step).filter(f => !f.decision).length;
-    const art = frame.decision ? decisions[frame.decision](frame.selected) : views[view](part, frame.examplePrompt || cue.prompt);
+    const art = frame.decision ? decisions[frame.decision](frame.selected) : views[view](part, cue.prompt);
     sketch.innerHTML = svg(scene.id + '-design-' + step, scene.steps[step], art, {height: 460});
     card.append(sketch);
     const last = step === frames.length - 1;
@@ -496,13 +489,6 @@
     if (frame.decision ? frame.selected : cases[view]?.includes(part)) card.classList.add('hd-case');
     if (last) card.append(el('p', 'hd-summary', scene.lead));
     const controls = el('div', 'hd-controls');
-    if (frame.examplePrompt) {
-      window.lessonPrompts[cue.id] = frame.examplePrompt.join('\n');
-      const copy = copyButton(cue.id);
-      copy.classList.add('hd-open');
-      copy.textContent = '复制示例提示词';
-      controls.append(copy);
-    }
     if (frame.href) controls.append(link(frame.href, frame.linkLabel, 'hd-open'));
     if (last) {
       // 阅读版的验收清单只显示末步，也需要保留上一步的回答选段。
