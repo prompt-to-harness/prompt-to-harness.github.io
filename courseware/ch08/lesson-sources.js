@@ -5,60 +5,63 @@ const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.l
 // 登记表保持标准 JSON，本机课件服务按分镜编号读取同一份产品地址。
 window.lessonSources = {
   "8.1-html-1": {
-    "title": "8.1-html-1 · Workflow 检索助手",
+    "title": "8.1-html-1 · Workflow 空白产品页",
     "task": "8.1 · 本机产品（①）",
-    "need": "本机实跑页，默认端口 8863。与 Agent 共用双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
+    "need": "空白页应显示 0 次模型调用。提交问题会请求模型。",
     "localOnly": true,
     "url": "http://127.0.0.1:8863/"
   },
   "8.1-html-2": {
     "title": "8.1-html-2 · Agent 检索助手",
-    "task": "8.1 · 本机产品（②）",
-    "need": "本机实跑页，默认端口 8865。与 Workflow 共用同一份数据集快照、双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
+    "task": "8.1 · 本机预演（②）",
+    "previewLabel": "Agent 离线模拟",
+    "need": "Agent 仅提供 5 个只读模拟样例，不能现场提问。样例不含 Q1、Q2、Q3，不能用作同题对照或换题回放。",
     "localOnly": true,
     "url": "http://127.0.0.1:8865/"
   },
   "8.1-html-3": {
-    "title": "8.1-html-3 · Agent 同题重跑快照 #1（预设）",
+    "title": "8.1-html-3 · Agent Q1 同题重跑快照 #1",
     "task": "8.1 · 同题重跑（③）",
-    "need": "现场可直接在 Agent 网页重跑 D01 或 D04；如需离线对照可另存重跑快照 HTML。",
+    "need": "等产品确定后补跑快照 HTML（同名保存为 snapshots/8.1-html-3.html 或填地址），与 ② 对照首次差异或一致到停止。",
     "url": null
   },
   "8.1-html-4": {
-    "title": "8.1-html-4 · Agent 同题重跑快照 #2（预设）",
+    "title": "8.1-html-4 · Agent Q1 同题重跑快照 #2（预设）",
     "task": "8.1 · 同题重跑（预设）",
-    "need": "预设重跑位置，按需补跑快照 HTML。",
+    "need": "预设重跑位置，等产品确定后按需补跑快照 HTML。",
     "url": null
   },
   "8.1-html-5": {
-    "title": "8.1-html-5 · D04 统计计数对照快照（预设）",
+    "title": "8.1-html-5 · Agent Q2 查 FineART 帧率",
     "task": "8.1 · 换题观察（④）",
-    "need": "现场可直接点击两版网页的 D04 示例；如需离线回放可另存快照 HTML。",
+    "need": "等产品确定后补跑 Q2，保留 Agent 查到 FineART 帧率的网页快照。",
     "url": null
   },
   "8.1-html-6": {
-    "title": "8.1-html-6 · LeRobot 安装无关题对照快照（预设）",
+    "title": "8.1-html-6 · Agent Q3 推荐替代数据集（预设）",
     "task": "8.1 · 换题观察（⑤ 预设）",
-    "need": "现场可直接点击两版网页的「LeRobot 怎么安装？」示例；如需离线回放可另存快照 HTML。",
+    "need": "等产品确定后按需补跑 Q3，保留核对机器人类型、比较帧率和给出推荐的网页快照。",
     "url": null
   },
   "8.2-terminal-1": {
-    "title": "Q2 最小 Agent 与 Inspect 核对",
-    "task": "单步闭环 · minimal-agent/agent.py + Inspect View",
-    "need": "在仓库根目录配置 MINIMAX_API_KEY 后运行最小 Agent 查 FineART 帧率，再打开 Inspect View 核对两次 ModelEvent 与一次 ToolEvent。",
-    "commands": [
-      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"FineART 这个数据集的帧率是多少？\"",
-      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
-    ]
+    "title": "Q2 工具调用实验",
+    "task": "E2–E4 · 同一次运行",
+    "need": "先手动查 coffee，再输入一次 Q2。三个停点共用终端 1。备份的模型请求、工具执行和答复都取自 Q2-01，在回放终端按回车继续。"
   },
   "8.2-terminal-2": {
-    "title": "Q3 多步自主运行对照",
-    "task": "独立跑两次 · minimal-agent/agent.py + Inspect View",
-    "need": "在仓库根目录独立运行两次 Q3，随后在 Inspect View 中切换两份 .eval 日志，对照 FineART 基准、候选字段、决策路径、停止原因与最小版本局限。",
-    "commands": [
-      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？\"",
-      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
-    ]
+    "title": "最小 Agent 的循环代码",
+    "task": "E5 · 只读代码",
+    "need": "只读自动循环，定位模型调用、退出条件和历史更新。备份保留程序打印的同版 agent.py 第 197–208 行。"
+  },
+  "8.2-terminal-3": {
+    "title": "Q3 第一次独立运行",
+    "task": "E6 · 现场一",
+    "need": "回车确认 Q3 后自动执行。先保留本次结果或停止原因。备份一从 Q3-03 第三次模型输入开始。"
+  },
+  "8.2-terminal-4": {
+    "title": "Q3 第二次独立运行",
+    "task": "E6 · 现场二",
+    "need": "再次确认同一句 Q3，独立运行。备份二从 Q3-04 的相同证据开始。先看两份输入，再在两个终端各按一次回车。"
   },
   "cupTask": {
     "title": "杯子任务",

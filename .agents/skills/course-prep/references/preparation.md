@@ -1,6 +1,6 @@
 # 全课共用的备课方法
 
-写作与文案规范见[编辑约定](../../../../docs/agents/editing-conventions.md)。
+按编号读取完整正文：从仓库根目录运行 `python3 tools/read-editorial-rules.py ED-编号 ...`；合并去重，已读且未变的不重读，缺号或截断时补取并核对结束标记。 协调内容分工与教学同步读 ED-003、ED-017；整理源和生成入口读 ED-011；交接状态读 ED-015。只定位目录不默认加载其他规则；涉及具体讲法时转对应方法。
 
 > 在本课程仓库使用时，备课方法以本 Skill 为准；编辑判据、视觉参数与实现资料按当前 `docs/production/` 的明确职责读取；包内 `assets/course-reference/docs/production/` 是跨项目参照快照，不覆盖仓库真源。历史工具与检查能力须按当前环境核实。
 

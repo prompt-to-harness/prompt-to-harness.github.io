@@ -12,6 +12,21 @@ from hashlib import sha256
 from pathlib import Path
 
 JOURNAL = "fixed-paths.json"
+DEFAULT_MAPPING = {
+    "section-8.2.json": "courseware/ch08/section-8.2.json",
+    **{
+        name: "courseware/ch08/" + name
+        for name in (
+            "lesson.js",
+            "script.json",
+            "storyboard-scripts.json",
+            "storyboard-8-2.js",
+            "lesson-sources.js",
+            "harness-loop.js",
+        )
+    },
+    "outline-preview.md": "docs/outline/ch08-02-narrative.md",
+}
 
 
 def _api(fn):
@@ -26,14 +41,14 @@ def _api(fn):
 
 
 def _targets(state, root, mapping):
-    if root is None or not mapping:
-        raise ValueError("须显式指定固定根目录与文件映射")
-    root = Path(root)
+    if root is not None and not mapping:
+        raise ValueError("指定固定根目录时须显式指定映射")
+    root = Path(root) if root is not None else Path(state) / "preview"
     if root.is_symlink():
         raise ValueError("固定根目录不能是符号链接")
     root = root.resolve()
     result = {}
-    for name, rel in mapping.items():
+    for name, rel in (DEFAULT_MAPPING if mapping is None else mapping).items():
         p = root / rel
         if (
             not name

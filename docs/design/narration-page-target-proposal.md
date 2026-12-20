@@ -284,7 +284,7 @@
 - [讲述形成案例](../../.agents/skills/course-prep/references/narration-cases.md)：Reference、全局小结与实际观察改变判断的经验。
 - [逐字稿改稿案例](../../.agents/skills/course-prep/references/spoken-script-cases.md)：保留必要中间结果和解释过程。
 - [通用起步包说明](../../.agents/skills/course-prep/assets/narration-template/README.md)：现有模板能力与接入边界。
-- [编辑约定](../agents/editing-conventions.md)：已有编辑底线与写作规范。
+- [编辑规范](../production/editorial-checklist.md)：已有编辑底线与需要共同核对的规定。
 
 ## 16. Discussion 的组织方案（2026-11-12 讨论记录）
 

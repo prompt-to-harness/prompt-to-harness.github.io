@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 370" width="1168" height="370"
+     role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Agent 循环 · 模型根据反馈选择下一步</title>
+  <desc id="desc">模型可以给出答复，也可以提出查询。程序检查并执行工具，取得记录，再把记录加入下一次输入。模型收到反馈后重新选择。</desc>
+  <defs>
+    <style>
+      text { font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+             font-size:21px; fill:#384555; text-anchor:middle }
+      .heading { font-size:26px; font-weight:700; fill:#243042 }
+      .model { fill:#473faf }
+      .action { fill:#086c60 }
+      .feedback { fill:#905416 }
+      .label { font-weight:600; font-size:21px }
+      .node { stroke-width:2.2 }
+      .wire, .icon { fill:none; stroke-linecap:round; stroke-linejoin:round }
+      .wire { stroke-width:3.2 }
+      .icon { stroke-width:2.7 }
+      /* 无片段引用时显示完整闭环。两个片段只控制新增的图层。 */
+      #reply:target ~ .top { transform:translateY(111px) }
+      #reply:target ~ .query, #reply:target ~ .return,
+      #query:target ~ .return { display:none }
+    </style>
+    <marker id="ink" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 0.7 5 3 1 5.3" stroke="#445064" stroke-width="1.1" fill="none"/>
+    </marker>
+    <marker id="green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 0.7 5 3 1 5.3" stroke="#087467" stroke-width="1.1" fill="none"/>
+    </marker>
+    <marker id="ochre" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 0.7 5 3 1 5.3" stroke="#a45a0e" stroke-width="1.1" fill="none"/>
+    </marker>
+  </defs>
+  <g id="reply"/>
+  <g id="query"/>
+  <g class="top">
+    <path class="wire" stroke="#445064" marker-end="url(#ink)" d="M300 74H423"/>
+    <path class="wire" stroke="#445064" marker-end="url(#ink)" d="M739 74H862"/>
+    <rect class="node" x="8" y="18" width="291" height="112" rx="22" fill="#fffefa" stroke="#91978e"/>
+    <g class="icon" transform="translate(39 54)" stroke="#445064">
+      <circle cx="17" cy="9" r="8"/>
+      <path d="M1 37v-3a16 13 0 0 1 32 0v3"/>
+    </g>
+    <text class="heading" x="178" y="66">用户提问</text>
+    <text x="178" y="103">查 FineART 的帧率</text>
+    <rect class="node" x="430" y="12" width="308" height="124" rx="22" fill="#ebe9fc" stroke="#6155c7"/>
+    <g class="icon" transform="translate(459 54)" stroke="#5046ae">
+      <path d="M20 0v8M3 20H0v10h3m34-10h3v10h-3"/>
+      <rect x="3" y="9" width="34" height="31" rx="9"/>
+      <path d="M14 19v5m12-5v5m-10 8h8"/>
+    </g>
+    <text class="heading model" x="610" y="66">模型选择下一步</text>
+    <text x="610" y="103">依据目标和当前信息</text>
+    <rect class="node" x="869" y="18" width="291" height="112" rx="22" fill="#fffefa" stroke="#91978e"/>
+    <g class="icon" transform="translate(896 55)" stroke="#445064">
+      <path d="M8 1h21q7 0 7 7v14q0 7-7 7H15L5 37v-9q-4-1-4-6V8Q1 1 8 1Z"/>
+      <path d="M10 11h17m-17 8h11"/>
+    </g>
+    <text class="heading" x="1040" y="66">返回答复</text>
+    <text x="1040" y="103">给出帧率或说明局限</text>
+  </g>
+  <g class="query">
+    <path class="wire" stroke="#087467" marker-end="url(#green)"
+          d="M507 137V165Q507 193 479 193H182Q154 193 154 221V239"/>
+    <text x="330" y="178" class="label action">提出查询请求</text>
+    <rect class="node" x="8" y="246" width="291" height="112" rx="20" fill="#def3ec" stroke="#168577"/>
+    <g class="icon" transform="translate(32 282)" stroke="#087467">
+      <ellipse cx="18" cy="7" rx="16" ry="6"/>
+      <path d="M2 7v26c0 8 32 8 32 0V7M2 20c0 8 32 8 32 0"/>
+    </g>
+    <text class="heading action" x="176" y="295">程序调用工具</text>
+    <text x="176" y="331">检查后查询数据库</text>
+    <path class="wire" stroke="#087467" marker-end="url(#green)" d="M300 302H423"/>
+    <rect class="node" x="430" y="246" width="308" height="112" rx="20" fill="#f2faf6" stroke="#168577"/>
+    <g class="icon" transform="translate(459 285)" stroke="#087467">
+      <rect x="1" y="1" width="37" height="33" rx="5"/>
+      <path d="M2 12h35M2 23h35M14 2v31"/>
+    </g>
+    <text class="heading action" x="610" y="295">工具返回记录</text>
+    <text x="610" y="331">程序拿到查询结果</text>
+  </g>
+  <g class="return">
+    <path class="wire" stroke="#a45a0e" marker-end="url(#ochre)" d="M739 302H862"/>
+    <rect class="node" x="869" y="246" width="291" height="112" rx="20" fill="#fff0d4" stroke="#b87520"/>
+    <g class="icon" transform="translate(892 282)" stroke="#995513">
+      <path d="M25 39H7q-5 0-5-5V7q0-5 5-5h19q5 0 5 5v11M10 12h13M10 19h8"/>
+      <path d="M31 24v15m-7.5-7.5h15"/>
+    </g>
+    <text class="heading feedback" x="1039" y="295">程序更新上下文</text>
+    <text x="1039" y="331">把记录加入下次输入</text>
+    <path class="wire" stroke="#a45a0e" marker-end="url(#ochre)"
+          d="M1014 245V221Q1014 193 986 193H689Q661 193 661 165V143"/>
+    <text x="838" y="178" class="label feedback">再次调用模型</text>
+  </g>
+</svg>

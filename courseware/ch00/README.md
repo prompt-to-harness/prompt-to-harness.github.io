@@ -9,7 +9,7 @@
 - [讲解全文（双讲师访谈）](speaker.html)
 - [0.2 课前准备](lessons/02-preparation/index.html) · [讲解全文](lessons/02-preparation/speaker.html)：安装 App 与 CLI 并接入模型，取得练习项目、练习 git status/diff，启动欢迎页；0.1 末页引导学员进入 0.2
 
-在仓库根目录运行 `python3 tools/serve-courseware.py`，从 <http://127.0.0.1:8881/courseware/> 进入，或直接打开 <http://127.0.0.1:8881/courseware/ch00/?mode=slides>。播放器复用 `courseware/shared/`，演示画布复用 `courseware/shared/presentation.css` 与 `presentation.js`，本章字体与合照位于 `assets/`，均为本地资源。
+在仓库根目录运行 `python3 tools/serve-courseware.py`，从 <http://127.0.0.1:8841/courseware/> 进入，或直接打开 <http://127.0.0.1:8841/courseware/ch00/?mode=slides>。播放器复用 `courseware/shared/`，演示画布复用 `courseware/shared/presentation.css` 与 `presentation.js`，本章字体与合照位于 `assets/`，均为本地资源。
 
 方向键翻页，`T` 切换阅读/演示，`R` 切换专注演示。演示设置提供全屏与人像辅助框；辅助框只用于画面布局参考，不会打开摄像头。每题两人分别回答，奇数题 A 先答、偶数题 B 先答；讲师 A 为缪东旭，讲师 B 为李阳。
 

@@ -30,17 +30,12 @@ small { color: #586474; }
 .instruction p + p { margin-top: .7em; }
 .terminal-item header { gap: 6px 16px; font-size: 16px; }
 .terminal-item header > a:first-child { flex-basis: 100%; font-size: 19px; font-weight: 600; }
+.terminal-pair { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; }
+.terminal-source .terminal-backup { display: inline-block; margin-left: 1em; }
+.terminal-backup { font-weight: 600; }
+.terminal-item header a:last-child { margin-left: 0; }
 .terminal-source small { display: block; margin-top: .2em; }
 .terminal-source[aria-current] { border-left: 3px solid #09695f; padding-left: .7em; }
-.cmd-box {
-  display: flex; align-items: flex-start; gap: 12px; margin-top: 10px;
-  padding: 10px 12px; border: 1px solid #d2cfc3; border-radius: 6px; background: #fffdf7;
-}
-.cmd-box pre {
-  flex: 1; margin: 0; font: 14px/1.5 'Course Mono', ui-monospace, monospace;
-  white-space: pre-wrap; overflow-wrap: anywhere;
-}
-.cmd-copy { flex: none; padding: 6px 12px; font-size: 14px; }
 #terminal-state { color: #46534c; font-size: 17px; }
 .station .instruction > div { min-width: 0; }
 .station footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0 24px; }
