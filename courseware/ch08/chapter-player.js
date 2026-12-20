@@ -13,6 +13,25 @@
       `<p>${name}</p><div class="p-term" data-copy="${command}">${command}</div>`
     ).join('') + '<p>两个服务就绪后，点「打开两版产品」。结束时在两个终端分别按 Ctrl+C。</p>',
   };
+  const gap = scenes.find(scene => scene.id === 'p11');
+  if (!window.lesson.publicSlides && gap) {
+    const question = gap.cues[2].prompt.replaceAll("'", "'\\''");
+    const command = `uv run python courseware/ch08/materials/minimal-agent/agent.py '${question}'`;
+    gap.repro = {
+      label: '命令行',
+      steps: [{text: '在仓库根目录配置好 MINIMAX_API_KEY 后，从前两条命令中任选一条提问，运行结束后用第三条打开日志。调用模型可能产生费用。'}],
+      html: [
+        ['8.2 最小 Agent · 最多 4 轮', command],
+        ['8.2 最小 Agent · 最多 40 轮', command + ' --max-turns 40'],
+        ['Inspect View · 查看运行日志', window.lessonSources['8.2-terminal-1'].commands[1]],
+      ].map(([label, line]) => {
+        const term = document.createElement('div');
+        term.className = 'p-term';
+        term.dataset.copy = term.textContent = line;
+        return `<p>${label}</p>${term.outerHTML}`;
+      }).join(''),
+    };
+  }
   const oldCues = new Map();
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
@@ -148,6 +167,11 @@
     const {current, step, mode} = detail;
     const scene = scenes[current];
     updateSectionButtons(scene, mode);
+    const commands = document.querySelector('#p11 .p-repro');
+    if (commands) {
+      commands.hidden = mode === 'slides' && (scene !== gap || step !== 2);
+      if (commands.hidden) commands.open = false;
+    }
     const docLink = document.querySelector('.script-link');
     if (docLink) docLink.hash = scene.cues[step].id;
     const page = locator.label(scene.id, mode === 'slides' && !scene.singleStop ? step : undefined);

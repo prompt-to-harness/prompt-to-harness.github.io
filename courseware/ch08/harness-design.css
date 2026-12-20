@@ -3,7 +3,6 @@ body.ch08[data-mode="slides"] .harness-design h2 { top: 90px; font-size: 42px; t
 body.ch08[data-mode="slides"] .harness-design .lede { display: none; }
 body.ch08[data-mode="slides"] .harness-design .scene-content { top: 172px; height: 460px; }
 .hd-frame { position: relative; }
-.hd-frame .hd-rule { fill: none; stroke: #bdbbb3; stroke-width: 1.4; }
 .hd-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 15px 28px; }
 .ch08 .hd-controls :is(.stage-link, .stage-copy) {
   padding: 3px; border: none; color: var(--teal); cursor: pointer;
@@ -15,7 +14,7 @@ body.ch08[data-mode="slides"] .harness-design .scene-content { top: 172px; heigh
 body.ch08[data-mode="slides"] .hd-frame .hd-reading { display: none; }
 body.ch08[data-mode="slides"] .hd-frame .hd-open { position: absolute; right: 37px; bottom: 13px; }
 body.ch08[data-mode="scroll"] .harness-design .scene-content { container-type: inline-size; }
-body.ch08[data-mode="scroll"] .hd-frame:not(:last-of-type):not(.hd-reference) { display: none; }
+body.ch08[data-mode="scroll"] .hd-frame:not(:last-of-type):not(.hd-case) { display: none; }
 body.ch08[data-mode="scroll"] .hd-controls { margin-top: 12px; }
 @container (max-width: 840px) {
   .hd-sketch { overflow-x: auto; }
@@ -24,17 +23,38 @@ body.ch08[data-mode="scroll"] .hd-controls { margin-top: 12px; }
   .hd-summary { display: grid; gap: 12px; margin-top: 18px; font: 17px/1.6 var(--font-body); overflow-wrap: anywhere; }
   .ch08 .hd-controls :is(.stage-link, .stage-copy) { white-space: normal; font-size: 20px; }
 }
-.hd-reference .hd-caption { margin: 0 0 12px; text-align: center; font: 29px/1.4 var(--p-title); }
-.ch08 .hd-reference .hd-citation { display: block; text-align: center; font: 20px/1.45 var(--font-body); color: var(--teal); text-decoration: underline; }
-.hd-citation img { display: block; margin: 0 auto 16px; width: 88%; max-height: 332px; object-fit: contain; }
-body.ch08[data-mode="slides"] .hd-reference .hd-caption { padding-top: 10px; }
-body.ch08[data-mode="slides"] .hd-citation img { height: 310px; }
-.ch08 .hd-reference .hd-citation { white-space: normal; border: 0; }
-body.ch08[data-mode="scroll"] .hd-reference { margin-bottom: 32px; }
-.hd-reference-pair .hd-ref-grid { display: grid; gap: 10px; align-content: center; height: 100%; }
-.hd-reference-pair .hd-caption { margin: 0 0 4px; padding-top: 0; font-size: 23px; }
-.hd-reference-pair .hd-citation { font-size: 16px; }
-.hd-reference-pair .hd-citation img { width: 84%; max-height: 126px; height: auto; margin: 0 auto 4px; }
-body.ch08[data-mode="slides"] .hd-reference-pair .hd-caption { padding-top: 0; }
-body.ch08[data-mode="slides"] .hd-reference-pair .hd-citation img { height: auto; max-height: 124px; }
-body.ch08[data-mode="scroll"] .hd-reference-pair .hd-ref-grid { height: auto; gap: 24px; }
+
+/* 导读使用原课件的展示比例。录制时保留页码、校标和下方的章节进度。 */
+.ch08 .hd-controls .hd-guide-link::before {
+  content: '</>'; font: 700 .77em var(--font-code); margin-right: .4em; display: inline-block;
+}
+.hd-guide {
+  position: fixed; width: min(91vw, 1100px); height: min(80dvh, 680px);
+  max-width: none; max-height: none; padding: 0; overflow: hidden;
+  border: 1px solid #c9c8bd; border-radius: 16px; background: #f4f2eb;
+  box-shadow: 0 18px 65px #14222e38;
+}
+.hd-guide::backdrop { background: #14222e54; }
+.hd-guide iframe { display: block; width: 100%; height: 100%; border: none; }
+body:has(.hd-guide[open]) { overflow: hidden; }
+.hd-guide.hd-command { width: min(92vw, 860px); height: min(76dvh, 500px); }
+@media (min-width: 980px) and (min-height: 640px) {
+  body.ch08[data-mode="slides"] .hd-guide {
+    margin: 0; inset: auto; left: 50%;
+    /* 只替换这一页的正文；标题、讲师位和进度保留。 */
+    top: calc(var(--camera-top) + 130px * var(--slide-scale));
+    width: 1176px; height: 496px; transform-origin: center top;
+    border: 0; border-radius: 0; box-shadow: none;
+    transform: translateX(-50%) scale(var(--slide-scale));
+  }
+  body.ch08[data-mode="slides"] .hd-guide:not(.hd-command)::backdrop { background: transparent; }
+  body.ch08[data-mode="slides"]:has(.hd-guide:not(.hd-command)[open]) .hd-frame { visibility: hidden; }
+  body.ch08[data-mode="slides"] .hd-guide.hd-command {
+    width: 910px; height: 330px; border-radius: 14px;
+    top: calc(var(--camera-top) + 245px * var(--slide-scale));
+    box-shadow: 0 16px 60px #14222e35;
+  }
+}
+@media (max-width: 640px) {
+  .hd-guide { width: 100vw; height: 86dvh; border: none; border-radius: 14px; }
+}

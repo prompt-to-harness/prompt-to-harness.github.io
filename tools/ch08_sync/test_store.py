@@ -147,12 +147,13 @@ class JointEditing(unittest.TestCase):
         frame = design["slide"]["steps"][-1]["frame"]
         original = copy.deepcopy(frame)
         scene = render.render_slide(
-            doc, doc["groups"][1], design, self.root / CH, self.store.read_queries()["queries"]
+            doc, doc["groups"][0], design, self.root / CH, self.store.read_queries()["queries"]
         )
         self.assertEqual(frame, original)
         last = scene["frames"][-1]
-        self.assertEqual(last["topic"], doc["groups"][2]["label"].split(" · ")[-1])
-        self.assertTrue(last["href"].endswith("walkthrough/index.html#tool"))
+        self.assertEqual(doc["groups"][1]["stories"][0]["id"], "8.3-7")
+        self.assertEqual(last["topic"], doc["groups"][1]["label"].split(" · ")[-1])
+        self.assertTrue(last["href"].endswith("walkthrough/index.html#tool-2"))
         self.assertTrue(last["links"][-1]["href"].endswith("replay/index.html#start"))
 
         # 讲师机的服务只能从素材页进入，不能由公开 PPT 直接打开。
@@ -160,6 +161,21 @@ class JointEditing(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "可公开"):
             self.store.edit(payload, section=True, cli=True, preview=True)
         self.assertFalse(self.changes())
+
+    def test_design_guide_matches_code_stories_and_offline_checks(self):
+        doc = self.store.read_section("8.3")["section"]
+        stories = {s["id"]: s for s in render.stories(doc)}
+        for before, code in (("1", "2"), ("5", "7"), ("28", "6"), ("22", "11"), ("23", "12")):
+            with self.subTest(code=code):
+                frame = stories["8.3-" + before]["slide"]["steps"][-1]["frame"]
+                link = stories["8.3-" + code]["links"][0]
+                self.assertEqual(frame["source"], link["source"])
+                self.assertEqual(frame["anchor"], link["anchor"])
+        self.assertEqual(stories["8.3-11"]["links"][0]["promptKey"], "D36")
+        for step in stories["8.3-21"]["slide"]["steps"][:3]:
+            frame = step["frame"]
+            href = render.linked_url(doc["sources"][frame["source"]], frame)
+            self.assertTrue(href.endswith("walkthrough/index.html?cmd=checks#guard-4"))
 
     def test_archived_material_uses_per_story_anchor(self):
         payload = self.store.read_section("8.3")
