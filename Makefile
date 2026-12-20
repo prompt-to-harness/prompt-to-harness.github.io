@@ -1,5 +1,5 @@
-# 推送前跑 `make check`；CI 跑同样的检查。首次使用先 `make setup`。
-.PHONY: setup viewers check links serve
+# 推送前跑 `make check`；CI 跑同样的检查。日常本地迭代可跑 `make check-fast`。首次使用先 `make setup`。
+.PHONY: setup viewers check-fast check links serve
 
 setup:
 	uv run playwright install chromium
@@ -10,22 +10,27 @@ viewers:
 	uv run courseware/ch02/materials/request/run-20261024/build-records.py
 	uv run courseware/tools/tracekit.py courseware/ch02/lessons/01-request/trace/evidence.json courseware/ch02/lessons/02-iteration/trace/evidence.json courseware/ch02/lessons/03-review/trace/evidence.json courseware/ch02/lessons/04-publish/trace/evidence.json
 
-check: viewers
+# 全课快速静态检查（构建、单测、引用与冻结校验；不生成 viewers、不启动浏览器）
+check-fast:
 	python3 tools/lerobot-ui/build.py --check
 	uv run --locked python tools/ch07_presentation.py --check
 	uv run --locked python tools/check-ch07-l72-freeze.py
 	uv run --locked python tools/check-ch07-l74-freeze.py
-	uv run --locked python tools/check-ch07-layout.py
+	python3 tools/ch08-edit.py check
+	uv run --locked python -m unittest discover -s courseware/ch08/product -v
 	uv run courseware/tools/check-courseware.py
-	uv run python tools/test_script_comments.py
 	uv run tools/build-site.py
+	uv run courseware/tools/check-links.py
+
+check: viewers check-fast
+	uv run --locked python tools/check-ch07-layout.py
+	uv run python tools/test_script_comments.py
 	uv run --locked python tools/check-ch07-cloud.py
 	uv run --locked python tools/check-ch07-cloud.py --published
 	uv run courseware/ch01/tools/check-progressive.py
 	uv run courseware/tools/check-presentation.py
 	uv run courseware/tools/check-narration.py
 	uv run courseware/tools/check-script-editing.py
-	uv run courseware/tools/check-links.py
 
 # 列出全课外部链接并逐个访问（需联网，不进 CI；录制前跑一次）
 links:
