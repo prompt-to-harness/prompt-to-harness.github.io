@@ -376,7 +376,7 @@ function renderChain(s, events, end) {
         wrap.append(arrow);
       }
     });
-    const loop = node("div", "↺ 循环：没有预设业务流程，每轮由模型根据观察决定下一步（最多 5 轮查询，第 6 轮关工具总结）");
+    const loop = node("div", "↺ 模型根据已有结果决定下一步。最多调用模型 6 次，第 6 轮不再执行查询。");
     loop.className = "react-arrow loop-note";
     wrap.append(loop);
     host.append(wrap);
@@ -450,7 +450,7 @@ function renderChain(s, events, end) {
       badgeCls: thinkBadgeCls,
       stopped: isStoppedHere,
       isRunning: isThinking,
-      arrowAfter: hasTools ? "↓ 模型提出只读 SQL 请求，交给代码执行" : "",
+      arrowAfter: hasTools ? "↓ 模型提出只读查询，程序检查能否执行" : "",
       data: t,
       calls,
       end: isStoppedHere ? end : null,
