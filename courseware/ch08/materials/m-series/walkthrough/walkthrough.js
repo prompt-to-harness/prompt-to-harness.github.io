@@ -105,6 +105,13 @@
           <tr><td>模型决定</td><td>选表、条件、顺序、分页</td><td>读哪份，从哪行开始，读几条</td></tr>
           <tr><td>程序执行</td><td>检查权限，执行查询</td><td>按约定的顺序取回明细</td></tr></tbody></table>`,
         '若同一类错误反复出现，再验证专用工具能否降低出错率。'],
+      ['单测', '接真模型前，怎么离线测一遍工具？', 'courseware/ch08/product/ · python -i 交互式单测',
+        `<table class="table"><thead><tr><th>交互输入</th><th>预期结果</th><th>验证点</th></tr></thead>
+          <tbody><tr><td><code>query("SELECT count(*) FROM datasets")</code></td><td><code>[[350]]</code></td><td class="pass">已知结果对数</td></tr>
+          <tr><td><code>run_tool({"function":{"arguments":'{"sql":"SELECT count(*) FROM datasets"}'}}, lambda:False)</code></td><td>返回 SQL 与 <code>[[350]]</code></td><td class="pass">完整包装调用成功</td></tr>
+          <tr><td><code>run_tool({"function":{"arguments":"{}"}}, lambda:False)</code></td><td>参数应为仅含 sql 字符串的 JSON 对象。</td><td>缺参提示清晰</td></tr>
+          <tr><td><code>query("DELETE FROM datasets")</code></td><td><code>Stop: 查询超出只读权限</code></td><td class="stop">越权拦住且库仍为 350</td></tr></tbody></table>`,
+        '用 <code>python -i</code> 预加载后逐条执行即可；点右下角「离线核对命令」可复制启动命令。'],
     ]},
     {id: 'guard', label: '权限', tag: '8.3-9 · M1 教学版', pages: [
       ['参数', '模型提出 SQL，谁来检查？', path('tools'),
@@ -169,6 +176,7 @@
   function pptLink(id) {
     const source = {
       '#tool-2': ['3#p11d', '工具设计'],
+      '#tool-3': ['3#p11d', '工具设计'],
       '#window': ['2#p11e', '上下文工程'],
       '#budget': ['1#p12', '运行控制'],
     };
@@ -235,8 +243,9 @@
   });
   $('#checks pre').textContent = offlineCheck;
   $('#commands').onclick = () => {
-    $('#checks').open = section < 5;
-    $('#tests').open = !$('#checks').open;
+    $('#unit').open = section === 2;
+    $('#checks').open = section === 3 || section === 4;
+    $('#tests').open = section > 4;
     $('#copied').textContent = '';
     $('dialog').showModal();
     $('dialog').scrollTop = 0;
