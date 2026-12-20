@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>8.3 · 沿着 Agent Loop 审查实现</title>
+  <link rel="stylesheet" href="../../../../shared/tokens.css">
+  <link rel="stylesheet" href="walkthrough.css">
+  <script defer src="source.js"></script>
+  <script defer src="walkthrough.js"></script>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <a id="resume" href="../../../index.html?mode=slides&amp;step=0#p11a">↖ 返回 PPT</a>
+      <nav id="chapters" aria-label="代码停点"></nav>
+    </header>
+    <main id="demo" aria-live="polite" aria-atomic="true"></main>
+    <footer>
+      <button id="prev" type="button" aria-label="上一步">←</button>
+      <nav id="steps" aria-label="当前停点的步骤"></nav>
+      <button id="next" type="button" aria-label="下一步">→</button>
+      <button id="commands" type="button" aria-haspopup="dialog">离线核对命令</button>
+      <a id="replay" hidden href="../replay/index.html#start">MiniMax 回放 →</a>
+    </footer>
+  </div>
+  <dialog aria-labelledby="command-title">
+    <form method="dialog"><button>关闭</button></form>
+    <h2 id="command-title">在仓库根目录运行</h2>
+    <p>需要课程代码和 uv。两项检查都使用本地快照，首次使用会解压数据库。没有模型调用。</p>
+    <details id="checks">
+      <summary>工具授权与返回范围 · 8.3-9、8.3-10</summary>
+      <button type="button" data-copy>复制核对命令</button>
+      <pre></pre>
+    </details>
+    <details id="tests">
+      <summary>固定模型回复，回读 Inspect 日志 · 8.3-11、8.3-12</summary>
+      <button type="button" data-copy>复制测试命令</button>
+      <pre>uv run --locked python courseware/ch08/product/test_trace.py</pre>
+    </details>
+    <p id="copied" role="status"></p>
+  </dialog>
+  <noscript>请启用 JavaScript 查看代码与离线核对结果。</noscript>
+</body>
+</html>

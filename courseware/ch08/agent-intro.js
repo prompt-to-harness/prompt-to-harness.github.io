@@ -5,7 +5,7 @@
   const center = (size, role) => ({size, role, anchor: 'middle'});
   const title = (size, role) => ({...center(size, role), kind: 'title'});
 
-  function task(card, cue, {el, copyButton}) {
+  function task(card, cue, {el}) {
     const goal = '找出符合条件的数据集';
     const question = '谁决定下一步？';
     const label = `把同一个检索目标交给 Workflow 和 Agent。${question}`;
@@ -45,7 +45,6 @@
     const actions = card.querySelector('.task-actions');
     const story = cue.frame.webStory;
     const pages = demoPages(story);
-    actions.append(copyButton(cue.frame.promptKey));
     if (pages.length === 2) {
       const open = el('button', 'stage-link', '打开两版产品 ↗');
       open.type = 'button';
@@ -54,16 +53,11 @@
       if (preview) open.setAttribute('aria-description', preview.previewLabel + '（只读）');
       actions.append(open);
     }
-    const webStory = el('a', 'stage-link', '网页演示分镜 ↗');
-    webStory.href = 'materials.html?story=' + story;
-    webStory.target = '_blank';
-    webStory.rel = 'noopener';
-    actions.append(webStory);
   }
 
   // 只打开双版同题分镜的两页。后续分镜即使补齐快照，也不会在开场一起打开。
   function demoPages(story) {
-    const row = window.ch08Storyboard['8.1'].find(item => item.id === story && item.screenType === 'web');
+    const row = window.ch08Storyboard?.['8.1']?.find(item => item.id === story && item.screenType === 'web');
     const pages = row?.sources.map(src => window.lessonSources[src.id]) || [];
     return pages.every(page => page?.url) ? pages : [];
   }
@@ -607,9 +601,9 @@
   // 三项设计平行展开。最后一镜收起例子，把两份验证依据放在设计旁边。
   function threeQuestions(step) {
     const items = [
-      ['agent', '运行控制', '检查权限和参数，规定何时停止'],
       ['tool', '工具设计', '把查库、读写文件等操作封装成工具'],
       ['ctx', '上下文工程', '为模型组织用户目标、查询结果和限制'],
+      ['agent', '运行控制', '检查权限和参数，规定何时停止'],
     ];
     const shown = items.slice(0, step + 1);
     const complete = step === items.length;

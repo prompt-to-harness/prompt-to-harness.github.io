@@ -84,9 +84,21 @@ ROOT_INDEX = """<!doctype html>
 
 
 def wanted(path: Path, rel: Path) -> bool:
-    # 第 8 课目前是讲师预演稿，页面包含切换窗口和取材提示。
+    # 第 8 课发布播放器和明确列出的静态选段，排除原始记录、逐字稿和本机服务。
     if rel.parts[0] == 'ch08':
-        return False
+        if rel.parent.as_posix() == 'ch08/materials/external/design':
+            return path.name in {
+                'simple.png', 'tools.png', 'aci.png', 'context.png', 'sandbox.png', 'approval.png', 'trace.png',
+            }
+        if rel.parent.as_posix() == 'ch08/materials/m-series/replay':
+            return path.name in {'index.html', 'd36.html', 'replay.css', 'replay.js'}
+        if rel.parent.as_posix() == 'ch08/materials/m-series/walkthrough':
+            return path.name in {'index.html', 'walkthrough.css', 'source.js', 'walkthrough.js'}
+        return len(rel.parts) == 2 and path.name in {
+            'index.html', 'chapter.css', 'agent-intro.css', 'harness-loop.css',
+            'chapter.js', 'agent-ink.js', 'agent-intro.js', 'harness-loop.js',
+            'storyboard.js', 'chapter-player.js', 'harness-design.js', 'harness-design.css',
+        }
     if rel.parts[0] == 'ch07':
         return ch07_in_release(rel)
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
@@ -144,6 +156,29 @@ def package_ch07_product(source: Path, target: Path):
                 archive.write(notice, f'ch07-r5-local/dataset/{notice.relative_to(dataset).as_posix()}')
 
 
+def prepare_ch08_release(out: Path):
+    chapter = out / 'courseware/ch08'
+    page = chapter / 'index.html'
+    html = page.read_text(encoding='utf-8')
+    html = re.sub(r'  <script src="(?:lesson-sources|storyboard-8-[123]|product-launch)\.js" defer></script>\n', '', html)
+    html = re.sub(r'<a class="material-index"[^>]*>.*?</a>', '', html)
+    page.write_text(html, encoding='utf-8')
+
+    lesson = read_lesson(ROOT / 'courseware/ch08/lesson.js')
+    lesson['publicSlides'] = True
+    lesson['scenes'] = [scene for scene in lesson['scenes']
+                        if scene['segment'].split()[0] in {'8.1', '8.2', '8.3'}]
+    for scene in lesson['scenes']:
+        del scene['script']
+        scene['steps'] = [scene['title']] * len(scene['frames'])
+        # 录前素材页只在讲师机提供。公开课件用同一步登记的静态回放。
+        for frame in scene['frames']:
+            if frame.get('href', '').startswith('./materials.html?story='):
+                frame.update(frame['links'].pop(0))
+    data = json.dumps(lesson, ensure_ascii=False)
+    (chapter / 'lesson.js').write_text(f'window.lesson = {data};\n', encoding='utf-8')
+
+
 def prepare_ch07_release(out: Path):
     chapter = out / 'courseware' / CH07
     source = ROOT / 'courseware' / CH07
@@ -153,21 +188,11 @@ def prepare_ch07_release(out: Path):
     guide_url = registry['product_recording_url']
     download = Path(registry['product_download_url']).name
     package_ch07_product(source, chapter / registry['product_download_url'])
-    preview = (source / 'product/site/index.html').read_text(encoding='utf-8')
-    preview = re.sub(r'\s*<!-- local-model-config -->.*?<!-- /local-model-config -->',
-                     '', preview, flags=re.S)
-    preview = (preview.replace('href="product.css"', 'href="site/product.css"')
-               .replace('href="integration.css"', 'href="site/integration.css"')
-               .replace('href="workflow-panel.css"', 'href="backend/static/workflow-panel.css"')
-               .replace('src="workflow-panel.js"', 'src="backend/static/workflow-panel.js"')
-               .replace('正在连接后端', '实时查询使用本机服务')
-               .replace('<div class="examples" id="examples"></div>',
-                        f'<p><a href="{download}" download>下载本地版（ZIP）</a> · '
-                        f'<a href="index.html#r5-start">启动说明</a> · '
-                        f'<a href="{live}">打开本机 R5 产品</a></p>')
-               .replace('<script src="live.js" defer></script>',
-                        "<script>addEventListener('DOMContentLoaded', () => "
-                        "new WorkflowPanel(document.querySelector('#workflow-panel')));</script>"))
+    preview = (source / 'product/preview.html.in').read_text(encoding='utf-8')
+    preview = preview.replace('<div class="examples" id="examples"></div>',
+                              f'<p><a href="{download}" download>下载本地版（ZIP）</a> · '
+                              f'<a href="index.html#r5-start">启动说明</a> · '
+                              f'<a href="{live}">打开本机 R5 产品</a></p>')
     (chapter / public).write_text(preview, encoding='utf-8')
     guide = chapter / guide_url
     guide_html = re.sub(r'\s*<details data-local-recording>.*?</details>', '',
@@ -417,6 +442,7 @@ def main():
     copied = copy_sources(out)
     prepare_memory_release(out)
     prepare_ch07_release(out)
+    prepare_ch08_release(out)
     stripped = strip_speaker_links(out)
     strip_local_inspect_routes(out)
     strip_unreleased_courseware_links(out)

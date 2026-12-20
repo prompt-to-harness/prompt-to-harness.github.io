@@ -6,7 +6,10 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from agent import FINAL_PROMPT, MODEL, OUTPUT, REQUESTS, run
-from snapshot import Stop, catalog, encode, query
+from app import catalog
+from database import Stop, encode
+from service import checked_reply, public_message
+from tools import query
 
 
 def reply(text="", calls=(), reason=None, **extra):
@@ -24,6 +27,46 @@ def simulate(*outputs, cancelled=lambda: False):
     model = Mock(side_effect=outputs)
     run("保留原问，排除未知。", model, lambda kind, **kw: events.append(dict(kind=kind, **kw)), cancelled)
     return model, events
+
+
+class Service(unittest.TestCase):
+    def test_embedded_thinking(self):
+        for tag in ("think", "thinking", "reasoning"):
+            choice = reply(f"<{tag}>private</{tag}>正文")["choices"][0]
+            self.assertEqual(public_message(choice)["content"], "正文")
+            with self.assertRaisesRegex(Stop, "无法分离公开正文"):
+                public_message(choice, strict=True)
+
+    def test_checked_reply(self):
+        response = reply("正文", reasoning_content="private")
+        response["usage"] = dict(prompt_tokens=10, completion_tokens=2, total_tokens=12)
+        events = []
+        def emit(kind, **fields):
+            events.append(dict(kind=kind, **fields))
+
+        body = checked_reply(response, MODEL, emit, 2, 0.1234, lambda: False, strict=True)
+        self.assertEqual(body, dict(role="assistant", content="正文"))
+        self.assertEqual(events, [
+            dict(kind="usage", turn=2, model=MODEL, input=10, output=2, seconds=0.123),
+            dict(kind="reply", turn=2, body=body, reason="stop"),
+        ])
+        events.clear()
+        with self.assertRaisesRegex(Stop, "已取消"):
+            checked_reply(response, MODEL, emit, 2, 1, lambda: True)
+        self.assertEqual([e["kind"] for e in events], ["usage"])
+
+    def test_invalid_responses_stop_without_public_reply(self):
+        emit = Mock()
+        for response, reason in [
+            (dict(model="private"), "响应模型不符"),
+            (dict(model=MODEL, choices=[]), "响应选项异常"),
+            (dict(model=MODEL, choices=[None]), "回复格式异常"),
+            (dict(model=MODEL, usage=[]), "用量异常"),
+            (dict(model=MODEL, usage=dict(prompt_tokens=1, completion_tokens=2, total_tokens=4)), "用量异常"),
+        ]:
+            with self.assertRaisesRegex(Stop, f"^{reason}$"):
+                checked_reply(response, MODEL, emit, 1, 1, lambda: False, strict=True)
+        emit.assert_not_called()
 
 
 class Loop(unittest.TestCase):
@@ -171,7 +214,7 @@ class Loop(unittest.TestCase):
         self.assertEqual(events[-1]["kind"], "done")
 
     def test_bad_snapshot_stops_instead_of_retrying(self):
-        with TemporaryDirectory() as d, patch("snapshot.FILE", Path(d) / "copy.db") as path:
+        with TemporaryDirectory() as d, patch("database.FILE", Path(d) / "copy.db") as path:
             path.write_bytes(b"invalid")
             ask, events = simulate(reply(calls=[call("select * from sqlite_schema")]))
         self.assertEqual(ask.call_count, 1)
@@ -180,6 +223,12 @@ class Loop(unittest.TestCase):
 
 
 class Snapshot(unittest.TestCase):
+    def test_oversized_first_row_is_not_an_empty_result(self):
+        for limit in (1, 5001):
+            result = query(f"SELECT printf('%10000d', 1) FROM tasks LIMIT {limit}")
+            self.assertEqual(result["code"], "limit")
+            self.assertNotIn("rows", result)
+
     def test_schema(self):
         tables = {"datasets", "tasks", "cameras"}
         self.assertEqual({r[1] for r in query("PRAGMA table_list")["rows"]}, tables)
@@ -228,7 +277,7 @@ class Snapshot(unittest.TestCase):
 
     def test_timeout_is_recoverable_but_cancel_is_fatal(self):
         sql = "select count(*) from tasks where task is not null"
-        with patch("snapshot.time.monotonic", side_effect=[0, 6]):
+        with patch("database.time.monotonic", side_effect=[0, 6]):
             result = query(sql)
         self.assertEqual(result["code"], "timeout")
         self.assertIn("此前成功", result["error"])
@@ -238,7 +287,7 @@ class Snapshot(unittest.TestCase):
     def test_database_failure_is_fatal(self):
         broken = Mock()
         broken.execute.side_effect = [None, None, sqlite3.DatabaseError("private")]
-        with patch("snapshot.open_db", return_value=broken), patch("snapshot.schema_info", return_value=("", set())):
+        with patch("database.open_db", return_value=broken), patch("database.schema_info", return_value=("", set())):
             with self.assertRaisesRegex(Stop, "读取快照异常"):
                 query("select 1")
 

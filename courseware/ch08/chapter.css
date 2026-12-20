@@ -17,16 +17,18 @@ body.ch08[data-mode="slides"] .title-only h2 { top: 292px; width: 1168px; font-s
 .story-frame { min-width: 0; line-height: 1.45; }
 .story-diagram { display: block; width: 100%; height: auto; }
 /* 8.1 与 8.2 同页共用标题，画面里的手绘标注随讲述推进。 */
-body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop) h2 {
+body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop, .loop-code) h2 {
   top: 90px; font-size: 42px; text-wrap: balance;
 }
-body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop) .lede { display: none; }
+body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop, .loop-code) .lede { display: none; }
 body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop) .scene-content { top: 262px; height: 370px; }
-body.ch08[data-mode="scroll"] .agent-loop .story-frame:not(:last-of-type) { display: none; }
+body.ch08[data-mode="scroll"] :is(.agent-loop, .loop-code) .story-frame:not(:last-of-type) { display: none; }
 body.ch08[data-mode="scroll"] .agent-loop .story-frame { overflow-x: auto; }
 body[data-mode="scroll"] .story-frame { padding: 14px 0; }
 .story-heading { display: flex; align-items: center; gap: 14px; min-height: 52px; margin-bottom: 20px; }
 .story-heading h3 { margin-right: auto; font-size: 26px; }
+#p01 .p-repro .p-term { font-size: 15px; overflow-wrap: anywhere; }
+body[data-mode="scroll"] #p01 .p-repro summary { display: flex; width: fit-content; margin-left: auto; }
 #p01 .story-heading { justify-content: flex-end; }
 .ch08 .stage-link, .ch08 .stage-copy {
   display: inline-block; padding: 8px 16px; border: 1px solid var(--teal); border-radius: 5px;

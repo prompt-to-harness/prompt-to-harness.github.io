@@ -33,16 +33,20 @@
       if (item.screenType === 'ppt') {
         const scene = byScene.get(item.pptId);
         if (!scene) continue;
-        const segments = scene.cues.map(({id, paragraphs}, step) => {
+        const segments = scene.cues.map(({id, paragraphs, frame}, step) => {
           const stepLabel = locator.label(scene.id, step);
           const lines = paragraphs?.length ? paragraphs : (item.points ? [item.points] : []);
           const blocks = [
             {type: 'location', kind: 'ppt', label: 'PPT', text: stepLabel, url: locator.href(scene.id, step)},
+            ...[frame, ...(frame.links || [])].filter(link => link.href).map(link => ({
+              type: 'location', kind: 'web', label: '素材', text: link.linkLabel, url: link.href,
+            })),
             lines.length
               ? {type: 'script', scene: scene.id, step, paragraphs: lines, partBase: paragraphs?.length ? 1 : 0}
               : {type: 'script'},
           ];
-          return {id, blocks};
+          const aliases = frame.legacyCue ? [...new Set([frame.legacyCue, frame.legacyCue.replace(/-step-1$/, '')])] : [];
+          return {id, aliases, blocks};
         });
         screen = {
           id: item.id,
@@ -53,11 +57,12 @@
       } else {
         const cueBlocks = item.sources.map(src => {
           const registered = sources[src.id];
-          const url = registered?.url || `materials.html?story=${encodeURIComponent(item.id)}&src=${encodeURIComponent(src.id)}`;
+          const station = `materials.html?story=${encodeURIComponent(item.id)}&src=${encodeURIComponent(src.id)}`;
+          const url = registered?.localOnly && registered?.commands ? station : src.url || registered?.url || station;
           const description = registered?.previewLabel || src.label;
           const labelText = description && description !== src.id ? `${src.id}（${description}）` : src.id;
           const label = item.screenType === 'terminal' ? '终端' : '网页';
-          return {type: 'location', kind: item.screenType, label, text: labelText, url, backup: src.backup};
+          return {type: 'location', kind: item.screenType, label, text: labelText, url};
         });
         const lines = item.paragraphs?.length ? item.paragraphs : (item.points ? [item.points] : []);
         const segments = item.shots?.length && item.paragraphs?.length
@@ -114,7 +119,7 @@
     title: '第 8 课 · 逐字稿',
     ppt,
     pptPlan: {
-      status: '点击页码查看对应画面。在讲师机上，8.1 首页可同时打开 Workflow 与 Agent 离线模拟。8.2 在循环图后切到终端，前三个停点共用一次查询。终端准备和操作提示见素材清单。',
+      status: '点击页码查看对应画面。在讲师机上，8.1 首页可同时打开 Workflow 与 Agent 两版产品。8.2 在循环图和代码页后切到终端运行 minimal-agent/agent.py，并用 Inspect View 核对调用细节。8.3 先在 M1 网页用 Kimi high 提交 D15，再切到 MiniMax 第三次实测。启动命令和操作提示见素材清单。',
       pages: scenes.map(scene => ({
         id: scene.id, frames: scene.segment.split(' ')[0] + ' · ' + scene.title, content: scene.lead,
         progression: scene.steps.join(' → '),

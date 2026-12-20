@@ -17,6 +17,11 @@
   const entries = scenes.flatMap(scene => scene.cues.map((cue, step) => ({scene, cue, step})));
   const legacy = entries.find(({cue}) => cue.frame.legacyCue === params.get('cue'));
   if (legacy) params.set('cue', legacy.cue.id);
+  const design = entries.find(({scene, cue}) => scene.layout === 'harness-design' && cue.id === params.get('cue'));
+  if (design && !params.has('story')) {
+    location.replace(locator.href(design.scene.id, design.step));
+    return;
+  }
   const {queries} = window.lesson;
   const {copyButton} = window.storyboard;
   const queryId = key => 'query-' + key;
@@ -43,8 +48,27 @@
   }
   function terminalLink(item, src) {
     const href = 'materials.html?' + new URLSearchParams({story: item.id, src: src.id});
-    const prefix = window.ch08LocalTerminals ? '打开终端' : '终端说明';
-    return link(`${prefix} · ${src.id}（${src.label}）`, href);
+    return link(`${src.id}（${src.label}）`, href);
+  }
+  function copyTextButton(label, text) {
+    const button = el('button', label);
+    button.type = 'button';
+    button.className = 'stage-copy cmd-copy';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const input = el('textarea');
+        input.className = 'copy-buffer';
+        input.value = text;
+        document.body.append(input);
+        input.select();
+        try { document.execCommand('copy'); } finally { input.remove(); }
+      }
+      button.textContent = '已复制';
+      setTimeout(() => { button.textContent = label; }, 1700);
+    });
+    return button;
   }
   // 兼容从原 PPT 步骤地址进入的书签。
   const storyId = params.get('story') || entries.find(({cue}) => cue.id === params.get('cue'))?.cue.frame.webStory;
@@ -54,17 +78,23 @@
     const item = items.find(row => row.id === storyId);
     if (item) {
       const idx = items.indexOf(item);
-      const prev = items[idx - 1], next = items[idx + 1];
       const rows = board[sectionId];
+      const prev = items[idx - 1];
+      const next = sectionId === '8.3' && rows[rows.indexOf(item)+1]?.screenType === 'ppt'
+        ? null : items[idx + 1];
       const resume = rows.slice(rows.indexOf(item) + 1).find(row => row.screenType === 'ppt');
-      const resumeLabel = sectionId === '8.2' ? '返回 PPT · 走向产品' : '返回 PPT · 归纳分工';
+      const resumeLabel = sectionId === '8.3' && resume
+        ? '返回 PPT · ' + resume.theme
+        : sectionId === '8.2' ? '返回 PPT · 走向产品' : '返回 PPT · 归纳分工';
       const focusSrc = item.sources.find(src => src.id === params.get('src'))?.id;
       const sources = window.lessonSources || {};
       document.title = `${item.id} · ${item.theme} · 第 8 课`;
       const nav = document.querySelector('nav');
       nav.querySelector('a[href="speaker.html"]').href = 'speaker.html#' + item.id;
       nav.querySelector('a[href="materials.html"]').hash = 'section-' + sectionId;
-      if (resume) nav.append(link(resumeLabel, locator.href(resume.pptId, 0)));
+      if (sectionId === '8.3' && next) {
+        nav.append(link('下一分镜 · ' + next.id, 'materials.html?story=' + next.id));
+      } else if (resume) nav.append(link(resumeLabel, locator.href(resume.pptId, 0)));
 
       main.className = 'station';
       main.append(
@@ -72,13 +102,21 @@
         el('h1', item.theme)
       );
 
-      if (item.screenType === 'terminal') {
-        const notice = el('p', window.ch08LocalTerminals
-          ? '点终端编号打开或切回现场。点备份另开终端，按回车看课前记录，不调用模型。'
-          : '现场实验由讲师在本机运行。点备份可查看终端原文。');
+      if (item.screenType === 'terminal' && !item.sources.some(src => sources[src.id]?.url)) {
+        const notice = el('p', '在仓库根目录运行下列命令，并打开 Inspect View 查看每轮模型输入、工具调用与返回。');
         notice.id = 'terminal-state';
         notice.setAttribute('role', 'status');
         main.append(notice);
+      }
+      // 现场录制从已启动的产品页开始，让讲师直接复制原问。
+      const liveD15 = item.id === '8.3-13';
+      if (liveD15) {
+        const question = el('div');
+        question.className = 'instruction';
+        const body = el('div');
+        body.append(el('p', queries[item.promptKey].text), copyButton(item.promptKey));
+        question.append(el('strong', item.promptKey + ' 原问'), body);
+        main.append(question);
       }
       const srcWrap = el('div');
       srcWrap.className = 'instruction';
@@ -87,15 +125,29 @@
       for (const src of item.sources) {
         const reg = sources[src.id];
         const line = el('p');
-        if (item.screenType === 'terminal') {
-          if (window.ch08LocalTerminals) line.append(terminalLink(item, src));
-          else line.append(el('span', src.id + ' · ' + src.label));
-          if (src.backup) line.append(window.ch08BackupLink(src.backup));
+        if (item.screenType === 'terminal' || reg?.commands) {
+          const name = src.id + ' · ' + src.label;
+          const target = src.url || reg.url;
+          if (target) {
+            const a = link(name + ' ↗', target);
+            a.target = '_blank';
+            a.rel = 'noopener';
+            line.append(a);
+          } else line.append(el('span', name + (reg.localOnly ? '（本机启动）' : '')));
           line.append(el('small', reg.need));
+          if (reg.commands?.length) {
+            for (const cmd of reg.commands) {
+              const row = document.createElement('div');
+              row.className = 'cmd-box';
+              const pre = el('pre', cmd);
+              row.append(pre, copyTextButton('复制命令', cmd));
+              line.append(row);
+            }
+          }
           line.className = 'terminal-source';
           if (src.id === focusSrc) line.setAttribute('aria-current', 'true');
         } else if (reg?.url) {
-          const a = link(`${src.id} · ${reg.previewLabel || src.label} ↗`, reg.url);
+          const a = link(`${src.id} · ${reg.previewLabel || src.label} ↗`, src.url || reg.url);
           a.target = '_blank';
           a.rel = 'noopener';
           line.append(a, el('small', reg.previewLabel ? '　只读' : '　已接入'));
@@ -118,7 +170,7 @@
       const preview = previewSource(item);
       main.append(mkBlock(preview ? '录制目标' : '本步讲什么', item.points));
       const terminal = item.screenType === 'terminal';
-      if (item.supplement && !item.shots) main.append(mkBlock(terminal ? '补充说明' : '补充说明（完整逻辑）', item.supplement));
+      if (item.supplement && !item.shots) main.append(mkBlock(terminal || sectionId === '8.3' ? '补充说明' : '补充说明（完整逻辑）', item.supplement));
       const status = preview?.need || item.status;
       if (status && !item.shots) main.append(mkBlock('当前状态', status));
       if (item.action) main.append(mkBlock('操作提示', item.action));
@@ -145,10 +197,10 @@
       const controls = el('footer');
       if (prev) controls.append(link(`← 上一分镜 · ${prev.id}`, `materials.html?story=${encodeURIComponent(prev.id)}`));
       if (next) controls.append(link(`下一分镜 · ${next.id} ${next.theme} →`, `materials.html?story=${encodeURIComponent(next.id)}`));
-      if (resume) controls.append(link(`${resumeLabel}（${locator.label(resume.pptId) || resume.pptId}）`, locator.href(resume.pptId, 0)));
+      if (resume && (sectionId !== '8.3' || !next)) controls.append(link(`${resumeLabel}（${locator.label(resume.pptId) || resume.pptId}）`, locator.href(resume.pptId, 0)));
       main.append(controls);
 
-      if (promptBox && !item.shots) main.append(promptBox);
+      if (promptBox && !item.shots && !liveD15) main.append(promptBox);
       if (item.paragraphs?.length && !item.shots) {
         const details = el('details');
         details.append(el('summary', '本步口播参考'));
@@ -236,7 +288,7 @@
   }
 
   main.append(el('h1','第 8 课 · 素材清单'),
-    el('p','按讲述顺序登记。8.2 可从终端编号旁直接打开本步备份。待补项仅用于预演。'));
+    el('p','按讲述顺序登记。8.2 查看最小循环，8.3 先用 Kimi high 在网页跑 D15，再逐轮回放 MiniMax 第三次实测。点击画面名称打开素材，点击镜号查看操作和口播。'));
   for (const [label, pages] of sections) {
     const title = el('h2', label);
     const secNum = label.split(' ')[0];
@@ -244,7 +296,34 @@
     main.append(title);
     if (board[secNum]?.length) {
       const sources = window.lessonSources || {};
-      for (const item of materialRows(secNum)) {
+      for (const item of secNum === '8.3' ? board[secNum] : materialRows(secNum)) {
+        if (item.screenType === 'ppt') {
+          const scene = pages.find(page => page.id === item.pptId);
+          const card = el('article');
+          const header = el('header');
+          const page = locator.href(scene.id, 0);
+          header.append(link(item.id + ' · ' + item.theme, page), el('small', item.segment),
+            link(item.sources[0].id, page));
+          for (const frame of scene.frames.flatMap(frame => [frame, ...(frame.links || [])])) {
+            if (!frame.href) continue;
+            const a = link(frame.linkLabel + ' ↗', frame.href);
+            a.target = '_blank';
+            a.rel = 'noopener';
+            header.append(a);
+          }
+          header.append(link('逐字稿', 'speaker.html#' + item.id));
+          card.append(header, el('p', item.points));
+          const ops = el('details');
+          ops.append(el('summary', '操作与定位 · ' + scene.cues.length + ' 步'));
+          scene.cues.forEach(({action, place}, i) => {
+            const line = el('p');
+            line.append(link(place, locator.href(scene.id, i)), '　' + action);
+            ops.append(line);
+          });
+          card.append(ops);
+          main.append(card);
+          continue;
+        }
         const row = document.createElement('article');
         if (item.screenType === 'terminal') row.className = 'terminal-item';
         const heading = document.createElement('header');
@@ -254,14 +333,12 @@
         );
         for (const src of item.sources) {
           const reg = sources[src.id];
-          if (item.screenType === 'terminal') {
-            const pair = el('span');
-            pair.className = 'terminal-pair';
-            pair.append(terminalLink(item, src));
-            if (src.backup) pair.append(window.ch08BackupLink(src.backup));
-            heading.append(pair);
+          if (item.screenType === 'terminal' && !reg?.url) {
+            heading.append(terminalLink(item, src));
           } else if (reg?.url) {
-            const a = link(src.id + (reg.previewLabel ? '（' + reg.previewLabel + '）' : '') + ' ↗', reg.url);
+            const name = reg.previewLabel || (secNum === '8.3' ? src.label : '');
+            const target = reg.localOnly && reg.commands ? `materials.html?story=${item.id}&src=${src.id}` : src.url || reg.url;
+            const a = link(src.id + (name ? '（' + name + '）' : '') + ' ↗', target);
             a.target = '_blank';
             a.rel = 'noopener';
             heading.append(a);
@@ -316,7 +393,7 @@
       const step = scene.cues.findIndex(cue => cue.frame.promptKey === key);
       if (step >= 0) pages.append(link(locator.label(scene.id, step), locator.href(scene.id, step)));
     }
-    for (const story of materialRows('8.2')) {
+    for (const story of [...materialRows('8.2'), ...materialRows('8.3')]) {
       if (story.promptKey === key) pages.append(link(story.id + ' · ' + story.theme, 'materials.html?story=' + story.id));
     }
     row.append(header, el('p', query.text), pages);

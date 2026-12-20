@@ -1,0 +1,40 @@
+/* 以 8.2 关系图的 1168 × 460 为基准，顶端右侧留给讲师。 */
+body.ch08[data-mode="slides"] .harness-design h2 { top: 90px; font-size: 42px; text-wrap: balance; }
+body.ch08[data-mode="slides"] .harness-design .lede { display: none; }
+body.ch08[data-mode="slides"] .harness-design .scene-content { top: 172px; height: 460px; }
+.hd-frame { position: relative; }
+.hd-frame .hd-rule { fill: none; stroke: #bdbbb3; stroke-width: 1.4; }
+.hd-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 15px 28px; }
+.ch08 .hd-controls :is(.stage-link, .stage-copy) {
+  padding: 3px; border: none; color: var(--teal); cursor: pointer;
+  background: transparent; font: 24px/1.35 var(--p-title); text-decoration: underline;
+  text-underline-offset: 5px; text-decoration-thickness: 1.5px;
+}
+.ch08 .hd-controls :is(.stage-link, .stage-copy):is(:focus-visible,:hover) { background: #fff1bf; }
+.hd-summary { display: none; }
+body.ch08[data-mode="slides"] .hd-frame .hd-reading { display: none; }
+body.ch08[data-mode="slides"] .hd-frame .hd-open { position: absolute; right: 37px; bottom: 13px; }
+body.ch08[data-mode="scroll"] .harness-design .scene-content { container-type: inline-size; }
+body.ch08[data-mode="scroll"] .hd-frame:not(:last-of-type):not(.hd-reference) { display: none; }
+body.ch08[data-mode="scroll"] .hd-controls { margin-top: 12px; }
+@container (max-width: 840px) {
+  .hd-sketch { overflow-x: auto; }
+  .hd-sketch::before { display: block; content: '横向滑动查看全图'; font: 15px/2 var(--font-body); color: var(--muted); }
+  .hd-sketch .course-sketch { min-width: 920px; }
+  .hd-summary { display: grid; gap: 12px; margin-top: 18px; font: 17px/1.6 var(--font-body); overflow-wrap: anywhere; }
+  .ch08 .hd-controls :is(.stage-link, .stage-copy) { white-space: normal; font-size: 20px; }
+}
+.hd-reference .hd-caption { margin: 0 0 12px; text-align: center; font: 29px/1.4 var(--p-title); }
+.ch08 .hd-reference .hd-citation { display: block; text-align: center; font: 20px/1.45 var(--font-body); color: var(--teal); text-decoration: underline; }
+.hd-citation img { display: block; margin: 0 auto 16px; width: 88%; max-height: 332px; object-fit: contain; }
+body.ch08[data-mode="slides"] .hd-reference .hd-caption { padding-top: 10px; }
+body.ch08[data-mode="slides"] .hd-citation img { height: 310px; }
+.ch08 .hd-reference .hd-citation { white-space: normal; border: 0; }
+body.ch08[data-mode="scroll"] .hd-reference { margin-bottom: 32px; }
+.hd-reference-pair .hd-ref-grid { display: grid; gap: 10px; align-content: center; height: 100%; }
+.hd-reference-pair .hd-caption { margin: 0 0 4px; padding-top: 0; font-size: 23px; }
+.hd-reference-pair .hd-citation { font-size: 16px; }
+.hd-reference-pair .hd-citation img { width: 84%; max-height: 126px; height: auto; margin: 0 auto 4px; }
+body.ch08[data-mode="slides"] .hd-reference-pair .hd-caption { padding-top: 0; }
+body.ch08[data-mode="slides"] .hd-reference-pair .hd-citation img { height: auto; max-height: 124px; }
+body.ch08[data-mode="scroll"] .hd-reference-pair .hd-ref-grid { height: auto; gap: 24px; }

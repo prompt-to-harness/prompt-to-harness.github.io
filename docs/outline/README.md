@@ -8,6 +8,7 @@
 | [`course-outline-internal.md`](course-outline-internal.md) | 两位讲师共同维护的详细教学大纲 | 持续补充演示、练习、验收、风险和待核验事项 |
 | [`../../courseware/ch02/README.md`](../../courseware/ch02/README.md) | 已迁移章的唯一来源（目前是第 2 章，放在 `courseware/chNN/`） | 改这一章只改章文件；内部大纲对应的章只留摘要和链接 |
 | [`ch03-discussion.md`](ch03-discussion.md) | 第三章当前已确认讨论版，后续讲述线与逐字稿的内容依据 | 章级设计只维护在此；内部大纲保留摘要和链接 |
+| [8.3 Agent Harness 分节稿](ch08-03-narrative.md#plan) | 从 D15 倒推 M1 设计，先用 Kimi 现场检索，再拆解 MiniMax 第三次实测 | 五段分镜与讲法由 [8.3 节源](../../courseware/ch08/section-8.3.json)生成。录前准备见[实验指南](../agents/lesson-8-experiments.md#prep) |
 | [`proposals/`](proposals/) | 单个讲师尚未合并的补充内容或冲突方案 | 讨论通过后合并到共同内部大纲 |
 
 修改流程是：先在提案中提出个人补充或冲突方案，由 Coding Agent 对比共同内部大纲并列出影响；确认后在同一次提交里并入共同内部大纲或章文件并删除提案，再判断是否需要同步深蓝平台交付版。提案不能单独改变正式课序或课程承诺。

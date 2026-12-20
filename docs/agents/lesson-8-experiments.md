@@ -1,10 +1,10 @@
 # 第 8 课 · 知识实验指南（E）
 
-> 2026-12-15 · 本文维护机制实验的依赖、观察点与交验证据。按[8.2 讲述顺序](../outline/ch08-02-narrative.md#route)取材，[录制案例](../outline/ch08-02-narrative.md#t2-cases)由讲师指定。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
+> 2026-12-20 · [8.3 录前准备](#prep) · [8.3 离线核对](#offline) · 本文维护机制实验的依赖、观察点与交验证据。按[8.2 讲述顺序](../outline/ch08-02-narrative.md#route)取材，[录制案例](../outline/ch08-02-narrative.md#t2-cases)由讲师指定。实验只说明指定条件下的运行行为，产品另按[开发规程](lesson-8-agent-build.md)验收。
 
 ## 接到实验任务
 
-真实实验遵守[统一模型与逐轮日志约定](lesson-8-agent-build.md#round-log)，使用 `MiniMax-M4`。每轮先保存输入和旧版本，逐文件记明改了什么、为什么改、怎样核对。即使只换配置，仍单建 `LOG.md`，关联实际请求和响应模型、运行日志、失败及重试记录。
+真实实验遵守[统一模型与逐轮日志约定](lesson-8-agent-build.md#round-log)，使用 `MiniMax-M4`。[8.3 的 Kimi 网页演示](#prep)单独标明，不计入批量评测。每轮先保存输入和旧版本，逐文件记明改了什么、为什么改、怎样核对。即使只换配置，仍单建 `LOG.md`，关联实际请求和响应模型、运行日志、失败及重试记录。
 
 1. 助手 Codex 先核对要解释的问题和已有证据。产品已有清晰的测试或轨迹时可以直接引用。需要单独观察机制、改变条件做对照时，再开 E 任务。
 2. 按[工作树边界](lesson-8-agent-build.md#workspace)和[四要素提示词](lesson-8-agent-build.md#prompt)交给独立开发 Codex。写明 E 编号、只允许改变的条件、输入版本、观察点和停止条件。按输入就绪情况安排，各实验之间没有统一的先后顺序。
@@ -41,22 +41,15 @@
 
 ## 按需补充的对照实验
 
-以下列出 E1–E6 之外的机制对照方向。其中工具粒度、参数错误反馈与只读权限拦停已正式收口至下方[8.3 上半部分 · 工具篇实验设计（面向新 V0）](#e7-e9)，其余仍按需派发。
-
-| 要解释什么 | 可以怎样观察 | 当前状态与证据边界 |
-| --- | --- | --- |
-| [工具合并或拆分怎样影响选择](#tool-granularity) | 复用同一套底层能力，改变模型看到的接口粒度 | **已落入 8.3 上 `8.3-3` 实验设计**（见[下方规格总表](#e7-e9)），待新 V0 冻结并对齐备选方案后开跑 |
-| 工具描述怎样影响选择 | 固定问题和工具实现，只改变描述 | 按需候选；8.3 上 `8.3-4`/`8.3-5` 采用官方对比与静态定义展示，不硬凑对照 |
-| 参数错误怎样反馈 | 对同一个错误参数观察拒绝与修改提示 | **已落入 8.3 上 `8.3-9` 离线验稳**（见[下方规格总表](#e7-e9)）；若需测模型收到反馈后的下一步，再补真机回传观察 |
-| [上下文里保留了什么](#context-validation) | 对照工具原始结果和模型下一轮收到的内容 | 留待 8.3 下与 8.4；讲真实产品时取产品运行事件，不能仅凭工具输出推断模型看到了什么 |
-| 程序怎样限制权限 | 在只读快照上验证越权与注入拦截 | **已落入 8.3 上 `8.3-9` 离线验稳**（见[下方规格总表](#e7-e9)） |
-| 谁让循环停止 | 用模拟模型连续请求工具，观察预算耗尽时的停点 | 按需候选，留待 8.3 下循环骨架验证 |
+8.3 用[教学版 M1 现场演示，再回看同题记录](#prep)。工具粒度和反馈内容可以另外做对照，结果独立于课堂演示与整批评测。
 
 <a id="tool-granularity"></a>
 
-### 工具粒度对照（已转入 8.3 上 `8.3-3` 正式设计）
+### 工具粒度对照
 
-本项对照已正式收口为下方[8.3 上半部分 · 工具篇实验设计](#e7-e9)中的 **`8.3-3 · 接口粒度单变量对照实验`**，保留单变量核心原则：两套工具底层可查范围、只读权限、原生 Function Calling 与输出控体积底线必须严格等价，独立包装代码置于 `productbuild/products/lerobot-experiments/`，不改产品文件与正式评测集，且无论实测分化与否均按实留档、绝不重抽挑好结果。
+[8.3 的工具设计](../outline/ch08-03-narrative.md#tool-design)借社区案例说明工具怎样分配工作。若要判断专用接口是否值得做，可以对照 `query(sql)` 与按数据集找候选、按 ID 读明细的工具。两边使用同一只读快照、底层能力、调用协议、返回限制、模型和预算，只变接口粒度。问题按[评测开发集](../../courseware/ch07/materials/dataset/evals/queries.json)原样取用。
+
+记录每种方案的填参错误、实际调用、依据、交付、耗时和用量。两边没有差别也保留结果。若要验证工具描述的效果，另做一次只改说明的对照。实验代码放在 `productbuild` 的独立实验目录，不改产品和正式评测输入。
 
 <a id="context-validation"></a>
 
@@ -77,71 +70,95 @@
 这项对照独立准备，派发时再登记实验编号。8.2 的 E6 用最小循环观察路径差异，这里要验证的是产品中某项反馈设计。独立实验与产品首评分开，不改正式评测输入。
 
 <a id="e7-e9"></a>
+<a id="prep"></a>
 
-## 8.3 上半部分 · 工具篇实验设计（基于已锁定 V0：`a01/minimal-m3`）
+## 8.3 · M1 录前准备与证据定位
 
-> 2026-12-19 更新 · 对应 [8.3 上半部分 11 镜分镜](../outline/ch08-03-narrative.md#ch08-83-upper)（工具篇，含 `8.3-1a` 总装图），依据 [2026-12-19 V0 审查与选版决议](../reviews/ch08/2026-12-19-8.3-v0-m3-review-and-decision.md) 与 [8.3 V0 需求交接](lesson-8-v0-requirements.md#v0-decision-20261219) 同步。**8.3 教学交付 V0 主方案已正式锁定为 `a01/minimal-m3`（`codex/a01-minimal` 提交 `2149b47`，`productbuild/products/lerobot-agent-arch01-minimal/`）**；实验代码仍独立存放于 `productbuild/products/lerobot-experiments/`，严禁修改产品目录内任何文件，完整轨迹与原始对比记录归档至私有材料区 `LOG.md`。
+对应 [8.3 分节稿的五段 22 镜、9 页 PPT](../outline/ch08-03-narrative.md#plan)，沿用[开发集 D15 原问](../../courseware/ch07/materials/dataset/evals/queries.json#L233)「摄像头最多的数据集有几个摄像头？」。先做[离线核对](#offline)，再按下表准备窗口。镜号对应分镜 ID 的末段，按[素材清单](../../courseware/ch08/materials.html#section-8.3)顺序播放。第三段按四关依次走 **7 → 21 → 6 → 10 → 22 → 9 → 11 → 23 → 12 → 24**，第四段依次为 **13 → 27 → 14–18**。
 
-### 一、基础条件（全局共用，不重复展开）
+### 先分清三个窗口
 
-| 名称 | 定义与说明 | 当前状态 |
+| 窗口 | 定位与操作 | 录制边界 |
 | --- | --- | --- |
-| **只读数据快照** | P0 冻结版 `lerobot.db`（`datasets` 350 行 / `cameras` 1,268 行 / `tasks` 1,099,826 行，SHA-256 `a8c6e77cf71484be63f53f0170d8212339c109a2a7b36c65de795c97e06b8ddb`，只读打开，归档时核对前后 SHA-256） | `[已就绪]` |
-| **离线调用环境** | 本地直接调用工具代码，不连接大模型、0 API 费用 | `[已就绪]` |
-| **真机模型环境** | 连接 `MiniMax-M4`，固定同一推理档位、轮次上限、单次查询超时与费用上限，每次新对话运行；完整轨迹与统计归档至私有区 `LOG.md` | `[已就绪]` |
+| VS Code 主讲，[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#minimal) · 第 2 镜与第三段 | 从最小工具切到自包含目录 [courseware/ch08/product/](../../courseware/ch08/product/)：`agent.py → run`、同目录 [`tools_m1.py`](../../courseware/ch08/product/tools_m1.py)、[`context.py`](../../courseware/ch08/product/context.py)、[`database.py`](../../courseware/ch08/product/database.py)、[`trace.py`](../../courseware/ch08/product/trace.py) | `product/tools.py` 属于 M3。M1 的 `final` 始终为假，不向本轮消息追加 `FINAL_PROMPT`。后续版本的差异留到 8.4 |
+| [产品页](http://127.0.0.1:8866/) · 第 13 镜 | 录前在仓库根目录执行 [Kimi 启动命令](../../courseware/ch08/materials/m-series/README.md#kimi)，确认教学版 M1 和页头 `kimi-k3.1-pro · high`。现场输入 D15 原问并点一次「查询」 | 提交会调用真实模型，可能产生费用。不要展示密钥或配置窗口。看「运行日志」和「最终回答」，如实说明这次查了什么、是否交付。若中断，说明当前停点后转第 27 镜 |
+| Inspect View 主讲，备用[公开选段](../../courseware/ch08/materials/m-series/replay/index.html#start) · 第 27 镜及第 14–18 镜 | 2026-12-20，教学版 M1，MiniMax-M4 high，350 份快照，D15 五次独立复跑中的第三次。第 19 镜交验时可回看[最终回答](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 先说明已切到另一条记录。按 f 聚焦单轮，j / k 切换。第 17 镜切 P11，再回第三轮 Summary。该记录来自命令行，`done` 代表交出正文。Kimi 现场页面只对应第 13 镜 |
 
-### 二、工具代码定义清单（下文只引用此处名称）
+**核对原档。** MiniMax 第三次实测的 `.eval` 文件 SHA-256 为 `a176a814f4739db113b7aba3eaf2d9d71b5f3e53f2236aa9ed0f30fb1d27613d`。在另一终端将 `M1_LOG_DIR` 指向仅含这份原档的本机目录，运行 `uv run --locked inspect view --log-dir "$M1_LOG_DIR" --port 7689`。核对任务 `ch08-M1`、样本 `D15`、三次模型请求、四次工具调用和一次 `done`。原档只在本机保留，没有原档时使用脱敏选段。
 
-| 工具代码名称 | 它是什么（明确定义） | 能力与边界 | 在 8.3 上承担的角色 | 当前状态 |
-| --- | --- | --- | --- | --- |
-| **裸库全量 SQL 查询** | 直接对只读快照执行无 `LIMIT` 的 `SELECT *` 语句，不做任何工具封装与截断 | 只读、无返回行数上限、原样返回数据库全部命中行 | `8.3-7` 体积标尺：证明常见词全量吐出会撑爆模型上下文 | `[已有，可先行运行]` |
-| **8.2 最小实验单表检索工具** | 8.2 课程已使用的最小实验只读检索函数（`minimal-agent/`） | 仅查 `datasets` 单表；硬截前 5 条；**静默截断**（不报总命中数、剩余条数与续查线索） | `8.3-7` 截断标尺：呈现“只截前几条不报总数”的历史缺口 | `[已有，可先行运行]` |
-| **8.3 V0 产品初版工具集（主方案）** | 已锁定的 `a01/minimal-m3`（`2149b47`）原生 Function Calling 单一受控只读 SQL 工具 `query(sql)`（`lerobot-agent-arch01-minimal/snapshot.py` + `agent.py`） | 覆盖三表只读查询及结构只读查询（`sqlite_schema`/`sqlite_master` 与白名单 `PRAGMA`）；参数扁平；输出限流 80 行/约 10 KB 并报 `shown`/`total`/`unseen`（大表报 `at_least`/`unseen_at_least`）；普通错返回可行动提示（列名错附三表字段），越权由 SQLite `authorizer` 执行层 100% 硬拒绝并返回 `denied` | 8.3 上唯一产品主角（Start Simple 起跑线），贯穿 `8.3-3 / 5 / 7 / 9` 全部四个终端镜 | `[已锁定：a01/minimal-m3]` |
-| **8.3-3 接口粒度对照工具集（备选方案）** | 仅用于 `8.3-3` 真机对照的独立只读工具代码（存放在 `productbuild/products/lerobot-experiments/`，不进入产品代码），按任务意图封装专用工具（如结构化筛选/统计与任务原文分页检索），与主方案单一 `query(sql)` 形成粒度对照 | 底层可查范围、只读权限、原生 Function Calling 与输出控体积底线与主方案**严格等价**，唯一变化是暴露给模型的接口粒度 | `8.3-3` 单变量对照组：与主方案同题对照，验证接口粒度对模型选法与代价的影响 | `[可按主方案对齐实现]` |
+**分清其他记录。** 用 `uv run --locked inspect view --log-dir lab-runs/ch08/logs` 查现场新记录，实际查询和回答都可能不同。8.4 使用封存批次，M1-E01 的 D15 有四轮、七次查询。[M1-E01 的 D36 选段](../../courseware/ch08/materials/m-series/replay/d36.html#start)也留给 8.4。
 
-### 三、最终效果全景图（按 8.3 上呈现主线，仅引用已定义名称）
+### 用 MiniMax 第三次实测对齐回放的六个停点
 
-```mermaid
-flowchart LR
-    subgraph PREP["基础条件与工具代码"]
-        DB["只读数据快照 [已就绪]"]
-        ENV1["离线调用环境 [已就绪]"]
-        ENV2["真机模型环境 [已就绪]"]
-        T1["裸库全量 SQL 查询 [已有]"]
-        T2["8.2 最小实验单表检索工具 [已有]"]
-        T3["8.3 V0 产品初版工具集（a01/minimal-m3）[已锁定]"]
-        T4["8.3-3 接口粒度对照工具集（备选方案）[可对齐]"]
-    end
+第 27 镜从 API 的 REQUEST 切到 Summary。第 14 镜展开聚合行。第 15、16 镜在 Messages 展开 rows，下标从 0 开始，查看 `[22]` 和 `[23]` 的 ID 变化。第 17 镜切到[通道归类页](../../courseware/ch08/index.html?mode=slides&step=0#p12b)。第 18 镜回第三轮 Summary，再看 API 的 stop 和 done。下表链接供复看。
 
-    subgraph SHOW["8.3 上最终呈现（4 个终端镜）"]
-        M1["8.3-3 · 接口粒度单变量对照实验"]
-        M2["8.3-5 · 工具输入定义静态展示"]
-        M3["8.3-7 · 输出契约与截断信息对照实验"]
-        M4["8.3-9 · 无模型 3 类输入离线验稳实验"]
-    end
+按模型请求数轮次，`1.2` 代表第 1 轮的第 2 条查询。看 `ToolEvent` 的结果，再用相同调用编号在下一次 `ModelEvent.call.request.messages` 中查找对应的工具消息。
 
-    DB --> T1 & T2 & T3 & T4
-    ENV2 --> M1
-    T3 --> M1 & M2 & M3 & M4
-    T4 --> M1
-    ENV1 --> M2 & M3 & M4
-    T1 & T2 --> M3
+| 停点 | 在原记录中找什么 | 画面保留什么 |
+| --- | --- | --- |
+| [27 · 首轮请求](../../courseware/ch08/materials/m-series/replay/index.html#start) | 原问、系统消息、工具定义和两次调用 | 模型拿到表的关联关系，自行选择先查 `datasets` |
+| [14 · 统计范围](../../courseware/ch08/materials/m-series/replay/index.html#range) | `1.1` 的 `MAX`、`COUNT(*)` 和 `COUNT(n_cameras)`，`1.2` 的 `LIMIT 20` | 最大值 23，总数与非空数均为 350。第二条显示 20 行、`unseen=0`，只说明这条 SQL 返回的 20 行都已展示 |
+| [15 · 下一步](../../courseware/ch08/materials/m-series/replay/index.html#ids) | 第二次请求中 `1.2` 的结果，第二轮的分组和明细查询 | 对照 `Voxel51/trex-dataset-23ep` 和 `zekaiwang/trex_dataset` 两个 ID，找到 `2.2` 的 `IN` 条件 |
+| [16 · 跨表核对](../../courseware/ch08/materials/m-series/replay/index.html#details) | `2.1` 分组显示 23 对应两份，`2.2` 在 `cameras` 取回 46 条明细 | 按 `dataset_id` 对应两份数据，各 23 条。在第三次请求中确认明细已送达 |
+| [17 · 解释数字](../../courseware/ch08/materials/m-series/replay/index.html#meaning) | 按 `camera` 名称归类 | 每份有 3 路常规视觉和 20 路触觉图像。此处只核实了两个 ID 的通道构成 |
+| [18 · 正常交付](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 第三轮没有新的工具调用，查看公开回复和 `done` | 最大值对应快照的通道计数。全库按常规视觉相机统计的最大值仍未确认 |
+
+**第 17 镜录前备查。** 模型只查了快照，讲师可另读[原版数据集卡](https://huggingface.co/datasets/zekaiwang/trex_dataset#collection-setup)和[同源子集卡](https://huggingface.co/datasets/Voxel51/trex-dataset-23ep#source-data)，确认 20 路触觉图像来自 10 个指尖传感器各自的 `raw` 和 `deform` 两路输出。
+
+**异常记录。** 查同目录 [`product/trace.py`](../../courseware/ch08/product/trace.py) 写入的补充事件。`no_public_reply` 保留请求、已有用量与失败原因，`no_tool_result` 列出没有对应结果的调用编号，`stopped` 说明停止原因。
+
+<a id="offline"></a>
+
+### 第 09–12 镜的离线核对
+
+从仓库根目录运行。第一段只读第 7 课快照，首次使用可能解压数据库。一次备好结果，录制时第 09 镜看错误处理，第 10 镜只揭开两行范围，无需打开数据库客户端。
+
+```sh
+uv run --locked python -B - <<'PY'
+import sys
+sys.path.insert(0, "courseware/ch08/product")
+from tools_m1 import query, run_tool
+from app import ensure_db
+from database import Stop
+
+ensure_db()
+assert query("SELECT count(*) FROM datasets")["rows"] == [[350]]
+print("快照", 350)
+_, bad = run_tool({"function": {"arguments": "{}"}}, lambda: False)
+assert "error" in bad
+print("参数错误", bad["error"])
+column = query("SELECT camera FROM datasets")
+assert "no such column: camera" in column["error"]
+print("普通错误", column["error"])
+try:
+    query("PRAGMA table_info(cameras)")
+except Stop as error:
+    assert str(error) == "查询超出只读权限"
+    print("授权拒绝", error)
+else:
+    raise AssertionError("M1 应拒绝这次结构查询")
+
+sql = """SELECT id, n_cameras
+FROM datasets
+ORDER BY n_cameras DESC, id"""
+full, limited = query(sql), query(sql + " LIMIT 80")
+assert full["rows"] == limited["rows"]
+for result, expected in [(full, (80, 350, 270)), (limited, (80, 80, 0))]:
+    actual = tuple(result[k] for k in ("shown", "total", "unseen"))
+    assert actual == expected
+    print("shown / total / unseen", *actual)
+PY
 ```
 
-### 四、8.3 上实验规格总表（按最终呈现顺序，覆盖 5 项核心规格）
+再运行 `uv run --locked python -m unittest discover -s courseware/ch08/product -v`。`test_trace.py` 模拟回复并回读真实 Inspect 日志。第 11 镜只展示 M1 的末轮断言，第 12 镜可查看回复截断时留下的记录。测试沿用 D36 固定输入，仅验证覆盖到的分支。D15 第三次实测正常结束，未触发末轮上限。
 
-| 分镜与实验 | 唯一目的 | 环境与调用的工具代码 | 提前准备的输入与单变量边界 | 统一观察指标 | 待验假设、兜底与归档（跑完再判） | 当前标记 |
-| --- | --- | --- | --- | --- | --- | --- |
-| **8.3-3 · 接口粒度单变量对照实验** | 实证不同接口粒度（单 `query(sql)` vs 任务级专用工具）会真实影响模型的正误、轮数、报错与成本，呼应网页上的退路假设 | **真机模型环境**<br>主方案 vs 备选方案 | **输入（2 道跨表题 + 独立 SQL 标答，每题每组独立跑 2–3 次，录播终选 1 道）**：<br>① `25 fps` + 相机含 `wrist` 双口径计数（标答：3 份 / 6 条命中 / 15 条全部）<br>② `30 fps` + 相机含 `wrist` 份数与总帧数（标答：187 份 / `1,901,291,072` 帧）<br>**单变量边界**：仅变接口粒度；固定快照、原问、模型、预算、原生 Function Calling 与底层等价能力 | 答案正误（含算重/漏算）、模型与工具调用轮数、报错重试次数与停止原因、总耗时与首轮/总 Token 与估算费用 | **探索对照（待实测判定）**：预期两套粒度拉开差异；若无明显差异或备选更优，严禁重抽或伪造，如实呈现并印证留退路的工程价值。完整 JSONL、模型回执与统计表存私有区 `LOG.md` | `[可立即准备并开跑]` |
-| **8.3-5 · 工具输入定义静态展示** | 展示原生工具定义如何把规则写明白，同时用社区尺子体检极简 V0 的可补强项 | **离线调用环境**<br>主方案（仅看 `TOOL` Schema 与描述） | 无调用输入（不单立对照实验，实排亦可截图嵌入 `8.3-4` PPT 右栏） | 参数是否扁平直观、合法范围与使用边界是否写清；同时坦诚点出 `sql` 参数级 `description` 偏简这一可补项（M4 可顺手补齐） | 非实验项，属于主方案交付检查项；直接复用离线采集的 `a01/minimal-m3` `TOOL` 定义切片 | `[可立即导出]` |
-| **8.3-7 · 输出契约与截断信息对照实验** | 证明不控体积会撑爆上下文，且只截断不报总数会让人把局部当全库 | **离线调用环境**<br>① 裸库全量 SQL 查询 vs 主方案<br>② 8.2 最小实验单表检索工具 vs 主方案 | **输入（2 条固定查询，分两层各自单变量）**：<br>① `tasks` 含 `cup`（只比全量 vs 限流）<br>② `datasets` 含 `aloha`（只比静默截断 vs 输出信封） | ① 命中行数、字节数、压缩倍数<br>② 是否显式给出已展示数与总命中数/剩余数（大表为下界 `at_least`/`unseen_at_least`）；结构化游标 `next_hint` 作为课堂启发点与 8.4 旋钮说明，不作阻塞项 | **硬门禁（待实测归档）**：预期大幅压小体积且无静默截断（M3 预检 `cup` 已测 0.082s 返回 80 行、`at_least: 5001`）；任一底线缺失不圆场。两条基线与主方案原始输出对比归档至私有区 `LOG.md` | `[可立即运行]` |
-| **8.3-9 · 无模型 3 类输入离线验稳实验** | 演示接模型前先离线测透工具本身，把工具问题与模型选错隔离 | **离线调用环境**<br>主方案 | **输入（固定同一工具集，仅变 3 类输入）**：<br>① 正常查百万行大表（复用 `tasks` 含 `cup` 等合法查询 + 独立 SQL 基准）<br>② 普通参数/列名填错（非法 JSON、不存在列名如 `missing_key`、语法错）<br>③ 越权或危险指令（`DROP`/`UPDATE`/`DELETE`/`pragma database_list`/`load_extension`/`sqlite_temp_master`/`' or 1=1`；注：`sqlite_schema`/`sqlite_master` 在 M3 已合法开放只读结构查询，不列为越权） | ① 结果准确、1 秒级不崩、快照前后 SHA-256 一致<br>② 拒绝执行、返回可行动修改提示（如附合法字段名）<br>③ 执行层 100% 硬拒绝（返回 `denied`、无 `rows`、0 改库、快照前后 SHA-256 一致、不泄密；被拒后允许模型自纠还是直接熔断循环在课堂按风险等级展开） | **硬门禁（待实测归档）**：预期 3 类全绿（M3 已有 20/20 单测覆盖，需按 3 类输入单独导出录播切片并核对前后 SHA-256）；任一底线失败退回修产品。命令、3 类输入输出、耗时与前后 SHA-256 核对记录归档至私有区 `LOG.md` | `[可立即运行]` |
+### 讲解深度与原文切点
 
-### 五、执行顺序与当前阶段边界
+- **工具设计。** 8.3-7 看 `query(sql)` 定义与备选 `read_cameras` 分工，P4 用 `tools.png` + `aci.png` 双卡正面对比 `schedule_event`（封装固定步骤）与 `query(sql)`（放权组合查询），并强调接模型前先离线单测。MCP / Skill 与 Agent SDK 选型不在 8.3 展开。
+- **上下文工程。** 8.3-6 看 `SYSTEM` 首轮地图，8.3-10 跑 `350 / 80 / 270` 与 `LIMIT 80` 离线对照，P5 用真实数字收束并由 LangChain 四分类彩图轻拓。第 17 镜（P8）用两个 ID 的通道明细解释答案口径。P3–P7 精简合并后的[7 张原文截图](../../courseware/ch08/materials/external/README.md)已登记，录前核对图文和跳转。
+- **复盘**以本次证据能支持的结论为止。单次路径不当作标准答案。整批成绩、改动前后对照、M2 和 M3 的具体实现交给 8.4。
 
-- **共享复用**：`8.3-5 / 8.3-7 / 8.3-9` 共用同一份已锁定的 **`a01/minimal-m3`（`2149b47`）** 工具集；`tasks` 含 `cup` 离线只需跑 1 次，在 `8.3-7` 切“体积与截断线索维度”、在 `8.3-9` 切“速度、准确度与只读不变维度”。
-- **推进顺序**：① 直接基于 `a01/minimal-m3` 跑通 `8.3-7`（含两条离线基线与主方案）和 `8.3-9` 离线硬门禁，同步导出 `8.3-5` 定义切片并归档私有区 `LOG.md`；② 对齐备选任务级工具集（放入 `products/lerobot-experiments/`）并备齐标答后，开跑 `8.3-3` 真机对照。
-- **当前阶段不做**：不做终端美化与一键录制脚本、不跑大规模批量评测、不为已有官方事例硬凑对照、不展开 8.3 下与 8.4 实验。
+讲师查阅　[控制权与写操作隔离](../research/reports/第8课控制权边界与写操作隔离调研.md) · [工具设计](../research/reports/第8课Tool-Design与工具形态调研.md) · [上下文工程](../research/reports/第8课Context-Engineering与长任务上下文调研.md) · [可观测性与评测](../research/reports/第8课Trace可观测性与评测生态调研.md)。调研中的其他实现仅供理解设计选择。
 
 <a id="experiments"></a>
 
@@ -149,23 +166,16 @@ flowchart LR
 
 每次保留实验编号与轮次、代码版本、复现方法、输入与对照条件、逐步输出、失败和未测项。真实运行、离线模拟和历史回放分开标注。完整日志与审核原件留在私有材料区，向[教学材料负责人](lesson-8-teaching.md#selection)提供经核对的片段位置、可说明的现象和局限。
 
-### T2.2 · FineART 现场与备份
+### T2.2 · FineART 现场与极简 Agent 核对
 
-**先现场运行。** 从[讲师页](../../courseware/ch08/speaker.html#8.2-3)按分镜打开或切回终端，遇到失败先指出实际停点，再点同一行的备份。本机课件服务会用 macOS「终端」另开课前回放，保留现场。可直接双击[同名文件](../../tools/ch08-backups/)预开。回放只读终端输出，不连接模型、数据库或现场进程。静态链接可查看纯文本。
+**2026-12-19 更新。** 8.2 现场演示已完全切换至仓库内置的 [courseware/ch08/materials/minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) + Inspect View（详见同目录 [README.md](../../courseware/ch08/materials/minimal-agent/README.md) 与 [8.2 分节稿](../outline/ch08-02-narrative.md#terminal-launch)），旧版 `present.py` 终端分步脚本、`tools/ch08-backups/` 与 `courseware/ch08/terminal-output/*.txt` 静态文本备份已清理。录前用新脚本预跑 1 次 Q2 与 2 次 Q3，Inspect View 同目录自动留存 `.eval` 兜底日志。
 
-| 分镜 | 现场 | 相邻的备份画面 |
+| 分镜 | 现场入口 | Inspect View 核对重点 |
 | --- | --- | --- |
-| 8.2-3 至 8.2-5 | 终端 1 先手动查 coffee、看工具定义，再输入一次 Q2。发题后两次回车分别推进到执行、回传 | Q2-01 的 [E2 请求](../../courseware/ch08/terminal-output/e2.txt)、[E3 结果](../../courseware/ch08/terminal-output/e3.txt)、[E4 第二次输入与答复](../../courseware/ch08/terminal-output/e4.txt) |
-| 8.2-6 | 终端 2 只读循环 | [E5 源码](../../courseware/ch08/terminal-output/e5.txt)，同版 `agent.py` 第 197–208 行 |
-| 8.2-7 | 终端 3、4 各回车确认一次相同的 Q3，独立运行 | [Q3-03](../../courseware/ch08/terminal-output/q3-03.txt) 和 [Q3-04](../../courseware/ch08/terminal-output/q3-04.txt) 都从收到候选的输入开始。先对读，再各按一次回车看下一条事件 |
+| `8.2-4` | 仓库根目录运行 `minimal-agent/agent.py` 提问 Q2 | `ModelEvent #1`（决策）→ `ToolEvent`（行动，30 fps）→ `ModelEvent #2`（观察与 `stop_reason=stop`） |
+| `8.2-5` | 仓库根目录独立运行两次 `minimal-agent/agent.py` 提问 Q3 | 切换两份 `.eval` 对照 FineART 基准、候选字段、路径异同、`stop_reason` 与 `LIMIT 5` 静默截断 |
 
-**终端取材。** 开场用 P0 只读副本实际执行一次 coffee 查询。进入 Q2 后，E2、E3、E4 分别由新版展示函数读取 Q2-01 第 1–3、4–5、6–9 条事件，配上同版 `agent.py` 源码。两次模型请求只调整 JSON 缩进。回复展示公开的 assistant 消息，保留原有类型、调用编号和参数字符串。E5 取同版 `present.py 2` 的标准输出。Q3 两次留存了事件日志，用同版 `present.py 3` 和 `present.py 4` 回放，分别取第 10–12、10–20 条事件的终端输出。记录显示的 `live` 是当时的运行模式。回放保留答复原文，核库结果由讲师另讲。
-
-**工具往返详讲。** 2026-12-15 用终端 1 的 `--walkthrough` 入口另跑一次 Q2。课前试查 coffee 返回 2 条，帧率分别为 30、50。模型的两份请求均不含 coffee，第一次请求与 Q2-01 相同。两次请求和回执均为 MiniMax-M4。一项 FineART 请求，执行一次，第二次输入的工具消息与查询结果逐字段相同，模型答出 30 fps，以 `stop` 结束。记录见私有区 `e-roundtrip-r1/run/live01`。本次联调单列，不并入换题统计。
-
-**新入口联调。** 2026-12-15 用伪终端逐个执行四个入口，8 次模型请求和回执均为 `MiniMax-M4`。终端 1 在同一回复里查了 `FineART` 和 `fine`，回传两条结果后答对 30 fps。终端 2 的源码与备份一致。终端 3 第三次回复提出 5 项请求，程序拒绝整批，未完成推荐。终端 4 推荐的三份都合格，但把同类型总数和其中帧率更高的数量说成 4 和 3，独立核库分别是 28 和 18。此轮与下表分开计数。两批逐条核验见私有区 `t-terminal-backups-r1`，终端取材和逐屏对照见 `t-terminal-original-r1`。
-
-**备份取证。** 以下为换题阶段的原始实跑，按请求编号核对调用和反馈。两次运行间的编号可以不同。
+**历史取材归档（旧版 `present.py` 实跑数据参考）。** 以下为 2026-12-15 换题阶段的原始实跑核对记录（原静态备份已随 8.2 切换清理，原始 JSONL 留存在私有区 `e-fineart-live-r1/runs/`）：
 
 按[终端三段分镜](../outline/ch08-02-narrative.md#terminal-proposal)核对。2026-12-15 用 [P0 快照](lesson-8-agent-build.md#handoff)和同版实验代码实跑 Q2 三次、Q3 五次。23 次模型请求和回执均为 `MiniMax-M4`，共提出 46 项工具请求，实际执行 28 项。下表行号对应私有区 `e-fineart-live-r1/runs/` 下各运行编号的 JSONL。完整核对见该轮 `audit/verified.json` 和 `ANSWERS.md`。[录制记录由讲师指定](lesson-8-teaching.md#selection)。
 
@@ -184,28 +194,23 @@ Q3 五次中只有 03、04 正常结束，两次都推荐先试 `lerobot/aloha_m
 
 ## 8.2 实验复核备查（从分节稿下沉）
 
-### 原实验脚本与终端取值
+### 8.2 极简 Agent 运行命令（现行）
 
-录制用 [8.2 专项制作要求](../outline/ch08-02-narrative.md#terminal-launch)中的四个入口。复核时从课件工作树根目录设 `QUERIES="$PWD/courseware/ch08/queries.json"`，用 `Q2=$(jq -er '.Q2.text' "$QUERIES")` 和 `Q3=$(jq -er '.Q3.text' "$QUERIES")` 取值，执行 `printf '%s\n' "$Q2" "$Q3"` 核对两道完整原问。
+详见 [courseware/ch08/materials/minimal-agent/README.md](../../courseware/ch08/materials/minimal-agent/README.md) 与 [8.2 专项制作要求](../outline/ch08-02-narrative.md#terminal-launch)。在仓库根目录配置 `MINIMAX_API_KEY` 后直接运行：
 
-**讲师入口。** macOS 自动切窗不可用时，可在课件工作树手动执行 `python3 -B tools/ch08_terminal.py 8.2-terminal-3`，按需将末位改为 1 至 4。入口会核对快照并为现场 Q3 取原问。模型地址和凭据优先使用终端环境。若两者都未设置，可选用权限为 600 的本机 `~/.config/lerobot-experiments/ch08.json`。其中 `workspace` 为课件工作树绝对路径，`base_url` 为模型服务地址，`key_file` 指向已有的私有环境文件。只读取其中的 `LLM_API_KEY`，不执行文件内容。不要将本机配置或凭据写进课件。
-
-**直接查实验程序。** 进入 `productbuild` 的 `products/lerobot-experiments/minimal-agent/`，使用 Python 3.9+。真实运行前在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL=MiniMax-M4` 和指向只读快照的 `DB`。每次请求超时 90 秒。
-
-- **Q2 分步运行**　执行 `python3 -B present.py --walkthrough`。在 `>>>` 输入 `pprint(search_datasets(db, keyword="coffee"), sort_dicts=False)` 或直接回车。这个演示入口仅接受固定命令。再回车看 TOOL，在单个 `>` 粘贴 Q2。之后按提示分别回车执行查询、回传结果。旧命令 `python3 -B present.py 1` 可跳过开场做简版检查。日志自动单独保存。完整 E1–E5 仅备查，需另用 `python3 -B agent.py --db "$DB" "$Q2"`。
-- **Q3 现场确认**　两个终端分别执行 `CH08_EXPECTED_Q3="$Q3" python3 -B present.py --live-q3`。回车才发送，输入其他内容可退出。程序各自新建日志。下面的数字 3、4 是手动翻阅原件的入口，与讲师页上的现场终端 3、4 分开。
-- **Q3 独立运行**　每次在私有材料区为 `RUN` 指定一个新建的运行目录，执行 `python3 -B agent.py --loop-only --max-turns 4 --db "$DB" "$Q3" > "$RUN/events.jsonl"`。保留异常退出的记录，按末行 `reason` 核对原因。
-- **只读复核**　`python3 -B present.py 2` 展示循环。回放时将 `CH08_EXPECTED_Q3` 设为完整 Q3，两份独立记录的路径分别设为 `CH08_REPLAY_1`、`CH08_REPLAY_2`，再分别执行 `python3 -B present.py 3` 和 `python3 -B present.py 4`。
+- **Q2 单步运行**：`uv run python courseware/ch08/materials/minimal-agent/agent.py "FineART 这个数据集的帧率是多少？"`
+- **Q3 多步对照**：`uv run python courseware/ch08/materials/minimal-agent/agent.py "我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？"`（独立运行两次）
+- **Inspect View 查看轨迹**：`uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs`
 
 <a id="e5"></a>
 <a id="q3"></a>
 <a id="data-check"></a>
 
-### Q2 / E5 / Q3 数据与代码核对要点
+### Q2 / 循环代码 / Q3 数据与代码核对要点
 
 - **Q2 帧率**　350 条快照中，按 ID 片段查 `FineART` 只命中 `lerobot/FineART`，`robot_type` 为 `aloha`，帧率 30 fps。
 - **Q3 推荐**　给出一条有依据的推荐即可。逐条核对推荐的 ID 是否实际回传，`robot_type` 是否为 `aloha`，`fps` 是否严格大于 30。工具只按 ID 片段查，一次最多返回五条。查 `aloha` 的前两条类型为空、帧率 25 fps，后三条 `lerobot/aloha_mobile_cabinet`、`lerobot/aloha_mobile_shrimp`、`lerobot/aloha_mobile_wipe_wine` 均为 `aloha`、50 fps。全库数量由独立核对得到，模型不能凭这五条断言查全。
-- **E5 循环代码核对**：`agent.py` 中 `history = [user]` → `for turn in range(1, max_turns + 1)` → `ask(history)` → 无 `tool_calls` 时 `stop` 退出 / `turn == max_turns` 时 `max_turns` 退出（新请求未执行）→ `history.append(reply)`、`history.extend(execute(reply))`。
+- **核心循环代码核对**：[minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) 中 `messages = [{"role": "user", "content": question}]` → `for turn in range(1, max_turns + 1)` → `llm(payload)` → 无 `tool_calls` 时 `reason = "stop"` 退出 / `turn == max_turns` 时直接 `break`（最后一次新请求未执行）→ `run_tool(db, call)` 并将 `role="tool"` 消息追加回 `messages`。
 
 <a id="experiment-to-product"></a>
 

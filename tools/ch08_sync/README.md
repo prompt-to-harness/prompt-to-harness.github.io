@@ -14,7 +14,7 @@
 | [命令行](../ch08-edit.py) | `main` 将字段、镜头和整节请求交给 `Store.edit`，原问交给 `Store.edit_queries`。预览与保存共用候选生成逻辑，预览在发布前返回差异 |
 | [页面适配](web.py) | `asset` 在本次 HTML 响应中为生成的 JS 和逐字稿定位数据附加同一 `rev`。`store.bindings` 把页面坐标映射到字段、版本和展开后的文字。版本过期时要求刷新。手写静态资源不在此范围内 |
 | [编辑约束](edits.py) | `fields` 枚举可单独修改的字段，`validate_field` 校验请求，`change_shots` 比较新旧镜头对象，`allowed_outputs` 限制单字段和镜头修改的输出集合 |
-| [整课生成](render.py) | `project` 调用 `render_section` 生成各节，`check_chapter` 检查跨节关系。分镜表由[解析器](../../courseware/ch08/tools/sync-storyboard.py)回读，[证据解析](evidence.py)将取证标记展开为备份中的位置 |
+| [整课生成](render.py) | `project` 调用 `render_section` 生成各节，`check_chapter` 检查跨节关系。分镜表由[解析器](../../courseware/ch08/tools/sync-storyboard.py)回读，8.2 循环页使用 `render.py` 中的 `LOOP_DEMO` 教学伪代码，实操使用 `materials/minimal-agent/agent.py` |
 | [保存服务](store.py) | `Store.session` 获取当前版本，`Store.publish` 提交已校验的候选。整节与原问的允许变更范围、分节稿写入检查都在这里 |
 
 <a id="versions"></a>

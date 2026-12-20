@@ -5,135 +5,110 @@ const localLessonPreview = ["127.0.0.1", "localhost", "[::1]"].includes(window.l
 // 登记表保持标准 JSON，本机课件服务按分镜编号读取同一份产品地址。
 window.lessonSources = {
   "8.1-html-1": {
-    "title": "8.1-html-1 · Workflow 空白产品页",
+    "title": "8.1-html-1 · Workflow 检索助手",
     "task": "8.1 · 本机产品（①）",
-    "need": "空白页应显示 0 次模型调用。提交问题会请求模型。",
+    "need": "本机实跑页，默认端口 8863。与 Agent 共用双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
     "localOnly": true,
     "url": "http://127.0.0.1:8863/"
   },
   "8.1-html-2": {
     "title": "8.1-html-2 · Agent 检索助手",
-    "task": "8.1 · 本机预演（②）",
-    "previewLabel": "Agent 离线模拟",
-    "need": "Agent 仅提供 5 个只读模拟样例，不能现场提问。样例不含 Q1、Q2、Q3，不能用作同题对照或换题回放。",
+    "task": "8.1 · 本机产品（②）",
+    "need": "本机实跑页，默认端口 8865。与 Workflow 共用同一份数据集快照、双栏界面与三个示例：D01、D04 和「LeRobot 怎么安装？」。",
     "localOnly": true,
     "url": "http://127.0.0.1:8865/"
   },
   "8.1-html-3": {
-    "title": "8.1-html-3 · Agent Q1 同题重跑快照 #1",
+    "title": "8.1-html-3 · Agent 同题重跑快照 #1（预设）",
     "task": "8.1 · 同题重跑（③）",
-    "need": "等产品确定后补跑快照 HTML（同名保存为 snapshots/8.1-html-3.html 或填地址），与 ② 对照首次差异或一致到停止。",
+    "need": "现场可直接在 Agent 网页重跑 D01 或 D04；如需离线对照可另存重跑快照 HTML。",
     "url": null
   },
   "8.1-html-4": {
-    "title": "8.1-html-4 · Agent Q1 同题重跑快照 #2（预设）",
+    "title": "8.1-html-4 · Agent 同题重跑快照 #2（预设）",
     "task": "8.1 · 同题重跑（预设）",
-    "need": "预设重跑位置，等产品确定后按需补跑快照 HTML。",
+    "need": "预设重跑位置，按需补跑快照 HTML。",
     "url": null
   },
   "8.1-html-5": {
-    "title": "8.1-html-5 · Agent Q2 查 FineART 帧率",
+    "title": "8.1-html-5 · D04 统计计数对照快照（预设）",
     "task": "8.1 · 换题观察（④）",
-    "need": "等产品确定后补跑 Q2，保留 Agent 查到 FineART 帧率的网页快照。",
+    "need": "现场可直接点击两版网页的 D04 示例；如需离线回放可另存快照 HTML。",
     "url": null
   },
   "8.1-html-6": {
-    "title": "8.1-html-6 · Agent Q3 推荐替代数据集（预设）",
+    "title": "8.1-html-6 · LeRobot 安装无关题对照快照（预设）",
     "task": "8.1 · 换题观察（⑤ 预设）",
-    "need": "等产品确定后按需补跑 Q3，保留核对机器人类型、比较帧率和给出推荐的网页快照。",
+    "need": "现场可直接点击两版网页的「LeRobot 怎么安装？」示例；如需离线回放可另存快照 HTML。",
     "url": null
   },
   "8.2-terminal-1": {
-    "title": "Q2 工具调用实验",
-    "task": "E2–E4 · 同一次运行",
-    "need": "先手动查 coffee，再输入一次 Q2。三个停点共用终端 1。备份的模型请求、工具执行和答复都取自 Q2-01，在回放终端按回车继续。"
+    "title": "Q2 最小 Agent 与 Inspect 核对",
+    "task": "单步闭环 · minimal-agent/agent.py + Inspect View",
+    "need": "在仓库根目录配置 MINIMAX_API_KEY 后运行最小 Agent 查 FineART 帧率，再打开 Inspect View 核对两次 ModelEvent 与一次 ToolEvent。",
+    "commands": [
+      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"FineART 这个数据集的帧率是多少？\"",
+      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+    ]
   },
   "8.2-terminal-2": {
-    "title": "最小 Agent 的循环代码",
-    "task": "E5 · 只读代码",
-    "need": "只读自动循环，定位模型调用、退出条件和历史更新。备份保留程序打印的同版 agent.py 第 197–208 行。"
+    "title": "Q3 多步自主运行对照",
+    "task": "独立跑两次 · minimal-agent/agent.py + Inspect View",
+    "need": "在仓库根目录独立运行两次 Q3，随后在 Inspect View 中切换两份 .eval 日志，对照 FineART 基准、候选字段、决策路径、停止原因与最小版本局限。",
+    "commands": [
+      "uv run python courseware/ch08/materials/minimal-agent/agent.py \"我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？\"",
+      "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+    ]
   },
-  "8.2-terminal-3": {
-    "title": "Q3 第一次独立运行",
-    "task": "E6 · 现场一",
-    "need": "回车确认 Q3 后自动执行。先保留本次结果或停止原因。备份一从 Q3-03 第三次模型输入开始。"
+  "8.3-terminal-1": {
+    "title": "最小工具的能力边界",
+    "task": "D15 · 最小工具的能力边界",
+    "need": "VS Code 打开 materials/minimal-agent/agent.py 的 search_datasets。导读供复看。",
+    "url": "materials/m-series/walkthrough/index.html#minimal"
   },
-  "8.2-terminal-4": {
-    "title": "Q3 第二次独立运行",
-    "task": "E6 · 现场二",
-    "need": "再次确认同一句 Q3，独立运行。备份二从 Q3-04 的相同证据开始。先看两份输入，再在两个终端各按一次回车。"
+  "8.3-terminal-2": {
+    "title": "跟着一次查询读 M1",
+    "task": "D15 · 跟着一次查询读 M1",
+    "need": "VS Code 按工具、上下文、运行控制、可观测性四关读 M1。导读供定位，离线核对与模拟测试命令可在弹窗复制。",
+    "url": "materials/m-series/walkthrough/index.html#tool"
   },
-  "cupTask": {
-    "title": "杯子任务",
-    "task": "T3 · P2",
-    "need": "核对产品需求、可用字段和原始任务文本，录制前用实际机器人值与脱敏原文替换教学样例。",
-    "url": null
+  "8.3-terminal-3": {
+    "title": "只读权限与返回范围",
+    "task": "D15 · 只读权限与返回范围",
+    "need": "在 VS Code 集成终端核对返回范围和只读权限。点「离线核对命令」可复制同一组只读检查。",
+    "url": "materials/m-series/walkthrough/index.html#guard"
   },
-  "toolSketch": {
-    "title": "接口草图",
-    "task": "T3 · P2",
-    "need": "取工具划分的备选设计、最终选择、接口定义和主要风险。比较时核对两种方案的权限、底层能力、返回口径一致。",
-    "url": null
+  "8.3-html-2": {
+    "title": "M1 检索助手 · Kimi high 现场演示",
+    "task": "D15 · 在网页提交一次原问",
+    "need": "录前在本机配置 KIMI_API_KEY，从仓库根目录运行，保持终端开启。核对页头 kimi-k3.1-pro · high，录屏避开配置窗口。点击「查询」会调用 Kimi，可能产生费用。",
+    "url": "http://127.0.0.1:8866/",
+    "localOnly": true,
+    "commands": [
+      "(\n  unset MINIMAX_API_KEY\n  export LLM_API_KEY=\"${KIMI_API_KEY:?请先在本机配置 KIMI_API_KEY}\"\n  export LLM_BASE_URL=https://api.moonshot.cn/v1\n  export LLM_MODEL=kimi-k3.1-pro\n  export LLM_REASONING_EFFORT=high\n  uv run --locked python courseware/ch08/product/run.py M1 --web\n)"
+    ]
   },
-  "toolComparison": {
-    "title": "工具划分对照",
-    "task": "T3 · 独立对照（按需）",
-    "need": "若比较合并和拆分两种方案，补齐等价操作、相同输入与预算下的请求、纠错及答案对照。",
-    "url": null
+  "8.3-html-3": {
+    "title": "MiniMax-M4 high · D15 第三次实测选段",
+    "task": "D15 · MiniMax 第三次实测回放",
+    "need": "同一份 Inspect 日志的公开选段。沿方向键依次核对三次请求、四条查询和程序交付的正文。",
+    "url": "materials/m-series/replay/index.html#start"
   },
-  "scopeFixture": {
-    "title": "三条样本",
-    "task": "T3 · P3",
-    "need": "准备独立可核对的工具测试样本、范围条件、手工预期及依据。包含范围外同词命中的反例。",
-    "url": null
+  "8.3-html-6": {
+    "title": "Inspect View · MiniMax-M4 high 第三次实测",
+    "task": "D15 · 逐轮核对 MiniMax 记录",
+    "need": "录前在另一终端将 M1_LOG_DIR 指向仅含 MiniMax 第三次实测原档的目录，勿选 Kimi 现场日志。打开 D15，按 f 聚焦，j / k 切换轮次。无原档时打开下方公开选段。",
+    "url": "http://127.0.0.1:7689/",
+    "localOnly": true,
+    "commands": [
+      "uv run --locked inspect view --log-dir \"${M1_LOG_DIR:?请先指定 D15 原档目录}\" --port 7689"
+    ]
   },
-  "scopeTest": {
-    "title": "补查测试",
-    "task": "T3 · P3",
-    "need": "准备生产工具的离线调用、实际响应、独立断言、复跑命令和执行记录，核实无额外业务调用。",
-    "url": null
-  },
-  "scopeErrors": {
-    "title": "反例测试",
-    "task": "T7 · P3",
-    "need": "补齐空结果、缺少参数、非法改条件和跨任务复用范围的检查，保留错误反馈及未执行依据。",
-    "url": null
-  },
-  "quotaStop": {
-    "title": "停止记录",
-    "task": "T7 · P4",
-    "need": "准备可控响应的边界测试，对齐剩余预算、停止前请求、程序实际动作及用户看到的限制说明。",
-    "url": null
-  },
-  "contextInputs": {
-    "title": "两份消息",
-    "task": "T3 · P2 / P4",
-    "need": "对齐同一事件下的原始返回、筛选逻辑与最终请求，注明被汇总、省略或截断的字段。",
-    "url": null
-  },
-  "feedbackPair": {
-    "title": "反馈对照",
-    "task": "T3 · P4",
-    "need": "准备固定状态下的消息构造调用和两条输出，检查完整请求，包括其他消息里是否已有同一线索。",
-    "url": null
-  },
-  "messageCheck": {
-    "title": "消息测试",
-    "task": "T7 · P4",
-    "need": "准备不接模型的消息组装检查，展示程序状态与最终发送内容的断言，包含权限、目标及未决项。",
-    "url": null
-  },
-  "trialInspect": {
-    "title": "试用 Inspect",
-    "task": "T3 · P4",
-    "need": "试用版本、原问、运行编号、事件编号、工具返回和下一轮模型的完整输入。",
-    "url": null
-  },
-  "trialAction": {
-    "title": "请求与执行",
-    "task": "T7 · P4",
-    "need": "接续上一步同一次试用，按标识保留模型提议、校验、执行或拒绝、实际反馈与程序干预原因。",
-    "url": null
+  "8.3-html-7": {
+    "title": "Kimi high · 现场跑 D15",
+    "task": "D15 · 先现场运行，再逐轮回放",
+    "need": "在 M1 产品页提交一次原问。看过网页的实际结果，再进入 MiniMax 第三次实测。",
+    "url": "./materials.html?story=8.3-13"
   },
   "initialReport": {
     "title": "首评总览",

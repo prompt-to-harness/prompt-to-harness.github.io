@@ -19,7 +19,7 @@ class JointEditing(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        for folder in (CH, Path("tools/ch08-backups"), Path("tools/ch08_sync")):
+        for folder in (CH, Path("tools/ch08_sync")):
             shutil.copytree(
                 ROOT / folder, self.root / folder, ignore=shutil.ignore_patterns("__pycache__")
             )
@@ -31,7 +31,7 @@ class JointEditing(unittest.TestCase):
             (self.root / p.parent).mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / p, self.root / p)
         self.store = store.Store(self.root)
-        self.ref = "8.2-3/function/v01"
+        self.ref = "8.2-4/code/v01"
         self.request = dict(self.store.read(self.ref), new="验证实际修改。")
         self.original = self.snapshot()
 
@@ -45,7 +45,7 @@ class JointEditing(unittest.TestCase):
 
     def test_all_sections_rebuild_from_sources(self):
         self.assertEqual(SECTIONS, ("8.1", "8.2", "8.3", "8.4"))
-        self.assertEqual(set(BOARDS), {"8.1", "8.2"})
+        self.assertEqual(set(BOARDS), {"8.1", "8.2", "8.3"})
         self.assertEqual(set(OUTLINES), set(SECTIONS))
         self.assertEqual(set(SOURCES), set(SECTIONS))
         docs = {sec: load(self.root / CH / SOURCES[sec]) for sec in SECTIONS}
@@ -71,38 +71,46 @@ class JointEditing(unittest.TestCase):
         self.assertEqual(self.store.edit(self.request)[0], 412)
         store.check(self.root)
 
-    def test_bad_queries_and_evidence_drift_are_rejected(self):
+    def test_bad_queries_are_rejected(self):
         original = self.store.read_queries()
-        for key in ("Q2", "Q3", "total", "scoped", None):
+        for key in ("total", "D36", None):
             payload = copy.deepcopy(original)
             if key is None:
                 payload["queries"] = None
             elif key == "total":
                 del payload["queries"][key]
-            elif key == "scoped":
-                payload["queries"][key]["title"] = " "
             else:
-                payload["queries"][key]["text"] += "改变证据中的原问。"
+                payload["queries"][key]["title"] = " "
             with self.assertRaises(ValueError):
                 self.store.edit_queries(payload)
             self.assertFalse(self.changes())
 
     def test_exact_quotes_roundtrip_in_both_speech_formats(self):
-        query = self.store.read_queries()["queries"]["Q2"]["text"]
-        for ref, marker in (
-            ("8.2-2/step1/v01", "{{query:Q2}}"),
-            ("8.2-3/input/v01", "{{queryStem:Q2}}"),
+        queries = self.store.read_queries()["queries"]
+        for ref, key, marker in (
+            ("8.2-2/step1/v01", "Q2", "{{query:Q2}}"),
+            ("8.2-4/decision/v01", "Q2", "{{queryStem:Q2}}。"),
+            ("8.3-1/step2/v01", "D15", "{{query:D15}}"),
         ):
+            query = queries[key]["text"]
             payload = self.store.read(ref)
-            self.assertIn(query[:-1], payload["old"])
+            self.assertIn(query, payload["old"])
             self.assertNotIn("{{", payload["old"])
-            code, _ = self.store.edit(dict(payload, new="请留意。" + payload["old"]))
+            edited = "请留意。" + payload["old"]
+            if "queryStem" in marker:
+                edited = edited.replace(query, query[:-1] + "。")
+            code, _ = self.store.edit(dict(payload, new=edited))
             self.assertEqual(code, 200)
-            raw = render.voice_map(self.store.read_section("8.2")["section"])[ref]["text"]
+            section = self.store.read_section(ref.split("-")[0])
+            raw = render.voice_map(section["section"])[ref]["text"]
             self.assertIn(marker, raw)
-            self.assertNotIn(query[:-1], raw)
-            self.assertEqual(self.store.read(ref)["old"], "请留意。" + payload["old"])
+            self.assertNotIn(query.rstrip("？"), raw)
+            self.assertEqual(self.store.read(ref)["old"], edited)
         store.check(self.root)
+
+    def test_unpunctuated_query_keeps_spoken_question_mark(self):
+        queries = self.store.read_queries()["queries"]
+        self.assertEqual(render.voice_source(queries["D36"]["text"] + "？", queries), "{{query:D36}}？")
 
     def test_section_page_and_web_links_must_bind(self):
         for key in ("8.1", "8.3", "8.4"):
@@ -116,19 +124,68 @@ class JointEditing(unittest.TestCase):
                 self.store.edit(payload, section=True, cli=True)
             self.assertFalse(self.changes())
 
+    def test_design_references_have_local_images_and_public_sources(self):
+        doc = self.store.read_section("8.3")["section"]
+        frames = [step["frame"] for story in render.stories(doc)
+                  for step in story.get("slide", {}).get("steps", [])]
+        references = [
+            item
+            for f in frames
+            for item in (f["references"] if "references" in f else ([f] if "referenceImage" in f else []))
+        ]
+        self.assertTrue(references)
+        for item in references:
+            with self.subTest(image=item["referenceImage"]):
+                self.assertTrue((self.root / CH / item["referenceImage"]).is_file())
+                self.assertTrue(item["original"].startswith("https://"))
+                self.assertTrue(item["caption"].strip() and item["citation"].strip())
+
+    def test_design_slide_links_and_off_slide_progress(self):
+        payload = self.store.read_section("8.3")
+        doc = payload["section"]
+        design = next(s for s in render.stories(doc) if s["id"] == "8.3-5")
+        frame = design["slide"]["steps"][-1]["frame"]
+        original = copy.deepcopy(frame)
+        scene = render.render_slide(
+            doc, doc["groups"][1], design, self.root / CH, self.store.read_queries()["queries"]
+        )
+        self.assertEqual(frame, original)
+        last = scene["frames"][-1]
+        self.assertEqual(last["topic"], doc["groups"][2]["label"].split(" · ")[-1])
+        self.assertTrue(last["href"].endswith("walkthrough/index.html#tool"))
+        self.assertTrue(last["links"][-1]["href"].endswith("replay/index.html#start"))
+
+        # 讲师机的服务只能从素材页进入，不能由公开 PPT 直接打开。
+        frame["links"][-1]["source"] = "8.3-html-2"
+        with self.assertRaisesRegex(ValueError, "可公开"):
+            self.store.edit(payload, section=True, cli=True, preview=True)
+        self.assertFalse(self.changes())
+
+    def test_archived_material_uses_per_story_anchor(self):
+        payload = self.store.read_section("8.3")
+        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.3-14")
+        archive = next(link for link in story["links"] if link["source"] == "8.3-html-3")
+        archive["anchor"] = "range-sql"
+        code, info = self.store.edit(payload, cli=True, section=True, preview=True)
+        self.assertEqual(code, 200)
+        self.assertFalse(info["requires_narrative"])
+        self.assertEqual(set(info["changed"]), {SOURCES["8.3"], BOARDS["8.3"]})
+        self.assertIn("replay/index.html#range-sql", info["diff"][BOARDS["8.3"]])
+        self.assertFalse(self.changes())
+
     def test_output_does_not_depend_on_previous_chapter_data(self):
         docs = store.documents(self.root / CH)
         for name in (*render.ARTIFACTS, *OUTLINES.values()):
             if name != "harness-loop.js":
                 (self.root / store.MAPPING[name]).unlink()
         result = store.outputs(docs, self.root)
-        self.assertEqual(len(result), 11)
+        self.assertEqual(len(result), 12)
         for key, content in result.items():
             self.assertEqual(self.original[key], content.encode())
 
     def test_preview_then_update_title(self):
         payload = self.store.read_section()
-        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.2-3")
+        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.2-4")
         story["shots"][0]["title"] = "新标题"
         code, info = self.store.edit(payload, cli=True, section=True, preview=True)
         self.assertEqual(code, 200)
@@ -145,10 +202,10 @@ class JointEditing(unittest.TestCase):
 
     def test_action_ref_follows_reordered_shot(self):
         shots = self.store.read("8.2-4", True)
-        shots["shots"][-2:] = reversed(shots["shots"][-2:])
+        shots["shots"][:2] = reversed(shots["shots"][:2])
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         story = load(self.root / CH / "storyboard-scripts.json")["8.2-4"]
-        self.assertIn("镜 ⑤", story["action"])
+        self.assertIn("镜 ①", story["action"])
         store.check(self.root)
 
     def test_authorized_outline_edits_keep_other_sections_current(self):
@@ -245,7 +302,9 @@ class JointEditing(unittest.TestCase):
             self.ref: {"storyboard-scripts.json", BOARDS["8.2"]},
             "8.1-1/step1/v01": ppt,
             "8.2-2/step1/v01": ppt,
-            "8.3-p11/step1/v01": ppt,
+            "8.3-1/step1/v01": ppt,
+            "8.3-6/body/v01": {"storyboard-scripts.json", BOARDS["8.3"]},
+            "8.3-13/body/v01": {"storyboard-scripts.json", BOARDS["8.3"]},
             "8.4-p15/step1/v01": ppt,
         }
         stale = {sec: self.store.read_section(sec) for sec in SECTIONS}
@@ -296,7 +355,7 @@ class JointEditing(unittest.TestCase):
             with self.subTest(key=key):
                 payload = copy.deepcopy(original)
                 story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.1-5")
-                self.assertEqual([link["promptKey"] for link in story["links"]], ["Q2", "Q3"])
+                self.assertEqual([link["promptKey"] for link in story["links"]], ["D04", "install"])
                 story["links"][1][key] = "unregistered"
                 with self.assertRaises(ValueError):
                     self.store.edit(payload, cli=True, section=True, update_narrative=True)
@@ -338,14 +397,14 @@ class JointEditing(unittest.TestCase):
         store.check(self.root)
 
     def test_overlapping_edits_are_refused(self):
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         shots["shots"].reverse()
         self.store.edit(self.request)
         self.assertEqual(self.store.edit(shots, cli=True, shots=True, update_narrative=True)[0], 409)
         self.assertTrue(self.changes().isdisjoint(OUTLINES.values()))
 
     def test_structure_authorization_and_old_page(self):
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         extra = copy.deepcopy(shots["shots"][-1])
         extra.update(id="new-shot", title="补充一镜")
         shots["shots"].append(extra)
@@ -355,7 +414,7 @@ class JointEditing(unittest.TestCase):
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         self.assertEqual(self.store.edit(self.request)[0], 412)
         store.check(self.root)
-        shots = self.store.read("8.2-3", True)
+        shots = self.store.read("8.2-4", True)
         shots["shots"].pop()
         self.store.edit(shots, cli=True, shots=True, update_narrative=True)
         self.assertFalse(self.changes())
@@ -366,7 +425,7 @@ class JointEditing(unittest.TestCase):
             dict(self.request, chapter7=True),
             dict(self.request, new=""),
             dict(self.request, ref="8.2-2/lead"),
-            dict(self.request, ref="8.3-p11/lead"),
+            dict(self.request, ref="8.3-1/lead"),
             self.store.read_section("8.4"),
         ]:
             with self.assertRaises(ValueError):
@@ -438,7 +497,7 @@ s.edit(json.load(sys.stdin))
             (
                 "storyboard-scripts.json",
                 ["courseware/ch08/tools/sync-storyboard.py"],
-                ("8.1-2", "8.2-3"),
+                ("8.1-2", "8.2-4"),
             ),
         ):
             path = self.root / CH / name

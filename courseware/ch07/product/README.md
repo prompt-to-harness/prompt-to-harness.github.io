@@ -9,7 +9,7 @@ uv run --no-project --python 3.12 python start.py
 
 首次启动会解压并核验随附的 350 个数据集的快照，写入 `data/lerobot.db`。后续启动复用该文件。已有课程数据库时，可在命令末尾加 `--db "/path/to/lerobot.db"`。
 
-浏览器打开本机产品页后，在弹窗输入自己的 API Key。默认使用 MiniMax 中国站的 `MiniMax-M3.1-Flash`。使用其他支持 OpenAI Chat Completions 的服务时，展开「接口地址和模型」并填写服务商给出的 Base URL 和模型名称。提交查询时，本机服务会用该 Key 请求模型。
+浏览器打开本机产品页后，在弹窗输入自己的 API Key。默认使用 MiniMax 中国站的 `MiniMax-M4`，推理档位为 `high`。使用其他支持 OpenAI Chat Completions 的服务时，填写服务商给出的 Base URL 和模型名称。如果服务不接受 `reasoning_effort`，请清空推理档位。提交查询时，本机服务会用该 Key 请求模型。
 
 若浏览器没有自动打开，访问终端打印的地址。默认端口 8863 已被占用时，可在启动命令末尾加 `--port 8864`。关闭前可从页面顶部更换 Key。按 `Ctrl+C` 停止本机服务，重新启动后再输入 Key。
 

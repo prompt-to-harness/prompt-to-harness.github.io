@@ -1,12 +1,13 @@
-"""辅助模块：定位第 7 课只读数据库，以及将极简 Agent Loop 落盘为标准 Inspect AI .eval 日志。"""
+"""第 8 课共用的只读库入口和 Inspect AI .eval 记录器。"""
 from datetime import datetime, timezone
 import gzip
 import json
 from pathlib import Path
+import re
 import shutil
 from uuid import uuid4
 
-from inspect_ai.event import ModelEvent, ToolEvent
+from inspect_ai.event import InfoEvent, ModelEvent, ToolEvent
 from inspect_ai.log import (
     EvalConfig,
     EvalDataset,
@@ -29,7 +30,7 @@ from inspect_ai.model import (
     ModelOutput,
     ModelUsage,
 )
-from inspect_ai.tool import ToolCall, ToolInfo, ToolParam, ToolParams
+from inspect_ai.tool import ToolCall, ToolInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 CH07_DB_GZ = REPO_ROOT / "courseware/ch07/materials/dataset/lerobot.db.gz"
@@ -57,42 +58,35 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _to_tool_info(raw_tool: dict) -> ToolInfo:
-    fn = raw_tool["function"]
-    params = fn.get("parameters", {})
-    props = {
-        k: ToolParam(type=v.get("type", "string"), description=v.get("description"))
-        for k, v in params.get("properties", {}).items()
-    }
-    return ToolInfo(
-        name=fn["name"],
-        description=fn.get("description", ""),
-        parameters=ToolParams(
-            properties=props,
-            required=params.get("required", []),
-            additionalProperties=params.get("additionalProperties", False),
-        ),
-    )
+def _only(data: dict, *keys: str) -> dict:
+    return {k: data[k] for k in keys if k in data}
 
 
-def _to_tool_calls(raw_calls: list[dict] | None) -> list[ToolCall] | None:
-    if not raw_calls:
-        return None
-    out = []
-    for c in raw_calls:
-        try:
-            parsed = json.loads(c["function"]["arguments"])
-        except Exception:
-            parsed = {"_raw": c["function"]["arguments"]}
-        out.append(
-            ToolCall(
-                id=c["id"],
-                function=c["function"]["name"],
-                arguments=parsed if isinstance(parsed, dict) else {"value": parsed},
-                type="function",
-            )
+def _public_message(msg: dict) -> dict:
+    """只记录本课用到的公开字段，尤其注意下一轮请求也会带上历史回复。"""
+    public = _only(msg, "role", "content", "name", "tool_call_id", "tool_calls")
+    if msg.get("role") == "assistant" and isinstance(msg.get("content"), str):
+        public["content"] = re.sub(
+            r"<(think|thinking|reasoning)\b[^>]*>.*?(?:</\1>|$)", "", msg["content"], flags=re.I | re.S,
         )
-    return out
+    if msg.get("tool_calls"):
+        public["tool_calls"] = [
+            {**_only(c, "id", "type"), "function": _only(c["function"], "name", "arguments")}
+            for c in msg["tool_calls"]
+        ]
+    return public
+
+
+def _to_tool_call(call: dict) -> ToolCall:
+    fn = call["function"]
+    try:
+        args = json.loads(fn["arguments"])
+    except (TypeError, ValueError):
+        args = {"_raw": fn["arguments"]}
+    return ToolCall(
+        id=call["id"], function=fn["name"], type="function",
+        arguments=args if isinstance(args, dict) else {"value": args},
+    )
 
 
 def _to_chat_message(msg: dict):
@@ -109,15 +103,17 @@ def _to_chat_message(msg: dict):
         )
     return ChatMessageAssistant(
         content=msg.get("content") or "",
-        tool_calls=_to_tool_calls(msg.get("tool_calls")),
+        tool_calls=[_to_tool_call(c) for c in msg.get("tool_calls") or []] or None,
     )
 
 
 class Recorder:
-    def __init__(self, question: str, model: str, tools: list[dict], log_dir: Path):
+    def __init__(self, question: str, model: str, tools: list[dict] | None = None, log_dir: Path = DEFAULT_LOG_DIR,
+                 *, task: str = "ch08-minimal-agent", sample_id: str = "run-1"):
         self.question = question
         self.model = model
-        self.tool_infos = [_to_tool_info(t) for t in tools]
+        self.task = task
+        self.sample_id = sample_id
         self.log_dir = Path(log_dir)
         self.started_at = _utc_now()
         self.events = []
@@ -125,19 +121,37 @@ class Recorder:
         self.total_input = 0
         self.total_output = 0
 
+    def info(self, kind: str, **fields):
+        """调用方只传入已脱敏的事件字段。"""
+        self.events.append(InfoEvent(source=kind, data={"kind": kind, **fields}))
+
+    def add_usage(self, inp: int, out: int):
+        self.total_input += inp
+        self.total_output += out
+
     def record_model(self, payload: dict, response: dict, reply: dict, elapsed_s: float):
-        usage_raw = response.get("usage") or {}
+        request = _only(payload, "model", "tools", "tool_choice", "stream", "temperature",
+                        "reasoning_effort", "reasoning_split", "max_tokens", "max_completion_tokens")
+        request["messages"] = [_public_message(m) for m in payload["messages"]]
+        result = _only(response, "model")
+        result["choices"] = [
+            {**_only(c, "index", "finish_reason"), "message": _public_message(c["message"])}
+            for c in response["choices"]
+        ]
+        usage_raw = _only(response.get("usage") or {}, "prompt_tokens", "completion_tokens", "total_tokens")
         usage = None
         if usage_raw:
+            result["usage"] = usage_raw
             inp = int(usage_raw.get("prompt_tokens", 0))
             out = int(usage_raw.get("completion_tokens", 0))
             tot = int(usage_raw.get("total_tokens", inp + out))
-            self.total_input += inp
-            self.total_output += out
+            self.add_usage(inp, out)
             usage = ModelUsage(input_tokens=inp, output_tokens=out, total_tokens=tot)
 
-        assistant_msg = _to_chat_message(reply)
-        stop_reason = "tool_calls" if reply.get("tool_calls") else "stop"
+        assistant_msg = _to_chat_message(_public_message(reply))
+        finish = response["choices"][0].get("finish_reason")
+        stop_reason = {"length": "max_tokens", "tool_calls": "tool_calls", "stop": "stop",
+                       "content_filter": "content_filter"}.get(finish, "unknown")
         output = ModelOutput(
             model=response.get("model", self.model),
             choices=[ChatCompletionChoice(message=assistant_msg, stop_reason=stop_reason)],
@@ -146,40 +160,39 @@ class Recorder:
         )
         self.last_output = output
         now = _utc_now()
+        # 构造参数 tools 兼容 8.2。M2 末轮撤掉工具，必须以当轮请求为准。
+        tools = [ToolInfo.model_validate(t["function"]) for t in request.get("tools") or []]
         self.events.append(
             ModelEvent(
                 timestamp=now,
                 completed=now,
                 working_time=round(elapsed_s, 3),
                 model=response.get("model", self.model),
-                input=[_to_chat_message(m) for m in payload["messages"]],
-                tools=self.tool_infos,
-                tool_choice="auto",
+                input=[_to_chat_message(m) for m in request["messages"]],
+                tools=tools,
+                tool_choice="auto" if tools else "none",
                 config=GenerateConfig(),
                 output=output,
-                call=ModelCall(request=payload, response=response, time=round(elapsed_s, 3)),
+                call=ModelCall(request=request, response=result, time=round(elapsed_s, 3)),
             )
         )
 
     def record_tool(self, call: dict, result: str, elapsed_s: float):
-        try:
-            args = json.loads(call["function"]["arguments"])
-        except Exception:
-            args = {"_raw": call["function"]["arguments"]}
+        tool = _to_tool_call(call)
         now = _utc_now()
         self.events.append(
             ToolEvent(
                 timestamp=now,
                 completed=now,
                 working_time=round(elapsed_s, 3),
-                id=call["id"],
-                function=call["function"]["name"],
-                arguments=args if isinstance(args, dict) else {"value": args},
+                id=tool.id,
+                function=tool.function,
+                arguments=tool.arguments,
                 result=result,
             )
         )
 
-    def save(self, messages: list[dict], reason: str) -> Path:
+    def save(self, messages: list[dict], reason: str, *, delivered: bool | None = None) -> Path:
         self.log_dir.mkdir(parents=True, exist_ok=True)
         ended_at = _utc_now()
         total_time = round((ended_at - self.started_at).total_seconds(), 3)
@@ -194,15 +207,18 @@ class Recorder:
             if (self.total_input or self.total_output)
             else {}
         )
+        if delivered is None:
+            delivered = bool(reason == "stop" and self.last_output and self.last_output.completion
+                             and self.last_output.stop_reason in ("stop", "unknown"))
         sample = EvalSample(
-            id="run-1",
+            id=self.sample_id,
             epoch=1,
             input=self.question,
             target="",
-            messages=[_to_chat_message(m) for m in messages],
-            output=self.last_output or ModelOutput(model=self.model),
+            messages=[_to_chat_message(_public_message(m)) for m in messages],
+            output=self.last_output if delivered and self.last_output else ModelOutput(model=self.model),
             events=self.events,
-            metadata={"stop_reason": reason},
+            metadata={"stop_reason": reason, "delivered": delivered},
             model_usage=usage_map,
             started_at=self.started_at.isoformat(),
             completed_at=ended_at.isoformat(),
@@ -216,12 +232,15 @@ class Recorder:
                 eval_id=uuid4().hex[:12],
                 run_id=uuid4().hex[:12],
                 created=self.started_at.isoformat(),
-                task="ch08-minimal-agent",
-                dataset=EvalDataset(name="ch08-8.2", samples=1, sample_ids=["run-1"]),
+                task=self.task,
+                dataset=EvalDataset(
+                    name="ch08-8.2" if self.task == "ch08-minimal-agent" else self.task,
+                    samples=1, sample_ids=[self.sample_id],
+                ),
                 model=self.model,
                 config=EvalConfig(),
             ),
-            plan=EvalPlan(name="minimal-agent-loop", steps=[]),
+            plan=EvalPlan(name=self.task, steps=[]),
             results=EvalResults(total_samples=1, completed_samples=1),
             stats=EvalStats(
                 started_at=self.started_at.isoformat(),
@@ -231,6 +250,6 @@ class Recorder:
             samples=[sample],
         )
         stamp = self.started_at.strftime("%Y-%m-%dT%H-%M-%S")
-        out_path = self.log_dir / f"{stamp}_minimal-agent_{uuid4().hex[:6]}.eval"
+        out_path = self.log_dir / f"{stamp}_{self.task.removeprefix('ch08-')}_{uuid4().hex[:6]}.eval"
         write_eval_log(eval_log, str(out_path))
         return out_path
