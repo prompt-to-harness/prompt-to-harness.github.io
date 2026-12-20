@@ -1,4 +1,4 @@
-// 8.1 反复出现的对象。图形以 100 × 100 为基准，文字和连接线交给 CourseSketch。
+// 第 8 课反复出现的对象。图形以 100 × 100 为基准，文字和连接线交给 CourseSketch。
 (() => {
   const sketches = {
     model: `
@@ -53,6 +53,74 @@
       <path d="M49 9v11M39 9H59M77 27l7-9M80 15l8 7"/>
       <path d="M50 20Q87 18 88 55Q90 93 50 94Q12 93 12 57Q11 21 50 20Z" fill="#fffdf7"/>
       <path d="M50 29V56L68 65M20 56h5m25 25v5m25-30h5"/>`,
+    // 8.3 · 检索助手、通道与停止条件
+    database: `
+      <path d="M13 20L12 77C12 97 88 96 87 77L88 20Z" fill="#b7e6e0"/>
+      <path d="M13 39C12 58 88 59 88 39L87 58C88 78 12 76 13 58Z" fill="#dff4eb"/>
+      <path d="M13 20C13 1 88 1 88 20S12 39 13 20Z" fill="#f5fffb"/>
+      <path d="M24 18Q34 11 55 13M65 30Q81 26 82 21" class="pen-fine"/>
+      <path d="M24 34l-1 6m0 14v5m0 15v5" stroke="#fffdf7" stroke-width="5"/>
+      <path d="M67 40h3m6-2h2M67 60h3m6-3h2M67 80h3m6-3h2"/>`,
+    stack: `
+      <path d="M8 16L70 4L85 77L22 90Z" fill="#ffe1a0"/>
+      <path d="M33 6L93 16L82 90L21 81Z" fill="#bbdbec"/>
+      <path d="M17 22L62 21L79 37L78 93L16 94Z" fill="#fffdf7"/>
+      <path d="M62 22L61 38L78 37" fill="#d6ede9"/>
+      <path d="M27 34l21-1" stroke="#067568" stroke-width="5"/>
+      <path d="M26 47h6m8 0h27M26 59h6m8 0h27M26 71h6m8 0h27M26 83h6m8 0h27"/>`,
+    schema: `
+      <path d="M7 10L52 9L53 48L6 49Z" fill="#fffdf7"/>
+      <path d="M7 10L52 9V21L7 22Z" fill="#a6dfd4"/>
+      <path d="M48 51L93 50L94 90L48 91Z" fill="#fffdf7"/>
+      <path d="M48 51L93 50L94 62L48 63Z" fill="#b4ddef"/>
+      <path d="M14 29H43M14 39H34M57 71H84M57 81H77" class="pen-fine"/>
+      <path d="M53 29H74V50M65 50L74 41L83 50" stroke="#087166" stroke-width="3.5"/>
+      <circle cx="54" cy="29" r="4" fill="#ffd679"/>`,
+    camera: `
+      <path d="M45 48L57 75L81 74V84L50 85L34 54Z" fill="#b1c7d3"/>
+      <path d="M81 64L91 63L92 92H81Z" fill="#e0edf1"/>
+      <g transform="rotate(-16 48 35)">
+        <path d="M18 26L79 25L85 33L83 53L76 58L19 59Z" fill="#cee5f1"/>
+        <path d="M25 25Q41 39 26 58H16Q3 42 15 25Z" fill="#334f65"/>
+        <ellipse cx="21" cy="42" rx="6" ry="10" fill="#79d7d0"/>
+        <path d="M21 37l-1 3" stroke="#fffdf7"/>
+        <path d="M6 27L14 15L80 14L92 31L38 32L31 26Z" fill="#fffdf7"/>
+        <path d="M64 46l3-6m3 6 3-6m3 6 3-6" class="pen-fine"/>
+      </g>
+      <path d="M11 67l-5 4M18 72l-3 7M27 74v6" stroke="#bc6216"/>`,
+    wrench: `
+      <path d="M57 40C49 21 66 3 82 9L66 25L71 35L80 37L94 23Q98 52 69 53L28 92C15 102 1 83 12 73Z" fill="#b9daea"/>
+      <path d="M33 71L63 45" stroke="#fffdf7" stroke-width="5"/>
+      <circle cx="21" cy="82" r="5" fill="#fffdf7"/>
+      <path d="M67 47Q83 47 88 36M55 31l4-4m-4 9 5-5M36 77l-6 3" class="pen-fine"/>`,
+    answer: `
+      <path d="M8 29Q8 12 25 12Q51 10 77 12Q92 13 92 30L91 58Q90 72 75 72H48L24 90L27 72Q7 73 8 57Z" fill="#d4f1e9"/>
+      <path d="M25 31L71 30M25 43L75 42M25 55H52" stroke="#067568" stroke-width="4"/>
+      <path d="M15 35Q12 17 31 18" stroke="#fffdf7" stroke-width="4"/>
+      <path d="M76 67l8-8m-14 8 7-7m-11 7 4-4" class="pen-fine"/>`,
+    stop: `
+      <path d="M31 8L68 7L93 32L92 67L68 92L32 93L7 69L8 32Z" fill="#ffe3d5"/>
+      <path d="M34 15L65 14L86 35L85 64L65 85H34L14 65L15 35Z" fill="#c94724" stroke="none"/>
+      <path d="M27 44L74 43L74 56L27 57Z" fill="#fffdf7" stroke="none"/>`,
+    retry: `
+      <path d="M36 22L54 21C106 21 103 95 54 94Q24 94 14 67L31 59C48 93 92 52 60 42Q56 40 36 41V57L6 32L36 8Z" fill="#badfd9"/>
+      <path d="M24 25l-9 7 12 10" stroke="#fffdf7" stroke-width="3"/>`,
+    finger: `
+      <g transform="rotate(17 50 50)">
+        <path d="M31 88L30 39Q30 8 50 8Q72 8 71 40L70 89Z" fill="#d1e4ee"/>
+        <path d="M36 39Q36 16 50 16Q65 16 65 39L64 51Q50 54 36 51Z" fill="#ffcd78"/>
+        <path d="M43 41Q42 23 50 23Q59 23 58 41M49 41V31" stroke="#985215" class="pen-fine"/>
+        <path d="M30 60L71 60V77L30 77Z" fill="#fffdf7"/>
+        <circle cx="51" cy="69" r="5" fill="#96c9cd"/>
+        <path d="M21 19l-7-6m6 16-12-1m12 11-7 5M79 18l7-7m-6 16 12-2m-11 12 7 4" stroke="#b65a12"/>
+      </g>`,
+    fps: `
+      <g transform="rotate(-7 50 50)">
+        <path d="M8 18L92 17L91 82L9 83Z" fill="#abcfe1"/>
+        <path d="M9 31H91M9 69H91M18 31V69M81 31V69"/>
+        <path d="M43 38L64 50L43 63Z" fill="#fffdf7"/>
+        <path d="M17 25H84M17 76H84" stroke="#fffdf7" stroke-width="5" stroke-dasharray="3 10"/>
+      </g>`,
   };
 
   function drawing(kind, x, y, width, angle = 0) {

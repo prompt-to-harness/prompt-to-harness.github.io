@@ -68,9 +68,9 @@ window.lessonSources = {
   },
   "8.3-terminal-2": {
     "title": "跟着一次查询读 M1",
-    "task": "D15 · 跟着一次查询读 M1",
-    "need": "VS Code 按工具、上下文、运行控制、可观测性四关读 M1。导读供定位，离线核对与模拟测试命令可在弹窗复制。",
-    "url": "materials/m-series/walkthrough/index.html#tool"
+    "task": "M1 · 跟着一次查询读代码",
+    "need": "VS Code 打开 M1，先测只读工具，再接模型循环。导读供定位，离线核对与模拟测试命令可在弹窗复制。",
+    "url": "materials/m-series/walkthrough/index.html#tool-2"
   },
   "8.3-terminal-3": {
     "title": "只读权限与返回范围",
@@ -91,7 +91,7 @@ window.lessonSources = {
   "8.3-html-3": {
     "title": "MiniMax-M4 high · D15 第三次实测选段",
     "task": "D15 · MiniMax 第三次实测回放",
-    "need": "同一份 Inspect 日志的公开选段。沿方向键依次核对三次请求、四条查询和程序交付的正文。",
+    "need": "同一份 Inspect 日志的公开选段。沿方向键依次核对三次请求、四条查询和用户收到的回答。",
     "url": "materials/m-series/replay/index.html#start"
   },
   "8.3-html-6": {
@@ -109,6 +109,12 @@ window.lessonSources = {
     "task": "D15 · 先现场运行，再逐轮回放",
     "need": "在 M1 产品页提交一次原问。看过网页的实际结果，再进入 MiniMax 第三次实测。",
     "url": "./materials.html?story=8.3-13"
+  },
+  "8.3-terminal-4": {
+    "title": "M1 离线核对脚本与用法",
+    "task": "先验收只读工具，再核对两次 80 行",
+    "need": "在仓库根目录打开终端，运行启动命令，看到 >>> 后逐行输入，可自行修改 SQL。前四项核对工具反馈，末两行比较查询范围。只读本地快照，无需模型密钥。",
+    "url": "materials/m-series/walkthrough/index.html?cmd=checks#guard-4"
   },
   "initialReport": {
     "title": "首评总览",

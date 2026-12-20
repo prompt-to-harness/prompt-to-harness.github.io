@@ -43,7 +43,7 @@ function show(index) {
     else link.removeAttribute('aria-current');
   });
   course.hash = isD15
-    ? (current === slides.length - 1 ? 'p13' : 'p12a')
+    ? (current === slides.length - 1 ? 'p13' : 'p12b')
     : ['p12', 'p12', 'p12', 'p12a', 'p13', 'p13'][section];
   prev.disabled = current === 0;
   next.textContent = current === slides.length - 1 ? '回到 PPT ↗' : '下一步 →';

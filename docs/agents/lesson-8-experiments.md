@@ -74,15 +74,15 @@
 
 ## 8.3 · M1 录前准备与证据定位
 
-对应 [8.3 分节稿的五段 22 镜、9 页 PPT](../outline/ch08-03-narrative.md#plan)，沿用[开发集 D15 原问](../../courseware/ch07/materials/dataset/evals/queries.json#L233)「摄像头最多的数据集有几个摄像头？」。先做[离线核对](#offline)，再按下表准备窗口。镜号对应分镜 ID 的末段，按[素材清单](../../courseware/ch08/materials.html#section-8.3)顺序播放。第三段按四关依次走 **7 → 21 → 6 → 10 → 22 → 9 → 11 → 23 → 12 → 24**，第四段依次为 **13 → 27 → 14–18**。
+对应 [8.3 分节稿的四段 23 镜、10 页 PPT](../outline/ch08-03-narrative.md#plan)，沿用[开发集 D15 原问](../../courseware/ch07/materials/dataset/evals/queries.json#L233)「摄像头最多的数据集有几个摄像头？」。先做[离线核对](#offline)，再按下表准备窗口。镜号对应分镜 ID 的末段，按[素材清单](../../courseware/ch08/materials.html#section-8.3)顺序播放。第二段按 **7 → 9 → 21** 先测工具，第三段按 **28 → 6 → 10 → 22 → 11 → 23 → 12 → 24** 先接循环再看边界，第四段按 **13 → 27 → 14–18 → 19** 交验。
 
 ### 先分清三个窗口
 
 | 窗口 | 定位与操作 | 录制边界 |
 | --- | --- | --- |
-| VS Code 主讲，[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#minimal) · 第 2 镜与第三段 | 从最小工具切到自包含目录 [courseware/ch08/product/](../../courseware/ch08/product/)：`agent.py → run`、同目录 [`tools_m1.py`](../../courseware/ch08/product/tools_m1.py)、[`context.py`](../../courseware/ch08/product/context.py)、[`database.py`](../../courseware/ch08/product/database.py)、[`trace.py`](../../courseware/ch08/product/trace.py) | `product/tools.py` 属于 M3。M1 的 `final` 始终为假，不向本轮消息追加 `FINAL_PROMPT`。后续版本的差异留到 8.4 |
+| VS Code 主讲，[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#minimal) · 第 2 镜与第二、三段 | 从最小工具切到自包含目录 [courseware/ch08/product/](../../courseware/ch08/product/)：`agent.py → run`、同目录 [`tools_m1.py`](../../courseware/ch08/product/tools_m1.py)、[`context.py`](../../courseware/ch08/product/context.py)、[`database.py`](../../courseware/ch08/product/database.py)、[`trace.py`](../../courseware/ch08/product/trace.py) | `product/tools.py` 属于 M3。M1 的 `final` 始终为假，不向本轮消息追加 `FINAL_PROMPT`。后续版本的差异留到 8.4 |
 | [产品页](http://127.0.0.1:8866/) · 第 13 镜 | 录前在仓库根目录执行 [Kimi 启动命令](../../courseware/ch08/materials/m-series/README.md#kimi)，确认教学版 M1 和页头 `kimi-k3.1-pro · high`。现场输入 D15 原问并点一次「查询」 | 提交会调用真实模型，可能产生费用。不要展示密钥或配置窗口。看「运行日志」和「最终回答」，如实说明这次查了什么、是否交付。若中断，说明当前停点后转第 27 镜 |
-| Inspect View 主讲，备用[公开选段](../../courseware/ch08/materials/m-series/replay/index.html#start) · 第 27 镜及第 14–18 镜 | 2026-12-20，教学版 M1，MiniMax-M4 high，350 份快照，D15 五次独立复跑中的第三次。第 19 镜交验时可回看[最终回答](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 先说明已切到另一条记录。按 f 聚焦单轮，j / k 切换。第 17 镜切 P11，再回第三轮 Summary。该记录来自命令行，`done` 代表交出正文。Kimi 现场页面只对应第 13 镜 |
+| Inspect View 主讲，备用[公开选段](../../courseware/ch08/materials/m-series/replay/index.html#start) · 第 27 镜及第 14–18 镜 | 2026-12-20，教学版 M1，MiniMax-M4 high，350 份快照，D15 五次独立复跑中的第三次。第 19 镜交验时可回看[最终回答](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 先说明已切到另一条记录。按 f 聚焦单轮，j / k 切换。第 17 镜切 P9，再回第三轮 Summary。该记录来自命令行，`done` 代表交出正文。Kimi 现场页面只对应第 13 镜 |
 
 **核对原档。** MiniMax 第三次实测的 `.eval` 文件 SHA-256 为 `a176a814f4739db113b7aba3eaf2d9d71b5f3e53f2236aa9ed0f30fb1d27613d`。在另一终端将 `M1_LOG_DIR` 指向仅含这份原档的本机目录，运行 `uv run --locked inspect view --log-dir "$M1_LOG_DIR" --port 7689`。核对任务 `ch08-M1`、样本 `D15`、三次模型请求、四次工具调用和一次 `done`。原档只在本机保留，没有原档时使用脱敏选段。
 
@@ -109,7 +109,7 @@
 
 <a id="offline"></a>
 
-### 8.3-21（P4 第 4 步）· 工具离线交互单测
+### 8.3-9 · 工具离线交互单测（备选）
 
 在 VS Code 集成终端切进 `courseware/ch08/product/` 启动交互式 Python，预加载数据库与 M1 工具（无需额外脚手架脚本）：
 
@@ -118,7 +118,7 @@ cd courseware/ch08/product
 uv run --locked python -i -c "from app import ensure_db; ensure_db(); from tools_m1 import query, run_tool"
 ```
 
-讲到 P4 第 4 步「接入模型前先单测」时，在终端依次执行（或用 VS Code `Shift+Enter` 逐条发送）四条交互用例，对照已知查询、`run_tool` 正常调用、缺参提示与越权拦截：
+主讲按下方第 09–12 镜的核对命令执行一次。若需单独演示交互式测试，可另在终端依次执行（或用 VS Code `Shift+Enter` 逐条发送）四条交互用例，对照已知查询、`run_tool` 正常调用、缺参提示与越权拦截：
 
 ```python
 # 1. 已知结果对数（预期 rows: [[350]]）
@@ -180,8 +180,8 @@ PY
 
 ### 讲解深度与原文切点
 
-- **工具设计。** 8.3-7 看 `query(sql)` 定义与备选 `read_cameras` 分工，P4 用 `tools.png` + `aci.png` 双卡正面对比 `schedule_event`（封装固定步骤）与 `query(sql)`（放权组合查询），并强调接模型前先离线单测。MCP / Skill 与 Agent SDK 选型不在 8.3 展开。
-- **上下文工程。** 8.3-6 看 `SYSTEM` 首轮地图，8.3-10 跑 `350 / 80 / 270` 与 `LIMIT 80` 离线对照，P5 用真实数字收束并由 LangChain 四分类彩图轻拓。第 17 镜（P8）用两个 ID 的通道明细解释答案口径。P3–P7 精简合并后的[7 张原文截图](../../courseware/ch08/materials/external/README.md)已登记，录前核对图文和跳转。
+- **先验工具再接循环。** 第 7、9 镜看接口与执行边界，P4 汇总离线结果。P5 用教学伪代码接通模型和工具，区分模型提出查询、程序执行和下一轮收到结果。
+- **沿循环核对。** P6 对照 80 行与全表聚合。P7 的 D36 固定回复测试只在终端显示通过与否，六次请求、五次执行和未交付要指向测试断言。P8 从工具消息追到下轮请求。M1 经 `run.py` 和 `trace.py` 将事件写入 Inspect AI 日志，第 17 镜切到 P9 核对计数口径。
 - **复盘**以本次证据能支持的结论为止。单次路径不当作标准答案。整批成绩、改动前后对照、M2 和 M3 的具体实现交给 8.4。
 
 讲师查阅　[控制权与写操作隔离](../research/reports/第8课控制权边界与写操作隔离调研.md) · [工具设计](../research/reports/第8课Tool-Design与工具形态调研.md) · [上下文工程](../research/reports/第8课Context-Engineering与长任务上下文调研.md) · [可观测性与评测](../research/reports/第8课Trace可观测性与评测生态调研.md)。调研中的其他实现仅供理解设计选择。

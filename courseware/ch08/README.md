@@ -12,7 +12,7 @@
 | 只增删或移动 8.2 微镜头 | [`read-shots` → `save-shots`](#shots) | 镜号、操作提示、口播起点、镜头细表 |
 | 改共用原问 | [`read-queries` → `preview-queries` → `save-queries`](#queries) | 各节引用、复制按钮、终端证据 |
 | 查 8.3、8.4 的 M1、M2、M3 实现和实测结果 | [M 系列备课材料](materials/m-series/README.md) | 区分交付、程序判分与整题复核，按批次和题号取证 |
-| 查 8.3 五段分镜和录制停点 | [8.3 分节稿](../../docs/outline/ch08-03-narrative.md#plan) · [录前准备](../../docs/agents/lesson-8-experiments.md#prep) | [PPT](index.html?mode=slides&step=0#p11) · [逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html#8.3-1) · [22 镜清单](http://127.0.0.1:8881/courseware/ch08/materials.html#section-8.3) |
+| 查 8.3 四段分镜和录制停点 | [8.3 分节稿](../../docs/outline/ch08-03-narrative.md#plan) · [录前准备](../../docs/agents/lesson-8-experiments.md#prep) | [PPT](index.html?mode=slides&step=0#p11) · [逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html#8.3-1) · [23 镜清单](http://127.0.0.1:8881/courseware/ch08/materials.html#section-8.3) |
 | 准备 8.3、8.4 的新画面或未定稿分镜 | [标题占位与草稿](#drafts) | 区分正式页面、节内草稿和讨论稿 |
 | 改手绘图、布局或交互 | [播放器代码](#code) | 实际播放、独立阅读、编辑回归 |
 | 改生成规则、保存机制或分镜类型 | [工具开发手册](../../tools/ch08_sync/README.md#modules) | 输入、输出、回归测试 |
@@ -98,7 +98,7 @@ section-8.X.json
 | --- | --- |
 | [8.1 节源](section-8.1.json) · [分节稿](../../docs/outline/ch08-01-narrative.md) | PPT 用 `pptCode` 关联分镜与页面。网页用 `links[].source` 引用 `sources`。第一条链接的 `promptKey` 是主问题，其他链接默认沿用，也可单独指定。`8.1-5` 的两个入口分别引用 Q2、Q3 |
 | [8.2 节源](section-8.2.json) · [分节稿](../../docs/outline/ch08-02-narrative.md) | PPT 的 `frame.case` 和终端的 `terminals[编号].case` 经 `cases` 查题号，如 `fps → Q2`。`links[].terminal` 指向终端命令清单。`8.2-4` 分微镜头，`8.2-5` 用整段口播 |
-| [8.3 节源](section-8.3.json) · [分节稿](../../docs/outline/ch08-03-narrative.md) | 五段 22 镜、9 页 PPT 按分组顺序播放。第三段按工具、上下文、运行控制、可观测性四关审查 M1，每关由代码/离线实测接 1 页 PPT。第四段先在第 13 镜用 Kimi high 现场跑 D15，再从第 27 镜接到第 14–18 镜，拆解 MiniMax 第三次实测。`links[].anchor` 定位代码或回放，`frame.source` 和 `frame.links` 控制 PPT 的演示及阅读入口。分节稿的五段设计保存在 `teachingMarkdown`，播放器从 `groups` 生成分镜表 |
+| [8.3 节源](section-8.3.json) · [分节稿](../../docs/outline/ch08-03-narrative.md) | 四段 23 镜、10 页 PPT 按分组顺序播放。先定交付条件、独立测试只读工具，再接通模型循环。第四段先在第 13 镜用 Kimi high 现场跑 D15，再从第 27 镜接到第 14–18 镜，拆解 MiniMax 第三次实测。`links[].anchor` 定位代码或回放，`frame.source` 和 `frame.links` 控制 PPT 的演示及阅读入口。分节稿的四段设计保存在 `teachingMarkdown`，播放器从 `groups` 生成分镜表 |
 | [8.4 节源](section-8.4.json) · [分节稿](../../docs/outline/ch08-04-narrative.md) | 沿用 `节号-页ID`。例如 `8.4-p15` 第一步引用 `sources.initialReport`。补材料时查 `need`，填入经核对的 `url`，保留原来的素材 ID |
 
 **同一数据只填一次。** 8.1、8.2 的表格、步数、镜号和口播起点由程序生成。分节稿保留原锚点，生成后检查[稿件结构](../../docs/agents/courseware-workflow.md#ch08-storyboard-spec)及[行数限制](../../docs/outline/README.md#在授权范围内维护和交接)。
@@ -115,7 +115,7 @@ section-8.X.json
 
 ### 8.3、8.4 从草稿到正式页面
 
-- **已有页面。** 8.3 共 9 页 PPT（标题统一陈述句），按最小工具缺口、倒推查法与边界、总装图、四关审查（工具/上下文/运行控制/可观测性）、通道归类与交验收口组织。P3–P7 穿插精简合并后的 [7 张原文截图](materials/external/README.md)（共 5 个引文步），点击图片或出处可跳转。单张引文用 `frame.referenceImage`、`citation`、`original`、`caption`，同屏双卡用 `frame.references` 数组。新增截图时同步更新登记表和 `tools/build-site.py` 白名单。VS Code 主讲源码，M1 网页现场检索，Inspect View 逐轮回放。第 17 镜切到[通道归类页](index.html?mode=slides&step=0#p12b)后回第三轮。配套材料有[代码导读](materials/m-series/walkthrough/index.html)、[Kimi 启动与原问](materials.html?story=8.3-13)、[MiniMax 回放入口](materials.html?story=8.3-27)和[公开选段](materials/m-series/replay/index.html#start)。[M1-E01 的 D36 选段](materials/m-series/replay/d36.html#start)留给 8.4。8.4 的 15 个口播停点仍共用 `p15` 标题页。
+- **已有页面。** 8.3 共 10 页 PPT，P2、P3、P5、P6、P7 分别讨论工具、权限、上下文、末轮和运行记录。每组用 `frame.decision` 指定对照图，第二步用 `frame.selected` 标出 V0 选择和理由。P5 再用教学伪代码走通一次工具往返。P3、P4、P6–P8 逐次补齐同一张运行流程图，P6、P7 接好部件后再展开下一项选择。运行流程图所在步的 `frame.references` 保留[外部来源](materials/external/README.md)，仅在阅读模式展示原文链接。VS Code 主讲源码，M1 网页现场检索，Inspect View 逐轮回放。第 17 镜切到[通道归类页](index.html?mode=slides&step=0#p12b)后回第三轮。配套材料有[代码导读](materials/m-series/walkthrough/index.html)、[Kimi 启动与原问](materials.html?story=8.3-13)、[MiniMax 回放入口](materials.html?story=8.3-27)和[公开选段](materials/m-series/replay/index.html#start)。[M1-E01 的 D36 选段](materials/m-series/replay/d36.html#start)留给 8.4。8.4 的 15 个口播停点仍共用 `p15` 标题页。
 - **旧链接定位。** 已移除的页用 `frame.legacyCue` 导向相关主题。例如旧锚点 `p30-step-1` 指向现有的 `p11c` 第一步，实际改稿用 `8.3-5/step1/v01`。
 - **待补素材。** 已引用的素材保留 `url: null` 和具体的 `need`。正式素材登记与引用集合必须相等。增加或移除素材时，在同一次整节编辑中处理登记和引用。
 - **未定稿内容。** 在 `drafts` 中保存如 `{"id":"draft-a","text":"待核对素材"}` 的对象。ID 不与正式分镜重复。草稿不进入页面、逐字稿或分节稿。定稿时补齐字段，移入 `groups[].stories`，同时移除草稿。
