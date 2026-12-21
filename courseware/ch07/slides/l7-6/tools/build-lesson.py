@@ -15,6 +15,16 @@ PLAY = GH + "anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c96207
 GRILL = GH + "mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md#L6-L30"
 SLIDES = GH + "zarazhangrui/frontend-slides"
 NCU = "maxiaosong1124/ncu-cuda-profiling-skill"
+BRAINSTORM = GH + "obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md"
+IDEATE = GH + "EveryInc/compound-engineering-plugin/blob/0f34f50bb6353d0f880ab84d94e88ef4691e6536/skills/ce-ideate/SKILL.md"
+OFFICE_HOURS = GH + "garrytan/gstack/blob/55b2558967de9f034080762939567cc04f9d2f57/office-hours/SKILL.md"
+PRE_MORTEM = GH + "phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/pre-mortem/SKILL.md"
+OST = GH + "phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md"
+FRONTEND_APP = GH + "openai/plugins/blob/main/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md"
+FRONTEND_DESIGN = GH + "anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+IMPECCABLE = GH + "pbakaus/impeccable"
+DESIGN_LAB = GH + "0xdesign/design-plugin/tree/main/design-and-refine/skills/design-lab"
+UI_UX_PRO_MAX = GH + "nextlevelbuilder/ui-ux-pro-max-skill"
 
 
 def link(label, url):
@@ -125,45 +135,95 @@ def night():
 <path d="M48 64L108 31L116 46L54 73Z" fill="#fff4d9"/><path d="M104 33L111 47M58 60L63 69"/></g>""")
 
 
+frontend_skills = [
+    ("OpenAI · frontend-app-builder", FRONTEND_APP, "从零制作完整前端页面，包含浏览器检查", "新页面"),
+    ("Anthropic · frontend-design", FRONTEND_DESIGN, "先定主题、字体、颜色和布局方向", "视觉设计"),
+    ("Impeccable", IMPECCABLE, "审查并改进已有页面的层级、响应式和可访问性", "改现有页面"),
+    ("0xdesign · design-lab", DESIGN_LAB, "生成多个 UI 方向，收集反馈后再实现", "比较方案"),
+    ("UI/UX Pro Max", UI_UX_PRO_MAX, "生成风格、配色、字体和 UX 规则", "设计系统"),
+]
+frontend_recommendations = "".join(
+    f'<li>{link(name, url)}<span>{usage}</span><span>{kind}</span></li>'
+    for name, url, usage, kind in frontend_skills
+)
+
+
 page("pplay", "三个有趣的 Skill", 120, "让 AI 做一个帮你写 Prompt 的界面",
      "Playground 把不容易描述的偏好变成控件。试试「宽松」，再只恢复圆角，观察下方那条可以复制的要求。",
-     ["卡片有点挤", "试一试宽松", "只保留偏离默认值的要求"], f"""
+     ["卡片有点挤", "试一试宽松", "只保留偏离默认值的要求", "类似 Skill 推荐"], f"""
 <div class="sk-play" data-role="tool">
-  <div class="sk-adjust">
+  <div class="sk-tabs">
+    <b data-panel="playground">Playground · 调整参数</b>
+    <b data-panel="skills" hidden>按用途挑前端 Skill</b>
+    <div class="sk-btns">
+      <button data-view="playground" aria-pressed="true">调整参数</button>
+      <button data-view="skills" aria-pressed="false">类似 Skill 推荐</button>
+    </div>
+  </div>
+  <div class="sk-adjust" data-panel="playground">
     <h3>“这张活动卡片有点挤。”</h3>
     <label>内边距 <input type="range" min="8" max="36" step="2" value="12" data-size="pad"><output>12 px</output></label>
     <label>圆角 <input type="range" min="0" max="36" step="2" value="12" data-size="radius"><output>12 px</output></label>
     <div class="sk-btns"><button data-preset="0">默认</button><button data-preset="1">宽松</button><button data-preset="2">只恢复圆角</button></div>
   </div>
-  <div class="sk-stage">
+  <div class="sk-stage" data-panel="playground">
     <div class="sk-event">{night()}<div><b>天文社 · 观星夜</b><span>周五 19:30</span></div></div>
   </div>
-  <div class="sk-output"><b>Prompt</b><span aria-live="polite"></span><button data-prompt-copy>复制</button></div>
+  <div class="sk-output" data-panel="playground"><b>Prompt</b><span aria-live="polite"></span><button data-prompt-copy>复制</button></div>
+  <ul class="sk-picks" data-panel="skills" hidden>{frontend_recommendations}</ul>
 </div>""", [ref("Anthropic · Playground", PLAY, "交互示意依据")])
+
+grill_skills = [
+    ("Superpowers · brainstorming", BRAINSTORM, "需求不完整时比较方案，再写设计文档", "需求澄清"),
+    ("Compound Engineering · ce-ideate", IDEATE, "先发散多个想法，再批评并筛选", "开放发散"),
+    ("gstack · office-hours", OFFICE_HOURS, "从产品方向讨论到替代方案和设计文档", "产品探索"),
+    ("pm-skills · pre-mortem", PRE_MORTEM, "假设项目失败，反推风险和遗漏", "风险检查"),
+    ("pm-skills · opportunity-solution-tree", OST, "按目标、机会、方案和实验组织探索", "用户研究"),
+]
+grill_recommendations = "".join(
+    f'<li>{link(name, url)}<span>{usage}</span><span>{stage}</span></li>'
+    for name, url, usage, stage in grill_skills
+)
+
 
 page("pgrill", "三个有趣的 Skill", 120, "让 AI 反过来拷问你",
      "Grilling 把现在能决定的问题放在同一轮。选一种递补方式，观察下一轮还有什么需要问。",
-     ["报名满了，怎么递补", "换个决定，下一问也变", "写成能检查的规则"], """
-<div class="sk-grill">
-  <div class="sk-round" data-role="agent">
-    <small>第一轮 · 需求讨论示例</small>
-    <h3>“给观星夜加个候补功能。”</h3>
-    <p>按什么顺序排队？<b>按报名时间。</b></p>
-    <p>有人取消，空位怎么分？</p>
-    <div class="sk-btns"><button data-branch="confirm" aria-pressed="true">先通知，等确认</button><button data-branch="auto" aria-pressed="false">自动递补</button></div>
+     ["报名满了，怎么递补", "换个决定，下一问也变", "写成能检查的规则", "类似 Skill 推荐"], f"""
+<div class="sk-grill-shell" data-role="tool">
+  <div class="sk-tabs">
+    <b data-grill-label="demo">候补功能 · 需求讨论示例</b>
+    <b data-grill-label="recommend" hidden>按用途挑选类似 Skill</b>
+    <div class="sk-btns">
+      <button data-grill-view="demo" aria-pressed="true">候补示例</button>
+      <button data-grill-view="recommend" aria-pressed="false">类似 Skill 推荐</button>
+    </div>
   </div>
-  <div class="sk-next" data-reveal="1" data-role="tool">
-    <small>第二轮 · 取决于前面的选择</small>
-    <div data-answer="confirm">
-      <h3>通知发出后，名额留多久？</h3>
-      <p>给 2 小时。到期还没确认，就通知下一位。</p>
-      <div class="sk-policy" data-reveal="2">19:00 发出通知，21:00 仍未确认<br><b>名额顺延给下一位</b></div>
+  <div data-grill-panel="demo">
+    <div class="sk-grill">
+      <div class="sk-round" data-role="agent">
+        <small>第一轮 · 需求讨论示例</small>
+        <h3>“给观星夜加个候补功能。”</h3>
+        <p>按什么顺序排队？<b>按报名时间。</b></p>
+        <p>有人取消，空位怎么分？</p>
+        <div class="sk-btns"><button data-branch="confirm" aria-pressed="true">先通知，等确认</button><button data-branch="auto" aria-pressed="false">自动递补</button></div>
+      </div>
+      <div class="sk-next" data-reveal="1" data-role="tool">
+        <small>第二轮 · 取决于前面的选择</small>
+        <div data-answer="confirm">
+          <h3>通知发出后，名额留多久？</h3>
+          <p>给 2 小时。到期还没确认，就通知下一位。</p>
+          <div class="sk-policy" data-reveal="2">19:00 发出通知，21:00 仍未确认<br><b>名额顺延给下一位</b></div>
+        </div>
+        <div data-answer="auto" hidden>
+          <h3>递补成功后，怎么告知本人？</h3>
+          <p>发站内通知，告诉他已经报名成功。</p>
+          <div class="sk-policy" data-reveal="2">19:00 有人取消，第一位候补自动补上<br><b>立即通知本人，不用等确认</b></div>
+        </div>
+      </div>
     </div>
-    <div data-answer="auto" hidden>
-      <h3>递补成功后，怎么告知本人？</h3>
-      <p>发站内通知，告诉他已经报名成功。</p>
-      <div class="sk-policy" data-reveal="2">19:00 有人取消，第一位候补自动补上<br><b>立即通知本人，不用等确认</b></div>
-    </div>
+  </div>
+  <div data-grill-panel="recommend" hidden>
+    <ul class="sk-picks">{grill_recommendations}</ul>
   </div>
 </div>""", [ref("Matt Pocock · Grilling", GRILL, "追问方法")])
 
@@ -194,14 +254,36 @@ for i, (name, art) in enumerate([("深空轨道", orbit), ("纸上星图", chart
   </span>
   <span class="sk-name">{name}</span>
 </button>"""
+
+slide_skills = [
+    ("归藏 · Guizang PPT", "op7418/guizang-ppt-skill", "看演讲备注，按页计时排练", "HTML"),
+    ("宝玉 · baoyu-slide-deck", "JimLiu/baoyu-skills/tree/main/skills/baoyu-slide-deck",
+     "按大纲逐页生成图片，图中文字不能直接改", "PPTX / PDF"),
+    ("Anthropic · PPTX", "anthropics/skills/tree/main/skills/pptx",
+     "套用学校模板，直接在 PowerPoint 里改字", "可编辑 PPTX"),
+    ("PPT Master", "hugohe3/ppt-master", "用原生图形、图表和公式展示研究结果", "可编辑 PPTX"),
+    ("Slidev Skill", "slidevjs/slidev/tree/main/skills/slidev",
+     "用 Markdown 写技术分享，逐步高亮代码", "HTML / PDF / PPTX"),
+]
+recommendations = "".join(
+    f'<li>{link(name, GH + path)}<span>{usage}</span><span>{formats}</span></li>'
+    for name, path, usage, formats in slide_skills
+)
 page("pslides", "三个有趣的 Skill", 120, "答辩 PPT，先看三种风格再选",
      "Frontend Slides 用真实标题生成单页预览，再展开成浏览器播放的 HTML 演示文稿。这里可以切换封面和正文页，检查同一套设计能否放下候补规则。",
-     ["同一份内容，三种封面", "正文页还读得清吗"], f"""
+     ["同一份内容，三种封面", "正文页还读得清吗", "类似 Skill 推荐"], f"""
 <div class="sk-design" data-role="tool">
-  <div class="sk-tabs"><b>观星夜项目答辩 · 自编样稿</b>
-    <div class="sk-btns"><button data-view="cover">封面</button><button data-view="info">正文页</button></div>
+  <div class="sk-tabs">
+    <b data-panel="samples">观星夜项目答辩 · 自编样稿</b>
+    <b data-panel="skills" hidden>按答辩需求选 Skill</b>
+    <div class="sk-btns">
+      <button data-view="cover">封面</button>
+      <button data-view="info">正文页</button>
+      <button data-view="skills">类似 Skill 推荐</button>
+    </div>
   </div>
-  <div class="sk-covers">{covers}</div>
+  <div class="sk-covers" data-panel="samples">{covers}</div>
+  <ul class="sk-picks" data-panel="skills" hidden>{recommendations}</ul>
 </div>""", [ref("Zara Zhang · Frontend Slides", SLIDES, "HTML 演示文稿"),
             ref("三版预览的写法", SLIDES + "/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L157")])
 
@@ -217,36 +299,50 @@ lens = """
 <circle cx="72" cy="45" r="37" fill="var(--cl)"/>
 <path d="M98 71L131 99" stroke-width="11"/><path d="M49 58V48M62 58V36M75 58V24M88 58V40" stroke-width="7"/>"""
 gpu = ""
-for role, shape, verb, task, repo in [
-    ("tool", book, "查资料", "这条 CUDA 指令怎么用？<br>查文档，再看 CUTLASS 源码。", "slowlyC/agent-gpu-skills"),
-    ("agent", trace, "看整段推理", "时间花在了哪一步？<br>读 Torch Profiler 的时间线。", "BBuf/AI-Infra-Auto-Driven-SKILLS"),
-    ("ctx", lens, "看单个算子", "这个 GPU 内核慢在哪儿？<br>用 Nsight Compute 查指标。", NCU),
+gpu_recap = ""
+for role, shape, verb, summary, task, repo in [
+    ("tool", book, "查资料", "查阅技术资料", "这条 CUDA 指令怎么用？<br>查文档，再看 CUTLASS 源码。", "slowlyC/agent-gpu-skills"),
+    ("agent", trace, "看整段推理", "分析推理耗时", "时间花在了哪一步？<br>读 Torch Profiler 的时间线。", "BBuf/AI-Infra-Auto-Driven-SKILLS"),
+    ("ctx", lens, "看单个算子", "分析 GPU 内核", "这个 GPU 内核慢在哪儿？<br>用 Nsight Compute 查指标。", NCU),
 ]:
     graphic = drawing("160 110", f'<g stroke="var(--ct)" stroke-width="3.2" filter="url(#p-rough)">{shape}</g>')
+    repo_link = link(repo.split('/')[1], GH + repo)
     gpu += f"""<div data-role="{role}">{graphic}<h3>{verb}</h3><p>{task}</p>
-      <div data-reveal="1">{link(repo.split('/')[1], GH + repo)}</div></div>"""
+      <div data-reveal="1">{repo_link}</div></div>"""
+    gpu_recap += f'<div data-role="{role}">{graphic}<h3>{summary}</h3>{repo_link}</div>'
 page("pgpu", "我的 CUDA 工具", 90, "做 CUDA 开发时，我常用这三个仓库",
      "三个层次的问题，需要不同的证据。第一个仓库提供文档和源码检索，第二个能分析推理的运行记录，第三个聚焦单个 GPU 内核。",
      ["三个不同的问题", "按问题选择仓库"], f'<div class="sk-gpu">{gpu}</div>')
 
-page("prules", "我的 CUDA 工具", 90, "没有实测，能写“优化成功”吗？",
-     "把容易漏掉的验证步骤写进自己的 Skill。没有基线或复测，就保留假设和下一步要查的证据。",
-     ["一句过早下的结论", "给自己的 Skill 加上验证规则"], """
-<div class="sk-rules">
-  <div class="sk-claim" data-role="gate">
-    <small>假设只改了代码，还没有运行</small>
-    <p>“改用了共享内存，<br>性能已经<span>明显提升</span>。”</p>
-    <div data-reveal="1" data-role="tool">改成 <b>“性能未测”</b><br>先检查输出，再比较耗时。</div>
+page("prules", "我的 CUDA 工具", 90, "已经有别人写好的 Skill 了，为什么还要自己写？",
+     "现成的 Skill 能帮我分析代码慢在哪儿。改完以后，看到哪些证据我才相信它变快了？把平时的追问写成规则，下一次就知道该检查什么。",
+     ["别人写的 Skill 能帮我做什么", "我总要追问 AI 什么", "把反复交代的要求写成规则"], f"""
+<div class="sk-rules" data-role="tool">
+  <div data-reveal="0">
+    <div class="sk-gpu">{gpu_recap}</div>
+    <p class="sk-rule-question">有了这些工具，还有哪些事需要我<span>反复提醒 AI</span>？</p>
   </div>
-  <div class="sk-file" data-reveal="1">
-    <div>SKILL.md <span>我的 CUDA 验证规则 · 示例</span></div>
-    <ol>
-      <li>写清 GPU 型号、架构和输入规模。</li>
-      <li>保留原版结果与耗时，作为基线。</li>
-      <li>用性能分析数据定位瓶颈。</li>
-      <li>改后先核对结果，再同条件复测。</li>
-      <li><b>没有实测的数据，标明“未测”。</b></li>
-    </ol>
+  <div data-reveal="1">
+    <div class="sk-dialogue">
+      <small>模拟对话 · 优化一段 CUDA 代码</small>
+      <p data-role="agent"><b>AI</b><span>改用了共享内存，性能已经<strong data-role="gate">明显提升</strong>。</span></p>
+      <p class="sk-me"><b>我</b><span>你跑过了吗？原来要多久？改完核对过结果吗？</span></p>
+      <p data-role="agent"><b>AI</b><span>只改了代码，还没运行。</span></p>
+    </div>
+    <p class="sk-rule-question">每次都要追问，能不能<span>提前写下来</span>？</p>
+  </div>
+  <div data-reveal="2">
+    <table class="sk-rule-pairs">
+      <thead><tr><th scope="col">我经常对 AI 说的话</th><th scope="col">我写进 <code>SKILL.md</code> 的规则</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">你在哪张卡上测的？</th><td>记录 GPU 型号、架构和输入规模</td></tr>
+        <tr><th scope="row">原来要多久？</th><td>修改前保存正确的输出和耗时，作为基线</td></tr>
+        <tr><th scope="row">你怎么知道瓶颈在这里？</th><td>用性能分析数据定位瓶颈</td></tr>
+        <tr><th scope="row">改完核对过结果吗？</th><td>先核对输出，再在相同条件下比较耗时</td></tr>
+        <tr><th scope="row">没跑过就别说变快了。</th><td>没有实测，就写明<strong>“性能未测”</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="sk-rule-question">借用别人的专业方法，把<span>自己反复强调的要求</span>写进自己的 Skill。</p>
   </div>
 </div>""")
 
