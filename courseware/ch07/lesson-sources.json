@@ -75,6 +75,21 @@
       "presentation_source": "slides/l7-5/tools/build-lesson.py",
       "presentation_script": "slides/l7-5/script.json",
       "legacy_narration_url": "slides/l7-5/speaker.html"
+    },
+    {
+      "id": "P6",
+      "number": "7.5",
+      "lesson_url": "lessons/05-skills/index.html",
+      "title": "我是怎么寻找和使用 Skill 的",
+      "description": "独立经验分享，寻找、试用和改写适合自己的 Skill",
+      "directory": "slides/l7-6",
+      "narration_source": "slides/l7-6/script.json",
+      "narration_url": "speaker.html#P6",
+      "narration_build": "python3 tools/build-ch07-narration.py",
+      "presentation_url": "slides/l7-6/index.html",
+      "presentation_source": "slides/l7-6/tools/build-lesson.py",
+      "presentation_script": "slides/l7-6/script.json",
+      "legacy_narration_url": "slides/l7-6/speaker.html"
     }
   ],
   "discussion_source": "../../docs/outline/ch07-discussion.md",

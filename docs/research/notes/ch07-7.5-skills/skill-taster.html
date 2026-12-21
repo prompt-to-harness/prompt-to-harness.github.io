@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.5 选材试样 · 用一张活动卡片试两件事</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f1f4fa;--muted:#aab6c7;--accent:#95f1c8;--rule:#364150;--dark:#10161f}
+body{margin:0;padding:32px 5vw;background:var(--dark);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1080px;margin:auto}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:14px;color:var(--muted)}
+header b{color:var(--accent);letter-spacing:.12em}
+h1{font-size:clamp(26px,3.4vw,42px);line-height:1.25;letter-spacing:-.03em;margin:18px 0 20px}
+h2{font-size:21px;margin:0 0 10px}
+p{margin:0}
+nav{justify-content:start;border-bottom:1px solid var(--rule);gap:24px}
+button,input{font:inherit;cursor:pointer;accent-color:var(--accent)}
+button{background:#283240;border:1px solid var(--rule);border-radius:9px;color:inherit;padding:7px 13px}
+button:hover{filter:brightness(1.18)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #47aaff;outline-offset:3px}
+nav button{border-radius:0;background:none;border:0;border-bottom:3px solid transparent;padding:7px 0 11px;color:var(--muted);font-weight:600}
+button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(300px, .86fr) 1.25fr;gap:40px;margin:24px 0}
+aside{padding:6px 0}
+.muted,aside p,footer{color:var(--muted)}
+#settings label{display:block;margin:18px 0 9px}
+label output{font:16px ui-monospace,monospace;color:var(--accent);float:right}
+input{width:100%;margin:0;display:block}
+.presets{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font-size:15px}
+#stage{display:grid;place-items:center;padding:34px 20px;border-radius:14px;background-color:#212c39;background-image:radial-gradient(#435163 1px,transparent 1px);background-size:18px 18px;min-height:335px}
+article{background:#fcf8eb;color:#1e2927;width:min(100%,378px);box-shadow:0 12px 28px #0003;overflow-wrap:anywhere}
+.poster{background:#ec782f;color:#282318;height:100px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-radius:5px;font-weight:800;overflow:hidden;line-height:1;font-size:28px;letter-spacing:-.04em}
+.poster svg{width:44%;height:98px}
+article h2{margin:12px 0 0;font-size:23px}
+article p{font-size:15px;color:#48544a}
+article button{margin-top:16px;background:#193f35;color:#fff;border:none;font-weight:600;font-size:15px}
+article button:disabled{opacity:.7;cursor:default}
+article strong{font-size:16px;align-self:flex-end;padding-bottom:6px}
+.panel{background:#1b2431;padding:18px 22px;border-radius:12px;border-left:3px solid var(--accent)}
+.panel .row{margin-bottom:8px}
+.panel p{font-size:17px}
+#copy{background:var(--accent);color:#102c25;border:0;font-weight:600}
+footer{font-size:14px;margin-top:22px}
+a{color:var(--accent);text-underline-offset:4px}
+ol{padding-left:23px}li{padding-left:5px;margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){body{padding:20px}.grid{grid-template-columns:1fr;gap:15px}nav{gap:13px}nav button{font-size:14px}#stage{padding:18px 10px}.poster{font-size:22px}.panel{padding:16px}article .row{gap:4px}}
+</style>
+<main>
+<header><b>7.5　/　SKILL 选材试样</b><span>手工编写的交互示意 · 未调用第三方 Skill</span></header>
+<h1>用一张活动卡片试两件事</h1>
+<nav aria-label="案例"><button id="design" aria-pressed="true">01　让界面写 Prompt</button><button id="test" aria-pressed="false">02　复现报名故障</button></nav>
+<div class="grid">
+<aside id="settings">
+<h2>“看着有点挤，能松一点吗？”</h2>
+<p>拖动滑块，再把圆角调回 12 px。看看下方的 Prompt 会留下哪一条要求。</p>
+<label for="pad">内边距 <output id="padVal" for="pad"></output></label><input id="pad" type="range" min="8" max="40" step="2" value="12">
+<label for="radius">圆角 <output id="radVal" for="radius"></output></label><input id="radius" type="range" min="0" max="36" step="2" value="12">
+<div class="presets"><button data-v="12,12">默认</button><button data-v="28,20">宽松</button><button data-v="18,4">方正</button><button id="resetRadius">只恢复圆角</button></div>
+</aside>
+<aside id="repro" hidden>
+<h2>“我已经取消了，怎么还算报名？”</h2>
+<p>同一张卡片里预设了一个错误。试试只看界面，能不能找出复现办法。</p>
+<ol><li>点击「报名」，模拟一笔延迟的请求。</li><li>点击「取消报名」。</li><li>模拟先前请求的成功回执送达。</li></ol>
+<div class="presets"><button id="ack" disabled>送达成功回执</button><button id="reset">重新测试</button></div>
+</aside>
+<div id="stage">
+<article id="card">
+<div class="poster"><span>NIGHT<br>WALK</span><svg viewBox="0 0 146 100" aria-hidden="true"><circle cx="91" cy="43" r="36" fill="#ffe195"/><path d="M0 81L45 28 99 90 129 50 173 108H0" fill="#25463e"/><path d="M-5 100Q51 45 91 75T160 78V104H-5" fill="#17342f"/><path d="M99 108L65 89 91 83 73 74" stroke="#ffe195" stroke-width="4" fill="none"/></svg></div>
+<h2>山野社 · 夏夜徒步</h2>
+<p>周六 18:30　北门钟楼集合</p>
+<div class="row"><strong id="status" aria-live="polite">还剩 8 个名额</strong><button id="join" disabled>报名</button></div>
+</article></div>
+</div>
+<section id="prompt" class="panel"><div class="row"><b>发给 Codex 的 Prompt</b><button id="copy">复制 Prompt</button></div><p id="out" aria-live="polite"></p></section>
+<section id="trail" class="panel" hidden><div class="row"><b>复现记录 · 本地模拟</b><span id="verdict"></span></div><p id="events" aria-live="polite"></p><p class="muted" style="margin-top:8px">目标行为是取消后保持未报名。再试一次，想想只有最后一张截图能否说明问题。</p></section>
+<footer><span>示例不提交任何信息。切换到第 2 项后可操作报名按钮。</span><span>原文　<a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/playground/skills/playground/SKILL.md#L27-L34" target="_blank" rel="noopener">playground ↗</a>　<a href="https://github.com/vercel-labs/agent-browser/blob/04a1760c08d130cb8d2da1073d1f9cb5a7b6503d/skill-data/dogfood/SKILL.md#L194-L200" target="_blank" rel="noopener">dogfood ↗</a></span></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+function draw(){
+ const p=+$('pad').value,r=+$('radius').value;
+ $('padVal').value=p+' px';$('radVal').value=r+' px';
+ $('card').style.padding=p+'px';$('card').style.borderRadius=r+'px';
+ const edits=[];if(p!==12)edits.push('将四周内边距设为 '+p+'px');if(r!==12)edits.push('将圆角半径设为 '+r+'px');
+ $('out').textContent=edits.length?'请修改「山野社 · 夏夜徒步」活动卡片，'+edits.join('，')+'。保留其余样式和报名逻辑。':'「山野社 · 夏夜徒步」卡片保持当前样式，无需改动。';
+ $('copy').textContent='复制 Prompt'
+}
+for(const id of ['pad','radius'])$(id).oninput=draw
+for(const b of document.querySelectorAll('[data-v]')) b.onclick=()=>{[$('pad').value,$('radius').value]=b.dataset.v.split(',');draw()}
+$('resetRadius').onclick=()=>{$('radius').value=12;draw()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents($('out'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='已选中，请手动复制'}}
+let stage=0
+function reset(){
+ stage=0;$('status').textContent=$('test').ariaPressed==='true'?'未报名':'还剩 8 个名额';$('join').textContent='报名';$('join').disabled=$('test').ariaPressed!=='true';$('ack').disabled=true;$('verdict').textContent='';$('events').textContent='未报名'
+}
+function show(test){
+ $('design').ariaPressed=String(!test);$('test').ariaPressed=String(test)
+ $('settings').hidden=$('prompt').hidden=test;$('repro').hidden=$('trail').hidden=!test;reset()
+}
+$('design').onclick=()=>show(false);$('test').onclick=()=>show(true);$('reset').onclick=reset
+$('join').onclick=()=>{
+ if(stage===0){stage=1;$('join').textContent='取消报名';$('status').textContent='报名中…';$('ack').disabled=false;$('events').textContent+=' → 点击报名'}
+ else if(stage===1){stage=2;$('status').textContent='未报名';$('join').textContent='已取消';$('join').disabled=true;$('events').textContent+=' → 取消报名（未报名）'}
+}
+$('ack').onclick=()=>{
+ $('events').textContent+=' → 回执送达 → 已报名';$('status').textContent='已报名';$('ack').disabled=true;$('join').disabled=true;$('join').textContent='报名成功';
+ $('verdict').textContent=stage===2?'已复现 · 取消后仍显示成功':'正常 · 这次没有取消';stage=3
+}
+draw();show(false)
+</script>
+</html>
