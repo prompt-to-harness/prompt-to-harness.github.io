@@ -33,22 +33,75 @@
       answer.hidden = answer.dataset.answer !== branch);
   }
 
-  function setView(design, view) {
-    design.querySelectorAll('[data-view]').forEach(button =>
-      button.setAttribute('aria-pressed', button.dataset.view === view));
+  function setView(design, step) {
+    const buttons = design.querySelectorAll('[data-view]');
+    const view = buttons[step].dataset.view;
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', index === step));
+    const panel = view === 'skills' ? 'skills' : 'samples';
+    design.querySelectorAll('[data-panel]').forEach(item => item.hidden = item.dataset.panel !== panel);
     design.querySelectorAll('.sk-cover').forEach(cover => cover.hidden = view !== 'cover');
     design.querySelectorAll('.sk-info').forEach(info => info.hidden = view !== 'info');
   }
 
+  function setPlayView(play, recommendations) {
+    const view = recommendations ? 'skills' : 'playground';
+    play.querySelectorAll('[data-view]').forEach(button =>
+      button.setAttribute('aria-pressed', button.dataset.view === view));
+    play.querySelectorAll('[data-panel]').forEach(item => item.hidden = item.dataset.panel !== view);
+  }
+
+  function setGrillView(shell, recommendations) {
+    const view = recommendations ? 'recommend' : 'demo';
+    shell.querySelectorAll('[data-grill-view]').forEach(button =>
+      button.setAttribute('aria-pressed', button.dataset.grillView === view));
+    shell.querySelectorAll('[data-grill-label]').forEach(label =>
+      label.hidden = label.dataset.grillLabel !== view);
+    shell.querySelectorAll('[data-grill-panel]').forEach(panel =>
+      panel.hidden = panel.dataset.grillPanel !== view);
+  }
+
+  function goToStep(step) {
+    const url = new URL(location.href);
+    url.searchParams.set('step', step);
+    history.replaceState(null, '', url);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  }
+
+  // 示例占前几步，推荐占最后一步。点回示例时回到上次查看的那一步。
+  function bindDemoTabs(root, setPanel) {
+    const scene = root.closest('.scene');
+    const last = window.lesson.scenes[scene.dataset.index].steps.length - 1;
+    root.querySelectorAll('.sk-tabs button').forEach((button, index) => {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const recommendations = index === 1;
+        if (document.body.dataset.mode !== 'slides') return setPanel(root, recommendations);
+        goToStep(recommendations ? last : (root.dataset.demoStep ?? 0));
+      });
+    });
+  }
+
   document.addEventListener('lesson-position', ({detail: {current, step, mode}}) => {
-    const scene = document.getElementById(window.lesson.scenes[current].id);
     if (mode !== 'slides') return;
+    const page = window.lesson.scenes[current];
+    const scene = document.getElementById(page.id);
+    const recommendations = step === page.steps.length - 1;
     const play = scene.querySelector('.sk-play');
-    if (play) draw(play, presets[step]);
+    if (play) {
+      setPlayView(play, recommendations);
+      if (!recommendations) {
+        play.dataset.demoStep = step;
+        draw(play, presets[step]);
+      }
+    }
     const design = scene.querySelector('.sk-design');
-    if (design) setView(design, step ? 'info' : 'cover');
-    const grill = scene.querySelector('.sk-grill');
-    if (grill && !step) setBranch(grill, 'confirm');
+    if (design) setView(design, step);
+    const grillShell = scene.querySelector('.sk-grill-shell');
+    if (grillShell) {
+      setGrillView(grillShell, recommendations);
+      if (!recommendations) grillShell.dataset.demoStep = step;
+      if (!step) setBranch(grillShell, 'confirm');
+    }
   });
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -61,9 +114,12 @@
     });
     const play = document.querySelector('.sk-play');
     const grill = document.querySelector('.sk-grill');
+    const grillShell = document.querySelector('.sk-grill-shell');
     const design = document.querySelector('.sk-design');
+    bindDemoTabs(play, setPlayView);
+    bindDemoTabs(grillShell, setGrillView);
     if (!play.querySelector('.sk-output span').textContent) draw(play, presets[0]);
-    if (!design.querySelector('[data-view][aria-pressed]')) setView(design, 'cover');
+    if (!design.querySelector('[data-view][aria-pressed]')) setView(design, 0);
     play.addEventListener('input', () => draw(play));
     play.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
       const preset = button.dataset.preset;
@@ -89,8 +145,11 @@
         document.querySelector('#next').click();
       }
     }));
-    design.querySelectorAll('[data-view]').forEach(button =>
-      button.addEventListener('click', () => setView(design, button.dataset.view)));
+    // 按钮顺序对应演示步骤。演示时让播放器同步页码和进度，阅读时只切换本页内容。
+    design.querySelectorAll('[data-view]').forEach((button, step) => button.addEventListener('click', () => {
+      if (document.body.dataset.mode !== 'slides') return setView(design, step);
+      goToStep(step);
+    }));
     design.querySelectorAll('[data-style]').forEach(button => button.addEventListener('click', () => {
       design.querySelectorAll('[data-style]').forEach(option => option.setAttribute('aria-pressed', option === button));
     }));
