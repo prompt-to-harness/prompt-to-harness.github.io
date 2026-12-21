@@ -127,7 +127,7 @@ def play_chapter(context, page, board, published):
         popup.close()
     context.unroute('**/*', isolate_remote)
 
-    for identifier in ('P1-pdatabase', 'P3-psummary', 'P4-panalysis', 'P5-pharness'):
+    for identifier in ('P1-pdatabase', 'P3-psummary', 'P4-panalysis', 'P5-pharness', 'P6-pown'):
         open_page(page, chapter + '?mode=slides#' + identifier)
         expect(page.locator('#' + identifier)).to_be_visible()
         if published:
@@ -144,6 +144,7 @@ def play_chapter(context, page, board, published):
         ('l7-3/index.html?mode=slides&step=2#p03', 'P3-psummary', 0),
         ('l7-4/index.html?mode=slides&step=2#panalysis', 'P4-panalysis', 2),
         ('l7-5/index.html?mode=slides&step=6#pharness', 'P5-pharness', 6),
+        ('l7-6/index.html?mode=slides&step=1#pplay', 'P6-pplay', 1),
     ):
         open_page(page, urljoin(board, 'slides/' + legacy))
         page.wait_for_url(lambda address: address.startswith(chapter) and urlsplit(address).fragment == identifier)
@@ -171,11 +172,11 @@ def play_chapter(context, page, board, published):
 def check_course_index(page, board, published):
     index = urljoin(board, "../index.html#ch07-title")
     chapter = page.locator('section[aria-labelledby="ch07-title"]')
-    stops = ('P1-p01', 'P3-ppreview', 'P4-pbase', 'P5-pharness')
+    stops = ('P1-p01', 'P3-ppreview', 'P4-pbase', 'P5-pharness', 'P6-pown')
     _, sections = load_chapter()
     open_page(page, index)
     expect(chapter.get_by_role("link", name="全课 PPT")).to_have_count(1)
-    expect(chapter.get_by_role("link", name="讲解全文")).to_have_count(0 if published else 5)
+    expect(chapter.get_by_role("link", name="讲解全文")).to_have_count(0 if published else len(stops) + 1)
     expect(chapter.get_by_role("link", name="学员数据与评测集")).to_have_attribute(
         "href", "https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/"
                 "courseware/ch07/materials/dataset/README.md")
