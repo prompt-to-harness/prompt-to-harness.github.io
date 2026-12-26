@@ -90,7 +90,7 @@ def wanted(path: Path, rel: Path) -> bool:
             return path.name in {
                 'overlap.png', 'range.png', 'errors.png', 'access.png',
                 'simple.png', 'tools.png', 'aci.png', 'context.png', 'demand.png', 'sandbox.png', 'approval.png', 'trace.png',
-                'eval.png', 'langchain-harness.png', 'anthropic-harness-evolution.png', 'anthropic-long-running-table.png',
+                'eval.png', 'langchain-harness.png', 'anthropic-harness-evolution.png',
             }
         if rel.as_posix() == 'ch08/materials/m-series/results.csv':
             return True

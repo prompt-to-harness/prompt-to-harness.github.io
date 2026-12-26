@@ -129,7 +129,7 @@
 1. **[8.4.1 总览：Agent 迭代闭环与 Workflow 的参照](ch08-04-narrative.md#overview)**　交代 Agent 评测与优化的三步闭环（评什么 → 怎么查 → 怎么改与验），对照第 7 课 Workflow 点明路径不固定、结果有波动之后每一步的核心变化，作为全节知识地图。
 2. **[8.4.2 评什么：定义成功标准与核心指标](ch08-04-narrative.md#criteria)**　不重讲评测集获取，聚焦“怎么定尺子、怎么读指标”。成功标准不锁路径，拆成结果、依据、红线、代价四栏分开判（覆盖该做与不该做的边界，明确自动检查与轨迹复核的分工）；结果按题号对照，将质量、代价和多次运行的稳定性（`pass@k` 与 `pass^k`）分开读。配真实评测总表作例证。
 3. <a id="decision-clip"></a>**[8.4.3 怎么查：从运行记录定位问题断点](ch08-04-narrative.md#diagnose)**　只讲排查顺序与人机分工的纯方法：先按结果分层和行为归类，按危害（红线优先）与频率排优先级并抽查通过题；再沿“提议 → 执行 → 送达 → 使用”逐段找断点，分清 Harness 与模型责任；最后交代真实开发里把批量读日志交给 Coding Agent，人负责给排查视角、抽查原始证据与拍板优先级。具体案例的排查与修复放到 8.4.4 闭环展开。
-4. **[8.4.4 怎么改与验：选择改法、对照验证与模型演进](ch08-04-narrative.md#verify)**　先给改与验的通用纪律（按断点选改法、Harness 在前模型在后、一次改一项并按题分四类定去留）。随后围绕本课实际遇到的三类核心问题——停不下来/不交卷、D36 名单正确但原文覆盖不足、换模型与模型升级后重审旧干预——采用“本课问题与多方案实测取舍 + 社区解法与 Harness 模块映射（口播重点补讲实战未用解法）”成对展开。最后以“让 AI 改 Harness，严控变量逐项验证”收束本节，交棒 8.5（原长程 Agent 4 行表顺延至 8.5 末尾统一收束第 8 课并衔接第 9 课）。
+4. **[8.4.4 怎么改与验：选择改法、对照验证与模型演进](ch08-04-narrative.md#verify)**　先给改与验的通用纪律（按断点选改法、Harness 在前模型在后、一次改一项并按题分四类定去留）。随后围绕本课实际遇到的三类核心问题——停不下来/不交卷、D36 名单正确但原文覆盖不足、换模型与模型升级后重审旧干预——采用“本课问题与多方案实测取舍 + 社区解法与 Harness 模块映射（口播重点补讲实战未用解法）”成对展开。最后以“让 AI 改 Harness，严控变量逐项验证”收束本节，交棒 8.5。
 
 **讲到哪里就停**　学员能提出完成标准、指导 AI 查日志并定位决策断点、管住 AI 控变量逐项修改并按对照结果决定留或撤。重点放在识别行为、定位断点、多方案实测取舍与验证假设。社区实践随问题引入并标明对应 Harness 模块，评分器实现、自动化平台、线上实验和复杂统计不展开。
 
@@ -139,12 +139,12 @@
 
 **核心问题**　不同 Agent 产品背后的底层 Harness 有大量共通部分，实际开发时怎样用成熟 Agent SDK 复用通用底座，并把精力集中在业务定制上？
 
-本节以 **Inspect AI 运行回放与 VS Code 真代码为主（PPT 仅保留最后 2 页作对照收口与跨课衔接）**，采用封存于 `codex/lerobot-sdk-e`（`a02/pilot-04-sdk-shell`）的干净 SDK 试作版，具体分镜与素材定位见 [8.5 分节稿](ch08-05-narrative.md#plan)：
+本节以 **Inspect AI 运行回放与 VS Code 真代码为主（PPT 仅保留最后 1 页作对照收口与跨课轻预告）**，采用封存于 `codex/lerobot-sdk-e`（`a02/pilot-04-sdk-shell`）的干净 SDK 试作版，具体分镜与素材定位见 [8.5 分节稿](ch08-05-narrative.md#plan)：
 
 1. **开篇亮成品（Inspect AI）。** 用 8.3 同一道摄像头原题（D15），在 Inspect View 展示 SDK 版首次实测（4 轮、32.8 秒、完整答对）的真实运行流程，抛出“写了多少行代码、定义了几个数据库工具”的引子。
 2. **揭秘 14 行代码（VS Code）。** 全屏展示 `main.py`（核心 `ask()` 14 行：`Shell()` + `Agent` + `Runner.run`）及 `REQUIREMENT.md` 提示词：零手写 Agent Loop、零自定义数据库工具，点破“底层通用 Harness 可共用”的工程本质。
 3. **看清业务定制与边界（VS Code）。** 点开 `support/isolate.py`（只读沙箱、命令白名单、超时与输出上限）与 `support/limits.py` / `runtime.py`（追踪关闭与审计日志）；口播用 FineART 题第 8 轮撞 `MaxTurnsExceeded` 未交答呼应 8.4 的末轮收口思路，说明 SDK 通用默认行为之外仍需按业务定制与评测。
-4. **对照收口与整课升维（2 页 PPT）。** 第 1 页用 6 行对照表总结 8.3 手搭版 vs 8.5 SDK 版，落脚到“懂原理后放心复用通用 Harness，把精力留给业务定制与评测”；第 2 页用 Anthropic 官方长程 Agent 4 行表完成全课收束，自然过渡到第 9 课（直接复用 Codex 这套通用 Coding Agent Harness 并做项目级定制）。
+4. **对照收口与跨课预告（1 页 PPT）。** 用 6 行对照表总结 8.3 手搭版 vs 8.5 SDK 版，落脚到“懂原理后放心复用通用 Harness，把精力留给业务定制与评测”；口播末尾轻量预告第 9 课将把视角换回用 Coding Agent 开发产品的开发者自己（不提前绑定第 9 课具体机制）。
 
 **讲到哪里就停**　学员能分清 SDK 复用的通用底座与必须自己做的业务定制，不展开 SDK 完整 API 生态、不做手写版与 SDK 版的全量打分对比、不把 14 行 `main.py` 改胖。
 
@@ -183,8 +183,8 @@
 | [8.1](ch08-01-narrative.md) | 分节稿与课件页面骨架已建好，入口见[课件播放](../../courseware/ch08/index.html?mode=slides#p01)、[阅读版](../../courseware/ch08/index.html?mode=scroll#p01)、[逐字稿](../../courseware/ch08/speaker.html#p01-step-1)与[素材清单](../../courseware/ch08/materials.html#section-8.1) | 同步部分 PPT 画面重画；等产品 P4 确定后接入完整网页运行与重跑/换题快照，并按录制顺序核对逐字稿与连续预演 |
 | [8.2](ch08-02-narrative.md) | 分节稿、四页 PPT 与极简 Agent 实操入口已建好，入口见[关系图](../../courseware/ch08/index.html?mode=slides&step=0#p03ea)、[循环图](../../courseware/ch08/index.html?mode=slides&step=0#p03f)、[循环代码页](../../courseware/ch08/index.html?mode=slides&step=0#p03g)、[实操指南](../../courseware/ch08/materials.html?story=8.2-4)与[收束图](../../courseware/ch08/index.html?mode=slides&step=0#p07b)。已全面切至仓库内置 [minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py) + Inspect View，旧版 `present.py` 终端分步脚本与静态文本备份已清理 | 录前在讲师机预跑 1 次 Q2 与 2 次 Q3 留存 `.eval` 兜底日志，按录制顺序试走 PPT、VS Code、终端与 Inspect View 切换 |
 | [8.3](ch08-03-narrative.md#plan) | [分节稿](ch08-03-narrative.md)与课件已精简重构为四段 23 镜、10 页 PPT（P5 先接通循环，P3、P4、P6–P8 逐步补齐运行流程图，外部资料移入补充阅读），入口见[PPT](../../courseware/ch08/index.html?mode=slides&step=0#p11)、[逐字稿](../../courseware/ch08/speaker.html#8.3-1)与[素材清单](../../courseware/ch08/materials.html#section-8.3)。[教学版 M1](../../courseware/ch08/materials/m-series/README.md)与[离线核对、回放定位](../agents/lesson-8-experiments.md#prep)已备好，尚未试讲 | 录前核对 Kimi 现场演示与本地 MiniMax 原档，按录制顺序试走 PPT、VS Code、终端与 Inspect View 切换并试讲。M2、M3 的改动和整批对照留给 8.4 |
-| [8.4](ch08-04-narrative.md#plan) | 已确定四小节总结构与平铺直叙节奏；[分节稿](ch08-04-narrative.md)已落定 8.4.1–8.4.4 分镜，原 `8.4.4-12` 长程 Agent 4 行表顺延至 8.5 末尾统一收束。尚未试讲 | 录前按 14 页 PPT、5 次 Inspect 试讲，分清固定 SQL 回放和整批回归，复核 D31 退步 |
-| [8.5](ch08-05-narrative.md#plan) | 已完成[分节稿](ch08-05-narrative.md)、[节源](../../courseware/ch08/section-8.5.json)、4 页 PPT（[p28–p30, p27](../../courseware/ch08/index.html?mode=slides#p28)）、[参考源码](../../courseware/ch08/product-sdk/README.md)与 Inspect `.eval` 原档（端口 `7697`），讲师版与静态版导航验收已通过；尚未试讲 | 录前启动 `tools/ch08-inspect.py --port 7697` 复核 Inspect View 跳转并按录制顺序试走 PPT、Inspect 与 VS Code 切换 |
+| [8.4](ch08-04-narrative.md#plan) | 已确定四小节总结构与平铺直叙节奏；[分节稿](ch08-04-narrative.md)已落定 8.4.1–8.4.4 分镜。尚未试讲 | 录前按 14 页 PPT、5 次 Inspect 试讲，分清固定 SQL 回放和整批回归，复核 D31 退步 |
+| [8.5](ch08-05-narrative.md#plan) | 已完成[分节稿](ch08-05-narrative.md)、[节源](../../courseware/ch08/section-8.5.json)、3 页 PPT（[p28–p30](../../courseware/ch08/index.html?mode=slides#p28)）、[参考源码](../../courseware/ch08/product-sdk/README.md)与 Inspect `.eval` 原档（端口 `7697`），讲师版与静态版导航验收已通过；尚未试讲 | 录前启动 `tools/ch08-inspect.py --port 7697` 复核 Inspect View 跳转并按录制顺序试走 PPT、Inspect 与 VS Code 切换 |
 
 **学员跟做试跑**　从需求和数据出发完成方案审查、工具、循环与网页验收，再用现成评测入口分析一条决策。试跑时将全量评测和多轮改进列为选做。标准产品通过终验后，由备课方[试跑 S0–S5](../agents/lesson-8-agent-build.md#student-run)，再根据结果确定跟做范围与起点。
 

@@ -38,7 +38,7 @@ def expected_sections(chapter):
     sections = [declarations[key] for key in sorted(declarations, key=lambda s: int(s.split('.')[1]))]
     assert all(sections) and {"p11", "p13"} <= set(sections[2]), sections
     assert {"p15", "p15c", "p16diag", "p26"} <= set(sections[3]), sections[3]
-    assert {"p28", "p29", "p30", "p27"} <= set(sections[4]), sections[4]
+    assert {"p28", "p29", "p30"} <= set(sections[4]), sections[4]
     ids = [sid for section in sections for sid in section]
     assert len(ids) == len(set(ids)), f"全章页 ID 重复 {ids}"
     return sections
@@ -190,7 +190,6 @@ def check_materials(page, base):
         "p24/0": materials["p18-step-9"],
         "p28/0": materials["p19sdk-step-1"],
         "p29/0": materials["p19sdk-step-2"] + materials["p19sdk-step-3"],
-        "p27/0": materials["p19sdk-step-5"],
     }
     assert {key for key, links in by_step.items() if links} == set(expected)
     assert not materials["p11loop-step-1"] and not materials["v0-8.3-7-3"]
@@ -353,7 +352,7 @@ def exercise(page, home, sections, published):
         ("&deck=8.4&step=0#p16", "p16diag", "p17-step-1"),
         ("&step=1#p17", "p17diag", "p17-step-2"),
         ("&step=10#p18", "p26", "p18-step-11"),
-        ("&step=4#p19sdk", "p27", "p19sdk-step-5"),
+        ("&step=3#p19sdk", "p30", "p19sdk-step-4"),
         ("&deck=8.4#p18", "p18diag", "p17-step-3"),
         ("&deck=8.4#p15batch", "p15e", "p16-step-5"),
     ):

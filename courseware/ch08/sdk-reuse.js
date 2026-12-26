@@ -21,10 +21,6 @@
       linkLabel: 'OpenAI Agents SDK · The Agent Loop',
       href: 'https://openai.github.io/openai-agents-python/running_agents/#the-agent-loop:~:text=When%20you%20call%20any%20of%20the%20three%20Runner%20methods',
     },
-    'p19sdk-step-5': {
-      linkLabel: 'Anthropic · 长程任务的四类故障',
-      href: 'https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents#:~:text=Summarizing%20four%20common%20failure%20modes',
-    },
   };
 
   function bookmarkLink(id) {
@@ -182,33 +178,6 @@
 
           rect(18, 358, 1132, 64, {role: 'tool', radius: 12}),
           t(584, 390, '先亲手搭建看透原理 → 真做产品时放心复用成熟 SDK，把精力留给业务定制与评测', 'tool', 23),
-        ])),
-
-      lesson('p27', ['p19sdk', 5], '升维衔接 · 长程 Coding Agent 的 4 类常见故障',
-        '既然通用 Harness 可以共用，软件开发本身也有现成的通用 Coding Agent Harness（Codex）。从单次问答的短程检索 Agent 走向跨会话持续开发的长程 Coding Agent：Anthropic 总结的四类故障与解法，底层仍是验收门禁（1、3）与状态外置（2、4），自然衔接第 9 课实战。', draw(() => [
-          ...[
-            ['1. 一口气摊太大', '拆清单逐项做 · 验收门禁', 'gate'],
-            ['2. 上下文耗尽留烂摊子', 'Git + 进度笔记 · 状态外置', 'tool'],
-            ['3. 没验完就宣称完成', '实测通过才标完成 · 验收门禁', 'gate'],
-            ['4. 新会话不知如何启动', 'init.sh 开局先读 · 状态外置', 'tool'],
-          ].map(([prob, sol, role], i) => {
-            const y = 26 + i * 86;
-            return [
-              rect(18, y, 456, 74, {role, radius: 10}),
-              title(36, y + 27, prob, 22, role),
-              title(36, y + 57, sol, 20, 'ink'),
-            ];
-          }),
-          line(482, 192, 514, 192, 'ink'),
-          rect(520, 26, 630, 332, {role: 'ink', radius: 12}),
-          `<foreignObject x="530" y="34" width="610" height="316">
-            <a xmlns="http://www.w3.org/1999/xhtml" href="${articles['p19sdk-step-5'].href}" aria-label="${articles['p19sdk-step-5'].linkLabel}" target="_blank" rel="noopener"
-               style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f2f0e8;border-radius:8px;overflow:hidden;cursor:pointer">
-              <img src="materials/external/design/anthropic-long-running-table.png" alt="Anthropic Summarizing four common failure modes and solutions in long-running AI agents"
-                   style="display:block;max-width:100%;max-height:100%;object-fit:contain"/>
-            </a>
-          </foreignObject>`,
-          t(584, 404, '验收门禁（1、3） + 状态外置（2、4）  →  下一课：Coding Agent 工程 Harness', 'tool', 24),
         ])),
     ]),
   ];

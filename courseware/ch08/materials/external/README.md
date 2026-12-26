@@ -18,7 +18,7 @@
 | [design/eval.png](design/eval.png) | [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | 2026-12-20 | 8.4 标准验证流程页参考证据 |
 | [design/langchain-harness.png](design/langchain-harness.png) | [LangChain · Improving Deep Agents with Harness Engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) | 2026-12-20 | 8.4 社区共识展板（收敛与迭代提分参考） |
 | [design/anthropic-harness-evolution.png](design/anthropic-harness-evolution.png) | [Anthropic · Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 2026-12-22 | 8.4 社区共识展板（模型升级后重审旧假设） |
-| [design/anthropic-long-running-table.png](design/anthropic-long-running-table.png) | [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | 2026-12-22 | 8.4 升维收尾页（长程 Coding Agent 4 类故障官方总结表） |
+| [design/anthropic-long-running-table.png](design/anthropic-long-running-table.png) | [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | 2026-12-22 | 备课参考（已从 8.5 末页撤下，避免与第 9 课主线提前绑定） |
 
 ### 在仓库根目录重新截取引文
 
