@@ -1,4 +1,4 @@
-"""离线核对三轮逐题数据，重算成绩、能力分组和增退题。无需 Inspect AI。"""
+"""离线核对四版逐题数据，重算成绩、能力分组和增退题。无需 Inspect AI。"""
 
 import csv
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 HERE = Path(__file__).resolve().parent
-BATCHES = ("M1-E01", "M2-E02", "M3-E03")
+BATCHES = ("M1-E01", "M2-E02", "M3-E03", "M4-S01")
 REQUEST_LIMIT = 6
 
 

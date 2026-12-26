@@ -31,7 +31,7 @@ window.ch08Storyboard["8.3"] = [
       }
     ],
     "points": "先看工具定义，再核对执行代码：同一个只读工具如何接住不同查询方式。",
-    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#tool-2)；打开 product/tools_m1.py 的 TOOL，遮住实现，指名称、sql 参数、返回说明和分页提示。M1 使用同目录的 tools_m1.py，不打开 M3 的 tools.py。",
+    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#tool-2)；打开 product/tools_m1.py 的 TOOL，遮住实现，指名称、sql 参数、返回说明和分页提示。M1 使用同目录的 tools_m1.py，不打开 M4 的 tools.py。",
     "status": "IDE 主讲 · 导读辅助",
     "promptKey": "D15",
     "action": "PPT（p11options → p11general 步 1/2）→ Inspect AI 日志连续看 3 条（D15 第 1 轮 / D31 自纠 / D33 拦停）→ VS Code 一次扫完 product/tools_m1.py（L17–22 / L37–44 / L60–75）。",

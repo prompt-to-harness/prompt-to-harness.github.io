@@ -45,7 +45,7 @@ def show_answer(kind, **event):
 # ── 3. 命令行单题运行与本机网页入口 ──
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", type=str.upper, choices=("M1", "M2", "M3"))
+    parser.add_argument("version", type=str.upper, choices=("M1", "M2", "M3", "M4"))
     parser.add_argument("case", nargs="?", type=str.upper, help="第 7 课题号，如 D15、D36")
     parser.add_argument("--web", action="store_true", help="启动本机网页")
     parser.add_argument("--port", type=int, default=8866)

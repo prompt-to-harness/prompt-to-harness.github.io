@@ -1,8 +1,8 @@
-# 8.3、8.4 备课材料 · LeRobot 检索助手 M1 → M2 → M3
+# 8.3、8.4 备课材料 · LeRobot 检索助手 M1 → M2 → M3 → M4
 
-2026-12-20 · 讲师备课用，尚未试讲。[实现说明](implementation.md) · [34 题逐题对照](evaluation.md) · [备课案例](cases.md) · [逐题数据](results.csv)
+2026-12-26 · 讲师备课用，尚未试讲。[实现说明](implementation.md) · [34 题逐题对照](evaluation.md) · [备课案例](cases.md) · [逐题数据](results.csv)
 
-所有可运行代码（M1 / M2 / M3 循环、工具、只读快照、网页服务、Inspect 记录器与单测）均已统一收拢在自包含目录 [courseware/ch08/product/](../../product/) 下，无需还原脚本或跨目录导入；本目录保留静态导读、回放选段与 8.4 评测记录。
+所有可运行代码（M1 至 M4 循环、工具、只读快照、网页服务、Inspect 记录器与单测）均已统一收拢在自包含目录 [courseware/ch08/product/](../../product/) 下，无需还原脚本或跨目录导入；本目录保留静态导读、回放选段与 8.4 评测记录。
 
 ## 运行教学版
 
@@ -39,9 +39,10 @@
 | --- | --- | --- |
 | M1 | [tools_m1.py](../../product/tools_m1.py) 允许模型写只读 SQL，[database.py](../../product/database.py) 控制访问和返回量 | 全库统计和前 20 条各能说明什么？模型收到哪两份数据集的通道明细？ |
 | M2 | 第六次不再执行查询，[agent.py](../../product/agent.py) 的 `build_request` 撤掉工具并追加 [FINAL_PROMPT](../../product/context.py) | 走到第六次时，检查请求中是否还有工具、第五轮证据是否保留 |
-| M3 | 对比同目录 [tools.py](../../product/tools.py)：报错返回可用字段，开放只读表结构查询，越权返回 `denied` | 出现错误时，检查下一轮收到的反馈和模型随后选择的动作 |
+| M3 | 对比同目录 [tools_m3.py](../../product/tools_m3.py)：报错返回可用字段，开放只读表结构查询，越权返回 `denied` | 出现错误时，检查下一轮收到的反馈和模型随后选择的动作 |
+| M4（默认） | [tools.py](../../product/tools.py) 按数据集轮流取证 | 核对展示行数、覆盖份数与回答引用 |
 
-如需另跑，在仓库根目录配置 `MINIMAX_API_KEY` 或 `LLM_API_KEY` 后运行第一条命令（按需将 `M1` 换成 `M2` 或 `M3`）：
+如需另跑，在仓库根目录配置 `MINIMAX_API_KEY` 或 `LLM_API_KEY` 后运行第一条命令（按需将 `M1` 换成 `M2`、`M3` 或 `M4`）：
 
 ```sh
 uv run --locked python courseware/ch08/product/run.py M1 D15
@@ -59,12 +60,13 @@ D15 的离线工具权限与返回范围核对见[录前准备](../../../../docs
 
 ## 封存批次 34 题评测成绩（8.4 取材）
 
-**8.4 先看整批，再解释机制。** [验证记录](evaluation.md#verification)按三版同一批 34 题审查末轮控制与工具权限。单条轨迹只解释运行经过。不同模型配置另看[固定 M3 的整批对照](evaluation.md#models)。
+**8.4 先看整批，再解释机制。** [验证记录](evaluation.md#verification)按四版同一批 34 题审查末轮控制、工具权限与原文覆盖。单条轨迹只解释运行经过。不同模型配置另看[固定 M3 的整批对照](evaluation.md#models)。
 
 | 版本 | 改动定位 | MiniMax-M4 high 批次 | 交付 | 整题通过 |
 | --- | --- | --- | ---: | ---: |
 | M1 | [agent.py](../../product/agent.py) + [tools_m1.py](../../product/tools_m1.py) | M1-E01 | 16/34 | 16/34（47.1%） |
 | M2 | [agent.py](../../product/agent.py) 第 6 轮关工具追加 `FINAL_PROMPT` | M2-E02 | 33/34 | 27/34（79.4%） |
-| M3 | [tools.py](../../product/tools.py) 开放只读结构查询与可恢复错误反馈 | M3-E03 | 33/34 | 29/34（85.3%） |
+| M3 | [tools_m3.py](../../product/tools_m3.py) 开放只读结构查询与可恢复错误反馈 | M3-E03 | 33/34 | 29/34（85.3%） |
+| M4 | [tools.py](../../product/tools.py) 分组取证 | M4-S01 | 34/34 | 30/34（88.2%） |
 
-M2 多交付了 17 题，其中 11 题整题通过。M3 的交付数持平，新增通过 3 题，退步 1 题。每版每题只实测一次，不能把全部分差归到代码改动上。历史封存提交如需追溯，直接查 Git 历史即可。
+M2 多交付了 17 题，其中 11 题整题通过。M3 的交付数持平，新增通过 3 题，退步 1 题。M4 首轮 D12 超时，单题补测后新增通过 3 题、退步 2 题，证据不足组未达标，不能把全部分差归到代码改动上。历史封存提交如需追溯，直接查 Git 历史即可。

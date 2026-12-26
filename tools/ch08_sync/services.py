@@ -16,7 +16,7 @@ PRODUCT = ROOT / "courseware/ch07/product"
 DB = PRODUCT / "data/lerobot.db"
 COMMANDS = {
     7575: [ROOT / "tools/ch08-inspect.py"],
-    8865: [ROOT / "courseware/ch08/product/app.py", "--version", "M3"],
+    8865: [ROOT / "courseware/ch08/product/app.py", "--version", "M4"],
     8866: [ROOT / "courseware/ch08/product/run.py", "M1", "--web"],
     8863: [PRODUCT / "backend/server.py", "--site", PRODUCT / "site", "--db", DB],
 }

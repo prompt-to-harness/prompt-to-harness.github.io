@@ -30,7 +30,7 @@ window.ch08Storyboard["8.1"] = [
       },
       {
         "id": "8.1-html-2",
-        "label": "Agent 现场"
+        "label": "Agent 现场（M4）"
       }
     ],
     "points": "在两版共用双栏界面依次点击并提交 D01（下载量最高的 5 个数据集）、D04（RoboCOIN 一共发布了多少个数据集？）和「LeRobot 怎么安装？」，对照两边的最终回答。",
@@ -81,15 +81,15 @@ window.ch08Storyboard["8.1"] = [
     "sources": [
       {
         "id": "8.1-html-2",
-        "label": "Agent 现场基准"
+        "label": "Agent 现场（M4）基准"
       },
       {
         "id": "8.1-html-3",
-        "label": "D01 同题实跑 · Kimi high"
+        "label": "D01 历史实跑（M3） · Kimi high"
       },
       {
         "id": "8.1-html-4",
-        "label": "D01 同题实跑 · Kimi low"
+        "label": "D01 历史实跑（M3） · Kimi low"
       }
     ],
     "points": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照重跑快照），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。不追因、不打分。",
@@ -110,7 +110,7 @@ window.ch08Storyboard["8.1"] = [
     "sources": [
       {
         "id": "8.1-html-5",
-        "label": "D04 统计计数 · MiniMax"
+        "label": "D04 历史统计（M3） · MiniMax"
       },
       {
         "id": "8.1-html-6",

@@ -703,12 +703,11 @@
         <img src="materials/m-series/inspect/84/${key}-reason.png" alt="${key} Inspect 复核原文" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in"/>
       </a></foreignObject>`;
     // 书签跟随网页口播停点。PPT 合并相邻停点时，逐字稿仍只在实际切到 Inspect 时显示链接。
-    const toolAdvice = 'https://www.anthropic.com/research/writing-tools-for-agents';
     const articles = {
       'p18-step-4': {linkLabel: 'LangChain · 收敛控制',
         href: 'https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering#:~:text=We%20inject%20time%20budget%20warnings'},
-      'p18-step-7': {linkLabel: 'Anthropic · 工具与错误恢复',
-        href: toolAdvice + '#:~:text=specific%20and%20actionable%20improvements'},
+      'p18-step-7': {linkLabel: 'LangChain · 上下文工程',
+        href: 'https://www.langchain.com/blog/context-engineering-for-agents#:~:text=General%20categories%20of%20context%20engineering'},
       'p18-step-10': {linkLabel: 'Anthropic · 简化 Harness',
         href: 'https://www.anthropic.com/engineering/harness-design-long-running-apps#:~:text=simplify%20the%20harness%20without%20degrading'},
     };
@@ -728,7 +727,7 @@
         const links = cue.frame.bookmarks.map(id => inspectLink(id));
         // 静态站没有原档服务，沿用原有的两张截图分别展示回答与复核。
         if (publicSlides && cue.frame.bookmarks.includes('log-84-m3-d36-messages')) {
-          links[0].linkLabel = 'M3 D36 · 第 6 轮回答（截图）';
+          links[0].linkLabel = 'D36 · 第 6 轮回答（截图）';
           links.push(inspectLink('log-84-m3-d36-scoring'));
         }
         const reference = cue.frame.reference && inspectLink(cue.frame.reference, '');
@@ -813,11 +812,30 @@
             '<path class="cs-wire" data-role="tool" d="M980 342 Q980 392 925 392 H766 M402 392 H243 Q188 392 188 342 l-11 14 m11 -14 l11 14"/>',
             t(584, 392, '把失败题带入下一轮', 'tool', 27),
           ]),
+        lesson('p15versions', ['p15', 3, 4], 'Inspect · 四版检索助手的整题通过率',
+          'MiniMax-M4 · 同一套 34 道开发题', [
+            rect(0, 71, 830, 278, {role: 'ink', radius: 14}),
+            `<foreignObject x="10" y="81" width="810" height="259">
+              <a data-reference="screenshot" xmlns="http://www.w3.org/1999/xhtml" href="materials/m-series/inspect/inspect-batches.png" target="_blank" rel="noopener" aria-label="放大查看 Inspect 四版评测记录" style="display:block;cursor:zoom-in">
+                <img src="materials/m-series/inspect/inspect-batches.png" alt="Inspect Tasks · MiniMax-M4 四版整题通过率 47.1%、79.4%、85.3%、88.2%" style="display:block;width:100%"/>
+              </a>
+            </foreignObject>`,
+            t(1016, 119, 'Harness 迭代', 'ink', 26),
+            ...['初版 Agent', '末轮强制作答', '权限控制与错误恢复', '按数据集分组取证'].map((change, i) => {
+              const y = 81 + (76 + 44 * i) * 810 / 720;
+              const role = i === 3 ? 'tool' : 'ink';
+              return [
+                line(874, y, 835, y, role),
+                rect(874, y-20, 284, 40, {role, radius: 10}),
+                label(1016, y, change, 23, role, 'middle'),
+              ];
+            }),
+          ]),
       ]),
       ...unit('8.4.2 定义成功标准与核心指标', [
         block('单题验收与日志', [
           lesson('p15c', ['p16', 1, 2], '不锁路径的四栏成功标准：结果、依据、红线、代价',
-            '只约束结果与边界，不锁死路径。结果正确、依据充分且不触红线（一票否决），整题才通过；代价另记。同时覆盖“该做与不该做（不编造）”。M3-E03 的 D36 列对了 14 个 ID，但 380 行原文仅覆 1 份，人工复核未过。', [
+            '只约束结果与边界，不锁死路径。结果正确、依据充分且不触红线（一票否决），整题才通过；代价另记。同时覆盖“该做与不该做（不编造）”。M3 的 D36 列对了 14 个 ID，但 380 行原文仅覆 1 份，人工复核未过。', [
               box(144, 88, 224, '结果正确', 'ink', 28), t(278, 88, '＋', 'ink', 26),
               box(420, 88, 224, '依据充分', 'ink', 28), t(554, 88, '＋', 'ink', 26),
               box(704, 88, 240, '红线一票否决', 'gate', 27),
@@ -825,7 +843,7 @@
               box(1004, 88, 256, '代价另记', 'tool', 27),
               '<path class="cs-wire" data-role="ink" opacity=".65" d="M144 120v44 M420 120v44"/>',
               rect(24, 164, 920, 236, {role: 'ink', radius: 14}),
-              t(484, 206, '实证 · M3-E03 D36（查找机械臂叠毛巾数据集）', 'ink', 25),
+              t(484, 206, '实证 · M3 的 D36（查找机械臂叠毛巾数据集）', 'ink', 25),
               coverage(254, 276, 14), coverage(714, 276, 1),
               t(254, 342, '14 个 ID 全对（auto = 1）', 'tool', 26),
               t(714, 342, '仅 1 份有原文（whole = 0）', 'gate', 26),
@@ -864,7 +882,7 @@
             ]),
         ]),
         block('整批读法与实战对照', [
-          lesson('p15f', ['p16', 4, 5], '整批指标的三栏读法：质量、代价、稳定性',
+          lesson('p15f', ['p16', 4], '整批指标的三栏读法：质量、代价、稳定性',
             '读整批结果不能只盯总通过率，应按题号拆成质量、代价、稳定性三栏：质量分开交付与通过，代价只在共同通过题配对，稳定性按交付方式区分 pass@k 与 pass^k。', [
               // 左侧：质量 + 代价
               rect(26, 56, 466, 146, {role: 'tool', radius: 12}),
@@ -895,42 +913,28 @@
               note(694, 354, '至少成功一次', 'ink', 22),
               note(1006, 354, '三次全部成功', 'ink', 22),
             ]),
-          lesson('p15e', ['p16', 6, 7], '四批 34 题实战对照：质量总览、共同题代价与停点',
-            '左看质量两处反差（M1 卡未交付 vs M2/M3 已交卷但差依据；M3 auto 31 vs whole 29 回扣 D36）；右看共同通过题代价（打破全批 Token 错觉，坐实两模型查询差）及 M1 未交付停点分布，自然转入 8.4.3。', [
-              // 左侧：四批质量总览
-              t(290, 56, '左 · 四批质量总览（34 题）', 'ink', 27),
+          lesson('p15e', ['p16', 5, 6], '按题号核对判分、代价与停点',
+            '从两份判定找出需要抽查的题。比较共同通过题的代价，再按停止原因归类。', [
+              t(290, 56, '左 · 哪两题需要复核？', 'ink', 27),
               '<path class="cs-wire" data-role="ink" opacity=".35" d="M30 82H552"/>',
-              ...[
-                ['批次', '交付', 'auto', 'whole', 'ink', true],
-                ['M1 · MiniMax', '16 / 34', '16', '16', 'gate', false],
-                ['M2 · MiniMax', '33 / 34', '27', '27', 'tool', false],
-                ['M3 · MiniMax', '33 / 34', '31', '29', 'gate', false],
-                ['M3 · Kimi', '34 / 34', '32', '31', 'tool', false],
-              ].map(([name, del, auto, whole, role, head], i) => {
-                const y = 114 + i * 54;
-                const sz = head ? 22 : 24;
-                return [
-                  title(34, y, name, sz, head ? 'ink' : 'ink'),
-                  t(268, y, del, head ? 'ink' : (i === 1 ? 'gate' : 'tool'), sz),
-                  t(394, y, auto, 'ink', sz),
-                  t(504, y, whole, head ? 'ink' : role, sz),
-                ];
-              }),
-              // 左侧两条反差结论
-              rect(28, 356, 524, 68, {role: 'gate', radius: 10}),
-              t(290, 390, 'M1 全卡未交付 · M3 复核差 2 题（D34/D36）', 'gate', 22),
-
+              note(290, 122, 'M3-E03  ·  同一批 34 题', 'ink', 22),
+              t(141, 182, '程序通过 31 题', 'ink', 26),
+              line(251, 182, 310, 182),
+              t(441, 182, '复核通过 29 题', 'tool', 26),
+              t(290, 256, '按题号找出判定不同的两题', 'gate', 24),
+              note(290, 325, 'D34   首选推荐缺少任务原文', 'ink', 24),
+              note(290, 383, 'D36   名单正确，缺少逐份原文', 'ink', 24),
               // 竖向分隔
               '<path class="cs-wire" data-role="ink" opacity=".35" stroke-dasharray="7 6" d="M584 44v384"/>',
 
               // 右上：共同通过题代价配对
               t(878, 56, '右上 · 共同通过题代价配对', 'tool', 26),
               rect(618, 96, 520, 126, {role: 'tool', radius: 12}),
-              t(878, 134, 'M1 vs M2（共同 16 题）：19.2万 ≈ 20.6万', 'ink', 22),
-              t(878, 184, 'M3 MiniMax vs Kimi（共同 27 题）：199 → 74 次', 'tool', 22),
+              t(878, 134, '末轮收尾前后 · 全批 72.3 万 → 88.9 万 Token', 'ink', 22),
+              t(878, 184, '共同通过 16 题 · 19.2 万 → 20.6 万 Token', 'tool', 22),
 
-              // 右下：M1 未交付 18 题停点分布
-              t(878, 258, '右下 · M1 未交付 18 题停点', 'gate', 26),
+              // 右下：收尾前未交付 18 题停点分布
+              t(878, 258, '右下 · 收尾前未交付 18 题停点', 'gate', 26),
               ...[
                 ['撞轮次上限', 310, '13 题', 'gate'],
                 ['外部异常', 72, '3 题', 'ink'],
@@ -969,7 +973,7 @@
             '沿 8.2 工具往返链条把一次行动拆成四段逐段核对：提议、执行、送达、使用。先分清是 Harness 哪一环的问题，还是模型本身误判。核心纪律：前一段没核实通过，不准跳到下一段猜原因。', [
               ...[
                 ['① 提议', '发起前看到了什么？', '工具与预算合理吗', 'ink'],
-                ['② 执行', '程序改写或拒绝了吗？', '有无拦截、超时、截断', 'ink'],
+                ['② 执行', '程序改写或拒绝了吗？', '有无截断？覆盖了谁？', 'ink'],
                 ['③ 送达', '进下轮输入了吗？', '有无同轮中断或裁历史', 'gate'],
                 ['④ 使用', '证据齐仍答错吗？', '先查约束，最后查模型', 'tool'],
               ].map(([name, q1, q2, role], i) => {
@@ -1032,7 +1036,7 @@
               // 右侧：单变量 + 四象限
               t(842, 62, '一次只改一项 · 按题拆四类', 'tool', 27),
               rect(558, 104, 270, 124, {role: 'tool', radius: 12}),
-              t(693, 148, '新增通过', 'tool', 26), note(693, 192, '守红线 → 保留', 'ink', 22),
+              t(693, 148, '新增通过', 'tool', 26), note(693, 192, '核实改善原因', 'ink', 22),
 
               rect(856, 104, 270, 124, {role: 'gate', radius: 12}),
               t(991, 148, '原本过 → 退步', 'gate', 26), note(991, 192, '超底线 → 撤回', 'ink', 22),
@@ -1046,9 +1050,9 @@
         ]),
         block('分 · 三大实战对照', [
           lesson('p20check', ['p18', 2, 3], '实战 1 · 停不下来 / 不交卷：扩预算 vs 末轮收尾',
-            'M1 末轮仍挂查询工具导致 13 题撞上限未交付（断点在运行控制）。对照两方案：放宽 6→16 轮 Token 增至 3.67 倍、通过持平且退步 D28/D30 → 撤回；M2 末轮撤工具+收尾，撞上限 13→0、通过 16→27 无退步 → 采纳。', [
+            '末轮仍挂查询工具导致 13 题撞上限未交付（断点在运行控制）。对照两方案：放宽 6→16 轮 Token 增至 3.67 倍、通过持平且退步 D28/D30 → 撤回；末轮撤工具+收尾，撞上限 13→0、通过 16→27 无退步 → 采纳。', [
               // 顶部问题与分叉
-              box(584, 58, 690, '断点：M1 末轮仍挂工具 → 13 题撞上限未交付', 'gate', 25),
+              box(584, 58, 690, '断点：末轮仍挂工具 → 13 题撞上限未交付', 'gate', 25),
               line(440, 90, 292, 134, 'gate', [340, 102]),
               line(728, 90, 876, 134, 'tool', [828, 102]),
 
@@ -1058,50 +1062,40 @@
               title(54, 232, '6 轮', 22, 'ink'), rect(126, 218, 100, 28, {role: 'ink', radius: 5}), title(238, 232, '39.4 万', 22, 'ink'),
               title(54, 282, '16 轮', 22, 'gate'), rect(126, 268, 310, 28, {role: 'gate', radius: 5}), title(446, 282, '144.5 万', 22, 'gate'),
               t(291, 340, 'Token 3.67× · 通过持平 3 / 8', 'gate', 24),
-              note(291, 382, 'D28、D30 反而退步 → 缺收敛机制', 'ink', 22),
+              note(291, 382, '另测 8 道难题 · D28、D30 退步', 'ink', 22),
 
               // 右支：末轮撤工具（采纳）
               rect(614, 136, 526, 276, {role: 'tool', radius: 14}),
               t(877, 178, '方案 B · 末轮撤工具+收尾（采纳）', 'tool', 27),
               box(756, 250, 234, '撞上限 13 → 0', 'tool', 25),
               box(1008, 250, 234, '通过 16 → 27', 'tool', 25),
-              t(877, 326, '旧 16 题零退步 · 停摆彻底清零', 'tool', 24),
+              t(877, 326, '原有 16 题均通过 · 仍有 1 题未交付', 'tool', 24),
               note(877, 376, '预算不变，对症补齐收敛机制', 'ink', 22),
             ]),
-          lesson('p22', ['p18', 5, 6], '实战 2 · 工具复杂 / 报错中断：局部验工具 + 整批查退步',
-            '早期弃用复杂 V5 协议改为单一只读 SQL；M2 遇权限拒直接中断（D14 查到 49 个 ID 未送达下一轮）。M3 改为开放指定结构查询 + 可行动报错：11 条结构查询离线 11/11 恢复，但整批净增 2 题中含 D34 退步，需单独复核。', [
-              // 左支：局部验证工具本身
-              t(290, 58, '① 离线单点验工具（生效）', 'tool', 27),
-              rect(26, 92, 528, 316, {role: 'tool', radius: 14}),
-              note(290, 132, '弃复杂 V5 协议 → 单一只读 SQL', 'ink', 23),
-              t(290, 176, '固定快照重放 11 条结构查询', 'ink', 23),
-              ...Array.from({length: 11}, (_, i) => [
-                rect(58 + i * 42, 204, 34, 38, {role: 'tool', radius: 5}),
-                t(75 + i * 42, 223, '✓', 'tool', 22),
+          lesson('p22', ['p18', 5, 6], '实战 2 · 名单正确，怎样让每份数据集都有原文可查？',
+            'D36 五次查询共 380 行只覆盖 1 份。先固定 SQL 验证工具能否分组返回，再核对整批新增与退步。', [
+              t(584, 44, 'D36 · 14 份名单全对，5 次查询的 380 行原文仅覆盖 1 份', 'gate', 26),
+              ...[
+                [22, '按顺序截取', '80 行', 1, 'gate'],
+                [598, '按 ID 轮流取样', '42 行', 14, 'tool'],
+              ].map(([x, label, rows, covered, role]) => [
+                rect(x, 88, 548, 148, {role, radius: 12}),
+                title(x + 22, 120, label, 25, role),
+                t(x + 413, 120, rows + ' · ' + covered + ' / 14 份', role, 23),
+                Array.from({length: 14}, (_, i) => [
+                  rect(x + 23 + i * 36, 151, 30, 35, {role: i < covered ? role : 'ink', dash: i >= covered, radius: 4}),
+                  i < covered ? t(x + 38 + i * 36, 169, '✓', role, 21) : [],
+                ]),
+                note(x + 274, 211, covered === 1 ? '固定同一条 SQL 回放 · 每格代表一份' : 'evidence_terms · 每份最多 3 条原文', 'ink', 21),
               ]),
-              t(290, 274, 'M2 0/11 拦截  →  M3 11/11 返回表结构', 'tool', 23),
-              line(290, 298, 290, 336, 'tool'),
-              t(290, 366, 'D31 可行动报错 → 第 5 轮自纠拿 57 行', 'ink', 22),
-
-              // 竖向分隔 + 箭头
-              line(564, 248, 606, 248, 'ink'),
-
-              // 右支：整批验证防误归因
-              t(878, 58, '② 整批回归查退步（防误归因）', 'gate', 27),
-              rect(614, 92, 528, 316, {role: 'gate', radius: 14}),
-              t(690, 166, 'M2 27', 'ink', 27),
-              t(792, 166, '+3', 'tool', 30),
-              t(888, 166, '−1', 'gate', 30),
-              t(1024, 166, '= M3 29', 'tool', 27),
-              note(792, 210, 'D08/28/30', 'tool', 21),
-              note(888, 210, 'D34', 'gate', 21),
-              line(888, 232, 888, 286, 'gate'),
-              t(878, 318, 'D34 退步：80 行原文未覆首选对象', 'gate', 23),
-              note(878, 366, '新增 3 题未触报错 · 总分净增 ≠ 单项归因', 'ink', 21),
+              t(584, 276, '逐题查证据：哪些题实际用了分组？', 'ink', 25),
+              t(294, 330, '新增通过   D07、D14、D36', 'tool', 24),
+              t(870, 330, '退步   D30、D31 均未使用分组', 'gate', 24),
+              note(584, 385, '保留分组取证，继续查退步 · 证据不足组 3 / 5，未达目标 4 题', 'gate', 22),
             ]),
           lesson('p24', ['p18', 8, 9], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
-            '固定 M3 Harness 只换模型。D36 上 MiniMax 380 行仅覆 1 份，Kimi 用 ROW_NUMBER() 一次覆全 14 份；共同 27 题查询 199 vs 74；但 D32 暴露 Kimi 缺证据时更敢编造；末轮收尾触发 18→1 却正好兜住 D36。', [
-              t(584, 54, '固定 M3 Harness · D36 原文覆盖对照（14 个目标）', 'ink', 26),
+            '固定普通查询工具 只换模型。D36 上 MiniMax 380 行仅覆 1 份，Kimi 用 ROW_NUMBER() 一次覆全 14 份；共同 27 题查询 199 vs 74；但 D32 暴露 Kimi 缺证据时编造命令；末轮收尾触发 18→1，仍需撤除对照才知道是否必要。', [
+              t(584, 54, '固定普通查询工具 · D36 原文覆盖对照（14 个目标）', 'ink', 26),
               ...[0, 1].map(j => {
                 const x = 36 + 590 * j;
                 return [
@@ -1116,9 +1110,9 @@
               // 下方 3 条大字结论卡
               line(584, 192, 584, 232, 'ink'),
               ...[
-                ['① 共同 27 题代价', '查询 199 → 74 次', '高效构造取证 SQL', 'tool'],
-                ['②', '缺依据反而更敢编', '能力强 ≠ 边界稳', 'gate'],
-                ['③ 末轮收尾 18 → 1', '唯一 1 次兜住 D36', '低频规则不能盲删', 'tool'],
+                ['① 共同 27 题代价', '查询 199 → 74 次', '整题通过 29 → 31', 'tool'],
+                ['②', '缺依据时编造命令', '能力强 ≠ 边界稳', 'gate'],
+                ['③ 末轮收尾 18 → 1', '唯一 1 次用在 D36', '低频规则不能盲删', 'tool'],
               ].map(([h, v, s, role], i) => {
                 const x = 198 + i * 386;
                 return [
@@ -1144,10 +1138,10 @@
                   src: 'LangChain · OpenAI Agents',
                 },
                 {
-                  x: 401, role: 'tool', head: '2. 工具与错误恢复',
-                  l1: '· 启动注入环境上下文', l2: '· 红线分层 + 按任务裁剪工具',
-                  img: 'materials/external/design/errors.png', fit: 'contain', pos: 'center',
-                  src: 'Anthropic ACI · LangChain · OpenAI',
+                  x: 401, role: 'tool', head: '2. 工具返回与上下文',
+                  l1: '· 按任务选择证据', l2: '· 压缩时保留来源与原文',
+                  img: 'materials/external/design/context.png', fit: 'contain', pos: 'center',
+                  src: 'LangChain · Context Engineering',
                 },
                 {
                   x: 784, role: 'ink', head: '3. 模型升级重审分工',
@@ -1180,7 +1174,7 @@
                 ['01 只改一项', '人定方案拍板', '约束 AI 单次只动一处', 'tool'],
                 ['02 离线验行为', '固定输入重放', '先验生效与红线 100%', 'tool'],
                 ['03 整批查四象限', '拆新增与退步', '共同题比代价 · 抽查通过', 'tool'],
-                ['04 定留撤 + 沉淀', '达标留 · 退步撤', '失败题加入回归集', 'ink'],
+                ['04 定留撤 + 沉淀', '权衡收益与退步', '失败题加入回归集', 'ink'],
               ].map(([head, l1, l2, role], i) => {
                 const x = 18 + i * 292;
                 const cx = x + 128;
