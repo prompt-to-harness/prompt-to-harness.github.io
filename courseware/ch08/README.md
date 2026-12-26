@@ -283,7 +283,11 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 
 **本机原文定位。** 第 8 课使用同一套 [Inspect View](http://127.0.0.1:7575/)。[健康检查](http://127.0.0.1:8881/__ch08/health)列出四个本机服务的状态和缺少的原档名。回看原档无需模型密钥。现场提交问题需要配置相应模型，可能产生调用费用。
 
+8.3 `p12a` 的 D15 截图在讲师版打开本机 Inspect View；公开版打开构建时从随课 D15 教学节选生成的静态 Inspect View，无需运行服务。两者定位同一事件，本机若存在同名原档则优先使用原档；公开版仅包含该次 D15 的教学节选。发布构建校验节选指纹，内容变化后需重新核查公开边界。
+
 [随课回放](materials/inspect/)包含 17 份 Inspect 教学节选，保留 25 个课堂样本的事件位置。六批 34 题评测保留逐题成绩与运行统计，未选题不含事件。服务优先使用 `lab-runs/ch08/inspect/` 中的同名原档或实验目录下唯一匹配的原档。另同步 `lab-runs/ch08-minimal-agent/logs/` 下 8.2 现场生成的 `*_minimal-agent_*.eval`，运行后刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。原档和临时副本均不发布。停掉课件时一并关闭它拉起的进程，预先运行的服务保持原状。
+
+8.3 可在仓库根目录配置模型密钥后运行 `uv run --locked python courseware/ch08/product/run.py M1 --question '摄像头最多的数据集有几个摄像头？'`。运行结束后，按终端打印的文件名在 [Inspect View](http://127.0.0.1:7575/) 刷新并查找；课件服务同步 `lab-runs/ch08/logs/` 下的 M1 现场记录。现场运行和课件所用的历史记录属于不同次运行，分别核对。
 
 启动后运行 `uv run --locked python tools/check-ch08-live.py`，可在讲师机用浏览器核对 Inspect 书签、原文定位选择栏和可见高亮。检查只读本地记录，不发题。
 

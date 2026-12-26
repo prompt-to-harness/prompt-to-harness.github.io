@@ -83,10 +83,10 @@ window.lessonSources = {
     "url": "product/database.py#code-m1-bounds"
   },
   "8.3-terminal-4": {
-    "title": "V0 离线验收脚本与用法",
-    "task": "先验收只读工具，再核对两次 80 行",
-    "need": "在原文件中定位V0 离线验收脚本与用法。",
-    "url": "../../docs/agents/lesson-8-experiments.md#code-check-unit"
+    "title": "V0 只读工具交互验收",
+    "task": "逐条验证只读工具的正常查询、错误提示和越权拦截",
+    "need": "在终端逐条运行四个测试，核对查询结果、错误提示与 Stop。",
+    "url": "materials/m-series/tool-check.txt#code-check-unit"
   },
   "8.3-terminal-5": {
     "task": "M1 · 首轮输入 · agent.py",

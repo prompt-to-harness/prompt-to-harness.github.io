@@ -86,6 +86,16 @@
       };
       locate(choices.indexOf(id));
     } catch (error) {
+      if (location.protocol === 'file:') {
+        const name = location.pathname.split('/').pop();
+        if (['index.html', 'speaker.html', 'materials.html'].includes(name)) {
+          const link = document.createElement('a');
+          link.href = `http://127.0.0.1:8881/courseware/ch08/${name}${location.search}${location.hash}`;
+          link.textContent = '通过本机课件服务打开当前页面';
+          pre.replaceChildren('直接打开本地文件时，浏览器无法读取源码。请先启动课件服务，再', link, '。');
+          return;
+        }
+      }
       pre.textContent = `无法定位原文（${error.message}），请检查本地课件服务和文件。`;
     }
   }

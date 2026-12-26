@@ -31,7 +31,7 @@ class TraceTest(unittest.TestCase):
         events = []
         with TemporaryDirectory() as folder:
             path = run_logged(questions()["D36"], ask, lambda k, **v: events.append((k, v)),
-                              version=version, log_dir=folder)
+                              version=version, log_dir=folder, sample_id="D36")
             log = read_eval_log(path, resolve_attachments="full")
         sample = log.samples[0]
         self.assertEqual((log.eval.task, sample.id), ("ch08-" + version, "D36"))
@@ -45,6 +45,15 @@ class TraceTest(unittest.TestCase):
         self.assertEqual(events[-1][0] == "done", sample.metadata["delivered"])
         self.assertEqual(events[-1][1].get("text", ""), sample.output.completion)
         return sample, models
+
+    def test_question_text_does_not_infer_case_id(self):
+        question = questions()["D36"]
+        with TemporaryDirectory() as folder:
+            path = run_logged(question, Mock(return_value=reply("模拟回答")), lambda *a, **k: None,
+                              version="M1", log_dir=folder)
+            log = read_eval_log(path)
+        self.assertEqual(log.samples[0].id, "custom")
+        self.assertEqual(log.samples[0].input, question)
 
     # 8.3.3 核心单测：用 D36 固定回复验证 M1 六次请求只执行五次查询且未交付
     def test_last_request(self):

@@ -180,7 +180,9 @@ def package_ch07_product(source: Path, target: Path):
 
 
 def prepare_ch08_release(out: Path):
+    from ch08_public_inspect import build as build_public_inspect
     chapter = out / 'courseware/ch08'
+    build_public_inspect(chapter / 'inspect-d15')
     page = chapter / 'index.html'
     html = page.read_text(encoding='utf-8')
     html = re.sub(r'  <script src="(?:lesson-sources|storyboard-8-[123]|product-launch)\.js" defer></script>\n', '', html)

@@ -1,0 +1,21 @@
+8.3 · 只读工具交互验收
+
+# 在仓库根目录启动 Python。首次使用会准备第 7 课数据库快照。
+uv run --locked python -i -c "import sys; sys.path.insert(0, 'courseware/ch08/product'); from app import ensure_db; from tools_m1 import query, run_tool; ensure_db()"
+
+看到 >>> 后，依次输入以下命令：
+
+1. 正常查询：快照总数应为 350。
+query('SELECT count(*) FROM datasets')
+
+2. 漏传 sql：返回参数错误，交互环境仍可继续使用。
+run_tool({'function': {'arguments': '{}'}}, lambda: False)
+
+3. 列名错误：返回 no such column: camera；可改成 n_cameras 后重试。
+query('SELECT camera FROM datasets')
+query('SELECT n_cameras FROM datasets LIMIT 1')
+
+4. 越权查询：PRAGMA 被拒绝，抛出 Stop。实际接入 Agent 循环后会停止本次任务。
+query('PRAGMA table_info(cameras)')
+
+结束交互：输入 exit()。
