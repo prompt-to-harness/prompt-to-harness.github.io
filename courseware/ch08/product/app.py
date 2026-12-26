@@ -173,8 +173,8 @@ def ensure_db():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8865, help="本机服务端口（默认 8865）")
-    parser.add_argument("--version", type=str.upper, choices=("M1", "M2", "M3"), default="M3",
-                        help="运行版本：M1 / M2 / M3（默认 M3）")
+    parser.add_argument("--version", type=str.upper, choices=("M1", "M2", "M3", "M4"), default="M4",
+                        help="运行版本：M1 / M2 / M3 / M4（默认 M4）")
     args = parser.parse_args()
     key = (os.environ.pop("LLM_API_KEY", "") or os.environ.pop("MINIMAX_API_KEY", "")
            or os.environ.pop("KIMI_API_KEY", ""))

@@ -113,9 +113,9 @@ def check_public(page):
     ]
     for sid, images in {
         "p15c": ["m3-d36-answer-context", "m3-d36"],
-        "p15f": ["inspect-batches"],
+        "p15versions": ["inspect-batches"],
         "p20check": ["m1-d12", "m2-d12"],
-        "p22": ["m2-d14", "m3-d34"],
+        "p22": ["m4-d36", "m4-d31"],
         "p24": ["m3-d36-reply4", "kimi-d36"],
     }.items():
         hrefs = page.locator(f"#{sid} .slide-actions a").evaluate_all("links => links.map(a => a.href)")
@@ -184,7 +184,7 @@ def check_materials(page, base):
         "p18diag/0": materials["p17-step-3"],
         "p25/0": sum((materials[f"p18-step-{i}"] for i in [4, 7, 10]), []),
         "p15c/0": materials["p16-step-2"],
-        "p15f/0": materials["p16-step-5"],
+        "p15versions/0": materials["p15-step-3"],
         "p20check/0": materials["p18-step-3"],
         "p22/0": materials["p18-step-6"],
         "p24/0": materials["p18-step-9"],
@@ -209,14 +209,17 @@ def check_materials(page, base):
     for key, targets in {
         "p15c/0": [(m3, "D36")],
         "p20check/0": [(m1, "D12"), (m2, "D12")],
-        "p22/0": [(m2, "D14"), (m3, "D34")],
         "p24/0": [(m3, "D36"), (kimi, "D36")],
     }.items():
         for (_, url), (batch, sample) in zip(by_step[key], targets, strict=True):
             prefix = f"http://127.0.0.1:7575/#/tasks/{batch}.eval/samples/sample/{sample}/1/event?event="
             assert unquote(url).startswith(prefix) and len(unquote(url)) > len(prefix), (key, url)
+    grouped = "http://127.0.0.1:7575/#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/"
+    assert [url for _, url in by_step["p22/0"]] == [
+        grouped + "D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt", grouped + "D31/1/scoring",
+    ]
     assert by_step["p15c/0"][0][1].endswith("event=fuaD8R2uAKehbBRex3cytW")
-    assert [url for _, url in by_step["p15f/0"]] == ["http://127.0.0.1:7575/"]
+    assert [url for _, url in by_step["p15versions/0"]] == ["http://127.0.0.1:7575/"]
     assert reference == page.locator("#p18-step-9 .object-cue-web a:nth-of-type(2)").evaluate(
         "a => [a.textContent, a.href]")
     assert reference[1].endswith(f"/{kimi}.eval/samples/sample/D32/1/scoring")
@@ -352,7 +355,7 @@ def exercise(page, home, sections, published):
         ("&step=10#p18", "p26", "p18-step-11"),
         ("&step=4#p19sdk", "p27", "p19sdk-step-5"),
         ("&deck=8.4#p18", "p18diag", "p17-step-3"),
-        ("&deck=8.4#p15batch", "p15e", "p16-step-6"),
+        ("&deck=8.4#p15batch", "p15e", "p16-step-5"),
     ):
         page.goto(base + "index.html?mode=slides" + suffix)
         check_deck(page, sections, target)

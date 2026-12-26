@@ -18,21 +18,21 @@
       "url": "http://127.0.0.1:8865/"
     },
     "8.1-html-3": {
-      "title": "8.1-html-3 · D01 同题实跑 · Kimi high",
+      "title": "8.1-html-3 · D01 历史实跑（M3） · Kimi high",
       "task": "8.1 · 同题重跑",
       "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
       "url": "http://127.0.0.1:7575/#/tasks/M3-full-73b68c68.eval/samples/sample/D01/1/event?event=Cxpk4ibDPzefhCzQix6BVW",
       "localOnly": true
     },
     "8.1-html-4": {
-      "title": "8.1-html-4 · D01 同题实跑 · Kimi low",
+      "title": "8.1-html-4 · D01 历史实跑（M3） · Kimi low",
       "task": "8.1 · 同题重跑",
       "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
       "url": "http://127.0.0.1:7575/#/tasks/M3-full-b42a8596.eval/samples/sample/D01/1/event?event=CZyo8dhTDAeb5bkJC72igP",
       "localOnly": true
     },
     "8.1-html-5": {
-      "title": "8.1-html-5 · D04 统计计数 · MiniMax",
+      "title": "8.1-html-5 · D04 历史统计（M3） · MiniMax",
       "task": "8.1 · 换题观察",
       "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
       "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D04/1/event?event=QyWcneoXiNBmAtUwAHU3X6",
@@ -41,7 +41,7 @@
     "8.1-html-6": {
       "title": "8.1-html-6 · LeRobot 怎么安装？· 现场示例",
       "task": "8.1 · 换题观察",
-      "need": "定位到 Agent 现场示例。点击后可提交问题，观察是否调用工具。",
+      "need": "定位到 Agent 现场（M4）示例。点击后可提交问题，观察是否调用工具。",
       "url": "http://127.0.0.1:8865/#install",
       "localOnly": true
     }
@@ -108,7 +108,7 @@
             },
             {
               "source": "8.1-html-2",
-              "label": "Agent 现场"
+              "label": "Agent 现场（M4）"
             }
           ],
           "action": "在两版产品的示例按钮里，依次点击并提交「下载量最高的 5 个数据集」（D01）、「RoboCOIN 一共发布了多少个数据集？」（D04）和「LeRobot 怎么安装？」，对照两边的最终回答。",
@@ -187,16 +187,16 @@
           "links": [
             {
               "source": "8.1-html-2",
-              "label": "Agent 现场基准",
+              "label": "Agent 现场（M4）基准",
               "promptKey": "D01"
             },
             {
               "source": "8.1-html-3",
-              "label": "D01 同题实跑 · Kimi high"
+              "label": "D01 历史实跑（M3） · Kimi high"
             },
             {
               "source": "8.1-html-4",
-              "label": "D01 同题实跑 · Kimi low"
+              "label": "D01 历史实跑（M3） · Kimi low"
             }
           ],
           "action": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照课前保存的重跑记录），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。",
@@ -226,7 +226,7 @@
           "links": [
             {
               "source": "8.1-html-5",
-              "label": "D04 统计计数 · MiniMax",
+              "label": "D04 历史统计（M3） · MiniMax",
               "promptKey": "D04"
             },
             {

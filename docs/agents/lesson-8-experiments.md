@@ -88,7 +88,7 @@
 
 | 窗口 | 定位与操作 | 录制边界 |
 | --- | --- | --- |
-| VS Code 主讲，[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#minimal) · 第 2 镜与第二、三段 | 从最小工具切到自包含目录 [courseware/ch08/product/](../../courseware/ch08/product/)：`agent.py → run`、同目录 [`tools_m1.py`](../../courseware/ch08/product/tools_m1.py)、[`context.py`](../../courseware/ch08/product/context.py)、[`database.py`](../../courseware/ch08/product/database.py)、[`trace.py`](../../courseware/ch08/product/trace.py) | `product/tools.py` 属于 M3。M1 的 `final` 始终为假，不向本轮消息追加 `FINAL_PROMPT`。后续版本的差异留到 8.4 |
+| VS Code 主讲，[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#minimal) · 第 2 镜与第二、三段 | 从最小工具切到自包含目录 [courseware/ch08/product/](../../courseware/ch08/product/)：`agent.py → run`、同目录 [`tools_m1.py`](../../courseware/ch08/product/tools_m1.py)、[`context.py`](../../courseware/ch08/product/context.py)、[`database.py`](../../courseware/ch08/product/database.py)、[`trace.py`](../../courseware/ch08/product/trace.py) | `product/tools.py` 属于最终版 M4，历史 M3 见 `product/tools_m3.py`。M1 的 `final` 始终为假，不向本轮消息追加 `FINAL_PROMPT`。后续版本的差异留到 8.4 |
 | [产品页](http://127.0.0.1:8866/) · 第 13 镜 | 录前在仓库根目录执行 [Kimi 启动命令](../../courseware/ch08/materials/m-series/README.md#kimi)，确认教学版 M1 和页头 `kimi-k3.1-pro · high`。现场输入 D15 原问并点一次「查询」 | 提交会调用真实模型，可能产生费用。不要展示密钥或配置窗口。看「运行日志」和「最终回答」，如实说明这次查了什么、是否交付。若中断，说明当前停点后转第 27 镜 |
 | Inspect View 主讲，备用[公开选段](../../courseware/ch08/materials/m-series/replay/index.html#start) · 第 27 镜及第 14–18 镜 | 2026-12-20，教学版 M1，MiniMax-M4 high，350 份快照，D15 五次独立复跑中的第三次。第 19 镜交验时可回看[最终回答](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 先说明已切到另一条记录。按 f 聚焦单轮，j / k 切换。第 17 镜切 P9，再回第三轮 Summary。该记录来自命令行，`done` 代表交出正文。Kimi 现场页面只对应第 13 镜 |
 
@@ -210,7 +210,7 @@ PY
 
 - **先验工具再接循环。** 第 7、9 镜看接口与执行边界，P4 汇总离线结果。P5 用教学伪代码接通模型和工具，区分模型提出查询、程序执行和下一轮收到结果。
 - **沿循环核对。** P6 对照 80 行与全表聚合。P7 的 D36 固定回复测试只在终端显示通过与否，六次请求、五次执行和未交付要指向测试断言。P8 从工具消息追到下轮请求。M1 经 `run.py` 和 `trace.py` 将事件写入 Inspect AI 日志，第 17 镜切到 P9 核对计数口径。
-- **复盘**以本次证据能支持的结论为止。单次路径不当作标准答案。整批成绩、改动前后对照、M2 和 M3 的具体实现交给 8.4。
+- **复盘**以本次证据能支持的结论为止。单次路径不当作标准答案。整批成绩、改动前后对照、末轮收尾和分组取证交给 8.4。
 
 讲师查阅　[控制权与写操作隔离](../research/reports/第8课控制权边界与写操作隔离调研.md) · [工具设计](../research/reports/第8课Tool-Design与工具形态调研.md) · [上下文工程](../research/reports/第8课Context-Engineering与长任务上下文调研.md) · [可观测性与评测](../research/reports/第8课Trace可观测性与评测生态调研.md)。调研中的其他实现仅供理解设计选择。
 

@@ -19,21 +19,21 @@ window.lessonSources = {
     "url": "http://127.0.0.1:8865/"
   },
   "8.1-html-3": {
-    "title": "8.1-html-3 · D01 同题实跑 · Kimi high",
+    "title": "8.1-html-3 · D01 历史实跑（M3） · Kimi high",
     "task": "8.1 · 同题重跑",
     "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-73b68c68.eval/samples/sample/D01/1/event?event=Cxpk4ibDPzefhCzQix6BVW",
     "localOnly": true
   },
   "8.1-html-4": {
-    "title": "8.1-html-4 · D01 同题实跑 · Kimi low",
+    "title": "8.1-html-4 · D01 历史实跑（M3） · Kimi low",
     "task": "8.1 · 同题重跑",
     "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-b42a8596.eval/samples/sample/D01/1/event?event=CZyo8dhTDAeb5bkJC72igP",
     "localOnly": true
   },
   "8.1-html-5": {
-    "title": "8.1-html-5 · D04 统计计数 · MiniMax",
+    "title": "8.1-html-5 · D04 历史统计（M3） · MiniMax",
     "task": "8.1 · 换题观察",
     "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D04/1/event?event=QyWcneoXiNBmAtUwAHU3X6",
@@ -42,7 +42,7 @@ window.lessonSources = {
   "8.1-html-6": {
     "title": "8.1-html-6 · LeRobot 怎么安装？· 现场示例",
     "task": "8.1 · 换题观察",
-    "need": "定位到 Agent 现场示例。点击后可提交问题，观察是否调用工具。",
+    "need": "定位到 Agent 现场（M4）示例。点击后可提交问题，观察是否调用工具。",
     "url": "http://127.0.0.1:8865/#install",
     "localOnly": true
   },
@@ -107,35 +107,35 @@ window.lessonSources = {
     "url": "materials/tool-granularity/tools.py#code-special-stats"
   },
   "8.4-html-1": {
-    "title": "Inspect · M3-E03 样本 D36（结果对但依据不足）",
-    "task": "8.4.2-2 · D36 轨迹抽查",
+    "title": "Inspect · M3 的 D36 名单与原文复核",
+    "task": "8.4.2-2 · M3 的 D36 轨迹抽查",
     "need": "在 Inspect View 打开 M3-E03 的 D36，对照 14 个名单全对（auto=1）、第 6 轮声称逐份核对与实际仅覆 1 个目标 ID 的任务原文（whole=0）。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=fuaD8R2uAKehbBRex3cytW",
     "localOnly": true
   },
   "8.4-html-2": {
-    "title": "Inspect · 四批 34 题批次总览",
-    "task": "8.4.2-5 · 四批总览入口",
-    "need": "在 Inspect View 批次总览页定位 M1-E01、M2-E02、M3-E03、M3-E02（Kimi）四批 34 题记录。",
+    "title": "Inspect · MiniMax-M4 四版整题通过率",
+    "task": "8.4.1-3 · 定位四个产品版本",
+    "need": "依次定位 M1-E01、M2-E02、M3-E03、M4-S01，核对模型与 Score。",
     "url": "http://127.0.0.1:7575/",
     "localOnly": true
   },
   "8.4-html-3": {
-    "title": "Inspect · M1 与 M2 末轮撤工具对照（D12）",
+    "title": "Inspect · D12 末轮收尾前后",
     "task": "8.4.4-3 · D12 末轮控制核对",
     "need": "在 Inspect View 对照 M1-E01（第 6 轮仍含 tools 并 stopped）与 M2-E02（第 6 轮无 tools 正常交付），备查 16 轮 D28 退步。",
     "url": "http://127.0.0.1:7575/#/tasks/M1-全量-00.eval/samples/sample/D12/1/event?event=Jobs45FMaFJn98zCUkiQf8",
     "localOnly": true
   },
   "8.4-html-4": {
-    "title": "Inspect · M2 D14 送达断点与 M3 D34 退步",
-    "task": "8.4.4-6 · D14 与 D34 轨迹核对",
-    "need": "在 Inspect View 打开 M2-E02 的 D14（第 4 轮取回 49 个 ID 后因权限拒绝无第 5 轮）与 M3-E03 的 D34（第 3 轮 80 行原文均不属首选推荐）。",
-    "url": "http://127.0.0.1:7575/#/tasks/M2-full-664477ba.eval/samples/sample/D14/1/event?event=cxqHt8hPDrftj4tdfunmTp",
+    "title": "Inspect · D36 分组回执与 D31 退步",
+    "task": "8.4.4-6 · 核实收益与退步",
+    "need": "依次查看 D36 的分组参数、回执、引用和整题复核，再查 D31 评分与待确认项。",
+    "url": "http://127.0.0.1:7575/#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt",
     "localOnly": true
   },
   "8.4-html-5": {
-    "title": "Inspect · M3 两模型 D36 并排对照（备查 D32）",
+    "title": "Inspect · 同一工具下两种模型的取证策略",
     "task": "8.4.4-9 · 同版换模型对照",
     "need": "在 Inspect View 左右并排打开 M3-E03（MiniMax）与 M3-E02（Kimi）的 D36，对比原文覆盖度差异，备查 D32 反例。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=Nt7t6Z2fTLNvBbKZM42Sdz",

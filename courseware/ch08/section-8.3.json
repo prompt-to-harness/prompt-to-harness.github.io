@@ -187,7 +187,7 @@
             }
           ],
           "points": "先看工具定义，再核对执行代码：同一个只读工具如何接住不同查询方式。",
-          "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#tool-2)；打开 `product/tools_m1.py` 的 `TOOL`，遮住实现，指名称、`sql` 参数、返回说明和分页提示。M1 使用同目录的 `tools_m1.py`，不打开 M3 的 `tools.py`。",
+          "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#tool-2)；打开 `product/tools_m1.py` 的 `TOOL`，遮住实现，指名称、`sql` 参数、返回说明和分页提示。M1 使用同目录的 `tools_m1.py`，不打开 M4 的 `tools.py`。",
           "status": "IDE 主讲 · 导读辅助",
           "action": "PPT（p11options → p11general 步 1/2）→ Inspect AI 日志连续看 3 条（D15 第 1 轮 / D31 自纠 / D33 拦停）→ VS Code 一次扫完 product/tools_m1.py（L17–22 / L37–44 / L60–75）。",
           "paragraphs": [
@@ -791,7 +791,7 @@
     "",
     "- **核心任务与交付目标。** 从 [D15](../../courseware/ch08/materials.html#query-D15) 出发，学生能向 Codex 说明第一版的验收条件，独立测试受控只读工具，把结果送回有上限的循环，再查证一次真实回答。",
     "- **讲法与推进主线。** 按开发顺序（定交付条件 → 单测只读工具 → 接通模型循环 → 用实际问题验收）拆解预先完成的 [M1](../../courseware/ch08/product/agent.py)。运行流程图在 P3、P4、P6、P7、P8 依次补上起点、工具、回填、退出和记录；P5 用教学伪代码串起一次成功的工具往返。",
-    "- **教学边界与实证纪律。** 离线输出与模型实跑分开讲；网页现场只按实际结果讲，预存回放单独取证；外部阅读材料保留在阅读模式，不占播放步骤。本节只围绕单一初版 M1 讲清起跑底线与可调旋钮，M2/M3 改动与整批评测验证留给 [8.4](ch08-04-narrative.md)。",
+    "- **教学边界与实证纪律。** 离线输出与模型实跑分开讲；网页现场只按实际结果讲，预存回放单独取证；外部阅读材料保留在阅读模式，不占播放步骤。本节只围绕单一初版 M1 讲清起跑底线与可调旋钮，后续改动（最终交付版 M4）与整批评测验证留给 [8.4](ch08-04-narrative.md)。",
     "",
     "<a id=\"plan\"></a>",
     "<a id=\"ch08-83-upper\"></a>",

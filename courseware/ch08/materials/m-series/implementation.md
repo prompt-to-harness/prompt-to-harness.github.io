@@ -8,11 +8,14 @@
 | --- | --- | --- | --- |
 | 8.3 起步 | `a01/minimal-m1` | `acfb1e8` | [product/agent.py](../../product/agent.py) + [product/tools_m1.py](../../product/tools_m1.py) |
 | 8.4 第一次改进 | `a01/minimal-m2` | `c08845f` | [product/agent.py](../../product/agent.py) 的 `final` 末轮分支 |
-| 8.4 第二次改进 | `a01/minimal-m3` | `2149b47` | 对比 [product/tools_m1.py](../../product/tools_m1.py) 与 [product/tools.py](../../product/tools.py) |
+| 8.4 第二次改进 | `a01/minimal-m3` | `2149b47` | 对比 [product/tools_m1.py](../../product/tools_m1.py) 与 [product/tools_m3.py](../../product/tools_m3.py) |
+| 最终交付 M4 | `a01/minimal-m4` | `704c2d9` | [分组工具](../../product/tools.py) 和 [离线测试](../../product/test_evidence.py) |
+
+M4 对课程代码父版 `dda1e91` 的改动仅涉及工具与测试。整批对照使用历史 M3-E03（`2149b47`）。课程入口单独保留 M3 工具，明确默认使用 M4。传入非空 `evidence_terms` 时，SQL 须返回 ID 和 task。按 ID 去重、优先展示含全部关键词的原文，各组轮流返回，每组最多三条。工具不会补查被 SQL 排除的对象。
 
 ## 8.3 · M1 怎样把查询结果交回模型
 
-封存版 `service.py` 第 66–84 行的 `demo` 使用固定回复，在真实快照上执行 SQL。教学版 D15 的回放定位和离线核对见[录前准备](../../../../docs/agents/lesson-8-experiments.md#prep)。8.4 用到的封存版 D36 见[原评测选段](replay/d36.html#start)。
+封存版 `service.py` 第 66–84 行的 `demo` 使用固定回复，在真实快照上执行 SQL。教学版 D15 的回放定位和离线核对见[录前准备](../../../../docs/agents/lesson-8-experiments.md#prep)。早期 M1 的 D36 见[原评测选段](replay/d36.html#start)。
 
 ### 一次请求怎样接上下一次
 

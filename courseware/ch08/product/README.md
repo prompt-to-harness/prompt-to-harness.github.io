@@ -11,7 +11,7 @@ read -s "MINIMAX_API_KEY?MiniMax API key: "
 export MINIMAX_API_KEY
 ```
 
-启动本机网页（默认 M3、端口 `8865`，可通过 `--version M1|M2|M3` 与 `--port` 修改）：
+启动本机网页（默认 M4、端口 `8865`，可通过 `--version M1|M2|M3|M4` 与 `--port` 修改）：
 
 ```sh
 python3 courseware/ch08/product/app.py
@@ -37,10 +37,11 @@ uv run inspect view --log-dir lab-runs/ch08-eval
 
 ## 核心结构（全部自包含在同目录）
 
-- [agent.py](agent.py) 控制每问最多 6 次模型请求，支持 `version="M1"|"M2"|"M3"`（M1 末轮仍给工具，M2/M3 第 6 轮关工具强制总结）。
+- [agent.py](agent.py) 控制每问最多 6 次模型请求，支持 `version="M1"|"M2"|"M3"|"M4"`（M1 末轮仍给工具，M2/M3/M4 第 6 轮关工具强制总结）。
 - [context.py](context.py) 保存系统提示和最后一轮追加的提示。
 - [tools_m1.py](tools_m1.py) 是 8.3 教学版 M1 / M2 的只读 SQL 工具（仅限三张业务表，越权即停，报错透传原话）。
-- [tools.py](tools.py) 是 8.1 / 8.4 的 M3 工具（开放只读表结构查询，列名报错附合法字段列表，越权返回 `denied` 允许自纠）。
+- [tools.py](tools.py) 是默认交付版 M4 的工具，支持可选的 `evidence_terms`，每份最多取三条不同原文，按 ID 轮流返回。省略或传空列表时保留 SQL 顺序。
+- [tools_m3.py](tools_m3.py) 保留 M3 工具（开放只读表结构查询，列名报错附合法字段列表，越权返回 `denied` 允许自纠）。
 - [database.py](database.py) 校验快照、打开只读连接并限制返回量。明细最多展示 80 行、约 10 KB，同时给出总行数和未展示行数，超过 5000 行时给出下界。
 - [service.py](service.py) 调用模型并核对响应模型、用量和公开回复，单次请求超时为 180 秒。
 - [trace.py](trace.py) 自包含的 Inspect AI `.eval` 记录器，记录每次请求、调用、交付或中断。

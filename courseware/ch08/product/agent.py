@@ -1,13 +1,13 @@
-"""8.3 看 M1 的 run。8.4 分别改变末轮可选动作（M2）和查询工具反馈（M3）。"""
+"""8.3 看 M1 的 run。8.4 分别改变末轮可选动作（M2）、错误反馈（M3）和证据组织（M4）。"""
 import os
 from time import monotonic
 
 from context import FINAL_PROMPT, SYSTEM
 from database import Stop, encode
 from service import OUTPUT, TIMEOUT, checked_reply
-import tools as m3_tools
+import tools as m4_tools
 import tools_m1 as m1_tools
-
+import tools_m3 as m3_tools
 # ── 1. 默认模型与轮数预算上限 ──
 # MAX_TURNS 限制的是模型请求次数（不是 SQL 条数，一轮可并发提多条 SQL）。
 MODEL = "MiniMax-M4"
@@ -19,8 +19,8 @@ REQUESTS = MAX_TURNS
 # 2. 首轮的两条消息分别是 context.py 里的 SYSTEM 和用户原问。明细留在库里，按需查询。
 # M1 选用 tools_m1，工具定义 tools.TOOL 在组装请求时单独传入，和这两条消息分开。
 def run(question, ask, emit, cancelled=lambda: False, model=None, reasoning_effort=None,
-        *, version="M3", strict=False):
-    tools = {"M1": m1_tools, "M2": m1_tools, "M3": m3_tools}[version]
+        *, version="M4", strict=False):
+    tools = {"M1": m1_tools, "M2": m1_tools, "M3": m3_tools, "M4": m4_tools}[version]
     target_model = (model or os.getenv("LLM_MODEL") or MODEL).strip()
     effort = (os.getenv("LLM_REASONING_EFFORT", EFFORT) if reasoning_effort is None else reasoning_effort).strip()
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]

@@ -24,7 +24,7 @@
       "section": "8.1",
       "url": "http://127.0.0.1:8865/",
       "localOnly": true,
-      "title": "8.1 Agent 版检索助手"
+      "title": "8.1 Agent 版检索助手（M4）"
     },
     "code-minimal-agent": {
       "kind": "code",
@@ -218,7 +218,7 @@
       "section": "8.4",
       "baseUrl": "http://127.0.0.1:7575/",
       "localOnly": true,
-      "title": "8.4 34 题四批封存评测 Inspect View"
+      "title": "8.4 34 题封存评测 Inspect View"
     },
     "inspect-85-sdk-d15": {
       "kind": "inspect",
@@ -693,7 +693,7 @@
       "label": "D31 第 4→5 轮",
       "path": "#/tasks/M3-full-30088fde.eval/samples/sample/D31/1/event?event=NG4m5xihEztQnBNvRRzvAa",
       "fallback": "materials/m-series/inspect/m3-d31.png",
-      "locate": "8.3.2-2 & 8.4：M3-E03 D31 第 4 轮表别名 d 报错 → 第 5 轮改查明细 57 行 → 第 6 轮通过"
+      "locate": "8.3.2-2 历史对照 · M3-E03 D31 第 4 轮表别名 d 报错 → 第 5 轮改查明细 57 行 → 第 6 轮通过"
     },
     "log-d33-m1-stop": {
       "source": "inspect-eval-batches",
@@ -707,25 +707,25 @@
       "label": "M2 D14 · 送达断点",
       "path": "#/tasks/M2-full-664477ba.eval/samples/sample/D14/1/event?event=cxqHt8hPDrftj4tdfunmTp",
       "fallback": "materials/m-series/inspect/84/m2-d14.png",
-      "locate": "8.3.2-2 & 8.4：M2-E02 D14 第 4 轮第 2 条查询触发权限拒绝，无第 5 次请求"
+      "locate": "历史备查 · M2-E02 D14 第 4 轮第 2 条查询触发权限拒绝，无第 5 次请求"
     },
     "log-84-batches": {
       "source": "inspect-eval-batches",
-      "label": "四批 34 题评测总览",
+      "label": "四版整题通过率",
       "path": "",
       "fallback": "materials/m-series/inspect/inspect-batches.png",
-      "locate": "8.4 四批 34 题评测总览（M1-E01 / M2-E02 / M3-E03 / M3-E02 Kimi）"
+      "locate": "8.4.1-3 · MiniMax-M4 四版评测记录"
     },
     "log-84-m1-d12": {
       "source": "inspect-eval-batches",
-      "label": "M1 D12 · 末轮仍有工具",
+      "label": "D12 · 末轮仍有工具",
       "path": "#/tasks/M1-全量-00.eval/samples/sample/D12/1/event?event=Jobs45FMaFJn98zCUkiQf8",
       "fallback": "materials/m-series/inspect/m1-d12.png",
       "locate": "8.4.4-2/3：M1 第 6 轮 request.body.tools 仍含工具并停在 stopped"
     },
     "log-84-m2-d12": {
       "source": "inspect-eval-batches",
-      "label": "M2 D12 · 末轮撤下工具",
+      "label": "D12 · 末轮撤下工具",
       "path": "#/tasks/M2-full-664477ba.eval/samples/sample/D12/1/event?event=AhFVnphRzzWWJnM6TwuQT6&tab=API",
       "fallback": "materials/m-series/inspect/m2-d12.png",
       "locate": "8.4.4-3：M2-E02 D12 第 6 轮保留历史、撤下工具，正常交付"
@@ -735,18 +735,18 @@
       "label": "M3 D34 · 退步复核",
       "path": "#/tasks/M3-full-30088fde.eval/samples/sample/D34/1/event?event=XVzGvL6vfaMi7ZzS5HW5qH",
       "fallback": "materials/m-series/inspect/84/m3-d34.png",
-      "locate": "8.4.4-6：M3-E03 D34 第 3 轮的 80 行任务原文未覆盖首选推荐"
+      "locate": "历史备查 · M3-E03 D34 第 3 轮的 80 行任务原文未覆盖首选推荐"
     },
     "log-84-m3-d36-messages": {
       "source": "inspect-eval-batches",
-      "label": "M3 D36 · 回答、查询与复核",
+      "label": "D36 · 回答与查询",
       "path": "#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=fuaD8R2uAKehbBRex3cytW",
       "fallback": "materials/m-series/inspect/84/m3-d36-answer-context.png",
       "locate": "8.4.2-2：M3-E03 D36 对话记录，14 个名单全对但 380 行原文仅覆 1 个目标 ID"
     },
     "log-84-m3-d36-scoring": {
       "source": "inspect-eval-batches",
-      "label": "M3 D36 · 评分与复核",
+      "label": "D36 · 评分与复核",
       "path": "#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/scoring",
       "fallback": "materials/m-series/inspect/84/m3-d36.png",
       "locate": "8.4.2-2：M3-E03 D36 自动评分（auto=1）与整题复核（whole=0）对照"
@@ -1033,6 +1033,20 @@
         21,
         29
       ]
+    },
+    "log-84-m4-d36": {
+      "source": "inspect-eval-batches",
+      "label": "D36 · 分组回执与引用",
+      "path": "#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt",
+      "fallback": "materials/m-series/inspect/84/m4-d36.png",
+      "locate": "8.4.4-6 · M4-S01 D36 · 分组回执与引用"
+    },
+    "log-84-m4-d31": {
+      "source": "inspect-eval-batches",
+      "label": "D31 · 退步复核",
+      "path": "#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/D31/1/scoring",
+      "fallback": "materials/m-series/inspect/84/m4-d31.png",
+      "locate": "8.4.4-6 · M4-S01 D31 · 退步复核"
     }
   }
 };

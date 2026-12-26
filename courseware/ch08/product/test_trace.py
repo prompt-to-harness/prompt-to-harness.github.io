@@ -49,7 +49,7 @@ class TraceTest(unittest.TestCase):
     # 8.3.3 核心单测：用 D36 固定回复验证 M1 六次请求只执行五次查询且未交付
     def test_last_request(self):
         steps = [reply(sql="SELECT count(*) FROM datasets")] * 5
-        for version in ("M1", "M2", "M3"):
+        for version in ("M1", "M2", "M3", "M4"):
             last = reply("中途说明", "SELECT 1") if version == "M1" else reply("模拟回答")
             sample, models = self.record(version, *steps, last)
             self.assertEqual(len(models), 6)

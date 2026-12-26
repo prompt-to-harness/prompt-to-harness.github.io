@@ -105,7 +105,7 @@ def wanted(path: Path, rel: Path) -> bool:
         if rel.parent.as_posix() == 'ch08/materials/m-series/inspect/84':
             return path.name in {
                 'diagnose.txt', 'm1-d33-check.png', 'm1-d12.png', 'm1-d37-check.png', 'm2-d14.png',
-                'm3-d34.png', 'm3-d36.png', 'm3-d36-answer-context.png', 'm3-d36-reply4.png', 'm3-d36-delivery.png',
+                'm4-d36.png', 'm4-d31.png', 'm3-d34.png', 'm3-d36.png', 'm3-d36-answer-context.png', 'm3-d36-reply4.png', 'm3-d36-delivery.png',
                 'kimi-d36.png', 'kimi-d32.png',
             }
         if rel.parent.as_posix() == 'ch08/materials/m-series/replay':

@@ -76,6 +76,16 @@
       ['第 8 轮 · 最后一次查询', event('CxA56NopCMgUBVmbzEuCV4', 'Messages'), /robot_type='unknown' and fps>30/i, /fps_gt30/i],
       ['停止原因 · 轮数上限', event('WfgHHEYSfKy8j3kAvyk3ZG'), /MaxTurnsExceeded/],
     ],
+    'M4-new-grouped-vs-m3.eval/D36': [
+      ['第 3 轮 · 分组参数', event('9fFTxCBtW2REv5jH4mm9Wt'), /evidence_terms/],
+      ['第 3 轮 · 证据覆盖', event('9fFTxCBtW2REv5jH4mm9Wt'), /shown_groups/, /shown/],
+      ['第 6 轮 · 回答引用', event('mrot5UZZsAzqtuMePmtggP'), /Fold the blue towel/],
+      ['整题复核 · 引用', 'scoring', /第 3 轮 42 行覆盖 14 份/],
+    ],
+    'M4-new-grouped-vs-m3.eval/D31': [
+      ['退步复核', 'scoring', /必选项只确认 3.4/],
+      ['第 6 轮 · 待确认项', event('cMrVWuYFRhNvLhShecWqCN'), /ukachyuthan/],
+    ],
     'M3-full-30088fde.eval/D36': [
       ['第 6 轮 · 14 个 ID', final36, /14 个确认数据集/, /\| \d{1,2} \| [^|]+\/[^|]+ \|/],
       ['自动判分 · 命中名单', 'info', /命中 14\/14[^\n]*/, /^auto$/, /^true$/],
@@ -155,7 +165,7 @@
     '2026-12-22T06-46-19_experiment-M1_069b38.eval/list':
       list('jTbZbZXZ2UDpaHgGMV2ncC','2s8m5FQdz2i4ZQB4WR8MkD','D3kYtHahXmPUGTG7QoZHv7',false),
   };
-  const batches = ['M1-E01','M2-E02','M3-E03','M3-E02'].map(batch =>
+  const batches = ['M1-E01','M2-E02','M3-E03','M4-S01'].map(batch =>
     [batch, '', new RegExp(batch+' · [^\\n]+/34')]);
 
   const minimal = [['8.2 · 极简 Agent 实跑记录', '', /^ch08-minimal-agent$/]];

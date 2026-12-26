@@ -21,7 +21,7 @@ sh tools/edit-courseware.sh --ch08
 | 只增删或移动 8.2 微镜头 | [`read-shots` → `save-shots`](#shots) | 镜号、操作提示、口播起点、镜头细表 |
 | 改共用原问 | [`read-queries` → `preview-queries` → `save-queries`](#queries) | 各节引用、复制按钮、终端证据 |
 | 维护全课代码/日志/网页书签 | [bookmarks.json](bookmarks.json) + `python3 tools/sync-ch08-bookmarks.py` | 跑 `--check` 核对行号区间、`v0-tools.js` 与 `harness-design.js` 书签引用 |
-| 查 8.3、8.4 的 M1、M2、M3 实现和实测结果 | [M 系列备课材料](materials/m-series/README.md) | 区分交付、程序判分与整题复核，按批次和题号取证 |
+| 查 8.3、8.4 的 M1 至 M4 实现和实测结果 | [M 系列备课材料](materials/m-series/README.md) | 区分交付、程序判分与整题复核，按批次和题号取证 |
 | 查 8.3 四段分镜和录制停点 | [8.3 分节稿](../../docs/outline/ch08-03-narrative.md#plan) · [录前准备](../../docs/agents/lesson-8-experiments.md#prep) | [PPT](index.html?mode=slides&step=0#p11) · [逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html#8.3-1) · [素材清单](http://127.0.0.1:8881/courseware/ch08/materials.html#section-8.3) |
 | 增减、调整 PPT 或接入新画面 | [分节接入与跨节验收](#chapter-slides) · [草稿](#drafts) | 普通入口、跨节翻页、讲述定位和静态版 |
 | 改手绘图、布局或交互 | [播放器代码](#code) | 实际播放、独立阅读、编辑回归 |
@@ -283,7 +283,7 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 
 **本机原文定位。** 第 8 课使用同一套 [Inspect View](http://127.0.0.1:7575/)。[健康检查](http://127.0.0.1:8881/__ch08/health)列出四个本机服务的状态和缺少的原档名。回看原档无需模型密钥。现场提交问题需要配置相应模型，可能产生调用费用。
 
-[随课回放](materials/inspect/)包含 16 份 Inspect 教学节选，保留 23 个课堂样本的事件位置。五批 34 题评测保留逐题成绩与运行统计，未选题不含事件。服务优先使用 `lab-runs/ch08/inspect/` 中的同名原档或实验目录下唯一匹配的原档。另同步 `lab-runs/ch08-minimal-agent/logs/` 下 8.2 现场生成的 `*_minimal-agent_*.eval`，运行后刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。原档和临时副本均不发布。停掉课件时一并关闭它拉起的进程，预先运行的服务保持原状。
+[随课回放](materials/inspect/)包含 17 份 Inspect 教学节选，保留 25 个课堂样本的事件位置。六批 34 题评测保留逐题成绩与运行统计，未选题不含事件。服务优先使用 `lab-runs/ch08/inspect/` 中的同名原档或实验目录下唯一匹配的原档。另同步 `lab-runs/ch08-minimal-agent/logs/` 下 8.2 现场生成的 `*_minimal-agent_*.eval`，运行后刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。原档和临时副本均不发布。停掉课件时一并关闭它拉起的进程，预先运行的服务保持原状。
 
 启动后运行 `uv run --locked python tools/check-ch08-live.py`，可在讲师机用浏览器核对 Inspect 书签、原文定位选择栏和可见高亮。检查只读本地记录，不发题。
 
