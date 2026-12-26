@@ -37,7 +37,9 @@ def verify():
         request = models[3].call.request
         message = request["messages"][-1]
         tool = next(e for e in sample.events if e.event == "tool" and e.id == message["tool_call_id"])
-        for stop, event in (("count", models[0]), ("rows", tool), ("input", models[3]), ("next", models[3])):
+        calls = [e for e in sample.events if e.event == "tool"]
+        decision = calls[-1] if group == "m1" else models[3]
+        for stop, event in (("count", calls[0]), ("rows", tool), ("input", models[3]), ("next", decision)):
             bookmark = registry["bookmarks"][f"log-list-{group}-{stop}"]
             tab = "&tab=Messages" if stop == "input" else ""
             assert bookmark["path"] == f"/event?event={event.uuid}{tab}", (label, stop)
