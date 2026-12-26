@@ -12,7 +12,7 @@
   const slideLinks = new Map();
   const v0 = window.lesson.slideSections.get('8.3');
   function material({label, url, logId}) {
-    const code = url.includes('#code-');
+    const code = url?.includes('#code-');
     return {type: 'location', kind: code ? 'terminal' : 'web',
       label: code ? '代码' : logId?.startsWith('log-') ? 'Inspect' : '原文', text: label, url};
   }
