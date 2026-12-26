@@ -135,7 +135,7 @@
           t(296, 54, '直接复用 SDK 通用 Harness（main.py · 14 行）', 'tool', 23),
           `<path class="cs-wire" data-role="tool" opacity=".35" d="M36 78H556"/>`,
           `<foreignObject x="32" y="86" width="528" height="282">
-            <pre xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:10px 12px;background:#faf8f2;border:1px solid #c9d2cd;border-radius:8px;font:12.5px/1.42 ui-monospace,SFMono-Regular,Menlo,monospace;color:#22303c;overflow:hidden;box-sizing:border-box">${codeSnippet
+            <pre xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:10px 12px;background:#faf8f2;border:1px solid #c9d2cd;border-radius:8px;font:12.5px/1.34 ui-monospace,SFMono-Regular,Menlo,monospace;color:#22303c;overflow:hidden;box-sizing:border-box">${codeSnippet
               .replace(/&/g, '&amp;').replace(/</g, '&lt;')
               .replace(/(Shell\(\)|Agent\(|Runner\.run\()/g, '<strong style="color:#0b7467;background:#d7efe5;padding:0 3px;border-radius:3px">$1</strong>')}</pre>
           </foreignObject>`,
