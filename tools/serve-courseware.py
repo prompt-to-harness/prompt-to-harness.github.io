@@ -315,7 +315,7 @@ class Handler(SimpleHTTPRequestHandler):
         return any(target == root or root in target.parents for root in REMOTE_ROOTS)
 
     def do_GET(self):
-        companions = self.server.companions
+        companions = getattr(self.server, 'companions', None)
         if self.path == '/__ch08/health' and companions and self.loopback_client():
             return self.send_json(HTTPStatus.OK, services.health())
         if self.path == PING_PATH:
