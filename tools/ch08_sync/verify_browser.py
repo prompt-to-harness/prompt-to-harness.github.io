@@ -36,7 +36,7 @@ def copy_inputs(dest):
         "tools/course_install_demo.py",
         "tools/script_comments.py",
         "courseware/tools/rebuild-lesson.py",
-        "docs/outline/ch08-0[1-4]-narrative.md",
+        "docs/outline/ch08-0[1-5]-narrative.md",
     ):
         for path in ROOT.glob(pattern):
             target = dest / path.relative_to(ROOT)
@@ -141,7 +141,7 @@ def check_order(speaker, materials, shots, revision, shown):
 
 def exercise(dest, url, ctx):
     ch = dest / "courseware/ch08"
-    sources = {f"8.{n}": ch / f"section-8.{n}.json" for n in range(1, 5)}
+    sources = {f"8.{n}": ch / f"section-8.{n}.json" for n in range(1, 6)}
     previous = {section: p.read_bytes() for section, p in sources.items()}
     expected = {section: json.loads(data) for section, data in previous.items()}
     refs = {ref: item for doc in expected.values() for ref, item in fields(doc)}
@@ -152,7 +152,7 @@ def exercise(dest, url, ctx):
     step = page_data["steps"][0]
     speech_ref = f"8.2-2/{step['id']}/{step['paragraphs'][0]['id']}"
     outlines = {p: p.read_bytes() for p in (dest / "docs/outline").glob("*.md")}
-    check(len(outlines) == 4, "缺少第 8 课分节稿")
+    check(len(outlines) == 5, "缺少第 8 课分节稿")
     errors, held = [], []
     hold = False
 
@@ -195,7 +195,7 @@ def exercise(dest, url, ctx):
             actual = nodes.evaluate_all(
                 "nodes => nodes.map(p => [p.isContentEditable && p.dataset.version && p.dataset.sourceRef, p.textContent])"
             )
-            check(actual == voices, "逐字稿与四节的标识、顺序、可编辑状态或口播不一致")
+            check(actual == voices, "逐字稿与五节的标识、顺序、可编辑状态或口播不一致")
         else:
             check(nodes.all_text_contents() == [text for _, text in voices], "只读逐字稿缺失或错序")
             check(
@@ -436,7 +436,7 @@ def exercise(dest, url, ctx):
     end = next(i for i, slide in enumerate(slides) if slide["id"] == "p13") + 1
     slides[start:end] = v0
     start = next(i for i, slide in enumerate(slides) if slide["id"] == "p15")
-    end = next(i for i, slide in enumerate(slides) if slide["id"] == "p18") + 1
+    end = next(i for i, slide in enumerate(slides) if slide["id"] == "p19sdk") + 1
     slides[start:end] = validation_pages
     ids = [slide["id"] for slide in slides]
     check(ids == [page["id"] for page in plan], "逐字稿 PPT 目录顺序不符")
@@ -576,7 +576,7 @@ def main():
                 exercise(dest, url, context)
             finally:
                 browser.close()
-    print("第 8 课浏览器检查通过，已核对四节口播、跨节并发、草稿恢复、历史、素材页、PPT 和镜头调序。")
+    print("第 8 课浏览器检查通过，已核对五节口播、跨节并发、草稿恢复、历史、素材页、PPT 和镜头调序。")
 
 
 if __name__ == "__main__":

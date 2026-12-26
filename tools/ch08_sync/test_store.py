@@ -1,4 +1,4 @@
-"""在临时工作区验证第 8 课四节共用的写锁、独立版本、生成范围和崩溃恢复。"""
+"""在临时工作区验证第 8 课五节共用的写锁、独立版本、生成范围和崩溃恢复。"""
 
 import copy
 import json
@@ -73,11 +73,11 @@ class JointEditing(unittest.TestCase):
 
     def test_bad_queries_are_rejected(self):
         original = self.store.read_queries()
-        for key in ("total", "D36", None):
+        for key in ("Q2", "D36", None):
             payload = copy.deepcopy(original)
             if key is None:
                 payload["queries"] = None
-            elif key == "total":
+            elif key == "Q2":
                 del payload["queries"][key]
             else:
                 payload["queries"][key]["title"] = " "
@@ -145,47 +145,45 @@ class JointEditing(unittest.TestCase):
         doc = payload["section"]
         design = next(s for s in render.stories(doc) if s["id"] == "8.3-24")
         frame = design["slide"]["steps"][-1]["frame"]
+        # 新版 8.3 已将链接移到独立演示脚本。用临时画面覆盖旧稿兼容逻辑。
+        frame["continueWith"] = doc["groups"][3]["stories"][0]["id"]
+        frame["links"] = [dict(source="8.3-terminal-5", linkLabel="工具结果", anchor="code-m1-append")]
         original = copy.deepcopy(frame)
         scene = render.render_slide(
             doc, doc["groups"][2], design, self.root / CH, self.store.read_queries()["queries"]
         )
         self.assertEqual(frame, original)
         last = scene["frames"][-1]
-        self.assertEqual(doc["groups"][3]["stories"][0]["id"], "8.3-13")
         self.assertEqual(last["topic"], doc["groups"][3]["label"].split(" · ")[-1])
-        self.assertTrue(last["links"][-1]["href"].endswith("replay/index.html#start"))
-
-        # 讲师机的服务只能从素材页进入，不能由公开 PPT 直接打开。
-        frame["links"][-1]["source"] = "8.3-html-2"
+        self.assertTrue(last["links"][-1]["href"].endswith("agent.py#code-m1-append"))
+        doc["sources"]["8.3-terminal-5"]["localOnly"] = True
         with self.assertRaisesRegex(ValueError, "可公开"):
             self.store.edit(payload, section=True, cli=True, preview=True)
         self.assertFalse(self.changes())
 
     def test_design_guide_matches_code_stories_and_offline_checks(self):
         doc = self.store.read_section("8.3")["section"]
-        stories = {s["id"]: s for s in render.stories(doc)}
-        for before, code in (("28", "6"), ("22", "11"), ("23", "12")):
-            with self.subTest(code=code):
-                frame = stories["8.3-" + before]["slide"]["steps"][-1]["frame"]
-                link = stories["8.3-" + code]["links"][0]
-                self.assertEqual(frame["source"], link["source"])
-                self.assertEqual(frame["anchor"], link["anchor"])
-        self.assertEqual(stories["8.3-11"]["links"][0]["promptKey"], "D36")
-        for step in stories["8.3-21"]["slide"]["steps"][:3]:
-            frame = step["frame"]
-            href = render.linked_url(doc["sources"][frame["source"]], frame)
-            self.assertTrue(href.endswith("walkthrough/index.html?cmd=checks#guard-4"))
+        registry = load(self.root / CH / "bookmarks.json")
+        for story in render.stories(doc):
+            for link in story.get("links", []):
+                mark = registry["bookmarks"][link["anchor"]]
+                source = registry["sources"][mark["source"]]
+                actual = render.linked_url(doc["sources"][link["source"]], link)
+                self.assertEqual(actual, source["file"] + "#" + link["anchor"])
+                self.assertEqual(link["promptKey"], "D15")
+        for name in ("unit", "known", "arg", "column", "denied", "limit"):
+            mark = registry["bookmarks"]["code-check-" + name]
+            self.assertTrue(registry["sources"][mark["source"]]["file"].endswith("lesson-8-experiments.md"))
 
     def test_archived_material_uses_per_story_anchor(self):
         payload = self.store.read_section("8.3")
-        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.3-14")
-        archive = next(link for link in story["links"] if link["source"] == "8.3-html-3")
-        archive["anchor"] = "range-sql"
+        story = next(s for s in render.stories(payload["section"]) if s["id"] == "8.3-6")
+        story["links"][0]["anchor"] = "code-m1-append"
         code, info = self.store.edit(payload, cli=True, section=True, preview=True)
         self.assertEqual(code, 200)
         self.assertFalse(info["requires_narrative"])
         self.assertEqual(set(info["changed"]), {SOURCES["8.3"], BOARDS["8.3"]})
-        self.assertIn("replay/index.html#range-sql", info["diff"][BOARDS["8.3"]])
+        self.assertIn("agent.py#code-m1-append", info["diff"][BOARDS["8.3"]])
         self.assertFalse(self.changes())
 
     def test_output_does_not_depend_on_previous_chapter_data(self):
@@ -311,7 +309,7 @@ class JointEditing(unittest.TestCase):
         store.check(self.root)
 
     def test_accepted_voice_edits_merge_across_shared_files(self):
-        # 网页和终端共用一份口播文件，四节 PPT 还要合入同一份 lesson.js。
+        # 网页和终端共用一份口播文件，五节 PPT 还要合入同一份 lesson.js。
         ppt = {"lesson.js", "script.json"}
         refs = {
             "8.1-2/body/v01": {"storyboard-scripts.json", BOARDS["8.1"]},
@@ -320,8 +318,9 @@ class JointEditing(unittest.TestCase):
             "8.2-2/step1/v01": ppt,
             "8.3-1/step1/v01": ppt,
             "8.3-6/body/v01": {"storyboard-scripts.json", BOARDS["8.3"]},
-            "8.3-13/body/v01": {"storyboard-scripts.json", BOARDS["8.3"]},
+            "8.3-10/body/v01": {"storyboard-scripts.json", BOARDS["8.3"]},
             "8.4-p15/step1/v01": ppt,
+            "8.5-p19sdk/step1/v01": ppt,
         }
         stale = {sec: self.store.read_section(sec) for sec in SECTIONS}
         pending = [dict(self.store.read(ref), new=f"核对第 {i} 处口播。") for i, ref in enumerate(refs)]
