@@ -91,8 +91,15 @@ for path in sorted(p for directory in content_roots for p in source_files(direct
     # 对照阅读页的定位与材料链接由 screen-plan 动态插入。
     screen_plan = path.parent / 'screen-plan.json'
     script_paths = {urlsplit(script).path for script in page.scripts}
+    # 8.3 至 8.5 以展示页为链接目标。原稿场景 ID 仍是可解析的旧链接。
+    if path == courseware / 'ch08/index.html':
+        for script, call in (('v0-tools.js', 'page'), ('harness-design.js', 'lesson'), ('sdk-reuse.js', 'lesson')):
+            if script in script_paths:
+                slides = (path.parent / script).read_text()
+                page.ids.update(re.findall(rf"""(?<![\w.]){call}\s*\(\s*['"](p[\w-]+)['"]""", slides))
     # 第 8 课逐字稿由播放器按分镜 ID 动态定位，逐一核对节源中的实际 ID。
     if path == courseware / 'ch08/speaker.html' and 'narration/viewer.js' in script_paths:
+        page.ids.add('ppt-plan')
         for section_file in path.parent.glob('section-8.*.json'):
             section = json.loads(section_file.read_text())
             if "storyboard-" + section['section'].replace('.', '-') + ".js" not in script_paths:

@@ -18,10 +18,7 @@ from .render import CH, OUTLINES, ROOT, SECTIONS, SOURCES, ensure, fmt, load, re
 
 QUERIES = "queries.json"
 INPUTS = (*SOURCES.values(), QUERIES)
-MAPPING = {
-    **{name: str(CH / name) for name in (*INPUTS, *render.ARTIFACTS)},
-    **{name: str(Path("docs/outline") / name) for name in OUTLINES.values()},
-}
+MAPPING = {name: str(CH / name) for name in (*INPUTS, *render.ARTIFACTS)}
 STATE = Path(".cache/ch08-sync")
 LOCK = threading.RLock()
 
@@ -152,7 +149,7 @@ def section_of(ref):
 def make_preview(old, files, changed):
     return dict(
         changed=changed,
-        requires_narrative=bool(set(OUTLINES.values()).intersection(changed)),
+        requires_narrative=False,
         diff={
             k: "".join(
                 difflib.unified_diff(
@@ -368,17 +365,11 @@ class Store:
                         set(changed) == edits.allowed_outputs(doc, ref, shots),
                         "意外的变更范围，请核对生成器与现有稿件：" + str(changed),
                     )
-                affected = set(OUTLINES.values()).intersection(changed)
-                ensure(affected <= {OUTLINES[key]}, "不得修改其他小节的分节稿")
                 if section:
                     result[SOURCES[key]] = fmt(candidate) + "\n"
                     changed.append(SOURCES[key])
                 if preview:
                     return 200, make_preview(old, result, changed)
-                ensure(
-                    not affected or ((shots or section) and update_narrative),
-                    "本次会更新分节稿，须获得相应授权后使用 --update-narrative",
-                )
                 meta["revision"] = uid()
                 if shots or section:
                     state = meta["sections"][key] = fresh_section(candidate)

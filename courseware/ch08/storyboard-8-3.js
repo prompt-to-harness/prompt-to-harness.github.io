@@ -4,7 +4,7 @@ window.ch08Storyboard["8.3"] = [
   {
     "id": "8.3-1",
     "segment": "第一段 · 定交付条件",
-    "theme": "多给几轮，能查到摄像头数量吗？",
+    "theme": "什么是合适的 V0？（起跑边界与控制权划分）",
     "screenType": "ppt",
     "sources": [
       {
@@ -13,67 +13,10 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p11"
       }
     ],
-    "points": "先看看工具能查什么、会返回哪些字段，再判断多给几轮有没有用。",
-    "supplement": "对照查帧率和找全库最大值，打开最小工具。",
+    "points": "立清 8.2 最小 Loop、8.3 V0 与最终产品的关系；用 D15 日志对照看清能力缺口与两份证据；定下 V0 控制权与起跑边界，交棒 8.3.2。",
+    "supplement": "3 镜轻量定锚（约 3–4 分钟），第 2 镜放 PPT 真实日志截图标注对照（同模型 MiniMax-M4、同快照、同为 3 轮），不切终端现跑。",
     "status": "3 步",
     "pptId": "p11"
-  },
-  {
-    "id": "8.3-2",
-    "segment": "第一段 · 定交付条件",
-    "theme": "旧工具能查到哪些信息？",
-    "screenType": "terminal",
-    "sources": [
-      {
-        "id": "8.3-terminal-1",
-        "label": "辅助导读 · 只看 search_datasets",
-        "url": "materials/m-series/walkthrough/index.html#minimal"
-      }
-    ],
-    "points": "看关键词匹配哪一列，查询会返回哪些字段，最多能查到几行。",
-    "supplement": "对照 D15 原问看 8.2 的工具定义，不调用模型。",
-    "status": "IDE 主讲 · 导读辅助",
-    "promptKey": "D15",
-    "action": "VS Code · materials/minimal-agent/agent.py → search_datasets。依次看过滤条件、返回字段和五行上限，再回到交付要求。",
-    "paragraphs": [
-      "看 search_datasets 里的 WHERE。填进去的关键词，只用来匹配数据集的 ID。就算模型猜对了名字，再看 SELECT 后面的五列，有帧率 fps，却没有摄像头数量。",
-      "而且结果按 ID 排序，一次最多返回五条。换个关键词，能换一批数据集，但返回的还是这五列。",
-      "那我们自己来做这个工具。先别急着加一列。假如有人报了一个数，说这就是全库的最大值，你还想看什么证据？"
-    ]
-  },
-  {
-    "id": "8.3-3",
-    "segment": "第一段 · 定交付条件",
-    "theme": "一个最大值，需要两份证据",
-    "screenType": "ppt",
-    "sources": [
-      {
-        "id": "8.3-ppt-2",
-        "label": "p11a",
-        "pptId": "p11a"
-      }
-    ],
-    "points": "先确认比较了哪些数据集，再看哪些图像通道算了进去。第一版用同一个只读工具完成这两种查询。",
-    "supplement": "依次指模型、程序和开发者。",
-    "status": "5 步",
-    "pptId": "p11a"
-  },
-  {
-    "id": "8.3-5",
-    "segment": "第一段 · 定交付条件",
-    "theme": "第一版先做什么，怎么验收？",
-    "screenType": "ppt",
-    "sources": [
-      {
-        "id": "8.3-ppt-3",
-        "label": "p11c",
-        "pptId": "p11c"
-      }
-    ],
-    "points": "先单独测试只读工具，确认越界操作会被拦住。接上模型后，用全库统计和通道明细核对答案。",
-    "supplement": "按开发顺序检查已准备好的 M1，先单独验证只读工具。",
-    "status": "6 步",
-    "pptId": "p11c"
   },
   {
     "id": "8.3-7",
@@ -83,18 +26,29 @@ window.ch08Storyboard["8.3"] = [
     "sources": [
       {
         "id": "8.3-terminal-2",
-        "label": "辅助导读 · query 定义与分工对照",
-        "url": "materials/m-series/walkthrough/index.html#tool-2"
+        "label": "通用工具 · tools_m1.py",
+        "url": "product/tools_m1.py#code-m1-contract"
       }
     ],
-    "points": "先看工具定义，再核对执行代码。",
-    "supplement": "M1 使用同目录的 tools_m1.py，不打开 M3 的 tools.py。",
+    "points": "先看工具定义，再核对执行代码：同一个只读工具如何接住不同查询方式。",
+    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#tool-2)；打开 product/tools_m1.py 的 TOOL，遮住实现，指名称、sql 参数、返回说明和分页提示。M1 使用同目录的 tools_m1.py，不打开 M3 的 tools.py。",
     "status": "IDE 主讲 · 导读辅助",
     "promptKey": "D15",
-    "action": "打开 product/tools_m1.py 的 TOOL。遮住实现，指名称、sql 参数、返回说明和分页提示。",
+    "action": "PPT（p11options → p11general 步 1/2）→ Inspect AI 日志连续看 3 条（D15 第 1 轮 / D31 自纠 / D33 拦停）→ VS Code 一次扫完 product/tools_m1.py（L17–22 / L37–44 / L60–75）。",
     "paragraphs": [
-      "打开 tools_m1.py，先看模型收到的工具说明。工具叫 query，必填参数只有一个，叫 sql。上节课，模型只能填关键词。现在它可以写一条 SQL，自己选表、筛选、排序，还能让数据库直接算最大值。",
-      "再看说明里关于返回结果的这一段。工具会告诉模型展示了几行，还有几行没展示。如果想接着读，也写了怎么翻页。可模型能写 SQL，谁来保证它只读允许的表？"
+      "接下来我们进入第一块：受控工具。还是看这道题：摄像头最多的数据集有几个摄像头。8.2 查不到，是因为那只是演示循环的极简版，没有针对业务去设计工具。现在按真实检索需求来设计工具，其实不止一种做法。",
+      "图上摆了两套方案，同模型、同数据。左边只给一个通用的 query(sql)，让模型自己写 SQL；右边针对这类需求写了三个专用工具，分别查统计、按字段排名、查通道明细。两边都跑了三轮，也都查出了结果。",
+      "既然都能跑通，V0 第一版到底该选哪套？下面我们结合真实日志和代码，先看第一套，再看第二套，最后拍板。",
+      "先看第一套通用 query(sql)。自由度放开了，做 V0 重点管三件事：说明书、普通报错、越权拦截。先看说明书——很多人觉得工具描述随便写两句就行，其实模型真会照着它写 SQL。左边这四条核心就干一件事：提前把边界讲死，告诉模型返回有上限、翻页怎么写、以及聚合按全表算不受行数截断。不写清这些，模型很容易把截断结果当成全库。",
+      "再看另外两件事，核心是把错误分两类处理。普通 SQL 写错了，程序不能崩溃，也不能甩出一堆报错栈，而是把错因明确返给模型，给它下一轮自纠的机会；但像右边这种查表结构的越权请求，哪怕没改数据也超出了业务范围，必须由代码直接硬拦停，不能靠提示词赌模型听话。",
+      "顺着看底部的权限分层。我们这个项目只是只读库，靠只读连接加白名单就够了；以后做改本地代码的 Agent，比如第 9 课的 Coding Agent，要靠沙箱限目录加 Git 随时回退；如果涉及发邮件、删库、付钱这种改不回来的外部操作，执行前必须加人工确认。",
+      "光看 PPT 还不够，我们进 Inspect 看真实评测里发生了什么。先看 D15 第一轮：模型拿到工具后，直接写出一条 MAX 加 COUNT(*) 算全库聚合，再配一条 LIMIT 20 拿排名，说明刚才那四句说明书真的起作用了。",
+      "再切到三十四题评测里的 D31：第四轮模型在子查询里写错了表别名 d，工具把具体报错原样返了回去；看第五轮，模型读懂报错，自己换写法去查明细，第六轮顺利答对。这就是普通错误允许自纠的价值。",
+      "最后看越权拦停：真实评测里确实遇到过模型试图越界查表结构，程序当场把它拦停，没有继续往下跑。至于越权后是直接停掉整个任务，还是只拒绝这一步让它重试，我们留到 8.4 用批量数据去对比，V0 先用最简单的直接停掉。",
+      "切到代码，整个 tools_m1.py 不到九十行，从上往下看三块就行。最上面就是刚才那四句工具说明。",
+      "中间的 permit 函数做了三层白名单：光把数据库设成只读不够，只读模式下依然能查系统表，所以代码里只放行 SELECT、三张业务表和白名单函数。",
+      "下面对应两类报错出口：越权直接 Stop 硬拦；超时、结果过长或普通 SQL 写错，都转成清晰提示正常返回。",
+      "总结第一套：一个工具接住各种查询，定义短、换新题不用改代码；代价是模型可能写错 SQL，程序必须把白名单和两类报错兜严实。"
     ]
   },
   {
@@ -104,21 +58,23 @@ window.ch08Storyboard["8.3"] = [
     "screenType": "terminal",
     "sources": [
       {
-        "id": "8.3-terminal-3",
-        "label": "辅助导读 · 执行边界与离线核对",
-        "url": "materials/m-series/walkthrough/index.html#guard"
+        "id": "8.3-terminal-7",
+        "label": "专用工具 · tools.py",
+        "url": "materials/tool-granularity/tools.py#code-special-stats"
       }
     ],
-    "points": "先核对已知的结果，再看哪些错误可以改正，哪些操作会被程序拦住。",
-    "supplement": "只展示本地离线核对结果。M1 遇到 PRAGMA 越权会直接停止任务。",
+    "points": "先用已知输入测试只读工具：正常查询核数（350），普通错误允许修正，越界请求由执行层拒绝。",
+    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#guard)；VS Code · product/tools_m1.py → run_tool、permit → 同目录 database.py 的 open_db。依次看只读连接和四条离线输出；M1 遇到 PRAGMA 越权会直接停止任务。",
     "status": "IDE 主讲 · 导读辅助",
     "promptKey": "D15",
-    "action": "依次看 run_tool、permit、open_db 和 set_authorizer。对照导读中四种输入和工具反馈，下一页在终端逐条验证。",
+    "action": "PPT（p11specific 步 1 D01 → 步 2 D03 与接入形态）→ VS Code 一次扫完 materials/tool-granularity/tools.py（L14–85 / L98–155 / L172–184）。",
     "paragraphs": [
-      "先看 run_tool，它先检查参数格式。再看 permit，这里规定了哪些操作、哪些表可以放行。切到 database.py，open_db 用只读方式打开数据库。往下这句 set_authorizer 把 permit 交给 SQLite，执行时就按这套规则检查。",
-      "下面这四个例子，用的都是同一份本地快照。第一条查 datasets 表的总行数，看看能不能和快照对上。第二条故意漏掉 sql，看看提示里有没有说清楚缺了什么。",
-      "第三条在 datasets 表里查 camera 这一列。表里没有这列，所以数据库报了错。工具把原因返回给调用方，接上模型以后，它就有机会改正列名再查。",
-      "最后看 PRAGMA。这是 SQLite 提供的一类命令，可以查看数据库信息，也可以调整设置。这里的 table_info 只查看 cameras 表有哪些列、每列是什么类型。它没改数据，M1 却拦住了这次调用，抛出了 Stop。"
+      "再看第二套专用三工具。它的思路和第一套正好相反：把查询逻辑提前收进代码里，模型只需要选工具、填参数。",
+      "看图上这道排名题就能感受到好处：模型不用懂表结构，也不用写 SQL，按预设填好参数就能又快又稳地拿到结果。自由度收紧以后，模型的出错面跟着变小；而且参数范围提前在代码里卡死了，非法输入直接被挡在门外，几乎不用操心越权。",
+      "所以做 V0 时，用专用工具本身没有对错。只要业务动作固定，或者涉及高风险写操作，把复杂度收进代码、只给模型留几个受控入口，往往是最稳妥的做法。",
+      "但也正因为查询逻辑是提前写死的，一旦需求超出预设，边界立刻就露出来了。看下一道题 D03：许可证是 MIT 的数据集里，下载量最高的五个。只比 D01 多了一个普通条件，数据库里本来就有 license 这一列，第一套通用 SQL 直接就答对了；但专用工具这边，排名参数里根本没有按许可证筛选的入口，返回里也不带许可证字段，模型最后只能老实回答不支持。",
+      "这就是开放探索型需求下的问题：还没摸清用户会怎么问就提前拆细工具，很容易覆盖不全。顺着看底部这四个标签，顺带说一句接入形态：查本地库写 Python 函数最轻；调内部或第三方服务用 HTTP API；跨项目复用现成能力接 MCP；本地开发或批处理给命令行工具就行。不管用哪种形态，都要控制工具数量。另外，选通用还是专用也看模型能力——现在的主流模型能稳定写 SQL，我们才敢选第一套；换成能力偏弱的模型，拿来即用的专用工具反而更靠谱。",
+      "切代码扫一眼第二套的实现。上面这几十行是三个工具的 Schema，把枚举和数字区间全卡死了——但光这三个工具的定义就占了一千四百多字节，如果为了接住各种新问法，把底层接口一对一拆成几十个碎工具，模型每次请求都要先读一大堆说明书，挑错工具的概率会明显上升。中间的执行函数把 SQL 模板提前写死在程序里，几行 if 就能挡住非法输入。再滚到最底部，这里同样写了一个离线自检函数，一会儿验工具时会呼应到。"
     ]
   },
   {
@@ -133,15 +89,15 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p11d"
       }
     ],
-    "points": "工具能算对已知结果吗？输错参数会有提示吗？越界操作能拦住吗？这三项都可以在接入模型前测试。",
-    "supplement": "停在执行工具，下一页接入循环。",
+    "points": "先验证正常输入、可修正错误和越界处理，再让模型调用工具。步骤：先排除工具本身的问题 → 普通错误可以修正 → 拒绝这一步和停止整个任务 → 工具已能独立执行。",
+    "supplement": "停在执行工具（点亮流程图工具部分），下一页接入循环。",
     "status": "4 步",
     "pptId": "p11d"
   },
   {
     "id": "8.3-28",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "把查询工具接进 Agent Loop",
+    "segment": "第三段 · 上下文工程",
+    "theme": "每一轮，模型需要看到什么？",
     "screenType": "ppt",
     "sources": [
       {
@@ -150,25 +106,30 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p11loop"
       }
     ],
-    "points": "第一轮先告诉模型有哪些字段、表之间怎么关联。每次查询后，程序把结果和调用编号一起写进消息历史，供下一轮使用。",
-    "supplement": "比较首轮输入后走一次正常往返。伪代码省略异常处理。",
-    "status": "5 步",
+    "points": "首轮先给表结构、数据按需查；随后固定前缀不变，每轮追加调用与结果，引出单次结果体积与历史增长两个问题。",
+    "supplement": "比较首轮输入后用教学伪代码走一次正常往返，省略异常处理。",
+    "status": "2 步",
     "pptId": "p11loop"
   },
   {
     "id": "8.3-6",
-    "segment": "第三段 · 接通模型循环",
+    "segment": "第三段 · 上下文工程",
     "theme": "第一轮先给模型什么？",
     "screenType": "terminal",
     "sources": [
       {
-        "id": "8.3-terminal-2",
-        "label": "辅助导读 · run 与 SYSTEM",
-        "url": "materials/m-series/walkthrough/index.html#context-2"
+        "id": "8.3-terminal-5",
+        "label": "首轮输入 · agent.py",
+        "url": "product/agent.py#code-m1-start"
+      },
+      {
+        "id": "8.3-terminal-6",
+        "label": "系统说明 · context.py",
+        "url": "product/context.py#code-system-tables"
       }
     ],
     "points": "对照伪代码第一行，看系统消息怎样说明表之间的关系和回答需要的证据。",
-    "supplement": "这段系统消息由产品发给检索模型。开发对话不出镜。",
+    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#context)；打开 agent.py 的 run，指初始 messages 和请求中的 tools.TOOL；切到 context.py，指两张表的关联。这段系统消息由产品发给检索模型，开发对话不出镜。",
     "status": "IDE 主讲 · 导读辅助",
     "promptKey": "D15",
     "action": "打开 agent.py 的 run，指初始 messages 和请求中的 tools.TOOL。切到 context.py，指两张表的关联。",
@@ -180,31 +141,36 @@ window.ch08Storyboard["8.3"] = [
   },
   {
     "id": "8.3-10",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "同样看到 80 行，后面还有吗？",
+    "segment": "第三段 · 上下文工程",
+    "theme": "大结果怎么送进下一轮？",
     "screenType": "terminal",
     "sources": [
       {
         "id": "8.3-terminal-3",
-        "label": "辅助导读 · 返回范围与回填",
-        "url": "materials/m-series/walkthrough/index.html#window"
+        "label": "返回窗口 · database.py",
+        "url": "product/database.py#code-m1-bounds"
+      },
+      {
+        "id": "8.3-terminal-5",
+        "label": "工具结果回填 · agent.py",
+        "url": "product/agent.py#code-m1-append"
       }
     ],
-    "points": "对比数据库返回的行数和工具展示的行数，再看程序把什么写进了消息历史。",
-    "supplement": "离线查 350 份数据集，工具最多展示 80 行。第 14 镜再看 MiniMax 选了多大的查询范围。",
+    "points": "区分查询范围与展示范围，核对工具结果回填：对比数据库返回行数与工具展示行数，看程序把什么写进消息历史。",
+    "supplement": "[代码导读](../../courseware/ch08/materials/m-series/walkthrough/index.html#window)；先看离线对照的 shown，再看 total、unseen；打开 database.py 的 window，回到 agent.py 的 run_tool 和 model_history.append。离线查 350 份最多展示 80 行，第 14 镜再看 MiniMax 选的范围。",
     "status": "IDE 主讲 · 导读辅助",
     "promptKey": "D15",
     "action": "在同一个 >>> 提示符下运行第 5、6 行。对照导读，先指 shown，再展开 total 和 unseen。核对后输入 exit() 退出 Python。切到 database.py 的 window，最后指 agent.py 的 run_tool 和 model_history.append。",
     "paragraphs": [
-      "要是全发过去，后面每轮都得带着这几百行。回到刚才的终端，接着试第五条和第六条。两次都按摄像头数量从高到低排，数量相同就按 ID 排。第六条只是在第五条 SQL 的末尾加了 LIMIT 80。看 shown，两次都展示了八十行。两条 SQL 用的排序规则完全相同，所以排在前面的也是同一批数据集。",
-      "再看后面两列。total 是这条 SQL 返回的总行数，unseen 是其中还没展示的行数。第一次返回三百五十行，还有二百七十行没展示。第二次只返回八十行，工具全展示了，所以 unseen 是零。核对完这两条，我们就可以退出 Python 了。",
-      "这八十行的上限写在哪儿？看 database.py 里的 window。每次最多展示八十行，数据量也有大约十 KB 的限制。每行内容越长，能展示的行数就可能越少。回到 agent.py，程序把数据和这几个行数一起写进消息历史。还记得伪代码的最后一行吗？做的就是这件事。"
+      "要是几百行全发过去，后面每一轮都得带着它们。上节看工具说明时，我们见过两个上限。现在打开 M1 的代码，看 window 这个函数。它最多放进八十行，内容太长，到了大约十 KB 就会提前停下。",
+      "再往下看，程序还会记三个数。shown 是这次给模型看了几行，total 是这条 SQL 查出了几行，unseen 是还有几行没展示。超过五千行，程序就只报一个下界，告诉模型至少还有多少行。",
+      "如果工具说明里已经写了上限，每次返回还用得着报这几个数吗？我们把同一次查询的结果分成两份，看看下一轮会发生什么。"
     ]
   },
   {
     "id": "8.3-22",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "模型能看到多少行，还能再查几轮？",
+    "segment": "第三段 · 上下文工程",
+    "theme": "只收到 80 行，模型会继续查吗？",
     "screenType": "ppt",
     "sources": [
       {
@@ -213,39 +179,15 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p11e"
       }
     ],
-    "points": "先看 SQL 返回了多少行，再看工具展示了多少行。如果模型还想继续查，程序要决定什么时候停。",
-    "supplement": "对照两次 80 行，接上回填路径，再选最后一轮的处理方式。",
-    "status": "6 步",
+    "points": "用 83 份数据集的静默截断对照实验验证显式展示范围的作用，并收束 V0 上下文工程边界清单。",
+    "supplement": "83 份清单单变量对照（第 3 轮明细回填差 33 字节，第 4 轮决策分歧），再收束 V0 上下文边界清单。",
+    "status": "2 步",
     "pptId": "p11e"
   },
   {
-    "id": "8.3-11",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "最后一轮还能查吗？",
-    "screenType": "terminal",
-    "sources": [
-      {
-        "id": "8.3-terminal-2",
-        "label": "辅助导读 · 最后一轮检查与模拟测试",
-        "url": "materials/m-series/walkthrough/index.html#budget-2"
-      }
-    ],
-    "points": "用固定回复演示第六轮的处理。模型还能提出查询，程序会在执行前停下。",
-    "supplement": "固定回复只用来走通上限分支，不能预言真模型的选择。",
-    "status": "IDE 主讲 · 导读辅助",
-    "promptKey": "D36",
-    "action": "按导读顺序看 done、MAX_TURNS、build_request 和执行前的轮数检查。在仓库根目录的终端里运行 test_last_request，通过后只看 M1 的断言。测试未通过时先核对输出。",
-    "paragraphs": [
-      "先看 done 这个分支。模型没有要求调用工具，回答也通过了检查，程序就会把答案发给用户。哪怕模型一次都没查数据库，也可能走到这里。答案有没有依据，还得单独核对。",
-      "再看 MAX_TURNS。这里的六次，算的是程序向模型发了几次请求。一次回复里，模型可以提出多条 SQL。调用模型有超时限制，执行查询也有。",
-      "第六轮怎么还能提出查询？看 build_request。M1 的 final 一直为假，请求里还带着工具说明。再回到 run，最后一轮只要还有工具调用，程序就会在执行前停下来。",
-      "我们换一道题 D36，用事先写好的回复来测。每轮都让它提一条查询。运行 test_last_request。看到 OK 以后，我们只看 M1 的断言。六次请求，五次工具执行。第六次请求还带着工具说明，最终却没有返回答案。"
-    ]
-  },
-  {
     "id": "8.3-23",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "程序为什么停了？答错了又该查哪里？",
+    "segment": "第四段 · 运行控制与收尾",
+    "theme": "模型一直想查，谁让它停下来？",
     "screenType": "ppt",
     "sources": [
       {
@@ -254,38 +196,15 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p12"
       }
     ],
-    "points": "第六轮仍可提出查询，程序会在执行前停止。如果程序给了答案却答错了，就沿同一次运行的记录往回查。",
-    "supplement": "看完程序结束运行的两种情况，再对照只留答案和保留调用过程。",
-    "status": "5 步",
+    "points": "V0 代码硬控最多请求模型 6 次并设超时上限；第 6 轮直接回答则交付，仍要查询则在执行前拦停；末轮撤工具留给 8.4 对照。",
+    "supplement": "看完程序结束运行的两种情况（点亮流程图退出部分），再对照只留答案和保留调用过程。",
+    "status": "1 步",
     "pptId": "p12"
   },
   {
-    "id": "8.3-12",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "一份查询结果，两个去处",
-    "screenType": "terminal",
-    "sources": [
-      {
-        "id": "8.3-terminal-2",
-        "label": "辅助导读 · 事件、回填与 Inspect",
-        "url": "materials/m-series/walkthrough/index.html#trace"
-      }
-    ],
-    "points": "模型用查询结果继续作答，开发者可以在 Inspect AI 里回看同一次查询。",
-    "supplement": "M1 自己组织循环。run.py 分发事件，trace.py 写 Inspect AI 的 .eval 日志。公开记录不含私有推理。",
-    "status": "IDE 主讲 · 导读辅助",
-    "promptKey": "D15",
-    "action": "先指 agent.py 的查询事件和工具消息，再指 run.py 的 publish、trace.save 和 trace.py 的 write_eval_log。",
-    "paragraphs": [
-      "一份查询结果有两个用处。模型下一轮要用它，我们排查问题时也要用它。",
-      "看 agent.py。程序先发出一条查询事件，再把同一份结果和调用编号放进工具消息，写入下一轮要用的历史。",
-      "刚才那条事件去哪儿了？看 run.py 里的 publish，它把事件交给网页，也交给记录器。运行结束，trace.save 把记录写进一个 .eval 文件。这份运行记录就叫 Trace。用 Inspect View 打开它，就能回看每次请求、每次工具执行，甚至能查到最后一次查询为什么没执行。"
-    ]
-  },
-  {
     "id": "8.3-24",
-    "segment": "第三段 · 接通模型循环",
-    "theme": "从一次工具调用追到下一轮输入",
+    "segment": "第四段 · 运行控制与收尾",
+    "theme": "一份查询结果，两个去处",
     "screenType": "ppt",
     "sources": [
       {
@@ -294,145 +213,15 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p12a"
       }
     ],
-    "points": "先用调用编号找到对应的工具消息，再对照内容，确认程序把哪些结果发给了模型。",
-    "supplement": "沿运行流程图底部从请求读到交付或停止，再打开现场入口。",
-    "status": "4 步",
+    "points": "一份结果带 tool_call_id 分走两路：给模型继续判断，给人落盘为 Trace 留存 4 类数据；并在 PPT 中直接看 D15 的 Inspect View 截图。",
+    "supplement": "沿运行流程图底部从请求读到交付或停止（点亮流程图记录部分），再打开现场入口。",
+    "status": "2 步",
     "pptId": "p12a"
   },
   {
-    "id": "8.3-13",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "先看用户收到什么",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-2",
-        "label": "Kimi high · 打开 M1 产品页"
-      }
-    ],
-    "points": "按网页实际结果讲解。如果没有返回答案，指出程序停在了哪一步。",
-    "supplement": "若首次请求即中断，可说「这次停在第一次模型请求，还没执行查询。下面用一份已完成的同题记录，看看完整过程。」现场记录单独保留。",
-    "status": "Kimi high · 现场提交一次",
-    "promptKey": "D15",
-    "action": "确认 M1、现场模型和快照，只提交一次。成功时读实际数字和单位。若中断，读停止原因和已执行查询数，转到之前保存的记录，跳过成功口播。",
-    "paragraphs": [
-      "网页上运行的是刚才那版 M1，这次用的模型是 Kimi。我们把开头的原问发过去。摄像头最多的数据集有几个摄像头？",
-      "看右边的运行日志，模型调用和工具查询是分开计数的。模型一次回复就可能提出好几条查询。等 SQL 出来，我们看看它查了哪些表，有没有去查通道名。",
-      "再看左边的最终回答。先记下它给出的数字，特别留意数字后面跟的是什么单位。"
-    ]
-  },
-  {
-    "id": "8.3-27",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "第一轮提出了哪两条查询？",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-6",
-        "label": "Inspect View · MiniMax 第 1 轮"
-      },
-      {
-        "id": "8.3-html-3",
-        "label": "公开选段 · 第一轮输入与两次调用",
-        "url": "materials/m-series/replay/index.html#start"
-      }
-    ],
-    "points": "区分现场和之前保存的记录，观察首次请求与两条 SQL。",
-    "supplement": "同一份 M1、同一道 D15、同一份快照。后续停点均取自 MiniMax-M4 high 第三次实测。没有原档时使用公开选段。",
-    "status": "MiniMax-M4 high · Inspect View 回放",
-    "promptKey": "D15",
-    "action": "切到预先打开的 MiniMax 第三次实测，核对 D15 和模型名。按 f 聚焦第 1 轮，API → REQUEST 看 tools 和 messages，切 Summary 看两条 SQL。",
-    "paragraphs": [
-      "刚才是 Kimi 的现场运行。接下来换一份记录。这是之前用 MiniMax 跑同一道题时保存的，程序和数据快照都一样。我们跟着这次查询，看它怎么从一个数字找到对应的通道名。",
-      "先看第一轮请求。系统消息里写了两张表怎么关联。可用的工具只有 query，用户问的还是刚才那句话。我们没规定它先查哪张表。",
-      "这一轮，模型一次提出了两条 SQL。第一条算全库最大值，第二条按摄像头数量从高到低排，取前二十份。既然有了排名，为什么还要单独算一次最大值呢？"
-    ]
-  },
-  {
-    "id": "8.3-14",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "一行统计和二十行排名，分别能告诉我们什么？",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-6",
-        "label": "Inspect View · MiniMax 第 1 轮"
-      },
-      {
-        "id": "8.3-html-3",
-        "label": "公开选段 · 全库聚合与前 20 份",
-        "url": "materials/m-series/replay/index.html#range"
-      }
-    ],
-    "points": "看全库统计，确认比较了多少份数据集。再看排名，找出并列第一的 ID。",
-    "supplement": "两次调用由模型在同一轮提出。展开聚合行时按列名读值。",
-    "status": "Inspect View 主讲",
-    "promptKey": "D15",
-    "action": "第 1 轮先看第二条查询的 LIMIT 20、shown 和 unseen，再展开第一条查询的 rows，按列核对最大值、总数和非空数。最后回到排名里的 ID。",
-    "paragraphs": [
-      "先看第二条。这里的 unseen 又是零了。还记得刚才的八十行吗？这次 SQL 写的是 LIMIT 20，取了二十行，也展示了二十行。从排名能看到最高值，可光看这二十行，我们不知道全库有多少份填了摄像头数量。",
-      "再看第一条。它只返回一行，我们从左往右读。最大值是二十三，表里一共三百五十份数据集，填了这个字段的也是三百五十份。这回，统计范围就清楚了。",
-      "可光看这一行，知道是哪几份排在最前面吗？还得回到刚才的排名里找 ID。有了 ID，就能接着查，这二十三路分别是什么。"
-    ]
-  },
-  {
-    "id": "8.3-15",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "第二轮的两个 ID 从哪里来？",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-6",
-        "label": "Inspect View · MiniMax 第 2 轮"
-      },
-      {
-        "id": "8.3-html-3",
-        "label": "公开选段 · 从排名中的 ID 到明细查询",
-        "url": "materials/m-series/replay/index.html#ids"
-      }
-    ],
-    "points": "对照排名和明细查询里的 ID。第二轮的两条 SQL 一起提出，选用的 ID 来自第一轮。",
-    "supplement": "两张表分两轮查询。2.1 和 2.2 同轮提出，模型提出 2.2 时还没有收到 2.1 的结果。",
-    "status": "Inspect View 主讲",
-    "promptKey": "D15",
-    "action": "按 j 到第 2 轮，切 Messages。展开 LIMIT 20 的 rows → [0]、[1]，对照下方 IN 和 GROUP BY。",
-    "paragraphs": [
-      "看第二轮请求。上一轮排名的前两行都在这里，一个 ID 以 Voxel51 开头，另一个以 zekaiwang 开头。两份的 n_cameras 都是二十三。",
-      "再看这轮查通道名的 SQL。IN 后面写的正是这两个完整的 ID。程序告诉模型两张表怎么关联，也提供了查询工具。至于先查排名，再拿这两个 ID 查明细，这个顺序是模型自己选的。",
-      "这一轮还有一条 SQL，按摄像头数量分组，统计每组有多少份数据集。注意，两条查询是同时提出来的。模型写下这两个 ID 时，分组结果还没回来。这两个 ID 来自上一轮的排名。"
-    ]
-  },
-  {
-    "id": "8.3-16",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "46 条明细都进入下一轮了吗？",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-6",
-        "label": "Inspect View · MiniMax 第 3 轮"
-      },
-      {
-        "id": "8.3-html-3",
-        "label": "公开选段 · 按调用编号核对第三轮输入",
-        "url": "materials/m-series/replay/index.html#details"
-      }
-    ],
-    "points": "按相同调用编号核对下一轮收到的行数、ID 和通道名。",
-    "supplement": "核对送达和覆盖范围。仅凭消息记录无法判断模型理解了哪些内容。",
-    "status": "Inspect View 主讲",
-    "promptKey": "D15",
-    "action": "在第 2 轮确认两份并列、明细共 46 行，记下明细调用编号。按 j 到第 3 轮 Messages，用 tool_call_id 找到对应消息。核对行数、两个 ID 和 head_left，再切到通道分类图。",
-    "paragraphs": [
-      "现在看分组结果。二十三这一组，刚好有两份数据集。也就是说，刚才选的两个 ID 已经包括了所有并列第一的数据集。再看通道明细，工具一共查到四十六行。",
-      "刚才图里用 call_07 举例。现在记下这次查明细的调用编号，到第三轮请求里找同一个编号。找到了。看这条工具消息，total 和 shown 都是四十六，unseen 是零。四十六行全都发给了模型。",
-      "再按 ID 看这四十六行。前二十三行属于第一份，后二十三行属于第二份。两份里都有 head_left 这个名字。我们挑一份，看看另外那些名字都代表什么。"
-    ]
-  },
-  {
     "id": "8.3-17",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "这 23 路图像是怎么数出来的？",
+    "segment": "第四段 · 运行控制与收尾",
+    "theme": "23 路图像，等于 23 台摄像头吗？",
     "screenType": "ppt",
     "sources": [
       {
@@ -441,42 +230,15 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p12b"
       }
     ],
-    "points": "并列第一的两份数据集，各有 3 路常规视觉图像和 20 路触觉图像。仅凭通道名，还不能确定机器人装了多少台相机。",
-    "supplement": "指向等式，回到第三轮最终回答。",
-    "status": "3 步",
+    "points": "每份有 3 路常规视觉和 20 路触觉图像，通道数不能直接推成物理相机数。步骤：辨认常规视觉 → 从一根手指数到两只手 → 回到用户的计数口径。",
+    "supplement": "指向等式拆解 3 + 20，回到第 3 轮最终回答。",
+    "status": "2 步",
     "pptId": "p12b"
   },
   {
-    "id": "8.3-18",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "核对答案，再核对结束原因",
-    "screenType": "web",
-    "sources": [
-      {
-        "id": "8.3-html-6",
-        "label": "Inspect View · MiniMax 第 3 轮"
-      },
-      {
-        "id": "8.3-html-3",
-        "label": "公开选段 · 最终回答与正常交付",
-        "url": "materials/m-series/replay/index.html#answer"
-      }
-    ],
-    "points": "先核对回答里的数字和单位，再看模型和程序分别是怎么结束的。",
-    "supplement": "三次请求、四条 SQL 和一次 done 都属于这份记录。",
-    "status": "Inspect View 主讲",
-    "promptKey": "D15",
-    "action": "回到第 3 轮 Summary，读最终回答中的数字和单位。核对 finish_reason 为 stop、程序记录为 done，再回到 PPT 的验收清单。",
-    "paragraphs": [
-      "回到第三轮。回答里说，最多二十三个摄像头通道，有两份数据集达到了这个数。它用的是通道这个单位，跟我们刚核对的明细一致。",
-      "那我们能说，全库最多只有三路常规视觉图像吗？还不能。我们只核对了这两份的明细。去掉触觉图像以后，排名可能就变了，得重新统计。",
-      "最后看这次运行怎么结束的。前两轮各提出两条 SQL，第三轮直接回答。合起来，三次模型请求，四条查询。stop 表示模型答完了，done 表示程序已经把答案交出去了。那这个二十三能不能信？还得看刚才那行全库统计和四十六条通道明细。"
-    ]
-  },
-  {
     "id": "8.3-19",
-    "segment": "第四段 · 用实际问题验收",
-    "theme": "第一版做好了，怎么验收？",
+    "segment": "第四段 · 运行控制与收尾",
+    "theme": "V0 做到了什么，还要评什么？",
     "screenType": "ppt",
     "sources": [
       {
@@ -485,9 +247,9 @@ window.ch08Storyboard["8.3"] = [
         "pptId": "p13"
       }
     ],
-    "points": "先检查实现，再单独测试工具，最后用一道真实问题核对整次运行。要知道哪些设计值得改，还得多看一些题。",
-    "supplement": "展开 34 题，进入 8.4。",
-    "status": "4 步",
+    "points": "回顾 V0 四项底线的实测依据，点明单题通过不等于整批稳定，守住底线必须用 8.4 整批 34 题真实评测数据说话。",
+    "supplement": "展开 34 题，自然进入 8.4。",
+    "status": "1 步",
     "pptId": "p13"
   }
 ];

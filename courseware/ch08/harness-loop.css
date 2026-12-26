@@ -1,5 +1,4 @@
 /* 外框标题从页标题下方开始，右侧图形从讲师区下方开始。 */
-body.ch08[data-mode="slides"] .harness-loop .scene-content { top: 172px; height: 460px; }
 body.ch08[data-mode="slides"] .loop-code .scene-content { top: 162px; height: 500px; }
 .harness-narrow { display: none; }
 .harness-core > rect:first-child, .compact-cycle > rect:first-child {
@@ -38,6 +37,10 @@ body.ch08[data-mode="slides"] .recap-muted { opacity: .66; }
 }
 .lc-demo { color: var(--teal); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .lc-demo:hover { text-decoration: underline; }
+.lc-replays {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px;
+  padding: 10px 8px 0; color: var(--p-muted); font: 16px/1.5 var(--font-body);
+}
 .lc-notes { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .lc-history { display: grid; gap: 7px; }
 .lc-history header {
@@ -65,7 +68,8 @@ body.ch08[data-mode="scroll"] .lc-notes { display: grid; grid-template-columns: 
 }
 
 /* 三步共用标题。 */
-.loop-phases { position: absolute; top: -102px; left: 0; display: flex; align-items: center; gap: 27px; }
+body.ch08[data-mode="slides"] .agent-loop .loop-exchange { padding-top: 68px; }
+.loop-phases { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 27px; }
 .loop-phases button {
   cursor: pointer; position: relative; color: var(--muted); font: 30px/1.4 var(--p-title);
   padding: 3px 5px; border: none; background: none;

@@ -11,6 +11,7 @@ from database import Stop, schema_info
 from service import live
 from trace import DEFAULT_LOG_DIR, Trace
 
+# ── 1. 读取第 7 课共享评测题集 ──
 QUESTIONS = Path(__file__).resolve().parents[2] / "ch07/materials/dataset/evals/queries.json"
 
 
@@ -19,6 +20,7 @@ def questions():
     return {q["id"]: q["query"] for q in json.loads(QUESTIONS.read_text("utf-8"))["queries"]}
 
 
+# ── 2. 一份事件双去向（publish 同时分发给展示端和 Trace 记录器） ──
 def run_logged(question, ask, emit, cancelled=lambda: False, *, version="M1", model=MODEL,
                reasoning_effort="high", log_dir=DEFAULT_LOG_DIR, strict=True):
     sample_id = next((i for i, q in questions().items() if q == question), "custom")
@@ -40,6 +42,7 @@ def show_answer(kind, **event):
         print("已停止", event["reason"])
 
 
+# ── 3. 命令行单题运行与本机网页入口 ──
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", type=str.upper, choices=("M1", "M2", "M3"))

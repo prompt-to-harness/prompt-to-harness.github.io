@@ -64,7 +64,7 @@ window.ch08Storyboard["8.2"] = [
       }
     ],
     "points": "4 镜推进：快扫 agent.py 全貌 → 运行 Q2，核对第一次模型决策 → 核对工具执行与 30 fps 结果 → 核对第二次输入变化与正常结束，把刚拆过的循环代码与真实运行记录一一对上。",
-    "supplement": "全程使用仓库内置的 courseware/ch08/materials/minimal-agent/agent.py 与 uv run inspect view。若现场网络异常或模型未调工具，先如实说明现场停点，再打开课前在同目录跑出的 .eval 日志继续核对。",
+    "supplement": "全程使用仓库内置的 courseware/ch08/materials/minimal-agent/agent.py 与课件自动启动的 Inspect View（7575）。若现场网络异常或模型未调工具，先如实说明现场停点，再打开课前在同目录跑出的 .eval 日志继续核对。",
     "status": "核对单步闭环的两次 ModelEvent 与一次 ToolEvent",
     "promptKey": "Q2",
     "action": "先在 VS Code 打开 courseware/ch08/materials/minimal-agent/agent.py 快扫全貌；到镜 ② 在仓库根目录运行 Q2 命令并启动 Inspect View，依次展开第 1 次 ModelEvent、ToolEvent 与第 2 次 ModelEvent 核对。",
@@ -89,7 +89,7 @@ window.ch08Storyboard["8.2"] = [
       {
         "title": "运行 Q2，核对第一次模型决策",
         "cue": "终端运行 Q2 → Inspect View ModelEvent #1",
-        "frame": "在终端运行 Q2 命令，待输出 [完成] reason=stop 与 .eval 路径后，打开 Inspect View（uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs），进入最新日志的 Transcript，展开第 1 次 ModelEvent 的 Input、Tools 与 Output。",
+        "frame": "在终端运行 Q2 命令，待输出 [完成] reason=stop 与 .eval 路径后，打开 Inspect View（open 'http://127.0.0.1:7575/?section=8.2'），进入最新日志的 Transcript，展开第 1 次 ModelEvent 的 Input、Tools 与 Output。",
         "start": 3
       },
       {

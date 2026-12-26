@@ -15,7 +15,7 @@
       "need": "在仓库根目录配置 MINIMAX_API_KEY 后运行最小 Agent 查 FineART 帧率，再打开 Inspect View 核对两次 ModelEvent 与一次 ToolEvent。",
       "commands": [
         "uv run python courseware/ch08/materials/minimal-agent/agent.py \"FineART 这个数据集的帧率是多少？\"",
-        "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+        "open 'http://127.0.0.1:7575/?section=8.2'"
       ]
     },
     "8.2-terminal-2": {
@@ -25,7 +25,7 @@
       "need": "在仓库根目录独立运行两次 Q3，随后在 Inspect View 中切换两份 .eval 日志，对照 FineART 基准、候选字段、决策路径、停止原因与最小版本局限。",
       "commands": [
         "uv run python courseware/ch08/materials/minimal-agent/agent.py \"我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？\"",
-        "uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs"
+        "open 'http://127.0.0.1:7575/?section=8.2'"
       ]
     }
   },
@@ -51,12 +51,12 @@
               {
                 "kind": "live",
                 "text": "OpenAI · 深入解析 Codex 智能体循环",
-                "url": "https://openai.com/zh-Hans-CN/index/unrolling-the-codex-agent-loop/"
+                "url": "https://openai.com/zh-Hans-CN/index/unrolling-the-codex-agent-loop/#:~:text=%E5%B7%A5%E5%85%B7%E7%9A%84%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E5%B0%86%E7%94%A8%E4%BA%8E%E7%94%9F%E6%88%90%E6%96%B0%E7%9A%84%E8%BE%93%E5%85%A5"
               },
               {
                 "kind": "read",
                 "text": "OpenAI · 解锁 Codex 运行框架",
-                "url": "https://openai.com/zh-Hans-CN/index/unlocking-the-codex-harness/"
+                "url": "https://openai.com/zh-Hans-CN/index/unlocking-the-codex-harness/#:~:text=%E5%9C%A8%E4%B8%8D%E5%90%8C%E4%BA%A7%E5%93%81%E4%B8%AD%E5%A4%8D%E7%94%A8%20Codex%20%E8%BF%90%E8%A1%8C%E6%A1%86%E6%9E%B6"
               }
             ],
             "steps": [
@@ -436,7 +436,7 @@
           "stage": "Q2",
           "theme": "用 Q2 跑通最小 Agent，在 Inspect View 核对一次完整往返",
           "points": "{{count}} 镜推进：{{title:8.2-4/code}} → {{title:8.2-4/decision}} → {{title:8.2-4/action}} → {{title:8.2-4/observe}}，把刚拆过的循环代码与真实运行记录一一对上。",
-          "supplement": "全程使用仓库内置的 `courseware/ch08/materials/minimal-agent/agent.py` 与 `uv run inspect view`。若现场网络异常或模型未调工具，先如实说明现场停点，再打开课前在同目录跑出的 `.eval` 日志继续核对。",
+          "supplement": "全程使用仓库内置的 `courseware/ch08/materials/minimal-agent/agent.py` 与课件自动启动的 Inspect View（7575）。若现场网络异常或模型未调工具，先如实说明现场停点，再打开课前在同目录跑出的 `.eval` 日志继续核对。",
           "status": "核对单步闭环的两次 ModelEvent 与一次 ToolEvent",
           "links": [
             {
@@ -473,7 +473,7 @@
               "title": "运行 Q2，核对第一次模型决策",
               "cue": "终端运行 Q2 → Inspect View `ModelEvent #1`",
               "focus": "首轮输入只有原问与 `tools`；模型通过 Function Calling 主动返回 `tool_calls`（决策）",
-              "frame": "在终端运行 Q2 命令，待输出 [完成] reason=stop 与 .eval 路径后，打开 Inspect View（uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs），进入最新日志的 Transcript，展开第 1 次 ModelEvent 的 Input、Tools 与 Output。",
+              "frame": "在终端运行 Q2 命令，待输出 [完成] reason=stop 与 .eval 路径后，打开 Inspect View（open 'http://127.0.0.1:7575/?section=8.2'），进入最新日志的 Transcript，展开第 1 次 ModelEvent 的 Input、Tools 与 Output。",
               "paragraphs": [
                 {
                   "id": "v01",
@@ -722,7 +722,7 @@
     "### 极简 Agent 运行与 Inspect View 准备",
     "",
     "- **代码与数据位置。** 直接使用仓库内置的 [courseware/ch08/materials/minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py)（约 100 行，详见同目录 [README.md](../../courseware/ch08/materials/minimal-agent/README.md)）。首次运行自动解压第 7 课只读数据库 `courseware/ch07/materials/dataset/lerobot.db.gz` 到 `lab-runs/ch08-minimal-agent/lerobot.db`，日志自动写入 `lab-runs/ch08-minimal-agent/logs/`（已在 `.gitignore` 忽略）。",
-    "- **录前环境。** 在仓库根目录的终端里配置 `MINIMAX_API_KEY`（或 `LLM_API_KEY`），默认模型为 `MiniMax-M4`（避免在镜头中暴露密钥）。录前先预跑 1 次 Q2 与 2 次 Q3 留作同目录课前 `.eval` 兜底日志，并预先确认 `uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs` 可在浏览器正常打开。",
+    "- **录前环境。** 在仓库根目录的终端里配置 `MINIMAX_API_KEY`（或 `LLM_API_KEY`），默认模型为 `MiniMax-M4`（避免在镜头中暴露密钥）。录前先预跑 1 次 Q2 与 2 次 Q3 留作同目录课前 `.eval` 兜底日志，并预先确认 `open 'http://127.0.0.1:7575/?section=8.2'` 可在浏览器正常打开。",
     "",
     "| 实操入口 | 仓库根目录命令 | Inspect View 核对重点 |",
     "| --- | --- | --- |",

@@ -1,0 +1,29 @@
+dialog.source-focus {
+  width: min(1100px,94vw); max-height: 92dvh; padding: 14px;
+  border: 1px solid #adbbb4; border-radius: 12px; color: #20362e;
+  font: 16px/1.45 system-ui,sans-serif; background: #fffdf7;
+}
+.source-focus::backdrop { background:#16251f88; }
+.source-focus :is(header,div) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;
+}
+.source-focus header { justify-content:space-between; }
+.source-focus header a { color:#00655c; font:16px/1.4 monospace; overflow-wrap:anywhere; }
+.source-focus :is(button,select) {
+  max-width:76vw; border:1px solid #8da29c; border-radius:5px; padding:4px 10px;
+  background:white; color:inherit; font:inherit; cursor:pointer;
+}
+.source-focus :is(button,select):hover { background:#e1f2ed; }
+.source-focus button:disabled { opacity:.5; cursor:default; }
+.source-focus pre {
+  display:block; position:relative; overflow:auto; max-height:65dvh; margin:0;
+  padding:10px 0; background:#f4f6f3; color:#23322a; text-align:left;
+  white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.5 ui-monospace,monospace;
+}
+.source-focus pre span { display:block; min-height:1.5em; padding:0 1em 0 4.8em; }
+.source-focus pre span::before {
+  content:attr(data-line); display:inline-block; margin-left:-4.8em; padding-right:1em;
+  width:3.8em; box-sizing:content-box; text-align:right; color:#55675f; user-select:none;
+}
+.source-focus [data-marked] { background:#fff1bb; }
+.source-focus [data-current] { background:#ffcf75; box-shadow:inset 4px 0 #af5800; }

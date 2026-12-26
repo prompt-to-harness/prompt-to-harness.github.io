@@ -33,10 +33,12 @@ jobs:
         run: uv sync --locked
       - name: Generate static request viewers
         run: UV_LOCKED=1 make viewers
-      - name: Check courseware links
-        run: uv run --locked courseware/tools/check-courseware.py
       - name: Install browser for lesson checks
         run: uv run --locked playwright install --with-deps chromium
+      - name: Build site and check chapter 8 navigation in both editions
+        run: make check-ch08
+      - name: Check courseware links
+        run: uv run --locked courseware/tools/check-courseware.py
       - name: Check every chapter 7 presentation state
         run: |
           uv run --locked python tools/ch07_presentation.py --check
@@ -47,8 +49,6 @@ jobs:
         run: uv run --locked courseware/ch01/tools/check-progressive.py
       - name: Check the shared presentation shell in every chapter
         run: uv run --locked courseware/tools/check-presentation.py
-      - name: Build site
-        run: uv run --locked tools/build-site.py
       - name: Open the chapter 7 entries and material links in Chromium
         run: |
           uv run --locked python tools/check-ch07-cloud.py

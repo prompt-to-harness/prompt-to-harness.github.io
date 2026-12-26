@@ -1,8 +1,17 @@
 # 第 8 课维护指南
 
+**换机讲课**　安装 Git、uv 和 Python 3，检出 `ch08` 后在仓库根目录运行以下命令。首次安装依赖需要联网。
+
+```sh
+uv sync --locked
+sh tools/edit-courseware.sh --ch08
+```
+
+使用默认端口 8881 联动产品与日志。打开[逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html)、[素材清单](http://127.0.0.1:8881/courseware/ch08/materials.html)或[健康检查](http://127.0.0.1:8881/__ch08/health)。看到 `ready: true` 即可回放，无需复制数据库、配置密钥或另装 SDK。现场向模型发题前在对应产品页配置密钥，终端实跑见[极简版说明](materials/minimal-agent/README.md)。
+
 每节一份 JSON 内容源，下文简称“节源”。跨节共用的原问集中在 [queries.json](queries.json)。讲师从[逐字稿页](#speaker)改口播，Agent 先看[本课写入规则](AGENTS.md)。所有命令从仓库根目录运行。
 
-[标准流程](#workflow) · [文件架构](#files) · [四节结构](#sections) · [查找与改稿命令](#commands) · [检查与交接](#verify) · [冲突与恢复](#recovery)
+[标准流程](#workflow) · [文件架构](#files) · [五节结构](#sections) · [查找与改稿命令](#commands) · [检查与交接](#verify) · [冲突与恢复](#recovery)
 
 | 要做的事 | 从哪里开始 | 保存后重点核对 |
 | --- | --- | --- |
@@ -11,9 +20,10 @@
 | 改标题、画面、步骤、分镜、素材或分节稿正文 | [`read-section` → `preview-section` → `save-section`](#section-edit) | 文件差异、分节稿授权、页面和跳转 |
 | 只增删或移动 8.2 微镜头 | [`read-shots` → `save-shots`](#shots) | 镜号、操作提示、口播起点、镜头细表 |
 | 改共用原问 | [`read-queries` → `preview-queries` → `save-queries`](#queries) | 各节引用、复制按钮、终端证据 |
+| 维护全课代码/日志/网页书签 | [bookmarks.json](bookmarks.json) + `python3 tools/sync-ch08-bookmarks.py` | 跑 `--check` 核对行号区间、`v0-tools.js` 与 `harness-design.js` 书签引用 |
 | 查 8.3、8.4 的 M1、M2、M3 实现和实测结果 | [M 系列备课材料](materials/m-series/README.md) | 区分交付、程序判分与整题复核，按批次和题号取证 |
-| 查 8.3 四段分镜和录制停点 | [8.3 分节稿](../../docs/outline/ch08-03-narrative.md#plan) · [录前准备](../../docs/agents/lesson-8-experiments.md#prep) | [PPT](index.html?mode=slides&step=0#p11) · [逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html#8.3-1) · [23 镜清单](http://127.0.0.1:8881/courseware/ch08/materials.html#section-8.3) |
-| 准备 8.3、8.4 的新画面或未定稿分镜 | [标题占位与草稿](#drafts) | 区分正式页面、节内草稿和讨论稿 |
+| 查 8.3 四段分镜和录制停点 | [8.3 分节稿](../../docs/outline/ch08-03-narrative.md#plan) · [录前准备](../../docs/agents/lesson-8-experiments.md#prep) | [PPT](index.html?mode=slides&step=0#p11) · [逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html#8.3-1) · [素材清单](http://127.0.0.1:8881/courseware/ch08/materials.html#section-8.3) |
+| 增减、调整 PPT 或接入新画面 | [分节接入与跨节验收](#chapter-slides) · [草稿](#drafts) | 普通入口、跨节翻页、讲述定位和静态版 |
 | 改手绘图、布局或交互 | [播放器代码](#code) | 实际播放、独立阅读、编辑回归 |
 | 改生成规则、保存机制或分镜类型 | [工具开发手册](../../tools/ch08_sync/README.md#modules) | 输入、输出、回归测试 |
 | 调整整课教学主线 | [Discussion](../../docs/outline/ch08-discussion.md#sections) | 单独核对讲师对该文档及内容的授权 |
@@ -44,7 +54,7 @@ Agent → tools/ch08-edit.py ───┘
 
 统一保存程序
 ├─ 读取 courseware/ch08/ 下的输入，合入本次修改
-│  ├─ section-8.1.json、section-8.2.json、section-8.3.json、section-8.4.json
+│  ├─ section-8.1.json、section-8.2.json、section-8.3.json、section-8.4.json、section-8.5.json
 │  ├─ queries.json       跨节原问，按题号引用
 │  └─ materials/minimal-agent/agent.py   8.2 极简 Agent 循环源码（自动同步到循环代码 PPT）
 │
@@ -62,14 +72,14 @@ Agent → tools/ch08-edit.py ───┘
 | 文件或目录 | 维护边界 |
 | --- | --- |
 | [Discussion](../../docs/outline/ch08-discussion.md)、[产品开发](../../docs/agents/lesson-8-agent-build.md)、[知识实验](../../docs/agents/lesson-8-experiments.md)、[教学材料](../../docs/agents/lesson-8-teaching.md) | 分别记录整课设计、产品、实验、取材。保存节源不会改写它们 |
-| [四份节源](#sections)与[原问表](queries.json) | 口播、画面说明、教学要点可以分开写，复用同一句原问时引用题号 |
+| [五份节源](#sections)与[原问表](queries.json) | 口播、画面说明、教学要点可以分开写，复用同一句原问时引用题号 |
 | [极简 Agent](materials/minimal-agent/agent.py) | 8.2 实操与循环代码页的唯一源码来源，运行后自动落盘 Inspect AI `.eval` 日志 |
 | [PPT](index.html)、[逐字稿](speaker.html)、[素材清单](materials.html) | 页面读取上图的生成数据。在浏览器核对结果，改教学内容回到对应节源 |
 | [分节稿目录](../../docs/outline/) | 分节稿用于阅读、审查和定位。正文来自 `teachingMarkdown`，表格按节源字段生成。改稿时按[整节流程](#section-edit)操作 |
 
 <a id="sections"></a>
 
-## 四节内部结构
+## 五节内部结构
 
 读文件时从节号开始，按 `groups[] → stories[]` 找分镜。用 `read-section` 导出时，外层是 `{rev, section}`，下面的结构位于其内层 `section` 对象。
 
@@ -98,14 +108,14 @@ section-8.X.json
 | --- | --- |
 | [8.1 节源](section-8.1.json) · [分节稿](../../docs/outline/ch08-01-narrative.md) | PPT 用 `pptCode` 关联分镜与页面。网页用 `links[].source` 引用 `sources`。第一条链接的 `promptKey` 是主问题，其他链接默认沿用，也可单独指定。`8.1-5` 的两个入口分别引用 Q2、Q3 |
 | [8.2 节源](section-8.2.json) · [分节稿](../../docs/outline/ch08-02-narrative.md) | PPT 的 `frame.case` 和终端的 `terminals[编号].case` 经 `cases` 查题号，如 `fps → Q2`。`links[].terminal` 指向终端命令清单。`8.2-4` 分微镜头，`8.2-5` 用整段口播 |
-| [8.3 节源](section-8.3.json) · [分节稿](../../docs/outline/ch08-03-narrative.md) | 四段 23 镜、10 页 PPT 按分组顺序播放。先定交付条件、独立测试只读工具，再接通模型循环。第四段先在第 13 镜用 Kimi high 现场跑 D15，再从第 27 镜接到第 14–18 镜，拆解 MiniMax 第三次实测。`links[].anchor` 定位代码或回放，`frame.source` 和 `frame.links` 控制 PPT 的演示及阅读入口。分节稿的四段设计保存在 `teachingMarkdown`，播放器从 `groups` 生成分镜表 |
-| [8.4 节源](section-8.4.json) · [分节稿](../../docs/outline/ch08-04-narrative.md) | 沿用 `节号-页ID`。例如 `8.4-p15` 第一步引用 `sources.initialReport`。补材料时查 `need`，填入经核对的 `url`，保留原来的素材 ID |
+| [8.3 节源](section-8.3.json) · [分节稿](../../docs/outline/ch08-03-narrative.md) | [v0-tools.js](v0-tools.js) 按四小节编排演示页，节源保留原逐字稿的段落坐标。查看实际页序和分步用逐字稿页首的逐页安排。`ch08-edit.py check` 统计的是节源中的原始场景 |
+| [8.4 节源](section-8.4.json) · [分节稿](../../docs/outline/ch08-04-narrative.md) | 讲稿沿用 `节号-页ID` 和原始停点。[harness-design.js](harness-design.js) 的 `lesson()` 声明展示页及对应停点。补材料时查 `need`，保留原来的素材 ID |
 
 **同一数据只填一次。** 8.1、8.2 的表格、步数、镜号和口播起点由程序生成。分节稿保留原锚点，生成后检查[稿件结构](../../docs/agents/courseware-workflow.md#ch08-storyboard-spec)及[行数限制](../../docs/outline/README.md#在授权范围内维护和交接)。
 
 | 节源中的位置 | 可直接复用的写法 |
 | --- | --- |
-| 8.1、8.2 的 `teachingMarkdown` | `{{overview}}` 插入分镜总表。8.2 另用 `{{detail}}` 插入镜头细表 |
+| 各节 `teachingMarkdown` | `{{overview}}` 可选，按需插入八列分镜总表（不再强制要求或由程序回读）。8.2 另用 `{{detail}}` 插入镜头细表 |
 | PPT 分镜的 `status` | `{{steps}}` 取当前页的步骤数 |
 | 8.2 微镜头分镜的 `points` | `{{count}}` 取本组镜头数。`{{title:8.2-4/code}}` 取指定镜头的标题 |
 | 8.2 微镜头分镜的 `action` | `8.2-4` 的 `{{shot:decision}}` 取本组 `decision` 镜头的序号。换组时先核对该组的镜头 ID |
@@ -115,8 +125,8 @@ section-8.X.json
 
 ### 8.3、8.4 从草稿到正式页面
 
-- **已有页面。** 8.3 共 10 页 PPT，P2、P3、P5、P6、P7 分别讨论工具、权限、上下文、末轮和运行记录。每组用 `frame.decision` 指定对照图，第二步用 `frame.selected` 标出 V0 选择和理由。P5 再用教学伪代码走通一次工具往返。P3、P4、P6–P8 逐次补齐同一张运行流程图，P6、P7 接好部件后再展开下一项选择。运行流程图所在步的 `frame.references` 保留[外部来源](materials/external/README.md)，仅在阅读模式展示原文链接。VS Code 主讲源码，M1 网页现场检索，Inspect View 逐轮回放。第 17 镜切到[通道归类页](index.html?mode=slides&step=0#p12b)后回第三轮。配套材料有[代码导读](materials/m-series/walkthrough/index.html)、[Kimi 启动与原问](materials.html?story=8.3-13)、[MiniMax 回放入口](materials.html?story=8.3-27)和[公开选段](materials/m-series/replay/index.html#start)。[M1-E01 的 D36 选段](materials/m-series/replay/d36.html#start)留给 8.4。8.4 的 15 个口播停点仍共用 `p15` 标题页。
-- **旧链接定位。** 已移除的页用 `frame.legacyCue` 导向相关主题。例如旧锚点 `p30-step-1` 指向现有的 `p11c` 第一步，实际改稿用 `8.3-5/step1/v01`。
+- **已有页面。** 8.3 的页数和顺序见[逐页安排](speaker.html#ppt-plan)。上下文和 D15 证据页分步展开，回填实验暂留一帧。[8.3.3 上下文工程](index.html?mode=slides&step=0#p11loop)承接只读工具验收。[8.3.4 运行控制与验收](index.html?mode=slides&step=0#p12)补齐运行控制与记录，再沿 MiniMax-M4 第三次实测的[同一份 D15 记录](materials/m-series/replay/index.html#range)核对统计范围、明细回填和停止原因。讲师机的 Inspect View 使用 7575 端口，公开版使用静态回放。还没有对应口播的页面先链接到逐页安排。
+- **旧链接定位。** 已移除的页通过 `frame.legacyCue` 或分节登记的 `aliases` 定位。例如旧的 `p30-step-1` 指向 `p11c` 第一步，对应原稿 `8.3-1/step3/v01`。
 - **待补素材。** 已引用的素材保留 `url: null` 和具体的 `need`。正式素材登记与引用集合必须相等。增加或移除素材时，在同一次整节编辑中处理登记和引用。
 - **未定稿内容。** 在 `drafts` 中保存如 `{"id":"draft-a","text":"待核对素材"}` 的对象。ID 不与正式分镜重复。草稿不进入页面、逐字稿或分节稿。定稿时补齐字段，移入 `groups[].stories`，同时移除草稿。
 - **新画面类型。** [8.3 分镜讨论稿](../../discuss/2026-12-17-ch08-8.3-storyboard-draft.md)不会自动导入。8.4 的正式分镜目前只支持 PPT。若要给 8.4 加入网页或终端，先按[工具扩展清单](../../tools/ch08_sync/README.md#extend)接入，再把定稿内容转入节源。
@@ -131,7 +141,9 @@ section-8.X.json
 
 ### 讲师页面
 
-运行 `sh tools/edit-courseware.sh --local 8881` 启动或复用本工作区的 8881 服务。打开[逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html)，对照 [PPT](http://127.0.0.1:8881/courseware/ch08/index.html?mode=slides#p01) 和[素材清单](http://127.0.0.1:8881/courseware/ch08/materials.html)。直接打开 HTML 时只读。端口被占用时先确认服务版本和工作区。Agent 的命令行直接调用同一套保存程序，无需启动 HTTP 服务。
+在仓库根目录运行 `sh tools/edit-courseware.sh --ch08`。macOS 后台启动用 `sh tools/edit-courseware.sh --background --ch08`。脚本会启动或复用本工作区的 8881 服务，等待 Inspect View（7575）、Workflow（8863）、M3（8865）、M1（8866）就绪后打开第 8 课。打开[逐字稿](http://127.0.0.1:8881/courseware/ch08/speaker.html)，对照 [PPT](http://127.0.0.1:8881/courseware/ch08/index.html?mode=slides#p01) 和[素材清单](http://127.0.0.1:8881/courseware/ch08/materials.html)。直接打开 HTML 时只读。Agent 的命令行直接调用同一套保存程序，无需启动 HTTP 服务。
+
+脚本会核对工作区和服务代码版本。若端口属于其他工作区，请先关闭旧服务。若本工作区的服务版本已过期，先保留草稿，停止旧服务后再运行启动命令。前台服务在原终端按 Ctrl-C 停止。通过 `--background` 启动的 macOS 后台服务用 `launchctl remove local.courseware.preview.8881` 停止。
 
 点击口播，Enter 或移开焦点保存，Shift+Enter 段内换行，Esc 放弃当前草稿。同一标签页可撤销、重做。保存后刷新已打开的 PPT 和素材页。若页面提示只读或版本不符，先复制未保存的文字，再刷新。
 
@@ -245,6 +257,19 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 
 回到[原问与复制](http://127.0.0.1:8881/courseware/ch08/materials.html#queries)，逐处比对 PPT、逐字稿、复制结果和终端输入，核对简述及取材要求是否仍适用。与实跑备份冲突时先核实题号和证据。
 
+<a id="chapter-slides"></a>
+
+## 分节接入与跨节验收
+
+[第 8 章 PPT](index.html?mode=slides)包含所有已接入画面。从首页、[8.3](index.html?mode=slides#p11)、[8.4](index.html?mode=slides#p15)、逐字稿或素材清单进入，目录和翻页顺序相同。阅读、演示、讲师版和公开版共用页序。链接只定位到某页某步，禁止用查询参数筛选、替换或隐藏整节。
+
+1. **各节独立维护。** 8.1、8.2 沿用节源中的页面。8.3 在 [v0-tools.js](v0-tools.js) 用 `page()`，8.4 在 [harness-design.js](harness-design.js) 用 `lesson()`，按播放顺序逐行声明，首个参数直接写全章唯一的稳定 ID。新增页保留已有 ID。跨节位置由节源顺序决定，勿改其他节、按数组下标拼接或另建只在特定地址可用的预览稿。
+2. **展示页与原稿分别定位。** [chapter.js](chapter.js) 保留原始场景、停点和编辑坐标。分节脚本通过 `registerSlides` 登记本节页面。[chapter-slides.js](chapter-slides.js) 在三个入口统一组装目录和定位表。8.4 的第二个参数如 `['p16', 1, 2]` 表示同一张图承接原稿 p16 前两个停点，从 PPT 默认回到第一个，从稿件进入则保留所选停点。8.3 暂未配稿的图用 `plan-页ID` 指到逐页安排。原稿返回画面查 `slideForCue`，不直接把原稿步号当作展示步号。
+3. **兼容旧链接。** 并页时登记旧锚点。旧图版与原稿的 p16、p17、p18 含义不同，图版改用 `p16diag`、`p17diag`、`p18diag`。[chapter-player.js](chapter-player.js) 读取旧 `deck=8.4` 后只转换地址。新链接不带该参数。讲师机链接需有可公开的静态替代，发布素材逐项核对[站点白名单](../../tools/build-site.py)。
+4. **用实际入口验收。** 从上一节末页连续前进和后退，点击上下节，在阅读目录定位后切回演示，刷新并实点逐字稿、素材回链。新增分节脚本时同步接入三个入口和发布构建，并在[导航检查](../../tools/check-ch08-navigation.py)中从分节声明独立读取预期页序。不能用播放器当前显示的页数作为唯一预期。
+
+在仓库根目录运行 `make check-ch08` 构建站点并检查讲师版与公开版。首次构建先运行 `make setup` 和 `make viewers`。`make check` 和 Pages 工作流也会运行这项检查。仅运行 `ch08-edit.py check` 会核对节源及生成件，无法发现展示页漏接。
+
 <a id="code"></a>
 
 ## 播放器维护入口
@@ -252,9 +277,15 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 | 要排查的问题 | 看哪些文件 |
 | --- | --- |
 | PPT 布局、翻页、手绘图 | [chapter-player.js](chapter-player.js)、[storyboard.js](storyboard.js)、[agent-intro.js](agent-intro.js)、[harness-loop.js](harness-loop.js)、[harness-design.js](harness-design.js) 和对应 CSS。`harness-loop.js` 的 `read` 与 `loopCode` 分别由节源和 `materials/minimal-agent/agent.py` 生成，手改图示时避开这两块 |
-| 8.3 的代码与实测选段 | [代码导读](materials/m-series/walkthrough/walkthrough.js)引用[带行号的源码节选](materials/m-series/walkthrough/source.js)。源码变更后逐行核对。实测选段按[实验指南](../../docs/agents/lesson-8-experiments.md#prep)复核，不上传原始日志 |
+| 第 8 课的代码与实测定位 | [书签](bookmarks.json)登记原始路径和行号。[源码阅读器](source-focus.js)直接读取完整文件。[Inspect 定位栏](../../tools/ch08-inspect-focus.js)按批次、样本和事件切换原生视图。更新路径或行号后运行 `python3 tools/sync-ch08-bookmarks.py` |
 | 逐字稿定位、编辑或素材展示 | [逐字稿适配](narration/adapter.js)、[共用编辑器](../shared/script-editor.js)、[素材页](materials.js) |
 | 页面加载旧版脚本、段落映射或保存异常 | 从[程序入口](../../tools/ch08_sync/README.md#modules)追踪页面与保存服务的调用关系 |
+
+**本机原文定位。** 第 8 课使用同一套 [Inspect View](http://127.0.0.1:7575/)。[健康检查](http://127.0.0.1:8881/__ch08/health)列出四个本机服务的状态和缺少的原档名。回看原档无需模型密钥。现场提交问题需要配置相应模型，可能产生调用费用。
+
+[随课回放](materials/inspect/)包含 16 份 Inspect 教学节选，保留 23 个课堂样本的事件位置。五批 34 题评测保留逐题成绩与运行统计，未选题不含事件。服务优先使用 `lab-runs/ch08/inspect/` 中的同名原档或实验目录下唯一匹配的原档。另同步 `lab-runs/ch08-minimal-agent/logs/` 下 8.2 现场生成的 `*_minimal-agent_*.eval`，运行后刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。原档和临时副本均不发布。停掉课件时一并关闭它拉起的进程，预先运行的服务保持原状。
+
+启动后运行 `uv run --locked python tools/check-ch08-live.py`，可在讲师机用浏览器核对 Inspect 书签、原文定位选择栏和可见高亮。检查只读本地记录，不发题。
 
 旧命令 `sync-storyboard.py` 和 `rebuild-lesson.py` 对第 8 课只做核对。不要尝试用它们从生成件反向更新节源。
 

@@ -52,6 +52,21 @@
       const preview = pages.find(page => page.previewLabel);
       if (preview) open.setAttribute('aria-description', preview.previewLabel + '（只读）');
       actions.append(open);
+      const menu = el('details', 'slide-materials');
+      const entries = el('div', 'slide-material-list');
+      menu.append(el('summary', '', '对照记录'), entries);
+      // 接着讲的日志和同题对照仍停留在开场页，沿用逐字稿里的同一批原始记录。
+      for (const row of window.ch08Storyboard['8.1']) {
+        if (!['8.1-3', '8.1-4', '8.1-5'].includes(row.id)) continue;
+        for (const ref of row.sources) {
+          const source = window.lessonSources[ref.id];
+          const url = ref.url || source?.url;
+          if (source?.url && !pages.some(page => page.url === url)) {
+            entries.append(window.storyboard.actionLink({source:{url}}, ref.label + ' ↗'));
+          }
+        }
+      }
+      if (entries.childElementCount) actions.append(menu);
     }
   }
 

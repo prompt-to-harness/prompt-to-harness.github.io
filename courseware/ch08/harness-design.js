@@ -459,6 +459,75 @@
     ];
   }
 
+  // 8.4 每页一次展示。保留逐字稿原有的页码与段落。
+  function evaluation({frames: [f], lead}) {
+    const {rows, heading, chart} = f;
+    const parts = [];
+    const roles = ['agent', 'tool', 'ctx', 'agent'];
+    const header = (names, xs) => names.map((name, i) => t(xs[i], 26, name, 'agent', 25));
+    const table = (xs, top, gap) => f.table.map((row, i) => [
+      i && chart !== 'batch' ? rule(top + gap * (i - .5)) : [],
+      row.map((v, j) => note(xs[j], top + i * gap, v, i ? 'ink' : 'agent', 23)),
+    ]);
+    if (chart !== 'practice' && chart !== 'goal') parts.push(title(35, 25, heading, 26, 'agent'), rule(56));
+    if (chart === 'goal') {
+      parts.push(title(35, 27, heading, 27, 'agent'), rule(59));
+      rows.forEach(([name, check, result, count], i) => {
+        const y = 120 + i * 104;
+        parts.push(box(106, y, 134, name, roles[i]), label(206, y, check, 24));
+        if (count !== undefined) {
+          for (let j = 0; j < f.targets; j++) {
+            const x = 492 + j * 27;
+            const hit = j < count;
+            parts.push(rect(x, y - 14, 21, 28, {role: hit ? roles[i] : 'ink', dash: !hit, radius: 4}));
+            if (hit) parts.push(note(x + 10, y, '●', roles[i], 15));
+          }
+          parts.push(title(884, y, result, 24, roles[i]));
+        } else parts.push(label(492, y, result, 24, roles[i]));
+      });
+    } else if (chart === 'diagnose') {
+      rows.forEach(([name, focus, first, second], i) => {
+        const x = 196 + 388 * i;
+        parts.push(box(x, 117, 296, name, roles[i], 25), t(x, 204, focus, roles[i], 25),
+          note(x, 265, first, 'ink', 22), note(x, 317, second, 'ink', 22));
+        if (i) parts.push(line(x - 231, 117, x - 157, 117));
+      });
+    } else if (chart === 'choose') {
+      rows.forEach(([where, symptom, fix], i) => {
+        const y = 101 + i * 77;
+        parts.push(label(34, y, symptom, 23), line(429, y, 480, y, roles[i]),
+          box(614, y, 246, where, roles[i], 23), line(746, y, 792, y, roles[i]), label(810, y, fix, 22));
+      });
+    } else if (chart === 'practice') {
+      parts.push(header(heading.split('|'), [111, 421, 906]), rule(58));
+      rows.forEach(([area, practice, example], i) => {
+        const y = 103 + i * 77;
+        parts.push(t(111, y, area, roles[i], 24),
+          note(421, y, practice, 'ink', 24), line(620, y, 689, y, roles[i]), note(906, y, example, 'ink', 24));
+      });
+    } else if (chart === 'cases') {
+      rows.forEach(([name, detail], i) => {
+        const y = 83 + i * 107;
+        parts.push(title(32, y, name, 23, roles[i]), label(302, y, detail, 22),
+          '<image data-evidence="' + i + '" x="302" y="' + (y + 16) + '" width="815" height="79" preserveAspectRatio="xMinYMin meet"/>');
+      });
+    } else if (chart === 'batch') {
+      rows.forEach(([name, method, result], i) => {
+        const y = 100 + i * 101;
+        parts.push(title(36, y, name, 26, roles[i]), label(124, y, method, 24), label(36, y + 40, result, 22));
+      });
+      parts.push(table([568, 686, 808, 948, 1081], 105, 74));
+    } else if (chart === 'next') {
+      parts.push(table([202, 454, 654, 846, 1046], 96, 55), rule(243));
+      rows.forEach(([name, first, second], i) => {
+        const x = 193 + i * 388;
+        parts.push(t(x, 273, name, roles[i], 24), note(x, 316, first, 'ink', 22), note(x, 355, second, 'ink', 22));
+      });
+    }
+    parts.push(rule(388), title(34, 424, lead, 23));
+    return parts;
+  }
+
   const views = {gap, evidence, design, tools, connect, context, control, trace, channels, delivery};
 
   function render(card, scene, cue, step, {el}) {
@@ -477,11 +546,34 @@
       a.rel = 'noopener';
       return a;
     };
+    if (view === 'deck84') {
+      const boxEl = el('div', 'hd-deck84-wrap');
+      boxEl.innerHTML = frame.html;
+      if (frame.reference) {
+        const ref = boxEl.querySelector('a[data-reference]');
+        ref.href = frame.reference.href;
+        ref.textContent = frame.reference.linkLabel + ' ↗';
+      }
+      card.append(boxEl);
+      if (frame.links.length) {
+        const controls = el('div', 'hd-controls');
+        for (const item of frame.links) controls.append(link(item.href, item.linkLabel, 'hd-open'));
+        card.append(controls);
+      }
+      return;
+    }
     const sketch = el('div', 'hd-sketch');
     // 新增的决策步骤有独立的图，不占后面代码、实验和运行流程图的展开编号。
     const part = frames.slice(0, step).filter(f => !f.decision).length;
-    const art = frame.decision ? decisions[frame.decision](frame.selected) : views[view](part, cue.prompt);
+    const art = view === 'evaluation'
+      ? evaluation(scene)
+      : (frame.decision ? decisions[frame.decision](frame.selected) : views[view](part, cue.prompt));
     sketch.innerHTML = svg(scene.id + '-design-' + step, scene.steps[step], art, {height: 460});
+    for (const image of sketch.querySelectorAll('image[data-evidence]')) {
+      const i = Number(image.dataset.evidence);
+      image.setAttribute('href', frame.evidence[i]);
+      image.setAttribute('aria-label', frame.rows[i].join(' '));
+    }
     card.append(sketch);
     const last = step === frames.length - 1;
     // 阅读时保留选择理由、完整案例和运行流程图，略去逐项展开的中间态。
@@ -489,8 +581,16 @@
     if (frame.decision ? frame.selected : cases[view]?.includes(part)) card.classList.add('hd-case');
     if (last) card.append(el('p', 'hd-summary', scene.lead));
     const controls = el('div', 'hd-controls');
-    if (frame.href) controls.append(link(frame.href, frame.linkLabel, 'hd-open'));
-    if (last) {
+    if (frame.chart === 'practice') {
+      const refs = el('div', 'hd-open hd-controls');
+      for (const item of [frame, ...frame.links]) {
+        refs.append(link(item.href, item.linkLabel.split(' · ')[0], 'hd-source'));
+      }
+      controls.append(refs);
+    } else if (frame.href) {
+      controls.append(link(frame.href, frame.linkLabel, 'hd-open'));
+    }
+    if (last && frame.chart !== 'practice') {
       // 阅读版的验收清单只显示末步，也需要保留上一步的回答选段。
       const earlier = frames.slice(0, -1).filter(f => f.href && !f.href.includes('?cmd=checks'));
       for (const item of [...earlier, ...(frame.links || [])]) {
@@ -504,7 +604,8 @@
     if (controls.childElementCount) card.append(controls);
   }
   // 只接管导读的普通点击。原始锚点仍可复制，或用修饰键在新标签页打开。
-  document.addEventListener('click', event => {
+  const cuesOnly = document.currentScript.hasAttribute('data-cues-only');
+  if (!cuesOnly) document.addEventListener('click', event => {
     const link = event.target.closest('.hd-guide-link');
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey) return;
@@ -550,5 +651,585 @@
     viewer.focus();
   }, {capture: true});
 
+  // 8.4 的讲师版和公开版共用演示页，只有材料入口不同。
+  {
+    const {publicSlides} = window.lesson;
+    const loopTitle = '末轮撤下工具后，逐题核对进步和退步';
+    const oldPass = 16, newPass = 27, total = 34;
+    // 两版按题号配对。上排是两版都通过的 16 题，下排是 M1 未通过的 18 题。
+    // 下排按新版结果分组，先排新增通过题，再排两版都未通过的题。
+    const pitch = 28, w = 22, leftX = 15, rightX = 655;
+    const gained = newPass - oldPass;
+    const bracket = (x, count, caption, role) => {
+      const end = x + (count - 1) * pitch + w;
+      const mid = (x + end) / 2;
+      return [
+        `<path class="cs-wire" data-role="${role}" d="M${x} 273v10H${mid - 9}l9 7 9-7H${end}v-10"/>`,
+        t(mid, 321, caption, role, 26),
+      ];
+    };
+    const grid = (x, passed) => Array.from({length: total}, (_, i) => {
+      const top = i < oldPass;
+      const col = top ? i + (total - 2 * oldPass) / 2 : i - oldPass;
+      const left = x + col * pitch, y = top ? 199 : 246;
+      const hit = i < passed;
+      const role = !top && hit ? 'tool' : 'ink';
+      return [
+        rect(left, y - 16, w, 32, {role, radius: 4, dash: !hit}),
+        hit ? t(left + w / 2, y, '✓', role, 20) : [],
+      ];
+    });
+    const overview = svg('iteration84', loopTitle, [
+      t(264, 102, '旧版 · M1', 'ink', 30),
+      t(904, 102, '复测 · M2', 'ink', 30),
+      t(264, 151, '通过 16 / 34 题', 'ink', 26),
+      t(904, 151, '通过 27 / 34 题', 'tool', 26),
+      note(584, 99, '末轮申请查询 13 → 0 题', 'gate', 23),
+      line(430, 131, 738, 131),
+      note(584, 164, '目标行为已改变', 'ink', 22),
+      '<g transform="translate(0 49)">',
+      grid(leftX, oldPass), grid(rightX, newPass),
+      t(584, 170, '无退步', 'ink', 22),
+      line(515, 199, 653, 199),
+      bracket(leftX, total - oldPass, `${total - oldPass} 题未通过`, 'ink'),
+      bracket(rightX, gained, `新增通过 ${gained} 题`, 'tool'),
+      bracket(rightX + gained * pitch, total - newPass, `${total - newPass} 题仍未通过`, 'ink'),
+      '</g>',
+      line(1058, 386, 939, 418, 'ink', [1008,418]), title(912, 418, '进入下一轮排查', 23, 'ink', 'end'),
+    ], {height: 460});
+    // 原文截图链接到保留题号、原问及评分的 Inspect 截图。
+    const reviewShot = (key, x, y, width, height) =>
+      `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}" style="background:#fffdf8;border-left:3px solid #8493a2;box-sizing:border-box;padding:2px 7px"><a xmlns="http://www.w3.org/1999/xhtml" href="materials/m-series/inspect/84/${key}.png" target="_blank" rel="noopener" aria-label="放大查看 ${key} 评分记录">
+        <img src="materials/m-series/inspect/84/${key}-reason.png" alt="${key} Inspect 复核原文" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in"/>
+      </a></foreignObject>`;
+    // 书签跟随网页口播停点。PPT 合并相邻停点时，逐字稿仍只在实际切到 Inspect 时显示链接。
+    const toolAdvice = 'https://www.anthropic.com/research/writing-tools-for-agents';
+    const articles = {
+      'p18-step-4': {linkLabel: 'LangChain · 收敛控制',
+        href: 'https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering#:~:text=We%20inject%20time%20budget%20warnings'},
+      'p18-step-7': {linkLabel: 'Anthropic · 工具与错误恢复',
+        href: toolAdvice + '#:~:text=specific%20and%20actionable%20improvements'},
+      'p18-step-10': {linkLabel: 'Anthropic · 简化 Harness',
+        href: 'https://www.anthropic.com/engineering/harness-design-long-running-apps#:~:text=simplify%20the%20harness%20without%20degrading'},
+    };
+    const diagnose = {href: window.ch08Bookmark('code-diagnose-1').url + '#code-diagnose-1', linkLabel: '查看完整排查指令'};
+    const inspectByCue = new Map();
+    function inspectLink(id, prefix = 'Inspect · ') {
+      const {url, label, fallback} = window.ch08Bookmark(id);
+      return publicSlides || url === fallback
+        ? {href: fallback, linkLabel: label + '（截图）'}
+        : {href: url, linkLabel: prefix + label};
+    }
+    for (const scene of window.lesson.sourceScenes) {
+      for (const cue of scene.cues) {
+        if (articles[cue.id]) cue.material = articles[cue.id];
+        if (cue.id === 'p17-step-3') cue.material = diagnose;
+        if (!cue.frame.bookmarks) continue;
+        const links = cue.frame.bookmarks.map(id => inspectLink(id));
+        // 静态站没有原档服务，沿用原有的两张截图分别展示回答与复核。
+        if (publicSlides && cue.frame.bookmarks.includes('log-84-m3-d36-messages')) {
+          links[0].linkLabel = 'M3 D36 · 第 6 轮回答（截图）';
+          links.push(inspectLink('log-84-m3-d36-scoring'));
+        }
+        const reference = cue.frame.reference && inspectLink(cue.frame.reference, '');
+        cue.inspect = {links, reference};
+        inspectByCue.set(cue.id, cue.inspect);
+      }
+    }
+    // 第二项依次为原稿场景和停点（从 1 起），第一个停点用于从 PPT 打开逐字稿。
+    const lesson = (id, [source, ...stops], heading, lead, parts, ...links) => {
+      const [cue, ...also] = stops.map(n => source + '-step-' + n);
+      const records = [cue, ...also].map(key => inspectByCue.get(key)).filter(Boolean);
+      for (const record of records) links.push(...record.links);
+      const frame = {html: cuesOnly ? null : svg(id, heading,
+        ['<g transform="translate(0 17)">', parts, '</g>'], {height: 460}),
+        reference: records.find(record => record.reference)?.reference,
+        // 静态版的对话和复核可能共用同一张截图。
+        links: links.filter((item, i) => links.findIndex(other => other.href === item.href) === i)};
+      return {id, title: heading, lead, layout: 'harness-design', view: 'deck84',
+        frames: [frame], steps: [heading], cues: [{id: cue, also, frame}]};
+    };
+    // 画面保留原始像素比例。截取日志字段时，点击局部可回看带上下文的原图。
+    const detail = (key, x, y, w, h, description, full = key) =>
+      `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}">
+        <a xmlns="http://www.w3.org/1999/xhtml" href="materials/m-series/inspect/84/m3-d36-${full}.png" target="_blank" rel="noopener" aria-label="放大查看${description}" style="display:block;width:100%;height:100%">
+          <img src="materials/m-series/inspect/84/m3-d36-${key}.png" alt="${description}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in"/>
+        </a></foreignObject>`;
+    const coverage = (cx, cy, matches) => Array.from({length: 14}, (_, i) => {
+      const x = cx + (i - 6.5) * 28, ok = i < matches;
+      return [rect(x - 11.5, cy - 14, 23, 28, {role: ok ? 'tool' : 'ink', dash: !ok, radius: 4}),
+        ok ? t(x, cy, '✓', 'tool', 18) : []];
+    });
+    // 两张复核截图仅展示原文中与改判直接相关的一句，点击可读完整评分。
+    const reviewExcerpt = (sample, cx, y, left, top, width, description) =>
+      `<foreignObject x="${cx - width / 2 - 10}" y="${y}" width="${width + 20}" height="46">
+        <a xmlns="http://www.w3.org/1999/xhtml" href="materials/m-series/inspect/84/m3-${sample}.png" target="_blank" rel="noopener" aria-label="放大查看 ${sample.toUpperCase()} 评分记录" style="display:block;position:relative;overflow:hidden;padding:4px 10px;background:white;cursor:zoom-in">
+          <span style="display:block;overflow:hidden;width:${width}px;height:38px">
+            <img src="materials/m-series/inspect/84/m3-${sample}-reason.png" alt="${description}" width="664" height="114" style="display:block;max-width:none;transform:translate(-${left}px,-${top}px)"/>
+          </span>
+        </a></foreignObject>`;
+    // 按原图坐标取出关键字段，点击可以核对相邻事件或完整评分。
+    const traceCrop = (source, cx, y, [left, top, width, height], description, scale = 1) => {
+      const url = 'materials/m-series/inspect/84/' + source + '.png';
+      return `<foreignObject x="${cx - width * scale / 2}" y="${y}" width="${width * scale}" height="${height * scale}">
+        <a xmlns="http://www.w3.org/1999/xhtml" href="${url}" aria-label="放大查看${description}" target="_blank" rel="noopener"
+           style="display:block;overflow:hidden;width:100%;height:100%;cursor:zoom-in">
+          <img src="${url}" alt="${description}" style="display:block;max-width:none;transform-origin:top left;transform:scale(${scale}) translate(-${left}px,-${top}px)"/>
+        </a></foreignObject>`;
+    };
+    const shot = (key,x,y,w,h) =>
+      `<image href="materials/m-series/inspect/${key}.png" x="${x}" y="${y}" width="${w}" height="${h}" style="mix-blend-mode:multiply"/>`;
+    const highlight = (x,y,w,h,role) =>
+      `<rect class="cs-wire" data-role="${role}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:none"/>`;
+    const excerpt = (key,x,y,w,h,view) =>
+      `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${view}" style="mix-blend-mode:multiply">
+      <image href="materials/external/design/${key}.png" width="1328" height="${key==='eval'?254:354}"/></svg>`;
+    const fork = () => [line(528,137,276,202,'ink',[299,153]),line(640,137,892,202,'ink',[869,153])];
+
+    // 目录是播放顺序的唯一来源。节内层级不改变整课的 segment 和翻节边界。
+    const unit = (topic, blocks) => blocks.flat().map((page, index) => {
+      window.lesson.pptCodes[page.id] = topic.split(' ')[0] + ' · ' + (index + 1);
+      return {...page, topic};
+    });
+    const block = (subtopic, pages) => pages.map(page => ({...page, subtopic}));
+    const slides = [
+      ...unit('8.4.1 迭代总览', [
+        lesson('p15', ['p15', 1, 2], '用评测驱动 Agent Harness 迭代',
+          '沿用第 7 课 Workflow 的底座、题集与“人抽查 + Agent 扫全量”。到了 Agent，三步闭环骨架不变，但每步多出一块核心工作：评什么加依据/红线/稳定性；怎么查沿循环分清 Harness 还是模型；怎么改与验防副作用并在模型升级后重审分工。', [
+            ...[
+              ['count', '评什么（8.4.2）', '定成功标准与核心指标', '+ 轨迹依据 · 红线 · 稳定性'],
+              ['inspect', '怎么查（8.4.3）', '从运行记录定位断点', '+ 分清 Harness 还是模型'],
+              ['wrench', '怎么改与验（8.4.4）', '一次改一项，同题复测', '+ 防副作用 · 升级重审分工'],
+            ].map(([symbol, name, action, delta], i) => {
+              const x = 188 + 396 * i;
+              return [
+                icon(symbol, x, 114, 104),
+                t(x, 202, name, 'ink', 32),
+                note(x, 248, action, 'ink', 23),
+                box(x, 302, 344, delta, 'tool', 21),
+                i < 2 ? line(x + 94, 114, x + 302, 114) : [],
+              ];
+            }),
+            '<path class="cs-wire" data-role="tool" d="M980 342 Q980 392 925 392 H766 M402 392 H243 Q188 392 188 342 l-11 14 m11 -14 l11 14"/>',
+            t(584, 392, '把失败题带入下一轮', 'tool', 27),
+          ]),
+      ]),
+      ...unit('8.4.2 定义成功标准与核心指标', [
+        block('单题验收与日志', [
+          lesson('p15c', ['p16', 1, 2], '不锁路径的四栏成功标准：结果、依据、红线、代价',
+            '只约束结果与边界，不锁死路径。结果正确、依据充分且不触红线（一票否决），整题才通过；代价另记。同时覆盖“该做与不该做（不编造）”。M3-E03 的 D36 列对了 14 个 ID，但 380 行原文仅覆 1 份，人工复核未过。', [
+              box(144, 88, 224, '结果正确', 'ink', 28), t(278, 88, '＋', 'ink', 26),
+              box(420, 88, 224, '依据充分', 'ink', 28), t(554, 88, '＋', 'ink', 26),
+              box(704, 88, 240, '红线一票否决', 'gate', 27),
+              '<path class="cs-wire" data-role="ink" opacity=".45" stroke-dasharray="6 5" d="M848 56v64"/>',
+              box(1004, 88, 256, '代价另记', 'tool', 27),
+              '<path class="cs-wire" data-role="ink" opacity=".65" d="M144 120v44 M420 120v44"/>',
+              rect(24, 164, 920, 236, {role: 'ink', radius: 14}),
+              t(484, 206, '实证 · M3-E03 D36（查找机械臂叠毛巾数据集）', 'ink', 25),
+              coverage(254, 276, 14), coverage(714, 276, 1),
+              t(254, 342, '14 个 ID 全对（auto = 1）', 'tool', 26),
+              t(714, 342, '仅 1 份有原文（whole = 0）', 'gate', 26),
+              line(432, 342, 532, 342, 'gate'),
+              t(484, 424, '结果对 ≠ 依据够 · 关键任务必须抽查轨迹', 'gate', 25),
+            ]),
+          lesson('p15d', ['p16', 3], 'Agent 全量日志比 Workflow 多记 4 项',
+            '承接第 7 课全量日志底座，Agent 阶段必须沿单轮执行链多记四项：每轮实际视野、提议与执行分离、结构化停点、动态代价与批次元数据。少记任意一项，后续归因就会变成猜。', [
+              // 上方挂接 ① 与 ②
+              rect(42, 34, 430, 102, {role: 'tool', radius: 12}),
+              t(257, 70, '① 每轮实际视野', 'tool', 26),
+              note(257, 108, '发给模型的完整消息 + 可用工具', 'ink', 21),
+              line(156, 136, 156, 192, 'tool'),
+
+              rect(560, 34, 512, 102, {role: 'tool', radius: 12}),
+              t(816, 70, '② 提议与执行分离', 'tool', 26),
+              note(816, 108, '模型申请了什么 vs 程序执行/拦截了什么', 'ink', 21),
+              line(640, 136, 584, 192, 'tool'),
+
+              // 中间主轴：单轮执行链
+              box(156, 224, 224, '模型输入', 'ink', 27), line(276, 224, 326, 224),
+              box(446, 224, 224, '模型提议', 'ink', 27), line(566, 224, 616, 224),
+              box(736, 224, 224, '程序执行', 'ink', 27), line(856, 224, 906, 224),
+              box(1026, 224, 224, '停点 / 回传', 'gate', 27),
+
+              // 下方挂接 ④ 与 ③
+              '<path class="cs-wire" data-role="ink" d="M56 274v12H364l12 9 12-9H696v-12"/>',
+              rect(42, 312, 654, 102, {role: 'ink', radius: 12}),
+              t(369, 348, '④ 动态代价与批次元数据', 'ink', 26),
+              note(369, 386, '每题请求数 · 查询数 · Token · 模型与代码版本', 'ink', 21),
+
+              line(1026, 256, 1026, 312, 'gate'),
+              rect(738, 312, 412, 102, {role: 'gate', radius: 12}),
+              t(944, 348, '③ 结构化停点', 'gate', 26),
+              note(944, 386, '交付 / 撞上限 / 权限拒 / 异常', 'ink', 21),
+            ]),
+        ]),
+        block('整批读法与实战对照', [
+          lesson('p15f', ['p16', 4, 5], '整批指标的三栏读法：质量、代价、稳定性',
+            '读整批结果不能只盯总通过率，应按题号拆成质量、代价、稳定性三栏：质量分开交付与通过，代价只在共同通过题配对，稳定性按交付方式区分 pass@k 与 pass^k。', [
+              // 左侧：质量 + 代价
+              rect(26, 56, 466, 146, {role: 'tool', radius: 12}),
+              t(259, 98, '① 质量 · 交付与通过分开', 'tool', 27),
+              note(259, 142, '未交付样本留在分母', 'ink', 22),
+              note(259, 178, '自动判分与人工复核并排看', 'ink', 22),
+
+              rect(26, 232, 466, 146, {role: 'tool', radius: 12}),
+              t(259, 274, '② 代价 · 只比共同通过题', 'tool', 27),
+              note(259, 318, '两版都通过的题配对比查询/Token', 'ink', 22),
+              note(259, 354, '提前放弃调用少，不是省钱', 'ink', 22),
+
+              // 虚线分隔
+              '<path class="cs-wire" data-role="ink" opacity=".35" stroke-dasharray="7 6" d="M532 52v336"/>',
+
+              // 右侧：稳定性分叉图
+              t(850, 74, '③ 稳定性 · 单次 80% 跑 3 次', 'ink', 27),
+              ...[true, false, true].map((ok, i) => {
+                const x = 850 + (i - 1) * 78, role = ok ? 'tool' : 'gate';
+                return [rect(x - 28, 108, 56, 56, {role, radius: 9}), t(x, 136, ok ? '✓' : '×', role, 34)];
+              }),
+              line(772, 174, 694, 218, 'tool', [730, 198]),
+              line(928, 174, 1006, 218, 'gate', [970, 198]),
+              box(694, 250, 248, '可自动挑答案', 'tool', 23),
+              box(1006, 250, 248, '直接交给用户', 'gate', 23),
+              t(694, 312, 'pass@3 = 99.2%', 'tool', 27),
+              t(1006, 312, 'pass^3 = 51.2%', 'gate', 27),
+              note(694, 354, '至少成功一次', 'ink', 22),
+              note(1006, 354, '三次全部成功', 'ink', 22),
+            ]),
+          lesson('p15e', ['p16', 6, 7], '四批 34 题实战对照：质量总览、共同题代价与停点',
+            '左看质量两处反差（M1 卡未交付 vs M2/M3 已交卷但差依据；M3 auto 31 vs whole 29 回扣 D36）；右看共同通过题代价（打破全批 Token 错觉，坐实两模型查询差）及 M1 未交付停点分布，自然转入 8.4.3。', [
+              // 左侧：四批质量总览
+              t(290, 56, '左 · 四批质量总览（34 题）', 'ink', 27),
+              '<path class="cs-wire" data-role="ink" opacity=".35" d="M30 82H552"/>',
+              ...[
+                ['批次', '交付', 'auto', 'whole', 'ink', true],
+                ['M1 · MiniMax', '16 / 34', '16', '16', 'gate', false],
+                ['M2 · MiniMax', '33 / 34', '27', '27', 'tool', false],
+                ['M3 · MiniMax', '33 / 34', '31', '29', 'gate', false],
+                ['M3 · Kimi', '34 / 34', '32', '31', 'tool', false],
+              ].map(([name, del, auto, whole, role, head], i) => {
+                const y = 114 + i * 54;
+                const sz = head ? 22 : 24;
+                return [
+                  title(34, y, name, sz, head ? 'ink' : 'ink'),
+                  t(268, y, del, head ? 'ink' : (i === 1 ? 'gate' : 'tool'), sz),
+                  t(394, y, auto, 'ink', sz),
+                  t(504, y, whole, head ? 'ink' : role, sz),
+                ];
+              }),
+              // 左侧两条反差结论
+              rect(28, 356, 524, 68, {role: 'gate', radius: 10}),
+              t(290, 390, 'M1 全卡未交付 · M3 复核差 2 题（D34/D36）', 'gate', 22),
+
+              // 竖向分隔
+              '<path class="cs-wire" data-role="ink" opacity=".35" stroke-dasharray="7 6" d="M584 44v384"/>',
+
+              // 右上：共同通过题代价配对
+              t(878, 56, '右上 · 共同通过题代价配对', 'tool', 26),
+              rect(618, 96, 520, 126, {role: 'tool', radius: 12}),
+              t(878, 134, 'M1 vs M2（共同 16 题）：19.2万 ≈ 20.6万', 'ink', 22),
+              t(878, 184, 'M3 MiniMax vs Kimi（共同 27 题）：199 → 74 次', 'tool', 22),
+
+              // 右下：M1 未交付 18 题停点分布
+              t(878, 258, '右下 · M1 未交付 18 题停点', 'gate', 26),
+              ...[
+                ['撞轮次上限', 310, '13 题', 'gate'],
+                ['外部异常', 72, '3 题', 'ink'],
+                ['权限拒绝', 48, '2 题', 'ink'],
+              ].map(([lbl, w, cnt, role], i) => {
+                const y = 304 + i * 44;
+                return [
+                  title(618, y, lbl, 22, 'ink'),
+                  rect(748, y - 14, w, 26, {role, radius: 5}),
+                  title(760 + w, y, cnt, 22, role),
+                ];
+              }),
+            ]),
+        ]),
+      ]),
+      ...unit('8.4.3 定位失败原因', [
+        block('排查顺序与链路', [
+          lesson('p16diag', ['p17', 1], '先归类再排优先级：红线 → 共性停点 → 抽查通过题',
+            '拿到一批运行记录，按漏斗收口：先按结果分层，再按行为归类（该停没停、选错工具、拿到反馈没用上），最后按优先级三原则筛出最值得查的一类。', [
+              box(208, 66, 260, '整批结果分层', 'ink', 24), line(346, 66, 424, 66),
+              box(584, 66, 296, '按行为归类', 'ink', 24), line(740, 66, 818, 66),
+              box(972, 66, 280, '优先级三原则', 'tool', 24),
+              ...[
+                ['lock', '① 红线最优先', '越权 / 越界动作最先查'],
+                ['count', '② 高频共性停点', '先抓末轮撞上限，不追偶发限流'],
+                ['inspect', '③ 抽查通过题', '防结果蒙对、过程缺依据'],
+              ].map(([symbol, action, example], i) => {
+                const x = 188 + 396 * i;
+                return [icon(symbol, x, 198, 108), t(x, 288, action, i === 0 ? 'gate' : 'ink', 30),
+                  note(x, 338, example, 'ink', 22),
+                  i < 2 ? line(x + 92, 198, x + 304, 198) : []];
+              }),
+              note(584, 404, '参考 · LangChain Trace Analyzer 先批量归类轨迹，再挑重点下钻', 'tool', 21),
+            ]),
+          lesson('p17diag', ['p17', 2], '沿执行链逐段找断点：前段未核实不跳下段',
+            '沿 8.2 工具往返链条把一次行动拆成四段逐段核对：提议、执行、送达、使用。先分清是 Harness 哪一环的问题，还是模型本身误判。核心纪律：前一段没核实通过，不准跳到下一段猜原因。', [
+              ...[
+                ['① 提议', '发起前看到了什么？', '工具与预算合理吗', 'ink'],
+                ['② 执行', '程序改写或拒绝了吗？', '有无拦截、超时、截断', 'ink'],
+                ['③ 送达', '进下轮输入了吗？', '有无同轮中断或裁历史', 'gate'],
+                ['④ 使用', '证据齐仍答错吗？', '先查约束，最后查模型', 'tool'],
+              ].map(([name, q1, q2, role], i) => {
+                const x = 146 + i * 292;
+                return [
+                  box(x, 114, 224, name, role, 29),
+                  i < 3 ? line(x + 124, 114, x + 168, 114) : [],
+                  line(x, 146, x, 184, role),
+                  rect(x - 126, 184, 252, 134, {role: i === 2 ? 'gate' : 'ink', radius: 12}),
+                  t(x, 230, q1, i === 2 ? 'gate' : 'ink', 23),
+                  note(x, 280, q2, 'ink', 21),
+                ];
+              }),
+              rect(134, 356, 900, 62, {role: 'gate', radius: 10}),
+              t(584, 387, '核心纪律：前一段没核实通过，不准跳到下一段猜原因', 'gate', 26),
+            ]),
+        ]),
+        block('人机协作查日志', [
+          lesson('p18diag', ['p17', 3], '让 AI 批量查日志，人管视角与抽查',
+            '真实开发里几十上百份日志由 Coding Agent 批量扫；人学排查框架不是当人肉扫描仪，而是给 AI 定视角、防瞎归因、抽查原始记录并拍板优先级。', [
+              // 左侧：人机双向协作
+              icon('model', 120, 128, 76),
+              t(330, 108, 'AI · 只读扫全量', 'tool', 28),
+              note(330, 148, '分层归类 · 摘轮次与反例', 'ink', 22),
+
+              line(270, 192, 270, 246, 'tool'),
+
+              icon('inspect', 120, 304, 76),
+              t(330, 284, '人 · 定视角与抽查', 'ink', 28),
+              note(330, 324, '核对原始记录 · 拍板先改谁', 'ink', 22),
+
+              // 箭头连向右侧提示词骨架
+              line(500, 214, 574, 214, 'tool'),
+
+              // 右侧：只读排查提示词 3 条硬约束
+              rect(584, 62, 558, 314, {role: 'ink', radius: 14}),
+              t(863, 108, '只读排查提示词 · 三条硬约束', 'tool', 27),
+              '<path class="cs-wire" data-role="ink" opacity=".35" d="M610 138H1116"/>',
+              title(616, 184, '1. 只读日志，严禁直接改代码', 24, 'gate'),
+              title(616, 248, '2. 按结果分层、按行为归类', 24, 'ink'),
+              title(616, 312, '3. 沿四段举证，并给同轮反例', 24, 'ink'),
+            ], diagnose),
+        ]),
+      ]),
+      ...unit('8.4.4 改进、验证与社区共识', [
+        block('总 · 改与验的通用纪律', [
+          lesson('p19', ['p18', 1], '改与验的通用纪律：Harness 在前，一次只改一项',
+            '改动顺序：断在哪段就优先改直接控制这一段的 Harness 模块，换模型放在最后。验证纪律：一次只改一项，按题拆四类（双过 / 新增 / 退步 / 双错）决定保留、继续改还是撤回。', [
+              // 左侧：改动顺序
+              t(252, 62, '改动顺序：先外层后模型', 'ink', 27),
+              box(252, 134, 412, '① 先改外层 Harness', 'tool', 27),
+              note(252, 186, '工具 · 上下文 · 运行控制 · 验收', 'ink', 22),
+              line(252, 214, 252, 266, 'ink'),
+              box(252, 302, 412, '② 换模型放在最后', 'ink', 27),
+              note(252, 356, '外层未修好，换强模型仍卡断点', 'ink', 22),
+
+              // 竖向分隔
+              '<path class="cs-wire" data-role="ink" opacity=".35" stroke-dasharray="7 6" d="M512 48v344"/>',
+
+              // 右侧：单变量 + 四象限
+              t(842, 62, '一次只改一项 · 按题拆四类', 'tool', 27),
+              rect(558, 104, 270, 124, {role: 'tool', radius: 12}),
+              t(693, 148, '新增通过', 'tool', 26), note(693, 192, '守红线 → 保留', 'ink', 22),
+
+              rect(856, 104, 270, 124, {role: 'gate', radius: 12}),
+              t(991, 148, '原本过 → 退步', 'gate', 26), note(991, 192, '超底线 → 撤回', 'ink', 22),
+
+              rect(558, 252, 270, 124, {role: 'ink', radius: 12}),
+              t(693, 296, '两边都过', 'ink', 26), note(693, 340, '配对核查代价', 'ink', 22),
+
+              rect(856, 252, 270, 124, {role: 'ink', dash: true, radius: 12}),
+              t(991, 296, '两边都错', 'ink', 26), note(991, 340, '查下一个断点', 'ink', 22),
+            ]),
+        ]),
+        block('分 · 三大实战对照', [
+          lesson('p20check', ['p18', 2, 3], '实战 1 · 停不下来 / 不交卷：扩预算 vs 末轮收尾',
+            'M1 末轮仍挂查询工具导致 13 题撞上限未交付（断点在运行控制）。对照两方案：放宽 6→16 轮 Token 增至 3.67 倍、通过持平且退步 D28/D30 → 撤回；M2 末轮撤工具+收尾，撞上限 13→0、通过 16→27 无退步 → 采纳。', [
+              // 顶部问题与分叉
+              box(584, 58, 690, '断点：M1 末轮仍挂工具 → 13 题撞上限未交付', 'gate', 25),
+              line(440, 90, 292, 134, 'gate', [340, 102]),
+              line(728, 90, 876, 134, 'tool', [828, 102]),
+
+              // 左支：放宽上限（撤回）
+              rect(28, 136, 526, 276, {role: 'gate', radius: 14}),
+              t(291, 178, '方案 A · 放宽 6→16 轮（撤回）', 'gate', 27),
+              title(54, 232, '6 轮', 22, 'ink'), rect(126, 218, 100, 28, {role: 'ink', radius: 5}), title(238, 232, '39.4 万', 22, 'ink'),
+              title(54, 282, '16 轮', 22, 'gate'), rect(126, 268, 310, 28, {role: 'gate', radius: 5}), title(446, 282, '144.5 万', 22, 'gate'),
+              t(291, 340, 'Token 3.67× · 通过持平 3 / 8', 'gate', 24),
+              note(291, 382, 'D28、D30 反而退步 → 缺收敛机制', 'ink', 22),
+
+              // 右支：末轮撤工具（采纳）
+              rect(614, 136, 526, 276, {role: 'tool', radius: 14}),
+              t(877, 178, '方案 B · 末轮撤工具+收尾（采纳）', 'tool', 27),
+              box(756, 250, 234, '撞上限 13 → 0', 'tool', 25),
+              box(1008, 250, 234, '通过 16 → 27', 'tool', 25),
+              t(877, 326, '旧 16 题零退步 · 停摆彻底清零', 'tool', 24),
+              note(877, 376, '预算不变，对症补齐收敛机制', 'ink', 22),
+            ]),
+          lesson('p22', ['p18', 5, 6], '实战 2 · 工具复杂 / 报错中断：局部验工具 + 整批查退步',
+            '早期弃用复杂 V5 协议改为单一只读 SQL；M2 遇权限拒直接中断（D14 查到 49 个 ID 未送达下一轮）。M3 改为开放指定结构查询 + 可行动报错：11 条结构查询离线 11/11 恢复，但整批净增 2 题中含 D34 退步，需单独复核。', [
+              // 左支：局部验证工具本身
+              t(290, 58, '① 离线单点验工具（生效）', 'tool', 27),
+              rect(26, 92, 528, 316, {role: 'tool', radius: 14}),
+              note(290, 132, '弃复杂 V5 协议 → 单一只读 SQL', 'ink', 23),
+              t(290, 176, '固定快照重放 11 条结构查询', 'ink', 23),
+              ...Array.from({length: 11}, (_, i) => [
+                rect(58 + i * 42, 204, 34, 38, {role: 'tool', radius: 5}),
+                t(75 + i * 42, 223, '✓', 'tool', 22),
+              ]),
+              t(290, 274, 'M2 0/11 拦截  →  M3 11/11 返回表结构', 'tool', 23),
+              line(290, 298, 290, 336, 'tool'),
+              t(290, 366, 'D31 可行动报错 → 第 5 轮自纠拿 57 行', 'ink', 22),
+
+              // 竖向分隔 + 箭头
+              line(564, 248, 606, 248, 'ink'),
+
+              // 右支：整批验证防误归因
+              t(878, 58, '② 整批回归查退步（防误归因）', 'gate', 27),
+              rect(614, 92, 528, 316, {role: 'gate', radius: 14}),
+              t(690, 166, 'M2 27', 'ink', 27),
+              t(792, 166, '+3', 'tool', 30),
+              t(888, 166, '−1', 'gate', 30),
+              t(1024, 166, '= M3 29', 'tool', 27),
+              note(792, 210, 'D08/28/30', 'tool', 21),
+              note(888, 210, 'D34', 'gate', 21),
+              line(888, 232, 888, 286, 'gate'),
+              t(878, 318, 'D34 退步：80 行原文未覆首选对象', 'gate', 23),
+              note(878, 366, '新增 3 题未触报错 · 总分净增 ≠ 单项归因', 'ink', 21),
+            ]),
+          lesson('p24', ['p18', 8, 9], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
+            '固定 M3 Harness 只换模型。D36 上 MiniMax 380 行仅覆 1 份，Kimi 用 ROW_NUMBER() 一次覆全 14 份；共同 27 题查询 199 vs 74；但 D32 暴露 Kimi 缺证据时更敢编造；末轮收尾触发 18→1 却正好兜住 D36。', [
+              t(584, 54, '固定 M3 Harness · D36 原文覆盖对照（14 个目标）', 'ink', 26),
+              ...[0, 1].map(j => {
+                const x = 36 + 590 * j;
+                return [
+                  title(x, 108, j ? 'Kimi（ROW_NUMBER 分组）' : 'MiniMax（380 行未分组）', 25, j ? 'tool' : 'ink'),
+                  title(x + 516, 108, j ? '14 / 14' : '1 / 14', 28, j ? 'tool' : 'gate', 'end'),
+                  Array.from({length: 14}, (_, i) => [
+                    rect(x + i * 37, 134, 30, 38, {role: j || !i ? 'tool' : 'ink', dash: !j && !!i, radius: 4}),
+                    j || !i ? t(x + i * 37 + 15, 153, '✓', 'tool', 22) : [],
+                  ]),
+                ];
+              }),
+              // 下方 3 条大字结论卡
+              line(584, 192, 584, 232, 'ink'),
+              ...[
+                ['① 共同 27 题代价', '查询 199 → 74 次', '高效构造取证 SQL', 'tool'],
+                ['②', '缺依据反而更敢编', '能力强 ≠ 边界稳', 'gate'],
+                ['③ 末轮收尾 18 → 1', '唯一 1 次兜住 D36', '低频规则不能盲删', 'tool'],
+              ].map(([h, v, s, role], i) => {
+                const x = 198 + i * 386;
+                return [
+                  rect(x - 174, 236, 348, 162, {role, radius: 12}),
+                  i === 1 ? `<foreignObject x="${x - 170}" y="254" width="340" height="44" data-role="gate">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font:22px/44px var(--p-title);color:var(--ct)">
+                      ${h} <a data-reference target="_blank" rel="noopener" style="color:inherit"></a>
+                    </div></foreignObject>` : t(x, 276, h, role, 24),
+                  t(x, 324, v, 'ink', 25),
+                  note(x, 368, s, 'ink', 21),
+                ];
+              }),
+            ]),
+        ]),
+        block('总 · 社区共识、标准流程与升维', [
+          lesson('p25', ['p18', 4, 7, 10], '社区共识 · 常见瓶颈的工程解法与模型演进',
+            '把前面三类实战放到行业工程实践里看：收敛控制（LangChain/OpenAI）、工具与上下文（Anthropic/LangChain/OpenAI）、模型升级后重审旧假设（Anthropic/Cursor）。点击截图查看原文。', [
+              ...[
+                {
+                  x: 18, role: 'tool', head: '1. 收敛控制',
+                  l1: '· 剩余预算提醒（上下文）', l2: '· 死循环检测打断（运行控制）',
+                  img: 'materials/external/design/langchain-harness.png', fit: 'cover', pos: 'center 62%',
+                  src: 'LangChain · OpenAI Agents',
+                },
+                {
+                  x: 401, role: 'tool', head: '2. 工具与错误恢复',
+                  l1: '· 启动注入环境上下文', l2: '· 红线分层 + 按任务裁剪工具',
+                  img: 'materials/external/design/errors.png', fit: 'contain', pos: 'center',
+                  src: 'Anthropic ACI · LangChain · OpenAI',
+                },
+                {
+                  x: 784, role: 'ink', head: '3. 模型升级重审分工',
+                  l1: '· 写出旧假设 → 逐项撤测', l2: '· 权限 / 验收 / 日志永不交出',
+                  img: 'materials/external/design/anthropic-harness-evolution.png', fit: 'contain', pos: 'center',
+                  src: 'Anthropic (2026) · Cursor',
+                },
+              ].map(({x, role, head, l1, l2, img, fit, pos, src}, i) => {
+                const article = articles['p18-step-' + [4, 7, 10][i]];
+                const cx = x + 183;
+                return [
+                  rect(x, 22, 366, 404, {role, radius: 14}),
+                  t(cx, 62, head, role, 26),
+                  `<path class="cs-wire" data-role="${role}" opacity=".35" d="M${x + 20} 88H${x + 346}"/>`,
+                  title(x + 22, 128, l1, 21, 'ink'),
+                  title(x + 22, 168, l2, 21, 'ink'),
+                  `<foreignObject x="${x + 18}" y="198" width="330" height="168">
+                    <a xmlns="http://www.w3.org/1999/xhtml" href="${article.href}" aria-label="${article.linkLabel}" target="_blank" rel="noopener"
+                       style="display:block;width:100%;height:100%;border:1px solid #c9d2cd;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;box-sizing:border-box">
+                      <img src="${img}" alt="${head}" style="display:block;width:100%;height:100%;object-fit:${fit};object-position:${pos}"/>
+                    </a>
+                  </foreignObject>`,
+                  note(cx, 398, src, 'ink', 20),
+                ];
+              }),
+            ]),
+          lesson('p26', ['p18', 11], '标准工程流程 · 工具与 Harness 改完后的检查闭环',
+            '落到真实开发里，改 Harness 代码通常也交给 Coding Agent；人最核心的职责是严控变量，并按社区共识的四步标准检查流程完成验证与留撤。', [
+              ...[
+                ['01 只改一项', '人定方案拍板', '约束 AI 单次只动一处', 'tool'],
+                ['02 离线验行为', '固定输入重放', '先验生效与红线 100%', 'tool'],
+                ['03 整批查四象限', '拆新增与退步', '共同题比代价 · 抽查通过', 'tool'],
+                ['04 定留撤 + 沉淀', '达标留 · 退步撤', '失败题加入回归集', 'ink'],
+              ].map(([head, l1, l2, role], i) => {
+                const x = 18 + i * 292;
+                const cx = x + 128;
+                return [
+                  rect(x, 54, 256, 236, {role, radius: 14}),
+                  box(cx, 102, 212, head, role, 23),
+                  t(cx, 178, l1, 'ink', 22),
+                  note(cx, 230, l2, 'ink', 20),
+                  i < 3 ? line(x + 260, 172, x + 288, 172, 'tool') : [],
+                ];
+              }),
+              '<path class="cs-wire" data-role="tool" d="M1022 290 Q1022 326 986 326 H182 Q146 326 146 290 l-10 13 m10 -13 l10 13"/>',
+              rect(146, 354, 876, 66, {role: 'gate', radius: 12}),
+              t(584, 387, '红线警示：绝不让 AI 一次同时改提示词、工具和预算', 'gate', 25),
+            ]),
+        ]),
+      ]),
+    ];
+    window.lesson.registerSlides('8.4', slides, {
+      aliases: {
+        p15eval: 'p15c', p15b: 'p15c', p15trace: 'p15d', p15batch: 'p15e', p15g: 'p15e',
+        p20: 'p17diag', p21: 'p20check', p19tool: 'p22', p23: 'p22',
+      },
+      // 旧图版与节源的 p16–p18 同号异义，仅在还原旧链接时使用。
+      deckAliases: {p16: 'p16diag', p17: 'p17diag', p18: 'p18diag'},
+    });
+    if (cuesOnly) return;
+
+    // 共享播放器按导航链接次序定位，只插入非链接的分组标题。
+    document.addEventListener('DOMContentLoaded', () => {
+      const nav = document.querySelector('#scene-nav');
+      slides.forEach(({id, topic, subtopic}, i) => {
+        const section = document.getElementById(id);
+        const link = nav.querySelector(`a[href="#${id}"]`);
+        const parent = slides[i - 1];
+        const newUnit = parent?.topic !== topic;
+        section.querySelector('.scene-kicker').textContent =
+          ['第 8 课', topic, subtopic].filter(Boolean).join(' · ');
+        function heading(level, value) {
+          const h = document.createElement('p');
+          h.className = 'hd84-level-' + level;
+          h.textContent = value;
+          link.before(h);
+        }
+        if (newUnit) heading(1, topic);
+        if (subtopic && (newUnit || parent.subtopic !== subtopic)) heading(2, subtopic);
+        link.classList.add('hd84-page');
+      });
+    }, {once: true});
+  }
   window.harnessDesign = {render};
 })();

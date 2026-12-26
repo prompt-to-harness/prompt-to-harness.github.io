@@ -18,7 +18,7 @@ def main():
     commands.add_parser("save", help="从标准输入提交一条带版本的修改")
     commands.add_parser("read-shots", help="读取分镜中的全部镜头和小节版本").add_argument("ref")
     commands.add_parser("save-shots", help="从标准输入提交镜头结构调整").add_argument(
-        "--update-narrative", action="store_true", help="仅在已获对应分节稿的修改授权时使用"
+        "--update-narrative", action="store_true", help="历史兼容参数；分节稿已与课件同步解耦，无需传此参数"
     )
     commands.add_parser("read-section", help="导出带版本的整节编辑副本").add_argument(
         "section", choices=render.SECTIONS, nargs="?", default="8.2", help="指定节号，省略时兼容 8.2"
@@ -30,7 +30,7 @@ def main():
         "preview-section", help="从标准输入预览整节修改引起的各项差异，不替换任何教学文件"
     )
     commands.add_parser("save-section", help="从标准输入提交整节改动，拒绝过期版本").add_argument(
-        "--update-narrative", action="store_true", help="仅在已获对应分节稿的修改授权时使用"
+        "--update-narrative", action="store_true", help="历史兼容参数；分节稿已与课件同步解耦，无需传此参数"
     )
     args = parser.parse_args()
     store = Store()

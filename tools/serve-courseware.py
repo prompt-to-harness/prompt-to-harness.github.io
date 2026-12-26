@@ -17,16 +17,18 @@ import importlib.util
 import ipaddress
 import json
 import re
+import signal
 import socket
 import subprocess
 import sys
 import threading
 from functools import partial
 from http import HTTPStatus
+from http.client import HTTPConnection, HTTPException
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
-from ch08_sync import web
+from ch08_sync import services, web
 from ch08_sync.store import Store
 from course_install_demo import launch_install_demo
 from script_comments import CommentError, lesson_for, load_comments, mutate_comment, prune_orphan_comments
@@ -44,6 +46,58 @@ LOCAL_HOSTS = {'127.0.0.1', 'localhost'}
 LOOPBACK_CLIENTS = {'127.0.0.1', '::1', '::ffff:127.0.0.1'}
 REMOTE_ROOTS = (COURSEWARE.resolve(), (ROOT / 'starters').resolve())  # 其他机器只能读这两个目录
 EDIT_LOCK = threading.Lock()
+
+
+def service_version():
+    """只计入服务常驻的本仓库模块，课件和按请求重读的稿件可随时改。"""
+    sources = {Path(__file__).resolve()}
+    sources.update(path for path in (
+        ROOT / 'tools/ch08-inspect.py', ROOT / 'tools/ch08-inspect-focus.js',
+        ROOT / 'tools/ch08-inspect-focus.css', COURSEWARE / 'ch08/bookmarks.json',
+    ) if path.is_file())
+    for module in tuple(sys.modules.values()):
+        filename = getattr(module, '__file__', None)
+        if filename and filename.endswith('.py'):
+            path = Path(filename).resolve()
+            if path.is_relative_to(ROOT / 'tools'):
+                sources.add(path)
+    digest = hashlib.sha256()
+    for path in sorted(sources):
+        digest.update(str(path.relative_to(ROOT)).encode() + b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+# 固定启动时的版本。若在 ping 时重读源码，旧进程也会报出新版。
+SERVICE_VERSION = service_version()
+
+
+def probe_editor(port):
+    """供启动脚本判断是否复用。空闲返回 3，课件已启动且正在等待依赖时返回 4。"""
+    conn = HTTPConnection('127.0.0.1', port, timeout=2)
+    try:
+        conn.request('GET', PING_PATH)
+        response = conn.getresponse()
+        info = json.loads(response.read(4096)) if response.status == HTTPStatus.OK else None
+    except ConnectionRefusedError:
+        return 3
+    except (OSError, HTTPException, ValueError):
+        info = None
+    finally:
+        conn.close()
+    if not isinstance(info, dict) or info.get('ok') is not True:
+        sys.exit(f'端口 {port} 已被占用，服务不提供编辑接口或接口无响应。请检查服务或换用其他端口。')
+    if info.get('workspace') and info['workspace'] != WORKSPACE:
+        sys.exit(f'端口 {port} 的课件服务属于其他工作区。请切换到对应工作区或换用其他端口。')
+    if info.get('workspace') != WORKSPACE or info.get('serviceVersion') != SERVICE_VERSION:
+        sys.exit(f'端口 {port} 的课件服务版本不一致或无法验证。请保留草稿，停止旧服务后重新运行启动脚本，或换用其他端口。')
+    if info.get('starting'):
+        return 4
+    if info.get('companions'):
+        status = services.health()
+        if not status['ready']:
+            print(f'第 8 课部分依赖未就绪，请检查 http://127.0.0.1:{port}/__ch08/health', file=sys.stderr)
+    return 0
 
 
 class EditError(Exception):
@@ -261,11 +315,18 @@ class Handler(SimpleHTTPRequestHandler):
         return any(target == root or root in target.parents for root in REMOTE_ROOTS)
 
     def do_GET(self):
+        companions = self.server.companions
+        if self.path == '/__ch08/health' and companions and self.loopback_client():
+            return self.send_json(HTTPStatus.OK, services.health())
         if self.path == PING_PATH:
             # 只有本机能编辑；别的机器 ping 不通，逐字稿页就保持只读
             if not self.loopback_client():
                 return self.send_error(HTTPStatus.NOT_FOUND)
-            return self.send_json(HTTPStatus.OK, {'ok': True, 'comments': True, 'installDemo': True, 'ch08Source': 2, 'workspace': WORKSPACE})
+            return self.send_json(HTTPStatus.OK, {
+                'ok': True, 'comments': True, 'installDemo': True, 'ch08Source': 2,
+                'workspace': WORKSPACE, 'serviceVersion': SERVICE_VERSION,
+                'starting': bool(companions and companions.starting), 'companions': bool(companions),
+            })
         if self.path == '/__ch08/product-bridge' and sys.platform == 'darwin' and self.loopback_client():
             # 文件课件的来源为 null。只允许本地文件嵌入，不向不透明来源开放 POST。
             page = b'<!doctype html><meta charset="utf-8"><script src="/courseware/ch08/product-launch.js"></script>'
@@ -410,15 +471,23 @@ def lan_address():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=8841)
+    parser.add_argument('--port', type=int, default=services.PREVIEW)
     parser.add_argument('--lan', action='store_true', help='also listen on the local network (read-only courseware/ and starters/)')
+    parser.add_argument('--probe', action='store_true', help='check whether an existing editor matches this workspace and code')
     args = parser.parse_args()
+    if args.probe:
+        sys.exit(probe_editor(args.port))
     handler = partial(Handler, directory=str(ROOT))
     with ThreadingHTTPServer(('0.0.0.0' if args.lan else '127.0.0.1', args.port), handler) as server:
         if (COURSEWARE / 'ch08').is_dir():
             with Store().locked():
                 pass  # 启动时仅恢复未完成的事务，普通浏览不写教学文件。
         port = server.server_port
+        server.companions = None
+        if args.port == services.PREVIEW and (COURSEWARE / 'ch08/bookmarks.json').is_file():
+            server.companions = services.Companions()
+            signal.signal(signal.SIGTERM, signal.default_int_handler)
+            server.companions.worker.start()
         print(f'Courseware: http://127.0.0.1:{port}/courseware/', flush=True)
         print('讲述页（speaker.html）支持修改已有口播和评论，分别保存到 script.json 与 comments.json。', flush=True)
         if args.lan:
@@ -434,6 +503,9 @@ def main():
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if server.companions:
+                server.companions.close()
 
 
 if __name__ == '__main__':

@@ -18,28 +18,32 @@
       "url": "http://127.0.0.1:8865/"
     },
     "8.1-html-3": {
-      "title": "8.1-html-3 · Agent 同题重跑快照 #1（预设）",
-      "task": "8.1 · 同题重跑（③）",
-      "need": "现场可直接在 Agent 网页重跑 D01 或 D04；如需离线对照可另存重跑快照 HTML。",
-      "url": null
+      "title": "8.1-html-3 · D01 同题实跑 · Kimi high",
+      "task": "8.1 · 同题重跑",
+      "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
+      "url": "http://127.0.0.1:7575/#/tasks/M3-full-73b68c68.eval/samples/sample/D01/1/event?event=Cxpk4ibDPzefhCzQix6BVW",
+      "localOnly": true
     },
     "8.1-html-4": {
-      "title": "8.1-html-4 · Agent 同题重跑快照 #2（预设）",
-      "task": "8.1 · 同题重跑（预设）",
-      "need": "预设重跑位置，按需补跑快照 HTML。",
-      "url": null
+      "title": "8.1-html-4 · D01 同题实跑 · Kimi low",
+      "task": "8.1 · 同题重跑",
+      "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
+      "url": "http://127.0.0.1:7575/#/tasks/M3-full-b42a8596.eval/samples/sample/D01/1/event?event=CZyo8dhTDAeb5bkJC72igP",
+      "localOnly": true
     },
     "8.1-html-5": {
-      "title": "8.1-html-5 · D04 统计计数对照快照（预设）",
-      "task": "8.1 · 换题观察（④）",
-      "need": "现场可直接点击两版网页的 D04 示例；如需离线回放可另存快照 HTML。",
-      "url": null
+      "title": "8.1-html-5 · D04 统计计数 · MiniMax",
+      "task": "8.1 · 换题观察",
+      "need": "在 Inspect 原始记录中核对 SQL、查询结果和最终回答。",
+      "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D04/1/event?event=QyWcneoXiNBmAtUwAHU3X6",
+      "localOnly": true
     },
     "8.1-html-6": {
-      "title": "8.1-html-6 · LeRobot 安装无关题对照快照（预设）",
-      "task": "8.1 · 换题观察（⑤ 预设）",
-      "need": "现场可直接点击两版网页的「LeRobot 怎么安装？」示例；如需离线回放可另存快照 HTML。",
-      "url": null
+      "title": "8.1-html-6 · LeRobot 怎么安装？· 现场示例",
+      "task": "8.1 · 换题观察",
+      "need": "定位到 Agent 现场示例。点击后可提交问题，观察是否调用工具。",
+      "url": "http://127.0.0.1:8865/#install",
+      "localOnly": true
     }
   },
   "groups": [
@@ -139,11 +143,13 @@
             {
               "source": "8.1-html-1",
               "label": "Workflow 运行日志",
-              "promptKey": "D01"
+              "promptKey": "D01",
+              "anchor": "run-log"
             },
             {
               "source": "8.1-html-2",
-              "label": "Agent 运行日志"
+              "label": "Agent 运行日志",
+              "anchor": "run-log"
             }
           ],
           "action": "先看 Workflow 右侧的五个固定阶段（对照 D01/D04 跳过准备证据、安装题跳过查库），再切到 Agent 右侧的「运行链路」（按需切「时间线」），点开一轮「思考与决策（模型）」与「工具查询（代码）」。",
@@ -177,7 +183,7 @@
           "theme": "同一版 Agent 重跑同一题，观察路径异同",
           "points": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照重跑快照），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。不追因、不打分。",
           "supplement": "教学重点一致：问题不变时，Agent 的运行路径不是写死的，可能变也可能正好相同。",
-          "status": "现场重跑为主，`8.1-html-3`～`4` 留作课前快照预设位",
+          "status": "现场同配置重跑。两份备查原档的推理强度不同，限于观察 SQL 与工具调用，不能据此判断同配置复跑的变化。",
           "links": [
             {
               "source": "8.1-html-2",
@@ -186,11 +192,11 @@
             },
             {
               "source": "8.1-html-3",
-              "label": "同题重跑 #1（预设）"
+              "label": "D01 同题实跑 · Kimi high"
             },
             {
               "source": "8.1-html-4",
-              "label": "同题重跑 #2（预设）"
+              "label": "D01 同题实跑 · Kimi low"
             }
           ],
           "action": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照课前保存的重跑记录），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。",
@@ -216,16 +222,16 @@
           "theme": "对照三类不同问题，看运行链路怎样随任务变化",
           "points": "把刚才测过的三类问题放在一起回看：D01（排名）、D04（统计计数）和「LeRobot 怎么安装？」（与数据集无关），对照 Agent 运行链路如何随任务变化，抛出“光看又查了一次，能看出是谁选的吗？”回到 PPT。",
           "supplement": "讲完直接回到 `8.1-6`（`p03`）。",
-          "status": "现场复盘三题为主，`8.1-html-5`～`6` 留作对照快照预设位",
+          "status": "D04 可查 M3 原始运行记录，安装题定位到产品现场示例。",
           "links": [
             {
               "source": "8.1-html-5",
-              "label": "D04 统计计数对照",
+              "label": "D04 统计计数 · MiniMax",
               "promptKey": "D04"
             },
             {
               "source": "8.1-html-6",
-              "label": "LeRobot 安装无关题对照",
+              "label": "LeRobot 怎么安装？· 现场示例",
               "promptKey": "install"
             }
           ],

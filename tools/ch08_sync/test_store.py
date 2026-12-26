@@ -24,7 +24,7 @@ class JointEditing(unittest.TestCase):
                 ROOT / folder, self.root / folder, ignore=shutil.ignore_patterns("__pycache__")
             )
         for p in [
-            *(Path(store.MAPPING[name]) for name in OUTLINES.values()),
+            *(Path("docs/outline") / name for name in OUTLINES.values()),
             Path("tools/ch08-edit.py"),
             Path("courseware/tools/rebuild-lesson.py"),
         ]:
@@ -44,13 +44,13 @@ class JointEditing(unittest.TestCase):
         return {k for k, v in self.snapshot().items() if before[k] != v}
 
     def test_all_sections_rebuild_from_sources(self):
-        self.assertEqual(SECTIONS, ("8.1", "8.2", "8.3", "8.4"))
+        self.assertEqual(SECTIONS, ("8.1", "8.2", "8.3", "8.4", "8.5"))
         self.assertEqual(set(BOARDS), {"8.1", "8.2", "8.3"})
         self.assertEqual(set(OUTLINES), set(SECTIONS))
         self.assertEqual(set(SOURCES), set(SECTIONS))
         docs = {sec: load(self.root / CH / SOURCES[sec]) for sec in SECTIONS}
         result = render.project(docs, self.root)
-        self.assertEqual(set(result), set(render.ARTIFACTS) | set(OUTLINES.values()))
+        self.assertEqual(set(result), set(render.ARTIFACTS))
         self.assertTrue(set(BOARDS.values()) <= result.keys())
         self.assertEqual(set(store.MAPPING), result.keys() | set(SOURCES.values()) | {"queries.json"})
         for key, content in result.items():
@@ -143,17 +143,16 @@ class JointEditing(unittest.TestCase):
     def test_design_slide_links_and_off_slide_progress(self):
         payload = self.store.read_section("8.3")
         doc = payload["section"]
-        design = next(s for s in render.stories(doc) if s["id"] == "8.3-5")
+        design = next(s for s in render.stories(doc) if s["id"] == "8.3-24")
         frame = design["slide"]["steps"][-1]["frame"]
         original = copy.deepcopy(frame)
         scene = render.render_slide(
-            doc, doc["groups"][0], design, self.root / CH, self.store.read_queries()["queries"]
+            doc, doc["groups"][2], design, self.root / CH, self.store.read_queries()["queries"]
         )
         self.assertEqual(frame, original)
         last = scene["frames"][-1]
-        self.assertEqual(doc["groups"][1]["stories"][0]["id"], "8.3-7")
-        self.assertEqual(last["topic"], doc["groups"][1]["label"].split(" · ")[-1])
-        self.assertTrue(last["href"].endswith("walkthrough/index.html#tool-2"))
+        self.assertEqual(doc["groups"][3]["stories"][0]["id"], "8.3-13")
+        self.assertEqual(last["topic"], doc["groups"][3]["label"].split(" · ")[-1])
         self.assertTrue(last["links"][-1]["href"].endswith("replay/index.html#start"))
 
         # 讲师机的服务只能从素材页进入，不能由公开 PPT 直接打开。
@@ -165,7 +164,7 @@ class JointEditing(unittest.TestCase):
     def test_design_guide_matches_code_stories_and_offline_checks(self):
         doc = self.store.read_section("8.3")["section"]
         stories = {s["id"]: s for s in render.stories(doc)}
-        for before, code in (("1", "2"), ("5", "7"), ("28", "6"), ("22", "11"), ("23", "12")):
+        for before, code in (("28", "6"), ("22", "11"), ("23", "12")):
             with self.subTest(code=code):
                 frame = stories["8.3-" + before]["slide"]["steps"][-1]["frame"]
                 link = stories["8.3-" + code]["links"][0]
@@ -191,11 +190,11 @@ class JointEditing(unittest.TestCase):
 
     def test_output_does_not_depend_on_previous_chapter_data(self):
         docs = store.documents(self.root / CH)
-        for name in (*render.ARTIFACTS, *OUTLINES.values()):
+        for name in render.ARTIFACTS:
             if name != "harness-loop.js":
                 (self.root / store.MAPPING[name]).unlink()
         result = store.outputs(docs, self.root)
-        self.assertEqual(len(result), 12)
+        self.assertEqual(len(result), len(render.ARTIFACTS))
         for key, content in result.items():
             self.assertEqual(self.original[key], content.encode())
 
@@ -205,16 +204,14 @@ class JointEditing(unittest.TestCase):
         story["shots"][0]["title"] = "新标题"
         code, info = self.store.edit(payload, cli=True, section=True, preview=True)
         self.assertEqual(code, 200)
-        self.assertTrue(info["requires_narrative"])
-        self.assertIn("新标题", info["diff"][OUTLINES["8.2"]])
+        self.assertFalse(info["requires_narrative"])
+        self.assertIn("新标题", info["diff"][BOARDS["8.2"]])
         self.assertFalse(self.changes())
-        with self.assertRaisesRegex(ValueError, "授权"):
-            self.store.edit(payload, cli=True, section=True)
-        self.assertFalse(self.changes())
-        self.store.edit(payload, cli=True, section=True, update_narrative=True)
-        self.assertIn("新标题", (self.root / store.MAPPING[OUTLINES["8.2"]]).read_text())
+        code, _ = self.store.edit(payload, cli=True, section=True)
+        self.assertEqual(code, 200)
+        self.assertIn("新标题", (self.root / store.MAPPING[BOARDS["8.2"]]).read_text())
         store.check(self.root)
-        self.assertEqual(self.store.edit(payload, cli=True, section=True, update_narrative=True)[0], 409)
+        self.assertEqual(self.store.edit(payload, cli=True, section=True)[0], 409)
 
     def test_action_ref_follows_reordered_shot(self):
         shots = self.store.read("8.2-4", True)
@@ -224,7 +221,7 @@ class JointEditing(unittest.TestCase):
         self.assertIn("镜 ①", story["action"])
         store.check(self.root)
 
-    def test_authorized_outline_edits_keep_other_sections_current(self):
+    def test_independent_section_edits_keep_other_sections_current(self):
         # 三份编辑副本和 8.2 的段落请求都在第一份保存前取出。
         pending = {sec: self.store.read_section(sec) for sec in ("8.1", "8.3", "8.4")}
         original_82 = self.store.read_section()
@@ -232,19 +229,15 @@ class JointEditing(unittest.TestCase):
             with self.subTest(section=sec):
                 doc = payload["section"]
                 self.assertEqual(doc["section"], sec)
-                doc["teachingMarkdown"].extend(["", "仅用于核对本节修改。"])
+                doc["teachingMarkdown"].append("仅用于核对本节修改。")
                 before = self.snapshot()
                 code, info = self.store.edit(payload, cli=True, section=True, preview=True)
                 self.assertEqual(code, 200)
-                self.assertTrue(info["requires_narrative"])
-                self.assertIn("仅用于核对本节修改。", info["diff"][OUTLINES[sec]])
+                self.assertFalse(info["requires_narrative"])
                 self.assertFalse(self.changes(before))
-                with self.assertRaisesRegex(ValueError, "授权"):
-                    self.store.edit(payload, cli=True, section=True)
-                self.assertFalse(self.changes(before))
-                code, _ = self.store.edit(payload, cli=True, section=True, update_narrative=True)
+                code, _ = self.store.edit(payload, cli=True, section=True)
                 self.assertEqual(code, 200)
-                self.assertEqual(self.changes(before), {SOURCES[sec], OUTLINES[sec]})
+                self.assertEqual(self.changes(before), {SOURCES[sec]})
                 self.assertNotEqual(self.store.read_section(sec)["rev"], payload["rev"])
         self.assertEqual(self.store.read_section("8.2"), original_82)
         self.assertEqual(self.store.edit(self.request)[0], 200)
@@ -278,14 +271,21 @@ class JointEditing(unittest.TestCase):
                     self.store.edit(payload, cli=True, section=True)
                 self.assertFalse(self.changes())
 
-    def test_authorization_does_not_bypass_narrative_length_limit(self):
-        for sec in SECTIONS:
-            with self.subTest(section=sec):
-                payload = self.store.read_section(sec)
-                payload["section"]["teachingMarkdown"].extend(["检查行数"] * 301)
-                with self.assertRaisesRegex(ValueError, "超长|300"):
-                    self.store.edit(payload, cli=True, section=True, update_narrative=True)
-                self.assertFalse(self.changes())
+    def test_direct_changes_to_any_narrative_do_not_block_sync_or_get_overwritten(self):
+        for name in OUTLINES.values():
+            with self.subTest(outline=name):
+                path = self.root / "docs/outline" / name
+                original = path.read_bytes()
+                edited = original + b"\n<!-- independent narrative edit -->\n"
+                path.write_bytes(edited)
+                store.check(self.root)
+                self.assertEqual(path.read_bytes(), edited)
+        # 即使分节稿已被独立修改，仍可正常提交任一节的口播/节源变更，且不覆盖分节稿。
+        code, _ = self.store.edit(self.request)
+        self.assertEqual(code, 200)
+        for name in OUTLINES.values():
+            path = self.root / "docs/outline" / name
+            self.assertIn(b"<!-- independent narrative edit -->", path.read_bytes())
 
     def test_check_rejects_missing_script_and_does_not_repair(self):
         for page in ("index.html", "speaker.html", "materials.html"):
@@ -355,15 +355,9 @@ class JointEditing(unittest.TestCase):
             self.store.edit(self.request)
         self.assertEqual(self.changes(), {p.name})
 
-    def test_check_rejects_direct_changes_to_any_narrative(self):
+    def test_narrative_files_are_excluded_from_store_mapping(self):
         for name in OUTLINES.values():
-            with self.subTest(outline=name):
-                path = self.root / store.MAPPING[name]
-                path.write_bytes(self.original[name] + b"\n")
-                with self.assertRaisesRegex(ValueError, "不一致"):
-                    store.check(self.root)
-                self.assertEqual(self.changes(), {name})
-                path.write_bytes(self.original[name])
+            self.assertNotIn(name, store.MAPPING)
 
     def test_web_sources_and_secondary_query_are_validated(self):
         original = self.store.read_section("8.1")
@@ -419,20 +413,17 @@ class JointEditing(unittest.TestCase):
         self.assertEqual(self.store.edit(shots, cli=True, shots=True, update_narrative=True)[0], 409)
         self.assertTrue(self.changes().isdisjoint(OUTLINES.values()))
 
-    def test_structure_authorization_and_old_page(self):
+    def test_structure_edit_and_old_page(self):
         shots = self.store.read("8.2-4", True)
         extra = copy.deepcopy(shots["shots"][-1])
         extra.update(id="new-shot", title="补充一镜")
         shots["shots"].append(extra)
-        with self.assertRaisesRegex(ValueError, "分节稿"):
-            self.store.edit(shots, cli=True, shots=True)
-        self.assertFalse(self.changes())
-        self.store.edit(shots, cli=True, shots=True, update_narrative=True)
+        self.store.edit(shots, cli=True, shots=True)
         self.assertEqual(self.store.edit(self.request)[0], 412)
         store.check(self.root)
         shots = self.store.read("8.2-4", True)
         shots["shots"].pop()
-        self.store.edit(shots, cli=True, shots=True, update_narrative=True)
+        self.store.edit(shots, cli=True, shots=True)
         self.assertFalse(self.changes())
         self.assertEqual(self.store.edit(self.request)[0], 412)
 
@@ -534,6 +525,16 @@ s.edit(json.load(sys.stdin))
                     self.assertNotIn(b"Traceback", result.stderr)
                     self.assertFalse(self.changes(before))
             path.write_bytes(self.original[name])
+        store.check(self.root)
+
+    def test_legacy_update_narrative_flag_remains_compatible(self):
+        payload = self.store.read_section("8.3")
+        payload["section"]["drafts"].append({"id": "compat-check", "text": "兼容旧参数"})
+        code, info = self.store.edit(
+            payload, cli=True, section=True, update_narrative=True
+        )
+        self.assertEqual(code, 200)
+        self.assertNotIn(OUTLINES["8.3"], info["changed"])
         store.check(self.root)
 
 

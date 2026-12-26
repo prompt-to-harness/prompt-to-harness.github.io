@@ -22,17 +22,18 @@
     }).join('') + '</div>';
   }
 
-  const rules = sourceFiles.context.lines;
+  // SYSTEM 的每一行都是带引号的字符串，按源码行号取出提示原文。
+  const rule = n => JSON.parse(sourceFiles.context.lines[n].trim()).trimEnd();
   const contextLines = [
-    [0, 4, rules[4].slice(rules[4].indexOf('dataset_id'))],
-    [0, 5, rules[5].replace(/,author,.*?,n_cameras,.*\)/, ', …, n_cameras, …)')],
-    [0, 6, rules[6]],
-    [1, 11, rules[11].split('。')[0] + '。'],
-    [2, 3, rules[3].match(/库中内容.*?。/)[0]],
+    [0, 10, rule(10).slice(rule(10).indexOf('dataset_id'))],
+    [0, '11–15', [11,12,13,14,15].map(rule).join('').replace(/,author,.*?,n_cameras,.*\)/, ', …, n_cameras, …)')],
+    [0, 16, rule(16)],
+    [1, 34, rule(34)],
+    [2, 7, rule(7).split('。')[0] + '。'],
   ];
   function system(active) {
     const rows = contextLines.map(([step, n, phrase]) => {
-      const text = n === 5 || n === 6 ? '<code>' + esc(phrase).replaceAll(',', ',<wbr>') + '</code>' : esc(phrase);
+      const text = step === 0 ? '<code>' + esc(phrase).replaceAll(',', ',<wbr>') + '</code>' : esc(phrase);
       return '<dt>L' + n + '</dt><dd>' + (step === active ? '<mark>' + text + '</mark>' : text) + '</dd>';
     });
     return '<dl class="rules">' + rows.join('') + '</dl>';
@@ -78,10 +79,10 @@
     ]},
     {id: 'tool', label: '工具', tag: '8.3-7 · M1 教学版', pages: [
       ['请求', '模型可以使用几个工具？', path('agent'),
-        listing('agent', [9,19,29,31,65,70,71,72,73], {19:'"M1": m1_tools',31:'tools.TOOL',73:'[tool]'}),
+        listing('agent', [9,23,33,35,73,78,79,80,81], {23:'"M1": m1_tools',35:'tools.TOOL',81:'[tool]'}),
         'M1 选用 <code>m1_tools</code>。请求的 <code>tools</code> 列表里只有一个工具。'],
       ['定义', '同样只有一个工具，模型多了哪些选择？', path('tools'),
-        listing('tools', [7,8,9,10,11,12], {8:'"query"',9:'执行一条 SQLite 只读查询',11:'"required": ["sql"]'}),
+        listing('tools', [13,16,17,18,19,20,21,22,25,26], {16:'"query"',18:'执行一条 SQLite 只读查询',26:'"required": ["sql"]'}),
         '模型选择如何关联、统计和排序，数据库执行 SQL。对照 <a href="https://www.anthropic.com/research/writing-tools-for-agents#:~:text=schedule_event" target="_blank" rel="noopener">Anthropic 的会议工具 ↗</a>。'],
       ['分工', '哪些工作交给程序更可靠？', '工具接口对照 · 右栏为设计示例',
         `<table class="table"><thead><tr><th>任务</th><th>M1 · 已实现</th><th>备选 · 未实现</th></tr></thead>
@@ -99,23 +100,23 @@
     ]},
     {id: 'guard', label: '权限', tag: '8.3-9 · M1 教学版', pages: [
       ['参数', '模型提出 SQL，谁来检查？', path('tools'),
-        listing('tools', [15,20,21,22,35,38,40], {20:'set(params) != {"sql"}',38:'readonly(permit, cancelled)',40:'conn.execute(sql)'}),
+        listing('tools', [81,86,87,88,51,54,56], {86:'set(params) != {"sql"}',54:'readonly(permit, cancelled)',56:'conn.execute(sql)'}),
         '先检查参数，再把授权规则 <code>permit</code> 交给只读连接。'],
       ['操作', '哪些数据库操作允许执行？', path('tools'),
-        listing('tools', [25,26,27,28,29,30,31,32], {28:'table in TABLES',30:'in FUNCTIONS',32:'SQLITE_DENY'}),
+        listing('tools', [37,38,39,40,41,42,43,44], {40:'table in TABLES',42:'in FUNCTIONS',44:'SQLITE_DENY'}),
         '只放行查询、指定业务表的读取和允许的函数。'],
       ['连接', '执行 SQL 时，谁来检查权限？', path('database'),
-        listing('database', [31,32,54,57,58,59,68,69], {32:'mode=ro',57:'+ 5',68:'set_authorizer(permit)',69:'set_progress_handler'}),
+        listing('database', [33,34,57,60,61,62,71,72], {34:'mode=ro',60:'+ 5',71:'set_authorizer(permit)',72:'set_progress_handler'}),
         '数据库连接只读。授权检查拦截越界操作，进度检查在查询超时或取消时中断执行。'],
       ['离线核对', '查询被拒绝，整个任务也要停吗？', '本地只读快照 · 离线核对结果',
         errors, '普通错误会返回提示，模型可以改好再查。操作越界就触发 <code>Stop</code>，结束这次任务。'],
     ]},
     {id: 'context', label: '首轮输入', tag: '8.3-6 · M1 教学版', pages: [
       ['循环', '第一次调用模型之前，程序准备了什么？', path('agent'),
-        listing('agent', [26,31,32,35,36,46,48,52,56], {31:'build_request',32:'call_llm',35:'tool_calls',52:'run_tool',56:'model_history.append'}),
+        listing('agent', [30,35,36,40,41,52,54,58,63], {35:'build_request',36:'call_llm',40:'tool_calls',58:'run_tool',63:'model_history.append'}),
         '从 <code>run</code> 读起。模型先收到请求，再决定是否使用工具。'],
       ['两条消息', '第一次请求有两条消息', path('agent'),
-        listing('agent', [22,23,31,32], {22:'SYSTEM',31:'tools.TOOL'}),
+        listing('agent', [26,27,35,36], {26:'SYSTEM',35:'tools.TOOL'}),
         '<strong>系统消息</strong>提供规则，<strong>用户消息</strong>保留原问。'],
       ['表关系', '摄像头明细怎样对应数据集？', path('context') + ' · SYSTEM 节选',
         system(0), '用 <code>cameras.dataset_id</code> 对上 <code>datasets.id</code>，就能核对同一份数据集的明细和汇总。'],
@@ -130,39 +131,39 @@
       ['剩余量', '未展示 0 行，就看完了全表吗？', '本地快照 · 用两条 SQL 做对照',
         ranges(true), '<strong>这条 SQL 返回的结果</strong>已经全部展示。要知道查了多大范围，还得看 SQL 里的条件。'],
       ['返回限制', '工具一次最多展示多少行？', path('database') + ' · window',
-        listing('database', [77,78,79,80,81,82,84,85,86],{77:'5000',79:'total <= 80',81:'size <= 10000',86:'unseen_at_least'}),
+        listing('database', [82,83,84,85,86,87,92,93,94], {82:'5000',84:'total <= 80',86:'size <= 10000',94:'unseen_at_least'}),
         '明细最多 80 行、约 10 KB。超过 5,000 行时，工具只说明至少有多少行。'],
       ['写入历史', '哪些结果会进入下一次请求？', path('agent'),
-        listing('agent', [26,31,46,48,52,54,56],{31:'model_history',52:'result',54:'encode(result)',56:'model_history.append'}),
+        listing('agent', [30,35,52,54,58,61,63], {35:'model_history',58:'result',61:'encode(result)',63:'model_history.append'}),
         '把数据集 ID、数量和返回范围写入历史，模型下一轮就能按 ID 补查明细。'],
     ]},
     {id: 'budget', label: '停止条件', tag: '8.3-11 · M1 教学版', pages: [
       ['上限', '六次模型请求，等于六条 SQL 吗？', path('agent'),
-        turns(false) + listing('agent', [13,26,40,41], {13:'6',40:'> 8'}),
+        turns(false) + listing('agent', [15,30,46,47], {15:'6',46:'> 8'}),
         '一次可以提出多条 SQL。单次模型请求超时为 180 秒，查询另有约 5 秒的限制。'],
       ['回答', '什么时候可以把回答发给用户？', path('agent'),
-        turns(false) + listing('agent', [32,33,35,36,37], {35:'not reply.get("tool_calls")',36:'"done"'}),
+        turns(false) + listing('agent', [36,37,40,41,42], {40:'not reply.get("tool_calls")',41:'"done"'}),
         '模型没有请求调用工具，回答也通过了检查，程序就会返回答案。答案的依据还要单独核实。'],
       ['末轮', '第六轮为什么还能提出查询？', path('agent'),
-        listing('agent',[29,30,38,39,52,70,71,72,73],{29:'version != "M1"',38:'turn == MAX_TURNS',39:'已到请求上限，未执行新的查询',73:'payload["tools"]'}),
+        listing('agent', [33,34,44,45,58,78,79,80,81], {33:'version != "M1"',44:'turn == MAX_TURNS',45:'已到请求上限，未执行新的查询',81:'payload["tools"]'}),
         'M1 第六轮仍提供工具说明。如果模型还要查，程序会在执行前停止。'],
       ['模拟', '第六轮又要求查询，程序会执行吗？', path('test') + ' · D36 固定回复，前五轮每轮查一次，第六轮提出 SELECT 1',
-        turns(true) + listing('test',[52,53,54,56,57,58],{52:'6',53:'5',57:'"tools"',58:'assertFalse'}),
+        turns(true) + listing('test', [55,56,57,59,60,61], {55:'6',56:'5',60:'"tools"',61:'assertFalse'}),
         '测试中有 <strong>6 次请求、5 次工具执行，最终没有返回答案</strong>。真实模型会怎么选，还要看运行记录。'],
     ]},
     {id: 'trace', label: '运行记录', tag: '8.3-12 · M1 教学版', pages: [
       ['同一结果', '一份查询结果，有两个去处', path('agent'),
-        listing('agent',[52,53,54,56],{53:'emit("query"',56:'model_history.append'}) + chain,
+        listing('agent', [58,60,61,63], {60:'emit("query"',63:'model_history.append'}) + chain,
         '网页和记录器通过事件拿到结果。程序还会把结果写进消息历史，发给下一轮的模型。'],
       ['保存记录', '怎样把事件交给 Inspect AI？', path('run') + ' → ' + path('trace'),
-        listing('run',[25,27,28,29,31,32,33],{29:'trace.record',33:'trace.save'}) +
-        listing('trace',[155],{155:'write_eval_log'}),
+        listing('run', [27,29,30,31,33,34,35], {31:'trace.record',35:'trace.save'}) +
+        listing('trace', [159], {159:'write_eval_log'}),
         '程序把同一事件交给界面和记录器。运行结束后保存为 <code>.eval</code>，在 Inspect View 里回看。'],
       ['按编号查找', '工具的结果送到模型了吗？', path('trace'),
-        listing('trace',[35,36,37,53,54,55,56,57],{37:'event["body"]',54:'event["id"]',56:'_record_tool',57:'"tool_call_id"'}),
+        listing('trace', [37,38,39,55,56,57,58,59], {39:'event["body"]',56:'event["id"]',58:'_record_tool',59:'"tool_call_id"'}),
         '先记下调用编号，再打开 Inspect View 中下一轮请求，核对对应的工具消息与内容。'],
       ['中断', '任务中断后，还能查到什么？', path('trace'),
-        listing('trace',[58,59,63,64,65,66,68],{63:'"no_public_reply"',65:'"no_tool_result"',68:'kind == "done"'}),
+        listing('trace', [60,61,65,66,67,68,70], {65:'"no_public_reply"',67:'"no_tool_result"',70:'kind == "done"'}),
         '可以查看已记录的用量和停止原因。用户最终看到了什么，还要回到网页上核对。'],
     ]},
   ];
@@ -171,18 +172,23 @@
   const routes = [
     {ids: ['minimal'], next: 'p11a', topic: '两份证据'},
     {ids: ['tool', 'guard'], next: 'p11d', topic: '验收工具'},
-    {ids: ['context', 'window'], next: 'p11e', topic: '结果范围'},
-    {ids: ['budget'], next: 'p12', topic: '末轮验证'},
-    {ids: ['trace'], next: 'p12a', topic: '核对输入'},
+    {ids: ['context', 'window'], next: 'p11scope', topic: '上下文边界'},
+    {ids: ['budget'], next: 'p12a', topic: '运行记录'},
+    {ids: ['trace'], next: 'p12a', topic: '运行记录'},
   ];
   const plans = {
-    minimal: ['p11', 2, '最小工具的能力边界'],
-    tool: ['p11a', 3, '共用一个只读查询工具'],
-    guard: ['p11c', 4, '拦截越界操作，结束本次任务'],
-    context: ['p11loop', 1, '先说明表怎么关联，再按 ID 查明细'],
-    window: ['p11e', 1, '区分查询范围与展示范围'],
-    budget: ['p11e', 5, '最后一轮仍提供工具说明，但不再执行查询'],
-    trace: ['p12', 4, '按调用编号回查同一次运行'],
+    minimal: ['p11a', 0, '最小工具的能力边界'],
+    tool: ['p11general', 0, '共用一个只读查询工具'],
+    guard: ['p11general', 1, '拦截越界操作，结束本次任务'],
+    context: ['p11loop', 1, '首轮输入与系统说明'],
+    window: ['p11loop', 1, '返回窗口与回填'],
+    budget: ['p12', 0, '最后一轮仍提供工具说明，但不再执行查询'],
+    trace: ['p12a', 0, '按调用编号回查同一次运行'],
+  };
+  // 独立导读的「对照 PPT」回到相应讲解步骤，页尾的「继续 PPT」仍推进课程。
+  const stepPlans = {
+    'tool-2': ['p11options', 0, '一个通用工具，还是三个专用工具？'],
+    'guard-4': ['p11d', 0, '接模型前，先独立验收只读工具'],
   };
   const params = new URLSearchParams(location.search);
   const mode = params.get('embed');
@@ -237,7 +243,7 @@
     const detail = embedded && id === 'tool'
       ? '模型必须传入一条 SQL。工具会说明展示了几行、还剩几行，以及如何继续取数。'
       : takeaway;
-    const [page, step, plan] = plans[id];
+    const [page, step, plan] = stepPlans[id + '-' + stops[section].order[current]] || plans[id];
     const {next, topic, ids} = routeFor(id);
     document.title = '8.3 · ' + label + ' · ' + part;
     const caption = embedded ? plan : '<a href="' + ppt(page, step) + '">对照 PPT · ' + plan + '&nbsp;↗</a>';

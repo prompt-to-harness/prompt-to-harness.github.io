@@ -22,6 +22,8 @@ from database import encode
 DEFAULT_LOG_DIR = Path(__file__).resolve().parents[3] / "lab-runs/ch08/logs"
 
 
+# ── 1. Trace 记录器（收集公开事件、消息历史与 Token 用量） ──
+# 公开记录不含私有推理；中途停止或超时也会落盘 no_public_reply / no_tool_result。
 class Trace:
     def __init__(self, question, version, model, sample_id, log_dir=DEFAULT_LOG_DIR):
         self.question, self.model, self.sample_id = question, model, sample_id
@@ -70,6 +72,7 @@ class Trace:
     def _info(self, kind, **fields):
         self.events.append(InfoEvent(source=kind, data={"kind": kind, **fields}))
 
+    # ── 2. 记录单轮模型调用（ModelEvent）与工具执行（ToolEvent） ──
     def _record_model(self, payload, response, reply, elapsed_s):
         request = _only(payload, "model", "tools", "tool_choice", "stream", "temperature",
                         "reasoning_effort", "reasoning_split", "max_tokens", "max_completion_tokens")
@@ -117,6 +120,7 @@ class Trace:
             id=tool.id, function=tool.function, arguments=tool.arguments, result=result,
         ))
 
+    # ── 3. 写入 Inspect AI .eval 日志文件（write_eval_log） ──
     def save(self):
         self.log_dir.mkdir(parents=True, exist_ok=True)
         ended_at = datetime.now(timezone.utc)

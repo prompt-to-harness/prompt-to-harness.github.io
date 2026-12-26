@@ -28,8 +28,8 @@ uv run python courseware/ch08/materials/minimal-agent/agent.py \
   "我现在用的是 FineART，想换一份帧率更高的数据集试试。机器人类型要跟 FineART 一样，有推荐的吗？"
 ```
 
-用 Inspect View 查看调用细节：
+课件已自动启动 Inspect View。刷新 8.2 列表查看调用细节。
 
 ```sh
-uv run inspect view --log-dir lab-runs/ch08-minimal-agent/logs
+open 'http://127.0.0.1:7575/?section=8.2'
 ```
