@@ -10,6 +10,7 @@ from context import FINAL_PROMPT
 from run import MODEL, ensure_db, questions, run_logged
 
 
+# ── 1. 构造离线模拟模型回复（不调用真实模型，隔离随机性） ──
 def reply(text="", sql=None, *, reason="stop"):
     message = dict(role="assistant", content=text, reasoning_content="PRIVATE")
     if sql:
@@ -19,6 +20,7 @@ def reply(text="", sql=None, *, reason="stop"):
     return dict(model=MODEL, choices=[dict(finish_reason=reason, message=message)])
 
 
+# ── 2. 离线回读 .eval 核对停止路径与异常记录 ──
 class TraceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -44,6 +46,7 @@ class TraceTest(unittest.TestCase):
         self.assertEqual(events[-1][1].get("text", ""), sample.output.completion)
         return sample, models
 
+    # 8.3.3 核心单测：用 D36 固定回复验证 M1 六次请求只执行五次查询且未交付
     def test_last_request(self):
         steps = [reply(sql="SELECT count(*) FROM datasets")] * 5
         for version in ("M1", "M2", "M3"):

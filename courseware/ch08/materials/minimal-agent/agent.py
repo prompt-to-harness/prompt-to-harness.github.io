@@ -27,6 +27,9 @@ TOOL = {
 def search_datasets(db: Path, keyword: str) -> list[dict]:
     sql = """SELECT id, robot_type, fps, total_episodes, license FROM datasets
              WHERE instr(lower(id), lower(?)) > 0 ORDER BY id LIMIT 5"""
+    # WHERE 只拿 keyword 匹配数据集 ID。LIMIT 5 限制返回的行数。
+    # SELECT 固定了每行的五列。能读到帧率 fps，却读不到摄像头数量 n_cameras。
+    # 换关键词只能换一批数据集，再多查几轮也不会多出这一列。
     with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         conn.row_factory = sqlite3.Row
         return [dict(row) for row in conn.execute(sql, (keyword,))]

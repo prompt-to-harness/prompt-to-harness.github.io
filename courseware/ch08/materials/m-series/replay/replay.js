@@ -24,6 +24,10 @@ for (const list of document.querySelectorAll('.ids')) {
 }
 
 const isD15 = document.body.classList.contains('d15');
+// 从验收问题进入的回放结束后，先核对通道口径，再做 V0 总结。
+const resume = new URLSearchParams(location.search).get('resume');
+// 从通用工具的首轮日志进入时，翻完回放也回到集中讲解三条日志的第二步。
+const fromTools = isD15 && (resume === 'p11general' || (!resume && location.hash === '#start'));
 const slides = [...document.querySelectorAll('article')];
 const chapters = [...document.querySelectorAll('nav a')];
 const starts = chapters.map(a => slides.indexOf(document.querySelector(a.hash)));
@@ -42,9 +46,13 @@ function show(index) {
     if (section === i) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   });
-  course.hash = isD15
-    ? (current === slides.length - 1 ? 'p13' : 'p12b')
-    : ['p12', 'p12', 'p12', 'p12a', 'p13', 'p13'][section];
+  if (fromTools) {
+    course.href = '../../../index.html?mode=slides&step=1#p11general';
+  } else {
+    course.hash = isD15
+      ? (current === slides.length - 1 && resume !== 'p12b' ? 'p13' : 'p12b')
+      : ['p12', 'p12', 'p12', 'p12a', 'p13', 'p13'][section];
+  }
   prev.disabled = current === 0;
   next.textContent = current === slides.length - 1 ? '回到 PPT ↗' : '下一步 →';
   counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);

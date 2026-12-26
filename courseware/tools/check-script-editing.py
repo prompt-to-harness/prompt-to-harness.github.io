@@ -3,6 +3,7 @@
 import json
 import http.client
 import importlib.util
+import os
 from functools import partial
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ import tempfile
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,18 +26,36 @@ def start(root):
 def stop(server):
     server.terminate(); server.wait(timeout=10); server.stdout.close()
 
-# An ordinary static server must be rejected before opening any browser.
+def launch(root, port, error=None):
+    # Record browser launches without touching the lecturer's desktop.
+    with tempfile.TemporaryDirectory() as tmp:
+        opener = Path(tmp) / 'open'
+        opener.write_text('#!/bin/sh\necho "opened $1"\n')
+        opener.chmod(0o755)
+        result = subprocess.run(['sh', 'tools/edit-courseware.sh', '--local', str(port)], cwd=root,
+                                env={**os.environ, 'PATH': tmp + os.pathsep + os.environ['PATH']},
+                                capture_output=True, text=True, timeout=15)
+        if error:
+            assert result.returncode != 0 and error in result.stderr, result
+            assert 'opened ' not in result.stdout, result
+        else:
+            assert result.returncode == 0 and f'opened http://127.0.0.1:{port}/courseware/' in result.stdout, result
+
+# Neither a static server nor a legacy editor with a successful ping is reusable.
 class QuietStatic(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
-with ThreadingHTTPServer(('127.0.0.1', 0), QuietStatic) as static:
+with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietStatic, directory=tmp)) as static:
     thread = threading.Thread(target=static.serve_forever, daemon=True); thread.start()
     try:
-        result = subprocess.run(['sh', 'tools/edit-courseware.sh', '--local', str(static.server_port)], cwd=ROOT, capture_output=True, text=True, timeout=15)
-        assert result.returncode != 0 and '不提供编辑接口' in result.stderr, result.stderr
+        launch(ROOT, static.server_port, '不提供编辑接口')
+        ping = Path(tmp) / '__script/ping'
+        ping.parent.mkdir()
+        ping.write_text('{"ok": true, "ch08Source": 2}')
+        launch(ROOT, static.server_port, '版本不一致')
     finally:
         static.shutdown(); thread.join()
-print('Launcher rejects a static-only occupied port', flush=True)
+print('Launcher rejects static and unversioned services', flush=True)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -78,7 +98,7 @@ with sync_playwright() as pw:
         root = Path(tmp)
         (root / 'tools').mkdir(); (root / 'courseware/tools').mkdir(parents=True)
         shutil.copytree(ROOT / 'tools/ch08_sync', root / 'tools/ch08_sync', ignore=shutil.ignore_patterns('__pycache__'))
-        for name in ('serve-courseware.py', 'script_comments.py', 'course_install_demo.py',
+        for name in ('edit-courseware.sh', 'serve-courseware.py', 'script_comments.py', 'course_install_demo.py',
                      'build-ch07-narration.py', 'ch07_presentation.py', 'course_material_links.py'):
             shutil.copy(ROOT / 'tools' / name, root / 'tools' / name)
         shutil.copy(ROOT / 'courseware/tools/rebuild-lesson.py', root / 'courseware/tools/rebuild-lesson.py')
@@ -90,6 +110,15 @@ with sync_playwright() as pw:
         shutil.copytree(ROOT / 'courseware/ch07', root / 'courseware/ch07', ignore=shutil.ignore_patterns('replays'))
         server, base = start(root)
         try:
+            port = urlsplit(base).port
+            launch(root, port)
+            launch(ROOT, port, '其他工作区')
+            (root / 'courseware/index.html').write_text('updated courseware')
+            launch(root, port)
+            with (root / 'tools/ch08_sync/store.py').open('a') as source:
+                source.write('\n# Simulate a sync tool update while the editor is running.\n')
+            launch(root, port, '版本不一致')
+            print('Launcher reuses matching code and rejects other workspaces and stale sync modules', flush=True)
             page = browser.new_page()
             page.goto(base + '/courseware/ch07/speaker.html')
             block = page.locator('p[data-source-ref="P4-1-1-text-0"][contenteditable="plaintext-only"]')

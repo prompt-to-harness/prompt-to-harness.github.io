@@ -6,10 +6,14 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from agent import FINAL_PROMPT, MODEL, OUTPUT, REQUESTS, run
-from app import catalog
+from app import catalog, ensure_db
 from database import Stop, encode
 from service import checked_reply, public_message
 from tools import query
+
+
+def setUpModule():
+    ensure_db()
 
 
 def reply(text="", calls=(), reason=None, **extra):

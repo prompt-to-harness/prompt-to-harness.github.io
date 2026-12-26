@@ -1,7 +1,8 @@
 // 演示页、逐字稿与清单共用同一份分镜表。终端入口按分镜定位，按内容源编号复用。
 (() => {
-  const {scenes, sections, section, pptCodes} = window.lesson;
-  const locator = createPptLocator({section, pages: scenes, codes: pptCodes});
+  const {sourceScenes: scenes, sourceSections: sections, slideForCue} = window.lesson;
+  // 清单中的步骤来自原始稿件，必须先按停点查找当前演示页及其步号。
+  const position = (id, step = 0) => slideForCue(id + '-step-' + (step + 1));
   const main = document.querySelector('main');
   const params = new URLSearchParams(location.search);
   const el = (tag, text) => {
@@ -15,11 +16,18 @@
     return a;
   }
   const entries = scenes.flatMap(scene => scene.cues.map((cue, step) => ({scene, cue, step})));
+  // 旧单记录链接也直达 Inspector。对照组保留两份原档供选择。
+  const direct = entries.find(({cue}) => cue.inspect?.links.length === 1 &&
+    (cue.frame.source === location.hash.slice(1) || cue.id === params.get('cue')));
+  if (direct) {
+    location.replace(direct.cue.inspect.links[0].href);
+    return;
+  }
   const legacy = entries.find(({cue}) => cue.frame.legacyCue === params.get('cue'));
   if (legacy) params.set('cue', legacy.cue.id);
   const design = entries.find(({scene, cue}) => scene.layout === 'harness-design' && cue.id === params.get('cue'));
   if (design && !params.has('story')) {
-    location.replace(locator.href(design.scene.id, design.step));
+    location.replace(slideForCue(design.cue.id).href);
     return;
   }
   const {queries} = window.lesson;
@@ -94,7 +102,7 @@
       nav.querySelector('a[href="materials.html"]').hash = 'section-' + sectionId;
       if (sectionId === '8.3' && next) {
         nav.append(link('下一分镜 · ' + next.id, 'materials.html?story=' + next.id));
-      } else if (resume) nav.append(link(resumeLabel, locator.href(resume.pptId, 0)));
+      } else if (resume) nav.append(link(resumeLabel, position(resume.pptId).href));
 
       main.className = 'station';
       main.append(
@@ -104,6 +112,18 @@
 
       if (item.screenType === 'terminal' && !item.sources.some(src => sources[src.id]?.url)) {
         const notice = el('p', '在仓库根目录运行下列命令，并打开 Inspect View 查看每轮模型输入、工具调用与返回。');
+        if (sectionId === '8.2' && localLessonPreview) {
+          const code = link('查看 agent.py 原文 ↗', window.ch08Bookmark('code-82-minimal-loop').url + '#code-82-minimal-loop');
+          notice.append(' ', code);
+          const runs = item.id === '8.2-5' ? window.lesson.q3Runs :
+            [window.ch08Bookmark('log-82-q2'), {label:'打开 Inspect View', url:window.ch08Bookmark('log-82-inspect').url}];
+          for (const run of runs) {
+            const open = link(run.label + ' ↗', run.url);
+            open.target = '_blank';
+            open.rel = 'noopener';
+            notice.append(' · ', open);
+          }
+        }
         notice.id = 'terminal-state';
         notice.setAttribute('role', 'status');
         main.append(notice);
@@ -197,7 +217,10 @@
       const controls = el('footer');
       if (prev) controls.append(link(`← 上一分镜 · ${prev.id}`, `materials.html?story=${encodeURIComponent(prev.id)}`));
       if (next) controls.append(link(`下一分镜 · ${next.id} ${next.theme} →`, `materials.html?story=${encodeURIComponent(next.id)}`));
-      if (resume && (sectionId !== '8.3' || !next)) controls.append(link(`${resumeLabel}（${locator.label(resume.pptId) || resume.pptId}）`, locator.href(resume.pptId, 0)));
+      if (resume && (sectionId !== '8.3' || !next)) {
+        const target = position(resume.pptId);
+        controls.append(link(`${resumeLabel}（${target.label}）`, target.href));
+      }
       main.append(controls);
 
       if (promptBox && !item.shots && !liveD15) main.append(promptBox);
@@ -213,12 +236,17 @@
 
   const route = entries.filter(({scene, cue}) => scene.layout === 'agent-intro' && cue.source);
   const current = entries.find(({cue}) => cue.id === params.get('cue') && cue.source);
+  // 旧版逐字稿的 ?cue= 地址也能找到同一组对照记录。
+  if (current?.cue.inspect) {
+    location.replace(current.cue.inspect.links[0].href);
+    return;
+  }
   if (current) {
     const {source, id} = current.cue;
     // 对照页可能从第二步打开第一条记录。换站时保留最初的 PPT 入口。
     const origin = route.find(({cue}) => cue.id === params.get('from')) || current;
     document.title = source.title + ' · 第 8 课';
-    const back = link('返回当前 PPT 步骤', locator.href(origin.scene.id, origin.step));
+    const back = link('返回当前 PPT 步骤', slideForCue(origin.cue.id).href);
     if (params.has('popup')) {
       back.onclick = event => {
         event.preventDefault();
@@ -280,7 +308,7 @@
     main.append(instruction('操作提示', action), instruction(source.url ? '核对材料' : '待补材料', source.need));
     const controls = el('footer');
     if (previous) controls.append(stationLink('← 上一站', previous));
-    const resume = new URL(locator.href(scenes.find(page => page.view === 'choice').id));
+    const resume = new URL(position(scenes.find(page => page.view === 'choice').id).href);
     if (params.get('record') === '1') resume.searchParams.set('record', '1');
     controls.append(next ? stationLink('下一站 · ' + next.cue.source.title, next)
       : link('返回 PPT · 分工归纳', resume));
@@ -301,7 +329,7 @@
           const scene = pages.find(page => page.id === item.pptId);
           const card = el('article');
           const header = el('header');
-          const page = locator.href(scene.id, 0);
+          const page = position(scene.id).href;
           header.append(link(item.id + ' · ' + item.theme, page), el('small', item.segment),
             link(item.sources[0].id, page));
           for (const frame of scene.frames.flatMap(frame => [frame, ...(frame.links || [])])) {
@@ -317,7 +345,7 @@
           ops.append(el('summary', '操作与定位 · ' + scene.cues.length + ' 步'));
           scene.cues.forEach(({action, place}, i) => {
             const line = el('p');
-            line.append(link(place, locator.href(scene.id, i)), '　' + action);
+            line.append(link(place, position(scene.id, i).href), '　' + action);
             ops.append(line);
           });
           card.append(ops);
@@ -355,17 +383,24 @@
       continue;
     }
     for (const scene of pages) {
-      scene.cues.forEach(({source, url, id, frame}, index) => {
+      scene.cues.forEach(({source, url, id, frame, inspect}) => {
         if (!source) return;
         const row = document.createElement('article');
         const heading = document.createElement('header');
-        const open = link(source.title, url);
-        if (source.url) {
-          open.target = '_blank';
-          open.rel = 'noopener';
+        const target = slideForCue(id);
+        heading.append(link(target.label, target.href));
+        const links = inspect ? [...inspect.links] : [{linkLabel: source.title, href: url}];
+        if (inspect) row.id = frame.source;
+        if (inspect?.reference) links.push(inspect.reference);
+        for (const {linkLabel, href} of links) {
+          const open = link(linkLabel, href);
+          if (source.url) {
+            open.target = '_blank';
+            open.rel = 'noopener';
+          }
+          heading.append(open);
         }
-        heading.append(link(locator.label(scene.id,index),locator.href(scene.id,index)),
-          open, el('small',source.task + (source.url ? ' · 已接入' : ' · 待补')));
+        heading.append(el('small', source.task + (source.url ? ' · 已接入' : ' · 待补')));
         if (scene.view === 'task' && source.url) heading.append(link('连续预演', 'materials.html?cue=' + id));
         heading.append(link('逐字稿','speaker.html#' + id));
         if (frame.promptKey) {
@@ -391,7 +426,10 @@
     // 同一页多次引用时，只列出首次出现这道题的步骤。
     for (const scene of scenes) {
       const step = scene.cues.findIndex(cue => cue.frame.promptKey === key);
-      if (step >= 0) pages.append(link(locator.label(scene.id, step), locator.href(scene.id, step)));
+      if (step >= 0) {
+        const target = position(scene.id, step);
+        pages.append(link(target.label, target.href));
+      }
     }
     for (const story of [...materialRows('8.2'), ...materialRows('8.3')]) {
       if (story.promptKey === key) pages.append(link(story.id + ' · ' + story.theme, 'materials.html?story=' + story.id));

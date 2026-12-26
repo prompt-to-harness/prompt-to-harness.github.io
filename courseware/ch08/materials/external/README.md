@@ -8,14 +8,17 @@
 | [design/overlap.png](design/overlap.png) | [Anthropic · Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents#:~:text=Too%20many%20tools%20or%20overlapping%20tools) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
 | [design/aci.png](design/aci.png) | [Anthropic · Building effective agents](https://www.anthropic.com/research/building-effective-agents#:~:text=based%20on%20the%20description%20and%20parameters) | 2026-12-20 | 8.3 P4 阅读模式原文链接，截图留作备查 |
 | [design/errors.png](design/errors.png) | [Anthropic · Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents#:~:text=specific%20and%20actionable%20improvements) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
-| [design/demand.png](design/demand.png) | [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents#:~:text=maintain%20lightweight%20identifiers) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
+| [design/demand.png](design/demand.png) | [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#:~:text=maintain%20lightweight%20identifiers) | 2026-12-20 | 8.3 P9、P12 按需取数，P12 可放大原文 |
 | [design/range.png](design/range.png) | [Anthropic · Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents#:~:text=some%20combination%20of%20pagination) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
-| [design/context.png](design/context.png) | [LangChain · Context Engineering for Agents](https://www.langchain.com/blog/context-engineering-for-agents#:~:text=General%20categories%20of%20context%20engineering) | 2026-12-20 | 8.3 P6 阅读模式原文链接，截图留作备查 |
+| [design/context.png](design/context.png) | [LangChain · Context Engineering for Agents](https://www.langchain.com/blog/context-engineering-for-agents#:~:text=General%20categories%20of%20context%20engineering) | 2026-12-20 | 8.3 P11、P12 长任务策略，P12 可放大四类方法图 |
 | [design/access.png](design/access.png) | [OWASP · Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/#:~:text=Limit%20the%20permissions%20that%20LLM%20extensions) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
 | [design/sandbox.png](design/sandbox.png) | [Anthropic · Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing#:~:text=only%20access%20or%20modify%20specific%20directories) | 2026-12-20 | 8.3 P7 阅读模式原文链接，截图留作备查 |
 | [design/approval.png](design/approval.png) | [OWASP · Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/#:~:text=approve%20high-impact%20actions%20before) | 2026-12-20 | 8.3 P7 阅读模式原文链接，截图留作备查 |
-| [design/trace.png](design/trace.png) | [OpenAI Agents SDK · Tracing](https://openai.github.io/openai-agents-python/tracing/#:~:text=built-in%20tracing) | 2026-12-20 | 8.3 P8 阅读模式原文链接，截图留作备查 |
-| [design/eval.png](design/eval.png) | [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | 2026-12-20 | 8.3 备课参考，不单独出镜 |
+| [design/trace.png](design/trace.png) | [OpenAI Agents SDK · Tracing](https://openai.github.io/openai-agents-python/tracing/#:~:text=built-in%20tracing) | 2026-12-20 | 8.3 P14 运行记录，材料菜单提供原文和截图 |
+| [design/eval.png](design/eval.png) | [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | 2026-12-20 | 8.4 标准验证流程页参考证据 |
+| [design/langchain-harness.png](design/langchain-harness.png) | [LangChain · Improving Deep Agents with Harness Engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) | 2026-12-20 | 8.4 社区共识展板（收敛与迭代提分参考） |
+| [design/anthropic-harness-evolution.png](design/anthropic-harness-evolution.png) | [Anthropic · Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 2026-12-22 | 8.4 社区共识展板（模型升级后重审旧假设） |
+| [design/anthropic-long-running-table.png](design/anthropic-long-running-table.png) | [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | 2026-12-22 | 8.4 升维收尾页（长程 Coding Agent 4 类故障官方总结表） |
 
 ### 在仓库根目录重新截取引文
 

@@ -122,7 +122,7 @@
   function pptLocation(parent, ppt) {
     if (!ppt) return;
     const current = locators[ppt.section] || locator;
-    const label = current?.label(ppt.id, ppt.step), href = current?.href(ppt.id, ppt.step);
+    const label = current?.label(ppt.id, ppt.step), href = ppt.href || current?.href(ppt.id, ppt.step);
     if (!label || !href) {
       parent.append(node('span', 'PPT 定位待核对：' + ppt.id, 'warning'));
       return;
@@ -181,9 +181,13 @@
             el.dataset.readonlyCue = 'true';
             el.append(node('strong', block.label || '', 'object-cue-label'));
             const content = node('div', undefined, 'object-cue-content');
+            if (block.sourceId) content.append(node('span', block.sourceId + ' '));
             if (block.url) {
-              content.append(externalLink(block.text + ' ↗', block.url));
-              if (block.backup) content.append(externalLink(block.backup.label + ' ↗', block.backup.url));
+              const link = externalLink(block.text + ' ↗', block.url);
+              if (block.linkClass) link.className = block.linkClass;
+              content.append(link);
+              if (block.backup) content.append('　', externalLink(block.backup.label + ' ↗', block.backup.url));
+              if (block.detail) content.append(node('span', '　' + block.detail));
             } else {
               content.append(node('span', block.text || ''));
             }
@@ -304,8 +308,10 @@
         plan.pages.forEach((page,i)=>{
           const current=locators[page.section] || locator;
           const row=body.insertRow(), cell=row.insertCell(), href=current?.href(page.id);
-          cell.append(href ? externalLink(current.label(page.id),href) : node('span',`第 ${i+1} 页（计划）`));
-          cell.append(node('div',page.frames));row.insertCell().textContent=page.content;row.insertCell().textContent=page.progression;
+          if(page.anchor)row.id=page.anchor;
+          cell.append(href ? externalLink(page.position || current.label(page.id),href) : node('span',`第 ${i+1} 页（计划）`));
+          if (!page.position) cell.append(node('div',page.frames));
+          row.insertCell().textContent=page.content;row.insertCell().textContent=page.progression;
         });section.append(table);
       }
     }

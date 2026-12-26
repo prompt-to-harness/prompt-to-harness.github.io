@@ -2,12 +2,11 @@
 
 import json
 import re
-import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CH = Path("courseware/ch08")
-SECTIONS = ("8.1", "8.2", "8.3", "8.4")
+SECTIONS = ("8.1", "8.2", "8.3", "8.4", "8.5")
 SOURCES = {s: f"section-{s}.json" for s in SECTIONS}
 OUTLINES = {s: f"ch08-0{s[-1]}-narrative.md" for s in SECTIONS}
 BOARDS = {s: "storyboard-" + s.replace(".", "-") + ".js" for s in ("8.1", "8.2", "8.3")}
@@ -63,10 +62,18 @@ def fmt(x):
     return json.dumps(x, indent=2, ensure_ascii=False)
 
 
+def clean_md(text):
+    text = text.strip()
+    if text in ("—", "-", ""):
+        return ""
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    return re.sub(r"`([^`]+)`", r"\1", text)
+
+
 def table_row(cols):
     ensure(
         all("\n" not in item and "|" not in item for item in cols),
-        "表格字段中有换行或竖线，旧解析器无法无损处理",
+        "表格字段中有换行或竖线，无法写入 Markdown 表格",
     )
     return "| " + " | ".join(cols) + " |"
 
@@ -226,6 +233,7 @@ def render_linked(story, queries, sources, used):
     links = story["links"]
     primary = links[0]["promptKey"]
     refs = []
+    source_items = []
     for link in links:
         source = link["source"]
         ensure(source in sources, sid + " 画面素材未登记 " + source)
@@ -238,13 +246,14 @@ def render_linked(story, queries, sources, used):
             sid + " 原问与标注不同",
         )
         refs.append(f"`{source}`（{label}）")
+        source_items.append({"id": source, "label": clean_md(label) or source})
     ensure(story["action"].strip(), sid + " 缺操作")
-    return "<br>".join(refs), dict(
+    return "<br>".join(refs), source_items, dict(
         promptKey=primary, action=story["action"], paragraphs=lines_of(story, queries)
     )
 
 
-def render_section(section, doc, ch, queries, parser):
+def render_section(section, doc, ch, queries):
     ensure(
         doc["schema"] == 1
         and doc["section"] == section
@@ -278,6 +287,7 @@ def render_section(section, doc, ch, queries, parser):
         return re.sub(r"\{\{title:([^{}]+)\}\}", lookup, txt)
 
     all_rows = []
+    board_rows = []
     detail = []
     counts = {}
     voices = {}
@@ -299,6 +309,7 @@ def render_section(section, doc, ch, queries, parser):
                     ensure(sid == section + "-" + scene["id"], sid + " 与页面 ID 不匹配")
                     continue
             ensure(section in BOARDS, sid + " 未设置分镜表，请先保存在 drafts 中")
+            ensure(re.fullmatch(rf"{re.escape(section)}-[1-9]\d*", sid), f"{section} 分镜 ID 无效：{sid}")
             points = expand(story["points"])
             status = story["status"]
             ensure(story["theme"].strip(), sid + " 缺标题")
@@ -307,13 +318,15 @@ def render_section(section, doc, ch, queries, parser):
                 ensure(code not in codes, sid + " PPT 编号重复")
                 codes.add(code)
                 src = f"`{code}`（`{scene['id']}`）"
+                row_sources = [{"id": code, "label": scene["id"], "pptId": scene["id"]}]
                 status = status.replace("{{steps}}", str(len(scene["steps"])))
             elif kind == "web" or (kind == "terminal" and "source" in story["links"][0]):
                 # 带静态代码演示页的终端镜头也有可直接定位的 URL。
-                src, voices[sid] = render_linked(story, queries, sources, used)
+                src, row_sources, voices[sid] = render_linked(story, queries, sources, used)
             else:
                 ensure(kind == "terminal", sid + " 无效画面类型")
                 refs = []
+                row_sources = []
                 prompts = set()
                 for link in story["links"]:
                     t = link["terminal"]
@@ -322,6 +335,7 @@ def render_section(section, doc, ch, queries, parser):
                     q = cases[terms[t]["case"]]
                     prompts.add(q)
                     refs.append(f"`{t}`（{link['label']}）")
+                    row_sources.append({"id": t, "label": clean_md(link["label"]) or t})
                 ensure(len(prompts) == 1, sid + " 两个终端的原问不一致")
                 src = "<br>".join(refs)
                 ensure(story["reading"].strip() and story["action"].strip(), sid + " 缺少阅读说明或操作")
@@ -366,7 +380,7 @@ def render_section(section, doc, ch, queries, parser):
                         voice["shots"].append(
                             {
                                 "title": sh["title"],
-                                "cue": parser["clean_md"](sh["cue"]),
+                                "cue": clean_md(sh["cue"]),
                                 "frame": sh["frame"],
                                 "start": len(voice["paragraphs"]),
                             }
@@ -382,19 +396,40 @@ def render_section(section, doc, ch, queries, parser):
                     )
 
                 read_rows.append("    '" + sid + "': '" + js_quote(story["reading"]) + "',")
+            prefix = "html" if kind == "web" else kind
+            ensure(
+                row_sources
+                and len({item["id"] for item in row_sources}) == len(row_sources)
+                and all(
+                    re.fullmatch(rf"{re.escape(section)}-{prefix}-[1-9]\d*", item["id"])
+                    for item in row_sources
+                ),
+                f"{section} 内容源编号与画面类型不匹配或重复：{sid}",
+            )
+            entry = {
+                "id": sid,
+                "segment": clean_md(g["label"]),
+                "theme": clean_md(story["theme"]),
+                "screenType": kind,
+                "sources": row_sources,
+                "points": clean_md(points),
+                "supplement": clean_md(story["supplement"]),
+                "status": clean_md(status),
+            }
+            if kind == "ppt":
+                entry["pptId"] = scene["id"]
+            board_rows.append(entry)
             all_rows.append(
-                table_row(
-                    [
-                        f"`{sid}`",
-                        g["label"],
-                        story["theme"],
-                        "`PPT`" if kind == "ppt" else "`网页`" if kind == "web" else "`终端`",
-                        src,
-                        points,
-                        story["supplement"],
-                        status,
-                    ]
-                )
+                [
+                    f"`{sid}`",
+                    g["label"],
+                    story["theme"],
+                    "`PPT`" if kind == "ppt" else "`网页`" if kind == "web" else "`终端`",
+                    src,
+                    points,
+                    story["supplement"],
+                    status,
+                ]
             )
     registered = {
         **sources,
@@ -416,35 +451,10 @@ def render_section(section, doc, ch, queries, parser):
                 ),
                 k + " 素材地址无效",
             )
-    overview = "\n".join([COLUMNS, table_row(["---"] * 8), *all_rows])
-    detail = "\n".join([DETAIL, table_row(["---"] * 4), *detail])
-    text = expand("\n".join(doc["teachingMarkdown"])) + "\n"
-    # 8.3 的五段设计逐镜写在分节稿里，八列制作表只供播放器回读。
-    separate = section == "8.3"
-    ensure(
-        text.count("{{overview}}") == int(section in BOARDS and not separate)
-        and text.count("{{detail}}") == int(bool(counts)),
-        section + " 分节稿表格占位不符",
-    )
-    for marker, val in {
-        "overview": overview,
-        "detail": detail,
-        "counts": "、".join(map(str, counts.values())),
-        "total": str(sum(counts.values())),
-        **{"count:" + k: str(v) for k, v in counts.items()},
-    }.items():
-        text = text.replace("{{" + marker + "}}", val)
-    ensure(
-        "{{" not in text and text.strip() and len(text.splitlines()) <= 300,
-        section + " 分节预览缺项、超长或有未解析字段",
-    )
-    # 解析本轮生成的 Markdown，确保读者看到的分镜可无损供播放器使用。
+    # 分节稿 docs/outline/ch08-0X-narrative.md 已与 ch08_sync 解耦，不再由节源生成或反向解析。
     rows = []
     if section in BOARDS:
-        table = text
-        if separate:
-            table = f"<!-- storyboard:start section={section} -->\n{overview}\n<!-- storyboard:end -->"
-        rows = parser["parse_table"](table, section)
+        rows = board_rows
         ensure([r["id"] for r in rows] == [s["id"] for s in stories(doc)], "分镜顺序与节源不符")
         ensure([r["pptId"] for r in rows if "pptId" in r] == [p["id"] for p in slides], "PPT 顺序不同")
         for row in rows:
@@ -456,9 +466,7 @@ def render_section(section, doc, ch, queries, parser):
                 for k in ("promptKey", "action", "paragraphs", "shots"):
                     if k in v:
                         row[k] = v[k]
-    else:
-        ensure("storyboard:start" not in text, section + " 尚未启用分镜表")
-    return text, rows, slides, registered, voices, read_rows
+    return rows, slides, registered, voices, read_rows
 
 
 def check_chapter(ppts, boards):
@@ -495,9 +503,8 @@ def reading_script(ch, read_rows):
 
 def project(docs, bundle=ROOT, *, queries=None):
     """从四份节源、原问和实跑证据生成整章候选，不写文件。"""
-    ensure(set(docs) == set(SECTIONS), "全课需要四份节源")
+    ensure(set(docs) == set(SECTIONS), "全课需要五份节源")
     ch = bundle / CH
-    parser = runpy.run_path(str(ch / TOOL))
     if queries is None:
         queries = load(ch / "queries.json")
     ensure(
@@ -518,10 +525,9 @@ def project(docs, bundle=ROOT, *, queries=None):
     files, boards, sources, voices = {}, {}, {}, {}
     ppts, reading = [], []
     for section in SECTIONS:
-        text, rows, slides, items, lines, blocks = render_section(
-            section, docs[section], ch, queries, parser
+        rows, slides, items, lines, blocks = render_section(
+            section, docs[section], ch, queries
         )
-        files[OUTLINES[section]] = text
         if section in BOARDS:
             boards[section] = rows
             files[BOARDS[section]] = (

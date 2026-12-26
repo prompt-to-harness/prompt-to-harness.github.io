@@ -1,0 +1,26 @@
+/* Keep the native inspector, its tabs and its scroll containers intact. */
+body:has(#course-locations) { box-sizing: border-box; padding-top: 44px; }
+body:has(#course-locations) #app, body:has(#course-locations) #app > div:first-child { height: calc(100dvh - 44px); }
+#course-locations {
+  position: fixed; inset: 0 0 auto; height: 44px; z-index: 1000;
+  display: flex; gap: 10px; align-items: center; padding: 0 14px;
+  background: #103c39; color: white; font: 14px/1.4 system-ui,sans-serif;
+}
+#course-locations :is(select,button) {
+  color: inherit; background: #205853; border: 1px solid #72aaa2;
+  border-radius: 5px; padding: 3px 9px; cursor: pointer; font: inherit;
+}
+#course-locations select { min-width: 100px; max-width: 46vw; color: #102b29; background: #fffdf5; }
+#course-locations output { font-size: 13px; color: #ffdf87; }
+#course-locations button:last-child { margin-left: auto; }
+#course-locations :is(select,button):focus-visible { outline: 2px solid #ffdf87; }
+::highlight(course-near) { background: #ffe495; color: #282002; }
+::highlight(course-here) { background: #ffa833; color: #211600; text-decoration: underline; }
+@media (max-width: 720px) {
+  #course-locations { font-size: 12px; gap: 4px; padding: 0 6px; }
+  #course-locations label, #course-locations output { display:none; }
+}
+#course-locations.collapsed { inset: auto 12px 12px auto; height: auto; padding: 5px; border-radius: 7px; }
+#course-locations.collapsed > :not(:last-child) { display: none; }
+body:has(#course-locations.collapsed) { padding-top: 0; }
+body:has(#course-locations.collapsed) #app, body:has(#course-locations.collapsed) #app > div:first-child { height: 100dvh; }

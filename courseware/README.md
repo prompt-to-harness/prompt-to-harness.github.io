@@ -22,7 +22,11 @@ make serve
 
 第 2 章 2.1 的静态查看器（claude-tap 渲染的大文件）不提交，新检出后先运行一次 `make viewers`（不调用模型，输入固定，生成结果逐字节一致）；之后直接打开或服务都可用。`make check` 会先生成。
 
-PPT 对应口播存在本节目录的 `script.json`（按页面 id 存每页的口播数组），它是这些口播的唯一来源；3.3 的非 PPT 讲述稿沿用 `screen-plan.js`。运行 `sh tools/edit-courseware.sh` 启动本地服务并打开浏览器（服务已在运行就只开浏览器，Ctrl-C 停止；默认同时对局域网只读开放，Pad 和手机按终端打印的地址照稿，编辑仍只限本机页面；只想本机用就加 `--local`），在某节的逐字稿页（`speaker.html`）里，口播按原有段落直接显示为带边框的可编辑文本框，点击即可修改：Enter 或点别处保存，Esc 撤销当前修改；中文输入法选字时不会触发保存。正文按操作提示与口播连续呈现，不在段落间插入画面对照按钮或预览。保存会改写 `script.json`，并由 [`tools/rebuild-lesson.py`](tools/rebuild-lesson.py) 重建 `lesson.js`，改动直接出现在 `git diff` 里。本节开场白（标题 01 之前的几段，存在手写 `lesson.js` 的 `intro` 里）也能这样改，保存直接写回 `lesson.js`。页面里只能改已有的句子；增删步骤、改画面（`html`、`lead`）要改源文件。直接双击打开 HTML 或在公开站点上，逐字稿页保持只读，页头会提示怎么开启编辑。
+PPT 对应口播存在本节目录的 `script.json`（按页面 id 存每页的口播数组），它是这些口播的唯一来源；3.3 的非 PPT 讲述稿沿用 `screen-plan.js`。
+
+运行 `sh tools/edit-courseware.sh` 启动本地服务并打开浏览器。脚本只复用同一工作区、服务代码版本一致的进程。更新服务或同步工具后，若脚本提示版本不一致，先保留草稿，在原终端按 Ctrl-C 停止旧服务，再运行启动命令。默认对局域网只读开放，Pad 和手机可按终端打印的地址照稿，编辑仅限本机。只想本机使用时加 `--local`。
+
+在某节的逐字稿页（`speaker.html`）里，口播按原有段落直接显示为带边框的可编辑文本框，点击即可修改：Enter 或点别处保存，Esc 撤销当前修改；中文输入法选字时不会触发保存。正文按操作提示与口播连续呈现，不在段落间插入画面对照按钮或预览。保存会改写 `script.json`，并由 [`tools/rebuild-lesson.py`](tools/rebuild-lesson.py) 重建 `lesson.js`，改动直接出现在 `git diff` 里。本节开场白（标题 01 之前的几段，存在手写 `lesson.js` 的 `intro` 里）也能这样改，保存直接写回 `lesson.js`。页面里只能改已有的句子；增删步骤、改画面（`html`、`lead`）要改源文件。直接双击打开 HTML 或在公开站点上，逐字稿页保持只读，页头会提示怎么开启编辑。
 
 播放器、设计令牌和全课字体在 [`shared/`](shared/)；字体统一放在 `shared/fonts/`，只在 `shared/tokens.css` 定义。各章只放内容、讲稿和练习；新增文字后按[字体说明](../docs/production/fonts.md)重建子集。
 

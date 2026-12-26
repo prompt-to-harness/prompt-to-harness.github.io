@@ -6,7 +6,7 @@
 .section-topic[aria-current] .section-topic-fill { background: #243042; }
 
 /* 上部为片名与人像，画面在固定位置替换。 */
-.ch08 { --teal: #09695f; --line: #d2cfc3; }
+.ch08 { --actions-top: 628px; --teal: #09695f; --line: #d2cfc3; }
 .ch08 .material-index { color: var(--teal); white-space: nowrap; font-size: 15px; }
 body.ch08[data-mode="slides"] .step-status { display: none; }
 body.ch08[data-mode="slides"] .scene h2 { top: 82px; font-size: 39px; width: 890px; }
@@ -16,12 +16,15 @@ body.ch08[data-mode] .scene.title-only :is(.scene-kicker, .lede, .scene-content,
 body.ch08[data-mode="slides"] .title-only h2 { top: 292px; width: 1168px; font-size: 54px; text-align: center; }
 .story-frame { min-width: 0; line-height: 1.45; }
 .story-diagram { display: block; width: 100%; height: auto; }
-/* 8.1 与 8.2 同页共用标题，画面里的手绘标注随讲述推进。 */
+/* 标题与独立操作固定，播放器按当前步骤的可见边界居中正文。 */
 body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop, .loop-code) h2 {
   top: 90px; font-size: 42px; text-wrap: balance;
 }
 body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop, .loop-code) .lede { display: none; }
-body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop) .scene-content { top: 262px; height: 370px; }
+body.ch08[data-mode="slides"] :is(.agent-intro, .harness-loop, .agent-loop, .harness-design) .scene-content {
+  --body-start: 172px;
+  top: var(--body-start); height: 460px;
+}
 body.ch08[data-mode="scroll"] :is(.agent-loop, .loop-code) .story-frame:not(:last-of-type) { display: none; }
 body.ch08[data-mode="scroll"] .agent-loop .story-frame { overflow-x: auto; }
 body[data-mode="scroll"] .story-frame { padding: 14px 0; }
@@ -51,3 +54,29 @@ body.ch08[data-mode="slides"] .material-slot { height: 306px; font-size: 23px; }
   body[data-mode="scroll"] .fact { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
 }
 #p11 .p-repro[hidden] { display: none; }
+
+/* 8.3.1–2 · 讲师在当前步骤打开资料，关闭后继续。 */
+
+.ch08 .v0-frame .cs-shape { stroke-width: 2; }
+.ch08 .v0-frame .cs-wire { stroke-width: 2; }
+.ch08 .v0-frame .v0-term { fill: #19222f; }
+.ch08 .v0-frame .v0-out text { fill: var(--p-card); }
+.ch08 .v0-frame .v0-command text { fill: #abe2d7; }
+.ch08 .v0-frame .v0-card { fill: #fbfaf6; stroke: #d6d1c3; stroke-width: 1.5; }
+.ch08 .v0-frame .v0-shot-frame { fill: #ffffff; stroke: #d2cdc0; stroke-width: 1.5; }
+.ch08 .v0-frame .v0-shot-bar { fill: #efece2; }
+.ch08 .v0-frame .cs-code { font-family: var(--p-mono); }
+.ch08 .v0-frame [data-shot] { cursor: zoom-in; pointer-events: all; }
+.ch08 .v0-frame [data-shot]:hover { stroke: var(--teal); stroke-width: 2; }
+.ch08 .v0-frame .v0-nav { align-items:center; gap:10px 23px; }
+
+body.ch08[data-mode="slides"] .scene.harness-design:has(.v0-frame) h2 { top:82px; font-size:46px; }
+.ch08 .v0-frame .cs-code { font-variant-ligatures:none; }
+.ch08 .v0-frame .v0-nav .stage-link {
+  min-height:0; padding:1px 0; border:0; border-bottom:1px solid #8eaaa0; border-radius:0;
+  color:var(--teal); font: 18px/1.4 var(--font-body); text-decoration:none; cursor:pointer;
+}
+.v0-image { padding:0; max-width:95vw; background:var(--paper,#fffdf4); border:0; }
+.v0-image button { display:block; margin:8px 16px 8px auto; border:0; background:none; font-size:18px; cursor:pointer; }
+.v0-image img { display:block; max-width:95vw; max-height:82vh; cursor:zoom-out; }
+.v0-image::backdrop { background:#152432ac; }

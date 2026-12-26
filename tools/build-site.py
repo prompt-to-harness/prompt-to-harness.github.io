@@ -88,16 +88,39 @@ def wanted(path: Path, rel: Path) -> bool:
     if rel.parts[0] == 'ch08':
         if rel.parent.as_posix() == 'ch08/materials/external/design':
             return path.name in {
-                'simple.png', 'tools.png', 'aci.png', 'context.png', 'sandbox.png', 'approval.png', 'trace.png',
+                'overlap.png', 'range.png', 'errors.png', 'access.png',
+                'simple.png', 'tools.png', 'aci.png', 'context.png', 'demand.png', 'sandbox.png', 'approval.png', 'trace.png',
+                'eval.png', 'langchain-harness.png', 'anthropic-harness-evolution.png', 'anthropic-long-running-table.png',
+            }
+        if rel.as_posix() == 'ch08/materials/m-series/results.csv':
+            return True
+        if rel.parent.as_posix() == 'ch08/materials/m-series/inspect':
+            return path.name in {'m3-d31.png', 'inspect-batches.png', 'm1-d12.png', 'm2-d12.png'}
+        if rel.parent.as_posix() == 'ch08/materials/m-series/inspect/83':
+            return path.name in {'minimal-d15-tools.png', 'minimal-d15-answer.png',
+                                 'm1-d15-queries.png', 'm1-d15-answer.png',
+                                 'minimal-d15-call.png', 'minimal-d15-compact.png',
+                                 'm1-d15-raw.png', 'm1-d15-compact0.png', 'm1-d15-compact2.png',
+                                 'stats.png', 'ranking.png', 'D01-result.png', 'D03-result.png'}
+        if rel.parent.as_posix() == 'ch08/materials/m-series/inspect/84':
+            return path.name in {
+                'diagnose.txt', 'm1-d33-check.png', 'm1-d12.png', 'm1-d37-check.png', 'm2-d14.png',
+                'm3-d34.png', 'm3-d36.png', 'm3-d36-answer-context.png', 'm3-d36-reply4.png', 'm3-d36-delivery.png',
+                'kimi-d36.png', 'kimi-d32.png',
             }
         if rel.parent.as_posix() == 'ch08/materials/m-series/replay':
             return path.name in {'index.html', 'd36.html', 'replay.css', 'replay.js'}
         if rel.parent.as_posix() == 'ch08/materials/m-series/walkthrough':
             return path.name in {'index.html', 'walkthrough.css', 'source.js', 'walkthrough.js'}
+        if rel.parent.as_posix() == 'ch08/product-sdk':
+            return path.name in {'main.py', 'REQUIREMENT.md', 'README.md'}
+        if rel.parent.as_posix() == 'ch08/product-sdk/support':
+            return path.name in {'prompt.py', 'isolate.py', 'runtime.py', 'limits.py'}
         return len(rel.parts) == 2 and path.name in {
             'index.html', 'chapter.css', 'agent-intro.css', 'harness-loop.css',
-            'chapter.js', 'agent-ink.js', 'agent-intro.js', 'harness-loop.js',
-            'storyboard.js', 'chapter-player.js', 'harness-design.js', 'harness-design.css',
+            'chapter.js', 'chapter-slides.js', 'agent-ink.js', 'agent-intro.js', 'harness-loop.js',
+            'bookmarks.js', 'bookmarks.json', 'source-focus.js', 'source-focus.css',
+            'storyboard.js', 'chapter-player.js', 'v0-tools.js', 'harness-design.js', 'sdk-reuse.js', 'harness-design.css',
         }
     if rel.parts[0] == 'ch07':
         return ch07_in_release(rel)
@@ -167,7 +190,7 @@ def prepare_ch08_release(out: Path):
     lesson = read_lesson(ROOT / 'courseware/ch08/lesson.js')
     lesson['publicSlides'] = True
     lesson['scenes'] = [scene for scene in lesson['scenes']
-                        if scene['segment'].split()[0] in {'8.1', '8.2', '8.3', '8.4'}]
+                        if scene['segment'].split()[0] in {'8.1', '8.2', '8.3', '8.4', '8.5'}]
     for scene in lesson['scenes']:
         del scene['script']
         scene['steps'] = [scene['title']] * len(scene['frames'])

@@ -45,11 +45,19 @@
 
 <a id="tool-granularity"></a>
 
-### 工具粒度对照
+### 工具粒度对照（8.3.2 独立实验 · 已完成 D15 首轮实测）
 
-[8.3 的工具设计](../outline/ch08-03-narrative.md#tool-design)借社区案例说明工具怎样分配工作。若要判断专用接口是否值得做，可以对照 `query(sql)` 与按数据集找候选、按 ID 读明细的工具。两边使用同一只读快照、底层能力、调用协议、返回限制、模型和预算，只变接口粒度。问题按[评测开发集](../../courseware/ch07/materials/dataset/evals/queries.json)原样取用。
+[8.3 的工具设计](../outline/ch08-03-narrative.md#tool-design)用三版手写工具同题对照说明接口粒度与权限边界的取舍：
 
-记录每种方案的填参错误、实际调用、依据、交付、耗时和用量。两边没有差别也保留结果。若要验证工具描述的效果，另做一次只改说明的对照。实验代码放在 `productbuild` 的独立实验目录，不改产品和正式评测输入。
+1. **① 8.2 极简版**（[minimal-agent/agent.py](../../courseware/ch08/materials/minimal-agent/agent.py)）：仅 `search_datasets(keyword)`，缺 `n_cameras` 列且 `LIMIT 5`，无法完成 D15。
+2. **② 8.3 V0 通用版**（[product/tools_m1.py](../../courseware/ch08/product/tools_m1.py)）：单一受控只读 `query(sql)`，可泛化到任意查询，需在执行层补齐只读连接与 `permit` 白名单硬控。
+3. **③ 手写专用 3 工具版**（[tool-granularity/agent.py](../../courseware/ch08/materials/tool-granularity/agent.py)，说明见 [README.md](../../courseware/ch08/materials/tool-granularity/README.md)）：拆为 `get_dataset_stats`、`rank_datasets`、`get_camera_channels` 三个结构化只读工具（原生 Function Calling，无 SDK，Schema 共 1,484 字节），自动落盘 Inspect `.eval` 到 `lab-runs/ch08-tool-granularity/logs/`。
+
+**2026-12-21 Kimi 单题实测记录（D15 · `kimi-k3.1-pro` · 350 份快照）**：
+
+- **专用 3 工具版**：**3 轮请求、3 次工具调用、4,365 tokens、47.9s**，正常交付。第 1 轮并发调用 `get_dataset_stats(n_cameras)`（350/350、最大 23）和 `rank_datasets(n_cameras, desc, limit=1)`；第 2 轮调用 `get_camera_channels(["Voxel51/trex-dataset-23ep"])` 取回 23 条明细；第 3 轮交出准确数字与 `3 常规视觉 + 20 触觉` 口径。因模型自填 `limit=1`，仅查了并列第一的其中一份（未列出 `zekaiwang/trex_dataset`），印证“接口锁死边界但参数选择仍须看 Trace 核验”。
+- **历史方案背景核对（未入正式课件）**：同日用 `kimi-k3.1-pro` 对比了 `productbuild` 分支下的 R7 自定义 JSON DSL 版（前两轮 `read` 查对，第 3 轮拼复杂 `answer` JSON 超过写死的 45s 超时中断，5,486 tokens）与 `codex/lerobot-sdk-from-requirement` 的 SDK 4 工具版（2 轮 1 次调用 `read`、3,805 tokens 跑通）。为避免 SDK 背后隐藏框架 Harness 干扰教学，8.3.2 选用上述纯手写专用 3 工具版作对照。
+- **使用边界**：单题对照仅用于 8.3.2 讲解“通用灵活 vs 专用安全”取舍与模型能力匹配，不改产品代码、不计入 8.4 整批评测。若需扩展至多题批量对照，再另立实验批次记录填参错误、调用数、依据与耗时。
 
 <a id="context-validation"></a>
 
@@ -84,7 +92,15 @@
 | [产品页](http://127.0.0.1:8866/) · 第 13 镜 | 录前在仓库根目录执行 [Kimi 启动命令](../../courseware/ch08/materials/m-series/README.md#kimi)，确认教学版 M1 和页头 `kimi-k3.1-pro · high`。现场输入 D15 原问并点一次「查询」 | 提交会调用真实模型，可能产生费用。不要展示密钥或配置窗口。看「运行日志」和「最终回答」，如实说明这次查了什么、是否交付。若中断，说明当前停点后转第 27 镜 |
 | Inspect View 主讲，备用[公开选段](../../courseware/ch08/materials/m-series/replay/index.html#start) · 第 27 镜及第 14–18 镜 | 2026-12-20，教学版 M1，MiniMax-M4 high，350 份快照，D15 五次独立复跑中的第三次。第 19 镜交验时可回看[最终回答](../../courseware/ch08/materials/m-series/replay/index.html#answer) | 先说明已切到另一条记录。按 f 聚焦单轮，j / k 切换。第 17 镜切 P9，再回第三轮 Summary。该记录来自命令行，`done` 代表交出正文。Kimi 现场页面只对应第 13 镜 |
 
-**核对原档。** MiniMax 第三次实测的 `.eval` 文件 SHA-256 为 `a176a814f4739db113b7aba3eaf2d9d71b5f3e53f2236aa9ed0f30fb1d27613d`。在另一终端将 `M1_LOG_DIR` 指向仅含这份原档的本机目录，运行 `uv run --locked inspect view --log-dir "$M1_LOG_DIR" --port 7689`。核对任务 `ch08-M1`、样本 `D15`、三次模型请求、四次工具调用和一次 `done`。原档只在本机保留，没有原档时使用脱敏选段。
+**启动 D15 的 Inspect View。** [PPT](../../courseware/ch08/index.html?mode=slides&step=0#p11general) 和[逐字稿](../../courseware/ch08/speaker.html#v0-8.3-7-6)的「D15 第 1 轮」都使用[书签](../../courseware/ch08/bookmarks.json) `inspect-m1-d15` 对应的本机端口 `7575`。在仓库根目录启动一次课件即可。
+
+```sh
+# 与 PPT、逐字稿共用一次启动
+sh tools/edit-courseware.sh --ch08
+# 检查 http://127.0.0.1:8881/__ch08/health 中的 missing 列表
+```
+
+**核对原档。** 点击「D15 第 1 轮」，确认进入样本 `D15` 的 Transcript，首轮能看到 `MAX`、`COUNT(*)` 和 `LIMIT 20`。核对任务 `ch08-M1`、三次模型请求、四次工具调用和一次 `done`。原档 SHA-256 为 `a176a814f4739db113b7aba3eaf2d9d71b5f3e53f2236aa9ed0f30fb1d27613d`，只在本机保留。没有原档时使用[脱敏选段](../../courseware/ch08/materials/m-series/replay/index.html#start)。
 
 **分清其他记录。** 用 `uv run --locked inspect view --log-dir lab-runs/ch08/logs` 查现场新记录，实际查询和回答都可能不同。8.4 使用封存批次，M1-E01 的 D15 有四轮、七次查询。[M1-E01 的 D36 选段](../../courseware/ch08/materials/m-series/replay/d36.html#start)也留给 8.4。
 
@@ -141,21 +157,31 @@ query("SELECT count(*) FROM datasets")["rows"]
 
 ```sh
 uv run --locked python -B - <<'PY'
+# 直接调用工具，先排除模型选错工具或写错查询的影响。
+# 前四项检查已知结果、两种可修正的错误和越权拦停。第 5 项为后面讲展示范围做准备。
 import sys
 sys.path.insert(0, "courseware/ch08/product")
 from tools_m1 import query, run_tool
 from app import ensure_db
 from database import Stop
 
+# 1. 用已知的快照总数做对照。COUNT(*) 返回一行，统计范围覆盖 350 份数据集。
 ensure_db()
 assert query("SELECT count(*) FROM datasets")["rows"] == [[350]]
 print("快照", 350)
+
+# 2. 故意漏传 sql。参数校验应返回提示，程序仍能继续处理下一次调用。
 _, bad = run_tool({"function": {"arguments": "{}"}}, lambda: False)
 assert "error" in bad
 print("参数错误", bad["error"])
+
+# 3. 参数齐全，但列名写错了。保留出错的 camera，模型才有线索改查 n_cameras。
 column = query("SELECT camera FROM datasets")
 assert "no such column: camera" in column["error"]
 print("普通错误", column["error"])
+
+# 4. 这条 PRAGMA 只读表结构，仍然超出了业务授权。M1 必须抛出 Stop。
+# 这里只为继续验收才捕获 Stop。接入模型后，外层循环会结束本次任务。
 try:
     query("PRAGMA table_info(cameras)")
 except Stop as error:
@@ -164,6 +190,8 @@ except Stop as error:
 else:
     raise AssertionError("M1 应拒绝这次结构查询")
 
+# 5. 比较工具限制展示行数和 SQL 自身限制查询范围，两次都看到相同的前 80 行。
+# 全库查询还有 270 行未展示，加 LIMIT 80 后这条 SQL 已经没有剩余行。
 sql = """SELECT id, n_cameras
 FROM datasets
 ORDER BY n_cameras DESC, id"""

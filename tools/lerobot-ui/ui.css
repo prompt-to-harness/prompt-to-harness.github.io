@@ -96,6 +96,8 @@ textarea::placeholder { color: var(--muted); }
 #cancel { padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-weight: 600; white-space: nowrap; }
 #examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #examples button { padding: 6px 12px; font-size: 14px; border: 1px solid var(--line2); border-radius: 18px; background: var(--raised); color: var(--ink2); }
+#run-log:target { outline: 3px solid var(--accent); outline-offset: -3px; }
+#examples button:target { outline: 3px solid var(--accent); outline-offset: 3px; background: var(--accent-soft); }
 #examples button:enabled:is(:hover, :focus-visible) { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
 .sub-hint { font-size: 13px; color: var(--muted); }
 

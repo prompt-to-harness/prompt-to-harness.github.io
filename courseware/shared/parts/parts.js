@@ -67,3 +67,86 @@
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
 })();
+
+
+// 独立材料入口和正文居中分别接入。旧课未标记的页面保持原布局。
+(() => {
+  function prepareActions(nav) {
+    if (nav.querySelector('.slide-materials')) return;
+    const actions = nav.querySelectorAll(':is(a,button):not([data-reading-only])');
+    if (actions.length < 3) return;
+    const menu = document.createElement('details');
+    menu.className = 'slide-materials';
+    menu.innerHTML = '<summary>材料</summary><div class="slide-material-list"></div>';
+    menu.lastElementChild.append(...actions);
+    nav.append(menu);
+  }
+  function init() {
+    document.querySelectorAll('.slide-actions').forEach(prepareActions);
+    alignArtwork();
+  }
+  function closeMaterials(event) {
+    for (const menu of document.querySelectorAll('.slide-materials[open]')) {
+      if (event?.type === 'click' && menu.contains(event.target) && !event.target.closest('a,button')) continue;
+      menu.open = false;
+      if (event?.key === 'Escape' || (event?.type === 'click' && menu.contains(event.target))) {
+        menu.querySelector('summary').focus({preventScroll: true});
+      }
+    }
+  }
+  // 资料弹窗在 document 捕获阶段接管点击，先收起菜单。
+  window.addEventListener('click', closeMaterials, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMaterials(event);
+  });
+
+  // 独立入口固定在右下角。图内标注、阶段按钮和代码说明随正文一起居中。
+  function alignArtwork() {
+    const frame = document.querySelector('body[data-mode="slides"] .scene:not([hidden]) [data-center-body]:not([hidden],.step-hidden,.step-past)');
+    if (!frame) return;
+    frame.style.removeProperty('--art-center');
+    const scene = frame.closest('.scene');
+    const canvas = scene.getBoundingClientRect();
+    const scale = canvas.width / scene.offsetWidth;
+    if (!scale) return;
+    const bounds = [];
+    function measure(node) {
+      if (node.matches('defs, title, desc')) return;
+      // 嵌套 SVG 用 viewBox 裁切截图，整张原图的尺寸不能计入可见范围。
+      if (node.matches('svg')) {
+        const m = node.parentNode.getScreenCTM();
+        bounds.push(new DOMRect(m.e + node.x.baseVal.value * m.a, m.f + node.y.baseVal.value * m.d,
+          node.width.baseVal.value * m.a, node.height.baseVal.value * m.d));
+      } else if (node.querySelector('svg')) {
+        for (const child of node.children) measure(child);
+      } else {
+        const rect = node.getBoundingClientRect();
+        if (rect.width || rect.height) bounds.push(rect);
+      }
+    }
+    for (const part of frame.children) {
+      if (part.matches('.slide-actions') || !part.getClientRects().length) continue;
+      const svg = part.matches('svg') ? part : part.querySelector('svg.course-sketch');
+      if (svg) {
+        for (const child of svg.children) measure(child);
+      } else {
+        bounds.push(part.getBoundingClientRect());
+      }
+    }
+    if (!bounds.length) return;
+    const edge = (key, fn) => fn(...bounds.map(rect => rect[key]));
+    const top = scene.querySelector('h2').getBoundingClientRect().bottom;
+    const actionsTop = parseFloat(getComputedStyle(scene).getPropertyValue('--actions-top') || '628');
+    const bottom = canvas.top + actionsTop * scale;
+    const dx = (canvas.left + canvas.right - edge('left', Math.min) - edge('right', Math.max)) / 2;
+    const dy = (top + bottom - edge('top', Math.min) - edge('bottom', Math.max)) / 2;
+    frame.style.setProperty('--art-center', dx / scale + 'px ' + dy / scale + 'px');
+  }
+  document.fonts.ready.then(alignArtwork);
+  document.addEventListener('lesson-position', () => {
+    closeMaterials();
+    init();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

@@ -550,3 +550,24 @@ body[data-mode='slides'] .p-repro-body{width:820px;max-height:560px;overflow:aut
 .p-code .at{display:block;color:var(--p-muted);background:#F1EEE4;margin:0 -12px;padding:0 12px}
 body[data-mode='slides'] .p-pop-body{position:absolute;left:0;right:0;top:-96px;height:478px;overflow:auto;z-index:8;margin:0;box-shadow:0 8px 28px rgba(24,32,43,.22)}
 
+
+body[data-mode="slides"] [data-center-body] > :not(.slide-actions) {
+  translate: var(--art-center, none);
+}
+/* 独立入口统一靠右下，三项起全部收入上拉菜单。 */
+body[data-mode="slides"] [data-center-body]:has(> .slide-actions) { position: relative; }
+body[data-mode="slides"] .slide-actions {
+  position: absolute; right: 0; top: calc(var(--actions-top, 628px) - var(--body-start, 262px)); margin: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 22px; z-index: 2;
+}
+.slide-materials:not([open]) > div { display:none; }
+.slide-materials summary {
+  min-height:0; padding:1px 0; border:0; border-radius:0;
+  color:var(--p-muted); font: 16px/1.4 var(--font-body); text-decoration:none; cursor:pointer;
+}
+.slide-materials { position:relative; }
+.slide-material-list {
+  position:absolute; bottom:100%; right:0; width:max-content; max-width:90vw; max-height:390px; overflow:auto; display:grid; justify-items:start; gap:10px;
+  background:var(--p-card); border:1px solid var(--p-rule); padding:18px; border-radius:8px; z-index:3;
+}
+body[data-mode="scroll"] .slide-actions { justify-content: flex-end; }

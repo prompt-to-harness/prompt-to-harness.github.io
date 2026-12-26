@@ -14,7 +14,7 @@
     ).join('') + '<p>两个服务就绪后，点「打开两版产品」。结束时在两个终端分别按 Ctrl+C。</p>',
   };
   const gap = scenes.find(scene => scene.id === 'p11');
-  if (!window.lesson.publicSlides && gap) {
+  if (!window.lesson.publicSlides && gap && gap.view !== 'v0') {
     const question = gap.cues[2].prompt.replaceAll("'", "'\\''");
     const command = `uv run python courseware/ch08/materials/minimal-agent/agent.py '${question}'`;
     gap.repro = {
@@ -32,12 +32,8 @@
       }).join(''),
     };
   }
-  const oldCues = new Map();
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
-    scene.frames.forEach(({legacyCue}, step) => {
-      if (legacyCue) oldCues.set(legacyCue, {id: scene.id, step});
-    });
     scene.singleStop = scene.layout === 'title-only';
     scene.seconds = scene.singleStop ? 1 : scene.steps.length;
     scene.stepTopics = scene.singleStop ? [scene.topic] : scene.frames.map(frame => frame.topic || scene.topic);
@@ -45,18 +41,30 @@
       window.storyboard.render(scene, cue, step, locator).outerHTML
     ).join('');
   }
-  // 旧备课链接仍定位到原口播，页码和目录只使用合并后的节标题页。
+  // 页集已经固定。旧版 deck 参数仅用一次，区分旧图版和原稿的同名锚点。
   function resolveOldSlide() {
+    const {slideById, slideSections, slideForCue, legacySlides} = window.lesson;
     const url = new URL(location.href);
     const id = url.hash.slice(1);
-    if (!id || scenes.some(scene => scene.id === id)) return;
-    // 只换锚点可能带着上一页的步数，越界时落在旧页的第一段。
-    const prefix = id + '-step-';
-    const target = oldCues.get(prefix + (Number(url.searchParams.get('step')) + 1)) || oldCues.get(prefix + 1);
-    if (!target) return;
-    url.hash = target.id;
-    url.searchParams.set('step', target.step);
-    history.replaceState(history.state, '', url);
+    const step = Math.max(0, Math.trunc(Number(url.searchParams.get('step')) || 0));
+    const deck = url.searchParams.get('deck');
+    const alias = slideSections.get(deck)?.deckAliases?.[id];
+    url.searchParams.delete('deck');
+    const key = id + '-step-' + (step + 1);
+    // 有效的展示步优先。已撤下的场景和越界的原稿步号按停点查找。
+    if (alias && slideById.has(alias)) {
+      url.hash = alias;
+      url.searchParams.set('step', 0);
+    } else if (id && step >= (slideById.get(id)?.steps.length ?? 0)) {
+      const target = legacySlides.get(key) || legacySlides.get(id) || slideForCue(key)
+        || legacySlides.get(id + '-step-1') || slideForCue(id + '-step-1');
+      if (target) {
+        url.hash = target.id;
+        url.searchParams.set('step', target.step);
+        if (slideById.get(target.id).cues[target.step].also?.includes(key)) url.searchParams.set('cue', key);
+      }
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
   resolveOldSlide();
   window.addEventListener('hashchange', resolveOldSlide);
@@ -101,6 +109,12 @@
   function updateSectionButtons(scene, mode) {
     const index = sectionLabels.indexOf(scene.segment);
     for (const [direction, offset] of [['previous', -1], ['next', 1]]) {
+      // 阅读和演示复用页脚按钮。进入演示后，普通翻步不能再触发阅读模式的跨节跳转。
+      if (mode === 'slides') {
+        const stepButton = document.getElementById(direction);
+        delete stepButton.dataset.skipTo;
+        stepButton.removeAttribute('title');
+      }
       const button = document.getElementById(direction + (mode === 'slides' ? '-lesson' : ''));
       const label = sectionLabels[index + offset];
       button.disabled = !label;
@@ -173,10 +187,18 @@
       if (commands.hidden) commands.open = false;
     }
     const docLink = document.querySelector('.script-link');
-    if (docLink) docLink.hash = scene.cues[step].id;
-    const page = locator.label(scene.id, mode === 'slides' && !scene.singleStop ? step : undefined);
-    document.querySelector('#page-badge').textContent = page;
-    document.querySelector('#position').textContent = `${page} · ${scene.title}`;
+    const cue = scene.cues[step];
+    const url = new URL(location.href);
+    const from = url.searchParams.get('cue');
+    const sameFrame = cue.also?.includes(from);
+    if (docLink) docLink.hash = sameFrame ? from : cue.id;
+    if (from && !sameFrame) {
+      url.searchParams.delete('cue');
+      history.replaceState(history.state, '', url);
+    }
+    const displayStep = mode === 'slides' && !scene.singleStop ? step : undefined;
+    document.querySelector('#page-badge').textContent = locator.label(scene.id, displayStep);
+    document.querySelector('#position').textContent = window.lesson.slidePosition(scene.id, displayStep);
     if (mode === 'scroll') {
       document.querySelectorAll('.story-frame[hidden]').forEach(frame => { frame.hidden = false; });
     } else {

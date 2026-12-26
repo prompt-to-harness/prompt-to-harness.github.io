@@ -102,7 +102,6 @@ def allowed_outputs(doc, changed, structural=False):
         return {
             render.BOARDS[doc["section"]],
             "storyboard-scripts.json",
-            render.OUTLINES[doc["section"]],
         }
     if changed in leads(doc):
         return {"lesson.js"}

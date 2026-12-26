@@ -7,6 +7,7 @@ from contextlib import closing, contextmanager
 from functools import lru_cache
 from pathlib import Path
 
+# ── 1. 只读快照路径与业务表/函数白名单 ──
 CH07 = Path(__file__).resolve().parents[2] / "ch07"
 FILE = CH07 / "product" / "data" / "lerobot.db"
 ARCHIVE = CH07 / "materials" / "dataset" / "lerobot.db.gz"
@@ -28,6 +29,7 @@ class Stop(Exception):
     """仅携带可公开的停止原因。"""
 
 
+# ── 2. 只读连接与快照 SHA-256 完整性校验 ──
 def open_db():
     return db.connect(FILE.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
 
@@ -50,6 +52,7 @@ def schema_info():
     return verified_schema(FILE, (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
 
 
+# ── 3. 执行层安全上下文（只读模式、查询限额、权限回调与 5 秒超时） ──
 @contextmanager
 def readonly(permit, cancelled, *, strict=False):
     """校验快照并应用本版 SQL 授权规则。M3 起关闭双引号字符串兼容模式。"""
@@ -70,6 +73,8 @@ def readonly(permit, cancelled, *, strict=False):
         yield conn
 
 
+# 4. 每条查询最多展示前 80 行。按编码后的字节数计，约 10 KB 的上限可能更早触发。
+# 仍继续计数。超过 5,000 行就停止扫描，用 at_least 和 unseen_at_least 报告下界。
 def window(columns, records):
     """只展示能放下的前缀。空集的 total 为 0，首行过长时有记录但 rows 为空。"""
     rows, size, total = [], len(encode(columns).encode()), 0
@@ -80,6 +85,9 @@ def window(columns, records):
             size += len(encode(row).encode()) + 1
             if size <= 10000:
                 rows.append(list(row))
+    # shown 是实际送回模型的行数。total 是这条 SQL 返回的总行数，unseen 是两者之差。
+    # 同样展示 80 行，全库查询可能还剩 270 行，加 LIMIT 80 后则剩 0 行。
+    # 因此 unseen 为 0 也可能只看了全库的一部分。
     result = dict(columns=columns, rows=rows, shown=len(rows))
     if total <= 5000:
         return dict(result, total=total, unseen=total - len(rows))

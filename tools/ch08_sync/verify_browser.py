@@ -400,8 +400,29 @@ def exercise(dest, url, ctx):
     for i, value in enumerate((first, second + "比较帧率。"), 1):
         expect(a.locator(f"#shot-{i} .instruction:last-child p").first).to_have_text(value)
     slides = [s["slide"] for s in rows.values() if "slide" in s]
+    # 逐字稿保留原始段落。8.3 的演示页按四段核对，P10 回填实验暂留一帧。
+    plan = b.evaluate("""narrationData.ppt.pages.map(s => ({
+        id:s.id, title:s.title, steps:s.cues.map(c => c.id), layout:s.layout, view:s.view,
+    }))""")
+    v0 = [page for page in plan if page.get("view") == "v0"]
+    expected_v0 = [
+        ("p11", 1), ("p11a", 1), ("p11c", 1),
+        ("p11options", 1), ("p11general", 2), ("p11specific", 2), ("p11community", 2), ("p11d", 1),
+        ("p11loop", 2), ("p11e", 1), ("p11scope", 1),
+        ("p12", 1), ("p12a", 2), ("p12b", 2), ("p13", 1),
+    ]
+    actual_v0 = [(page["id"], len(page["steps"])) for page in v0]
+    check(actual_v0 == expected_v0, f"8.3 页序或逐页步骤数不符，实际为 {actual_v0}")
+    # 8.4 多个讲述停点可共用一张图。独立页序检查见 check-ch08-navigation.py。
+    validation_pages = [page for page in plan if page.get("view") == "deck84"]
+    check(bool(validation_pages), "逐字稿没有装入 8.4 演示页")
+    for page in v0 + validation_pages:
+        for step, cue in enumerate(page["steps"]):
+            check(b.locator(f'[id="{cue}"]').count() == 1, f"缺少口播位置 {cue}")
+            check(b.locator(f'[id="{cue}"] a[href$="step={step}#{page["id"]}"]').count() > 0,
+                  f"{cue} 缺少返回 PPT 第 {step+1} 步的链接")
     b.goto(base + "index.html?mode=slides&step=0#" + slides[0]["id"])
-    actual = b.evaluate("window.lesson.scenes.map(s => [s.id, s.lead, s.script])")
+    actual = b.evaluate("window.lesson.sourceScenes.map(s => [s.id, s.lead, s.script])")
     check(len(actual) == len(slides), "PPT 页面数不符")
     for index, slide in enumerate(slides):
         page_id, intro_line, script = actual[index]
@@ -411,6 +432,16 @@ def exercise(dest, url, ctx):
             f"{page_id} 页面顺序或引导语不符",
         )
         check([step.split("\n\n")[1:] for step in script] == texts, f"{page_id} 内嵌口播不一致")
+    start = next(i for i, slide in enumerate(slides) if slide["id"] == "p11")
+    end = next(i for i, slide in enumerate(slides) if slide["id"] == "p13") + 1
+    slides[start:end] = v0
+    start = next(i for i, slide in enumerate(slides) if slide["id"] == "p15")
+    end = next(i for i, slide in enumerate(slides) if slide["id"] == "p18") + 1
+    slides[start:end] = validation_pages
+    ids = [slide["id"] for slide in slides]
+    check(ids == [page["id"] for page in plan], "逐字稿 PPT 目录顺序不符")
+    check(ids == b.evaluate("lesson.scenes.map(s => s.id)"), "演示页顺序不符")
+    for index, slide in enumerate(slides):
         title_only = slide.get("layout") == "title-only"
         for n in range(1 if title_only else len(slide["steps"])):
             if index or n:
@@ -424,7 +455,14 @@ def exercise(dest, url, ctx):
                 expect(active.locator(".lede")).to_be_empty()
                 expect(active.locator(".segment-bar")).to_be_hidden()
                 continue
-            expect(active.locator(".story-frame:visible")).to_have_attribute("data-reveal", str(n))
+            visible_frame = active.locator(".story-frame:visible")
+            expect(visible_frame).to_have_count(1)
+            expect(visible_frame).to_have_attribute("data-reveal", str(n))
+            if slide.get("view") in ("v0", "deck84"):
+                expect(active.locator("h2")).to_have_text(slide["title"])
+                cue = slide["steps"][n]
+                check(b.locator(".script-link").get_attribute("href").endswith("#" + cue),
+                      f'{slide["id"]} 第 {n+1} 步未定位到 {cue}')
             if slide is page_data and n == 0:
                 expect(active.locator(".lede")).to_have_text(lead)
     # 一页可保留多个口播停点。直达任一停点仍能回到对应的逐字稿段落。
@@ -479,8 +517,7 @@ def exercise(dest, url, ctx):
     )
     shots[0], shots[1] = shots[1], shots[0]
     narrative = dest / "docs/outline/ch08-02-narrative.md"
-    check(narrative.read_bytes() != outlines[narrative], "镜头调序未同步到分节稿")
-    outlines[narrative] = narrative.read_bytes()
+    check(narrative.read_bytes() == outlines[narrative], "镜头调序不应修改已解耦的分节稿")
     verify(reordered=True)
 
     # 8.2 结构已变化，但 8.4 同一旧页面上的段落和结构版本仍有效。

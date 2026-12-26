@@ -31,7 +31,8 @@
 }
 .object-cue + .object-cue { margin-top: 6px; }
 .object-cue-ppt { --cue-edge: #728da2; --cue-fill: #edf2f5; }
-.object-cue-web, .object-cue-browser { --cue-edge: #779881; --cue-fill: #edf3ee; }
+.object-cue-web, .object-cue-browser, .object-cue-optional { --cue-edge: #779881; --cue-fill: #edf3ee; }
+.object-cue-optional .object-cue-label { flex: 0 0 auto; color: #365044; }
 .object-cue-terminal, .object-cue-spec { --cue-edge: #93829f; --cue-fill: #f1eef4; }
 .object-cue-shot {
   --cue-edge: #6f8a7d;

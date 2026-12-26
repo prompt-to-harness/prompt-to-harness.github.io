@@ -52,11 +52,13 @@ window.ch08Storyboard["8.1"] = [
     "sources": [
       {
         "id": "8.1-html-1",
-        "label": "Workflow 运行日志"
+        "label": "Workflow 运行日志",
+        "url": "http://127.0.0.1:8863/#run-log"
       },
       {
         "id": "8.1-html-2",
-        "label": "Agent 运行日志"
+        "label": "Agent 运行日志",
+        "url": "http://127.0.0.1:8865/#run-log"
       }
     ],
     "points": "Workflow 右侧沿第 7 课五个固定阶段走分支（D01/D04 跳过准备证据，安装题判为无关直接跳到回答）；Agent 右侧呈现「思考与决策（模型）」和「工具查询（代码）」交替的运行链路，由模型决定要不要查、怎么查。",
@@ -83,16 +85,16 @@ window.ch08Storyboard["8.1"] = [
       },
       {
         "id": "8.1-html-3",
-        "label": "同题重跑 #1（预设"
+        "label": "D01 同题实跑 · Kimi high"
       },
       {
         "id": "8.1-html-4",
-        "label": "同题重跑 #2（预设"
+        "label": "D01 同题实跑 · Kimi low"
       }
     ],
     "points": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照重跑快照），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。不追因、不打分。",
     "supplement": "教学重点一致：问题不变时，Agent 的运行路径不是写死的，可能变也可能正好相同。",
-    "status": "现场重跑为主，8.1-html-3～4 留作课前快照预设位",
+    "status": "现场同配置重跑。两份备查原档的推理强度不同，限于观察 SQL 与工具调用，不能据此判断同配置复跑的变化。",
     "promptKey": "D01",
     "action": "在同一版 Agent 里把刚才的 D01 或 D04 再跑一次（或对照课前保存的重跑记录），并排看两次运行链路里的轮数、SQL 和返回结果，定位首次差异或一路相同到结束。",
     "paragraphs": [
@@ -108,16 +110,16 @@ window.ch08Storyboard["8.1"] = [
     "sources": [
       {
         "id": "8.1-html-5",
-        "label": "D04 统计计数对照"
+        "label": "D04 统计计数 · MiniMax"
       },
       {
         "id": "8.1-html-6",
-        "label": "LeRobot 安装无关题对照"
+        "label": "LeRobot 怎么安装？· 现场示例"
       }
     ],
     "points": "把刚才测过的三类问题放在一起回看：D01（排名）、D04（统计计数）和「LeRobot 怎么安装？」（与数据集无关），对照 Agent 运行链路如何随任务变化，抛出“光看又查了一次，能看出是谁选的吗？”回到 PPT。",
     "supplement": "讲完直接回到 8.1-6（p03）。",
-    "status": "现场复盘三题为主，8.1-html-5～6 留作对照快照预设位",
+    "status": "D04 可查 M3 原始运行记录，安装题定位到产品现场示例。",
     "promptKey": "D04",
     "action": "把刚才测过的三类问题放在一起回看：D01（排名）、D04（统计计数）和「LeRobot 怎么安装？」（无关题），对照 Agent 运行链路的变化，讲完返回 PPT 分工归纳页（p03）。",
     "paragraphs": [
