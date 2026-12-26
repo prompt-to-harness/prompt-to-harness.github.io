@@ -129,14 +129,14 @@ window.lessonSources = {
   },
   "8.4-html-4": {
     "title": "Inspect · D36 分组回执与 D31 退步",
-    "task": "8.4.4-6 · 核实收益与退步",
+    "task": "8.4.4-5 · 核实收益与退步",
     "need": "依次查看 D36 的分组参数、回执、引用和整题复核，再查 D31 评分与待确认项。",
     "url": "http://127.0.0.1:7575/#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt",
     "localOnly": true
   },
   "8.4-html-5": {
     "title": "Inspect · 同一工具下两种模型的取证策略",
-    "task": "8.4.4-9 · 同版换模型对照",
+    "task": "8.4.4-7 · 同版换模型对照",
     "need": "在 Inspect View 左右并排打开 M3-E03（MiniMax）与 M3-E02（Kimi）的 D36，对比原文覆盖度差异，备查 D32 反例。",
     "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=Nt7t6Z2fTLNvBbKZM42Sdz",
     "localOnly": true

@@ -182,12 +182,12 @@ def check_materials(page, base):
         "p11e/0": materials["p11e-step-1"],
         "p12a/1": materials["p12a-step-2"],
         "p18diag/0": materials["p17-step-3"],
-        "p25/0": sum((materials[f"p18-step-{i}"] for i in [4, 7, 10]), []),
+        "p25/0": sum((materials[f"p18-step-{i}"] for i in [8, 9, 10]), []),
         "p15c/0": materials["p16-step-2"],
         "p15versions/0": materials["p15-step-3"],
         "p20check/0": materials["p18-step-3"],
-        "p22/0": materials["p18-step-6"],
-        "p24/0": materials["p18-step-9"],
+        "p22/0": materials["p18-step-5"],
+        "p24/0": materials["p18-step-7"],
         "p28/0": materials["p19sdk-step-1"],
         "p29/0": materials["p19sdk-step-2"] + materials["p19sdk-step-3"],
     }
@@ -219,7 +219,7 @@ def check_materials(page, base):
     ]
     assert by_step["p15c/0"][0][1].endswith("event=fuaD8R2uAKehbBRex3cytW")
     assert [url for _, url in by_step["p15versions/0"]] == ["http://127.0.0.1:7575/"]
-    assert reference == page.locator("#p18-step-9 .object-cue-web a:nth-of-type(2)").evaluate(
+    assert reference == page.locator("#p18-step-7 .object-cue-web a:nth-of-type(2)").evaluate(
         "a => [a.textContent, a.href]")
     assert reference[1].endswith(f"/{kimi}.eval/samples/sample/D32/1/scoring")
 
