@@ -309,13 +309,21 @@
       "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf#page=9:~:text=Each%20tool%20should%20have%20a%20standardized%20definition",
       "title": "OpenAI · A Practical Guide to Building Agents"
     },
+    "code-check-interactive": {
+      "kind": "code",
+      "section": "8.3",
+      "file": "materials/m-series/tool-check.txt",
+      "title": "V0 只读工具交互验收",
+      "positions": [
+        "code-check-unit"
+      ]
+    },
     "code-checks": {
       "kind": "code",
       "section": "8.3",
       "file": "../../docs/agents/lesson-8-experiments.md",
       "title": "V0 离线验收脚本",
       "positions": [
-        "code-check-unit",
         "code-check-known",
         "code-check-arg",
         "code-check-column",
@@ -861,11 +869,11 @@
       ]
     },
     "code-check-unit": {
-      "source": "code-checks",
-      "label": "运行完整离线验收",
+      "source": "code-check-interactive",
+      "label": "逐条运行离线验收",
       "lines": [
-        159,
-        204
+        3,
+        19
       ]
     },
     "code-check-known": {

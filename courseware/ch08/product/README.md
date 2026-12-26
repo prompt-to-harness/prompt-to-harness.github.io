@@ -20,7 +20,7 @@ python3 courseware/ch08/product/app.py
 命令行跑单题或带 Inspect 日志启动教学版网页（自动落盘 `.eval` 到 `lab-runs/ch08/logs/`）：
 
 ```sh
-uv run python courseware/ch08/product/run.py M1 D15
+uv run python courseware/ch08/product/run.py M1 --question '摄像头最多的数据集有几个摄像头？'
 uv run python courseware/ch08/product/run.py M1 --web
 ```
 

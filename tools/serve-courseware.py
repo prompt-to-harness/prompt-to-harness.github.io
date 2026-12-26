@@ -287,7 +287,7 @@ def product_urls(story_id):
 
 class Handler(SimpleHTTPRequestHandler):
     def guess_type(self, path):
-        if Path(path).suffix.lower() == '.md':
+        if Path(path).suffix.lower() in {'.md', '.py'}:
             return 'text/plain; charset=utf-8'
         return super().guess_type(path)
 

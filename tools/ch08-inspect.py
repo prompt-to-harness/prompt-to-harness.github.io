@@ -20,6 +20,7 @@ PORT = 7575
 RUNS = ROOT / "lab-runs"
 REPLAYS = ROOT / "courseware/ch08/materials/inspect"
 LIVE = RUNS / "ch08-minimal-agent/logs"
+LIVE_M1 = RUNS / "ch08/logs"
 
 
 def filenames():
@@ -57,13 +58,14 @@ def originals(names, folder):
             yield path
 
 
-def sync_live(logs, stop):
-    # 8.2 现场实跑会在启动后才产生新文件。仅接收该演示的已封口 ZIP，原子替换供刷新查看。
+def sync_live(logs, stop, registered):
+    # 现场实跑在启动后产生新文件。只接收已封口的日志，不覆盖登记的固定回放。
     versions = {}
     while not stop.is_set():
-        for path in LIVE.glob("*_minimal-agent_*.eval"):
+        paths = list(LIVE.glob("*_minimal-agent_*.eval")) + list(LIVE_M1.glob("*_M1_*.eval"))
+        for path in paths:
             try:
-                if path.is_symlink() or not path.is_file():
+                if path.name in registered or path.is_symlink() or not path.is_file():
                     continue
                 stamp = path.stat().st_mtime_ns
                 if versions.get(path) == stamp or not zipfile.is_zipfile(path):
@@ -74,7 +76,7 @@ def sync_live(logs, stop):
                     tmp.replace(logs / path.name)
                     versions[path] = stamp
             except OSError as exc:
-                print(f"同步 8.2 记录失败 {exc}", flush=True)
+                print(f"同步现场记录失败 {exc}", flush=True)
         stop.wait(1)
 
 
@@ -110,7 +112,7 @@ def main():
         )
         print(f"Inspect View http://{HOST}:{PORT}/ · 回放 {len(names)-len(missing)}/{len(names)}", flush=True)
         stop = threading.Event()
-        worker = threading.Thread(target=sync_live, args=(logs, stop), daemon=True)
+        worker = threading.Thread(target=sync_live, args=(logs, stop, names), daemon=True)
         worker.start()
         try:
             uvicorn.run(AsyncFilesystemMiddleware(app, fs=AsyncFilesystem()),

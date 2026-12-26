@@ -1,4 +1,4 @@
-"""直接运行一个版本：传评测题号跑命令行，或加 --web 打开本机网页，自动落盘 Inspect 日志。"""
+"""直接运行一个版本：传问题或评测题号，或加 --web 打开本机网页。"""
 import argparse
 from functools import cache
 import json
@@ -22,8 +22,7 @@ def questions():
 
 # ── 2. 一份事件双去向（publish 同时分发给展示端和 Trace 记录器） ──
 def run_logged(question, ask, emit, cancelled=lambda: False, *, version="M1", model=MODEL,
-               reasoning_effort="high", log_dir=DEFAULT_LOG_DIR, strict=True):
-    sample_id = next((i for i, q in questions().items() if q == question), "custom")
+               reasoning_effort="high", log_dir=DEFAULT_LOG_DIR, strict=True, sample_id="custom"):
     trace = Trace(question, version, model, sample_id, log_dir)
 
     def publish(kind, **event):
@@ -47,11 +46,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", type=str.upper, choices=("M1", "M2", "M3", "M4"))
     parser.add_argument("case", nargs="?", type=str.upper, help="第 7 课题号，如 D15、D36")
+    parser.add_argument("--question", help="直接输入问题原文")
     parser.add_argument("--web", action="store_true", help="启动本机网页")
     parser.add_argument("--port", type=int, default=8866)
     args = parser.parse_args()
-    if bool(args.case) == args.web:
-        parser.error("请选择一个题号或使用 --web")
+    if sum((bool(args.case), args.question is not None, args.web)) != 1:
+        parser.error("请选择一个题号、使用 --question 输入问题，或使用 --web")
+    if args.question is not None and not args.question.strip():
+        parser.error("问题不能为空")
     if args.case and args.case not in questions():
         parser.error(f"评测集没有题号 {args.case}")
 
@@ -72,10 +74,11 @@ def main():
             except KeyboardInterrupt:
                 session.cancel.set()
     else:
-        question = questions()[args.case]
-        print(args.version, args.case, question, flush=True)
+        question = args.question if args.question is not None else questions()[args.case]
+        print(args.version, question, flush=True)
         runner(question, live(key), show_answer, model=os.getenv("LLM_MODEL") or MODEL,
-               reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "high"))
+               reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "high"),
+               sample_id=args.case or "custom")
 
 
 if __name__ == "__main__":

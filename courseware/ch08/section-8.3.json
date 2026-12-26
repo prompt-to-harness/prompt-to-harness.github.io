@@ -22,10 +22,10 @@
       "url": "product/database.py#code-m1-bounds"
     },
     "8.3-terminal-4": {
-      "title": "V0 离线验收脚本与用法",
-      "task": "先验收只读工具，再核对两次 80 行",
-      "need": "在原文件中定位V0 离线验收脚本与用法。",
-      "url": "../../docs/agents/lesson-8-experiments.md#code-check-unit"
+      "title": "V0 只读工具交互验收",
+      "task": "逐条验证只读工具的正常查询、错误提示和越权拦截",
+      "need": "在终端逐条运行四个测试，核对查询结果、错误提示与 Stop。",
+      "url": "materials/m-series/tool-check.txt#code-check-unit"
     },
     "8.3-terminal-5": {
       "task": "M1 · 首轮输入 · agent.py",
@@ -306,7 +306,7 @@
               {
                 "id": "step1",
                 "place": "先排除工具本身的问题",
-                "action": "点「核对脚本与用法」，在仓库根目录运行启动命令。看到 >>> 后执行第 1 行，对照快照数量。",
+                "action": "点「V0 只读工具交互验收」，在仓库根目录运行启动命令。看到 >>> 后执行第 1 条，对照快照数量。",
                 "frame": {
                   "legacyCue": "p30a-step-3"
                 },
@@ -332,7 +332,7 @@
               {
                 "id": "step2",
                 "place": "普通错误可以修正",
-                "action": "在同一个 >>> 提示符下依次执行第 2、3 行。把 camera 改成 n_cameras，重试第 3 行。",
+                "action": "在同一个 >>> 提示符下依次执行第 2、3 条。把 camera 改成 n_cameras，再试一次。",
                 "frame": {},
                 "paragraphs": [
                   {
@@ -344,10 +344,10 @@
               {
                 "id": "step3",
                 "place": "为什么只读操作也可能越权？",
-                "action": "执行第 4 行，看到 Stop 后回到课件，指 PRAGMA table_info(cameras) 和下方的列名、类型，再对照 M1 允许读取的表内数据，最后指向停止本次任务。",
+                "action": "执行第 4 条，看到 Stop 后回到课件，指 PRAGMA table_info(cameras) 和下方的列名、类型，再对照 M1 允许读取的表内数据，最后指向停止本次任务。",
                 "frame": {
                   "source": "8.3-terminal-4",
-                  "linkLabel": "V0 离线验收脚本与用法"
+                  "linkLabel": "V0 只读工具交互验收"
                 },
                 "paragraphs": [
                   {
@@ -356,7 +356,7 @@
                   },
                   {
                     "id": "v02",
-                    "text": "现在对着 V0 工具一键跑离线测试，一次性验证三件事：正常查询能不能对上快照总数、传错参数或列名时会不会给出清晰提示而不崩溃、遇到越权命令能不能直接拦停。"
+                    "text": "现在对着 V0 工具逐条运行离线测试，看三件事：正常查询能不能对上快照总数，漏传参数或写错列名时会不会给出清晰提示，遇到越权命令能不能直接拦停。"
                   }
                 ]
               },

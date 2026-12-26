@@ -32,6 +32,44 @@
       }).join(''),
     };
   }
+  if (!window.lesson.publicSlides) {
+    const comparison = scenes.find(scene => scene.id === 'p11a');
+    if (comparison) {
+      const question = window.lesson.queries.D15.text.replaceAll("'", "'\\''");
+      const commands = [
+        ['8.2 最小版', `uv run --locked python courseware/ch08/materials/minimal-agent/agent.py '${question}'`],
+        ['8.3 M1', `uv run --locked python courseware/ch08/product/run.py M1 --question '${question}'`],
+      ];
+      comparison.repro = {
+        label: '命令行运行两版',
+        steps: [{text: '在仓库根目录配置模型密钥后分别运行。完成后在 Inspect View 按各自输出的日志文件名查找。每次运行独立，结果可能与画面中的历史记录不同。'}],
+        html: commands.map(([label, command]) => {
+          const term = document.createElement('div');
+          term.className = 'p-term';
+          term.dataset.copy = term.textContent = command;
+          return `<p>${label}</p>${term.outerHTML}`;
+        }).join('') + '<p><a href="http://127.0.0.1:7575/" target="_blank" rel="noopener">打开 Inspect View ↗</a></p>',
+      };
+    }
+    const demo = scenes.find(scene => scene.id === 'p12b');
+    if (demo) {
+      const question = window.lesson.queries.D15.text.replaceAll("'", "'\\''");
+      const commands = [
+        ['运行 M1 · 原始问题', `uv run --locked python courseware/ch08/product/run.py M1 --question '${question}'`],
+        ['Inspect View · 打开运行日志', "open 'http://127.0.0.1:7575/'"],
+      ];
+      demo.repro = {
+        label: '命令行实跑 M1',
+        steps: [{text: '在仓库根目录配置模型密钥后运行。结束后刷新 Inspect View，按终端打印的日志文件名找到本次记录。模型调用可能产生费用；现场结果与课件历史记录分别核对。'}],
+        html: commands.map(([label, command]) => {
+          const term = document.createElement('div');
+          term.className = 'p-term';
+          term.dataset.copy = term.textContent = command;
+          return `<p>${label}</p>${term.outerHTML}`;
+        }).join(''),
+      };
+    }
+  }
   // 占位页只显示标题。保留每个口播停点的链接，正常翻页时一页只停一次。
   for (const scene of scenes) {
     scene.singleStop = scene.layout === 'title-only';

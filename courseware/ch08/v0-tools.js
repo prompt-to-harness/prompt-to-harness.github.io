@@ -70,7 +70,9 @@
   // 一页对应一个教学判断。保留讲述稿的独立段落坐标，实测与读图分步。
   // 从演示页切到日志和源码后，逐字稿有独立的讲述段。两边共用链接，保留稿件的行号提示。
   const record = id => publicSlides ? null : bookmark(window.ch08Bookmark(id).label,id);
-  const minimal = record('log-d15-minimal'), d15 = record('log-d15-m1-turn1');
+  const minimal = record('log-d15-minimal'), d15 = publicSlides
+    ? link('在 Inspect View 查看 D15 记录', './inspect-d15/index.html#/tasks/2026-12-20T06-35-34_M1_63f1c1.json/samples/sample/D15/1/event?event=Koa6prwqywNG8ZNdnRdzqn')
+    : record('log-d15-m1-turn1');
   // 三条日志按口播顺序一起打开。静态课件使用同一条书签登记的回放或截图。
   const generalLogs = ['log-d15-m1-turn1','log-d31-m3-error','log-d33-m1-stop'].map(id => {
     const {label, url, fallback} = window.ch08Bookmark(id);
@@ -585,7 +587,7 @@
       // 左侧：Inspect View 真实截图（顶部元数据 + SYSTEM + USER + 首条 SQL 与返回列），点击查看对应记录
       cardBg(12,18,654,410,10),
       `<rect class="v0-shot-bar" x="13" y="19" width="652" height="28" rx="9"/>`,
-      body(28,33,'Inspect View · D15（MiniMax-M4 · 15.1s） · '+(publicSlides?'点击放大原图':'点击打开原始记录'),16,'ink'),
+      body(28,33,'Inspect View · D15（MiniMax-M4 · 15.1s） · 点击打开运行记录',16,'ink'),
       shot('m1-d15-queries',22,52,634,366,'0 0 2560 1736',2560,1736,d15),
 
       // 右侧（y >= 92，完全避开右上人像框）：4 项与左侧截图逐层对应的留存要点
