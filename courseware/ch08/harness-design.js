@@ -704,9 +704,9 @@
       </a></foreignObject>`;
     // 书签跟随网页口播停点。PPT 合并相邻停点时，逐字稿仍只在实际切到 Inspect 时显示链接。
     const articles = {
-      'p18-step-4': {linkLabel: 'LangChain · 收敛控制',
+      'p18-step-8': {linkLabel: 'LangChain · 收敛控制',
         href: 'https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering#:~:text=We%20inject%20time%20budget%20warnings'},
-      'p18-step-7': {linkLabel: 'LangChain · 上下文工程',
+      'p18-step-9': {linkLabel: 'LangChain · 上下文工程',
         href: 'https://www.langchain.com/blog/context-engineering-for-agents#:~:text=General%20categories%20of%20context%20engineering'},
       'p18-step-10': {linkLabel: 'Anthropic · 简化 Harness',
         href: 'https://www.anthropic.com/engineering/harness-design-long-running-apps#:~:text=simplify%20the%20harness%20without%20degrading'},
@@ -967,7 +967,11 @@
                   note(x, 338, example, 'ink', 22),
                   i < 2 ? line(x + 92, 198, x + 304, 198) : []];
               }),
-              note(584, 404, '参考 · LangChain Trace Analyzer 先批量归类轨迹，再挑重点下钻', 'tool', 21),
+              `<foreignObject x="140" y="384" width="888" height="40" data-role="tool">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font:21px/40px var(--p-body);color:var(--ct)">
+                  <a data-reference="article" href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering#:~:text=The%20Trace%20Analyzer%20Skill" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;cursor:pointer">参考 · LangChain Trace Analyzer 先批量归类轨迹，再挑重点下钻 ↗</a>
+                </div>
+              </foreignObject>`,
             ]),
           lesson('p17diag', ['p17', 2], '沿执行链逐段找断点：前段未核实不跳下段',
             '沿 8.2 工具往返链条把一次行动拆成四段逐段核对：提议、执行、送达、使用。先分清是 Harness 哪一环的问题，还是模型本身误判。核心纪律：前一段没核实通过，不准跳到下一段猜原因。', [
@@ -1072,7 +1076,7 @@
               t(877, 326, '原有 16 题均通过 · 仍有 1 题未交付', 'tool', 24),
               note(877, 376, '预算不变，对症补齐收敛机制', 'ink', 22),
             ]),
-          lesson('p22', ['p18', 5, 6], '实战 2 · 名单正确，怎样让每份数据集都有原文可查？',
+          lesson('p22', ['p18', 4, 5], '实战 2 · 名单正确，怎样让每份数据集都有原文可查？',
             'D36 五次查询共 380 行只覆盖 1 份。先固定 SQL 验证工具能否分组返回，再核对整批新增与退步。', [
               t(584, 44, 'D36 · 14 份名单全对，5 次查询的 380 行原文仅覆盖 1 份', 'gate', 26),
               ...[
@@ -1091,9 +1095,9 @@
               t(584, 276, '逐题查证据：哪些题实际用了分组？', 'ink', 25),
               t(294, 330, '新增通过   D07、D14、D36', 'tool', 24),
               t(870, 330, '退步   D30、D31 均未使用分组', 'gate', 24),
-              note(584, 385, '保留分组取证，继续查退步 · 证据不足组 3 / 5，未达目标 4 题', 'gate', 22),
+              note(584, 385, '新增通过 3 题，退步 2 题，净增 1 题。保留分组取证，继续排查退步原因。', 'gate', 22),
             ]),
-          lesson('p24', ['p18', 8, 9], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
+          lesson('p24', ['p18', 6, 7], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
             '固定普通查询工具 只换模型。D36 上 MiniMax 380 行仅覆 1 份，Kimi 用 ROW_NUMBER() 一次覆全 14 份；共同 27 题查询 199 vs 74；但 D32 暴露 Kimi 缺证据时编造命令；末轮收尾触发 18→1，仍需撤除对照才知道是否必要。', [
               t(584, 54, '固定普通查询工具 · D36 原文覆盖对照（14 个目标）', 'ink', 26),
               ...[0, 1].map(j => {
@@ -1128,7 +1132,7 @@
             ]),
         ]),
         block('总 · 社区共识、标准流程与升维', [
-          lesson('p25', ['p18', 4, 7, 10], '社区共识 · 常见瓶颈的工程解法与模型演进',
+          lesson('p25', ['p18', 8, 9, 10], '社区共识 · 常见瓶颈的工程解法与模型演进',
             '把前面三类实战放到行业工程实践里看：收敛控制（LangChain/OpenAI）、工具与上下文（Anthropic/LangChain/OpenAI）、模型升级后重审旧假设（Anthropic/Cursor）。点击截图查看原文。', [
               ...[
                 {
@@ -1150,7 +1154,7 @@
                   src: 'Anthropic (2026) · Cursor',
                 },
               ].map(({x, role, head, l1, l2, img, fit, pos, src}, i) => {
-                const article = articles['p18-step-' + [4, 7, 10][i]];
+                const article = articles['p18-step-' + [8, 9, 10][i]];
                 const cx = x + 183;
                 return [
                   rect(x, 22, 366, 404, {role, radius: 14}),
