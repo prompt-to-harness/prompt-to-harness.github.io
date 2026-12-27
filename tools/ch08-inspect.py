@@ -1,6 +1,7 @@
 """为本机第 8 课提供原生 Inspect View，由 8881 课件服务统一启动。"""
 import argparse
 import json
+import os
 import shutil
 import tempfile
 import threading
@@ -21,6 +22,28 @@ RUNS = ROOT / "lab-runs"
 REPLAYS = ROOT / "courseware/ch08/materials/inspect"
 LIVE = RUNS / "ch08-minimal-agent/logs"
 LIVE_M1 = RUNS / "ch08/logs"
+RUNTIME = RUNS / "ch08/inspect-runtime"
+
+
+def restore_asset(dist, assets, relative):
+    """恢复缺失的查看器文件；原子替换避免并发请求读到半份文件。"""
+    source = assets.get(relative)
+    target = dist / relative
+    if source is None or target.is_file():
+        return target.is_file()
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".restore-", delete=False) as temp:
+            name = temp.name
+        try:
+            shutil.copyfile(source, name)
+            os.replace(name, target)
+        finally:
+            Path(name).unlink(missing_ok=True)
+        return True
+    except OSError as exc:
+        print(f"恢复 Inspect 资源失败 {relative}: {exc}", flush=True)
+        return False
 
 
 def filenames():
@@ -43,17 +66,9 @@ def filenames():
 
 
 def originals(names, folder):
-    # 只取登记的原档。录制后可把各批次统一放入本机目录，也可保留实验各自的输出目录。
-    candidates = {}
-    for path in RUNS.rglob("*.eval"):
-        if path.name in names and not path.is_symlink() and path.is_file():
-            candidates.setdefault(path.name, []).append(path)
+    # 默认和公开版共用教学节选。仅显式 --log-dir 时查看指定目录的原档。
     for name in sorted(names):
         path = folder / name
-        if not path.is_file():
-            choices = candidates.get(name, [])
-            # 换机时直接使用随课节选，不用复制私人实验目录。
-            path = choices[0] if len(choices) == 1 else REPLAYS / name
         if not path.is_symlink() and zipfile.is_zipfile(path):
             yield path
 
@@ -83,9 +98,11 @@ def sync_live(logs, stop, registered):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=PORT, choices=[PORT])
-    parser.add_argument("--log-dir", type=Path, default=RUNS / "ch08/inspect")
+    parser.add_argument("--log-dir", type=Path, default=REPLAYS)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="ch08-view-") as tmp:
+    # 不放在系统临时目录：长时间运行的服务不能依赖系统不会清理旧文件。
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="ch08-view-", dir=RUNTIME) as tmp:
         logs = Path(tmp) / "logs"
         logs.mkdir()
         names = filenames()
@@ -94,7 +111,8 @@ def main():
         missing = sorted(name for name in names if not (logs / name).exists())
         # 仅在运行时副本加载导航。保留官方界面、请求校验、内容安全策略与日志格式。
         dist = Path(tmp) / "dist"
-        shutil.copytree(resolve_dist_directory(), dist)
+        original_dist = resolve_dist_directory()
+        shutil.copytree(original_dist, dist, copy_function=shutil.copy)
         for suffix in ("js", "css"):
             filename = f"ch08-inspect-focus.{suffix}"
             shutil.copyfile(Path(__file__).with_name(filename), dist / filename)
@@ -103,19 +121,43 @@ def main():
             "</head>", '<link rel="stylesheet" href="./ch08-inspect-focus.css">'
             '<script defer src="./ch08-inspect-focus.js"></script></head>', 1
         ))
-        (dist / "ch08-health.json").write_text(json.dumps({
-            "registered": len(names), "missing": missing,
-        }))
+        index_backup = Path(tmp) / "index.html"
+        shutil.copyfile(index, index_backup)
+        assets = {p.relative_to(original_dist).as_posix(): p
+                  for p in original_dist.rglob("*") if p.is_file() and p.name != "index.html"}
+        assets["index.html"] = index_backup
+        for suffix in ("js", "css"):
+            filename = f"ch08-inspect-focus.{suffix}"
+            assets[filename] = Path(__file__).with_name(filename)
         app = standalone_view_app(
             log_dir=str(logs), dist_dir=dist, recursive=False,
             network_policy=resolve_viewer_network_policy(bind_host=HOST, port=args.port),
         )
+
+        async def check_assets(scope, receive, send):
+            if scope["type"] == "http":
+                relative = scope["path"].lstrip("/") or "index.html"
+                if relative == "ch08-health.json":
+                    missing_assets = [name for name in assets if not restore_asset(dist, assets, name)]
+                    missing_logs = sorted(name for name in names if not (logs / name).is_file())
+                    with tempfile.NamedTemporaryFile(mode="w", dir=dist, prefix=".health-", delete=False) as f:
+                        try:
+                            json.dump({"registered": len(names), "missing": missing_logs,
+                                       "missing_assets": missing_assets}, f)
+                            filename = f.name
+                        except BaseException:
+                            Path(f.name).unlink(missing_ok=True)
+                            raise
+                    os.replace(filename, dist / "ch08-health.json")
+                elif relative in assets:
+                    restore_asset(dist, assets, relative)
+            await app(scope, receive, send)
         print(f"Inspect View http://{HOST}:{PORT}/ · 回放 {len(names)-len(missing)}/{len(names)}", flush=True)
         stop = threading.Event()
         worker = threading.Thread(target=sync_live, args=(logs, stop, names), daemon=True)
         worker.start()
         try:
-            uvicorn.run(AsyncFilesystemMiddleware(app, fs=AsyncFilesystem()),
+            uvicorn.run(AsyncFilesystemMiddleware(check_assets, fs=AsyncFilesystem()),
                         host=HOST, port=PORT, log_level="warning")
         finally:
             stop.set()
