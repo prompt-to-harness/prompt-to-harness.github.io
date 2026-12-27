@@ -2,6 +2,8 @@
 
 | 文件 | 原文 | 截取日期 | 用途与状态 |
 | --- | --- | --- | --- |
+| [sdk/choice.png](sdk/choice.png) | [六套官方资料](../../../../docs/research/notes/第8课AgentSDK选型/来源.md) | 2026-12-27 | 8.5-2 已采用。D15 回放后展示四例，p28choice 的四个名称和底部两条官方文档链接均可读。图为原样稿。 |
+| [sdk/openai-max-turns.png](sdk/openai-max-turns.png) | [OpenAI · The agent loop](https://openai.github.io/openai-agents-python/running_agents/#the-agent-loop) | 2026-12-27 | 备查，本轮聚焦选型，不加超限说明。1536×104。8.5-4 [样稿](sdk/preview.png)在 1280×720 下中文和底部链接清晰，未遮挡时间线或材料入口。原图留作放大核对。 |
 | minimax-history.png（已撤下） | [MiniMax · OpenAI SDK](https://platform.minimax.io/docs/api-reference/text-openai-api) | 2026-12-20 | 不用。8.2 聚焦工具结果如何进入下一次输入，模型特有字段会分散注意力。 |
 | [design/simple.png](design/simple.png) | [Anthropic · Building effective agents](https://www.anthropic.com/research/building-effective-agents#:~:text=simplest%20solution%20possible) | 2026-12-20 | 8.3 P3 阅读模式原文链接，截图留作备查 |
 | [design/tools.png](design/tools.png) | [Anthropic · Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents#:~:text=schedule_event) | 2026-12-20 | 8.3 P4 阅读模式原文链接，截图留作备查 |
@@ -37,4 +39,10 @@ uv run courseware/tools/capture-source.py https://www.anthropic.com/research/cla
 uv run courseware/tools/capture-source.py https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ "$out/approval.png" --text 'approve high-impact actions before' --pad 10
 uv run courseware/tools/capture-source.py https://openai.github.io/openai-agents-python/tracing/ "$out/trace.png" --text 'built-in tracing' --pad 10 --width 720
 uv run courseware/tools/capture-source.py https://www.anthropic.com/research/demystifying-evals-for-ai-agents "$out/eval.png" --text 'grade what the agent produced' --pad 10
+```
+
+重截 8.5 候选原文
+
+```bash
+uv run courseware/tools/capture-source.py https://openai.github.io/openai-agents-python/running_agents/ courseware/ch08/materials/external/sdk/openai-max-turns.png --text 'another turn would exceed' --width 800 --pad 8
 ```
