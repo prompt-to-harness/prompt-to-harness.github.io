@@ -28,27 +28,40 @@
       const isWeb = /·\s*网页\s*·/.test(place || '');
       const blocks = [pptCue(id)];
       if (original) blocks.push(material({label: original.linkLabel, url: original.href}));
-      if (inspect) {
-        for (const {href, linkLabel} of inspect.links) {
-          blocks.push({type: 'location', kind: 'web', label: '网页', text: linkLabel, url: href});
-        }
-        if (inspect.reference) {
-          blocks.at(-1).backup = {label: inspect.reference.linkLabel, url: inspect.reference.href};
-        }
-      } else if (isWeb && (source || url)) {
-        blocks.push({
-          type: 'location',
-          kind: 'web',
-          label: '网页',
-          text: source?.title || place,
-          url: url || undefined,
+      const inspectItems = inspect
+        ? [...inspect.links, ...(inspect.reference ? [inspect.reference] : [])]
+        : [];
+      if (inspectItems.length > 1 && paragraphs?.length === inspectItems.length) {
+        // 多个网页画面与逐字稿段落严格一一对应：一个画面紧跟一段逐字稿，同时保持编辑坐标连续。
+        inspectItems.forEach(({href, linkLabel}, i) => {
+          blocks.push(
+            {type: 'location', kind: 'web', label: '网页', text: linkLabel, url: href},
+            {type: 'script', scene: scene.id, step, offset: i, paragraphs: [paragraphs[i]], stops: frame.stops},
+          );
         });
+      } else {
+        if (inspect) {
+          for (const {href, linkLabel} of inspect.links) {
+            blocks.push({type: 'location', kind: 'web', label: '网页', text: linkLabel, url: href});
+          }
+          if (inspect.reference) {
+            blocks.at(-1).backup = {label: inspect.reference.linkLabel, url: inspect.reference.href};
+          }
+        } else if (isWeb && (source || url)) {
+          blocks.push({
+            type: 'location',
+            kind: 'web',
+            label: '网页',
+            text: source?.title || place,
+            url: url || undefined,
+          });
+        }
+        blocks.push(
+          paragraphs?.length
+            ? {type: 'script', scene: scene.id, step, paragraphs, stops: frame.stops}
+            : {type: 'script'}
+        );
       }
-      blocks.push(
-        paragraphs?.length
-          ? {type: 'script', scene: scene.id, step, paragraphs, stops: frame.stops}
-          : {type: 'script'}
-      );
       return {
         id,
         aliases: frame.legacyCue ? [...new Set([frame.legacyCue, frame.legacyCue.replace(/-step-1$/, '')])] : [],

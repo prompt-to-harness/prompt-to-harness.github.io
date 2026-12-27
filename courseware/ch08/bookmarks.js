@@ -724,19 +724,47 @@
       "fallback": "materials/m-series/inspect/inspect-batches.png",
       "locate": "8.4.1-3 · MiniMax-M4 四版评测记录"
     },
+    "log-84-m1-samples": {
+      "source": "inspect-eval-batches",
+      "label": "M1 · 34 题列表（13 题撞上限）",
+      "path": "#/tasks/M1-全量-00.eval/samples",
+      "fallback": "materials/m-series/inspect/inspect-batches.png",
+      "locate": "8.4.4-3：M1-E01 34 题列表，标出 13 道撞 6 轮上限未交付题与代表案例 D12"
+    },
     "log-84-m1-d12": {
       "source": "inspect-eval-batches",
-      "label": "D12 · 末轮仍有工具",
-      "path": "#/tasks/M1-全量-00.eval/samples/sample/D12/1/event?event=Jobs45FMaFJn98zCUkiQf8",
+      "label": "M1 D12 · 查到前五却撞上限",
+      "path": "#/tasks/M1-全量-00.eval/samples/sample/D12/1/event?event=dDnjnHvLq9Goh5CgUai9hT",
       "fallback": "materials/m-series/inspect/m1-d12.png",
-      "locate": "8.4.4-2/3：M1 第 6 轮 request.body.tools 仍含工具并停在 stopped"
+      "locate": "8.4.4-3：M1-E01 D12 第 2/4 轮已拿前五与原文，第 6 轮仍含工具继续查而 stopped"
+    },
+    "log-84-m2-samples": {
+      "source": "inspect-eval-batches",
+      "label": "M2 · 34 题复测（撞上限 13→0）",
+      "path": "#/tasks/M2-full-664477ba.eval/samples",
+      "fallback": "materials/m-series/inspect/inspect-batches.png",
+      "locate": "8.4.4-3：M2-E02 34 题列表，标出撞上限清零后新增通过的 11 题（0 退步）"
     },
     "log-84-m2-d12": {
       "source": "inspect-eval-batches",
-      "label": "D12 · 末轮撤下工具",
+      "label": "M2 D12 · 末轮撤下工具交付",
       "path": "#/tasks/M2-full-664477ba.eval/samples/sample/D12/1/event?event=AhFVnphRzzWWJnM6TwuQT6&tab=API",
       "fallback": "materials/m-series/inspect/m2-d12.png",
       "locate": "8.4.4-3：M2-E02 D12 第 6 轮保留历史、撤下工具，正常交付"
+    },
+    "log-84-m3-samples": {
+      "source": "inspect-eval-batches",
+      "label": "M3 · 34 题列表（剩余 5 题）",
+      "path": "#/tasks/M3-full-30088fde.eval/samples",
+      "fallback": "materials/m-series/inspect/inspect-batches.png",
+      "locate": "8.4.4-5：M3-E03 34 题列表，标出剩余 5 道未过题与缺原文改判的 D34/D36"
+    },
+    "log-84-kimi-samples": {
+      "source": "inspect-eval-batches",
+      "label": "Kimi · 34 题列表（增退与反例）",
+      "path": "#/tasks/M3-full-b42a8596.eval/samples",
+      "fallback": "materials/m-series/inspect/inspect-batches.png",
+      "locate": "8.4.4-7：M3-E02（Kimi）34 题列表，标出仅 Kimi 通过 4 题、仅 MiniMax 通过 2 题及反例 D32"
     },
     "log-84-m3-d34": {
       "source": "inspect-eval-batches",
@@ -761,10 +789,10 @@
     },
     "log-84-m3-d36-transcript": {
       "source": "inspect-eval-batches",
-      "label": "MiniMax D36 · 查询轨迹",
+      "label": "M3 D36（MiniMax）· 原文截断轨迹",
       "path": "#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=Nt7t6Z2fTLNvBbKZM42Sdz",
       "fallback": "materials/m-series/inspect/84/m3-d36-reply4.png",
-      "locate": "8.4.4-9：M3-E03 D36 的 380 行任务原文只覆盖 1 个目标 ID"
+      "locate": "8.4.4-5 / 8.4.4-7：M3-E03 D36 的 80 行顺序截断（380 行任务原文只覆盖 1 个目标 ID）"
     },
     "log-84-kimi-d36": {
       "source": "inspect-eval-batches",
@@ -1041,6 +1069,13 @@
         21,
         29
       ]
+    },
+    "log-84-m4-samples": {
+      "source": "inspect-eval-batches",
+      "label": "M4 · 34 题复测（+3 / -2）",
+      "path": "#/tasks/M4-new-grouped-vs-m3.eval/samples",
+      "fallback": "materials/m-series/inspect/inspect-batches.png",
+      "locate": "8.4.4-5：M4-S01 34 题列表，标出新增通过 3 题与退步 2 题"
     },
     "log-84-m4-d36": {
       "source": "inspect-eval-batches",

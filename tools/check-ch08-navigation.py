@@ -114,9 +114,9 @@ def check_public(page):
     for sid, images in {
         "p15c": ["m3-d36-answer-context", "m3-d36"],
         "p15versions": ["inspect-batches"],
-        "p20check": ["m1-d12", "m2-d12"],
-        "p22": ["m4-d36", "m4-d31"],
-        "p24": ["m3-d36-reply4", "kimi-d36"],
+        "p20check": ["inspect-batches", "m1-d12", "m2-d12"],
+        "p22": ["inspect-batches", "m3-d36-reply4", "m4-d36", "m4-d31"],
+        "p24": ["inspect-batches", "m3-d36-reply4", "kimi-d36"],
     }.items():
         hrefs = page.locator(f"#{sid} .slide-actions a").evaluate_all("links => links.map(a => a.href)")
         assert [Path(href).stem for href in hrefs] == images, (sid, hrefs)
@@ -182,12 +182,12 @@ def check_materials(page, base):
         "p11e/0": materials["p11e-step-1"],
         "p12a/1": materials["p12a-step-2"],
         "p18diag/0": materials["p17-step-3"],
-        "p25/0": sum((materials[f"p18-step-{i}"] for i in [8, 9, 10]), []),
+        "p25/0": sum((materials[f"p18-step-{i}"] for i in [9, 10, 11]), []),
         "p15c/0": materials["p16-step-2"],
         "p15versions/0": materials["p15-step-3"],
         "p20check/0": materials["p18-step-3"],
-        "p22/0": materials["p18-step-5"],
-        "p24/0": materials["p18-step-7"],
+        "p22/0": materials["p18-step-6"],
+        "p24/0": materials["p18-step-8"][:-1],
         "p28/0": materials["p19sdk-step-1"],
         "p29/0": materials["p19sdk-step-2"] + materials["p19sdk-step-3"],
     }
@@ -205,23 +205,34 @@ def check_materials(page, base):
     ]
     # 校验实际批次、样本和标签页，避免 PPT 与稿件一起回退到待补页或同一份记录。
     m1, m2, m3, kimi = "M1-全量-00", "M2-full-664477ba", "M3-full-30088fde", "M3-full-b42a8596"
+    m4 = "M4-new-grouped-vs-m3"
     for key, targets in {
         "p15c/0": [(m3, "D36")],
-        "p20check/0": [(m1, "D12"), (m2, "D12")],
-        "p24/0": [(m3, "D36"), (kimi, "D36")],
+        "p20check/0": [(m1, None), (m1, "D12"), (m2, None), (m2, "D12")],
+        "p24/0": [(kimi, None), (m3, "D36"), (kimi, "D36")],
     }.items():
         for (_, url), (batch, sample) in zip(by_step[key], targets, strict=True):
-            prefix = f"http://127.0.0.1:7575/#/tasks/{batch}.eval/samples/sample/{sample}/1/event?event="
-            assert unquote(url).startswith(prefix) and len(unquote(url)) > len(prefix), (key, url)
-    grouped = "http://127.0.0.1:7575/#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/"
-    assert [url for _, url in by_step["p22/0"]] == [
+            if sample is None:
+                assert unquote(url) == f"http://127.0.0.1:7575/#/tasks/{batch}.eval/samples", (key, url)
+            else:
+                prefix = f"http://127.0.0.1:7575/#/tasks/{batch}.eval/samples/sample/{sample}/1/event?event="
+                assert unquote(url).startswith(prefix) and len(unquote(url)) > len(prefix), (key, url)
+    grouped = f"http://127.0.0.1:7575/#/tasks/{m4}.eval/samples/sample/"
+    assert [unquote(url) for _, url in by_step["p22/0"]] == [
+        f"http://127.0.0.1:7575/#/tasks/{m3}.eval/samples",
+        f"http://127.0.0.1:7575/#/tasks/{m3}.eval/samples/sample/D36/1/event?event=Nt7t6Z2fTLNvBbKZM42Sdz",
+        f"http://127.0.0.1:7575/#/tasks/{m4}.eval/samples",
         grouped + "D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt", grouped + "D31/1/scoring",
     ]
     assert by_step["p15c/0"][0][1].endswith("event=fuaD8R2uAKehbBRex3cytW")
     assert [url for _, url in by_step["p15versions/0"]] == ["http://127.0.0.1:7575/"]
-    assert reference == page.locator("#p18-step-7 .object-cue-web a:nth-of-type(2)").evaluate(
-        "a => [a.textContent, a.href]")
+    assert reference == materials["p18-step-8"][-1]
     assert reference[1].endswith(f"/{kimi}.eval/samples/sample/D32/1/scoring")
+    for seg_id, expected_count in (("p18-step-3", 4), ("p18-step-6", 5), ("p18-step-8", 4)):
+        order = page.locator(f"#{seg_id} .object-cue-web, #{seg_id} .script").evaluate_all(
+            "els => els.map(el => el.classList.contains('script') ? el.querySelectorAll('p.narration').length : 'web')"
+        )
+        assert order == ["web", 1] * expected_count, (seg_id, order)
 
     # 禁止只有一端出现的备用导读或摘要，以及两端同时退回中转页。
     actual = page.evaluate("""() => [...document.querySelectorAll('.segment')].filter(s =>
@@ -351,7 +362,7 @@ def exercise(page, home, sections, published):
         ("&step=0#p16", "p15c", "p16-step-1"),
         ("&deck=8.4&step=0#p16", "p16diag", "p17-step-1"),
         ("&step=1#p17", "p17diag", "p17-step-2"),
-        ("&step=10#p18", "p26", "p18-step-11"),
+        ("&step=11#p18", "p26", "p18-step-12"),
         ("&step=3#p19sdk", "p30", "p19sdk-step-4"),
         ("&deck=8.4#p18", "p18diag", "p17-step-3"),
         ("&deck=8.4#p15batch", "p15e", "p16-step-5"),

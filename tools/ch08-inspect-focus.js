@@ -110,9 +110,11 @@
       ['复核理由', 'scoring', /只查了版本分布[^。]+。/],
     ],
     'M1-全量-00.eval/D12': [
-      ['第 6 轮 · 请求中的工具', event('Jobs45FMaFJn98zCUkiQf8'), /"tools":/, /"name": "query"/],
-      ['第 6 轮 · 两条查询', event('cWfgs4WJ29R88CbbVuTEfX'), /SELECT [^\n]+/, /"reason": "tool_calls"/],
-      ['终止原因', event('HdgMQ6EPFHhAtvzkz8eiCc'), /已到请求上限，未执行新的查询/, /"stopped"/],
+      ['第 2 轮 · 已查到 33 份候选与前五', event('dDnjnHvLq9Goh5CgUai9hT'), /cadene\/droid_1\.0\.1/, /"shown": 33/],
+      ['第 4 轮 · 已拿到前五任务原文', event('J4E2cFCnbnt9Ab6JLKNTCh'), /dishwasher/i, /"shown": 5/],
+      ['第 6 轮 · 请求中仍带工具', event('Jobs45FMaFJn98zCUkiQf8'), /"tools":/, /"tool_choice":|"description": "执行一条 SQLite/],
+      ['第 6 轮 · 又申请查洗衣机', event('cWfgs4WJ29R88CbbVuTEfX'), /washing machine/i, /"reason": "tool_calls"/],
+      ['终止原因 · 撞上限未交付', event('HdgMQ6EPFHhAtvzkz8eiCc'), /已到请求上限，未执行新的查询/, /"stopped"/],
     ],
     'M2-full-664477ba.eval/D12': [
       ['第 6 轮 · 收尾要求', event('AhFVnphRzzWWJnM6TwuQT6', 'API'), /现在查询阶段已经结束[^。]+。/],
@@ -165,6 +167,94 @@
     '2026-12-22T06-46-19_experiment-M1_069b38.eval/list':
       list('jTbZbZXZ2UDpaHgGMV2ncC','2s8m5FQdz2i4ZQB4WR8MkD','D3kYtHahXmPUGTG7QoZHv7',false),
   };
+  const sampleLists = {
+    'M1-全量-00.eval': {
+      badges: {
+        D07: ['撞上限·未交付', 'gate'], D08: ['撞上限·未交付', 'gate'],
+        D09: ['撞上限·未交付', 'gate'], D10: ['撞上限·未交付', 'gate'],
+        D12: ['代表案例·撞上限', 'focus'], D14: ['撞上限·未交付', 'gate'],
+        D17: ['撞上限·未交付', 'gate'], D28: ['撞上限·未交付', 'gate'],
+        D30: ['撞上限·未交付', 'gate'], D31: ['撞上限·未交付', 'gate'],
+        D32: ['撞上限·未交付', 'gate'], D35: ['撞上限·未交付', 'gate'],
+        D36: ['撞上限·未交付', 'gate'],
+        D33: ['权限拒绝', 'muted'], D34: ['权限拒绝', 'muted'],
+        D20: ['请求超时', 'muted'], D23: ['429 限流', 'muted'], D26: ['429 限流', 'muted'],
+      },
+      spots: [
+        ['撞 6 轮上限未交付（13 题 · 占失败 72%）', ['D07','D08','D09','D10','D12','D14','D17','D28','D30','D31','D32','D35','D36'], 'gate'],
+        ['代表案例 D12（点开看为何未输出）', ['D12'], 'focus'],
+        ['权限拒绝（2 题）', ['D33','D34'], 'muted'],
+        ['外部服务异常（3 题）', ['D20','D23','D26'], 'muted'],
+      ],
+    },
+    'M2-full-664477ba.eval': {
+      badges: {
+        D09: ['新增通过', 'tool'], D10: ['新增通过', 'tool'],
+        D12: ['验证案例·新增通过', 'focus'], D17: ['新增通过', 'tool'],
+        D20: ['新增通过', 'tool'], D23: ['新增通过', 'tool'],
+        D26: ['新增通过', 'tool'], D31: ['新增通过', 'tool'],
+        D32: ['新增通过', 'tool'], D33: ['新增通过', 'tool'],
+        D34: ['新增通过', 'tool'],
+        D07: ['已交付·未过', 'muted'], D08: ['已交付·未过', 'muted'],
+        D14: ['权限拒绝·未交付', 'gate'], D28: ['已交付·未过', 'muted'],
+        D30: ['已交付·未过', 'muted'], D35: ['已交付·未过', 'muted'],
+        D36: ['缺原文·改判未过', 'gate'],
+      },
+      spots: [
+        ['撞上限 13→0 · 新增通过 11 题（0 退步）', ['D09','D10','D12','D17','D20','D23','D26','D31','D32','D33','D34'], 'tool'],
+        ['验证案例 D12（末轮撤工具通过）', ['D12'], 'focus'],
+        ['仍未通过 7 题（均非撞上限）', ['D07','D08','D14','D28','D30','D35','D36'], 'gate'],
+      ],
+    },
+    'M3-full-30088fde.eval': {
+      badges: {
+        D07: ['仍未过', 'muted'],
+        D14: ['截断·576行仅返80行', 'gate'],
+        D34: ['改判·80行全属无关份', 'gate'],
+        D35: ['仍未过', 'muted'],
+        D36: ['代表案例·380行仅覆1份', 'focus'],
+      },
+      spots: [
+        ['M3 剩余 5 道未过题（29/34）', ['D07','D14','D34','D35','D36'], 'muted'],
+        ['证据截断 / 覆盖不足（3/5：D14、D34、D36）', ['D14','D34','D36'], 'gate'],
+        ['代表案例 D36（叠毛巾 · 380 行仅覆 1/14）', ['D36'], 'focus'],
+      ],
+    },
+    'M4-new-grouped-vs-m3.eval': {
+      badges: {
+        D07: ['新增通过·未用分组', 'tool'],
+        D14: ['新增通过·用分组', 'tool'],
+        D36: ['代表案例·分组42行覆14份', 'focus'],
+        D30: ['退步·未用分组', 'gate'],
+        D31: ['退步案例·未用分组', 'gate'],
+        D34: ['仍未过·未用分组', 'muted'],
+        D35: ['仍未过', 'muted'],
+      },
+      spots: [
+        ['新增通过 3 题（D14、D36 用分组，D07 未用）', ['D07','D14','D36'], 'tool'],
+        ['退步 2 题（D30、D31 均未用分组）', ['D30','D31'], 'gate'],
+        ['正例 D36 · 42 行覆盖 14/14 份', ['D36'], 'focus'],
+        ['反例 D31 · 自加代际门槛', ['D31'], 'gate'],
+      ],
+    },
+    'M3-full-b42a8596.eval': {
+      badges: {
+        D07: ['仅 Kimi 过', 'tool'],
+        D14: ['仅 Kimi 过', 'tool'],
+        D35: ['仅 Kimi 过', 'tool'],
+        D36: ['仅 Kimi 过·自写分组·唯一末轮', 'focus'],
+        D18: ['仅 MiniMax 过', 'muted'],
+        D32: ['反例·无依据编造命令', 'gate'],
+        D34: ['两家均未过', 'muted'],
+      },
+      spots: [
+        ['仅 Kimi 通过 4 题（含 D36 唯一触发第 6 轮）', ['D07','D14','D35','D36'], 'tool'],
+        ['仅 MiniMax 通过 2 题（反例 D32 编造命令）', ['D18','D32'], 'gate'],
+        ['正例 D36 · ROW_NUMBER 自写分组', ['D36'], 'focus'],
+        ['反例 D32 · 缺证据编造命令', ['D32'], 'gate'],
+      ],
+    },
+  };
   const batches = ['M1-E01','M2-E02','M3-E03','M4-S01'].map(batch =>
     [batch, '', new RegExp(batch+' · [^\\n]+/34')]);
 
@@ -179,22 +269,114 @@
     '<button type="button">重新定位</button><output></output><button type="button">收起</button>';
   const select = bar.querySelector('select'), status = bar.querySelector('output');
   const [prev,next,again,close] = bar.querySelectorAll('button');
-  let spots = [], base = '', index = 0, generation = 0;
+  let spots = [], sampleList = null, base = '', index = 0, generation = 0;
+  let listScroller = null;
+  const onListScroll = () => {
+    if (!sampleList) return;
+    requestAnimationFrame(() => { if (sampleList) markSampleList(true); });
+  };
+  const clearBadges = () => {
+    if (listScroller) {
+      listScroller.removeEventListener('scroll', onListScroll);
+      listScroller = null;
+    }
+    for (const el of document.querySelectorAll('.course-row-badge')) el.remove();
+    for (const row of document.querySelectorAll('a[role="row"][data-course-active]')) {
+      row.removeAttribute('data-course-active');
+      row.removeAttribute('data-course-role');
+    }
+  };
   const clear = () => {
     CSS.highlights?.delete('course-here');
     CSS.highlights?.delete('course-near');
+    clearBadges();
+  };
+  const findScroller = node => {
+    for (let el = node; el; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el;
+    }
+    return null;
   };
   const center = range => {
     const rect = range.getBoundingClientRect();
-    for (let el = range.startContainer.parentElement; el; el = el.parentElement) {
-      if (el.scrollHeight <= el.clientHeight || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+    const el = findScroller(range.startContainer.parentElement);
+    if (el) {
       const box = el.getBoundingClientRect();
       el.scrollTop += rect.top - box.top - el.clientHeight * .33;
-      break;
+    } else {
+      range.startContainer.parentElement?.scrollIntoView({block: 'center', behavior: 'instant'});
     }
   };
+  function firstTextNode(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.data.trim()) return n;
+    }
+    return null;
+  }
+  function markSampleList(fromScroll = false) {
+    const rows = [...app.querySelectorAll('a[role="row"]')];
+    if (!rows.length) return false;
+    const scroller = findScroller(rows[0]);
+    if (scroller && scroller !== listScroller) {
+      if (listScroller) listScroller.removeEventListener('scroll', onListScroll);
+      listScroller = scroller;
+      listScroller.addEventListener('scroll', onListScroll, {passive: true});
+    }
+    for (const el of document.querySelectorAll('.course-row-badge')) el.remove();
+    for (const row of rows) {
+      row.removeAttribute('data-course-active');
+      row.removeAttribute('data-course-role');
+    }
+    const [, activeIds, activeRole] = sampleList.spots[index];
+    const activeSet = new Set(activeIds);
+    const current = [], related = [];
+    let target;
+    for (const row of rows) {
+      const cells = row.querySelectorAll('[role="gridcell"]');
+      const idCell = cells[0];
+      if (!idCell) continue;
+      const idNode = firstTextNode(idCell);
+      if (!idNode) continue;
+      const id = idNode.data.trim();
+      const badge = sampleList.badges[id];
+      if (badge) {
+        const tag = document.createElement('span');
+        tag.className = 'course-row-badge';
+        tag.dataset.role = badge[1];
+        tag.textContent = badge[0];
+        const host = cells[2]?.firstElementChild || cells[2] || idCell;
+        host.prepend(tag);
+      }
+      if (!activeSet.has(id) && !badge) continue;
+      const r = new Range();
+      const start = idNode.data.indexOf(id);
+      r.setStart(idNode, Math.max(0, start));
+      r.setEnd(idNode, Math.max(0, start) + id.length);
+      if (activeSet.has(id)) {
+        row.dataset.courseActive = '1';
+        row.dataset.courseRole = activeRole || 'focus';
+        current.push(r);
+        if (!target) target = r;
+      } else {
+        related.push(r);
+      }
+    }
+    if (!target) {
+      if (!fromScroll && scroller) {
+        const firstNum = Number((activeIds[0] || '').replace(/\D+/g, '')) || 1;
+        scroller.scrollTop = firstNum > 20 ? scroller.scrollHeight : 0;
+      }
+      return false;
+    }
+    CSS.highlights.set('course-near', new Highlight(...related));
+    CSS.highlights.set('course-here', new Highlight(...current));
+    if (!fromScroll) center(target);
+    return true;
+  }
   // 仅在浏览器绘制层标色，保留 Inspect 的原文、复制、搜索和事件树。
   function mark() {
+    if (sampleList) return markSampleList();
     const route = spots[index][1];
     const id = new URLSearchParams(route.split('?')[1]).get('event');
     const root = id ? app.querySelector('[id^="'+id+'-nav-pill-"].active') : app;
@@ -242,7 +424,7 @@
     prev.disabled = index === 0;
     next.disabled = index === spots.length - 1;
     status.textContent = '定位中…';
-    const path = base + spots[index][1];
+    const path = sampleList ? base : base + spots[index][1];
     if (decodeURI(location.hash) !== path) location.hash = path;
     let tries = 0, painted = false;
     const tick = () => {
@@ -275,19 +457,23 @@
   function sync() {
     const hash = decodeURI(location.hash);
     const match = hash.match(/^#\/tasks\/([^/]+)\/samples\/sample\/([^/]+)\/1\/(.*)$/);
+    const matchList = !match && hash.match(/^#\/tasks\/([^/]+)\/samples\/?$/);
+    const nextList = matchList ? sampleLists[matchList[1]] || null : null;
     const other = match ? locations[match[1]+'/'+match[2]] :
+      nextList ? nextList.spots :
       location.port === '7575' && !hash ? listing : null;
     ++generation;
     clear();
-    if (!other) { bar.remove(); return; }
-    base = match ? hash.slice(0,hash.length-match[3].length) : '';
+    if (!other) { sampleList = null; bar.remove(); return; }
+    sampleList = nextList;
+    base = match ? hash.slice(0,hash.length-match[3].length) : nextList ? hash.replace(/\/$/, '') : '';
     if (other !== spots || !bar.isConnected) {
       spots = other;
       select.replaceChildren(...spots.map(([label],i)=>new Option((i+1)+' · '+label,String(i))));
       document.body.append(bar);
       index = 0;
     }
-    if (base + spots[index][1] !== hash) index = spots.findIndex(([,path])=>base+path===hash);
+    if (!sampleList && base + spots[index][1] !== hash) index = spots.findIndex(([,path])=>base+path===hash);
     if (index < 0) {
       select.value = '';
       status.textContent = '选择原文位置';
