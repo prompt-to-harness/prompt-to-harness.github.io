@@ -65,6 +65,29 @@
       ['第 2 轮 · 核对作者名', event('fjo9cUuCxKiLC8i6fXS4v5'), /LOWER\(author\) LIKE '%robocoin%'/],
       ['最终回答 · 统计口径', event('QQmiP5xkAMbXFv5LHTEKSb'), /39 个数据集/, /统计口径/],
     ],
+    'SDK-V3-D15-final.eval/D15': [
+      ['第 1 轮探表', event('jrEttGqCXEwQNmhDbWM3BF'), /\.schema/],
+      ['第 2 轮求最大值', event('gSAN5fCEmPLv5ezRzrG5oJ'), /GROUP BY c.dataset_id/i],
+      ['第 3 轮通道明细', event('BEqFamK8TreHoCzUQwDidv'), /head_left/, /tactile_left/],
+      ['第 4 轮交答', event('TK6ALFKrLKaN48LMm2eLpo'), /23 个摄像头/, /20 路触觉/],
+    ],
+    'SDK-V4-D15-final.eval/D15': [
+      ['第 1 轮求最大值', event('ka7TrifaXxfAcnYHgou8Jz'), /23\|350/],
+      ['第 2 轮核对计数', event('c2MHHWpEiJHmhteCHBhGFr'), /23\|23\|23/],
+      ['第 3 轮通道明细', event('nUu8U96zYddxduURiLprkB'), /head_left/, /tactile_left/],
+      ['第 4 轮交答', event('3c9N5kZ3LrSsoTkkMHHpFf'), /23 个摄像头/, /常规的头部/],
+    ],
+    'SDK-V4-Q3-final.eval/Q3': [
+      ['第 1 轮查基准', event('h7DgQe9JCgMNNAn53W9ARj'), /aloha\|30\.0/],
+      ['第 2 轮筛选', event('gnPenSq56k9g3y2q8Ay2Fn'), /28\|0\|0\|18/],
+      ['第 4 轮推荐', event('nKMoMBL5i64LEKTP99LXv7'), /18 份数据集/, /50.0/],
+    ],
+    'SDK-V3-Q3-limit.eval/Q3': [
+      ['第 4 轮查 FineART', event('FCeowgBx9qGfDi5MNwgnMd'), /lerobot\/FineART/, /aloha\|30\.0/],
+      ['第 6 轮查齐候选', event('esrzfSJe8zVfgCpuj8CAKi'), /aloha_mobile_cabinet/, /\|50\.0\|/],
+      ['第 8 轮仍请求工具', event('CDQXu2Enc673wUXhBDUNcS'), /FineART 摄像头/, /FineART 任务样例/],
+      ['停止原因', event('KsFZV3APeSsihnQttREsNU'), /MaxTurnsExceeded/],
+    ],
     'SDK-E-D15-MiniMax.eval/D15': [
       ['第 1 轮 · 探表', event('c7iPzcUesMr6hspiPMV3t9', 'Messages'), /\.schema/, /count\(\*\) from cameras/i],
       ['第 2 轮 · 聚合', event('D8A7fZEKayojuev5csht9Y', 'Messages'), /count\(distinct c\.camera\)/i, /group by c\.dataset_id/i],

@@ -113,9 +113,7 @@ def wanted(path: Path, rel: Path) -> bool:
         if rel.parent.as_posix() == 'ch08/materials/m-series/walkthrough':
             return path.name in {'index.html', 'walkthrough.css', 'source.js', 'walkthrough.js'}
         if rel.parent.as_posix() == 'ch08/product-sdk':
-            return path.name in {'main.py', 'REQUIREMENT.md', 'README.md'}
-        if rel.parent.as_posix() == 'ch08/product-sdk/support':
-            return path.name in {'prompt.py', 'isolate.py', 'runtime.py', 'limits.py'}
+            return path.name in {'minimal.py', 'README.md'}
         return len(rel.parts) == 2 and path.name in {
             'index.html', 'chapter.css', 'agent-intro.css', 'harness-loop.css',
             'chapter.js', 'chapter-slides.js', 'agent-ink.js', 'agent-intro.js', 'harness-loop.js',

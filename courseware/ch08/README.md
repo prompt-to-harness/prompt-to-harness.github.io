@@ -285,9 +285,9 @@ python3 tools/ch08-edit.py save-queries < "$work/queries.json"
 
 ### Inspect 回放的发布与复核
 
-从第 8 章工具栏的「运行回放」按节查看全部书签，或从对应画面直接进入。两端共用[书签表](bookmarks.json)和[定位脚本](../../tools/ch08-inspect-focus.js)。8.1 对照 D01、D04，8.2 查看预存的 Q2 和两次 Q3，8.3 比较工具和截断实验，8.4 从评测列表进入代表题，8.5 查看 SDK 的 D15 和 Q3。PPT 保留原图供放大核对。
+从第 8 章工具栏的「运行回放」按节查看全部书签，或从对应画面直接进入。两端共用[书签表](bookmarks.json)和[定位脚本](../../tools/ch08-inspect-focus.js)。8.1 对照 D01、D04，8.2 查看预存的 Q2 和两次 Q3，8.3 比较工具和截断实验，8.4 从评测列表进入代表题，8.5 对照 SDK 单文件版 D15 的成功交答和 FineART 第二次实测的超限过程。PPT 保留原图供放大核对。
 
-**数据范围。** 默认讲师版与 Pages 均取[随课教学节选](materials/inspect/)。17 份日志中有 25 个带事件的课堂样本。六批评测各保留 34 题成绩与统计，其中 14 个样本有轨迹。列表定位栏提示课堂选题，未保留轨迹的题目不能用来复查调用细节。讲师机另同步 `lab-runs/ch08-minimal-agent/logs/` 和 `lab-runs/ch08/logs/` 的现场记录，不覆盖固定书签。可刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。若需单独核对原档，在 7575 空闲时运行 `uv run --locked python tools/ch08-inspect.py --log-dir lab-runs/ch08/inspect`，该模式只从指定目录取登记文件，缺项见健康检查。
+**数据范围。** 默认讲师版与 Pages 均取[随课教学节选](materials/inspect/)。课堂书签使用 17 份日志中的 25 个带事件样本。Pages 还保留两份旧版 SDK-E 回放，供历史链接访问。六批评测各保留 34 题成绩与统计，其中 14 个样本有轨迹。列表定位栏提示课堂选题，未保留轨迹的题目不能用来复查调用细节。讲师机另同步 `lab-runs/ch08-minimal-agent/logs/` 和 `lab-runs/ch08/logs/` 的现场记录，不覆盖固定书签。可刷新 [8.2 列表](http://127.0.0.1:7575/?section=8.2) 查看。若需单独核对原档，在 7575 空闲时运行 `uv run --locked python tools/ch08-inspect.py --log-dir lab-runs/ch08/inspect`，该模式只从指定目录取登记文件，缺项见健康检查。
 
 **构建与定位。** [构建器](../../tools/ch08_public_inspect.py)只读取[指纹清单](../../tools/ch08-inspect-files.json)中的文件。还原附件后检查敏感字段，临时用日期前缀让 Inspect 识别全部 JSON，打包后同步恢复文件名和列表索引，逐份回读比较。沿用 `inspect-d15/` 路径以兼容旧链接，全章共用一套静态资源。公开书签保留批次、样本、epoch、事件和标签，将 .eval 映射为 .json。定位栏切换时用 URL 的 stop 参数记录位置名称，同一事件内也可区分多个停点。改名会影响已分享的停点链接，复核时需注意兼容。
 

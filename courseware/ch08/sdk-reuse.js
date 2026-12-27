@@ -12,12 +12,8 @@
   const t = (x, y, value, role = 'ink', size = 30) => title(x, y, value, size, role, 'middle');
   const note = (x, y, value, role = 'ink', size = 24) => label(x, y, value, size, role, 'middle');
   const line = (x, y, x2, y2, role = 'ink', via) => arrow(x, y, x2, y2, {role, via, head: 'open'});
-  const box = (x, y, w, value, role = 'ink', size = 26) => [
-    rect(x - w / 2, y - 28, w, 56, {role, radius: 13}), t(x, y, value, role, size),
-  ];
-
   const articles = {
-    'p19sdk-step-2': {
+    'p19sdk-step-3': {
       linkLabel: 'OpenAI Agents SDK · The Agent Loop',
       href: 'https://openai.github.io/openai-agents-python/running_agents/#the-agent-loop:~:text=When%20you%20call%20any%20of%20the%20three%20Runner%20methods',
     },
@@ -50,7 +46,7 @@
     const [cue, ...also] = stops.map(n => source + '-step-' + n);
     const links = [...extraLinks];
     for (const key of [cue, ...also]) {
-      if (key === 'p19sdk-step-2') links.push(articles[key]);
+      if (key === 'p19sdk-step-3') links.push(articles[key]);
       const items = linksByCue.get(key);
       if (items) links.push(...items);
     }
@@ -69,100 +65,144 @@
     return {...page, topic};
   });
 
-  const codeSnippet = `async def ask(question, model, session, audit):
-    shell = Shell()
-    shell.bind(session)
-    agent = Agent(
+  // 与 minimal.py 的 ask 同步，仅将 Runner.run 的长行折行。
+  const codeSnippet = `async def ask(question, model):
+    agent = SandboxAgent(
         name="LeRobot",
-        instructions=instructions(),
         model=model,
-        tools=shell.tools(),
-        model_settings=SETTINGS,
+        base_instructions=ROLE,
+        instructions=INSTRUCTIONS,
+        capabilities=[Shell()],
     )
     result = await Runner.run(
-        agent, question, max_turns=TURNS,
-        hooks=audit, run_config=CONFIG,
+        agent, question, max_turns=8,
+        run_config=run_config(),
     )
     return result.final_output`;
 
+  const sdkRef = (x, y, width, size, name, href) =>
+    `<foreignObject x="${x}" y="${y - 20}" width="${width}" height="40">
+      <a xmlns="http://www.w3.org/1999/xhtml" data-reference="article" href="${href}" target="_blank"
+        rel="noopener noreferrer" style="font:${size}px/40px sans-serif;color:#096a61;text-underline-offset:4px">${name} ↗</a>
+    </foreignObject>`;
+
   const compareRows = [
-    ['Agent Loop', '自己实现 for 循环', 'SDK 提供（Runner.run）'],
-    ['工具调用协议', '自己拼 Schema 与解析', 'SDK 提供（标准封装）'],
-    ['工具结果回填', '自己维护 messages', 'SDK 提供（自动接续）'],
-    ['数据库查询工具', '自己设计与开发', '通用 Shell（SDK 内置）'],
-    ['SQL 查询逻辑', '开发者预先实现/约束', '模型自主探表并编写'],
-    ['业务需求表达', '提示词 + 业务代码', '主要通过提示词 + 安全沙箱'],
+    ['多轮循环', '自己写循环，判断下一步', 'Runner.run 调度'],
+    ['工具与消息', '定义工具协议，回填结果', 'SDK 封装调用，接续消息'],
+    ['查库入口', '专用工具 query(sql)', '通用 Shell 调用 sqlite3'],
+    ['SQL 从哪来', '模型编写 SQL', '模型编写 SQL'],
+    ['权限边界', '在查询工具里限制 SQL', '在 macOS 上只读授权数据库'],
+    ['最后一轮', 'M2 撤掉工具，要求作答', '提示模型作答，仍可请求工具'],
   ];
 
   const draw = fn => (cuesOnly ? [] : fn());
 
   const slides = [
     ...unit('8.5 从手写 Loop 到 Agent SDK', [
-      lesson('p28', ['p19sdk', 1], '开篇亮成品 · 用 OpenAI Agents SDK 跑通同一道摄像头题',
-        '沿用 8.3 原题 D15「摄像头最多的数据集有几个摄像头？」：不写专用数据库工具、不手写 Agent Loop，仅靠 OpenAI Agents SDK + 通用 Shell，4 轮 32.8 秒完整答对。课堂直接切 Inspect View 逐轮查看。', draw(() => [
-          rect(18, 12, 1132, 54, {role: 'ink', radius: 10}),
-          t(584, 39, 'D15 原问（同 8.3）：摄像头最多的数据集有几个摄像头？', 'ink', 25),
+      lesson('p28', ['p19sdk', 1], '用 OpenAI Agents SDK 再查一次摄像头数量',
+        '沿用 8.3 的 D15 原题，跟着 MiniMax-M4 的四轮回复，看模型怎样查库、核对通道并给出答案。', draw(() => [
+          t(584, 48, '摄像头最多的数据集有几个摄像头？', 'ink', 34),
+          note(584, 99, 'D15  ·  MiniMax-M4  ·  350 份数据集', 'ink', 22),
           ...[
-            ['第 1 轮 · 探表结构', 'sqlite3 ".schema"', '查 350 份总数与样本', 'tool'],
-            ['第 2 轮 · 聚合排序', 'GROUP BY dataset_id', '查出 23 路并列 2 份', 'tool'],
-            ['第 3 轮 · 核对明细', '查 2 份全部通道名', '辨认 3 视觉 + 20 触觉', 'tool'],
-            ['第 4 轮 · 完整交付', 'finish = stop', '输出口径、范围与提醒', 'ink'],
-          ].map(([head, l1, l2, role], i) => {
+            ['第 1 轮', '查最大值', '两份并列 23 路'],
+            ['第 2 轮', '核对通道数', '各有 23 个通道名'],
+            ['第 3 轮', '核对通道明细', '3 路视觉 + 20 路触觉'],
+            ['第 4 轮', '交付答案', '说明 23 路包含什么'],
+          ].map(([turn, action, evidence], i) => {
             const x = 18 + i * 292;
-            const cx = x + 128;
+            const role = i === 3 ? 'tool' : 'ink';
             return [
-              rect(x, 94, 256, 218, {role, radius: 14}),
-              box(cx, 140, 220, head, role, 21),
-              t(cx, 210, l1, 'ink', 21),
-              note(cx, 262, l2, 'ink', 19),
-              i < 3 ? line(x + 260, 202, x + 288, 202, 'tool') : [],
+              rect(x, 154, 256, 182, {role, radius:12}),
+              note(x+128, 192, turn, role, 21),
+              t(x+128, 245, action, role, 27),
+              note(x+128, 300, evidence, 'ink', 21),
+              i < 3 ? line(x+260, 245, x+288, 245, 'ink') : [],
             ];
           }),
-          rect(18, 340, 1132, 76, {role: 'tool', radius: 12}),
-          t(584, 378, 'SDK 版 4 轮 · 32.8 秒完整答对（对比 8.3 手搭版 3–4 轮 · 约 20 秒，零手写循环与专用工具）', 'tool', 22),
+          t(584, 390, '4 轮回复  ·  3 次 Shell 调用  ·  17.89 秒', 'tool', 25),
         ])),
 
-      lesson('p29', ['p19sdk', 2, 3], '通用 Harness 可共用：14 行接入 SDK，精力留在业务定制',
-        '不同 Agent 产品背后的循环调度、工具协议、结果回填与通用执行能力高度共通，可直接交由成熟 SDK 共用；开发者把精力集中在业务需求口径、只读安全沙箱以及运行审计与默认行为定制上。', draw(() => [
-          // 左栏：14 行核心代码
-          rect(18, 16, 556, 404, {role: 'tool', radius: 14}),
-          t(296, 54, '直接复用 SDK 通用 Harness（main.py · 14 行）', 'tool', 23),
-          `<path class="cs-wire" data-role="tool" opacity=".35" d="M36 78H556"/>`,
-          `<foreignObject x="32" y="86" width="528" height="282">
-            <pre xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:10px 12px;background:#faf8f2;border:1px solid #c9d2cd;border-radius:8px;font:12.5px/1.34 ui-monospace,SFMono-Regular,Menlo,monospace;color:#22303c;overflow:hidden;box-sizing:border-box">${codeSnippet
-              .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-              .replace(/(Shell\(\)|Agent\(|Runner\.run\()/g, '<strong style="color:#0b7467;background:#d7efe5;padding:0 3px;border-radius:3px">$1</strong>')}</pre>
-          </foreignObject>`,
-          note(296, 396, '两层抽象：运转骨架（Runner） + 底层原语（bash/read/write）', 'tool', 18),
-
-          line(580, 218, 610, 218, 'tool'),
-
-          // 右栏：3 张业务定制卡
+      lesson('p28choice', ['p19sdk', 2], '同一道查库题，为什么选 OpenAI Agents SDK？',
+        '四种实现都能组织工具调用。沿用前面的模型和数据，更容易看清 SDK 接手了哪些工作。', draw(() => [
           ...[
-            ['① 业务需求与检索口径', 'REQUIREMENT.md → support/prompt.py', '机器人归并、摄像头与统计口径直接通过提示词表达', 'ink'],
-            ['② 业务安全边界（必守）', 'support/isolate.py · sandbox-exec 只读沙箱', '仅放行 sqlite3/head/tail/grep/wc · 10 秒 / 64KB 截断', 'gate'],
-            ['③ 审计与默认行为定制', 'support/runtime.py · 关远程追踪 + 审计日志', 'FineART 撞 MaxTurnsExceeded → 8.4 末轮收口思路直接复用', 'tool'],
-          ].map(([head, sub, desc, role], i) => {
-            const y = 16 + i * 139;
+            ['Claude Agent SDK', '复用 Claude Code 的循环和内置工具', 'https://code.claude.com/docs/en/agent-sdk/overview'],
+            ['smolagents', '让模型写 Python 代码调用工具', 'https://huggingface.co/docs/smolagents/en/index'],
+            ['Vercel AI SDK', '在 TypeScript 应用里循环调用工具', 'https://ai-sdk.dev/docs/agents/overview'],
+            ['OpenAI Agents SDK', '用 Runner.run 驱动多轮工具调用', 'https://openai.github.io/openai-agents-python/running_agents/#the-agent-loop'],
+          ].map(([name, description, href], i) => {
+            const y = 36 + i * 56;
             return [
-              rect(616, y, 534, 124, {role, radius: 12}),
-              title(636, y + 34, head, 23, role),
-              title(636, y + 68, sub, 19, 'ink'),
-              label(636, y + 102, desc, 18, 'ink'),
+              i === 3 ? rect(18, y-26, 1132, 52, {role:'tool', radius:10}) : [],
+              sdkRef(48, y, 345, 25, name, href),
+              label(415, y, description, 25),
+            ];
+          }),
+          label(48, 278, '沿用 Python、MiniMax-M4 和同一份数据库，看看手写循环去了哪里。', 25),
+          label(48, 325, '4 轮回复、3 次 Shell 调用，代码里只调用一次 Runner.run。', 26, 'tool'),
+          label(48, 372, '数据库能不能写、最多跑几轮，仍由我们决定。', 25),
+          sdkRef(48, 416, 480, 21, 'OpenAI Agents SDK 文档 · 模型接入', 'https://openai.github.io/openai-agents-python/models/'),
+          sdkRef(550, 416, 400, 21, 'Runner 如何执行循环', articles['p19sdk-step-3'].href),
+        ])),
+
+      lesson('p29', ['p19sdk', 3], '一次 Runner.run，为什么能查好几轮？',
+        'ask 声明助手和工具，Runner 负责循环。开发者决定检索口径、执行权限和轮数预算。', draw(() => [
+          rect(18, 12, 548, 408, {role:'tool', radius:14}),
+          t(292, 44, 'minimal.py  ·  ask() 主流程', 'tool', 25),
+          `<foreignObject x="42" y="76" width="500" height="334">
+            <pre xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:12px 16px;background:#faf8f2;border:1px solid #c9d2cd;border-radius:8px;font:18px/1.28 ui-monospace,SFMono-Regular,Menlo,monospace;color:#22303c;box-sizing:border-box">${codeSnippet
+              .replace(/(Shell\(\)|SandboxAgent|Runner\.run|max_turns=8)/g, '<strong style="color:#0b7467;background:#d7efe5">$1</strong>')}</pre>
+          </foreignObject>`,
+          ...[
+            ['ROLE 和 INSTRUCTIONS', '定义检索任务，给出统计口径和查询策略', 'ink'],
+            ['Shell() 和 run_config()', '允许通过 sqlite3 查库，数据库只读', 'tool'],
+            ['max_turns=8', '最多允许模型回复 8 次，刚才用了 4 次', 'ink'],
+          ].map(([head, desc, role], i) => {
+            const y = 12 + i * 141;
+            return [
+              rect(602, y, 548, 126, {role, radius: 12}),
+              title(622, y + 38, head, 25, role),
+              label(622, y + 87, desc, 20, 'ink'),
             ];
           }),
         ])),
 
-      lesson('p30', ['p19sdk', 4], '8.3 手搭版 vs 8.5 SDK 版：复用通用底座，聚焦业务价值',
-        '前面几节亲手从零搭建一遍，是为了看透 Agent 的工作原理；实际做产品时，优先看看成熟 SDK 已经帮你解决了多少通用 Harness 问题，把开发精力集中在真正有业务价值的定制与评测上。', draw(() => [
+      lesson('p29limit', ['p19sdk', 4], '同样是给 FineART 找替代品，为什么这次第 4 轮就答完了？',
+        '两次都用 MiniMax-M4 查询同一份快照，最多回复 8 轮。沿着记录看，模型在哪一轮拿到了需要的证据？', draw(() => [
+          t(584, 34, window.lesson.queries.Q3.text, 'ink', 23),
+          ...['指令与路径用法', '查到基准', '找到 18 份候选', '用户收到什么'].map((v,i) =>
+            note([152,445,735,1024][i], 93, v, 'ink', 22)),
+          ...[
+            ['旧版 · 完整需求文档', '相对路径打开失败', '第 4 轮', '第 6 轮', '第 8 轮仍要查', '超限，未交答', 'gate'],
+            ['新版 · 8.3 系统提示', '补充路径和查询策略', '第 1 轮', '第 2 轮', '第 4 轮交答', '给出推荐及依据', 'tool'],
+          ].map(([version, detail, base, found, result, desc, role], i) => {
+            const y = 122 + i * 126;
+            return [
+              rect(14, y, 1140, 110, {role, radius: 12}),
+              t(152, y+34, version, role, 22),
+              note(152, y+77, detail, 'ink', 20),
+              t(445, y+34, base, 'ink', 24),
+              note(445, y+77, 'aloha · 30 fps', 'ink', 21),
+              line(552, y+55, 608, y+55, role),
+              t(735, y+34, found, 'ink', 24),
+              note(735, y+77, 'aloha · 50 fps', 'ink', 21),
+              line(842, y+55, 898, y+55, role),
+              t(1024, y+34, result, role, 24),
+              note(1024, y+77, desc, role, 21),
+            ];
+          }),
+          note(584, 403, '同题各跑三次　　旧版  8 / 8 / 8 轮（第二次超限）　　新版  4 / 7 / 5 轮（均交答）', 'ink', 22),
+        ])),
+
+      lesson('p30', ['p19sdk', 5], '换成 SDK，哪些决定还得自己做？',
+        '两版都由模型写 SQL。复用 SDK 的循环和工具后，仍要决定执行权限与最后一轮的行为。', draw(() => [
           rect(18, 12, 1132, 330, {role: 'ink', radius: 14}),
           // 表头
           rect(30, 24, 248, 44, {role: 'ink', radius: 8}),
           t(154, 46, '能力维度', 'ink', 22),
           rect(290, 24, 394, 44, {role: 'ink', radius: 8}),
-          t(487, 46, '8.3 手搭版（M1–M3）', 'ink', 22),
+          t(487, 46, '手搭版（8.3–8.4）', 'ink', 22),
           rect(696, 24, 442, 44, {role: 'tool', radius: 8}),
-          t(917, 46, '8.5 SDK 试作版（OpenAI Agents SDK）', 'tool', 22),
+          t(917, 46, 'SDK 单文件版（8.5）', 'tool', 22),
 
           ...compareRows.map(([dim, manual, sdk], i) => {
             const y = 94 + i * 42;
@@ -175,7 +215,7 @@
           }),
 
           rect(18, 358, 1132, 64, {role: 'tool', radius: 12}),
-          t(584, 390, '先亲手搭建看透原理 → 真做产品时放心复用成熟 SDK，把精力留给业务定制与评测', 'tool', 23),
+          t(584, 390, 'Runner 能限制总轮数。要给交答留一轮，还得设计最后一轮能做什么。', 'tool', 23),
         ])),
     ]),
   ];

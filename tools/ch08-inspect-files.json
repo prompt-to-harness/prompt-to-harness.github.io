@@ -15,5 +15,9 @@
   "M3-full-b42a8596.eval": "2e18a79e2030d821e384a0a8e2a3b515dfec64149086059a604474a6308e4803",
   "M4-new-grouped-vs-m3.eval": "c37bdffc2d2414014dfa860c3d2efe9160604dc330dc4308f93b59fdc946c272",
   "SDK-E-D15-MiniMax.eval": "7bf619ea2bcc63f2a6e3da32fb424a4fffaebef7a19c13a92caf62527b75a617",
-  "SDK-E-Q3-MiniMax.eval": "05fdf19e7e2d3f6146cc879d67d2ae7c76fe181788dbde853cbcf51b825373c0"
+  "SDK-E-Q3-MiniMax.eval": "05fdf19e7e2d3f6146cc879d67d2ae7c76fe181788dbde853cbcf51b825373c0",
+  "SDK-V3-D15-final.eval": "d615d16b5dcde560781b3a55f8832f65ecd8efb39a8d73b52c54b4f058025814",
+  "SDK-V3-Q3-limit.eval": "dfe6bdc656236514ca39c14ed7dbf6e6025fa81098ac4f1ec346020db6817e29",
+  "SDK-V4-D15-final.eval": "30cf8ab0e42d7a6cf0958367dd574129f046b180617d4fb4758866dc1b802491",
+  "SDK-V4-Q3-final.eval": "2a13654b8626b943e540d198c5a16db6f594caa4c15b64cb2b1a8392c8d792ff"
 }
