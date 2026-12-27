@@ -42,12 +42,21 @@
     section.append(bar);
     section.querySelectorAll('.lesson-diagram').forEach(svg => {
       const wrapper = document.createElement('div'); wrapper.className = 'diagram-scroll';
-      wrapper.tabIndex = 0; wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('role', 'region');
       wrapper.setAttribute('aria-label', '图示；窄屏可左右滚动查看');
       svg.replaceWith(wrapper); wrapper.append(svg);
     });
   });
+  const diagramWrappers = [...document.querySelectorAll('.diagram-scroll')];
+  function syncDiagramFocus() {
+    const slides = document.body.dataset.mode === 'slides';
+    diagramWrappers.forEach(wrapper => {
+      if (slides) wrapper.removeAttribute('tabindex');
+      else wrapper.tabIndex = 0;
+    });
+  }
   function update() {
+    syncDiagramFocus();
     const active = lesson.scenes[position.current];
     sections.forEach((section, index) => {
       section.querySelectorAll('.segment').forEach((node, i) => {
