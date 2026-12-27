@@ -27,9 +27,7 @@
     const info = window.ch08Bookmark(id);
     if (!info) return null;
     if (info.kind === 'inspect') {
-      return publicSlides
-        ? null
-        : {href: info.url, linkLabel: 'Inspect · ' + info.label};
+      return {href: info.url, linkLabel: 'Inspect · ' + info.label};
     }
     return {href: info.url + '#' + id, linkLabel: '代码 · ' + info.label};
   }

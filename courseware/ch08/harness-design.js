@@ -715,7 +715,7 @@
     const inspectByCue = new Map();
     function inspectLink(id, prefix = 'Inspect · ') {
       const {url, label, fallback} = window.ch08Bookmark(id);
-      return publicSlides || url === fallback
+      return url === fallback
         ? {href: fallback, linkLabel: label + '（截图）'}
         : {href: url, linkLabel: prefix + label};
     }
@@ -725,11 +725,6 @@
         if (cue.id === 'p17-step-3') cue.material = diagnose;
         if (!cue.frame.bookmarks) continue;
         const links = cue.frame.bookmarks.map(id => inspectLink(id));
-        // 静态站没有原档服务，沿用原有的两张截图分别展示回答与复核。
-        if (publicSlides && cue.frame.bookmarks.includes('log-84-m3-d36-messages')) {
-          links[0].linkLabel = 'D36 · 第 6 轮回答（截图）';
-          links.push(inspectLink('log-84-m3-d36-scoring'));
-        }
         const reference = cue.frame.reference && inspectLink(cue.frame.reference, '');
         cue.inspect = {links, reference};
         inspectByCue.set(cue.id, cue.inspect);

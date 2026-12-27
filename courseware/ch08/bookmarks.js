@@ -1111,12 +1111,15 @@
       return bm.anchor ? base.split('#')[0] + '#' + bm.anchor : base;
     }
     if (src.kind === 'inspect') {
-      if (!localEnv) return bm.fallback ? resolveFallback(bm.fallback, seen) : null;
-      const base = src.baseUrl || '';
+      const base = src.baseUrl;
       const suffix = bm.path || '';
-      if (!suffix) return base;
-      if (suffix.startsWith('#')) return base.split('#')[0] + suffix;
-      return base.replace(/\/+$/, '') + '/' + suffix.replace(/^\/+/, '');
+      const url = !suffix ? base : suffix.startsWith('#') ? base.split('#')[0] + suffix
+        : base.replace(/\/+$/, '') + '/' + suffix.replace(/^\/+/, '');
+      if (window.lesson?.publicSlides) {
+        const target = new URL(url);
+        return './inspect-d15/index.html' + target.search + target.hash.replace('.eval/', '.json/');
+      }
+      return localEnv ? url : null;
     }
     if (src.kind === 'code') return src.file;
     return null;

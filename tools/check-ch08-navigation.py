@@ -105,22 +105,10 @@ def walk(page, sections, published):
 def check_public(page):
     # 本机预览公开构建也必须使用静态素材，不能误连讲师端口。
     expect(page.locator(".script-link, .material-index")).to_have_count(0)
-    expect(page.locator("#p03g .lc-replays a")).to_have_count(0)
-    logs = page.locator("#p11general .story-frame").nth(1).locator(".slide-actions a")
-    assert logs.evaluate_all("links => links.map(a => a.getAttribute('href'))") == [
-        "materials/m-series/replay/index.html#start", "materials/m-series/inspect/m3-d31.png",
-        "materials/m-series/inspect/84/m1-d33-check.png",
-    ]
-    for sid, images in {
-        "p15c": ["m3-d36-answer-context", "m3-d36"],
-        "p15versions": ["inspect-batches"],
-        "p20check": ["inspect-batches", "m1-d12", "m2-d12"],
-        "p22": ["inspect-batches", "m3-d36-reply4", "m4-d36", "m4-d31"],
-        "p24": ["inspect-batches", "m3-d36-reply4", "kimi-d36"],
-    }.items():
-        hrefs = page.locator(f"#{sid} .slide-actions a").evaluate_all("links => links.map(a => a.href)")
-        assert [Path(href).stem for href in hrefs] == images, (sid, hrefs)
-    expect(page.locator("#p24 a[data-reference]")).to_have_attribute("href", re.compile(r"/kimi-d32\.png$"))
+    expect(page.locator("#p03g .lc-replays a")).to_have_count(3)
+    for sid in ("p01", "p11general", "p15c", "p15versions", "p20check", "p22", "p24", "p28", "p29"):
+        assert page.locator(f'#{sid} a[href*="inspect-d15/"]').count(), sid
+    expect(page.locator("#p24 a[data-reference]")).to_have_attribute("href", re.compile("/D32/1/scoring$"))
     links = page.evaluate("""() => Array.from(document.querySelectorAll('a[href], img[src], image[href]'),
         el => new URL(el.getAttribute('href') || el.getAttribute('src'), location.href).href)""")
     for href in set(links):
@@ -145,7 +133,7 @@ def check_materials(page, base):
     # 8.1 的两版产品使用同一个双开按钮，其他实跑记录按源编号单独打开。
     openings = page.locator('#p01 .task-actions a').evaluate_all("items => items.map(a => a.href)")
     terminals = page.locator('#p03g a[href*="materials.html?story="]').evaluate_all("items => items.map(a => a.href)")
-    q3 = page.locator('#p03g .lc-replays a').evaluate_all("items => items.map(a => [a.textContent, a.href])")
+    q3 = page.locator('#p03g .lc-replays a[href*="2026-12-25"]').evaluate_all("items => items.map(a => [a.textContent, a.href])")
     articles = page.locator('#p03ea .p-refs a').evaluate_all("items => items.map(a => a.href)")
     reference = page.locator('#p24 a[data-reference]').evaluate("a => [a.textContent, a.href]")
     page.goto(base + "speaker.html")
@@ -324,10 +312,11 @@ def exercise(page, home, sections, published):
     page.goto(home + "index.html")
     links = page.locator('[aria-labelledby="ch08-title"] a[href^="ch08/index.html?mode=slides"]')
     urls = links.evaluate_all("links => links.map(a => a.href)")
-    reading = page.locator('[aria-labelledby="ch08-title"] a[href^="ch08/index.html?mode=scroll"]')
-    reading_urls = reading.evaluate_all("links => links.map(a => a.href)")
     starts = [section[0] for section in sections]
-    assert len(urls) == 1 + len(starts) and all("deck=" not in u for u in urls), urls
+    assert urls == [home + "ch08/index.html?mode=slides"] + [
+        home + "ch08/index.html?mode=slides#" + first for first in starts for _ in range(2)], urls
+    urls = urls[:1] + urls[1::2]
+    reading_urls = [url.replace("mode=slides", "mode=scroll") for url in urls[1:]]
     for url, first in zip(reading_urls, starts, strict=True):
         page.goto(url)
         check_deck(page, sections, first, reading=True)
@@ -341,6 +330,13 @@ def exercise(page, home, sections, published):
     page.goto(urls[0])
     check_deck(page, sections, starts[0])
     assert page.evaluate("Boolean(lesson.publicSlides)") == published
+    # 逐页比较实际链接，包含 SVG 热区和讲师实跑面板的查看器入口。
+    replay_targets = page.evaluate("""() => [...document.querySelectorAll(
+        '#lesson a[href*="7575"], #lesson a[href*="inspect-d15/"]'
+    )].map(a => {
+        const url = new URL(a.getAttribute('href'), location.href);
+        return [a.closest('[id^="p"]')?.id, url.search + url.hash];
+    })""")
     if published:
         check_public(page)
     cues = walk(page, sections, published)
@@ -375,6 +371,7 @@ def exercise(page, home, sections, published):
             expect(page.locator(".script-link")).to_have_js_property("href", base + "speaker.html#" + cue)
     if not published:
         check_returns(page, base, sections, cues)
+    return {(sid, unquote(route).replace('.json/', '.eval/')) for sid, route in replay_targets}
 
 
 def main():
@@ -394,7 +391,11 @@ def main():
                 context.set_default_timeout(5000)
                 context.on("weberror", lambda err: errors.append(str(err.error)))
                 context.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
-                exercise(context.new_page(), origin + prefix + "/courseware/", sections, bool(prefix))
+                actual = exercise(context.new_page(), origin + prefix + "/courseware/", sections, bool(prefix))
+                if not prefix:
+                    teacher = actual
+                else:
+                    assert teacher and teacher == actual, teacher ^ actual
                 assert not errors, errors
                 context.close()
                 print(f"第 8 章 {prefix or '讲师版'} 导航通过，各节页数 {[len(s) for s in sections]}")

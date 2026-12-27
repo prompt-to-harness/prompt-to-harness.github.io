@@ -70,3 +70,6 @@ a[role="row"][data-course-active="1"][data-course-role="gate"] {
 #course-locations.collapsed > :not(:last-child) { display: none; }
 body:has(#course-locations.collapsed) { padding-top: 0; }
 body:has(#course-locations.collapsed) #app, body:has(#course-locations.collapsed) #app > div:first-child { height: 100dvh; }
+
+#course-locations small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width: 850px) { #course-locations small { display:none; } }

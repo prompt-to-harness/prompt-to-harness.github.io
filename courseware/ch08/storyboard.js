@@ -76,8 +76,9 @@
       window.harnessLoop.code(card, scene, cue, step);
       if (step === scene.steps.length - 1 && window.lesson.q3Runs.length) {
         const runs = el('nav', 'lc-replays');
-        runs.setAttribute('aria-label', 'Q3 运行对照');
-        runs.append(el('span', '', 'Inspect AI'));
+        runs.setAttribute('aria-label', 'Q2 与 Q3 运行记录');
+        runs.append(el('span', '', '预存回放'));
+        runs.append(actionLink({source:window.ch08Bookmark('log-82-q2')}, 'Q2 ↗', 'lc-demo'));
         for (const run of window.lesson.q3Runs) {
           runs.append(actionLink({source:run}, run.label + ' ↗', 'lc-demo'));
         }
