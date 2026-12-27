@@ -220,60 +220,35 @@
     "inspect-85-sdk-d15": {
       "kind": "inspect",
       "section": "8.5",
-      "baseUrl": "http://127.0.0.1:7575/#/tasks/SDK-E-D15-MiniMax.eval/samples/sample/D15/1",
+      "baseUrl": "http://127.0.0.1:7575/#/tasks/SDK-V4-D15-final.eval/samples/sample/D15/1",
       "localOnly": true,
-      "title": "8.5 SDK 版 D15 首次 4 轮实测 Inspect View"
+      "title": "8.5 · SDK V4 · D15 交答"
     },
-    "inspect-85-sdk-q3": {
+    "inspect-85-sdk-limit": {
       "kind": "inspect",
       "section": "8.5",
-      "baseUrl": "http://127.0.0.1:7575/#/tasks/SDK-E-Q3-MiniMax.eval/samples/sample/Q3/1",
+      "baseUrl": "http://127.0.0.1:7575/#/tasks/SDK-V3-Q3-limit.eval/samples/sample/Q3/1",
       "localOnly": true,
-      "title": "8.5 SDK 版 FineART Q3 8 轮撞上限备查"
+      "title": "8.5 · SDK V3 · FineART 第二次实测"
+    },
+    "inspect-85-sdk-final": {
+      "kind": "inspect",
+      "section": "8.5",
+      "baseUrl": "http://127.0.0.1:7575/#/tasks/SDK-V4-Q3-final.eval/samples/sample/Q3/1",
+      "localOnly": true,
+      "title": "8.5 · SDK V4 · FineART 第一次实测"
     },
     "code-sdk-main": {
       "kind": "code",
       "section": "8.5",
-      "file": "product-sdk/main.py",
-      "title": "8.5 SDK 14 行核心 Agent",
+      "file": "product-sdk/minimal.py",
+      "title": "8.5 · 单文件 SDK 版",
       "positions": [
-        "code-85-sdk-ask"
-      ]
-    },
-    "code-sdk-req": {
-      "kind": "code",
-      "section": "8.5",
-      "file": "product-sdk/REQUIREMENT.md",
-      "title": "8.5 SDK 业务需求与检索口径",
-      "positions": [
-        "code-85-sdk-req"
-      ]
-    },
-    "code-sdk-prompt": {
-      "kind": "code",
-      "section": "8.5",
-      "file": "product-sdk/support/prompt.py",
-      "title": "8.5 SDK 业务需求直入提示词",
-      "positions": [
-        "code-85-sdk-prompt"
-      ]
-    },
-    "code-sdk-isolate": {
-      "kind": "code",
-      "section": "8.5",
-      "file": "product-sdk/support/isolate.py",
-      "title": "8.5 SDK 只读沙箱与白名单隔离",
-      "positions": [
-        "code-85-sdk-sandbox"
-      ]
-    },
-    "code-sdk-runtime": {
-      "kind": "code",
-      "section": "8.5",
-      "file": "product-sdk/support/runtime.py",
-      "title": "8.5 SDK 运行配置与追踪关闭",
-      "positions": [
-        "code-85-sdk-runtime"
+        "code-85-sdk-ask",
+        "code-85-sdk-role",
+        "code-85-sdk-strategy",
+        "code-85-sdk-sandbox",
+        "code-85-sdk-model"
       ]
     },
     "ext-openai-agents-loop": {
@@ -877,58 +852,83 @@
     },
     "log-85-sdk-d15": {
       "source": "inspect-85-sdk-d15",
-      "label": "SDK D15 · 第 1 轮探表",
-      "path": "/event?event=c7iPzcUesMr6hspiPMV3t9&tab=Messages"
+      "label": "D15 · 第 1 轮求最大值",
+      "path": "/event?event=ka7TrifaXxfAcnYHgou8Jz"
     },
     "log-85-sdk-d15-turn2": {
       "source": "inspect-85-sdk-d15",
-      "label": "SDK D15 · 第 2 轮聚合",
-      "path": "/event?event=D8A7fZEKayojuev5csht9Y&tab=Messages"
+      "label": "D15 · 第 2 轮核对计数",
+      "path": "/event?event=c2MHHWpEiJHmhteCHBhGFr"
     },
     "log-85-sdk-d15-turn3": {
       "source": "inspect-85-sdk-d15",
-      "label": "SDK D15 · 第 3 轮明细",
-      "path": "/event?event=QGhuu4zNvBDapr93U5BJ6b&tab=Messages"
+      "label": "D15 · 第 3 轮通道明细",
+      "path": "/event?event=nUu8U96zYddxduURiLprkB"
     },
     "log-85-sdk-d15-final": {
       "source": "inspect-85-sdk-d15",
-      "label": "SDK D15 · 第 4 轮答复",
-      "path": "/event?event=gu32nHGyrF9cSSi4VRyfno"
+      "label": "D15 · 第 4 轮交答",
+      "path": "/event?event=3c9N5kZ3LrSsoTkkMHHpFf"
+    },
+    "log-85-sdk-q3-base": {
+      "source": "inspect-85-sdk-limit",
+      "label": "旧版 · 第 4 轮查 FineART",
+      "path": "/event?event=FCeowgBx9qGfDi5MNwgnMd"
     },
     "log-85-sdk-q3-evidence": {
-      "source": "inspect-85-sdk-q3",
-      "label": "SDK Q3 · 第 5 轮拿到证据",
-      "path": "/event?event=fDTFLRFmkdHwCHuJxoDyoV"
+      "source": "inspect-85-sdk-limit",
+      "label": "旧版 · 第 6 轮查齐候选",
+      "path": "/event?event=esrzfSJe8zVfgCpuj8CAKi"
     },
-    "log-85-sdk-q3-maxturns": {
-      "source": "inspect-85-sdk-q3",
-      "label": "SDK Q3 · 第 8 轮撞上限",
-      "path": "/event?event=WfgHHEYSfKy8j3kAvyk3ZG"
+    "log-85-sdk-q3-turn8": {
+      "source": "inspect-85-sdk-limit",
+      "label": "旧版 · 第 8 轮仍请求工具",
+      "path": "/event?event=CDQXu2Enc673wUXhBDUNcS"
+    },
+    "log-85-sdk-q3-end": {
+      "source": "inspect-85-sdk-limit",
+      "label": "旧版 · 停止原因",
+      "path": "/event?event=KsFZV3APeSsihnQttREsNU"
+    },
+    "log-85-sdk-q3-new-base": {
+      "source": "inspect-85-sdk-final",
+      "label": "新版 · 第 1 轮查基准",
+      "path": "/event?event=h7DgQe9JCgMNNAn53W9ARj"
+    },
+    "log-85-sdk-q3-new-count": {
+      "source": "inspect-85-sdk-final",
+      "label": "新版 · 第 2 轮筛选",
+      "path": "/event?event=gnPenSq56k9g3y2q8Ay2Fn"
+    },
+    "log-85-sdk-q3-new-final": {
+      "source": "inspect-85-sdk-final",
+      "label": "新版 · 第 4 轮推荐",
+      "path": "/event?event=nKMoMBL5i64LEKTP99LXv7"
     },
     "code-85-sdk-ask": {
       "source": "code-sdk-main",
-      "label": "14 行 ask()",
-      "lines": [7, 20]
+      "label": "10 行 ask()",
+      "lines": [14, 23]
     },
-    "code-85-sdk-req": {
-      "source": "code-sdk-req",
-      "label": "业务需求与统计口径",
-      "lines": [9, 35]
+    "code-85-sdk-role": {
+      "source": "code-sdk-main",
+      "label": "统计口径 · 按唯一 ID 计数",
+      "lines": [76, 76]
     },
-    "code-85-sdk-prompt": {
-      "source": "code-sdk-prompt",
-      "label": "业务需求直入提示词",
-      "lines": [4, 13]
+    "code-85-sdk-strategy": {
+      "source": "code-sdk-main",
+      "label": "Shell 路径与查询策略",
+      "lines": [81, 89]
     },
     "code-85-sdk-sandbox": {
-      "source": "code-sdk-isolate",
-      "label": "白名单与只读沙箱",
-      "lines": [21, 32]
+      "source": "code-sdk-main",
+      "label": "macOS 与只读授权",
+      "lines": [26, 38]
     },
-    "code-85-sdk-runtime": {
-      "source": "code-sdk-runtime",
-      "label": "关闭追踪与运行上限",
-      "lines": [21, 29]
+    "code-85-sdk-model": {
+      "source": "code-sdk-main",
+      "label": "接入 MiniMax-M4",
+      "lines": [41, 47]
     },
     "log-84-m4-samples": {
       "source": "inspect-eval-batches",

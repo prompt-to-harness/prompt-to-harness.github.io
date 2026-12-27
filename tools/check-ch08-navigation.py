@@ -38,7 +38,7 @@ def expected_sections(chapter):
     sections = [declarations[key] for key in sorted(declarations, key=lambda s: int(s.split('.')[1]))]
     assert all(sections) and {"p11", "p13"} <= set(sections[2]), sections
     assert {"p15", "p15c", "p16diag", "p26"} <= set(sections[3]), sections[3]
-    assert {"p28", "p29", "p30"} <= set(sections[4]), sections[4]
+    assert ["p28", "p28choice", "p29", "p29limit", "p30"] == list(sections[4]), sections[4]
     ids = [sid for section in sections for sid in section]
     assert len(ids) == len(set(ids)), f"全章页 ID 重复 {ids}"
     return sections
@@ -106,8 +106,13 @@ def check_public(page):
     # 本机预览公开构建也必须使用静态素材，不能误连讲师端口。
     expect(page.locator(".script-link, .material-index")).to_have_count(0)
     expect(page.locator("#p03g .lc-replays a")).to_have_count(3)
-    for sid in ("p01", "p11general", "p15c", "p15versions", "p20check", "p22", "p24", "p28", "p29"):
+    for sid in ("p01", "p11general", "p15c", "p15versions", "p20check", "p22", "p24", "p28", "p29limit"):
         assert page.locator(f'#{sid} a[href*="inspect-d15/"]').count(), sid
+    expect(page.locator('#p28 a[href*="SDK-V4-D15-final.json"]')).to_have_count(4)
+    expect(page.locator('#p29limit a[href*="SDK-V3-Q3-limit.json"]')).to_have_count(4)
+    expect(page.locator('#p29limit a[href*="SDK-V4-Q3-final.json"]')).to_have_count(3)
+    expect(page.locator('#p28 a[href*="Q3-limit"], #p29 a[href*="inspect-d15/"]')).to_have_count(0)
+    expect(page.locator('#p28choice a[data-reference][href^="https://"]')).to_have_count(6)
     expect(page.locator("#p24 a[data-reference]")).to_have_attribute("href", re.compile("/D32/1/scoring$"))
     links = page.evaluate("""() => Array.from(document.querySelectorAll('a[href], img[src], image[href]'),
         el => new URL(el.getAttribute('href') || el.getAttribute('src'), location.href).href)""")
@@ -177,7 +182,8 @@ def check_materials(page, base):
         "p22/0": materials["p18-step-6"],
         "p24/0": materials["p18-step-8"][:-1],
         "p28/0": materials["p19sdk-step-1"],
-        "p29/0": materials["p19sdk-step-2"] + materials["p19sdk-step-3"],
+        "p29/0": materials["p19sdk-step-3"],
+        "p29limit/0": materials["p19sdk-step-4"],
     }
     assert {key for key, links in by_step.items() if links} == set(expected)
     assert not materials["p11loop-step-1"] and not materials["v0-8.3-7-3"]
@@ -359,7 +365,10 @@ def exercise(page, home, sections, published):
         ("&deck=8.4&step=0#p16", "p16diag", "p17-step-1"),
         ("&step=1#p17", "p17diag", "p17-step-2"),
         ("&step=11#p18", "p26", "p18-step-12"),
-        ("&step=3#p19sdk", "p30", "p19sdk-step-4"),
+        ("&step=1#p19sdk", "p28choice", "p19sdk-step-2"),
+        ("&step=2#p19sdk", "p29", "p19sdk-step-3"),
+        ("&step=3#p19sdk", "p29limit", "p19sdk-step-4"),
+        ("&step=4#p19sdk", "p30", "p19sdk-step-5"),
         ("&deck=8.4#p18", "p18diag", "p17-step-3"),
         ("&deck=8.4#p15batch", "p15e", "p16-step-5"),
     ):

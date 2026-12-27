@@ -142,17 +142,24 @@ window.lessonSources = {
     "localOnly": true
   },
   "8.5-html-1": {
-    "title": "Inspect · SDK 版 D15 首次 4 轮实测（32.8 秒完整答对）",
-    "task": "8.5-1 · 开篇亮成品",
-    "need": "在 Inspect View 打开 SDK-E-D15-MiniMax.eval，查看模型用通用 Shell + sqlite3 在 4 轮内探表结构、聚合排序、核对 23 路通道并完整答对 D15 的全过程。",
-    "url": "http://127.0.0.1:7575/#/tasks/SDK-E-D15-MiniMax.eval/samples/sample/D15/1/event?event=c7iPzcUesMr6hspiPMV3t9&tab=Messages",
+    "title": "Inspect · SDK V4 · D15 交答",
+    "task": "8.5-1 · 证据与交答",
+    "need": "先查最大值，再看两份并列数据集的通道计数、通道名和回答。",
+    "url": "http://127.0.0.1:7575/#/tasks/SDK-V4-D15-final.eval/samples/sample/D15/1/event?event=ka7TrifaXxfAcnYHgou8Jz",
     "localOnly": true
   },
   "8.5-html-2": {
-    "title": "Inspect · SDK 版 FineART Q3 8 轮撞上限（备查）",
-    "task": "8.5-3 · 呼应 8.4 末轮收口",
-    "need": "在 Inspect View 备查 SDK-E-Q3-MiniMax.eval，核对第 5 轮已拿到证据但第 8 轮撞 MaxTurnsExceeded 未交答的默认行为。",
-    "url": "http://127.0.0.1:7575/#/tasks/SDK-E-Q3-MiniMax.eval/samples/sample/Q3/1/event?event=WfgHHEYSfKy8j3kAvyk3ZG",
+    "title": "Inspect · SDK V3 · FineART 第二次实测",
+    "task": "8.5-4 · 旧版为什么超限？",
+    "need": "第 4 轮核对 FineART 的类型和帧率，第 6 轮从 28 份同类型数据中找出 18 份更高帧率候选，第 8 轮看追加请求和停止原因。",
+    "url": "http://127.0.0.1:7575/#/tasks/SDK-V3-Q3-limit.eval/samples/sample/Q3/1/event?event=FCeowgBx9qGfDi5MNwgnMd",
+    "localOnly": true
+  },
+  "8.5-html-3": {
+    "title": "Inspect · SDK V4 · FineART 第一次实测",
+    "task": "8.5-4 · 新版什么时候查到了候选？",
+    "need": "第 1 轮确认基准，第 2 轮统计候选，第 4 轮给出推荐。",
+    "url": "http://127.0.0.1:7575/#/tasks/SDK-V4-Q3-final.eval/samples/sample/Q3/1/event?event=h7DgQe9JCgMNNAn53W9ARj",
     "localOnly": true
   }
 };
