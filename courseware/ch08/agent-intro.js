@@ -45,7 +45,12 @@
     const actions = card.querySelector('.task-actions');
     const story = cue.frame.webStory;
     const pages = demoPages(story);
-    if (pages.length === 2) {
+    if (window.lesson.publicSlides) {
+      for (const id of ['log-81-d01-a', 'log-81-d01-b', 'log-81-d04']) {
+        const source = window.ch08Bookmark(id);
+        actions.append(window.storyboard.actionLink({source}, source.label + ' ↗'));
+      }
+    } else if (pages.length === 2) {
       const open = el('button', 'stage-link', '打开两版产品 ↗');
       open.type = 'button';
       open.dataset.demoSource = story;

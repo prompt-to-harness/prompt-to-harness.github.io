@@ -2,6 +2,32 @@
 (() => {
   const {scenes, sections, pptCodes} = window.lesson;
   const locator = createPptLocator({section: window.lesson.section, pages: scenes, codes: pptCodes});
+  const library = document.querySelector('.inspect-library');
+  if (library) {
+    const nav = library.querySelector('nav');
+    for (const segment of new Set(scenes.map(scene => scene.segment))) {
+      const number = segment.split(' ')[0];
+      const group = document.createElement('details');
+      const heading = document.createElement('summary');
+      heading.textContent = segment;
+      group.append(heading);
+      for (const id of Object.keys(window.ch08Bookmarks.bookmarks)) {
+        const mark = window.ch08Bookmark(id);
+        if (mark.kind !== 'inspect' || mark.section !== number || !mark.url) continue;
+        const link = document.createElement('a');
+        link.dataset.replay = id;
+        link.href = mark.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = id === 'log-82-inspect' && window.lesson.publicSlides ? '极简 Agent 预存记录' : mark.label;
+        group.append(link);
+      }
+      if (group.childElementCount > 1) nav.append(group);
+    }
+    document.addEventListener('click', e => {
+      if (!library.contains(e.target) || e.target.closest('a')) library.open = false;
+    });
+  }
   const launchCommands = [
     ['Workflow', 'uv run --no-project --python 3.12 python courseware/ch07/product/start.py'],
     ['Agent', 'uv run --no-project --python 3.12 python courseware/ch08/product/app.py'],

@@ -1,6 +1,7 @@
 // 在原生 Inspect 里切换事件和标签。只登记原文锚点，不复制回答或重建日志视图。
 (() => {
   'use strict';
+  const logKey = file => file.replace(/\.json$/, '.eval');
   const event = (id, tab = '') => 'event?event=' + id + (tab ? '&tab=' + tab : '');
   const final36 = event('fuaD8R2uAKehbBRex3cytW');
   const kimi36 = event('Uu4WdemNLXevjjeYkMtNa9');
@@ -266,7 +267,7 @@
   bar.setAttribute('aria-label','课件原文定位');
   bar.innerHTML = '<label for="course-position">原文定位</label><select id="course-position"></select>' +
     '<button type="button">上一处</button><button type="button">下一处</button>' +
-    '<button type="button">重新定位</button><output></output><button type="button">收起</button>';
+    '<button type="button">重新定位</button><output></output><small hidden></small><button type="button">收起</button>';
   const select = bar.querySelector('select'), status = bar.querySelector('output');
   const [prev,next,again,close] = bar.querySelectorAll('button');
   let spots = [], sampleList = null, base = '', index = 0, generation = 0;
@@ -339,7 +340,9 @@
       const idNode = firstTextNode(idCell);
       if (!idNode) continue;
       const id = idNode.data.trim();
+      const file = logKey(decodeURI(location.hash).split('/')[2]);
       const badge = sampleList.badges[id];
+      row.title = locations[file + '/' + id] ? '含课堂轨迹' : '教学节选仅保留成绩与统计';
       if (badge) {
         const tag = document.createElement('span');
         tag.className = 'course-row-badge';
@@ -391,7 +394,7 @@
     let target;
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!node.data.trim() || !node.parentElement.getClientRects().length) continue;
-      if (spots === minimal && node.parentElement.closest('a')?.href.includes('9ab5e3.eval')) continue;
+      if (spots === minimal && node.parentElement.closest('a')?.href.includes('9ab5e3.')) continue;
       spots.forEach(([, path, ...patterns], n) => {
         if (path !== route) return;
         for (const [i, pattern] of patterns.entries()) {
@@ -446,9 +449,17 @@
     };
     setTimeout(tick, 120);
   }
-  select.onchange = () => { index = Number(select.value); locate(); };
-  prev.onclick = () => { if (index > 0) { index--; locate(); } };
-  next.onclick = () => { if (index < spots.length - 1) { index++; locate(); } };
+  // 同一事件可能有多个讲解位置，原生路由只记录事件。
+  function choose(n) {
+    index = n;
+    const url = new URL(location.href);
+    url.searchParams.set('stop', spots[n][0]);
+    history.replaceState(history.state, '', url);
+    locate();
+  }
+  select.onchange = () => choose(Number(select.value));
+  prev.onclick = () => { if (index > 0) choose(index - 1); };
+  next.onclick = () => { if (index < spots.length - 1) choose(index + 1); };
   again.onclick = locate;
   close.onclick = () => {
     const collapsed = bar.classList.toggle('collapsed');
@@ -458,14 +469,21 @@
     const hash = decodeURI(location.hash);
     const match = hash.match(/^#\/tasks\/([^/]+)\/samples\/sample\/([^/]+)\/1\/(.*)$/);
     const matchList = !match && hash.match(/^#\/tasks\/([^/]+)\/samples\/?$/);
-    const nextList = matchList ? sampleLists[matchList[1]] || null : null;
-    const other = match ? locations[match[1]+'/'+match[2]] :
+    const nextList = matchList ? sampleLists[logKey(matchList[1])] || null : null;
+    const other = match ? locations[logKey(match[1])+'/'+match[2]] :
       nextList ? nextList.spots :
-      location.port === '7575' && !hash ? listing : null;
+      (!hash || hash === '#/tasks/' || hash === '#/tasks') ? listing : null;
     ++generation;
     clear();
     if (!other) { sampleList = null; bar.remove(); return; }
     sampleList = nextList;
+    const scopeNote = bar.querySelector('small');
+    scopeNote.hidden = !nextList;
+    if (nextList) {
+      const file = logKey(matchList[1]);
+      const ids = Object.keys(locations).filter(k => k.startsWith(file + '/')).map(k => k.split('/')[1]);
+      scopeNote.textContent = '教学节选含轨迹 · ' + ids.join('、');
+    }
     base = match ? hash.slice(0,hash.length-match[3].length) : nextList ? hash.replace(/\/$/, '') : '';
     if (other !== spots || !bar.isConnected) {
       spots = other;
@@ -474,6 +492,9 @@
       index = 0;
     }
     if (!sampleList && base + spots[index][1] !== hash) index = spots.findIndex(([,path])=>base+path===hash);
+    const stop = new URLSearchParams(location.search).get('stop');
+    const selected = spots.findIndex(([title, path]) => title === stop && (sampleList || base + path === hash));
+    if (selected >= 0) index = selected;
     if (index < 0) {
       select.value = '';
       status.textContent = '选择原文位置';

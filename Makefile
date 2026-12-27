@@ -16,6 +16,7 @@ build-site:
 # 从各节声明独立核对全章页序，讲师版与静态版共用同一批浏览器用例。
 check-ch08: build-site
 	uv run --locked python tools/check-ch08-navigation.py
+	uv run --locked python tools/check-ch08-replays.py
 
 # 全课快速静态检查（构建、单测、引用与冻结校验；不生成 viewers、不启动浏览器）
 check-fast: build-site

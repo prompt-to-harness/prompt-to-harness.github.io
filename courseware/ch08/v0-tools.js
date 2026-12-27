@@ -69,14 +69,12 @@
 
   // 一页对应一个教学判断。保留讲述稿的独立段落坐标，实测与读图分步。
   // 从演示页切到日志和源码后，逐字稿有独立的讲述段。两边共用链接，保留稿件的行号提示。
-  const record = id => publicSlides ? null : bookmark(window.ch08Bookmark(id).label,id);
-  const minimal = record('log-d15-minimal'), d15 = publicSlides
-    ? link('在 Inspect View 查看 D15 记录', './inspect-d15/index.html#/tasks/2026-12-20T06-35-34_M1_63f1c1.json/samples/sample/D15/1/event?event=Koa6prwqywNG8ZNdnRdzqn')
-    : record('log-d15-m1-turn1');
+  const record = id => bookmark(window.ch08Bookmark(id).label,id);
+  const minimal = record('log-d15-minimal'), d15 = record('log-d15-m1-turn1');
   // 三条日志按口播顺序一起打开。静态课件使用同一条书签登记的回放或截图。
   const generalLogs = ['log-d15-m1-turn1','log-d31-m3-error','log-d33-m1-stop'].map(id => {
     const {label, url, fallback} = window.ch08Bookmark(id);
-    return link(label, publicSlides ? fallback : url, id);
+    return link(label, url, id);
   });
   const d01 = record('log-d01-special'), d03 = record('log-d03-special');
   const generalCode = storyLinks('8.3-7')[0], specialCode = storyLinks('8.3-9')[0];
@@ -124,7 +122,7 @@
       body(622,298,'每份含 3 路常规视觉 + 20 路触觉图像',22,'ctx'),
       shade(32,336,514,62,'gate'),mid(289,367,'无法按摄像头数量排名',27,'gate'),
       shade(622,336,514,62,'tool'),mid(879,367,'最多 23 路图像通道',27,'tool'),
-    ],...frameLinks('p11-step-2')));
+    ],...(publicSlides ? [link('全部预存记录', window.ch08Bookmark('log-84-batches').url)] : frameLinks('p11-step-2'))));
 
   // V0 Agent Harness 四大核心模块：与 8.1–8.4 整课术语统一（受控工具 / 上下文工程 / 运行控制 / 运行记录）。
   const v0Modules = [
@@ -476,7 +474,7 @@
       const id='log-list-'+group+'-'+key;
       const mark=window.ch08Bookmark(id);
       // 前三行的值直接在图里，只有末行需要打开两组决策记录。
-      const linked=key==='next' && !publicSlides && mark.url;
+      const linked=key==='next' && mark.url;
       return [
         linked ? `<a href="${mark.url}" target="_blank" rel="noopener" data-no-image-preview data-log-id="${id}" aria-label="${mark.label}" style="cursor:pointer;text-decoration:underline"><title>${mark.locate}</title>` : '',
         h(x+24,y,title+(linked?' ↗':''),20,role),linked ? '</a>' : '',

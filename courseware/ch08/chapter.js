@@ -6,7 +6,7 @@
     Object.entries(lesson.queries).map(([key, query]) => [key, query.text])
   );
   // Q3 的两次实跑共用题目和入口顺序，各自定位到自己的 FineART 工具返回。
-  lesson.q3Runs = lesson.publicSlides ? [] : ['log-82-q3-1', 'log-82-q3-2']
+  lesson.q3Runs = ['log-82-q3-1', 'log-82-q3-2']
     .map(id => window.ch08Bookmark(id)).filter(run => run.url);
   const sections = new Map();
   for (const scene of lesson.scenes) {
