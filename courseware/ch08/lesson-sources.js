@@ -121,24 +121,24 @@ window.lessonSources = {
     "localOnly": true
   },
   "8.4-html-3": {
-    "title": "Inspect · D12 末轮收尾前后",
-    "task": "8.4.4-3 · D12 末轮控制核对",
-    "need": "在 Inspect View 对照 M1-E01（第 6 轮仍含 tools 并 stopped）与 M2-E02（第 6 轮无 tools 正常交付），备查 16 轮 D28 退步。",
-    "url": "http://127.0.0.1:7575/#/tasks/M1-全量-00.eval/samples/sample/D12/1/event?event=Jobs45FMaFJn98zCUkiQf8",
+    "title": "Inspect · M1 列表 → D12 根因 → M2 复测",
+    "task": "8.4.4-3 · 实战 1 全流程核对",
+    "need": "在 Inspect View 先看 M1-E01 34 题列表（标出 13 题撞上限），点开 D12 核对第 2/4 轮已拿前五与原文、第 6 轮仍含工具并 stopped，再看 M2-E02 列表（撞上限 13→0，+11/0退）与 D12 末轮撤工具交付。",
+    "url": "http://127.0.0.1:7575/#/tasks/M1-全量-00.eval/samples",
     "localOnly": true
   },
   "8.4-html-4": {
-    "title": "Inspect · D36 分组回执与 D31 退步",
-    "task": "8.4.4-5 · 核实收益与退步",
-    "need": "依次查看 D36 的分组参数、回执、引用和整题复核，再查 D31 评分与待确认项。",
-    "url": "http://127.0.0.1:7575/#/tasks/M4-new-grouped-vs-m3.eval/samples/sample/D36/1/event?event=9fFTxCBtW2REv5jH4mm9Wt",
+    "title": "Inspect · M3 剩余问题 → M3 D36 截断 → M4 复测与 D36/D31",
+    "task": "8.4.4-5 · 实战 2 改前根因与复测核实",
+    "need": "在 Inspect View 依次看 M3-E03 列表（5 道未过题中 D14/D34/D36 卡在截断）、M3-E03 D36 第 4 轮（80 行全属同一份）、M4-S01 列表（+3/-2）、M4 D36 分组回执与引用、M4 D31 退步复核。",
+    "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples",
     "localOnly": true
   },
   "8.4-html-5": {
-    "title": "Inspect · 同一工具下两种模型的取证策略",
-    "task": "8.4.4-7 · 同版换模型对照",
-    "need": "在 Inspect View 左右并排打开 M3-E03（MiniMax）与 M3-E02（Kimi）的 D36，对比原文覆盖度差异，备查 D32 反例。",
-    "url": "http://127.0.0.1:7575/#/tasks/M3-full-30088fde.eval/samples/sample/D36/1/event?event=Nt7t6Z2fTLNvBbKZM42Sdz",
+    "title": "Inspect · Kimi 列表与同工具两种模型策略对照",
+    "task": "8.4.4-7 · 实战 3 换模型对照",
+    "need": "在 Inspect View 先看 M3-E02（Kimi）34 题列表（+4 含 D36 唯一末轮、-2 含 D32 反例），再并排看 M3-E03 与 M3-E02 的 D36 查询轨迹，点开 D32 复核无依据转换命令。",
+    "url": "http://127.0.0.1:7575/#/tasks/M3-full-b42a8596.eval/samples",
     "localOnly": true
   },
   "8.5-html-1": {

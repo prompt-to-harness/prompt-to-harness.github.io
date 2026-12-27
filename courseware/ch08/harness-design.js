@@ -704,11 +704,11 @@
       </a></foreignObject>`;
     // 书签跟随网页口播停点。PPT 合并相邻停点时，逐字稿仍只在实际切到 Inspect 时显示链接。
     const articles = {
-      'p18-step-8': {linkLabel: 'LangChain · 收敛控制',
+      'p18-step-9': {linkLabel: 'LangChain · 收敛控制',
         href: 'https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering#:~:text=We%20inject%20time%20budget%20warnings'},
-      'p18-step-9': {linkLabel: 'LangChain · 上下文工程',
+      'p18-step-10': {linkLabel: 'LangChain · 上下文工程',
         href: 'https://www.langchain.com/blog/context-engineering-for-agents#:~:text=General%20categories%20of%20context%20engineering'},
-      'p18-step-10': {linkLabel: 'Anthropic · 简化 Harness',
+      'p18-step-11': {linkLabel: 'Anthropic · 简化 Harness',
         href: 'https://www.anthropic.com/engineering/harness-design-long-running-apps#:~:text=simplify%20the%20harness%20without%20degrading'},
     };
     const diagnose = {href: window.ch08Bookmark('code-diagnose-1').url + '#code-diagnose-1', linkLabel: '查看完整排查指令'};
@@ -1076,28 +1076,60 @@
               t(877, 326, '原有 16 题均通过 · 仍有 1 题未交付', 'tool', 24),
               note(877, 376, '预算不变，对症补齐收敛机制', 'ink', 22),
             ]),
-          lesson('p22', ['p18', 4, 5], '实战 2 · 名单正确，怎样让每份数据集都有原文可查？',
-            'D36 五次查询共 380 行只覆盖 1 份。先固定 SQL 验证工具能否分组返回，再核对整批新增与退步。', [
-              t(584, 44, 'D36 · 14 份名单全对，5 次查询的 380 行原文仅覆盖 1 份', 'gate', 26),
-              ...[
-                [22, '按顺序截取', '80 行', 1, 'gate'],
-                [598, '按 ID 轮流取样', '42 行', 14, 'tool'],
-              ].map(([x, label, rows, covered, role]) => [
-                rect(x, 88, 548, 148, {role, radius: 12}),
-                title(x + 22, 120, label, 25, role),
-                t(x + 413, 120, rows + ' · ' + covered + ' / 14 份', role, 23),
-                Array.from({length: 14}, (_, i) => [
-                  rect(x + 23 + i * 36, 151, 30, 35, {role: i < covered ? role : 'ink', dash: i >= covered, radius: 4}),
-                  i < covered ? t(x + 38 + i * 36, 169, '✓', role, 21) : [],
-                ]),
-                note(x + 274, 211, covered === 1 ? '固定同一条 SQL 回放 · 每格代表一份' : 'evidence_terms · 每份最多 3 条原文', 'ink', 21),
-              ]),
-              t(584, 276, '逐题查证据：哪些题实际用了分组？', 'ink', 25),
-              t(294, 330, '新增通过   D07、D14、D36', 'tool', 24),
-              t(870, 330, '退步   D30、D31 均未使用分组', 'gate', 24),
-              note(584, 385, '新增通过 3 题，退步 2 题，净增 1 题。保留分组取证，继续排查退步原因。', 'gate', 22),
+          lesson('p22paging', ['p18', 4], '实战 2 · 方案 A：分页回读（撤回）',
+            '面对 M3 窗口截断，先试分页回读（result_id + page_token）。在 15 道截断题上复测，整题通过从 11 降至 9，目标题 D14、D36 仍未修好，D08、D30 退步；翻页耗轮次且未改返回结构，直接撤回退回 M3。', [
+              box(584, 52, 740, 'M3 截断 15 题对照 · 方案 A：加分页回读（M4-A）', 'gate', 25),
+              // 左：15 题数据对照
+              rect(28, 114, 536, 294, {role: 'gate', radius: 14}),
+              t(296, 158, '15 道截断题整题通过', 'ink', 26),
+              title(54, 218, 'M3 基线', 23, 'ink'),
+              rect(192, 202, 242, 30, {role: 'ink', radius: 6}),
+              title(448, 218, '11 / 15', 24, 'ink'),
+              title(54, 276, '分页 M4-A', 23, 'gate'),
+              rect(192, 260, 198, 30, {role: 'gate', radius: 6}),
+              title(404, 276, '9 / 15（-2）', 24, 'gate'),
+              t(296, 336, '目标题 D14、D36 未修好', 'gate', 23),
+              note(296, 378, 'D08、D30 退步 · 仅 3/15 题成功续读', 'ink', 21),
+              // 右：为何失效 + 撤回结论
+              rect(604, 114, 536, 294, {role: 'ink', radius: 14}),
+              t(872, 158, '顺序翻页没改返回结构', 'ink', 26),
+              rect(646, 198, 178, 86, {role: 'gate', radius: 10}),
+              t(735, 228, '第 1 页 · 80 行', 'gate', 21),
+              note(735, 262, '全是同一 ID', 'ink', 19),
+              line(832, 241, 910, 241, 'gate'),
+              note(871, 216, '耗 1 轮', 'gate', 19),
+              rect(918, 198, 178, 86, {role: 'gate', dash: true, radius: 10}),
+              t(1007, 228, '第 2 页 · 80 行', 'gate', 21),
+              note(1007, 262, '仍可能同一 ID', 'ink', 19),
+              box(872, 348, 360, '撤回，退回 M3 重做', 'gate', 26),
             ]),
-          lesson('p24', ['p18', 6, 7], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
+          lesson('p22', ['p18', 5, 6], '实战 2 · 方案 B：按 ID 分组取证（保留）',
+            '退回 M3 改为可选参数 evidence_terms 按 ID 分组轮流取样。先固定同条 SQL 离线验证（80 行 1/14 → 42 行 14/14），再全量回归核对：不看净增 1 题，拆开目标机制证实与退步解耦决定保留。', [
+              ...[
+                [22, '顺序截取（M3）', '80 行 · 1 / 14', 1, 'gate'],
+                [598, '按 ID 分组（M4）', '42 行 · 14 / 14', 14, 'tool'],
+              ].map(([x, name, stat, covered, role]) => [
+                rect(x, 38, 548, 166, {role, radius: 12}),
+                title(x + 22, 74, name, 25, role),
+                title(x + 526, 74, stat, 24, role, 'end'),
+                Array.from({length: 14}, (_, i) => [
+                  rect(x + 23 + i * 36, 106, 30, 38, {role: i < covered ? role : 'ink', dash: i >= covered, radius: 4}),
+                  i < covered ? t(x + 38 + i * 36, 125, '✓', role, 21) : [],
+                ]),
+                note(x + 274, 176, covered === 1 ? '固定同条 SQL 离线回放' : '可选参数 evidence_terms · 零侵入', 'ink', 21),
+              ]),
+              // 下半部：两张极简留撤卡 + 一句底栏
+              rect(22, 238, 548, 114, {role: 'tool', radius: 12}),
+              t(296, 276, '目标机制证实', 'tool', 26),
+              note(296, 322, 'D14、D36 用分组补齐证据', 'ink', 23),
+
+              rect(598, 238, 548, 114, {role: 'gate', radius: 12}),
+              t(872, 276, '退步与改动解耦', 'gate', 26),
+              note(872, 322, 'D30、D31 均未调用分组', 'ink', 23),
+
+              t(584, 398, '保留确定性有效且零侵入的能力；退步题转入下轮', 'tool', 24),
+            ]),
+          lesson('p24', ['p18', 7, 8], '实战 3 · 换模型对照：先看质量与取证，再看代价与反例',
             '固定普通查询工具 只换模型。D36 上 MiniMax 380 行仅覆 1 份，Kimi 用 ROW_NUMBER() 一次覆全 14 份；共同 27 题查询 199 vs 74；但 D32 暴露 Kimi 缺证据时编造命令；末轮收尾触发 18→1，仍需撤除对照才知道是否必要。', [
               t(584, 54, '固定普通查询工具 · D36 原文覆盖对照（14 个目标）', 'ink', 26),
               ...[0, 1].map(j => {
@@ -1132,7 +1164,7 @@
             ]),
         ]),
         block('总 · 社区共识、标准流程与升维', [
-          lesson('p25', ['p18', 8, 9, 10], '社区共识 · 常见瓶颈的工程解法与模型演进',
+          lesson('p25', ['p18', 9, 10, 11], '社区共识 · 常见瓶颈的工程解法与模型演进',
             '把前面三类实战放到行业工程实践里看：收敛控制（LangChain/OpenAI）、工具与上下文（Anthropic/LangChain/OpenAI）、模型升级后重审旧假设（Anthropic/Cursor）。点击截图查看原文。', [
               ...[
                 {
@@ -1154,7 +1186,7 @@
                   src: 'Anthropic (2026) · Cursor',
                 },
               ].map(({x, role, head, l1, l2, img, fit, pos, src}, i) => {
-                const article = articles['p18-step-' + [8, 9, 10][i]];
+                const article = articles['p18-step-' + [9, 10, 11][i]];
                 const cx = x + 183;
                 return [
                   rect(x, 22, 366, 404, {role, radius: 14}),
@@ -1172,7 +1204,7 @@
                 ];
               }),
             ]),
-          lesson('p26', ['p18', 11], '标准工程流程 · 工具与 Harness 改完后的检查闭环',
+          lesson('p26', ['p18', 12], '标准工程流程 · 工具与 Harness 改完后的检查闭环',
             '落到真实开发里，改 Harness 代码通常也交给 Coding Agent；人最核心的职责是严控变量，并按社区共识的四步标准检查流程完成验证与留撤。', [
               ...[
                 ['01 只改一项', '人定方案拍板', '约束 AI 单次只动一处', 'tool'],
