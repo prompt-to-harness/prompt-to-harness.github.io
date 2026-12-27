@@ -51,8 +51,10 @@ def probe(port):
             return {"ready": False}
         data = json.loads(response.read())
         if port == 7575:
-            return {"ready": data["registered"] > 0 and not data["missing"],
-                    "registered": data["registered"], "missing": data["missing"]}
+            assets = data.get("missing_assets", [])
+            return {"ready": data["registered"] > 0 and not data["missing"] and not assets,
+                    "registered": data["registered"], "missing": data["missing"],
+                    "missing_assets": assets}
         if port in (8865, 8866):
             return {"ready": "running" in data and "events" in data}
         return {"ready": data["workflow"] == "direct-v1" and data["snapshot_datasets"] > 0}
