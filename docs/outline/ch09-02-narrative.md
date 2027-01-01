@@ -12,11 +12,11 @@
 
 | 页码 | 编号 | 目录标题 | 对应来源 / 核心内容 | 逐字稿锚点 |
 | --- | --- | --- | --- | --- |
-| `p15` | `9.2-ppt-1` | 产品承认 Artifact 一等地位 | 双端版本对照：Plan Mode（CC `1.0.33` / Codex `0.94`）、Hooks（CC `1.0.38` / Codex `0.114`）、Subagent（CC `1.0.41` / Codex `0.85`）、`/todos` 与计划状态（CC `1.0.94` / Codex `0.42`） | [speaker.html#p15-step-1](../../courseware/ch09/speaker.html#p15-step-1) |
+| `p15` | `9.2-ppt-1` | 产品承认 Artifact 一等地位 | 双端版本对照：Plan Mode（CC `1.0.33` / Codex `0.94`）、Hooks（CC `1.0.38` / Codex `0.114`）、Subagent（CC `1.0.41` / Codex `0.85`）、`/todos` 与计划状态（CC `1.0.94` / Codex `0.42`）。口播对照 JSON Diff 首次输错和成功比较后再输错两种情况，讲清规格如何交接。 | [speaker.html#p15-step-1](../../courseware/ch09/speaker.html#p15-step-1) |
 | `p16` | `9.2-ppt-2` | 社区 SDD 方法论收敛 | 复用 U2G-P16：Spec-Kit / OpenSpec / BMAD、GSD / gstack、Superpowers / skills 三类流派 | [speaker.html#p16-step-1](../../courseware/ch09/speaker.html#p16-step-1) |
 | `p20` | `9.2-ppt-3` | 把 Harness 拆成三条演进轴 | 新增总览页：将第 7–8 课四块运行模块映射到 Skill / Context / Verification 三轴（运行控制沉底做硬底线） | [speaker.html#p20-step-1](../../courseware/ch09/speaker.html#p20-step-1) |
 | `p21` | `9.2-ppt-4` | Skill 轴：能力封装与调度 | 复用 U2G-P21：MCP → Claude Skills → Codex Skills → Routines 与 Boris 定位 | [speaker.html#p21-step-1](../../courseware/ch09/speaker.html#p21-step-1) |
-| `p22` | `9.2-ppt-5` | Context 轴：高信号 Token | Anthropic 原则与双端版本对照：`@import` / `AGENTS.md`（CC `0.2.107` / Codex `0.24`）→ Subagent（CC `1.0.41` / Codex `0.85`）→ Auto Compact（Codex `0.40`）→ 记忆提纯（Codex `0.97` / 离线复盘） | [speaker.html#p22-step-1](../../courseware/ch09/speaker.html#p22-step-1) |
+| `p22` | `9.2-ppt-5` | Context 轴：高信号 Token | Anthropic 原则与双端版本对照：`@import` / `AGENTS.md`（CC `0.2.107` / Codex `0.24`）→ Subagent（CC `1.0.41` / Codex `0.85`）→ Auto Compact（Codex `0.40`）→ 记忆提纯（Codex `0.97` / 离线复盘）。口播回到 JSON Diff，说明“报错前有没有成功比较过”如何改变判断。 | [speaker.html#p22-step-1](../../courseware/ch09/speaker.html#p22-step-1) |
 | `p23` | `9.2-ppt-6` | Verification 轴：证据闭环 | 复用 U2G-P23（精简为单步、补证据包举例）：人肉看 → 循环内查 → 独立评审 → 证据闭环 | [speaker.html#p23-step-1](../../courseware/ch09/speaker.html#p23-step-1) |
 | `p29` | `9.2-ppt-7` | Claude Routines 云端实证 | 复用 U2G-P29（合并原 `p30` 超界交回本地边界）：`auto_pr` / `issue_label` / `pr_again` / `daily_duty` 三份实证截图，注明现已更名 Cloud Scheduled Tasks 且多厂商同向跟进（Codex / Cursor / GitHub Automations） | [speaker.html#p29-step-1](../../courseware/ch09/speaker.html#p29-step-1) |
 | `p32` | `9.2-ppt-8` | 任务与 Harness 选型四象限 | 复用 U2G-P32：任务清晰度 × 验证风险四象限落地判断 | [speaker.html#p32-step-1](../../courseware/ch09/speaker.html#p32-step-1) |
