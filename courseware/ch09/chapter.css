@@ -1,0 +1,169 @@
+/* 第 9 课演示与阅读样式 · 视觉基调与布局坐标系对齐第 8 课（1280×720，正文 1168×460） */
+
+.ch09 { --teal: #09695f; --line: #d2cfc3; }
+
+.section-topic { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.section-topic span { color: #797568; font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-topic-track { height: 6px; overflow: hidden; border-radius: 3px; background: #DEDACE; }
+.section-topic-fill { height: 100%; background: #8E95A2; }
+.section-topic[aria-current] span { color: #243042; font-weight: 700; }
+.section-topic[aria-current] .section-topic-fill { background: #243042; }
+
+/* 演示模式：右上预留讲师框（x 956–1256, y 24–249），标题避让，正文区 1168×460 居中呈现 */
+body.ch09[data-mode="slides"] .step-status { display: none; }
+body.ch09[data-mode="slides"] .scene h2 {
+  top: 84px;
+  width: 890px;
+  font-size: 40px;
+  text-wrap: balance;
+}
+body.ch09[data-mode="slides"] .scene .lede { display: none; }
+body.ch09[data-mode="slides"] .scene-content {
+  top: 168px;
+  height: 464px;
+}
+body.ch09[data-mode="slides"] .scene-content .p-refs {
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+/* 阅读模式 */
+body.ch09[data-mode="scroll"] .scene-content {
+  container-type: inline-size;
+}
+body.ch09[data-mode="scroll"] .ch09-stage {
+  padding: 6px 0 10px;
+}
+.ch09-stage svg.course-sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 一手参考资料截图卡（对齐第 8 课 .d84-shot：顶部独立图注条 + 可点击放大查看原图） */
+.ch09-shot {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid #c9c5b8;
+  border-radius: 9px;
+  overflow: hidden;
+  box-sizing: border-box;
+  cursor: zoom-in;
+  box-shadow: 0 3px 10px rgba(24, 34, 46, 0.07);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.ch09-shot:hover {
+  border-color: var(--teal);
+  box-shadow: 0 5px 16px rgba(9, 105, 95, 0.16);
+}
+.ch09-shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: #efece2;
+  border-bottom: 1px solid #dbd6c8;
+  font: 600 12.5px/1.3 var(--font-body, system-ui, sans-serif);
+  color: #414c59;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.ch09-shot-bar > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ch09-shot-zoom {
+  color: var(--teal);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.ch09-shot-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+.ch09-shot-body img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 原图放大弹窗（同第 8 课 v0-image） */
+.ch09-lightbox {
+  padding: 0;
+  max-width: 94vw;
+  max-height: 92vh;
+  border: 1px solid #c9c5b8;
+  border-radius: 12px;
+  background: #f4f2eb;
+  box-shadow: 0 22px 64px rgba(18, 28, 40, 0.36);
+  overflow: hidden;
+}
+.ch09-lightbox::backdrop {
+  background: rgba(20, 32, 46, 0.68);
+}
+.ch09-lightbox-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #efece2;
+  border-bottom: 1px solid #d7d2c4;
+  font: 600 15px/1.4 var(--font-body, system-ui, sans-serif);
+  color: #243042;
+}
+.ch09-lightbox-head span {
+  margin-right: auto;
+}
+.ch09-lightbox-head a {
+  color: var(--teal);
+  text-decoration: none;
+  font-size: 14px;
+}
+.ch09-lightbox-head a:hover {
+  text-decoration: underline;
+}
+.ch09-lightbox-head button {
+  border: 1px solid #c4bfb0;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: #243042;
+  padding: 4px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.ch09-lightbox-body {
+  max-height: calc(92vh - 52px);
+  overflow: auto;
+  background: #ffffff;
+  padding: 12px;
+}
+.ch09-lightbox-body img {
+  display: block;
+  max-width: min(88vw, 1080px);
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+/* 演示模式下平滑淡入 */
+body.ch09[data-mode="slides"] .scene-content [data-reveal] {
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+body.ch09[data-mode="slides"] .scene-content [data-reveal].is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ch09[data-mode="slides"] .scene-content [data-reveal] {
+    transition: none;
+  }
+}
