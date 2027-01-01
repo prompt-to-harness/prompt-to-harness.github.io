@@ -7,9 +7,9 @@
   const locator = createPptLocator(ppt);
 
   const SECTION_TITLES = {
-    '9.1': '9.1 开篇定调与演进框架',
-    '9.2': '9.2 工程落地与走到 Goal',
-    '9.3': '9.3 下半场：从 Goal 往后看',
+    '9.1': '9.1 开篇定调',
+    '9.2': '9.2 上半年：先建系统，走到 Goal',
+    '9.3': '9.3 下半年：重审与做减法',
     '9.4': '9.4 统一收尾',
   };
   const sectionOf = scene => (scene.code || scene.segment || '').match(/^(\d+\.\d+)/)?.[1] || '9';

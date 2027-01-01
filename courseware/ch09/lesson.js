@@ -1,5 +1,5 @@
 // 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
-// 统一单入口课件（9.1 开篇与框架 25 页 + 9.2 落地与 Goal 10 页 + 9.3 下半场 10 页 + 9.4 统一收尾 3 页，共 48 页）
+// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 12 页 + 9.3 下半场 4 页 + 9.4 统一收尾 3 页，共 24 页）
 // 风格与坐标系对齐第 8 课：CourseSketch 手绘矢量（1168×448）+ 固定语义色 + 一手截图点击放大。
 (() => {
   'use strict';
@@ -254,6 +254,37 @@
     ]),
   ]);
 
+  // p20 · Harness 三轴总览（承接第 7–8 课四块运行模块）
+  const p20Html = wrap('ch09-p20', '把 Harness 拆成三条演进轴', [
+    rect(18, 12, 1132, 74, {role: 'agent', radius: 14}),
+    badge(172, 49, 268, '承接第 7–8 课视角', 'agent', 17.5, 34),
+    label(328, 49, '产品内四块（工具 · 上下文 · 运行控制 · 评测） → Coding Agent 三条演进轴', 18.5, 'ink'),
+
+    // ① Skill 轴
+    rect(18, 108, 360, 224, {role: 'tool', radius: 14}),
+    badge(132, 144, 180, '① Skill 轴', 'tool', 18, 34),
+    title(42, 194, '它能调什么？', 22, 'tool'),
+    label(42, 232, '对应：受控工具与能力封装', 16.5, 'ctx'),
+    label(42, 276, ['从手工写指令到按需加载', 'MCP → Skills → Routines'], 16.5, 'ink', 'start', 26),
+
+    // ② Context 轴
+    rect(404, 108, 360, 224, {role: 'ctx', radius: 14}),
+    badge(530, 144, 204, '② Context 轴', 'ctx', 18, 34),
+    title(428, 194, '它看到了什么？', 22, 'ctx'),
+    label(428, 232, '对应：上下文工程', 16.5, 'ctx'),
+    label(428, 276, ['从全量堆历史到高信号提纯', '@import → Subagent → Compact'], 16.5, 'ink', 'start', 26),
+
+    // ③ Verification 轴
+    rect(790, 108, 360, 224, {role: 'ok', radius: 14}),
+    badge(932, 144, 236, '③ Verification 轴', 'ok', 18, 34),
+    title(814, 194, '谁在判定完成？', 22, 'ok'),
+    label(814, 232, '对应：停止条件与评测闭环', 16.5, 'ctx'),
+    label(814, 276, ['从主观说 Done 到可复查证据', '人工 → 循环内查 → 独立评审'], 16.5, 'ink', 'start', 26),
+
+    rect(18, 354, 1132, 70, {role: 'ink', radius: 12}),
+    t(584, 389, '权限、沙箱与轮数等运行控制沉在底层做硬底线；上面这三条轴决定能力演进主线', 'ink', 19.5),
+  ]);
+
   // p21 · Skill 轴
   const p21Html = wrap('ch09-p21', 'Skill 轴：能力封装与调度', [
     rect(18, 28, 248, 250, {role: 'ctx', radius: 14}),
@@ -452,7 +483,7 @@
       rect(18, 266, 1132, 156, {role: 'gate', radius: 14}),
       badge(186, 304, 296, 'PARTIAL 不是失败，是边界声明', 'gate', 18, 34),
       title(356, 304, '诚实声明云端边界，超界即交回本地', 20.5, 'ink'),
-      label(44, 356, '• 云端只扛职责固定、60 分钟内可闭环、验证风险可控的活', 18, 'ink'),
+      label(44, 356, '• 云端只扛职责固定、边界清晰、验证风险可控的活', 18, 'ink'),
       label(44, 392, '• 一旦超出资源、时长或验证风险边界 → 立刻交回本地更重的 Harness', 18, 'gate'),
     ]),
   ]);
@@ -736,7 +767,7 @@
     reveal(1, [
       rect(18, 346, 1132, 76, {role: 'ink', radius: 14}),
       t(584, 374, '别刷“新工具焦虑”：带着自己项目里的具体问题去看一手复盘与更新日志', 'ink', 20),
-      note(584, 404, '完整 15 个 X 关注清单与选读链接见下方课后资料（ch09-x-follow-list.md）', 'ctx', 16),
+      note(584, 404, '完整 15 个 X 关注清单与选读链接见课程仓库课后资料（ch09-x-follow-list.md）', 'ctx', 16),
     ]),
   ]);
 
@@ -775,14 +806,14 @@
   ]);
 
   // =========================================================================
-  // 整课元信息与统一场景注册（9.1 25 页 + 9.2 10 页 + 9.3 10 页 + 9.4 3 页，共 48 页）
+  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 12 页 + 9.3 4 页 + 9.4 3 页，共 24 页）
   // =========================================================================
   window.lesson = {
     chapter: '第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法',
     section: '9',
     segments: [
       {label: '9.1 开篇定调', seconds: 5},
-      {label: '9.2 上半年：先建系统', seconds: 8},
+      {label: '9.2 上半年：先建系统', seconds: 9},
       {label: '9.2 走到 Goal', seconds: 3},
       {label: '9.3 下半年：重审与做减法', seconds: 4},
       {label: '9.4 统一收尾', seconds: 3},
@@ -895,7 +926,7 @@
         ],
         html: p15Html,
         script: [
-          '1.0.x 这几个产品节点连起来看就很清楚。\n\nPlan Mode 把计划从“在 prompt 里求它先想”变成了显式模式和可审查文件；Hooks 把流程边界和自动检查接进了执行链；Subagent 雏形开始把子任务放进隔离上下文，不再把所有信息挤在同一段对话里；/todos 让执行进度和下一步变成了产品可见的状态。',
+          '上半年先看工具怎么把系统建起来。最早大家用 Vibe Coding 靠一次次聊天凑结果，任务一复杂，意图和上下文就留不住；于是产品层开始转向 SDD 和持久化产物。拿 Claude Code 1.0.x 这几个产品节点连起来看就很清楚。\n\nPlan Mode 把计划从“在 prompt 里求它先想”变成了显式模式和可审查文件；Hooks 把流程边界和自动检查接进了执行链；Subagent 雏形开始把子任务放进隔离上下文，不再把所有信息挤在同一段对话里；/todos 让执行进度和下一步变成了产品可见的状态。',
           '这四个功能单看像零散小特性，合在一起，其实是在给 spec、流程、状态和上下文留出标准接口。\n\n重点不只是 Plan Mode 被承认了，而是产品开始正式承认：持久化产物才是 Coding Agent 的关键接口。',
         ],
       },
@@ -918,8 +949,22 @@
         ],
       },
       {
-        id: 'p21',
+        id: 'p20',
         code: '9.2-ppt-3',
+        storyId: 'Slide 20',
+        screenType: 'PPT',
+        segment: '9.2 上半年：先建系统',
+        title: '把 Harness 拆成三条演进轴',
+        lead: '承接第 7–8 课的运行模块视角，将 Coding Agent 的外围演进收拢为 Skill、Context、Verification 三条轴。',
+        steps: ['展示第 7–8 课四块运行模块到本课三条能力轴的映射'],
+        html: p20Html,
+        script: [
+          '规格和工作流立住之后，接下来就是把整个 Harness 工程化。怎么拆解 Coding Agent 的外围系统？其实跟我们第 7、8 课造产品时的四块是完全对得上的。\n\n第 8 课里我们按运行模块拆了受控工具、上下文工程、运行控制和运行记录与评测；站在使用 Coding Agent 的演进视角，权限、沙箱和轮数这些运行控制沉在底层做硬底线，剩下的演进主线收拢为三条能力轴：\n\n第一条 Skill 轴，对应工具和能力封装，问的是“它能调什么”；第二条 Context 轴，对应上下文工程，问的是“它看到了什么”；第三条 Verification 轴，对应停止条件和评测闭环，问的是“谁在判定完成”。下面我们一条一条拆。',
+        ],
+      },
+      {
+        id: 'p21',
+        code: '9.2-ppt-4',
         storyId: 'U2G-P21',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -937,7 +982,7 @@
       },
       {
         id: 'p22',
-        code: '9.2-ppt-4',
+        code: '9.2-ppt-5',
         storyId: 'U2G-P22',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -951,7 +996,7 @@
       },
       {
         id: 'p23',
-        code: '9.2-ppt-5',
+        code: '9.2-ppt-6',
         storyId: 'U2G-P23',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -963,13 +1008,13 @@
         ],
         html: p23Html,
         script: [
-          '第三条是 Verification 轴，也是我自己越来越重视的一条。\n\n它不只是加一个独立评审器这么简单，更大的变化是：“完成”从模型的一句主观声明，变成了可复查的证据循环。\n\n看这四个阶段。第一阶段是人肉检查：agent 写完自己说做好了，人来看 diff 和截图拍板。\n\n第二阶段是把检查嵌进循环里：测试、lint 和检查清单在执行过程中随时拦，不是写完才想起来查。\n\n第三阶段是换一双干净的眼睛：干活的和评审的分开，用一个独立上下文的评审者按标准看产物，减少模型对自己输出的乐观偏差。\n\n第四阶段是证据闭环：生成、打分、修改、交证据包。Anthropic 的 Outcomes 就是这条线上的实例。',
+          '第三条是 Verification 轴，也是我自己越来越重视的一条。\n\n它不只是加一个独立评审器这么简单，更大的变化是：“完成”从模型的一句主观声明，变成了可复查的证据循环。\n\n看这四个阶段。第一阶段是人肉检查：agent 写完自己说做好了，人来看 diff 和截图拍板。\n\n第二阶段是把检查嵌进循环里：测试、lint 和检查清单在执行过程中随时拦，不是写完才想起来查。\n\n第三阶段是换一双干净的眼睛：干活的和评审的分开，用一个独立上下文的评审者按标准看产物，减少模型对自己输出的乐观偏差。\n\n第四阶段是证据闭环：生成、打分、修改，最后交出一份包含测试日志、截图和 diff 的证据包，让人几分钟就能复查拍板。Anthropic 的 Outcomes 就是这条线上的实例。',
           '这里说清楚一点：加评审器不是魔法，它不会让第一稿突然变聪明。它真正拉高的是最终交付质量——因为第一稿再也不能自己宣布过线了。\n\n看右边 Anthropic Outcomes 的实测数字：任务成功率最高提升约 10 个百分点，文档和 PPT 生成质量分别提升 8.4% 和 10.1%。重点不是这个产品名，而是“判定完成”这件事终于被工程化了。',
         ],
       },
       {
         id: 'p29',
-        code: '9.2-ppt-6',
+        code: '9.2-ppt-7',
         storyId: 'U2G-P29',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -978,12 +1023,12 @@
         steps: ['展示四步工作流与定时调度、Issue 分类、PR 产出三份实证截图'],
         html: p29Html,
         script: [
-          '再看一个落地实践：Claude Routines。\n\n这里移走的是固定职责的调度和上下文切换瓶颈。\n\n它背后的趋势值得认真看：当 harness 被整理成稳定配置以后，它不一定还要留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件一起保存成 routine，让它在独立的云端环境里按时间、API 或 GitHub 事件启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装成 Claude Routines：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n这页下面的三张截图直接看证据：定时任务真的在触发，issue 真的被标记，PR 真的在产出。\n\n这类任务不一定需要本地最重的 harness。它们的共同点是职责固定、触发条件清晰、验证风险可控，很适合放到云端 routine 里运行。',
+          '三条轴拆完，我们看一个把三轴串起来的落地实践：Claude Routines。\n\n这里移走的是固定职责的调度和上下文切换瓶颈。\n\n它背后的趋势值得认真看：当 harness 被整理成稳定配置以后，它不一定还要留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件一起保存成 routine，让它在独立的云端环境里按时间、API 或 GitHub 事件启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装成 Claude Routines：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n这页下面的三张截图直接看证据：定时任务真的在触发，issue 真的被标记，PR 真的在产出。\n\n这类任务不一定需要本地最重的 harness。它们的共同点是职责固定、触发条件清晰、验证风险可控，很适合放到云端 routine 里运行。',
         ],
       },
       {
         id: 'p30',
-        code: '9.2-ppt-7',
+        code: '9.2-ppt-8',
         storyId: 'U2G-P30',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -1001,7 +1046,7 @@
       },
       {
         id: 'p32',
-        code: '9.2-ppt-8',
+        code: '9.2-ppt-9',
         storyId: 'U2G-P32',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -1021,7 +1066,7 @@
       },
       {
         id: 'p33',
-        code: '9.2-ppt-9',
+        code: '9.2-ppt-10',
         storyId: 'U2G-P33',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1035,7 +1080,7 @@
       },
       {
         id: 'p34',
-        code: '9.2-ppt-10',
+        code: '9.2-ppt-11',
         storyId: 'U2G-P34',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1053,7 +1098,7 @@
       },
       {
         id: 'p35',
-        code: '9.2-ppt-11',
+        code: '9.2-ppt-12',
         storyId: 'U2G-P35',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1101,7 +1146,7 @@
           '系统复杂起来之后，瓶颈发生了第二次反转。上半年大家默认多加一层 Skill、多加一道审查总比没有强，下半年才发现，Harness 本身也会空转、失效、拉高成本。\n\n前面提到的社区项目 gstack 做过一次很实在的对照实验：拿 18 个真实 bug、每个跑 20 次，一共 360 次对照。结果发现，强制用调试 Skill /investigate，通过率和普通提示拉不开统计差距，每次成功修复的成本却从 0.86 美元涨到了 1.24 美元，贵了 43%。团队直接把它删了，只精简保留了实测确实有效的 /review。\n\n这是一个很重要的视角切换：不只是 Agent 写出来的代码要验收，我们给 Agent 搭的规则和 Skill，同样要靠实测决定去留。',
         ],
         refs: [
-          {kind: 'live', group: '一手实测', text: 'gstack-evals PR #259 & cut-skills.md', url: 'https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md'},
+          {kind: 'live', group: '一手实测', text: 'gstack-evals PR #259 & cut-skills.md', url: 'https://github.com/garrytan/gstack/blob/34db7fa2473e1a5584b733b066e6e01972c12a36/docs/cut-skills.md'},
         ],
       },
       {
@@ -1171,7 +1216,7 @@
           '给这份清单不是让大家每天刷“新工具焦虑”，而是带着自己项目里的具体问题去看。\n\n比如需求模糊怎么起步、多任务并行怎么控节奏、模型升级后哪些旧规则该删——遇到好做法，先拿自己手头的小任务测一测，有效再收进自己的 Harness。完整清单和选读链接附在课后资料里。',
         ],
         refs: [
-          {kind: 'read', group: '课后资料', text: '第 9 课 · AI 编程 X（推特）关注清单（15 个一手信息源）', url: '../../docs/research/ch09-x-follow-list.md'},
+          {kind: 'read', group: '课后资料', text: '第 9 课 · AI 编程 X（推特）关注清单（15 个一手信息源）', url: 'https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/docs/research/ch09-x-follow-list.md'},
         ],
       },
       {
