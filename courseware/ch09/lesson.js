@@ -1,5 +1,5 @@
 // 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
-// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 12 页 + 9.3 下半场 5 页 + 9.4 统一收尾 3 页，共 25 页）
+// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 11 页 + 9.3 下半场 5 页 + 9.4 统一收尾 3 页，共 24 页）
 // 风格与坐标系对齐第 8 课：CourseSketch 手绘矢量（1168×448）+ 固定语义色 + 一手截图点击放大。
 (() => {
   'use strict';
@@ -51,7 +51,7 @@
     rect(18, 96, 526, 232, {role: 'agent', radius: 16}),
     badge(164, 138, 220, '上半场', 'agent', 18, 36),
     t(281, 206, '先建系统', 'agent', 34),
-    note(281, 266, 'Ultrathink → SDD → Harness → Goal', 'ink', 20),
+    note(281, 266, 'Vibe → SDD → Harness → Goal', 'ink', 20),
 
     line(554, 212, 614, 212, 'ink'),
 
@@ -166,9 +166,9 @@
   // 通用四段演进路线条（用于 Goal 开篇页：active = 0..3）
   const timelineBanner = (active) => {
     const items = [
-      {tag: '① Vibe 段', sub: '0.2.x · Prompt 手工凑'},
-      {tag: '② SDD 段', sub: '1.0.x · Artifact 接口'},
-      {tag: '③ Harness 段', sub: '2.x · 三轴工程化'},
+      {tag: '① Vibe 段', sub: 'Prompt 手工凑结果'},
+      {tag: '② SDD 段', sub: 'Artifact 与计划接口'},
+      {tag: '③ Harness 段', sub: '三轴工程化系统'},
       {tag: '④ Goal 节点', sub: '目标即入口'},
     ];
     const w = 256, gap = 36;
@@ -190,35 +190,32 @@
   // 9.2 上半年：先建系统（复用《从 Ultrathink 到 Goal》原版页面与逐字稿）
   // =========================================================================
 
-  // p15 · 产品开始承认 artifact 是一等对象
-  const p15Html = wrap('ch09-p15', '1.0.x 承认 Artifact 一等地位', [
-    // 横向时间轴
-    solid(36, 70, 1132, 70, 'ink'),
+  // p15 · 产品开始承认 artifact 是一等对象（Claude Code × Codex 双端版本对照）
+  const p15Html = wrap('ch09-p15', '产品承认 Artifact 一等地位', [
+    rect(18, 22, 270, 286, {role: 'ctx', radius: 14}),
+    badge(153, 62, 186, 'Plan Mode', 'ctx', 19, 34),
+    t(153, 108, 'CC 1.0.33 · Codex 0.94', 'ctx', 15.5),
+    note(153, 204, ['把计划从“Prompt 里', '求它先想”变成显式模式', '和可审查 Artifact'], 'ink', 17.5, 30),
 
-    badge(154, 42, 116, '1.0.33', 'ctx', 18, 32),
-    rect(18, 96, 270, 210, {role: 'ctx', radius: 14}),
-    t(153, 134, 'Plan Mode', 'ctx', 23),
-    note(153, 214, ['把 Plan 从“Prompt 里', '求它先想”变成显式模式', '和可审查 Artifact'], 'ink', 17.5, 28),
+    rect(305, 22, 270, 286, {role: 'tool', radius: 14}),
+    badge(440, 62, 164, 'Hooks', 'tool', 19, 34),
+    t(440, 108, 'CC 1.0.38 · Codex 0.114', 'tool', 15.5),
+    note(440, 204, ['把流程边界与自动检查', '接到执行链上，用机制', '补强静态文档'], 'ink', 17.5, 30),
 
-    badge(440, 42, 116, '1.0.38', 'tool', 18, 32),
-    rect(305, 96, 270, 210, {role: 'tool', radius: 14}),
-    t(440, 134, 'Hooks', 'tool', 23),
-    note(440, 214, ['把流程边界与自动检查', '接到执行链上，用机制', '补强静态文档'], 'ink', 17.5, 28),
+    rect(592, 22, 270, 286, {role: 'agent', radius: 14}),
+    badge(727, 62, 188, 'Subagent', 'agent', 19, 34),
+    t(727, 108, 'CC 1.0.41 · Codex 0.85', 'agent', 15.5),
+    note(727, 204, ['子任务放进隔离上下文', '不再把所有信息挤在', '同一段对话里'], 'ink', 17.5, 30),
 
-    badge(726, 42, 116, '1.0.41', 'agent', 18, 32),
-    rect(592, 96, 270, 210, {role: 'agent', radius: 14}),
-    t(727, 134, 'Subagent 雏形', 'agent', 23),
-    note(727, 214, ['子任务放进隔离上下文', '不再把所有信息挤在', '同一段 Transcript'], 'ink', 17.5, 28),
-
-    badge(1013, 42, 116, '1.0.94', 'ok', 18, 32),
-    rect(879, 96, 270, 210, {role: 'ok', radius: 14}),
-    t(1014, 134, '/todos', 'ok', 23),
-    note(1014, 214, ['执行进度与下一步成为', '产品可见状态，不再靠', '人脑和聊天记录硬记'], 'ink', 17.5, 28),
+    rect(879, 22, 270, 286, {role: 'ok', radius: 14}),
+    badge(1014, 62, 208, '/todos · 计划状态', 'ok', 18, 34),
+    t(1014, 108, 'CC 1.0.94 · Codex 0.42', 'ok', 15.5),
+    note(1014, 204, ['执行进度与下一步成为', '产品可见状态，不再靠', '人脑和聊天记录硬记'], 'ink', 17.5, 30),
 
     reveal(1, [
       rect(18, 336, 1132, 90, {role: 'ink', radius: 12}),
-      t(584, 368, '四个功能合在一起：给 Spec · Workflow · State · Context 留接口', 'ink', 21),
-      note(584, 403, '产品开始正式承认：Artifact 才是 Coding Agent 的关键接口', 'ctx', 18),
+      t(584, 368, '双端共同收口：给 Spec · Workflow · State · Context 留标准接口', 'ink', 21),
+      note(584, 403, '产品开始正式承认：持久化产物（Artifact）才是 Coding Agent 的关键接口', 'ctx', 18),
     ]),
   ]);
 
@@ -328,31 +325,35 @@
     label(368, 40, '“Find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome.”', 15, 'ink'),
     label(36, 76, '上下文是有限资源 · 目标是提高高信号 Token 命中率', 17.5, 'ink'),
 
-    rect(18, 122, 248, 210, {role: 'ctx', radius: 14}),
-    badge(142, 158, 186, '0.2.107 · @import', 'ctx', 17, 32),
-    t(142, 206, '人手动裁剪', 'ink', 22),
-    note(142, 268, ['CLAUDE.md 分文件复用', '仍靠人判断塞哪几份'], 'ink', 17.5, 27),
+    rect(18, 120, 248, 216, {role: 'ctx', radius: 14}),
+    badge(142, 154, 206, '@import / AGENTS.md', 'ctx', 16, 32),
+    t(142, 198, '分层手动裁剪', 'ink', 21.5),
+    note(142, 248, ['拆文件与逐层发现', '仍靠人判断给哪几份'], 'ink', 16.5, 25),
+    t(142, 310, 'CC 0.2.107 · Codex 0.24', 'ctx', 14.5),
 
-    solid(272, 227, 308, 227, 'ctx'),
+    solid(272, 228, 308, 228, 'ctx'),
 
-    rect(314, 122, 248, 210, {role: 'agent', radius: 14}),
-    badge(438, 158, 198, '1.0.41 · Subagent', 'agent', 17, 32),
-    t(438, 206, '子任务隔离', 'ink', 22),
-    note(438, 268, ['独立 200K 上下文', '不污染主会话主线'], 'ink', 17.5, 27),
+    rect(314, 120, 248, 216, {role: 'agent', radius: 14}),
+    badge(438, 154, 180, 'Subagent', 'agent', 17, 32),
+    t(438, 198, '子任务隔离', 'ink', 21.5),
+    note(438, 248, ['独立上下文窗口', '不污染主会话主线'], 'ink', 16.5, 25),
+    t(438, 310, 'CC 1.0.41 · Codex 0.85', 'agent', 14.5),
 
-    solid(568, 227, 604, 227, 'ctx'),
+    solid(568, 228, 604, 228, 'ctx'),
 
-    rect(610, 122, 248, 210, {role: 'tool', radius: 14}),
-    badge(734, 158, 206, 'Progress / Compact', 'tool', 17, 32),
-    t(734, 206, '状态持久化与压缩', 'ink', 22),
-    note(734, 268, ['Progress 留中间状态', 'Auto Compact 控长度'], 'ink', 17.5, 27),
+    rect(610, 120, 248, 216, {role: 'tool', radius: 14}),
+    badge(734, 154, 206, 'Progress / Compact', 'tool', 16.5, 32),
+    t(734, 198, '状态持久化与压缩', 'ink', 21.5),
+    note(734, 248, ['进度文件留中间状态', 'Auto Compact 控长度'], 'ink', 16.5, 25),
+    t(734, 310, 'Codex 0.40 · Auto Compact', 'tool', 14.5),
 
-    solid(864, 227, 900, 227, 'ok'),
+    solid(864, 228, 900, 228, 'ok'),
 
-    rect(906, 122, 244, 210, {role: 'ok', radius: 14}),
-    badge(1028, 158, 190, '离线复盘与蒸馏', 'ok', 17, 32),
-    t(1028, 206, '主动提纯记忆', 'ink', 22),
-    note(1028, 268, ['空闲时复盘对话历史', '把高信号沉淀为长期记忆'], 'ink', 17.5, 27),
+    rect(906, 120, 244, 216, {role: 'ok', radius: 14}),
+    badge(1028, 154, 190, '记忆提纯与蒸馏', 'ok', 16.5, 32),
+    t(1028, 198, '主动提纯记忆', 'ink', 21.5),
+    note(1028, 248, ['复盘对话沉淀偏好', '把高信号留作长期记忆'], 'ink', 16.5, 25),
+    t(1028, 310, 'Codex 0.97 · 离线复盘', 'ok', 14.5),
 
     rect(18, 358, 1132, 68, {role: 'ink', radius: 12}),
     t(584, 392, '从“把全部历史倒给模型” → “只给当前任务最需要的高信号信息”', 'ink', 21),
@@ -392,7 +393,7 @@
   ]);
 
   // =========================================================================
-  // 9.2 云端调度与选型（p29, p30, p32）
+  // 9.2 云端调度与选型（p29, p32）
   // =========================================================================
 
   // p29 · Claude Routines 实证
@@ -440,45 +441,7 @@
       {fit: 'contain', pos: 'center'}),
 
     rect(18, 382, 1132, 48, {role: 'ink', radius: 10}),
-    t(584, 406, '现已更名 Cloud Scheduled Tasks · 同类范式已普及（Codex / Cursor / GitHub）', 'ink', 18.5),
-  ]);
-
-  // p30 · Claude Routines 流水线（用 CourseSketch 手绘重绘，对齐全课风格）
-  const p30Html = wrap('ch09-p30', 'Claude Routines 流水线', [
-    // 主链路 4 节点
-    rect(18, 32, 210, 152, {role: 'tool', radius: 14}),
-    badge(123, 66, 152, '触发入口', 'tool', 18, 32),
-    note(123, 128, ['Schedule 定时', 'API 调用', 'GitHub 事件'], 'ink', 17.5, 27),
-
-    solid(234, 108, 276, 108, 'tool'),
-
-    rect(282, 32, 232, 152, {role: 'ctx', radius: 14}),
-    badge(398, 66, 184, 'Routine 配置包', 'ctx', 18, 32),
-    note(398, 128, ['Prompt + Repo', 'Connectors + 环境', '一次封装长期复用'], 'ink', 17.5, 27),
-
-    solid(520, 108, 562, 108, 'agent'),
-
-    rect(568, 32, 240, 152, {role: 'agent', radius: 14}),
-    badge(688, 66, 186, '干净云端会话', 'agent', 18, 32),
-    note(688, 128, ['每次干净上下文启动', '与本地长会话隔离', '经 Issue/PR 交接'], 'ink', 17.5, 27),
-
-    solid(814, 108, 856, 108, 'ok'),
-
-    rect(862, 32, 288, 152, {role: 'ok', radius: 14}),
-    badge(1006, 66, 198, '三态自评退出', 'ok', 18, 32),
-    pill(882, 96, 114, 'FULLY', {role: 'ok', height: 32}),
-    pill(1006, 96, 126, 'PARTIAL', {role: 'ctx', height: 32}),
-    pill(904, 138, 204, 'DIMINISHING', {role: 'gate', height: 32}),
-
-    // 下方边界交棒分支
-    reveal(1, [
-      arrow(1006, 190, 1006, 258, {role: 'gate', dash: true, head: 'solid'}),
-      rect(18, 266, 1132, 156, {role: 'gate', radius: 14}),
-      badge(186, 304, 296, 'PARTIAL 不是失败，是边界声明', 'gate', 18, 34),
-      title(356, 304, '诚实声明云端边界，超界即交回本地', 20.5, 'ink'),
-      label(44, 356, '• 云端只扛职责固定、边界清晰、验证风险可控的活', 18, 'ink'),
-      label(44, 392, '• 一旦超出资源、时长或验证风险边界 → 立刻交回本地更重的 Harness', 18, 'gate'),
-    ]),
+    t(584, 406, '现已更名 Cloud Scheduled Tasks · 同类范式已普及（Codex / Cursor / GitHub）· 超界交回本地', 'ink', 18),
   ]);
 
   // p32 · 四象限：哪类活配哪种 harness
@@ -668,7 +631,7 @@
     badge(530, 132, 204, '② Context 轴', 'ctx', 18, 34),
     title(428, 180, '反指令膨胀 + 团队共享', 21.5, 'ctx'),
     label(428, 218, '年中：单人长会话隔离与压缩', 15.5, 'ctx'),
-    label(428, 268, ['· 长指令与旧补丁会拖累新模型', '· AGENTS.md 趋同，目录渐进披露', '· 多人/多 Agent 共享决策防撞车'], 16.5, 'ink', 'start', 28),
+    label(428, 268, ['· 长指令与旧补丁会拖累新模型', '· 根目录只留硬约束，按目录渐进披露', '· 多人/多 Agent 共享决策防撞车'], 16.5, 'ink', 'start', 28),
     rect(428, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
     t(584, 380, 'Anthropic 12 月重审 · Cursor 多人', 'ctx', 15.5),
 
@@ -677,7 +640,7 @@
     badge(932, 132, 236, '③ Verification 轴', 'ok', 18, 34),
     title(814, 180, '审查护栏 + 自动回归', 21.5, 'ok'),
     label(814, 218, '年中：独立评审器 + 证据包', 15.5, 'ctx'),
-    label(814, 268, ['· 防审改死循环（一夜 50+ 轮复盘）', '· 真实故障沉淀为可复跑回归测试', '· Auto 审批 + Stop Hook / CI 门禁'], 16.5, 'ink', 'start', 28),
+    label(814, 268, ['· 防审改死循环（一夜 50+ 轮复盘）', '· 真实故障沉淀为可复跑回归测试', '· 测试 + Stop Hook / CI 门禁'], 16.5, 'ink', 'start', 28),
     rect(814, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
     t(970, 380, 'Anthropic 审查复盘 · OpenAI 回归', 'ok', 15.5),
   ]);
@@ -779,7 +742,7 @@
     code(44, 96, '@bcherny · @karpathy · @trq212 · @garrytan', 16.5, 'ink'),
     code(44, 130, '@steipete · @simonw · @HiTw93 · @dotey', 16.5, 'ink'),
     label(44, 178, '看什么：', 18, 'agent'),
-    label(44, 244, ['· 复杂项目怎么起步、多任务并行怎么衡效', '· 真实故障怎样沉淀成回归测试', '· 日常开发里 Claude / Codex 的实际取舍'], 17, 'ink', 'start', 30),
+    label(44, 244, ['· 复杂项目怎么起步、多任务并行怎么评估效率', '· 真实故障怎样沉淀成回归测试', '· 日常开发里 Claude / Codex 的实际取舍'], 17, 'ink', 'start', 30),
 
     // 右栏：7 家公司与团队
     rect(598, 12, 552, 314, {role: 'tool', radius: 14}),
@@ -811,7 +774,7 @@
     rect(18, 122, 360, 174, {role: 'agent', radius: 14}),
     badge(124, 158, 164, '① 讲清需求', 'agent', 17, 32),
     title(42, 206, '把需求与边界讲清', 21, 'agent'),
-    label(42, 250, ['目标、约束、Non-goals', '写清什么才算真正完成'], 17, 'ink', 'start', 26),
+    label(42, 250, ['目标、约束与不做范围', '写清什么才算真正完成'], 17, 'ink', 'start', 26),
 
     rect(404, 122, 360, 174, {role: 'ok', radius: 14}),
     badge(510, 158, 164, '② 做实验证', 'ok', 17, 32),
@@ -832,14 +795,14 @@
   ]);
 
   // =========================================================================
-  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 12 页 + 9.3 5 页 + 9.4 3 页，共 25 页）
+  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 11 页 + 9.3 5 页 + 9.4 3 页，共 24 页）
   // =========================================================================
   window.lesson = {
     chapter: '第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法',
     section: '9',
     segments: [
       {label: '9.1 开篇定调', seconds: 5},
-      {label: '9.2 上半年：先建系统', seconds: 9},
+      {label: '9.2 上半年：先建系统', seconds: 8},
       {label: '9.2 走到 Goal', seconds: 3},
       {label: '9.3 下半年：重审与做减法', seconds: 5},
       {label: '9.4 统一收尾', seconds: 3},
@@ -933,7 +896,7 @@
         steps: ['引出 9.2 上半年建系统与 9.3 下半年做减法'],
         html: p03aHtml,
         script: [
-          '下面我们分两段来拆这一年的演进：9.2 先看上半年，工具和社区怎么一步步把系统建起来；9.3 再看下半年，系统跑起来之后怎么重审和做减法。',
+          '前八课我们一直用 Codex 做项目实操；收官课我们把视野放到整个 Coding Agent 生态，对照 Claude Code 和 Codex 的版本演进，分两段拆这一年的变化：9.2 先看上半年，工具和社区怎么一步步把系统建起来；9.3 再看下半年，系统跑起来之后怎么重审和做减法。',
         ],
         closing: '',
         refs: [],
@@ -944,16 +907,20 @@
         storyId: 'U2G-P15',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
-        title: '1.0.x 承认 Artifact 一等地位',
-        lead: '1.0.x 的四个关键节点合在一起，是在为 Spec、Workflow、State、Context 留出产品接口。',
+        title: '产品承认 Artifact 一等地位',
+        lead: 'Claude Code 与 Codex 的四组关键节点合在一起，都在为 Spec、Workflow、State、Context 留出产品接口。',
         steps: [
-          '沿 1.0.33 → 1.0.94 展开四个产品节点',
-          '收束口径：产品开始承认 Artifact 是 Coding Agent 的关键接口',
+          '对照 Claude Code 与 Codex 的四个核心产品节点',
+          '收束口径：产品开始承认持久化产物（Artifact）是 Coding Agent 的关键接口',
         ],
         html: p15Html,
         script: [
-          '上半年先看工具怎么把系统建起来。最早大家用 Vibe Coding 靠一次次聊天凑结果，任务一复杂，意图和上下文就留不住；于是产品层开始转向 SDD 和持久化产物。拿 Claude Code 1.0.x 这几个产品节点连起来看就很清楚。\n\nPlan Mode 把计划从“在 prompt 里求它先想”变成了显式模式和可审查文件；Hooks 把流程边界和自动检查接进了执行链；Subagent 雏形开始把子任务放进隔离上下文，不再把所有信息挤在同一段对话里；/todos 让执行进度和下一步变成了产品可见的状态。',
-          '这四个功能单看像零散小特性，合在一起，其实是在给 spec、流程、状态和上下文留出标准接口。\n\n重点不只是 Plan Mode 被承认了，而是产品开始正式承认：持久化产物才是 Coding Agent 的关键接口。',
+          '上半年先看工具怎么把系统建起来。最早大家用 Vibe Coding 靠一次次聊天凑结果，任务一复杂，意图和上下文就留不住；于是产品层开始转向 SDD 和持久化产物，也就是 Artifact。把 Claude Code 和 Codex 的版本更新对照着看就很清楚。\n\nPlan Mode 把计划从“在 prompt 里求它先想”变成了显式模式和可审查文件，Claude Code 1.0.33 先推出，Codex 0.94 也设为默认启用；Hooks 把流程边界和自动检查接进了执行链，Claude Code 1.0.38 和 Codex 0.114 相继落地；Subagent 开始把子任务放进隔离上下文，不再把所有信息挤在同一段对话里，对应 Claude Code 1.0.41 和 Codex 0.85；进度与计划跟踪方面，Claude Code 1.0.94 推出了 /todos，Codex 0.42 也加入了 todo 列表与计划工具，让执行进度成为产品可见的状态。',
+          '这四个能力在不同产品里先后落地，合在一起，其实是在给 spec、流程、状态和上下文留出标准接口。\n\n重点不只是某个工具加了几个新命令，而是整个 Coding Agent 生态开始正式承认：持久化产物（Artifact）才是关键接口。',
+        ],
+        refs: [
+          {kind: 'live', group: '官方更新', text: 'OpenAI Codex Releases (GitHub)', url: 'https://github.com/openai/codex/releases'},
+          {kind: 'live', group: '官方更新', text: 'Claude Code Changelog', url: 'https://code.claude.com/docs/en/changelog'},
         ],
       },
       {
@@ -1021,7 +988,7 @@
         steps: ['展示 Anthropic 原则与 Context 轴四步演进'],
         html: p22Html,
         script: [
-          '再看第二条，Context 轴。\n\n上下文不是越多越好，它是有限资源，而且长上下文不是免费的。窗口塞得越满，噪音越多，模型越容易被低信号内容带偏。\n\n看顶部 Anthropic 的原则，目标不是塞满窗口，而是提高高信号 token 的命中率。\n\n下面四步就是沿着这个目标走的：从 @import 手动拆文件，到 Subagent 给子任务开独立上下文防污染，再到进度文件留状态、Auto Compact 控长度，最后到空闲时主动复盘、把高信号提纯成长期记忆。\n\n一句话总结：从“把全部历史倒给模型”，变成“只给当前任务最需要的高信号信息”。',
+          '再看第二条，Context 轴。\n\n上下文不是越多越好，它是有限资源，而且长上下文不是免费的。窗口塞得越满，噪音越多，模型越容易被低信号内容带偏。\n\n看顶部 Anthropic 的原则，目标不是塞满窗口，而是提高高信号 token 的命中率。\n\n下面四步在 Claude Code 和 Codex 里能看到同一条演进线：先是分层手动裁剪——Claude Code 0.2.107 的 @import 和 Codex 0.24 逐级加载 AGENTS.md；接着是子任务隔离——Claude Code 1.0.41 和 Codex 0.85 的 Subagent，给子任务开独立上下文防污染；再往后是状态持久化与自动压缩——用进度文件留状态、像 Codex 0.40 那样引入 Auto Compact 控制窗口长度；最后走向主动提纯记忆，比如空闲时离线复盘以及 Codex 0.97 引入的持久化记忆能力，把高信号沉淀成长期记忆。\n\n一句话总结：从“把全部历史倒给模型”，变成“只给当前任务最需要的高信号信息”。',
         ],
         refs: [
           {kind: 'live', group: '一手原文', text: 'Anthropic · Effective context engineering for AI agents', url: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-vs-prompt-engineering'},
@@ -1050,37 +1017,19 @@
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
         title: 'Claude Routines 云端实证',
-        lead: '以 Claude Routines（现 Cloud Scheduled Tasks）为例，展示固定维护职责的云端定时/事件调度与行业趋同。',
-        steps: ['展示四步工作流与定时调度、Issue 分类、PR 产出三份实证截图，并说明现称与多厂商跟进'],
+        lead: '以 Claude Routines（现 Cloud Scheduled Tasks）为例，展示固定维护职责的云端定时/事件调度、行业趋同与超界交回本地边界。',
+        steps: ['展示四步工作流与三份实证截图，说明现称、多厂商跟进与超界交回本地边界'],
         html: p29Html,
         script: [
-          '三条轴拆完，我们看一个把三轴串起来的落地案例：Claude Routines。顺带提一句，Anthropic 后来在官方文档里把它改名叫 Cloud Scheduled Tasks，核心机制没变。而且这也不只是 Claude 一家在做，Codex、Cursor、GitHub Copilot 现在都推出了各自的 Automations，已经成了云端后台调度的通行做法。\n\n它移走的是固定职责的调度和上下文切换瓶颈。当一个 harness 被整理成稳定配置以后，就不必一直留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件打包存好，让它在独立的云端环境里按时间、API 或 GitHub 事件自动启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装进去：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n看下面这三张截图的实测记录：定时任务在按点触发，issue 被自动打标签，PR 也在云端直接产出。\n\n这类任务的共同点是职责固定、触发条件清晰、验证风险可控，没必要占用本地最重的 harness，交给云端定时或事件调度来跑正合适。',
+          '三条轴拆完，我们看一个把三轴串起来的落地案例：Claude Routines。顺带提一句，Anthropic 后来在官方文档里把它改名叫 Cloud Scheduled Tasks，核心机制没变。而且这也不只是 Claude 一家在做，Codex、Cursor、GitHub Copilot 现在都推出了各自的 Automations，已经成了云端后台调度的通行做法。\n\n它移走的是固定职责的调度和上下文切换瓶颈。当一个 harness 被整理成稳定配置以后，就不必一直留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件打包存好，让它在独立的云端环境里按时间、API 或 GitHub 事件自动启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装进去：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n看下面这三张截图的实测记录：定时任务在按点触发，issue 被自动打标签，PR 也在云端直接产出。\n\n这类任务的共同点是职责固定、触发条件清晰、验证风险可控，交给云端调度正合适；但云端自动化也不是万能的，不管用 Claude 的 Cloud Scheduled Tasks 还是 Codex、Cursor 的 Automations，一旦任务超出资源、时长或验证风险边界，都要立刻交回本地更重的 harness。',
         ],
         refs: [
           {kind: 'live', group: '官方文档', text: 'Claude Code · Routines (Cloud Scheduled Tasks)', url: 'https://code.claude.com/docs/en/routines'},
         ],
       },
       {
-        id: 'p30',
-        code: '9.2-ppt-8',
-        storyId: 'U2G-P30',
-        screenType: 'PPT',
-        segment: '9.2 上半年：先建系统',
-        title: 'Claude Routines 流水线',
-        lead: '贯穿触发、封装、干净上下文与三态自评的闭环，以及超界后交回本地的边界。',
-        steps: [
-          '沿触发 → 封装 → 干净会话 → 三态自评走通云端流水线',
-          '强调 PARTIAL 边界声明与超界交回本地机制',
-        ],
-        html: p30Html,
-        script: [
-          '以 Claude Routines 为例，这类云端自动化不是只落在 Skill 轴，它是一条从触发到交接的完整流水线。\n\n触发入口上，它可以来自定时任务、API，也可以来自 GitHub 事件。固定职责不再靠人想起来，而是由云端调度自己启动。\n\n封装内容上，它把 prompt、仓库、连接器和运行环境放在一起。我们不需要每次都重新解释“帮我做一次 issue 分类”，这个职责已经被打包。\n\n上下文上，每次运行都以干净上下文开始，不会和本地长会话混在一起，GitHub 的 issue、评论、标签、分支直接充当交接载体。\n\nVerification 轴上，关键是三态自评：FULLY、PARTIAL 和 DIMINISHING。',
-          '这里 PARTIAL 不是失败，而是云端流水线诚实声明自己的边界。它告诉我们：我做到这里，剩下需要人接。\n\n最后边界也很重要。这类云端自动化不是万能的，不管用 Claude 的 Cloud Scheduled Tasks 还是 Codex、Cursor 的 Automations，一旦任务超过资源、时长或验证风险边界，都要立刻交回本地更重的 harness。',
-        ],
-      },
-      {
         id: 'p32',
-        code: '9.2-ppt-9',
+        code: '9.2-ppt-8',
         storyId: 'U2G-P32',
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
@@ -1095,12 +1044,12 @@
         script: [
           '这页是实践部分的收束。\n\n哪类活配哪种 harness，这本身就是工程判断。我们按横轴“任务清晰度”和纵轴“验证风险”两个维度来对照。',
           '先看下排低验证风险。如果任务模糊但风险不高，先问清楚。用 grill-me、office-hours 这类工具，先把意图压成可执行判断。\n\n如果任务清楚、风险可控，而且重复发生，适合交给云端固定调度，比如 Claude 的 Scheduled Tasks，或者 Codex、Cursor 的 Automations。每小时跑一次、每天兜底，这类固定职责就该由云端流水线接走。',
-          '再看上排高验证风险。如果任务模糊、验证风险高，先规格化，再分阶段执行，不要急着让 agent 写代码。\n\n如果任务清晰、验证风险高，适合长程执行加证据包，比如用 /goal 配合自动化证据包。\n\n这就是我想让大家带走的实践判断：不是“哪个工具最好”，而是“这个任务应该交给哪种 harness”。看清了怎么按任务选 harness，最后我们来看上半场的终点——产品层把这些能力收成了什么样子。',
+          '再看上排高验证风险。如果任务模糊、验证风险高，先规格化，再分阶段执行，不要急着让 agent 写代码。\n\n如果任务清晰、验证风险高，适合长程执行加证据包，比如用后面马上会讲到的 /goal 配合自动化证据包。\n\n这就是我想让大家带走的实践判断：不是“哪个工具最好”，而是“这个任务应该交给哪种 harness”。看清了怎么按任务选 harness，最后我们来看上半场的终点——产品层把这些能力收成了什么样子。',
         ],
       },
       {
         id: 'p33',
-        code: '9.2-ppt-10',
+        code: '9.2-ppt-9',
         storyId: 'U2G-P33',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1114,7 +1063,7 @@
       },
       {
         id: 'p34',
-        code: '9.2-ppt-11',
+        code: '9.2-ppt-10',
         storyId: 'U2G-P34',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1136,7 +1085,7 @@
       },
       {
         id: 'p35',
-        code: '9.2-ppt-12',
+        code: '9.2-ppt-11',
         storyId: 'U2G-P35',
         screenType: 'PPT',
         segment: '9.2 走到 Goal',
@@ -1198,13 +1147,13 @@
         steps: ['并排对照 2026 下半年 Skill、Context、Verification 三条轴的二阶演进'],
         html: p37aHtml,
         script: [
-          'gstack 只是 Skill 轴上的一个缩影。拉回我们 9.2 讲的那三条轴，2026 年下半年每一条其实都走到了下一阶段。\n\n先看 Skill 轴：年中大家忙着把流程都封进 Skill，下半年新模型原生就会跑测试、查错，OpenAI 等官方指引反而开始提醒大家裁剪臃肿 Skill、把触发条件写窄，只保留项目独有的领域知识、确定性脚本和固定调度。\n\n再看 Context 轴：有两个新变化。一个是反指令膨胀——Anthropic 12 月专门发文重审最佳实践，指出堆满老模型补丁的 CLAUDE.md 和 AGENTS.md 会拖累新模型，根目录应该只留硬约束、按目录渐进披露；另一个是从单人会话走向团队共享，像 Cursor 多人项目开始让多位开发者和多个 Agent 共享决策上下文，提前防撞车。\n\n最后看 Verification 轴：年中大家刚加上自动评审器，下半年就发现审查者本身也会失控——Anthropic 复盘过一次自动审改一夜跑出 50 多轮死循环的事故，所以必须给审查加轮次上限和增量范围；同时光靠一次性的静态证据包还不够，像 OpenAI Afterlight 案例里那样把真实故障沉淀成可复跑的自动化回归，再配合 Stop Hook、测试和 CI 这些确定性门禁，才能真正守住底线。',
+          'gstack 只是 Skill 轴上的一个缩影。拉回我们 9.2 讲的那三条轴，2026 年下半年每一条其实都走到了下一阶段。\n\n先看 Skill 轴：年中大家忙着把流程都封进 Skill，下半年新模型原生就会跑测试、查错，OpenAI 等官方指引反而开始提醒大家裁剪臃肿 Skill、把触发条件写窄，只保留项目独有的领域知识、确定性脚本和固定调度。\n\n再看 Context 轴：有两个新变化。一个是反指令膨胀——Anthropic 12 月专门发文重审最佳实践，指出堆满老模型补丁的 CLAUDE.md 和 AGENTS.md 会拖累新模型，根目录应该只留硬约束、按目录渐进披露；另一个是从单人会话走向团队共享，像 Cursor 多人项目开始让多位开发者和多个 Agent 共享决策上下文，提前防撞车。\n\n最后看 Verification 轴：年中大家刚加上自动评审器，下半年就发现审查者本身也会失控——Anthropic 复盘过一次自动审改一夜跑出 50 多轮死循环的事故，所以必须给审查加轮次上限和增量范围；同时光靠一次性的静态证据包还不够，像 OpenAI 团队在 Afterlight 项目复盘里那样把真实故障沉淀成可复跑的自动化回归，再配合测试、Stop Hook 和 CI 这些确定性门禁，才能真正守住底线。',
         ],
         refs: [
-          {kind: 'live', group: '官方指引', text: 'OpenAI · Build skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
-          {kind: 'live', group: '一手复盘', text: 'Anthropic · Rethinking Claude Code Best Practices (2026-12)', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
-          {kind: 'live', group: '一手案例', text: 'Cursor · Projects Multiplayer Unified Context', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
-          {kind: 'live', group: '一手案例', text: 'OpenAI · Building Afterlight with Astra', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
+          {kind: 'live', group: '一手参考', text: 'OpenAI · Build skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
+          {kind: 'live', group: '一手参考', text: 'Anthropic · Rethinking Best Practices', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
+          {kind: 'live', group: '一手参考', text: 'Cursor · Multiplayer Context', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
+          {kind: 'live', group: '一手参考', text: 'OpenAI · Afterlight', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
         ],
       },
       {
