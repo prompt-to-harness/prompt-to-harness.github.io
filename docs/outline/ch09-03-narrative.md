@@ -1,24 +1,18 @@
-# 9.3 下半场：从 Goal 往后看（2026 年 5–12 月）
+# 9.3 下半年：重审与做减法
 
-> 2026-12-27 · 已落入统一课件与逐字稿页：[PPT 入口](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿页](../../courseware/ch09/speaker.html#p36-step-1) · [数据源](../../courseware/ch09/lesson.js)。尚未完成录前试讲。
+> 2027-01-01 · 已落入统一课件与逐字稿页：[PPT 入口](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿页](../../courseware/ch09/speaker.html#p36-step-1) · [数据源](../../courseware/ch09/lesson.js)。尚未完成录前试讲。
 
-[第 9 课教学设计](ch09-discussion.md#part-3) · [从 Goal 往后看调研](../research/reports/从Goal往后看AI编程实践.md) · [十五个信息源季度追踪](../research/reports/AI编程十五个信息源季度追踪.md)
+[第 9 课教学设计](ch09-discussion.md#part-3) · [上一节：9.2 上半年与 Goal](ch09-02-narrative.md) · [下一节：9.4 统一收尾](ch09-04-narrative.md)
 
 ## 一、本节定位
 
-承接上半场 `p35`（截至 2026 年 5 月的 `/goal` 与产品内建失败模态），在肯定上半年底座依然成立的前提下，拆解 2026 年 5–12 月社区真把 Harness 用进日常和团队项目后撞上的三个工程现场：存量系统如何用亚秒级 JSON 契约做规格与回归（Shopify）、静态证据包拍不到的动态问题如何沉淀为自动回归（OpenAI 走廊门槛闪烁）、以及自动审查失控、Skill 变贵与旧规则过时之后如何用实测和工程机制动态维护 Harness（Anthropic 50+ 轮复盘、gstack 360 次对照、Lydia Hallie / Tw93 规则复测）。
+承接上半场 `p35`，用 4 页高密度收束 2026 下半年的核心转折：打破“Harness 是一次性装修”的错觉，通过社区项目 gstack 的 360 次对照实验证明规则与 Skill 也要靠实测决定去留，明确“会变薄的一层”和“不会变的一层”，收束到建系统与做减法的共同本质——开发者角色持续上移。
 
-## 二、页面与逐字稿对应（10 页 · 20 个分步）
+## 二、页面与逐字稿对应（4 页 · `p36`–`p39`）
 
-| 页码 | 目录标题 | 核心内容与一手依据 | 逐字稿锚点 |
-| --- | --- | --- | --- |
-| `p36` | 5 月之后，问题换了方向 | 确认上半场底座成立，点出 5–12 月三个具体工程现场 | [speaker.html#p36-step-1](../../courseware/ch09/speaker.html#p36-step-1) |
-| `p37` | 同一个人，年初和年底的对照 | Boris Cherny 1 月 vs 12 月工作流对照（含端到端自测原帖截图）+ Anthropic 78%/14% 与 Katelyn 团队等待视角 | [speaker.html#p37-step-1](../../courseware/ch09/speaker.html#p37-step-1) |
-| `p38` | Shopify：把存量行为写成亚秒级 JSON 规格 | Ruby → Rust 迁移：集成测试与请求回放转跨语言 JSON 契约、`714,00 SEK` 精度、40 分钟 → 亚秒级 | [speaker.html#p38-step-1](../../courseware/ch09/speaker.html#p38-step-1) |
-| `p39` | 规格能管住行为，但管不住一切 | 共享留言板防抢活、`known_failure` 反向检查、全绿仍可能重复造轮子的架构边界 | [speaker.html#p39-step-1](../../courseware/ch09/speaker.html#p39-step-1) |
-| `p40` | 当 proof pack 拍不到问题：走廊门槛的闪烁 | OpenAI Thomas Ricouard：静态截图盲区 → 定位补动作、去噪、固定机位双向比、留作回归在新房间复现抓错 | [speaker.html#p40-step-1](../../courseware/ch09/speaker.html#p40-step-1) |
-| `p41` | Verification 轴的下一步 | 证据包（看清这一次）× 自动化回归（守住每一次）两层配合与修完前多做的三步沉淀 | [speaker.html#p41-step-1](../../courseware/ch09/speaker.html#p41-step-1) |
-| `p42` | 审查者也会失控：一夜 50 多轮审改 | Anthropic 50+ 轮自动审改复盘：双轨评测集（漏报/误报）、3 轮重评与缩域、缩小 CLI 启动路径 + Linear 红区双人审 | [speaker.html#p42-step-1](../../courseware/ch09/speaker.html#p42-step-1) |
-| `p43` | Skill 也要看实测：回访 gstack | 18 bug × 20 次对照：`/investigate` 通过率跨零且单次修复 `$0.86 → $1.24 (+43%)` 被删；精简保留 `/review` + Stage-0 检查 | [speaker.html#p43-step-1](../../courseware/ch09/speaker.html#p43-step-1) |
-| `p44` | 规则也会过时：怎么判断该留还是该删 | Lydia Hallie 认证辅助函数反噬例 + 模型升级后隔离回放复测（OpenAI）+ 删改后临时暗号验加载范围（Tw93） | [speaker.html#p44-step-1](../../courseware/ch09/speaker.html#p44-step-1) |
-| `p45` | 不是否定上半年，而是动态维护 Harness | 该加照样加 / 该收敢于收 / 权限、Hook、CI 与高风险人工把关锁死工程机制，衔接收尾 | [speaker.html#p45-step-1](../../courseware/ch09/speaker.html#p45-step-1) |
+| 页码 | 编号 | 目录标题 | 核心内容与一手依据 | 逐字稿锚点 |
+| --- | --- | --- | --- | --- |
+| `p36` | `9.3-ppt-1` | 拐点：Harness 是有生命周期的活系统 | 对比“一次性装修”假设与模型跨门槛后的新现实（回扣第 8 课换 Kimi 兜底 18→1 次与 Boris 转向高层目标） | [speaker.html#p36-step-1](../../courseware/ch09/speaker.html#p36-step-1) |
+| `p37` | `9.3-ppt-2` | 反转：瓶颈移到了“验证 Harness 本身” | 回访 gstack 360 次对照实验（18 Bug × 20 次）：`/investigate` 通过率跨零且单次修复 `$0.86 → $1.24`（+43%）被删，保留实测有效的 `/review` | [speaker.html#p37-step-1](../../courseware/ch09/speaker.html#p37-step-1) |
+| `p38` | `9.3-ppt-3` | 分层：哪些会变薄，哪些不会变 | 左：教模型一步步做的微操提示与旧补丁会变薄；右：产品意图边界、权限/Hook/CI 红线与独立端到端验证闭环不会变 | [speaker.html#p38-step-1](../../courseware/ch09/speaker.html#p38-step-1) |
+| `p39` | `9.3-ppt-4` | 建系统与做减法，本质是同一件事 | 早期补短板 → 上半场搭脚手架 → 下半场角色上移，衔接 9.4 统一收尾 | [speaker.html#p39-step-1](../../courseware/ch09/speaker.html#p39-step-1) |
