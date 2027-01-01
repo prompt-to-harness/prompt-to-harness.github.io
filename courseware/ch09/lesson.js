@@ -38,8 +38,8 @@
       </figure>
     </foreignObject>`;
 
-  const wrap = (id, heading, parts) =>
-    `<div class="ch09-stage">${svg(id, heading, ['<g transform="translate(0 6)">', parts, '</g>'], {height: 448})}</div>`;
+  const wrap = (id, heading, parts, height = 448) =>
+    `<div class="ch09-stage">${svg(id, heading, ['<g transform="translate(0 6)">', parts, '</g>'], {height})}</div>`;
 
   // =========================================================================
   // p01 · 封面：2026 全年时间线总览（单步）
@@ -612,38 +612,36 @@
     label(764, 304, ['同一套评测体系下，精简后的 /review', '在留出样本上确实改善了交付质量。', '留还是删，不看感觉，看数据。'], 17.5, 'ink', 'start', 30),
   ]);
 
-  // p37a · 下半年，三条轴各自的新变化（呼应 9.2 三轴）
+  // p37a · 三个问题保留在左侧，按 9.2 的顺序逐步展开右侧答案
   const p37aHtml = wrap('ch09-p37a', '下半年，三条轴各自的新变化', [
-    rect(18, 12, 1132, 66, {role: 'ink', radius: 12}),
-    t(584, 45, '上半年解决“把三轴建起来”，下半年三轴进入二阶演进：瘦身去噪 · 团队共享 · 给验证加护栏', 'ink', 19.5),
+    badge(123, 50, 206, '① Skill', 'tool', 20, 40),
+    title(252, 50, '何时要跑浏览器验收？', 21, 'ink'),
+    badge(123, 154, 206, '② Context', 'ctx', 20, 40),
+    title(252, 154, '哪些约定需要全员共享？', 21, 'ink'),
+    badge(123, 304, 206, '③ Verification', 'ok', 20, 40),
+    title(252, 304, '自动审改什么时候停？', 21, 'ink'),
 
-    // ① Skill 轴
-    rect(18, 96, 360, 326, {role: 'tool', radius: 14}),
-    badge(132, 132, 180, '① Skill 轴', 'tool', 18, 34),
-    title(42, 180, '实测瘦身 + 窄触发', 21.5, 'tool'),
-    label(42, 218, '年中：把流程封装进 Skill / Routines', 15.5, 'ctx'),
-    label(42, 268, ['· 常规流程由新模型原生接管', '· 裁剪臃肿 Skill、收窄触发条件', '· 只留领域知识、确定性脚本与调度'], 16.5, 'ink', 'start', 28),
-    rect(42, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
-    t(198, 380, 'OpenAI 指引 · gstack 实测淘汰', 'tool', 15.5),
+    solid(510, 50, 556, 50, 'tool'),
+    rect(572, 6, 578, 88, {role: 'tool', radius: 14}),
+    title(596, 33, '收窄触发条件，保留项目特有的用例', 21, 'tool'),
+    label(596, 68, '只改说明文档就跳过，改了对比页的交互再跑', 18),
 
-    // ② Context 轴
-    rect(404, 96, 360, 326, {role: 'ctx', radius: 14}),
-    badge(530, 132, 204, '② Context 轴', 'ctx', 18, 34),
-    title(428, 180, '反指令膨胀 + 团队共享', 21.5, 'ctx'),
-    label(428, 218, '年中：单人长会话隔离与压缩', 15.5, 'ctx'),
-    label(428, 268, ['· 长指令与旧补丁会拖累新模型', '· 根目录只留硬约束，按目录渐进披露', '· 多人/多 Agent 共享决策防撞车'], 16.5, 'ink', 'start', 28),
-    rect(428, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
-    t(584, 380, 'Anthropic 12 月重审 · Cursor 多人', 'ctx', 15.5),
+    reveal(1, [
+      solid(510, 154, 556, 154, 'ctx'),
+      rect(572, 110, 578, 88, {role: 'ctx', radius: 14}),
+      title(596, 137, '按适用范围放置指令', 21, 'ctx'),
+      label(596, 172, '认证模块的约定放在对应目录，验收标准全队共享', 18),
+    ]),
 
-    // ③ Verification 轴
-    rect(790, 96, 360, 326, {role: 'ok', radius: 14}),
-    badge(932, 132, 236, '③ Verification 轴', 'ok', 18, 34),
-    title(814, 180, '审查护栏 + 自动回归', 21.5, 'ok'),
-    label(814, 218, '年中：独立评审器 + 证据包', 15.5, 'ctx'),
-    label(814, 268, ['· 防审改死循环（一夜 50+ 轮复盘）', '· 真实故障沉淀为可复跑回归测试', '· 测试 + Stop Hook / CI 门禁'], 16.5, 'ink', 'start', 28),
-    rect(814, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
-    t(970, 380, 'Anthropic 审查复盘 · OpenAI 回归', 'ok', 15.5),
-  ]);
+    reveal(2, [
+      solid(510, 304, 556, 304, 'ok'),
+      rect(572, 214, 578, 180, {role: 'ok', radius: 14}),
+      title(596, 242, 'Anthropic · 一夜审改 50 多轮', 22, 'gate'),
+      label(596, 278, '被指出有问题的代码中，约 59% 在首轮审查时就已存在', 18),
+      title(596, 322, '三轮后提醒作者重审方案，后续复查只看新改动', 20, 'ok'),
+      label(596, 366, '把真实故障写成回归测试，交给 CI 反复检查', 18),
+    ]),
+  ], 410);
 
   // p38 · 分层：哪些东西会变薄，哪些东西不会变
   const p38Html = wrap('ch09-p38', '分层：哪些会变薄，哪些不会变', [
@@ -915,8 +913,8 @@
         ],
         html: p15Html,
         script: [
-          '上半年先看工具怎么把系统建起来。最早大家用 Vibe Coding 靠一次次聊天凑结果，任务一复杂，意图和上下文就留不住；于是产品层开始转向 SDD 和持久化产物，也就是 Artifact。把 Claude Code 和 Codex 的版本更新对照着看就很清楚。\n\nPlan Mode 把计划从“在 prompt 里求它先想”变成了显式模式和可审查文件，Claude Code 1.0.33 先推出，Codex 0.94 也设为默认启用；Hooks 把流程边界和自动检查接进了执行链，Claude Code 1.0.38 和 Codex 0.114 相继落地；Subagent 开始把子任务放进隔离上下文，不再把所有信息挤在同一段对话里，对应 Claude Code 1.0.41 和 Codex 0.85；进度与计划跟踪方面，Claude Code 1.0.94 推出了 /todos，Codex 0.42 也加入了 todo 列表与计划工具，让执行进度成为产品可见的状态。',
-          '这四个能力在不同产品里先后落地，合在一起，其实是在给 spec、流程、状态和上下文留出标准接口。\n\n重点不只是某个工具加了几个新命令，而是整个 Coding Agent 生态开始正式承认：持久化产物（Artifact）才是关键接口。',
+          '上半年，先看工具帮我们解决了什么问题。还记得 JSON Diff 吗？咱们比成功过一次，接着把右边的 JSON 改错了。页面得报错，还要保留原来的图，标上“上次有效结果”。可要是第一次就输错了呢？这时候只有报错，哪来的上一次？\n\n用 Vibe Coding 做这个功能，漏了第二种情况，在对话里补一句就行。可明天换个人接手，他去哪儿找这句话？\n\n看看 Claude Code 和 Codex 提供的这几样工具。用 Plan Mode 先列计划，动手前就能看出有没有漏掉第一次输错的情况。配好 Hooks，改完代码就能自动跑检查。还可以让子 Agent 单独去查测试，看看两种情况都测了没有。哪一项还没做完，打开任务清单就能看到。',
+          '现在把这两种情况写进规格，把检查步骤写成脚本，再把没测完的那一项记进进度文件。明天换个会话，Agent 读完就知道按什么标准验收、从哪儿接着做。\n\n规格、脚本、进度文件，都是能留下来反复用的产物，也就是 Artifact。我们从 Vibe Coding 走到 SDD，关键的一步就是把对话里补的那句话，变成一条随时能核对的规格。',
         ],
         refs: [
           {kind: 'live', group: '官方更新', text: 'OpenAI Codex Releases (GitHub)', url: 'https://github.com/openai/codex/releases'},
@@ -988,7 +986,7 @@
         steps: ['展示 Anthropic 原则与 Context 轴四步演进'],
         html: p22Html,
         script: [
-          '再看第二条，Context 轴。\n\n上下文不是越多越好，它是有限资源，而且长上下文不是免费的。窗口塞得越满，噪音越多，模型越容易被低信号内容带偏。\n\n看顶部 Anthropic 的原则，目标不是塞满窗口，而是提高高信号 token 的命中率。\n\n下面四步在 Claude Code 和 Codex 里能看到同一条演进线：先是分层手动裁剪——Claude Code 0.2.107 的 @import 和 Codex 0.24 逐级加载 AGENTS.md；接着是子任务隔离——Claude Code 1.0.41 和 Codex 0.85 的 Subagent，给子任务开独立上下文防污染；再往后是状态持久化与自动压缩——用进度文件留状态、像 Codex 0.40 那样引入 Auto Compact 控制窗口长度；最后走向主动提纯记忆，比如空闲时离线复盘以及 Codex 0.97 引入的持久化记忆能力，把高信号沉淀成长期记忆。\n\n一句话总结：从“把全部历史倒给模型”，变成“只给当前任务最需要的高信号信息”。',
+          '再看第二条，Context。假设有人给 JSON Diff 提了个 Bug，说“输入框都报错了，下面怎么还显示着一处差异？”光看这句话，Agent 能判断该不该改吗？\n\n得先知道，报错之前有没有比成功过。比成功过，就要保留上次的结果，再加一句提示。第一次就输错了，下面就不该有结果。像这样能改变判断的信息，正是 Anthropic 说的高信号。\n\n所以，Agent 得拿到两样东西，一份验收规则，还有这次报错前的操作记录。Claude Code 可以通过 CLAUDE.md 引用规格文件，Codex 可以沿目录逐层读取 AGENTS.md 里的项目约定。至于操作记录，可以让子 Agent 单独去翻日志，只带回出错前的几步操作和相关证据。\n\n会话长了，工具可以自动压缩历史，腾出空间。哪条还没测，另写进进度文件，方便下次接着做。\n\n最后再想想，哪些信息值得长期记住？这个项目用什么命令跑测试，以后还用得上。今天哪条还没测，明天可能就变了，留在这次的进度里就够了。',
         ],
         refs: [
           {kind: 'live', group: '一手原文', text: 'Anthropic · Effective context engineering for AI agents', url: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-vs-prompt-engineering'},
@@ -1115,7 +1113,7 @@
         steps: ['对比一次性基建假设与模型升级后的新现实'],
         html: p36Html,
         script: [
-          '上半年大家都在往外围加系统，潜意识里把 Harness 当成一次性装修，搭完 AGENTS.md、Skills 和工作流就能一直用。\n\n但模型能力一直在往上跨门槛。我们自己在第 8 课也亲眼见过，换了更强的模型之后，原来用来兜底的“第 6 轮强制结束”几乎不再触发；Boris Cherny 也分享过，以前得一步步写死，现在只需要给一个高层目标。\n\n这说明 Harness 不是静态配置，而是有生命周期的活系统。昨天用来补短板的脚手架，今天很可能变成限制模型的束缚。',
+          '上半年大家都在往外围加系统，潜意识里把 Harness 当成一次性装修，搭完 AGENTS.md、Skills 和工作流就能一直用。\n\n但模型能力一直在往上跨门槛。Boris Cherny 分享过，以前得一步步写死，现在只需要给一个高层目标。\n\n这说明 Harness 不是静态配置，而是有生命周期的活系统。昨天用来补短板的脚手架，今天很可能变成限制模型的束缚。\n\n拿第 8 课的“第 6 轮强制结束”来说。换成 Kimi 之后，唯一触发这条规则的，恰好是叠毛巾那道题。\n\n触发次数从 18 次降到 1 次，说明这条规则很少用到了。但如果把它撤掉，那道最难的题还能答对吗？这就需要做对照实验了。',
         ],
         refs: [],
       },
@@ -1143,16 +1141,23 @@
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
         title: '下半年，三条轴各自的新变化',
-        lead: '承接 9.2 的三条演进轴，并排对照 2026 年中到年底 Skill、Context、Verification 的二阶变化。',
-        steps: ['并排对照 2026 下半年 Skill、Context、Verification 三条轴的二阶演进'],
+        lead: '从触发条件、指令范围到审查轮次，回看上半年建起来的三条轴。',
+        steps: [
+          'Skill · 哪些改动才需要跑浏览器验收',
+          'Context · 区分目录约定与团队共享的验收标准',
+          'Verification · Anthropic 一夜审改 50 多轮，如何让复查停下来',
+        ],
         html: p37aHtml,
         script: [
-          'gstack 只是 Skill 轴上的一个缩影。拉回我们 9.2 讲的那三条轴，2026 年下半年每一条其实都走到了下一阶段。\n\n先看 Skill 轴：年中大家忙着把流程都封进 Skill，下半年新模型原生就会跑测试、查错，OpenAI 等官方指引反而开始提醒大家裁剪臃肿 Skill、把触发条件写窄，只保留项目独有的领域知识、确定性脚本和固定调度。\n\n再看 Context 轴：有两个新变化。一个是反指令膨胀——Anthropic 12 月专门发文重审最佳实践，指出堆满老模型补丁的 CLAUDE.md 和 AGENTS.md 会拖累新模型，根目录应该只留硬约束、按目录渐进披露；另一个是从单人会话走向团队共享，像 Cursor 多人项目开始让多位开发者和多个 Agent 共享决策上下文，提前防撞车。\n\n最后看 Verification 轴：年中大家刚加上自动评审器，下半年就发现审查者本身也会失控——Anthropic 复盘过一次自动审改一夜跑出 50 多轮死循环的事故，所以必须给审查加轮次上限和增量范围；同时光靠一次性的静态证据包还不够，像 OpenAI 团队在 Afterlight 项目复盘里那样把真实故障沉淀成可复跑的自动化回归，再配合测试、Stop Hook 和 CI 这些确定性门禁，才能真正守住底线。',
+          '回到上半年讲的三条轴，先看 Skill。刚才 gstack 删掉了一个 Skill。可要是流程本身有用，只是触发得太频繁呢？\n\n假设给 JSON Diff 改一行说明文档，也会触发整套浏览器验收。那就把条件写具体，改了对比页的交互才跑。像第一次输错、先比成功再输错，这些项目特有的用例和脚本都留下。',
+          '第二条是 Context。一条指令放在哪儿，决定了谁会看到它。\n\nAnthropic 举过一个例子。项目根目录里写着“一律使用认证辅助函数”，结果 Agent 改账单、改搜索，也绕去看认证代码。如果这条约定只管认证模块，就把它放到那个目录里。\n\n反过来，团队刚确定的验收标准，开发和测试都得看到。像 Cursor 的多人项目，就能让不同的人和 Agent 共用同一份需求和任务记录。',
+          '最后看验证。一个 Agent 写代码，另一个负责审查。要是每轮都能挑出问题，它们什么时候停？\n\nAnthropic 团队复盘过一次代码审查。同一个改动，一夜之间审了又改、改了又审，跑了五十多轮，直到作者叫停。\n\n怎么会有这么多新问题？团队翻了版本记录，发现被指出有问题的代码里，大约百分之五十九在第一轮审查时就已经存在了。\n\n第一轮挑出一处问题，写代码的 Agent 修完，提交一次。这次提交又触发审查，审查的 Agent 从头看一遍，又找出另一处老问题。每一轮都修了点东西，可什么时候能交付，谁也说不准。\n\n后来他们做了两处调整。先管轮数，审完三轮，就提醒作者重新考虑整个方案。再管范围，前几轮过后，复查只看新改动。那三轮一到就能合并吗？还得看验收标准有没有满足。\n\n已经修过的问题怎么防？OpenAI 做 Afterlight 时，发现穿过门口画面会闪一下，就把这个动作做成了浏览器测试。后来做新房间，同一条测试又抓到了闪烁。这样的回归测试，我们也可以接进 CI，让每次提交都过一遍。',
         ],
         refs: [
-          {kind: 'live', group: '一手参考', text: 'OpenAI · Build skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
-          {kind: 'live', group: '一手参考', text: 'Anthropic · Rethinking Best Practices', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
-          {kind: 'live', group: '一手参考', text: 'Cursor · Multiplayer Context', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
+          {kind: 'live', group: '一手参考', text: 'OpenAI · Skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
+          {kind: 'live', group: '一手参考', text: 'Anthropic · 项目指令', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions'},
+          {kind: 'live', group: '一手参考', text: 'Cursor · 团队共享', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
+          {kind: 'live', group: '一手参考', text: 'Anthropic · 审改复盘', url: 'https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better'},
           {kind: 'live', group: '一手参考', text: 'OpenAI · Afterlight', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
         ],
       },
