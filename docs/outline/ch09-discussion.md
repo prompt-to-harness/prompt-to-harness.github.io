@@ -1,6 +1,6 @@
 # 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
 
-> 2027-01-01 · 当前第 9 课定稿为 **25 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点作为上半场主干，结合 2026 年下半年一手实测与三轴二阶演进收束下半场“重审与做减法”。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
+> 2027-01-01 · 当前第 9 课定稿为 **24 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点并补齐 Claude Code × Codex 双端一手版本对照作为上半场主干，结合 2026 年下半年一手实测与三轴二阶演进收束下半场“重审与做减法”。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
 
 [整体结构与策略](#structure) · [各段内容设计](#sections) · [教学决策](#decisions) · [制作进度](#teaching) · [文档入口](#sources)
 
@@ -17,12 +17,12 @@
 
 <a id="structure"></a>
 
-## 二、整体结构（25 页精简定稿）
+## 二、整体结构（24 页精简定稿）
 
 | 段落 | 页码与页数 | 核心推进 | 对应索引 |
 | --- | --- | --- | --- |
-| **9.1 开篇定调** | `p01, p01a, p02, p03, p03a`（5 页） | 全年总览 → 模型基座 + 两层 Harness → 第 8 课两维实测 → Karpathy / Boris 双 X 原帖 → 上下半年过渡 | [ch09-01-narrative.md](ch09-01-narrative.md) |
-| **9.2 上半年：先建系统，走到 Goal** | `p15, p16, p20, p21, p22, p23, p29, p30, p32, p33, p34, p35`（12 页） | `1.0.x` 持久化产物 → 社区 SDD → 三轴总览（承接第 7–8 课）→ Skill / Context / Verification 三轴 → Claude Routines 实证与流水线 → 选型四象限 → 走到 Goal、`/goal` 双端对照与质量复盘 | [ch09-02-narrative.md](ch09-02-narrative.md) |
+| **9.1 开篇定调** | `p01, p01a, p02, p03, p03a`（5 页） | 全年总览 → 模型基座 + 两层 Harness → 第 8 课两维实测 → Karpathy / Boris 双 X 原帖 → 上下半年与双端视角过渡 | [ch09-01-narrative.md](ch09-01-narrative.md) |
+| **9.2 上半年：先建系统，走到 Goal** | `p15, p16, p20, p21, p22, p23, p29, p32, p33, p34, p35`（11 页） | 双端持久化产物节点 → 社区 SDD → 三轴总览（承接第 7–8 课）→ Skill / Context / Verification 三轴（含双端版本对照）→ 云端固定调度实证与边界 → 选型四象限 → 走到 Goal、`/goal` 双端对照与质量复盘 | [ch09-02-narrative.md](ch09-02-narrative.md) |
 | **9.3 下半年：重审与做减法** | `p36, p37, p37a, p38, p39`（5 页） | Harness 生命周期拐点 → gstack 360 次对照实验 → 下半年三轴新变化（瘦身/反膨胀与共享/审查护栏与自动回归）→ 会变薄 vs 不变分层 → 本质收束 | [ch09-03-narrative.md](ch09-03-narrative.md) |
 | **9.4 统一收尾** | `p46–p48`（3 页） | 日常排错四问（Context / Skill / Verification / Drift）→ 15 个一手 X 信息源清单 → 回扣 Karpathy 焦虑与全九课收官 | [ch09-04-narrative.md](ch09-04-narrative.md) |
 
@@ -40,11 +40,11 @@
 
 <a id="part-2"></a>
 
-### 9.2 上半年：先建系统，走到 Goal（12 页：`p15`, `p16`, `p20`–`p23`, `p29`, `p30`, `p32`–`p35`）
+### 9.2 上半年：先建系统，走到 Goal（11 页：`p15`, `p16`, `p20`–`p23`, `p29`, `p32`–`p35`）
 
-- **从 Vibe 到 SDD（`p15`–`p16`）**：由 Vibe 复杂度瓶颈引入 Claude Code `1.0.x` 四节点（Plan Mode / Hooks / Subagent / `/todos`）与社区三类 SDD 流派，说明持久化产物成为关键接口。
-- **三轴工程化（`p20`–`p23`）**：`p20` 先把第 7–8 课的“受控工具 / 上下文工程 / 运行控制 / 评测”映射到本课的 **Skill / Context / Verification 三条轴**（权限、沙箱与轮数沉在底层做硬底线）；随后逐页展开 Skill 轴、Context 轴与 Verification 轴（聚焦独立评审与证据包闭环）。
-- **云端调度与选型（`p29`, `p30`, `p32`）**：用 Claude Routines 实证与三态自评流水线（`FULLY` / `PARTIAL` / `DIMINISHING`）说明固定职责云端化与交棒边界；用“任务清晰度 × 验证风险”四象限收束选型判断。
+- **从 Vibe 到 SDD（`p15`–`p16`）**：由 Vibe 复杂度瓶颈引入 Claude Code × Codex 四组双端节点（Plan Mode `1.0.33`/`0.94`、Hooks `1.0.38`/`0.114`、Subagent `1.0.41`/`0.85`、`/todos` 与计划工具 `1.0.94`/`0.42`）与社区三类 SDD 流派，说明持久化产物（Artifact）成为关键接口。
+- **三轴工程化（`p20`–`p23`）**：`p20` 先把第 7–8 课的“受控工具 / 上下文工程 / 运行控制 / 评测”映射到本课的 **Skill / Context / Verification 三条轴**（权限、沙箱与轮数沉在底层做硬底线）；随后逐页展开 Skill 轴、Context 轴（补齐 Codex `0.24` / `0.85` / `0.40` / `0.97` 对照）与 Verification 轴（聚焦独立评审与证据包闭环）。
+- **云端调度与选型（`p29`, `p32`）**：用 Claude Routines 实证（并点出 Codex 后台自动化同向演进与超界交回本地边界，删去与 `p29` 重复且引入生僻三态枚举的 `p30`）说明固定职责云端化；用“任务清晰度 × 验证风险”四象限收束选型判断。
 - **走到 Goal 与新失败模态（`p33`–`p35`）**：展示“表面回归 Vibe、底层工程化更重”的趋势、Codex 与 Claude Code 的 `/goal` 双端入口，并以 Anthropic 质量复盘（默认推理强度与 thinking-history Bug）自然引出下半年重审。
 
 <a id="part-3"></a>
@@ -68,8 +68,8 @@
 
 ## 四、教学原则与关键决策
 
-- **精简锁定 25 页（2027-01-01 确认）**：保留高密度主干，不展开过长案例堆砌；在 `p16`→`p21` 之间新增 `p20` 三轴总览页打通第 7–8 课视角，在 `p37` 后新增 `p37a` 补齐 2026 下半年 Skill / Context / Verification 三轴各自的新变化。
-- **口播与画面口径统一（2027-01-01 确认）**：补齐 `p15`（`1.0.x` 引入）、`p23`（证据包举例）、`p29`（去掉悬空的“再看一个”）过渡，清理 `p30` 画面中未在口播解释的“60 分钟”字样，`p47` 课后资料指向仓库公开 GitHub 链接以兼容静态站发布。
+- **精简锁定 24 页与双端视角（2027-01-01 确认）**：保留高密度主干；补齐 `p15`/`p22` 的 Claude Code × Codex 一手 GitHub release 版本对照，删去与 `p29` 重复的 `p30`（合并超界交回本地边界到 `p29`），并将 `p23` 精简为单步证据闭环总结。
+- **口播与画面口径统一（2027-01-01 确认）**：清理 `p01`（`Ultrathink`）、`p15`（`Transcript`）、`p37a`（未讲的 `Auto 审批`）、`p47`（“衡效”）、`p48`（`Non-goals`）等画口脱节与生硬缩写，`p47` 课后资料指向仓库公开 GitHub 链接以兼容静态站发布。
 - **一手案例与证据边界**：只采已核实的一手来源；单个团队经验用于说明判断方法和取舍条件，不推导为唯一标准配置。
 - **录播自洽**：不假设学员听过原分享，单课完整成立。
 
@@ -80,7 +80,7 @@
 | 段落 | 当前状态 | 入口与索引 | 下一步 |
 | --- | --- | --- | --- |
 | 9.1 开篇定调（5 页） | 页面、逐字稿与首页入口均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p01) · [逐字稿](../../courseware/ch09/speaker.html#p01-step-1) · [索引](ch09-01-narrative.md) | 录前试讲 |
-| 9.2 上半年与 Goal（12 页） | 页面、逐字稿与三轴映射页 `p20` 已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p15) · [逐字稿](../../courseware/ch09/speaker.html#p15-step-1) · [索引](ch09-02-narrative.md) | 录前试讲 |
+| 9.2 上半年与 Goal（11 页） | 页面、逐字稿与双端版本对照均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p15) · [逐字稿](../../courseware/ch09/speaker.html#p15-step-1) · [索引](ch09-02-narrative.md) | 录前试讲 |
 | 9.3 下半年做减法（5 页） | 页面、逐字稿与三轴下半年新变化页 `p37a` 已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿](../../courseware/ch09/speaker.html#p36-step-1) · [索引](ch09-03-narrative.md) | 录前试讲 |
 | 9.4 统一收尾（3 页） | 页面、逐字稿与公开关注清单链接已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p46) · [逐字稿](../../courseware/ch09/speaker.html#p46-step-1) · [索引](ch09-04-narrative.md) | 录前试讲 |
 
