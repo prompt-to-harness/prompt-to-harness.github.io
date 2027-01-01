@@ -1,5 +1,5 @@
 // 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
-// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 12 页 + 9.3 下半场 4 页 + 9.4 统一收尾 3 页，共 24 页）
+// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 12 页 + 9.3 下半场 5 页 + 9.4 统一收尾 3 页，共 25 页）
 // 风格与坐标系对齐第 8 课：CourseSketch 手绘矢量（1168×448）+ 固定语义色 + 一手截图点击放大。
 (() => {
   'use strict';
@@ -656,6 +656,39 @@
     label(764, 304, ['同一套评测体系下，精简后的 /review', '在留出样本上确实改善了交付质量。', '留还是删，不看感觉，看数据。'], 17.5, 'ink', 'start', 30),
   ]);
 
+  // p37a · 下半年，三条轴各自的新变化（呼应 9.2 三轴）
+  const p37aHtml = wrap('ch09-p37a', '下半年，三条轴各自的新变化', [
+    rect(18, 12, 1132, 66, {role: 'ink', radius: 12}),
+    t(584, 45, '上半年解决“把三轴建起来”，下半年三轴进入二阶演进：瘦身去噪 · 团队共享 · 给验证加护栏', 'ink', 19.5),
+
+    // ① Skill 轴
+    rect(18, 96, 360, 326, {role: 'tool', radius: 14}),
+    badge(132, 132, 180, '① Skill 轴', 'tool', 18, 34),
+    title(42, 180, '实测瘦身 + 窄触发', 21.5, 'tool'),
+    label(42, 218, '年中：把流程封装进 Skill / Routines', 15.5, 'ctx'),
+    label(42, 268, ['· 常规流程由新模型原生接管', '· 裁剪臃肿 Skill、收窄触发条件', '· 只留领域知识、确定性脚本与调度'], 16.5, 'ink', 'start', 28),
+    rect(42, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
+    t(198, 380, 'OpenAI 指引 · gstack 实测淘汰', 'tool', 15.5),
+
+    // ② Context 轴
+    rect(404, 96, 360, 326, {role: 'ctx', radius: 14}),
+    badge(530, 132, 204, '② Context 轴', 'ctx', 18, 34),
+    title(428, 180, '反指令膨胀 + 团队共享', 21.5, 'ctx'),
+    label(428, 218, '年中：单人长会话隔离与压缩', 15.5, 'ctx'),
+    label(428, 268, ['· 长指令与旧补丁会拖累新模型', '· AGENTS.md 趋同，目录渐进披露', '· 多人/多 Agent 共享决策防撞车'], 16.5, 'ink', 'start', 28),
+    rect(428, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
+    t(584, 380, 'Anthropic 12 月重审 · Cursor 多人', 'ctx', 15.5),
+
+    // ③ Verification 轴
+    rect(790, 96, 360, 326, {role: 'ok', radius: 14}),
+    badge(932, 132, 236, '③ Verification 轴', 'ok', 18, 34),
+    title(814, 180, '审查护栏 + 自动回归', 21.5, 'ok'),
+    label(814, 218, '年中：独立评审器 + 证据包', 15.5, 'ctx'),
+    label(814, 268, ['· 防审改死循环（一夜 50+ 轮复盘）', '· 真实故障沉淀为可复跑回归测试', '· Auto 审批 + Stop Hook / CI 门禁'], 16.5, 'ink', 'start', 28),
+    rect(814, 358, 312, 44, {role: 'ctx', clean: true, radius: 10}),
+    t(970, 380, 'Anthropic 审查复盘 · OpenAI 回归', 'ok', 15.5),
+  ]);
+
   // p38 · 分层：哪些东西会变薄，哪些东西不会变
   const p38Html = wrap('ch09-p38', '分层：哪些会变薄，哪些不会变', [
     // 左：会变薄的一层
@@ -806,7 +839,7 @@
   ]);
 
   // =========================================================================
-  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 12 页 + 9.3 4 页 + 9.4 3 页，共 24 页）
+  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 12 页 + 9.3 5 页 + 9.4 3 页，共 25 页）
   // =========================================================================
   window.lesson = {
     chapter: '第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法',
@@ -815,7 +848,7 @@
       {label: '9.1 开篇定调', seconds: 5},
       {label: '9.2 上半年：先建系统', seconds: 9},
       {label: '9.2 走到 Goal', seconds: 3},
-      {label: '9.3 下半年：重审与做减法', seconds: 4},
+      {label: '9.3 下半年：重审与做减法', seconds: 5},
       {label: '9.4 统一收尾', seconds: 3},
     ],
     scenes: [
@@ -1150,8 +1183,27 @@
         ],
       },
       {
-        id: 'p38',
+        id: 'p37a',
         code: '9.3-ppt-3',
+        storyId: 'Slide 37a',
+        screenType: 'PPT',
+        segment: '9.3 下半年：重审与做减法',
+        title: '下半年，三条轴各自的新变化',
+        lead: '承接 9.2 的三条演进轴，并排对照 2026 年中到年底 Skill、Context、Verification 的二阶变化。',
+        steps: ['并排对照 2026 下半年 Skill、Context、Verification 三条轴的二阶演进'],
+        html: p37aHtml,
+        script: [
+          'gstack 只是 Skill 轴上的一个缩影。拉回我们 9.2 讲的那三条轴，2026 年下半年每一条其实都走到了下一阶段。\n\n先看 Skill 轴：年中大家忙着把流程都封进 Skill，下半年新模型原生就会跑测试、查错，OpenAI 等官方指引反而开始提醒大家裁剪臃肿 Skill、把触发条件写窄，只保留项目独有的领域知识、确定性脚本和固定调度。\n\n再看 Context 轴：有两个新变化。一个是反指令膨胀——Anthropic 12 月专门发文重审最佳实践，指出堆满老模型补丁的 CLAUDE.md 和 AGENTS.md 会拖累新模型，根目录应该只留硬约束、按目录渐进披露；另一个是从单人会话走向团队共享，像 Cursor 多人项目开始让多位开发者和多个 Agent 共享决策上下文，提前防撞车。\n\n最后看 Verification 轴：年中大家刚加上自动评审器，下半年就发现审查者本身也会失控——Anthropic 复盘过一次自动审改一夜跑出 50 多轮死循环的事故，所以必须给审查加轮次上限和增量范围；同时光靠一次性的静态证据包还不够，像 OpenAI Afterlight 案例里那样把真实故障沉淀成可复跑的自动化回归，再配合 Stop Hook、测试和 CI 这些确定性门禁，才能真正守住底线。',
+        ],
+        refs: [
+          {kind: 'read', group: '一手复盘', text: 'Anthropic · Rethinking Claude Code Best Practices (2026-12)', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
+          {kind: 'read', group: '一手案例', text: 'Cursor · Projects Multiplayer Unified Context', url: 'https://cursor.com/blog/projects-multiplayer'},
+          {kind: 'read', group: '一手案例', text: 'OpenAI · Building Afterlight with Astra', url: 'https://developers.openai.com/blog/building-afterlight-with-astra'},
+        ],
+      },
+      {
+        id: 'p38',
+        code: '9.3-ppt-4',
         storyId: 'Slide 38',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
@@ -1160,13 +1212,13 @@
         steps: ['区分随模型变薄的文字指导与长期不变的工程边界和验证闭环'],
         html: p38Html,
         script: [
-          '想清楚这一点，就能把工程体系里“会变的”和“不变的”分开了。\n\n会越来越薄、越来越短命的，是教模型“一步步怎么做”的文字提示和针对旧模型短板的临时补丁。模型越强，这部分越会被底座和产品自己消化掉。\n\n真正长期不变的，是另一层：把意图和业务边界讲清楚，把权限、Hook、CI 这些硬底线锁进工程机制，再守住独立可信的端到端验证闭环。教它怎么写可以随时做减法，但守住边界和验收，任何时候都不能省。',
+          '把下半年三条轴的变化放在一起看，就能把工程体系里“会变的”和“不变的”分开了。\n\n会越来越薄、越来越短命的，是教模型“一步步怎么做”的文字提示和针对旧模型短板的临时补丁。模型越强，这部分越会被底座和产品自己消化掉。\n\n真正长期不变的，是另一层：把意图和业务边界讲清楚，把权限、Hook、CI 这些硬底线锁进工程机制，再守住独立可信的端到端验证闭环。教它怎么写可以随时做减法，但守住边界和验收，任何时候都不能省。',
         ],
         refs: [],
       },
       {
         id: 'p39',
-        code: '9.3-ppt-4',
+        code: '9.3-ppt-5',
         storyId: 'Slide 39',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
