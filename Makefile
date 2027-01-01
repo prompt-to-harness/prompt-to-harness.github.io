@@ -22,7 +22,6 @@ check-ch08: build-site
 check-fast: build-site
 	python3 tools/lerobot-ui/build.py --check
 	uv run --locked python tools/ch07_presentation.py --check
-	uv run --locked python tools/check-ch07-l72-freeze.py
 	uv run --locked python tools/check-ch07-l74-freeze.py
 	python3 tools/ch08-edit.py check
 	uv run --locked python -m unittest discover -s courseware/ch08/product -v

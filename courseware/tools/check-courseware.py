@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urljoin
 
-from courseware_files import font_source_files, source_files
+from courseware_files import font_source_files, load_lesson, source_files
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--chapter", type=Path, help="Limit the check to one chapter directory; default checks all courseware")
@@ -76,7 +76,7 @@ for path in sorted(p for directory in content_roots for p in source_files(direct
         source = Path(unquote(urlsplit(urljoin(base_urls[path], script)).path))
         if source.name != 'lesson.js' or not source.is_file():
             continue
-        data = json.loads(source.read_text().removeprefix('window.lesson = ').strip().removesuffix(';'))
+        data = load_lesson(source)
         if path.name == 'index.html':
             scene_count += len(data['scenes'])
         for scene in data['scenes']:
@@ -88,6 +88,15 @@ for path in sorted(p for directory in content_roots for p in source_files(direct
             page.feed(scene.get('repro', {}).get('html', ''))
             for step in scene.get('repro', {}).get('steps', []):
                 page.links.extend(link['url'] for link in step.get('links', []))
+        # 第 9 课逐字稿页由 adapter.js 按场景 id 和步序动态生成锚点。
+        if path == courseware / 'ch09/speaker.html':
+            for scene in data['scenes']:
+                page.ids.add('page-' + scene['id'])
+                step_count = max(1, len(scene.get('steps', [])))
+                for i in range(1, step_count + 1):
+                    page.ids.add(f'{scene["id"]}-step-{i}')
+            for sec in ('9.1', '9.2', '9.3', '9.4'):
+                page.ids.add(f'section-{sec}')
     # 对照阅读页的定位与材料链接由 screen-plan 动态插入。
     screen_plan = path.parent / 'screen-plan.json'
     script_paths = {urlsplit(script).path for script in page.scripts}
@@ -210,7 +219,7 @@ ch07_sources = {(ch07 / section['lesson_url']).parent: ch07 / section['narration
 for path in sorted(source_files(courseware, 'lesson.js')):
     if 'archive' in path.parts:
         continue
-    data = json.loads(path.read_text().removeprefix('window.lesson = ').strip().removesuffix(';'))
+    data = load_lesson(path)
     for scene in data['scenes']:
         if 'kicker' in scene:
             errors.append(f'{path.relative_to(resources)} {scene["id"]} 手写了 kicker：小标题由段名自动生成，改 segment')
@@ -228,6 +237,17 @@ for builder in sorted(courseware.glob('ch*/lessons/*/tools/build-lesson.py')):
         if p.read_bytes() != old:
             p.write_bytes(old)
             errors.append(f'{p.relative_to(resources)} 与 {builder.name} 的输出不一致：改源文件，不要只改生成物')
+
+ch09_builder = courseware / 'ch09/tools/build-lesson.py'
+if ch09_builder.is_file():
+    ch09_out = courseware / 'ch09/script-data.js'
+    old_ch09 = ch09_out.read_bytes() if ch09_out.exists() else None
+    result = subprocess.run([sys.executable, str(ch09_builder)], capture_output=True, text=True)
+    if result.returncode:
+        errors.append(f'{ch09_builder.relative_to(resources)} 运行失败：{result.stderr.strip()[-120:]}')
+    elif old_ch09 is not None and ch09_out.read_bytes() != old_ch09:
+        ch09_out.write_bytes(old_ch09)
+        errors.append(f'{ch09_out.relative_to(resources)} 与 {ch09_builder.name} 的输出不一致：改 script.json 后重跑生成')
 
 for lesson_js in sorted(source_files(courseware, 'lesson.js')):
     if lesson_js == ch07 / 'lesson.js' or 'archive' in lesson_js.parts:
@@ -247,8 +267,16 @@ for path in sorted(source_files(courseware, 'script.json')):
     lesson_path = path.parent / 'lesson.js'
     scenes = {}
     if lesson_path.exists():
-        lesson_data = json.loads(lesson_path.read_text().removeprefix('window.lesson = ').strip().removesuffix(';'))
+        lesson_data = load_lesson(lesson_path)
         scenes = {scene['id']: scene for scene in lesson_data['scenes']}
+    if path.parent == courseware / 'ch09':
+        ch09_scripts = json.loads(path.read_text())
+        if set(ch09_scripts) != set(scenes):
+            errors.append(f'{path.relative_to(resources)} 与 lesson.js 页面 id 不一致')
+        for scene_id, steps in ch09_scripts.items():
+            if not steps or any(not isinstance(s, str) or not s.strip() for s in steps):
+                errors.append(f'{path.relative_to(resources)} {scene_id} 存在空口播段落')
+        continue
     for scene_id, steps in json.loads(path.read_text()).items():
         scene = scenes.get(scene_id, {})
         external = scene.get('narration_source')

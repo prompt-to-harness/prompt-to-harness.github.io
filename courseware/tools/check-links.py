@@ -21,11 +21,13 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from courseware_files import load_lesson
+
 courseware = Path(__file__).resolve().parents[1]
 URL = re.compile(r'https?://[^\s"\'<>）)，。；、]+')
 HREF = re.compile(r'href="(https?://[^"]+)"')
-# 指向会变的分支，课程录好后内容会悄悄变化
-UNPINNED = re.compile(r'github\.com/[^/]+/[^/]+/(blob|tree)/(main|master|HEAD)/')
+# 指向会变的分支，课程录好后内容会悄悄变化（本课程仓库自身文档除外）
+UNPINNED = re.compile(r'github\.com/(?!prompt-to-harness/prompt-to-harness\.github\.io/)[^/]+/[^/]+/(blob|tree)/(main|master|HEAD)/')
 
 
 def skip(url):
@@ -48,8 +50,7 @@ def lessons():
     for path in sorted(courseware.rglob('lesson.js')):
         if 'archive' in path.parts:
             continue
-        text = re.sub(r'^\s*window\.lesson\s*=\s*', '', path.read_text()).rstrip().rstrip(';')
-        yield path.relative_to(courseware.parent), json.loads(text)
+        yield path.relative_to(courseware.parent), load_lesson(path)
 
 
 def collect():
