@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 是我们的加速器 · 9.4 备课样页</title>
+  <link rel="stylesheet" href="../../../../shared/tokens.css">
+  <link rel="stylesheet" href="../../../../shared/parts/parts.css">
+  <link rel="stylesheet" href="../../../../shared/parts/sketch.css">
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#243042; background:#e7e5dc; font:17px/1.72 var(--p-body) }
+    main { max-width:1220px; padding:0 20px 56px; margin:auto }
+    nav, .tabs { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+    nav { margin:20px 0; justify-content:space-between; font-size:15px }
+    button, a { font:inherit; color:#0b6b5f; text-underline-offset:.25em }
+    button { cursor:pointer; border:1px solid #a19f94; background:#fffdf7; color:#243042; border-radius:6px; padding:6px 16px }
+    [aria-pressed=true] { background:#243042; color:white; border-color:#243042 }
+    article { background:var(--p-paper); padding:2.6% 4% 2%; border-radius:9px; box-shadow:0 1px 4px #0002 }
+    h1,h2,h3 { font:400 28px/1.4 var(--p-title); margin:0 }
+    h1 { text-wrap:balance; font-size:clamp(24px,3.2vw,40px); padding:10px 0 24px }
+    small { color:#5b6573 }
+    h2 { margin:0 0 14px }
+    #slide { overflow-x:auto }
+    #compact { display:none }
+    #refs { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:10px; font-size:15px }
+    body.first #refs, body.first [data-reveal] { visibility:hidden }
+    .reading { display:grid; grid-template-columns:1.25fr 1fr; gap:56px; margin:36px 4% 0 }
+    p { margin:0 0 .9em }
+    h3 { font-size:20px; color:var(--ct); margin:12px 0 5px }
+    .links a { display:inline-block; margin-right:14px; font-size:16px }
+    .more { border-top:1px solid #bbb7ab; padding-top:14px; margin-top:18px }
+    @media(max-width:970px) {
+      .reading { grid-template-columns:1fr; gap:18px }
+      main { padding-inline:10px }
+      .tabs { gap:8px }
+      button { padding:5px 10px }
+      #slide, body.first #refs, body.first #compact footer { display:none }
+      #compact { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:10px }
+      #compact section { background:var(--cl); border:1.5px solid var(--c); border-radius:9px; padding:12px 15px; font-size:15px }
+      #compact h3 { margin-top:0 }
+      #compact p { margin-bottom:.4em }
+      #compact a { color:var(--ct); margin-right:12px; display:inline-block }
+      #compact footer { grid-column:1/-1; padding:10px 4px; font-weight:700 }
+    }
+  </style>
+</head>
+<body class="p-root first">
+  <main>
+    <nav aria-label="预览步骤">
+      <strong>第 9 章　/　9.4　/　p47a　·　备课样页</strong>
+      <div class="tabs"><small>← → 切换步骤</small><button aria-pressed="true">1　看趋势</button><button aria-pressed="false">2　选一步</button></div>
+    </nav>
+    <article><small>9.4 统一收尾</small><h1></h1><div id="slide"></div><div id="compact"></div><div id="refs"></div></article>
+    <section class="reading">
+      <div aria-live="polite"><h2 id="heading"></h2><div id="script"></div></div>
+      <aside class="links">
+        <h2>按手头的问题查原文</h2><div id="groups"></div>
+        <div class="more">
+          <a href="tw93-modes.png" target="_blank" rel="noopener">Tw93 工作方式对照图 ↗</a>
+          <a href="aicodeops-map.png" target="_blank" rel="noopener">AI CodeOps 工具图谱 ↗</a>
+          <a href="orca-demo.png" target="_blank" rel="noopener">Orca 官方示例 ↗</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="../../../../shared/parts/sketch.js"></script>
+  <script src="p47a.js"></script>
+  <script>
+    const slide = window.practicePreview;
+    const get = id => document.getElementById(id);
+    document.querySelector('h1').textContent = slide.title;
+    get('slide').innerHTML = slide.html;
+    function addLink(parent, name, url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = name + ' ↗';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      parent.append(link);
+    }
+    slide.refs.forEach(ref => addLink(get('refs'),ref.text,ref.url));
+    for (const row of window.practiceRows) {
+      const card = document.createElement('section');
+      card.dataset.role = row.role;
+      const title = document.createElement('h3');
+      title.textContent = row.title;
+      const check = document.createElement('p');
+      check.textContent = row.check;
+      card.append(title,check);
+      for (const [name,url] of row.links) addLink(card, name, url);
+      get('compact').append(card);
+      const heading = document.createElement('h3');
+      heading.dataset.role = row.role;
+      heading.textContent = row.name;
+      get('groups').append(heading);
+      for (const [name,url] of row.links) addLink(get('groups'), name, url);
+    }
+    const close = document.createElement('footer');
+    close.textContent = get('slide').querySelector('[data-reveal] text').textContent;
+    get('compact').append(close);
+    const buttons = document.querySelectorAll('button');
+    function selectStep(index) {
+      document.body.classList.toggle('first', index === 0);
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+      get('heading').textContent = '逐字稿 · 第 ' + (index+1) + ' 步';
+      get('script').replaceChildren();
+      for (const line of slide.script[index].split('\n\n')) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        get('script').append(p);
+      }
+    }
+    buttons.forEach((button, i) => button.onclick = () => selectStep(i));
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === 'ArrowRight') selectStep(1);
+      if (e.key === 'ArrowLeft') selectStep(0);
+    });
+    selectStep(0);
+  </script>
+</body>
+</html>
