@@ -43,7 +43,7 @@
 ### 9.2 上半年：先建系统，走到 Goal（12 页：`p15`, `p16`, `p20`–`p23`, `p29`, `p30`, `p32`–`p35`）
 
 - **从 Vibe 到 SDD（`p15`–`p16`）**：由 Vibe 复杂度瓶颈引入 Claude Code `1.0.x` 四节点（Plan Mode / Hooks / Subagent / `/todos`）与社区三类 SDD 流派，说明持久化产物成为关键接口。
-- **三轴工程化（`p20`–`p23`）**：`p20` 先把第 7–8 课的“受控工具 / 上下文工程 / 运行控制 / 评测”映射到本课的 **Skill / Context / Verification 三条轴**（权限、沙箱与轮数沉在底层做硬底线）；随后逐页展开 Skill 轴、Context 轴与 Verification 轴（含 Anthropic Outcomes 实证与证据包概念）。
+- **三轴工程化（`p20`–`p23`）**：`p20` 先把第 7–8 课的“受控工具 / 上下文工程 / 运行控制 / 评测”映射到本课的 **Skill / Context / Verification 三条轴**（权限、沙箱与轮数沉在底层做硬底线）；随后逐页展开 Skill 轴、Context 轴与 Verification 轴（聚焦独立评审与证据包闭环）。
 - **云端调度与选型（`p29`, `p30`, `p32`）**：用 Claude Routines 实证与三态自评流水线（`FULLY` / `PARTIAL` / `DIMINISHING`）说明固定职责云端化与交棒边界；用“任务清晰度 × 验证风险”四象限收束选型判断。
 - **走到 Goal 与新失败模态（`p33`–`p35`）**：展示“表面回归 Vibe、底层工程化更重”的趋势、Codex 与 Claude Code 的 `/goal` 双端入口，并以 Anthropic 质量复盘（默认推理强度与 thinking-history Bug）自然引出下半年重审。
 
