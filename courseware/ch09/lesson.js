@@ -424,23 +424,23 @@
     shot(18, 116, 360, 252,
       'external/u2g/routines-calendar.png',
       'schedule · daily_duty 定时触发记录',
-      '',
+      'https://code.claude.com/docs/en/routines',
       {fit: 'contain', pos: 'center'}),
 
     shot(404, 116, 360, 252,
       'external/u2g/routines-issue-label-list.png',
       'label · issue_label 自动分类结果',
-      '',
+      'https://code.claude.com/docs/en/routines',
       {fit: 'contain', pos: 'center'}),
 
     shot(790, 116, 360, 252,
       'external/u2g/routines-pr-example.png',
       'auto_pr · 云端自动产出可审查 PR',
-      '',
+      'https://code.claude.com/docs/en/routines',
       {fit: 'contain', pos: 'center'}),
 
     rect(18, 382, 1132, 48, {role: 'ink', radius: 10}),
-    t(584, 406, '职责固定 · 触发清晰 · 风险可控的仓库维护，不必占用本地长会话', 'ink', 19.5),
+    t(584, 406, '现已更名 Cloud Scheduled Tasks · 同类范式已普及（Codex / Cursor / GitHub）', 'ink', 18.5),
   ]);
 
   // p30 · Claude Routines 流水线（用 CourseSketch 手绘重绘，对齐全课风格）
@@ -505,7 +505,7 @@
       rect(638, 206, 480, 162, {role: 'tool', radius: 14}),
       badge(766, 240, 212, '清晰 × 低风险', 'tool', 17, 32),
       title(888, 240, '云端固定调度', 22, 'ink'),
-      code(662, 286, 'Claude Routines', 18, 'tool'),
+      code(662, 286, 'Scheduled Tasks / Automations', 18, 'tool'),
       label(662, 326, ['目标清楚、风险可控且重复发生：', '每小时巡检、每天兜底，交给云端流水线'], 16.5, 'ink', 'start', 24),
     ]),
 
@@ -559,7 +559,7 @@
     shot(34, 102, 518, 218,
       'external/u2g/goal_codex.png',
       'Codex 0.128.0 · /goal &lt;objective&gt;',
-      '',
+      'https://developers.openai.com/codex/changelog/',
       {fit: 'contain', pos: 'center'}),
 
     // 右：Claude Code
@@ -570,7 +570,7 @@
     shot(616, 102, 518, 218,
       'external/u2g/goal_claude.png',
       'Claude Code 2.1.139 · /goal task completion criteria',
-      '',
+      'https://code.claude.com/docs/en/changelog',
       {fit: 'contain', pos: 'center'}),
 
     reveal(1, [
@@ -1005,6 +1005,10 @@
           '先拆第一条，Skill 轴。\n\n这条线不是“把 prompt 越写越长”，而是把稳定动作封装成 agent 可以自己发现、加载、调用甚至调度的能力。\n\n看这四步：最早接 MCP 工具时，很容易把说明全塞进系统提示，上下文又脏又乱；2025 年底 Skills 出来后，说明和脚本可以按需加载，不污染无关对话；到了 2026 年初，Codex 也跟进了同一套 Skills 模式，跨产品生态开始对齐；再往后，Routines 进一步把角色、流程和触发条件打包起来，不再问一次干一次，而是能周期性长期运行。',
           'Boris Cherny 说 Routines 是“更高阶的 prompt”，这个定位很准——它封装的不只是一句话，而是 prompt、上下文、触发条件和职责边界一整套。\n\n所以 Skill 轴的演进很清楚：从“每次都要手把手告诉 agent 怎么做”，变成“系统备好能力，agent 需要时自己调用和调度”。',
         ],
+        refs: [
+          {kind: 'live', group: '官方参考', text: 'Claude Code · Routines (Cloud Scheduled Tasks)', url: 'https://code.claude.com/docs/en/routines'},
+          {kind: 'live', group: '官方活动', text: 'Code with Claude (Boris Cherny)', url: 'https://claude.com/code-with-claude/san-francisco'},
+        ],
       },
       {
         id: 'p22',
@@ -1018,6 +1022,9 @@
         html: p22Html,
         script: [
           '再看第二条，Context 轴。\n\n上下文不是越多越好，它是有限资源，而且长上下文不是免费的。窗口塞得越满，噪音越多，模型越容易被低信号内容带偏。\n\n看顶部 Anthropic 的原则，目标不是塞满窗口，而是提高高信号 token 的命中率。\n\n下面四步就是沿着这个目标走的：从 @import 手动拆文件，到 Subagent 给子任务开独立上下文防污染，再到进度文件留状态、Auto Compact 控长度，最后到空闲时主动复盘、把高信号提纯成长期记忆。\n\n一句话总结：从“把全部历史倒给模型”，变成“只给当前任务最需要的高信号信息”。',
+        ],
+        refs: [
+          {kind: 'live', group: '一手原文', text: 'Anthropic · Effective context engineering for AI agents', url: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-vs-prompt-engineering'},
         ],
       },
       {
@@ -1043,11 +1050,14 @@
         screenType: 'PPT',
         segment: '9.2 上半年：先建系统',
         title: 'Claude Routines 云端实证',
-        lead: '把定时巡检、Issue 分类、PR 推进等固定维护职责封装到独立云端运行并回传证据。',
-        steps: ['展示四步工作流与定时调度、Issue 分类、PR 产出三份实证截图'],
+        lead: '以 Claude Routines（现 Cloud Scheduled Tasks）为例，展示固定维护职责的云端定时/事件调度与行业趋同。',
+        steps: ['展示四步工作流与定时调度、Issue 分类、PR 产出三份实证截图，并说明现称与多厂商跟进'],
         html: p29Html,
         script: [
-          '三条轴拆完，我们看一个把三轴串起来的落地实践：Claude Routines。\n\n这里移走的是固定职责的调度和上下文切换瓶颈。\n\n它背后的趋势值得认真看：当 harness 被整理成稳定配置以后，它不一定还要留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件一起保存成 routine，让它在独立的云端环境里按时间、API 或 GitHub 事件启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装成 Claude Routines：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n这页下面的三张截图直接看证据：定时任务真的在触发，issue 真的被标记，PR 真的在产出。\n\n这类任务不一定需要本地最重的 harness。它们的共同点是职责固定、触发条件清晰、验证风险可控，很适合放到云端 routine 里运行。',
+          '三条轴拆完，我们看一个把三轴串起来的落地案例：Claude Routines。顺带提一句，Anthropic 后来在官方文档里把它改名叫 Cloud Scheduled Tasks，核心机制没变。而且这也不只是 Claude 一家在做，Codex、Cursor、GitHub Copilot 现在都推出了各自的 Automations，已经成了云端后台调度的通行做法。\n\n它移走的是固定职责的调度和上下文切换瓶颈。当一个 harness 被整理成稳定配置以后，就不必一直留在本地长会话里。我们可以把 prompt、仓库、连接器、环境和触发条件打包存好，让它在独立的云端环境里按时间、API 或 GitHub 事件自动启动。\n\n实际落地时，可以把几个固定的日常仓库维护职责封装进去：auto_pr 负责周期性推进 PR，issue_label 负责 issue 分类，pr_again 负责对 PR 做二次推进，daily_duty 负责每天兜底。\n\n看下面这三张截图的实测记录：定时任务在按点触发，issue 被自动打标签，PR 也在云端直接产出。\n\n这类任务的共同点是职责固定、触发条件清晰、验证风险可控，没必要占用本地最重的 harness，交给云端定时或事件调度来跑正合适。',
+        ],
+        refs: [
+          {kind: 'live', group: '官方文档', text: 'Claude Code · Routines (Cloud Scheduled Tasks)', url: 'https://code.claude.com/docs/en/routines'},
         ],
       },
       {
@@ -1064,8 +1074,8 @@
         ],
         html: p30Html,
         script: [
-          'Claude Routines 不是只落在 Skill 轴，它是一条从触发到交接的流水线。\n\n触发入口上，它可以来自定时任务、API，也可以来自 GitHub 事件。固定职责不再靠人想起来，而是由 routine 自己启动。\n\n封装内容上，它把 prompt、仓库、连接器和运行环境放在一起。我们不需要每次都重新解释“帮我做一次 issue 分类”，这个职责已经被打包。\n\n上下文上，每个 Claude Routine 都以干净上下文开始，不会和本地长会话混在一起，GitHub 的 issue、评论、标签、分支直接充当交接载体。\n\nVerification 轴上，关键是三态自评：FULLY、PARTIAL 和 DIMINISHING。',
-          '这里 PARTIAL 不是失败，而是云端流水线诚实声明自己的边界。它告诉我们：我做到这里，剩下需要人接。\n\n最后边界也很重要。Claude Routines 不是万能的，一旦任务超过资源、时长或验证风险边界，就要立刻交回本地更重的 harness。',
+          '以 Claude Routines 为例，这类云端自动化不是只落在 Skill 轴，它是一条从触发到交接的完整流水线。\n\n触发入口上，它可以来自定时任务、API，也可以来自 GitHub 事件。固定职责不再靠人想起来，而是由云端调度自己启动。\n\n封装内容上，它把 prompt、仓库、连接器和运行环境放在一起。我们不需要每次都重新解释“帮我做一次 issue 分类”，这个职责已经被打包。\n\n上下文上，每次运行都以干净上下文开始，不会和本地长会话混在一起，GitHub 的 issue、评论、标签、分支直接充当交接载体。\n\nVerification 轴上，关键是三态自评：FULLY、PARTIAL 和 DIMINISHING。',
+          '这里 PARTIAL 不是失败，而是云端流水线诚实声明自己的边界。它告诉我们：我做到这里，剩下需要人接。\n\n最后边界也很重要。这类云端自动化不是万能的，不管用 Claude 的 Cloud Scheduled Tasks 还是 Codex、Cursor 的 Automations，一旦任务超过资源、时长或验证风险边界，都要立刻交回本地更重的 harness。',
         ],
       },
       {
@@ -1078,13 +1088,13 @@
         lead: '按任务清晰度与验证风险两个维度，把不同工程任务匹配到合适的 Harness。',
         steps: [
           '展开坐标轴：横轴任务清晰度（模糊→清晰），纵轴验证风险（低→高）',
-          '揭示低验证风险下排：先问清楚 vs Claude Routines',
+          '揭示低验证风险下排：先问清楚 vs 云端固定调度（Scheduled Tasks / Automations）',
           '揭示高验证风险上排：先规格化分 Phase vs 长程执行 + 证据包',
         ],
         html: p32Html,
         script: [
           '这页是实践部分的收束。\n\n哪类活配哪种 harness，这本身就是工程判断。我们按横轴“任务清晰度”和纵轴“验证风险”两个维度来对照。',
-          '先看下排低验证风险。如果任务模糊但风险不高，先问清楚。用 grill-me、office-hours 这类工具，先把意图压成可执行判断。\n\n如果任务清楚、风险可控，而且重复发生，适合 Claude Routines。每小时跑一次、每天兜底，这类固定职责就该被云端流水线吃掉。',
+          '先看下排低验证风险。如果任务模糊但风险不高，先问清楚。用 grill-me、office-hours 这类工具，先把意图压成可执行判断。\n\n如果任务清楚、风险可控，而且重复发生，适合交给云端固定调度，比如 Claude 的 Scheduled Tasks，或者 Codex、Cursor 的 Automations。每小时跑一次、每天兜底，这类固定职责就该由云端流水线接走。',
           '再看上排高验证风险。如果任务模糊、验证风险高，先规格化，再分阶段执行，不要急着让 agent 写代码。\n\n如果任务清晰、验证风险高，适合长程执行加证据包，比如用 /goal 配合自动化证据包。\n\n这就是我想让大家带走的实践判断：不是“哪个工具最好”，而是“这个任务应该交给哪种 harness”。看清了怎么按任务选 harness，最后我们来看上半场的终点——产品层把这些能力收成了什么样子。',
         ],
       },
@@ -1118,6 +1128,10 @@
         script: [
           '/goal 就是很典型的例子：Codex 和 Claude Code 都支持了 /goal。\n\n它不是替代 AGENTS.md、skills、权限和 subagents，而是把这些东西收进“我说目标”的入口。\n\n看左边，Codex 0.128.0 推出了 /goal <objective>。这里的重心是目标循环：把目标交给 Codex，让它拆动作、循环推进、持续收尾。\n\n看右边，Claude Code 2.1.139 的更新日志明确写着用 /goal 指定任务完成标准。这个重心稍微不一样，它更像把退出条件变成命令，直接告诉 agent 什么叫完成。',
           '所以同样叫 /goal，Codex 偏目标循环，Claude Code 偏完成条件命令。这不是谁抄谁的问题，而是一个很强的生态信号：大家都发现，光给下一步指令已经不够了，产品入口开始围绕“目标”和“完成条件”重新设计。\n\n表面上它很 vibe：我说一句目标；底层其实更工程化：它在组织 skill、context 和 verification。',
+        ],
+        refs: [
+          {kind: 'live', group: '官方更新', text: 'Codex Changelog', url: 'https://developers.openai.com/codex/changelog/'},
+          {kind: 'live', group: '官方更新', text: 'Claude Code Changelog', url: 'https://code.claude.com/docs/en/changelog'},
         ],
       },
       {
@@ -1187,9 +1201,10 @@
           'gstack 只是 Skill 轴上的一个缩影。拉回我们 9.2 讲的那三条轴，2026 年下半年每一条其实都走到了下一阶段。\n\n先看 Skill 轴：年中大家忙着把流程都封进 Skill，下半年新模型原生就会跑测试、查错，OpenAI 等官方指引反而开始提醒大家裁剪臃肿 Skill、把触发条件写窄，只保留项目独有的领域知识、确定性脚本和固定调度。\n\n再看 Context 轴：有两个新变化。一个是反指令膨胀——Anthropic 12 月专门发文重审最佳实践，指出堆满老模型补丁的 CLAUDE.md 和 AGENTS.md 会拖累新模型，根目录应该只留硬约束、按目录渐进披露；另一个是从单人会话走向团队共享，像 Cursor 多人项目开始让多位开发者和多个 Agent 共享决策上下文，提前防撞车。\n\n最后看 Verification 轴：年中大家刚加上自动评审器，下半年就发现审查者本身也会失控——Anthropic 复盘过一次自动审改一夜跑出 50 多轮死循环的事故，所以必须给审查加轮次上限和增量范围；同时光靠一次性的静态证据包还不够，像 OpenAI Afterlight 案例里那样把真实故障沉淀成可复跑的自动化回归，再配合 Stop Hook、测试和 CI 这些确定性门禁，才能真正守住底线。',
         ],
         refs: [
-          {kind: 'read', group: '一手复盘', text: 'Anthropic · Rethinking Claude Code Best Practices (2026-12)', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
-          {kind: 'read', group: '一手案例', text: 'Cursor · Projects Multiplayer Unified Context', url: 'https://cursor.com/blog/projects-multiplayer'},
-          {kind: 'read', group: '一手案例', text: 'OpenAI · Building Afterlight with Astra', url: 'https://developers.openai.com/blog/building-afterlight-with-astra'},
+          {kind: 'live', group: '官方指引', text: 'OpenAI · Build skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
+          {kind: 'live', group: '一手复盘', text: 'Anthropic · Rethinking Claude Code Best Practices (2026-12)', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
+          {kind: 'live', group: '一手案例', text: 'Cursor · Projects Multiplayer Unified Context', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
+          {kind: 'live', group: '一手案例', text: 'OpenAI · Building Afterlight with Astra', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
         ],
       },
       {
@@ -1259,7 +1274,7 @@
           '给这份清单不是让大家每天刷“新工具焦虑”，而是带着自己项目里的具体问题去看。\n\n比如需求模糊怎么起步、多任务并行怎么控节奏、模型升级后哪些旧规则该删——遇到好做法，先拿自己手头的小任务测一测，有效再收进自己的 Harness。完整清单和选读链接附在课后资料里。',
         ],
         refs: [
-          {kind: 'read', group: '课后资料', text: '第 9 课 · AI 编程 X（推特）关注清单（15 个一手信息源）', url: 'https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/docs/research/ch09-x-follow-list.md'},
+          {kind: 'live', group: '课后资料', text: '第 9 课 · AI 编程 X（推特）关注清单（15 个一手信息源）', url: 'https://github.com/prompt-to-harness/prompt-to-harness.github.io/blob/main/docs/research/ch09-x-follow-list.md'},
         ],
       },
       {
