@@ -18,7 +18,7 @@
 | `p21` | `9.2-ppt-4` | Skill 轴：能力封装与调度 | 复用 U2G-P21：MCP → Claude Skills → Codex Skills → Routines 与 Boris 定位 | [speaker.html#p21-step-1](../../courseware/ch09/speaker.html#p21-step-1) |
 | `p22` | `9.2-ppt-5` | Context 轴：高信号 Token | 复用 U2G-P22：Anthropic 原则与 `@import` / Subagent / Compact / 离线蒸馏四步 | [speaker.html#p22-step-1](../../courseware/ch09/speaker.html#p22-step-1) |
 | `p23` | `9.2-ppt-6` | Verification 轴：证据闭环 | 复用 U2G-P23（精简为单步、补证据包举例）：人肉看 → 循环内查 → 独立评审 → 证据闭环 | [speaker.html#p23-step-1](../../courseware/ch09/speaker.html#p23-step-1) |
-| `p29` | `9.2-ppt-7` | Claude Routines 云端实证 | 复用 U2G-P29：`auto_pr` / `issue_label` / `pr_again` / `daily_duty` 与三份云端实证截图 | [speaker.html#p29-step-1](../../courseware/ch09/speaker.html#p29-step-1) |
+| `p29` | `9.2-ppt-7` | Claude Routines 云端实证 | 复用 U2G-P29：`auto_pr` / `issue_label` / `pr_again` / `daily_duty` 与三份云端实证截图，注明现已更名 Cloud Scheduled Tasks 且多厂商同向跟进（Codex / Cursor / GitHub Automations） | [speaker.html#p29-step-1](../../courseware/ch09/speaker.html#p29-step-1) |
 | `p30` | `9.2-ppt-8` | Claude Routines 流水线 | 复用 U2G-P30：触发 → 封装 → 干净上下文 → 三态自评（`FULLY` / `PARTIAL` / `DIMINISHING`）→ 超界交回本地 | [speaker.html#p30-step-1](../../courseware/ch09/speaker.html#p30-step-1) |
 | `p32` | `9.2-ppt-9` | 任务与 Harness 选型四象限 | 复用 U2G-P32：任务清晰度 × 验证风险四象限落地判断 | [speaker.html#p32-step-1](../../courseware/ch09/speaker.html#p32-step-1) |
 | `p33` | `9.2-ppt-10` | 走到 Goal：表面回归 Vibe | 复用 U2G-P33：表面回到一句目标的 Vibe，底层工程化反而更重 | [speaker.html#p33-step-1](../../courseware/ch09/speaker.html#p33-step-1) |
