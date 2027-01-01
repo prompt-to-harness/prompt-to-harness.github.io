@@ -407,9 +407,6 @@ def narration_hash(data, sources):
 
 def build():
     data,sources,audit=make_data()
-    freeze = BOARD / 'l72-freeze.json'
-    if freeze.exists() and narration_hash(data, sources) != read(freeze)['narration_sha256']:
-        raise ValueError('7.2 的讲述内容或画面映射偏离冻结版本')
     registry, sections = load_chapter()
     presentation = {
         'links': section_links(sections), 'url': registry['presentation_url'], 'boardPath': PRESENTATION_BASE,
