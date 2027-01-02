@@ -236,7 +236,7 @@
     // 行 2
     rect(18, 166, 1132, 82, {role: 'agent', clean: true, radius: 10}),
     title(42, 207, 'GSD / gstack', 21, 'agent'),
-    code(366, 207, 'phase / plan / state / verification', 18, 'ink'),
+    code(366, 207, 'phase / plan / state / verification', 16, 'ink'),
     label(746, 207, 'SDD 可被打包成可复用的工作流', 18.5, 'ink'),
 
     // 行 3
