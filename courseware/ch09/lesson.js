@@ -1,10 +1,10 @@
 // 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
-// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 11 页 + 9.3 下半场 5 页 + 9.4 统一收尾 4 页，共 25 页）
+// 统一单入口课件（9.1 开篇定调 5 页 + 9.2 上半年与 Goal 11 页 + 9.3 下半场 6 页 + 9.4 统一收尾 4 页，共 26 页）
 // 风格与坐标系对齐第 8 课：CourseSketch 手绘矢量（1168×448）+ 固定语义色 + 一手截图点击放大。
 (() => {
   'use strict';
 
-  const {svg, text, rect, arrow, pill, paper, reveal} = window.CourseSketch;
+  const {svg, text, rect, arrow, pill, paper, folder, reveal} = window.CourseSketch;
 
   const label = (x, y, value, size = 19, role = 'ink', anchor = 'start', leading = 28) =>
     text(x, y, value, {size, role, anchor, leading});
@@ -567,7 +567,7 @@
   ]);
 
   // =========================================================================
-  // 段 6 · 9.3 下半年：重审与做减法（p36–p39，4 页高阶演化主线）
+  // 段 6 · 9.3 下半年：重审与做减法（p36–p39，6 页：拐点 + 三轴下半场各 1 页 + 分层 + 收束）
   // =========================================================================
 
   // p36 · 拐点：Harness 是有生命周期的活系统
@@ -587,61 +587,159 @@
     label(668, 342, '模型跨门槛后，外围系统必须跟着演化', 17, 'agent'),
   ]);
 
-  // p37 · 反转：瓶颈移到了“验证 Harness 本身”
-  const p37Html = wrap('ch09-p37', '反转：瓶颈移到了“验证 Harness 本身”', [
-    rect(18, 18, 1132, 86, {role: 'ink', radius: 14}),
-    t(584, 61, '不只是 Agent 的输出要验收，支撑 Agent 的 Harness 本身也要靠实测决定去留', 'ink', 21.5),
+  // p37 · Skill 轴下半场：实测去留与收窄触发（呼应 9.2 p21）
+  const p37Html = wrap('ch09-p37', 'Skill 轴：实测去留与收窄触发', [
+    // 上左：gstack 360 次对照实验删 /investigate
+    rect(18, 10, 688, 222, {role: 'gate', radius: 16}),
+    badge(204, 44, 320, '① 实测决定去留 · gstack 360 次对照', 'gate', 17.5, 34),
+    label(382, 44, '18 个真实 Bug × 20 次尝试', 17, 'ink'),
 
-    // 左：gstack 删 /investigate 实证
-    rect(18, 128, 690, 292, {role: 'gate', radius: 16}),
-    badge(202, 174, 320, '回访 gstack · 360 次对照实验', 'gate', 18, 36),
-    label(44, 224, '18 个真实 Bug × 20 次尝试 · 强制 /investigate vs 普通提示', 17.5, 'ink'),
+    rect(42, 76, 306, 134, {role: 'ctx', clean: true, radius: 12}),
+    t(195, 112, '50.0% vs 47.2%', 'ink', 24),
+    note(195, 166, ['强制 /investigate vs 普通提示', '95% 置信区间跨零，未见提升'], 'ctx', 17, 25),
 
-    rect(44, 254, 304, 138, {role: 'ctx', clean: true, radius: 12}),
-    t(196, 294, '50.0% vs 47.2%', 'ink', 25),
-    note(196, 346, ['95% 置信区间跨零', '无法证明通过率提升'], 'ctx', 16.5, 24),
+    rect(374, 76, 308, 134, {role: 'gate', clean: true, radius: 12}),
+    t(528, 112, '$0.86 → $1.24', 'gate', 24),
+    note(528, 166, ['每次成功修复贵约 43%', '团队果断删掉 /investigate'], 'gate', 17, 25),
 
-    rect(376, 254, 304, 138, {role: 'gate', clean: true, radius: 12}),
-    t(528, 294, '$0.86 → $1.24', 'gate', 25),
-    note(528, 346, ['每次成功修复贵约 43%', '团队果断删掉 /investigate'], 'gate', 16.5, 24),
+    // 上右：保留实测有效的 /review
+    rect(730, 10, 420, 222, {role: 'ok', radius: 16}),
+    badge(866, 44, 224, '同套评测 · 留优去劣', 'ok', 17.5, 34),
+    title(756, 100, '精简保留有效的 /review', 22.5, 'ok'),
+    label(756, 164, ['同一套评测下，精简后的 /review', '在留出样本上确实改善交付质量', '去留不凭感觉，凭对照数据'], 17, 'ink', 'start', 26),
 
-    // 右：精简保留 /review
-    rect(734, 128, 416, 292, {role: 'ok', radius: 16}),
-    badge(884, 174, 232, '不是全盘否定 Skill', 'ok', 18, 36),
-    title(764, 246, '保留实测有效的 /review', 23, 'ok'),
-    label(764, 304, ['同一套评测体系下，精简后的 /review', '在留出样本上确实改善了交付质量。', '留还是删，不看感觉，看数据。'], 17.5, 'ink', 'start', 30),
+    // Step 2：留下来的能力也要收窄触发条件
+    reveal(1, [
+      rect(18, 250, 1132, 178, {role: 'tool', radius: 16}),
+      badge(176, 284, 268, '② 留下后收窄触发条件', 'tool', 17.5, 34),
+      label(328, 284, '流程本身有用，但触发太宽同样既慢又费钱 · 以 JSON Diff 浏览器验收为例', 17.5, 'ink'),
+
+      rect(42, 314, 252, 42, {role: 'ctx', clean: true, radius: 10}),
+      label(60, 335, '只改一行说明文档', 17.5, 'ctx'),
+      solid(302, 335, 346, 335, 'ctx'),
+      rect(354, 314, 214, 42, {role: 'ctx', dash: true, radius: 10}),
+      t(461, 335, '跳过浏览器验收', 'ctx', 18),
+
+      rect(42, 368, 252, 42, {role: 'tool', clean: true, radius: 10}),
+      label(60, 389, '改了对比页交互逻辑', 17.5, 'tool'),
+      solid(302, 389, 346, 389, 'tool'),
+      rect(354, 368, 214, 42, {role: 'ok', radius: 10}),
+      t(461, 389, '✓ 触发验收脚本', 'ok', 18),
+
+      solid(576, 389, 616, 389, 'tool'),
+      paper(626, 318, 492, 92, {role: 'tool', stack: 2}),
+      title(650, 346, '保留项目特有的边界用例与确定性脚本', 19.5, 'tool'),
+      label(650, 384, '如首次输错 vs 先比成功再输错的校验脚本', 17.5, 'ink'),
+    ]),
   ]);
 
-  // p37a · 三个问题保留在左侧，按 9.2 的顺序逐步展开右侧答案
-  const p37aHtml = wrap('ch09-p37a', '下半年，三条轴各自的新变化', [
-    badge(123, 50, 206, '① Skill', 'tool', 20, 40),
-    title(252, 50, '何时要跑浏览器验收？', 21, 'ink'),
-    badge(123, 154, 206, '② Context', 'ctx', 20, 40),
-    title(252, 154, '哪些约定需要全员共享？', 21, 'ink'),
-    badge(123, 304, 206, '③ Verification', 'ok', 20, 40),
-    title(252, 304, '自动审改什么时候停？', 21, 'ink'),
+  // p37a · Context 轴下半场：按范围放置与团队共享（呼应 9.2 p22）
+  const p37aHtml = wrap('ch09-p37a', 'Context 轴：按范围放置与团队共享', [
+    // 左栏：局部约定下沉到对应目录，避免根目录膨胀污染
+    rect(18, 10, 552, 346, {role: 'ctx', radius: 16}),
+    badge(190, 44, 296, '① 局部约定 · 按目录就近放置', 'ctx', 17.5, 34),
 
-    solid(510, 50, 556, 50, 'tool'),
-    rect(572, 6, 578, 88, {role: 'tool', radius: 14}),
-    title(596, 33, '收窄触发条件，保留项目特有的用例', 21, 'tool'),
-    label(596, 68, '只改说明文档就跳过，改了对比页的交互再跑', 18),
+    rect(42, 76, 504, 114, {role: 'gate', clean: true, radius: 12}),
+    paper(54, 92, 196, 82, {role: 'gate'}),
+    title(70, 118, '根目录全局指令', 18, 'gate'),
+    label(70, 150, '“一律用认证函数”', 17, 'ink'),
+    solid(258, 120, 290, 108, 'gate'),
+    solid(258, 146, 290, 158, 'gate'),
+    rect(298, 90, 234, 38, {role: 'gate', dash: true, radius: 8}),
+    label(312, 109, '改账单 → 绕去看认证', 17, 'gate'),
+    rect(298, 140, 234, 38, {role: 'gate', dash: true, radius: 8}),
+    label(312, 159, '改搜索 → 塞入无关噪音', 17, 'gate'),
 
+    folder(42, 206, 240, 128, {role: 'ctx'}),
+    code(60, 254, '/ 根目录', 17.5, 'ctx'),
+    label(60, 296, ['只放全局硬约束', '公共命令与安全红线'], 17, 'ink', 'start', 24),
+
+    folder(302, 206, 244, 128, {role: 'ok'}),
+    code(320, 254, 'auth/ 认证目录', 17.5, 'ok'),
+    label(320, 296, ['放认证辅助函数约定', '进该目录才按需读取'], 17, 'ink', 'start', 24),
+
+    // Step 2：右栏团队共享 + 底部收束条
     reveal(1, [
-      solid(510, 154, 556, 154, 'ctx'),
-      rect(572, 110, 578, 88, {role: 'ctx', radius: 14}),
-      title(596, 137, '按适用范围放置指令', 21, 'ctx'),
-      label(596, 172, '认证模块的约定放在对应目录，验收标准全队共享', 18),
-    ]),
+      rect(598, 10, 552, 346, {role: 'agent', radius: 16}),
+      badge(774, 44, 304, '② 全局共识 · 跨人与 Agent 共享', 'agent', 17.5, 34),
 
-    reveal(2, [
-      solid(510, 304, 556, 304, 'ok'),
-      rect(572, 214, 578, 180, {role: 'ok', radius: 14}),
-      title(596, 242, 'Anthropic · 一夜审改 50 多轮', 22, 'gate'),
-      label(596, 278, '被指出有问题的代码中，约 59% 在首轮审查时就已存在', 18),
-      title(596, 322, '三轮后提醒作者重审方案，后续复查只看新改动', 20, 'ok'),
-      label(596, 366, '把真实故障写成回归测试，交给 CI 反复检查', 18),
+      paper(674, 86, 392, 102, {role: 'agent', stack: 2}),
+      t(870, 118, '统一的需求、任务记录与验收标准', 'agent', 20),
+      note(870, 156, '如 Cursor 多人项目 · 走出单人本地会话', 'ink', 17),
+
+      solid(790, 196, 742, 232, 'tool'),
+      solid(950, 196, 998, 232, 'ok'),
+
+      rect(622, 238, 240, 96, {role: 'tool', clean: true, radius: 12}),
+      t(742, 268, '开发成员 + Agent', 'tool', 19.5),
+      note(742, 304, '按最新共识实现功能', 'ink', 17),
+
+      rect(886, 238, 240, 96, {role: 'ok', clean: true, radius: 12}),
+      t(1006, 268, '测试成员 + Agent', 'ok', 19.5),
+      note(1006, 304, '对齐同套标准验收防撞车', 'ink', 17),
+
+      rect(18, 372, 1132, 58, {role: 'ink', radius: 12}),
+      t(584, 401, '指令放在哪，取决于谁需要看到它：模块私有的下沉进目录，全队对齐的上升归共享', 'ink', 19.5),
     ]),
-  ], 410);
+  ]);
+
+  // p37b · Verification 轴下半场：审查护栏与自动回归（呼应 9.2 p23）
+  const p37bHtml = wrap('ch09-p37b', 'Verification 轴：审查护栏与自动回归', [
+    // 上左：Anthropic 一夜 50+ 轮审改死循环与原因
+    rect(18, 10, 576, 224, {role: 'gate', radius: 16}),
+    badge(204, 44, 324, 'Anthropic 复盘 · 一夜审改 50+ 轮', 'gate', 17.5, 34),
+
+    rect(42, 78, 210, 68, {role: 'agent', clean: true, radius: 12}),
+    t(147, 102, '写代码 Agent', 'agent', 19.5),
+    note(147, 128, '修掉一处 · 提交改动', 'ink', 17),
+
+    solid(258, 98, 344, 98, 'agent'),
+    solid(344, 126, 258, 126, 'gate'),
+
+    rect(352, 78, 218, 68, {role: 'gate', clean: true, radius: 12}),
+    t(461, 102, '审查 Agent', 'gate', 19.5),
+    note(461, 128, '从头全量重扫一遍', 'ink', 17),
+
+    rect(42, 162, 528, 52, {role: 'ctx', clean: true, radius: 10}),
+    t(306, 188, '约 59% 被指出的问题在首轮就已存在 · 反复翻旧账', 'gate', 17.5),
+
+    solid(604, 122, 640, 122, 'ok'),
+
+    // 上右：两道审查停止护栏
+    rect(650, 10, 500, 224, {role: 'ok', radius: 16}),
+    badge(802, 44, 256, '工程改法 · 给审查加停止护栏', 'ok', 17.5, 34),
+
+    rect(674, 74, 452, 62, {role: 'ok', clean: true, radius: 10}),
+    title(692, 95, '① 控轮数：满 3 轮提醒作者重审整体方案', 19, 'ok'),
+    label(692, 119, '不在错误方案上无限修修补补', 17, 'ctx'),
+
+    rect(674, 148, 452, 66, {role: 'ok', clean: true, radius: 10}),
+    title(692, 170, '② 控范围：后续复查只看新增改动', 19, 'ok'),
+    label(692, 196, '最终能否合并，仍以验收标准是否满足为准', 17, 'ink'),
+
+    // Step 2：OpenAI Afterlight 从静态证据包升级到 CI 自动回归
+    reveal(1, [
+      rect(18, 252, 1132, 178, {role: 'tool', radius: 16}),
+      badge(208, 286, 332, 'OpenAI Afterlight · 沉淀自动化回归', 'tool', 17.5, 34),
+      label(392, 286, '一次性证据包只能看清这一次；已修好的故障要靠回归测试守住每一次', 17.5, 'ink'),
+
+      rect(42, 318, 326, 94, {role: 'gate', clean: true, radius: 12}),
+      title(62, 346, '① 真实故障：穿过门口闪一下', 19, 'gate'),
+      label(62, 382, '单张静态截图很难拍到跨帧闪烁', 17, 'ink'),
+
+      solid(376, 365, 412, 365, 'tool'),
+
+      rect(420, 318, 342, 94, {role: 'tool', clean: true, radius: 12}),
+      title(440, 346, '② 固化动作：写成浏览器测试', 19, 'tool'),
+      label(440, 382, '把穿门检查接进 CI，每次提交必跑', 17, 'ink'),
+
+      solid(770, 365, 806, 365, 'ok'),
+
+      rect(814, 318, 312, 94, {role: 'ok', clean: true, radius: 12}),
+      title(834, 346, '③ 持续兜底：新房间再次抓错', 19, 'ok'),
+      label(834, 382, '同类闪烁复发时自动拦截', 17, 'ink'),
+    ]),
+  ]);
 
   // p38 · 分层：哪些东西会变薄，哪些东西不会变
   const p38Html = wrap('ch09-p38', '分层：哪些会变薄，哪些不会变', [
@@ -841,7 +939,7 @@
     </div>`;
 
   // =========================================================================
-  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 11 页 + 9.3 5 页 + 9.4 4 页，共 25 页）
+  // 整课元信息与统一场景注册（9.1 5 页 + 9.2 11 页 + 9.3 6 页 + 9.4 4 页，共 26 页）
   // =========================================================================
   window.lesson = {
     chapter: '第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法',
@@ -850,7 +948,7 @@
       {label: '9.1 开篇定调', seconds: 5},
       {label: '9.2 上半年：先建系统', seconds: 8},
       {label: '9.2 走到 Goal', seconds: 3},
-      {label: '9.3 下半年：重审与做减法', seconds: 5},
+      {label: '9.3 下半年：重审与做减法', seconds: 6},
       {label: '9.4 统一收尾', seconds: 4},
     ],
     scenes: [
@@ -1161,9 +1259,11 @@
         steps: ['对比一次性基建假设与模型升级后的新现实'],
         html: p36Html,
         script: [
-          '上半年大家都在往外围加系统，潜意识里把 Harness 当成一次性装修，搭完 AGENTS.md、Skills 和工作流就能一直用。\n\n但模型能力一直在往上跨门槛。Boris Cherny 分享过，以前得一步步写死，现在只需要给一个高层目标。\n\n这说明 Harness 不是静态配置，而是有生命周期的活系统。昨天用来补短板的脚手架，今天很可能变成限制模型的束缚。\n\n拿第 8 课的“第 6 轮强制结束”来说。换成 Kimi 之后，唯一触发这条规则的，恰好是叠毛巾那道题。\n\n触发次数从 18 次降到 1 次，说明这条规则很少用到了。但如果把它撤掉，那道最难的题还能答对吗？这就需要做对照实验了。',
+          '上半年大家都在往外围加系统，潜意识里把 Harness 当成一次性装修，搭完 AGENTS.md、Skills 和工作流就能一直用。\n\n但模型能力一直在往上跨门槛。我们自己在第 8 课也见过，把模型换成 Kimi 之后，原来用来兜底的“第 6 轮强制结束”从 18 次降到了 1 次，唯一触发的还是叠毛巾那道难题；Boris Cherny 也分享过，以前得一步步写死，现在只给一个高层目标就行。\n\n这说明 Harness 不是静态配置，而是有生命周期的活系统。昨天用来补短板的脚手架，今天很可能变成限制模型的束缚；但一条低频规则到底该留还是该删，不能靠感觉拍板，得靠对照实验说话。',
         ],
-        refs: [],
+        refs: [
+          {kind: 'live', group: '一手原帖', text: 'Boris Cherny · X 原帖 6/ not too prescriptive (2026-12-24)', url: 'https://x.com/bcherny/status/2135821793848156191'},
+        ],
       },
       {
         id: 'p37',
@@ -1171,15 +1271,20 @@
         storyId: 'Slide 37',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
-        title: '反转：瓶颈移到了“验证 Harness 本身”',
-        lead: '',
-        steps: ['以 gstack 360 次对照实验说明 Harness 本身也要靠实测决定去留'],
+        title: 'Skill 轴：实测去留与收窄触发',
+        lead: '以 gstack 360 次对照实验决定 Skill 去留，再收窄有效流程的触发条件并保留项目特有用例。',
+        steps: [
+          '以 gstack 360 次对照实验说明 Skill 靠实测决定去留',
+          '收窄保留流程的触发条件，留下项目特有的边界用例与脚本',
+        ],
         html: p37Html,
         script: [
-          '系统复杂起来之后，瓶颈发生了第二次反转。上半年大家默认多加一层 Skill、多加一道审查总比没有强，下半年才发现，Harness 本身也会空转、失效、拉高成本。\n\n前面提到的社区项目 gstack 做过一次很实在的对照实验：拿 18 个真实 bug、每个跑 20 次，一共 360 次对照。结果发现，强制用调试 Skill /investigate，通过率和普通提示拉不开统计差距，每次成功修复的成本却从 0.86 美元涨到了 1.24 美元，贵了 43%。团队直接把它删了，只精简保留了实测确实有效的 /review。\n\n这是一个很重要的视角切换：不只是 Agent 写出来的代码要验收，我们给 Agent 搭的规则和 Skill，同样要靠实测决定去留。',
+          '回看我们在 9.2 拆过的三条轴，下半年每一条都走到了重审和做减法的阶段。先看第一条，Skill 轴。\n\n上半年大家默认多加一层 Skill 总比没有强，下半年才发现，Skill 本身也会空转、失效、拉高成本。前面提到的社区项目 gstack 做过一次很实在的对照实验：拿 18 个真实 bug、每个跑 20 次，一共 360 次对照。结果发现，强制用调试 Skill /investigate，通过率和普通提示拉不开统计差距，每次成功修复的成本却从 0.86 美元涨到了 1.24 美元，贵了 43%。团队直接把它删了，只精简保留了实测确实有效的 /review。也就是说，Skill 该留还是该删，同样要靠实测数据说话。',
+          '除了像 gstack 那样删掉实测无效的 Skill，更常见的情况是流程本身有用，但触发得太宽。\n\n比如改一行说明文档，也把整套浏览器验收跑一遍，既慢又费钱。下半年的做法是把触发条件收窄：改了对比页的交互逻辑才跑验收，同时把像 JSON Diff 里“第一次输错”和“先比成功再输错”这种项目特有的边界用例和脚本稳稳留下来。',
         ],
         refs: [
-          {kind: 'live', group: '一手实测', text: 'gstack-evals PR #259 & cut-skills.md', url: 'https://github.com/garrytan/gstack/blob/34db7fa2473e1a5584b733b066e6e01972c12a36/docs/cut-skills.md'},
+          {kind: 'live', step: 0, group: '一手实测', text: 'gstack-evals PR #259 & cut-skills.md', url: 'https://github.com/garrytan/gstack/blob/34db7fa2473e1a5584b733b066e6e01972c12a36/docs/cut-skills.md'},
+          {kind: 'live', step: 1, group: '一手参考', text: 'OpenAI · Skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
         ],
       },
       {
@@ -1188,30 +1293,47 @@
         storyId: 'Slide 37a',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
-        title: '下半年，三条轴各自的新变化',
-        lead: '从触发条件、指令范围到审查轮次，回看上半年建起来的三条轴。',
+        title: 'Context 轴：按范围放置与团队共享',
+        lead: '将模块约定下沉到对应目录避免全局噪音，将需求与验收标准上升为团队共享上下文。',
         steps: [
-          'Skill · 哪些改动才需要跑浏览器验收',
-          'Context · 区分目录约定与团队共享的验收标准',
-          'Verification · Anthropic 一夜审改 50 多轮，如何让复查停下来',
+          '局部约定按目录就近放置，避免根目录指令污染无关任务',
+          '全局需求与验收标准上升为跨人与多 Agent 的团队共享上下文',
         ],
         html: p37aHtml,
         script: [
-          '回到上半年讲的三条轴，先看 Skill。刚才 gstack 删掉了一个 Skill。可要是流程本身有用，只是触发得太频繁呢？\n\n假设给 JSON Diff 改一行说明文档，也会触发整套浏览器验收。那就把条件写具体，改了对比页的交互才跑。像第一次输错、先比成功再输错，这些项目特有的用例和脚本都留下。',
-          '第二条是 Context。一条指令放在哪儿，决定了谁会看到它。\n\nAnthropic 举过一个例子。项目根目录里写着“一律使用认证辅助函数”，结果 Agent 改账单、改搜索，也绕去看认证代码。如果这条约定只管认证模块，就把它放到那个目录里。\n\n反过来，团队刚确定的验收标准，开发和测试都得看到。像 Cursor 的多人项目，就能让不同的人和 Agent 共用同一份需求和任务记录。',
-          '最后看验证。一个 Agent 写代码，另一个负责审查。要是每轮都能挑出问题，它们什么时候停？\n\nAnthropic 团队复盘过一次代码审查。同一个改动，一夜之间审了又改、改了又审，跑了五十多轮，直到作者叫停。\n\n怎么会有这么多新问题？团队翻了版本记录，发现被指出有问题的代码里，大约百分之五十九在第一轮审查时就已经存在了。\n\n第一轮挑出一处问题，写代码的 Agent 修完，提交一次。这次提交又触发审查，审查的 Agent 从头看一遍，又找出另一处老问题。每一轮都修了点东西，可什么时候能交付，谁也说不准。\n\n后来他们做了两处调整。先管轮数，审完三轮，就提醒作者重新考虑整个方案。再管范围，前几轮过后，复查只看新改动。那三轮一到就能合并吗？还得看验收标准有没有满足。\n\n已经修过的问题怎么防？OpenAI 做 Afterlight 时，发现穿过门口画面会闪一下，就把这个动作做成了浏览器测试。后来做新房间，同一条测试又抓到了闪烁。这样的回归测试，我们也可以接进 CI，让每次提交都过一遍。',
+          '再看第二条，Context 轴，核心是按适用范围放置指令，避免上下文膨胀。\n\nAnthropic 复盘过一个典型例子：把“一律使用认证辅助函数”写在项目根目录里，结果 Agent 改账单、改搜索时也会绕去看认证代码，反而多出一堆噪音。只管认证模块的约定，就该放进认证目录里，进到那个模块再按需读取。',
+          '反过来，全队刚拍板的验收标准和任务记录，开发和测试都需要看到，就不能只留在某一个人的本地会话里，而应该通过像 Cursor 多人项目这类机制让团队和多个 Agent 共享。\n\n说到底，一条指令放在哪儿，取决于谁需要看到它：模块私有的往下沉，全队对齐的往上收。',
         ],
         refs: [
-          {kind: 'live', group: '一手参考', text: 'OpenAI · Skills', url: 'https://developers.openai.com/plugins/build/skills#define-the-workflow-boundary'},
-          {kind: 'live', group: '一手参考', text: 'Anthropic · 项目指令', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions'},
-          {kind: 'live', group: '一手参考', text: 'Cursor · 团队共享', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
-          {kind: 'live', group: '一手参考', text: 'Anthropic · 审改复盘', url: 'https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better'},
-          {kind: 'live', group: '一手参考', text: 'OpenAI · Afterlight', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
+          {kind: 'live', step: 0, group: '一手参考', text: 'Anthropic · 项目指令', url: 'https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions'},
+          {kind: 'live', step: 1, group: '一手参考', text: 'Cursor · 团队共享', url: 'https://cursor.com/blog/projects-multiplayer#a-unified-context-system-for-a-whole-team'},
+        ],
+      },
+      {
+        id: 'p37b',
+        code: '9.3-ppt-4',
+        storyId: 'Slide 37b',
+        screenType: 'PPT',
+        segment: '9.3 下半年：重审与做减法',
+        title: 'Verification 轴：审查护栏与自动回归',
+        lead: '给自动代码审查加上轮次上限与增量范围，并把已修复的真实故障沉淀为 CI 回归测试。',
+        steps: [
+          '拆解 Anthropic 一夜审改 50 多轮的原因，控制审查轮数与复查范围',
+          '以 OpenAI Afterlight 门槛闪烁为例，把真实故障沉淀为 CI 自动回归测试',
+        ],
+        html: p37bHtml,
+        script: [
+          '最后看第三条，Verification 轴：自动审改本身也要有停止条件和回归防线。\n\nAnthropic 团队复盘过一次自动代码审查，同一个改动一夜之间审了又改，跑了五十多轮都没停。事后翻记录发现，被挑出问题的代码里，大约 59% 在第一轮审查时就已经存在。每一轮修掉一处，下一轮审查又从头翻出另一处老问题，一直停不下来。\n\n他们的改法很工程化：先控轮数，审完三轮就提醒作者重新审视整体方案；再控范围，前几轮过后，复查只看新增改动，当然最终能不能合并，依然看验收标准是否满足。',
+          '那已经修好的老问题怎么防它再犯？一次性证据包只能帮我们看清这一次，守住以后靠的是自动化回归。\n\n像 OpenAI 做 Afterlight 时，发现角色穿过门口画面会闪一下，单张静态截图很难拍到，就把这个动作写成了浏览器回归测试。后来做新房间，同一条测试又抓到了同类闪烁。把真实故障写成自动化回归测试接进 CI，让每次提交都自动过一遍，才是最稳的防线。',
+        ],
+        refs: [
+          {kind: 'live', step: 0, group: '一手参考', text: 'Anthropic · 审改复盘', url: 'https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better'},
+          {kind: 'live', step: 1, group: '一手参考', text: 'OpenAI · Afterlight', url: 'https://developers.openai.com/blog/building-afterlight-with-astra#sending-a-screenshot-and-describing-how-i-moved'},
         ],
       },
       {
         id: 'p38',
-        code: '9.3-ppt-4',
+        code: '9.3-ppt-5',
         storyId: 'Slide 38',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
@@ -1226,7 +1348,7 @@
       },
       {
         id: 'p39',
-        code: '9.3-ppt-5',
+        code: '9.3-ppt-6',
         storyId: 'Slide 39',
         screenType: 'PPT',
         segment: '9.3 下半年：重审与做减法',
