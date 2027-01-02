@@ -37,16 +37,17 @@
           linkClass: 'ppt-location',
         },
       ];
-      if (step === steps.length - 1 && scene.refs?.length) {
-        for (const ref of scene.refs) {
-          blocks.push({
-            type: 'location',
-            kind: 'web',
-            label: ref.kind === 'live' ? '原文' : '延伸阅读',
-            text: ref.text,
-            url: ref.url,
-          });
-        }
+      const stepRefs = (scene.refs || []).filter(ref =>
+        Number.isInteger(ref.step) ? ref.step === step : step === steps.length - 1
+      );
+      for (const ref of stepRefs) {
+        blocks.push({
+          type: 'location',
+          kind: 'web',
+          label: ref.kind === 'live' ? '原文' : '延伸阅读',
+          text: ref.text,
+          url: ref.url,
+        });
       }
       blocks.push(
         paragraphs.length

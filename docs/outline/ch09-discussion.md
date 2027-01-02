@@ -1,6 +1,6 @@
 # 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
 
-> 2027-01-02 · 当前第 9 课定稿为 **25 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点并补齐 Claude Code × Codex 双端一手版本对照作为上半场主干，结合 2026 年下半年一手实测与三轴二阶演进收束下半场“重审与做减法”，最后从开发工具的变化回到学员自己的成长。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
+> 2027-01-02 · 当前第 9 课定稿为 **26 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点并补齐 Claude Code × Codex 双端一手版本对照作为上半场主干，结合 2026 年下半年一手实测与三轴独立页演进收束下半场“重审与做减法”，最后从开发工具的变化回到学员自己的成长。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
 
 [整体结构与策略](#structure) · [各段内容设计](#sections) · [教学决策](#decisions) · [制作进度](#teaching) · [文档入口](#sources)
 
@@ -17,13 +17,13 @@
 
 <a id="structure"></a>
 
-## 二、整体结构（25 页精简定稿）
+## 二、整体结构（26 页精简定稿）
 
 | 段落 | 页码与页数 | 核心推进 | 对应索引 |
 | --- | --- | --- | --- |
 | **9.1 开篇定调** | `p01, p01a, p02, p03, p03a`（5 页） | 全年总览 → 模型基座 + 两层 Harness → 第 8 课两维实测 → Karpathy / Boris 双 X 原帖 → 上下半年与双端视角过渡 | [ch09-01-narrative.md](ch09-01-narrative.md) |
 | **9.2 上半年：先建系统，走到 Goal** | `p15, p16, p20, p21, p22, p23, p29, p32, p33, p34, p35`（11 页） | 双端持久化产物节点 → 社区 SDD → 三轴总览（承接第 7–8 课）→ Skill / Context / Verification 三轴（含双端版本对照）→ 云端固定调度实证与边界 → 选型四象限 → 走到 Goal、`/goal` 双端对照与质量复盘 | [ch09-02-narrative.md](ch09-02-narrative.md) |
-| **9.3 下半年：重审与做减法** | `p36, p37, p37a, p38, p39`（5 页） | Harness 生命周期拐点 → gstack 360 次对照实验 → 下半年三轴新变化（瘦身/反膨胀与共享/审查护栏与自动回归）→ 会变薄 vs 不变分层 → 本质收束 | [ch09-03-narrative.md](ch09-03-narrative.md) |
+| **9.3 下半年：重审与做减法** | `p36, p37, p37a, p37b, p38, p39`（6 页） | Harness 生命周期拐点 → 下半年三轴各 1 页（Skill 实测去留与窄触发 / Context 目录范围与团队共享 / Verification 审查护栏与自动回归）→ 会变薄 vs 不变分层 → 本质收束 | [ch09-03-narrative.md](ch09-03-narrative.md) |
 | **9.4 统一收尾** | `p46, p47, p47a, p48`（4 页） | 排错四问 → 一手信息源 → AI 帮我做得更快，我学会了什么 → 回看三个项目，带着自己的问题去做下一个项目 | [ch09-04-narrative.md](ch09-04-narrative.md) |
 
 <a id="sections"></a>
@@ -49,11 +49,12 @@
 
 <a id="part-3"></a>
 
-### 9.3 下半年：重审与做减法（5 页：`p36`, `p37`, `p37a`, `p38`, `p39`）
+### 9.3 下半年：重审与做减法（6 页：`p36`, `p37`, `p37a`, `p37b`, `p38`, `p39`）
 
 - **拐点（`p36`）**：借 Boris 的转变说明模型升级后旧规则可能成为束缚。回扣第 8 课换 Kimi 后仅在叠毛巾这题触发末轮兜底，说明仅凭触发频率无法判断规则能否删除，引出对照实验。
-- **反转（`p37`）**：回访社区项目 gstack 的 360 次对照实验（18 个真实 Bug × 20 次尝试），带 `/investigate` 通过率 50.0% vs 47.2%（95% 区间跨零）而单次成功修复成本从 \$0.86 涨到 \$1.24（+43%），团队果断删除并精简保留实测有效的 `/review`。
-- **下半年再看三条轴（`p37a`）**，同页分三步展开。Skill 用 JSON Diff 讲何时触发浏览器验收，Context 区分目录约定和团队共享的验收标准。Verification 重点讲 [Anthropic 一夜审改 50 多轮的复盘](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better)，讲清如何控制审查轮数和复查范围，再用 Afterlight 的门口闪烁回归测试收尾。
+- **Skill 轴下半场（`p37`）**：先回访社区项目 gstack 的 360 次对照实验（18 个真实 Bug × 20 次尝试），带 `/investigate` 通过率 50.0% vs 47.2%（95% 区间跨零）而单次成功修复成本从 \$0.86 涨到 \$1.24（+43%），果断删除并精简保留实测有效的 `/review`；再以 JSON Diff 浏览器验收说明保留流程也要收窄触发条件，留下项目特有的边界用例与脚本。
+- **Context 轴下半场（`p37a`）**：与 9.2 的 `p22` 对称展开两步——局部约定按目录就近放置（以 Anthropic 根目录认证辅助函数污染账单/搜索模块为反例，拆分根目录与 `auth/` 目录），全局需求与验收标准则通过如 Cursor 多人项目等机制在团队与多 Agent 间共享。
+- **Verification 轴下半场（`p37b`）**：与 9.2 的 `p23` 对称展开两步——先拆解 [Anthropic 一夜审改 50 多轮的复盘](https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better)（约 59% 问题首轮已存在，通过满 3 轮提醒重审方案与后续只复查新增改动加护栏），再用 OpenAI Afterlight 穿过门口闪烁写入浏览器测试接入 CI 的案例，说明把真实故障沉淀为自动回归测试。
 - **分层与收束（`p38`–`p39`）**：区分会随模型变薄的“微操提示与旧补丁”和长期不变的“目标边界 + 权限/Hook/CI 底线 + 独立验证闭环”；说明建系统与做减法本质一致，开发者重心持续上移。
 
 <a id="part-4"></a>
@@ -83,7 +84,7 @@
 | --- | --- | --- | --- |
 | 9.1 开篇定调（5 页） | 页面、逐字稿与首页入口均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p01) · [逐字稿](../../courseware/ch09/speaker.html#p01-step-1) · [索引](ch09-01-narrative.md) | 录前试讲 |
 | 9.2 上半年与 Goal（11 页） | 页面、逐字稿与双端版本对照均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p15) · [逐字稿](../../courseware/ch09/speaker.html#p15-step-1) · [索引](ch09-02-narrative.md) | 录前试讲 |
-| 9.3 下半年做减法（5 页） | 页面、逐字稿与三轴下半年新变化页 `p37a` 已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿](../../courseware/ch09/speaker.html#p36-step-1) · [索引](ch09-03-narrative.md) | 录前试讲 |
+| 9.3 下半年做减法（6 页） | 页面、逐字稿与下半场三轴独立页（`p37` / `p37a` / `p37b`）已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿](../../courseware/ch09/speaker.html#p36-step-1) · [索引](ch09-03-narrative.md) | 录前试讲 |
 | 9.4 统一收尾（4 页） | 排错四问、关注清单、工具趋势、两则社区自述和三个项目的复盘已接入，末图暂用并肩复盘版 | [PPT](../../courseware/ch09/index.html?mode=slides#p46) · [逐字稿](../../courseware/ch09/speaker.html#p46-step-1) · [索引](ch09-04-narrative.md) | 讲师选图与录前试讲 |
 
 <a id="sources"></a>
