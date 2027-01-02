@@ -30,6 +30,8 @@ body.ch09[data-mode="slides"] .scene-content .p-refs {
 /* 阅读模式 */
 body.ch09[data-mode="scroll"] .scene-content {
   container-type: inline-size;
+  /* 小屏的宽图在 diagram-scroll 内滑动，避免把插画和整页撑宽。 */
+  grid-template-columns: minmax(0, 1fr);
 }
 body.ch09[data-mode="scroll"] .ch09-stage {
   padding: 6px 0 10px;
@@ -38,6 +40,43 @@ body.ch09[data-mode="scroll"] .ch09-stage {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* 结尾沿用同一页的两个讲述位置，阅读时保留两幅画面。 */
+.ch09-growth img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, #000 1.1%, #000 99%, transparent),
+              linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+body.ch09[data-mode="slides"] #p47a .scene-content .p-refs {
+  justify-content: center;
+  font-size: 18px;
+}
+body.ch09[data-mode="slides"] #p48 .step-hidden,
+body.ch09[data-mode="slides"] #p48:has(.ch09-growth:not(.step-hidden)) :is(h2, .ch09-stage) {
+  display: none;
+}
+body.ch09[data-mode="slides"] #p47 .scene-content,
+body.ch09[data-mode="slides"] #p48:has(.ch09-growth:not(.step-hidden)) .scene-content {
+  top: 150px;
+  height: 482px;
+  gap: 0;
+}
+body.ch09[data-mode="slides"] .ch09-growth h3 {
+  position: absolute;
+  top: -66px;
+  left: 0;
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.3;
+}
+body.ch09[data-mode="slides"] .ch09-growth img {
+  width: auto;
+  height: 444px;
+  margin-inline: auto;
 }
 
 /* 一手参考资料截图卡（对齐第 8 课 .d84-shot：顶部独立图注条 + 可点击放大查看原图） */

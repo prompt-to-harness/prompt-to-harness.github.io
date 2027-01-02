@@ -759,82 +759,86 @@
   ]);
 
   // =========================================================================
-  // p47a · 9.4 生态全景与趋势：AI 是我们的加速器
-  // =========================================================================
-  const p47aHtml = wrap('ch09-p47a', '生态全景与趋势：AI 是我们的加速器', [
-    // 顶部定调
-    rect(18, 10, 1132, 54, {role: 'ink', radius: 12}),
-    t(584, 37, '不必每个工具都学完：看清 2026 年底生态演进四条趋势，挑 1–2 个用在自己工作里', 'ink', 18.5),
+  // p47a · 9.4 同一件事能做得更快，自己学会了吗？
+  const p47aHtml = wrap('ch09-p47a', 'AI 是加速器，哪些事能做得更快？', [
+    rect(18, 6, 552, 134, {role: 'agent', radius: 14}),
+    title(42, 36, '并行试方案', 24, 'agent'),
+    label(42, 77, '用不同的 Git 工作树试两种改法，按同一标准验收', 19),
+    label(42, 113, 'Orca · Qoder', 18, 'ctx'),
 
-    // 左上 ① 并行工作台
-    rect(18, 76, 556, 120, {role: 'agent', radius: 14}),
-    badge(124, 104, 176, '① 并行工作台', 'agent', 15.5, 28),
-    title(226, 104, 'Worktree 隔离 + 集中审查', 18.5, 'agent'),
-    code(40, 142, 'Orca · amux · 阿里 QoderWork · 多标签并行', 14.5, 'ink'),
-    label(40, 172, '防多会话互相踩踏，用代码合入量控并行上限', 15.5, 'ctx'),
+    rect(598, 6, 552, 134, {role: 'tool', radius: 14}),
+    title(622, 36, '从聊天里接任务', 24, 'tool'),
+    label(622, 77, '在群里收到反馈，先请 Agent 整理复现步骤', 19),
+    label(622, 113, '飞书 CodeM · QoderWork · Slack', 18, 'ctx'),
 
-    // 右上 ② IM / 协同机器人
-    rect(594, 76, 556, 120, {role: 'tool', radius: 14}),
-    badge(700, 104, 176, '② IM 协同机器人', 'tool', 15.5, 28),
-    title(802, 104, '群 / 话题即会话，随时派活', 18.5, 'tool'),
-    code(616, 142, '飞书机器人 / CodeM · 企微 · Channels · Slack · OpenClaw', 14, 'ink'),
-    label(616, 172, '入口外移后必配发送者白名单（RBAC）与目录沙箱', 15.5, 'ctx'),
+    rect(18, 156, 552, 134, {role: 'ctx', radius: 14}),
+    title(42, 186, '在后台跑检查', 24, 'ctx'),
+    label(42, 227, '让测试先跑起来，回来再看失败记录', 19),
+    label(42, 263, 'OpenAI dots · 定时任务 · Stripe Minions', 18, 'ctx'),
 
-    // 左下 ③ 24h 常驻与后台工厂
-    rect(18, 208, 556, 120, {role: 'ctx', radius: 14}),
-    badge(124, 236, 176, '③ 常驻后台工厂', 'ctx', 15.5, 28),
-    title(226, 236, '事件驱动 + 云端隔离沙箱', 18.5, 'ctx'),
-    code(40, 274, 'OpenAI dots · Scheduled Tasks · Stripe / Vercel 后台', 14.5, 'ink'),
-    label(40, 304, '隔离沙箱 + 短效凭证 + Token 熔断 + 运行时遥测', 15.5, 'ctx'),
+    rect(598, 156, 552, 134, {role: 'ok', radius: 14}),
+    title(622, 186, '对着界面改', 24, 'ok'),
+    label(622, 227, '指出哪里不对，把共用的检查写进 AGENTS.md', 19),
+    label(622, 263, 'Skydive · TraeWork', 18, 'ctx'),
 
-    // 右下 ④ 桌面协同与规则共享
-    rect(594, 208, 556, 120, {role: 'ok', radius: 14}),
-    badge(700, 236, 176, '④ 视觉与规则共享', 'ok', 15.5, 28),
-    title(802, 236, 'GUI 实时协同 + 跨工具收敛', 18.5, 'ok'),
-    code(616, 274, 'OpenAI Skydive · TRAE / Cursor · AGENTS.md / dot-agents', 14, 'ink'),
-    label(616, 304, '重编码走 CLI，视觉复现走 GUI，约定抽成跨工具共享层', 15.5, 'ctx'),
-
-    // Step 2：AI 是我们的加速器
     reveal(1, [
-      rect(18, 342, 1132, 82, {role: 'ink', radius: 14}),
-      t(584, 372, 'AI 是我们的加速器 — 工具每天都在长，挑能解决当下瓶颈的先跑起来', 'ink', 20.5),
-      note(584, 404, '底座仍在演进：Claude Code / Codex / TRAE / Qoder / CodeBuddy 各有侧重，方向盘（需求 · 边界 · 验证）永远在人手里', 'ok', 15.5),
+      rect(18, 308, 1132, 76, {role: 'ink', radius: 14}),
+      t(584, 346, 'AI 帮我更快做完了项目。那我自己呢，学会了吗？', 'ink', 26),
     ]),
-  ]);
+  ], 398);
 
-  // =========================================================================
-  // p48 · 9.4 回到开场：开启你自己的项目（回扣 Karpathy + 全九课收官）
-  // =========================================================================
-  const p48Html = wrap('ch09-p48', '回到开场：开启你自己的项目', [
-    // 顶部回扣 Karpathy
-    rect(18, 12, 1132, 86, {role: 'ctx', radius: 14}),
-    badge(164, 55, 244, '回扣开场 · Karpathy', 'ctx', 17.5, 34),
-    title(310, 42, '工具每天在变、模型越来越强，焦虑会一直在', 21, 'ink'),
-    label(310, 72, '但走完这九课，有三件事不会随工具版本过时', 17.5, 'ctx'),
+  // p48 · 9.4 三件作品对应三次判断，最后把视线移到拿笔的人。
+  const homepageIcon = `
+    <rect x="-56" y="-36" width="112" height="72" rx="4" fill="#fffdf5"/>
+    <path d="M-56 -21H56"/>
+    <path d="M-47 -28h.1 M-37 -28h.1 M-27 -28h.1" stroke-width="5"/>
+    <circle cx="-30" cy="-2" r="9" fill="#ffda8f"/>
+    <path d="M-46 23Q-43 9 -30 10Q-16 10 -14 23Z M-2 -6H37M-2 3H24"/>
+    <rect x="-2" y="14" width="19" height="11" rx="1" fill="#91d4ca"/>
+    <rect x="23" y="14" width="19" height="11" rx="1" fill="#ffda8f"/>`;
+  const diffIcon = `
+    <path d="M0 -25V-12M-32 1V-12H32V1M-32 4V16H-53V28M-32 16H-11V28M32 4V16H53V28M32 16H11V28"/>
+    <g fill="#e9f3f1">
+      <rect x="-10" y="-36" width="20" height="12" rx="2" fill="#fffdf5"/>
+      <rect x="-42" y="-5" width="20" height="12" rx="2" fill="#91d4ca"/>
+      <rect x="22" y="-5" width="20" height="12" rx="2" fill="#ffbb9c"/>
+      <rect x="-63" y="26" width="20" height="12" rx="2" fill="#91d4ca"/>
+      <rect x="-21" y="26" width="20" height="12" rx="2"/>
+      <rect x="1" y="26" width="20" height="12" rx="2"/>
+      <rect x="43" y="26" width="20" height="12" rx="2" fill="#ffbb9c"/>
+    </g>`;
+  const gripperIcon = `
+    <rect x="-58" y="30" width="51" height="8" rx="4" fill="#e9f3f1"/>
+    <path d="M-44 29L-50 -2L-36 -2L-26 29Z M-46 -10L-13 -39L-4 -30L-37 3Z M-8 -40L31 -26L29 -15L-12 -28Z"/>
+    <circle cx="-43" cy="-3" r="9" fill="#ffda8f"/><circle cx="-43" cy="-3" r="2"/>
+    <circle cx="-9" cy="-34" r="8" fill="#ffda8f"/><circle cx="-9" cy="-34" r="2"/>
+    <rect x="20" y="-28" width="18" height="16" rx="4" fill="#e9f3f1"/>
+    <path d="M29 -11V-5M20 9L15 4L23 -5H35L43 4L38 9"/>
+    <rect x="5" y="30" width="50" height="8" rx="4" fill="#91d4ca"/>
+    <rect x="5" y="22" width="50" height="8" rx="4" fill="#91d4ca"/>`;
 
-    // 中间三张站得住的能力卡
-    rect(18, 122, 360, 174, {role: 'agent', radius: 14}),
-    badge(124, 158, 164, '① 讲清需求', 'agent', 17, 32),
-    title(42, 206, '把需求与边界讲清', 21, 'agent'),
-    label(42, 250, ['目标、约束与不做范围', '写清什么才算真正完成'], 17, 'ink', 'start', 26),
+  const projectQuestion = (x, icon, name, ability, question) => [
+    rect(x - 179, 8, 358, 320, {role: 'ink', radius: 16}),
+    `<g transform="translate(${x} 73)" stroke="#243042" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.55">${icon}</g>`,
+    t(x, 151, name, 'ink', 27),
+    note(x, 183, ability, 'ctx', 19),
+    note(x, 249, question, 'ink', 21, 31),
+  ];
 
-    rect(404, 122, 360, 174, {role: 'ok', radius: 14}),
-    badge(510, 158, 164, '② 做实验证', 'ok', 17, 32),
-    title(428, 206, '把验证与回归做实', 21, 'ok'),
-    label(428, 250, ['证据包、确定性回归测试', '权限、Hook 与 CI 底线'], 17, 'ink', 'start', 26),
-
-    rect(790, 122, 360, 174, {role: 'tool', radius: 14}),
-    badge(896, 158, 164, '③ 持续维护', 'tool', 17, 32),
-    title(814, 206, '动态维护 Harness', 21, 'tool'),
-    label(814, 250, ['持续关注演进 · 该加照样加', '模型升级后靠验证做减法'], 17, 'ink', 'start', 26),
-
-    // Step 2：全九课结课寄语
-    reveal(1, [
-      rect(18, 320, 1132, 102, {role: 'ink', radius: 14}),
-      t(584, 356, '《Vibe Coding：从 Prompt 到 Harness》全九课收官', 'ink', 24),
-      note(584, 396, '离开课程预设题目，带着这套方法去开启你自己的下一个项目 — 边用、边测、边迭代', 'ok', 18),
-    ]),
-  ]);
+  const p48Html = wrap('ch09-p48', '做完三个项目，我能讲清自己的判断吗？', [
+    projectQuestion(198, homepageIcon, '个人主页', '讲清需求',
+      ['参考别人的主页换风格，', '哪些可以改，', '哪些一定要保留？']),
+    projectQuestion(584, diffIcon, 'JSON Diff', '验证结果',
+      ['第一次就输错，', '成功比较后再输错，', '为什么两种情况都要测？']),
+    projectQuestion(970, gripperIcon, '数据集检索助手', '维护 Harness',
+      ['换了模型以后，', '最后一轮强制收尾的规则，', '怎么判断能不能删？']),
+    t(584, 382, '“请根据这三个项目的记录来考考我。先听我讲，再指出我漏掉了什么。”', 'agent', 26),
+  ]) + `
+    <div class="ch09-growth" data-reveal="1">
+      <h3>聊了这么多 AI，咱们也聊聊自己</h3>
+      <img src="assets/learning-with-ai.jpg" width="1983" height="793"
+        alt="个人主页、JSON 差异图和机械臂摆在桌上。AI 指着笔记，学员笔下的线延伸到与同事讨论的白板和骑车的小路。">
+    </div>`;
 
   // =========================================================================
   // 整课元信息与统一场景注册（9.1 5 页 + 9.2 11 页 + 9.3 5 页 + 9.4 4 页，共 25 页）
@@ -1281,18 +1285,16 @@
         storyId: 'Slide 47a',
         screenType: 'PPT',
         segment: '9.4 统一收尾',
-        title: '生态全景与趋势：AI 是我们的加速器',
-        lead: '汇总 2026 年底国内外生态演进的四条趋势，强调不必追全所有工具，重在看清趋势、挑能解决当下瓶颈的用起来。',
+        title: 'AI 是加速器，哪些事能做得更快？',
+        lead: '从日常工作里挑一个费时的环节，再看看做完以后，自己能不能解释其中的决定。',
         steps: [
-          '展示并行工作台、IM 机器人、常驻后台工厂、桌面视觉与跨工具规则四条生态趋势',
-          '收束心态：不必每个工具都学完，AI 是我们的加速器，方向盘永远在人手里',
+          '并行尝试、聊天接任务、后台检查和桌面协作',
+          '跑步应用已经能用了，为什么作者第一次自测没通过？',
         ],
         html: p47aHtml,
-        script: [
-          '第三页，我们抬头看一眼 2026 年底整个国内外社区和各大厂的工具全景——你会发现东西非常多，而且每天还在长，但背后其实就收在四条趋势里。\n\n第一条是并行工作台，像 Orca、amux、阿里的 QoderWork，核心是用 Git worktree 把多个并行 Agent 隔离开，再集中审查 diff，防互相踩踏。\n\n第二条是入口外移到日常聊天工具，国内像飞书机器人、CodeM、企微，海外像 Claude Code Channels、Slack Bot 和 OpenClaw，在群里艾特一下就能派活看进度；但入口放出去以后，发送者白名单和目录沙箱必须锁死。\n\n第三条是 24 小时常驻和后台流水线，像 OpenAI 的 dots、各家的云端定时任务，还有 Stripe、Vercel 的后台软件工厂，靠隔离沙箱、短效凭证和 Token 熔断在无人值守时兜底。\n\n第四条是桌面视觉协同和跨工具底座，比如 OpenAI Skydive 这种看屏幕、语音实时联调的方式，负责和重编码的 CLI 分工；同时大家也开始用 AGENTS.md 或 dot-agents 把规则抽成跨工具共享层。',
-          '把这么多名字摆在一页上，绝对不是让大家把它们一个个全学完——真没必要，也追不过来。\n\n看这一页，重点是看到趋势、挑一两个正好卡住你当前工作的用起来：觉得串行等太久，就试试 worktree 并行；经常不在工位，就接一个带白名单的飞书或 Slack 机器人。\n\n记住一句话：AI 是我们的加速器。无论是 Claude Code、Codex，还是 TRAE、Qoder、CodeBuddy，都是把你从重复劳动里解放出来的引擎；而需求边界、安全底线和最终验收的方向盘，永远握在人手里。',
+        refs: [
+          {kind: 'live', group: '社区案例', text: 'Brett Marlin · 跑步应用作者的自测', url: 'https://brettmarlin.substack.com/p/my-ai-wont-let-me-ship-what-i-dont#:~:text=The%20Flashcard%20Moment'},
         ],
-        refs: [],
       },
       {
         id: 'p48',
@@ -1300,18 +1302,13 @@
         storyId: 'Slide 48',
         screenType: 'PPT',
         segment: '9.4 统一收尾',
-        title: '回到开场：开启你自己的项目',
-        lead: '回扣开场 Karpathy 的焦虑，收束三项不会过时的核心能力，鼓励学员开启自己的独立项目。',
+        title: '做完三个项目，我能讲清自己的判断吗？',
+        lead: '从自己做过的选择里找一个值得追问的问题。把当时的记录交给 AI，请它先听你解释，再一起找出遗漏。',
         steps: [
-          '回扣 Karpathy 双感受，收束三项不会随工具过时的核心能力',
-          '全九课结课寄语：离开课程预设题目，开启自己的下一个项目',
+          '个人主页、JSON Diff 和数据集检索助手各留下一道题',
+          '聊了这么多 AI，咱们也聊聊自己',
         ],
         html: p48Html,
-        script: [
-          '最后一页，回到开场 Karpathy 留下的那份焦虑。\n\n工具每天都在变，模型越来越强，人很容易觉得自己跟不上。但走完这整门课你会发现，真正站得住的从来不是某一句神奇的 Prompt，也不是某个一成不变的工具清单，而是这三件事：\n\n第一，把需求与边界讲清；第二，把验证与回归做实；第三，把自己的 Agent Harness 当成活的代码持续维护下去。',
-          '到这里，《Vibe Coding：从 Prompt 到 Harness》全部九课就告一段落了。\n\n课程里我们一起走了个人主页、JSON Diff 和检索 Agent 三个预设项目。接下来最关键的一步，是离开课程预设题目，带着这套方法去开启你自己的下一个真实项目——边用、边测、边迭代。我们后会有期。',
-        ],
-        refs: [],
       },
     ],
   };

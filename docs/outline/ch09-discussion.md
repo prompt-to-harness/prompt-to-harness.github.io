@@ -1,6 +1,6 @@
 # 第 9 课 · 从 Prompt 到 Harness：先建系统，再靠验证做减法
 
-> 2027-01-01 · 当前第 9 课定稿为 **25 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点并补齐 Claude Code × Codex 双端一手版本对照作为上半场主干，结合 2026 年下半年一手实测与三轴二阶演进收束下半场“重审与做减法”，并在收尾补入生态全景与趋势汇总页。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
+> 2027-01-02 · 当前第 9 课定稿为 **25 页精简版**（约 30–35 分钟）：沿用[《从 Ultrathink 到 Goal》](https://miaodx.com/LIP/share/ultrathink-to-goal/#1)的核心节点并补齐 Claude Code × Codex 双端一手版本对照作为上半场主干，结合 2026 年下半年一手实测与三轴二阶演进收束下半场“重审与做减法”，最后从开发工具的变化回到学员自己的成长。本稿为当前章级设计基线（非对外报名承诺），已完成页面、逐字稿与首页接入，待录前试讲。
 
 [整体结构与策略](#structure) · [各段内容设计](#sections) · [教学决策](#decisions) · [制作进度](#teaching) · [文档入口](#sources)
 
@@ -11,7 +11,7 @@
 - **开篇定调（9.1）**：点明 Coding Agent 本质也是 Agent 产品（模型基座 + 产品自带/开发者自建两层 Harness），用第 8 课两维实测与社区信号（Karpathy / Boris Cherny）立住全年主线。
 - **上半场（9.2 先建系统，走到 Goal）**：复用《从 Ultrathink 到 Goal》核心节点，串起 `1.0.x` 持久化产物、社区 SDD、承接第 7–8 课的 Harness 三轴（Skill / Context / Verification）、Claude Routines 与选型四象限，走到 `/goal` 入口与产品内建失败模态。
 - **下半场（9.3 重审与做减法）**：说明 Harness 是有生命周期的活系统，用 gstack 360 次对照实验证明规则与 Skill 也要靠实测决定去留，分清会变薄的微操提示与不变的工程底线。
-- **统一收尾（9.4）**：给学员带走日常排错四问、15 个一手 X 信息源清单与 2026 年底国内外生态全景四条趋势（Orca / 飞书&Slack Bots / dots / Skydive 等，点明“不必全学、看清趋势、AI 是我们的加速器”），回扣开场焦虑，鼓励离开预设题目开启自己的独立项目。
+- **统一收尾（9.4）**　排错四问和 15 个一手信息源留给学员日常使用。看过四种工具能怎样加快工作，再问做完项目后自己有哪些进步。从个人主页、JSON Diff 和检索助手中各选一个判断，请 AI 据实追问，再把这种复盘用到工作和生活里。
 
 **与前课的关系**：不另开新的 Codex / LeRobot 实操线；通过 `p02`（第 8 课两维实测）与 `p20`（第 7–8 课四块模块映射到本课三条轴）和前课自然衔接。
 
@@ -24,7 +24,7 @@
 | **9.1 开篇定调** | `p01, p01a, p02, p03, p03a`（5 页） | 全年总览 → 模型基座 + 两层 Harness → 第 8 课两维实测 → Karpathy / Boris 双 X 原帖 → 上下半年与双端视角过渡 | [ch09-01-narrative.md](ch09-01-narrative.md) |
 | **9.2 上半年：先建系统，走到 Goal** | `p15, p16, p20, p21, p22, p23, p29, p32, p33, p34, p35`（11 页） | 双端持久化产物节点 → 社区 SDD → 三轴总览（承接第 7–8 课）→ Skill / Context / Verification 三轴（含双端版本对照）→ 云端固定调度实证与边界 → 选型四象限 → 走到 Goal、`/goal` 双端对照与质量复盘 | [ch09-02-narrative.md](ch09-02-narrative.md) |
 | **9.3 下半年：重审与做减法** | `p36, p37, p37a, p38, p39`（5 页） | Harness 生命周期拐点 → gstack 360 次对照实验 → 下半年三轴新变化（瘦身/反膨胀与共享/审查护栏与自动回归）→ 会变薄 vs 不变分层 → 本质收束 | [ch09-03-narrative.md](ch09-03-narrative.md) |
-| **9.4 统一收尾** | `p46, p47, p47a, p48`（4 页） | 日常排错四问（Context / Skill / Verification / Drift）→ 15 个一手 X 信息源清单 → 生态全景四条趋势（不追全、AI 是加速器）→ 回扣 Karpathy 焦虑与全九课收官 | [ch09-04-narrative.md](ch09-04-narrative.md) |
+| **9.4 统一收尾** | `p46, p47, p47a, p48`（4 页） | 排错四问 → 一手信息源 → AI 帮我做得更快，我学会了什么 → 回看三个项目，带着自己的问题去做下一个项目 | [ch09-04-narrative.md](ch09-04-narrative.md) |
 
 <a id="sections"></a>
 
@@ -62,8 +62,8 @@
 
 - **日常排错四问（`p46`）**：三轴诊断（看到了什么 / 能调什么 / 谁在判定完成）+ 下半年新增第四问 Drift（旧规则或 Skill 是否过时）。
 - **持续关注清单（`p47`）**：8 位一线开发者 + 7 家模型与工具团队共 15 个 X 信息源，强调带着真实项目问题看一手复盘与更新日志，完整清单见 [ch09-x-follow-list.md](../research/ch09-x-follow-list.md)。
-- **生态全景与趋势（`p47a`）**：四宫格汇总 2026 年底国内外最新生态（并行工作台 Orca/amux/QoderWork、IM 协同机器人 飞书/CodeM/企微/Channels/Slack/OpenClaw、24h 常驻与后台工厂 dots/Scheduled Tasks/Stripe/Vercel、桌面视觉与跨工具规则 Skydive/TRAE/Cursor/`AGENTS.md`/`dot-agents`），强调不必追全每个工具，重在看清趋势、挑 1–2 个解决当下瓶颈用起来——“AI 是我们的加速器”。
-- **全九课收官（`p48`）**：回扣开场 Karpathy 的焦虑，收束三项不会随工具过时的核心能力（讲清需求、做实验证、持续维护 Harness），鼓励学员开启自己的下一个真实项目。
+- **AI 是加速器（`p47a`）**　并行、聊天协作、后台执行和桌面协作各选一个用途，保留权限、验证和项目规则的边界。用 [Brett Marlin 的跑步应用自测](https://brettmarlin.substack.com/p/my-ai-wont-let-me-ship-what-i-dont#:~:text=The%20Flashcard%20Moment)转到学习。应用已经能跑，作者却答不上自己设计的 Prompt 为什么按这个顺序组合。
+- **聊了这么多 AI，咱们也聊聊自己（`p48`）**　先让学员对照三个项目讲清需求取舍、验证方法和 Harness 的去留。再从自己的记录出发，请 AI 像导师一样追问、找盲区、建议下一次练习。结合工作中的代码审查和涂阿燃的年终信谈生活中的取舍。只用允许分享的记录，分清观察和猜测，决定权留给自己。回扣 Karpathy 的焦虑，用查天气的小工具举例，看能不能把 JSON Diff 里练过的判断带到下一件事上。以学员自己的下一个项目收尾。
 
 <a id="decisions"></a>
 
@@ -84,7 +84,7 @@
 | 9.1 开篇定调（5 页） | 页面、逐字稿与首页入口均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p01) · [逐字稿](../../courseware/ch09/speaker.html#p01-step-1) · [索引](ch09-01-narrative.md) | 录前试讲 |
 | 9.2 上半年与 Goal（11 页） | 页面、逐字稿与双端版本对照均已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p15) · [逐字稿](../../courseware/ch09/speaker.html#p15-step-1) · [索引](ch09-02-narrative.md) | 录前试讲 |
 | 9.3 下半年做减法（5 页） | 页面、逐字稿与三轴下半年新变化页 `p37a` 已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p36) · [逐字稿](../../courseware/ch09/speaker.html#p36-step-1) · [索引](ch09-03-narrative.md) | 录前试讲 |
-| 9.4 统一收尾（4 页） | 页面、逐字稿与公开关注清单链接已落位 | [PPT](../../courseware/ch09/index.html?mode=slides#p46) · [逐字稿](../../courseware/ch09/speaker.html#p46-step-1) · [索引](ch09-04-narrative.md) | 录前试讲 |
+| 9.4 统一收尾（4 页） | 排错四问、关注清单、工具趋势、两则社区自述和三个项目的复盘已接入，末图暂用并肩复盘版 | [PPT](../../courseware/ch09/index.html?mode=slides#p46) · [逐字稿](../../courseware/ch09/speaker.html#p46-step-1) · [索引](ch09-04-narrative.md) | 讲师选图与录前试讲 |
 
 <a id="sources"></a>
 
